@@ -1,0 +1,110 @@
+# 03 — Architecture
+
+## 1. Components
+```mermaid
+flowchart LR
+    subgraph Browser["Browser (signed-in user)"]
+        SP["Settings: Machines card"]
+        JP["/nodes: Scripts and Jobs"]
+        AI["AI Assistant (stage 3)"]
+    end
+    subgraph Web["Web server (IIS)"]
+        GUI["DiGi.GIS.WebAPI.UI host<br/>+ DiGi.User.WebAPI.UI relay (user/nodes...)"]
+    end
+    subgraph API["api.digiproject.uk (DiGi.WebAPI.WindowsService)"]
+        UAPI["DiGi.User.WebAPI<br/>(sessions, PATs)"]
+        NAPI["DiGi.Node.WebAPI<br/>(pairing, heartbeat, jobs, packages, compile)"]
+        GAPI["DiGi.GIS.WebAPI<br/>(data routes)"]
+        PG[("PostgreSQL<br/>node.* tables")]
+    end
+    subgraph Machine["User machine (Windows, no admin)"]
+        TRAY["DiGi.Node.UI tray<br/>(broker, package cache, updater)"]
+        W1["DiGi.Node.Worker<br/>(one process per job, sandboxed)"]
+    end
+    SP --> GUI
+    JP --> GUI
+    AI --> GUI
+    GUI -- "Bearer session JWT" --> NAPI
+    TRAY -- "HTTPS 443, node credential" --> NAPI
+    TRAY -- "HTTPS 443, job token, allowlisted routes" --> GAPI
+    NAPI --> PG
+    UAPI --> PG
+    TRAY -- "stdin/stdout pipe (JSON lines)" --> W1
+```
+
+Every arrow that crosses a machine boundary is HTTPS on port 443, started by the client. Nothing connects **to** a
+user machine.
+
+## 2. Repositories and projects
+| Repository | Project | Kind / target | Responsibility |
+|---|---|---|---|
+| **DiGi.Node** | `DiGi.Node` | library, `netstandard2.0` | Anemic contracts (`Classes/`), `Enums/` (`NodeStatus`, `NodeJobStatus`, `PackageTrust`, `ScriptLanguage`), and static `Query`/`Create`/`Modify`/`Convert`: status derivation, manifest validation, hash helpers |
+| | `DiGi.Node.Runtime` | library, `netstandard2.0`, **BCL only** | `INodeJobContext` and `INodeTask`, the stable API that packages compile against. Versioned by interface, never broken ([06 §5](06%20-%20Script%20Execution%20and%20Packages.md#5-versions-and-library-reuse)) |
+| | `DiGi.Node.PostgreSQL` | library, `net10.0` | `Create/TableAsync_*`, the converter, the claim/acknowledge queue ([05](05%20-%20Database.md)) |
+| | `DiGi.Node.WebAPI` | library, `net10.0`, Web API extension | Controllers `node/...` (node-facing) and `node/user/...` (user-facing, session only); the package store; server-side compilation of user scripts (stage 2) |
+| **DiGi.Node.UI** (later) | `DiGi.Node.UI` | `WinExe`, `net10.0-windows` | The tray: pairing, heartbeat, broker, package cache, worker supervisor, update UI. Built on `DiGi.UI.Windows.TrayApplicationContext<TWindow>` |
+| | `DiGi.Node.Worker` | `Exe`, `net10.0` | Loads one package into a fresh process, runs its entry point, and speaks JSON lines on stdin/stdout. **References only `DiGi.Node.Runtime`**, plus Roslyn only if the fallback in [06 §4](06%20-%20Script%20Execution%20and%20Packages.md#4-scripts-become-packages) is chosen |
+| | `installer/` | Velopack `vpk` scripts | `Setup.exe`, full and delta packages, release feed ([09](09%20-%20Installer%20and%20Updates.md)) |
+| **DiGi.User.WebAPI.UI** | existing | — | Relay routes `user/nodes...` and `digiUser.setupNodes(...)` in `user.js` ([10](10%20-%20Web%20UI.md)) |
+| **DiGi.GIS.WebAPI.UI** | existing | — | Settings-page markup for the machine card; `/nodes` page |
+| **DiGi.WebAPI** | existing | — | New `AccessTokenScope` constants only if the PAT fallback is kept ([04 §2.4](04%20-%20Node%20Protocol.md#24-fallback-a-personal-access-token)) |
+| **DiGi.GIS.PostgreSQL** | existing | — | The pilot package's engine (`WebAPIBuildingSolarRadiationSolveTask`), unchanged |
+| *next to each engine* (Q22) | `DiGi.Node.Packages.<Name>`, one project per system package | `net10.0` class libraries | System packages ("predefined scripts"): thin `INodeTask` adapters over existing engines, published per package ([06 §4](06%20-%20Script%20Execution%20and%20Packages.md#4-scripts-become-packages)). Pilot: `DiGi.GIS.PostgreSQL/DiGi.Node.Packages.Solar` |
+
+**Why `DiGi.Node.Runtime` is separate from `DiGi.Node`:** the worker and every package load it. If it carried the
+contracts and their `DiGi.Core` dependency, every package would be pinned to the node's `DiGi.Core`, which is exactly
+the version conflict that N2 forbids. With only BCL references, a package can bring any `DiGi.Core` it was built
+against.
+
+## 3. Data flow of one job
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as User (browser)
+    participant R as Relay (gis host)
+    participant N as DiGi.Node.WebAPI
+    participant DB as PostgreSQL
+    participant T as Tray (node)
+    participant W as Worker
+    participant G as GIS Web API
+    U->>R: POST user/nodes/jobs {packageId, input, nodeId}
+    R->>N: POST node/user/jobs (Bearer session)
+    N->>DB: INSERT node_job (status queued)
+    T->>N: POST node/heartbeat (every 15 s idle)
+    N-->>T: {jobAvailable: true}
+    T->>N: POST node/jobs/claim
+    N->>DB: claim ... FOR UPDATE SKIP LOCKED
+    N-->>T: job + package hashes + input + job token
+    T->>N: GET node/packages/{sha256} (only if not cached)
+    T->>W: start sandboxed process, send {input, capabilities}
+    W->>T: http.request(GET gis/buildingmodel/...)
+    T->>G: allowlisted GET + job token
+    G-->>T: data
+    T-->>W: data
+    W->>T: progress(processed, total)
+    T->>N: POST node/jobs/{id}/progress (throttled)
+    N-->>T: {cancel: false}
+    U->>R: GET user/nodes/jobs (poll 3-5 s)
+    W->>T: result
+    T->>N: POST node/jobs/{id}/complete {result}
+    N->>DB: status succeeded, result, finished_at
+```
+
+## 4. Key architectural choices (summary; details in [13](13%20-%20Decisions%20and%20Open%20Questions.md))
+| Choice | Picked | Main reason |
+|---|---|---|
+| Node ↔ state | HTTPS to `DiGi.Node.WebAPI`; PostgreSQL stays server-only | The database is not internet-facing (N5), and no database secret may sit on a user machine |
+| Machine identity | Pairing code, then a per-node credential | Per-machine revocation by deleting the row (F12); no secret for the user to copy |
+| Job delivery | Heartbeat poll, with long-poll as an option | Works through nginx and every home router. The load is tiny (≈ 4 requests a minute per idle node) |
+| Unit of execution | A signed, content-addressed package | One mechanism for system and user code. DLLs are never resent; integrity is checked on the node |
+| Compilation of user scripts | On the server | The node needs no Roslyn (−10 MB). Errors appear at save time. The server can analyse and sign before anything ships |
+| Isolation | Process per job + AppContainer + Job Object | Kill-to-cancel, no version conflicts, an OS-enforced sandbox |
+| Data access from a job | Through the tray broker, with a short-lived job token and a route allowlist | The worker has no network and never sees the node credential |
+| Installer and updates | Velopack | Per-user, no admin, delta updates, a "restart to update" API |
+| Web live updates | Polling (3–5 s while a job runs) | No push infrastructure exists. SSE is the later upgrade |
+
+## 5. What stays on the server
+DDL, bulk SQL and imports that need database credentials (the `UIPostgreSQL*` server tasks) remain in
+DiGi.GIS.PostgreSQL.UI until a server-side node exists. A **server node**, meaning DiGi.Node.UI installed on the database
+server under a service account and paired to an operator account, is the natural end state. It gives one control plane
+for server and user machines, and the same protocol ([13](13%20-%20Decisions%20and%20Open%20Questions.md), Q11).

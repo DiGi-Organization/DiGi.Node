@@ -1,0 +1,82 @@
+# 01 — Overview and Goals
+
+## 1. Problem
+Heavy DiGi calculations run today on the database server, either through the `DiGi.GIS.PostgreSQL.UI` tray application
+or inside a Web API host. The current workflow has four limitations:
+
+| # | Limitation today | Consequence |
+|---|---|---|
+| L1 | **No single source of control.** The tray is installed on two servers. A task runs where it was started, and its state lives in that process's memory and its log folder. | Nobody can see from one place what runs where, how far it is, or what failed |
+| L2 | **Only predesigned background tasks.** About 50 `UI*Task` classes are compiled into the tray. | Every new calculation needs a C# change, a rebuild and a redeploy of a 579 MB folder |
+| L3 | **An uncomfortable update process.** `Deploy.ps1` syncs the `bin` folder to each machine. | No installer and no in-app update, so it cannot be offered to users |
+| L4 | **No AI integration.** | The AI Assistant cannot start, watch or create a calculation |
+
+The server's CPU is shared by PostgreSQL, the Web API hosts and the tray tasks. User machines, often with many cores and
+a GPU, sit idle.
+
+## 2. Goal
+Let a signed-in user attach their own Windows machines ("nodes") to their DiGi account, and run DiGi calculations on
+them, controlled from one place: the account's web pages. The same work is visible and cancellable in the tray.
+
+## 3. Requirements
+### Functional
+| Id | Requirement | Source |
+|---|---|---|
+| F1 | A tray application registers the machine with the user's account | brief |
+| F2 | The Settings page (or a sub-page) lists the user's machines: name, tray version, status with a coloured dot (green available, red unavailable, …) and a delete icon | brief |
+| F3 | The machine name defaults to the Windows machine name and can be overridden in the tray | brief |
+| F4 | A job is a C# or Python script (as text) plus JSON data, run through DiGi.Scripting | brief |
+| F5 | Progress and cancellation in both the tray and the web page | brief |
+| F6 | In-app update: "update available", then one click downloads, closes, applies and reopens | brief |
+| F7 | A single-file installer with a proper installation process | brief |
+| F8 | Stage 1: the user picks a predefined server script and runs it | brief |
+| F9 | Stage 2: the user writes their own script and adds it to their list | brief |
+| F10 | Stage 3: the user chats with an AI model that writes a script, adds it and runs it | brief |
+| F11 | Pilot: the solar radiation background task as the first job | brief |
+| F12 | Deleting a machine stops it from receiving jobs, immediately and for good | derived from F2 |
+
+### Non-functional
+| Id | Requirement |
+|---|---|
+| N1 | **Slim:** DiGi.Node and DiGi.Node.UI stay small. Calculation libraries are not baked into the tray |
+| N2 | **Version independence:** two jobs that need different versions of the same DiGi library both run correctly on one machine |
+| N3 | **Safe by construction:** a compromised account, a malicious or AI-generated script, or a compromised server must not be able to take over a user's machine (threat model in [07](07%20-%20Security.md)) |
+| N4 | **No administrator rights** for install, update or run |
+| N5 | **Works behind home NAT and firewalls:** outbound HTTPS 443 only, with no inbound port |
+| N6 | Follows the DiGi AI Guidelines ([14](14%20-%20Guideline%20Alignment.md)) |
+| N7 | **Observable:** every job has a durable record of status, progress, timing and outcome, and a bounded log |
+
+## 4. Scope
+**In scope (stages 1–3):** Windows 10/11 x64 nodes, one owner per node, jobs for the node owner's own account, C#
+first, Python later.
+
+**Out of scope for now:**
+- Sharing a node with other users, or a public compute pool. This is BOINC-like volunteer computing; [07 §6](07%20-%20Security.md#6-result-integrity) explains why it changes the trust model.
+- Linux or macOS nodes.
+- Nodes that hold server roles (PostgreSQL credentials).
+- Replacing the server-side tasks that must stay next to the database (DDL, imports, bulk refreshes).
+
+## 5. Stages
+| Stage | User capability | What runs on the node | Gate before the next stage |
+|---|---|---|---|
+| 0 | — (this design) | — | Owner answers [13](13%20-%20Decisions%20and%20Open%20Questions.md) |
+| 1 | Pick a predefined script from the server list, fill its parameters, choose a machine, run, watch, cancel | **System packages**, built and signed by the release pipeline (pilot: solar radiation) | Sandbox proven by the canary facts ([07 §4](07%20-%20Security.md#4-the-sandbox)) |
+| 2 | Write a C# script in the browser, validate, save to "My scripts", run | **User packages**, compiled and signed by the server from the user's source, run only in the sandbox and only on the author's own machines | Per-user quotas, audit records and the first-run confirmation in place |
+| 3 | Ask the AI Assistant for a calculation. It writes a script, saves it to "My scripts" and runs it after the user approves | The same user packages, written by a model | The `Coding - AI Assistant.md` §6 corrections applied |
+
+Python follows C# in stage 2 at the earliest ([06 §8](06%20-%20Script%20Execution%20and%20Packages.md#8-python)).
+
+## 6. Glossary
+| Term | Meaning |
+|---|---|
+| **Node** | One installed DiGi.Node.UI on one Windows user profile, paired to one DiGi account |
+| **Pairing** | The one-time flow that turns an anonymous install into a node owned by an account ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)) |
+| **Node credential** | The per-node secret (`digi_node_…`), stored on the server as a hash, revoked when the node is deleted |
+| **Job** | One run of one package entry point with one JSON input on one node |
+| **Package** | An immutable, content-addressed (SHA-256), signed ZIP: assemblies, a manifest and an entry point |
+| **System package** | A package built and signed by the DiGi release pipeline with the offline release key. Stage-1 "predefined scripts" are these |
+| **User package** | A package that the server compiles from a user's or a model's C# source and signs with the online server key |
+| **Worker** | `DiGi.Node.Worker.exe`. One process per job, sandboxed, started by the tray |
+| **Broker** | The part of the tray that carries the worker's requests to the Web API and checks each one against the job's allowlist |
+| **Capability** | A named permission in the package manifest, such as `gis.read` or `gis.write.solarradiation`. It maps to a route allowlist |
+| **Heartbeat** | A node's periodic `POST` that keeps it "available" and returns any pending commands (cancel, update) |

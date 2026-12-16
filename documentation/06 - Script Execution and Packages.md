@@ -1,0 +1,226 @@
+# 06 — Script Execution and Packages
+
+How code reaches a node and runs there: the unit of execution, the worker process, sending DLLs with a job, library
+versions, measured sizes and data volumes, and the changes DiGi.Scripting needs.
+
+## 1. What has to be true
+1. The tray never runs job code in its own process (the leak, no cancel and full trust from [02 §1](02%20-%20Current%20State.md#1-digiscripting-088)).
+2. Cancel always works: a process can be killed, a thread cannot.
+3. Two jobs that need different versions of `DiGi.Core` both run on one machine (N2).
+4. The node verifies **what** it runs (hash) and **who** produced it (signature) before running anything.
+5. DLLs travel once per machine, not once per job.
+
+## 2. The package
+A package is an immutable ZIP, addressed by its SHA-256:
+
+```
+package.zip
+├── manifest.json          # canonical JSON (sorted keys, UTF-8 without BOM, LF)
+├── lib/                   # managed assemblies, flat
+│   ├── DiGi.Node.Packages.Solar.dll
+│   ├── DiGi.Core.dll ...
+└── runtimes/win-x64/native/   # native libraries, if any
+```
+
+```json
+{
+  "name": "digi.solar.buildingradiation", "version": "1.0.0", "trust": 1,
+  "runtimeApi": 1, "targetFramework": "net10.0", "frameworks": ["Microsoft.NETCore.App"],
+  "entryPoint": { "assembly": "DiGi.Node.Packages.Solar.dll", "type": "DiGi.Node.Packages.Solar.Classes.SolveTask" },
+  "capabilities": ["gis.read", "gis.write.solarradiation"],
+  "parameters": { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "countyIds": { "type": "array", "items": { "type": "integer" } } } },
+  "files": [ { "path": "lib/DiGi.Core.dll", "sha256": "…", "size": 252928 } ],
+  "limits": { "wallClockMinutes": 720, "memoryMiB": 16384 }
+}
+```
+
+- **Signature:** ECDSA P-256 with SHA-256 (`System.Security.Cryptography.ECDsa`, in the BCL, no native dependency) over the canonical `manifest.json` bytes. The manifest lists the SHA-256 of every file, so
+  signing the manifest signs the whole package. The signature is stored next to the package
+  (`node.package.signature`) and sent with the manifest.
+- **Two keys, two trust levels:**
+  - **Release key** (offline, kept outside the server): signs system packages. Its public half is compiled into
+    DiGi.Node.UI.
+  - **Server key** (online, in `user files/` on the API server): signs user packages, and only with `trust = 2`.
+  - The node checks: signature valid for the stated trust level → file hashes match → `runtimeApi` supported →
+    capabilities allowed for that trust level ([07 §3](07%20-%20Security.md#3-trust-levels-and-capabilities)).
+    Any failure means the job fails as `PackageRejected` and nothing is loaded.
+- **Parameters:** a JSON Schema subset (types, ranges, enums, required). The web page renders the run form from it
+  ([10](10%20-%20Web%20UI.md)). The server validates `inputJson` against it before queueing, and the package validates again.
+
+## 3. The worker process
+`DiGi.Node.Worker.exe` (in DiGi.Node.UI): one process per job, started by the tray, killed when the job ends.
+
+| Aspect | Design |
+|---|---|
+| Start | The tray creates the process **suspended** inside a Job Object, applies limits, then resumes it, so no code runs outside the limits (Microsoft's recommended order, see Sources) |
+| Sandbox | AppContainer with no capabilities: no network, no access to user files or the registry outside its own folder ([07 §4](07%20-%20Security.md#4-the-sandbox)) |
+| Limits | Job Object: memory (job limit), CPU rate (`maxCpuPercent`), active processes = 1 (no child processes), kill-on-close, UI restrictions (no clipboard, no desktop switching) |
+| Folder | `%LOCALAPPDATA%\DiGi.Node\jobs\<jobId>\`: a scratch folder, the only writable path, ACL-granted to the container SID and deleted after the job |
+| Loading | A custom `AssemblyLoadContext` resolves each assembly name to its file in the package cache, using the manifest's file map. Native libraries resolve through `LoadUnmanagedDll`. Nothing is copied |
+| Protocol | JSON lines on stdin/stdout, UTF-8 **without BOM**, `InvariantCulture`, `en-US` UI culture (`Coding - AI Assistant.md` §6.4). Stderr is for diagnostics only. The worker never initialises `DiGi.Serilog`: its file sink is not writable in the sandbox |
+| API to the job | `INodeJobContext` (in `DiGi.Node.Runtime`): `InputJson`, `CancellationToken`, `Report(long current, long? total, string? message)`, `Log(level, template, args)`, `HttpClient` (backed by the broker handler, §3.1), `ScratchDirectory` |
+| Entry point | `INodeTask.ExecuteAsync(INodeJobContext context)` → `NodeTaskResult` (serializable, ends in `Result`) |
+
+### 3.1 The broker
+The worker has no network. Its `HttpClient` uses a `BrokerHttpMessageHandler`, which serialises each request
+(`method`, relative path, query, headers from an allowlist, body ≤ 8 MiB) onto stdout. The tray:
+1. Matches the path template against the job's capability allowlist (for example `gis.read` → `GET gis/buildingmodel/*`,
+   `GET gis/epwfile/*`; `gis.write.solarradiation` → `POST gis/buildingsolarradiation/setsolarradiations`).
+2. Refuses anything else with a synthetic 403 and logs it to the job log.
+3. Sends it to the **fixed** base URI (`api.digiproject.uk`) with `Authorization: Bearer digi_job_…`, so a script cannot
+   choose a host.
+4. Streams the response back, with the size capped.
+
+Existing engines keep working unchanged: `WebAPIBuildingSolarRadiationSolveTask` takes an `HttpClient`, and the package
+hands it `context.HttpClient`. The token-renewal loop that the engine runs today becomes a no-op, because the broker owns
+the token.
+
+**Cost:** two extra local hops (pipe in and out) per request. With batch requests of tens of KB to a few MB, the pipe
+adds well under 1 ms per MB and does not matter compared with the network.
+
+## 4. Scripts become packages
+The brief asks for scripts sent as strings, and asks to consider sending the DLLs with the script. Four ways to get from
+"script text" to "running code":
+
+| Option | How | Node size | Pros | Cons |
+|---|---|---|---|---|
+| **A. Compile on the node** | Job carries C# text; the worker compiles with Roslyn (DiGi.Scripting.CSharp) | +10.1 MB Roslyn (+4.8 MB IronPython) | Closest to the brief; no server compile step | Compile errors surface only when the job runs, on someone's machine. Every node needs Roslyn. Any analysis of what the script does must run on the node, where the user (or malware) can alter it. Every run recompiles (≈ 1–3 s cold) |
+| **B. Compile on the server, ship IL** ✅ | The user saves C# text; `DiGi.Node.WebAPI` compiles it with Roslyn against the declared package set, runs the analyzers, and signs the result as a **user package** | +0 MB | Errors at save time, in the browser. Analysis and signing happen where the user cannot tamper with them. The node runs one kind of thing (packages). Cached by hash: compile once, run many times. The node needs no Roslyn | Roslyn on the API server (it is there already for the Harness plans); a compile endpoint to protect (CPU, size, rate) |
+| C. Ship DLLs inline with every job | Base64 DLLs inside the job payload | +0 MB | No cache logic | Megabytes per job, for nothing. No dedupe. The signature has to cover every payload. Rejected |
+| D. Fat node | Install every DiGi library with the tray | +13 MB raw (DiGi + Npgsql + NTS + MathNet), growing | Simple | Ties every library change to a tray release. Only one version per library per machine (fails N2). Ships code most users never run. Rejected |
+
+**Recommendation: B, with file-level content addressing.** Stage-1 "predefined scripts" are system packages, normal C#
+projects built and signed by the pipeline. Stage-2/3 user scripts are C# source that the server turns into user
+packages. To the node, both are packages.
+
+### 4.1 What a user script looks like (stage 2)
+The user writes the body of an `INodeTask`. The server wraps it in a class with fixed usings, so the user sees a
+script-like surface:
+
+```csharp
+// Packages: digi.gis.client@0.8, digi.solar@0.8     Capabilities: gis.read
+JsonObject input = context.Input;
+int countyId = (int)input["countyId"]!;
+IReadOnlyList<BuildingModel> buildingModels = await context.Gis.BuildingModelsByCountyIdAsync(countyId, context.CancellationToken);
+context.Report(buildingModels.Count, buildingModels.Count, "Loaded");
+return NodeTaskResult.Json(new JsonObject { ["count"] = buildingModels.Count });
+```
+
+The "packages" line selects **library packages** (§5), which become compile references and runtime files. The
+"capabilities" line becomes the manifest's capabilities, which the user confirms at save time.
+
+### 4.2 Fallback if B is rejected
+If scripts must compile on the node (Q2), the worker carries Roslyn and DiGi.Scripting.CSharp, and compiles inside
+the sandbox from text whose hash and signature the server provides. The server still signs the **source**, so the node
+still verifies what it runs. The leak and the missing cancellation do not matter, because the process dies after one
+job.
+
+## 5. Versions and library reuse
+The problem: package X was built against `DiGi.Core` 0.8.8 and package Y against 0.8.12. One machine must run both,
+and should not download `DiGi.Core` twice when both use the same build.
+
+1. **Process per job** settles conflicts: each worker loads exactly one consistent closure. No two versions ever share
+   a process.
+2. **File-level content addressing** settles reuse: the node's cache is `%LOCALAPPDATA%\DiGi.Node\files\<sha256>`.
+   A manifest lists file hashes, and the node downloads only the files it lacks. Two packages built against the same
+   `DiGi.Core` build share one file. A different build is a different hash and is kept side by side.
+3. **Library packages** (`trust = 1`, no entry point) are named, versioned, signed sets of files: `digi.core@0.8.8`,
+   `digi.gis.client@0.8.3`. System packages and user scripts depend on them by exact hash. "Updating a library" means
+   publishing a new library package. Old packages keep their old hashes and keep working until they are disabled.
+4. **`DiGi.Node.Runtime` is the only shared surface.** It is BCL-only and loaded by the worker, never shipped inside a
+   package. Its interfaces only grow: `INodeJobContext2 : INodeJobContext`, never a changed signature. The manifest
+   states the `runtimeApi` integer it needs.
+5. **The shared framework is the node's.** Packages target `net10.0` and may use only `Microsoft.NETCore.App`. A
+   package that needs `Microsoft.AspNetCore.App` or `Microsoft.WindowsDesktop.App` is refused at publish time unless the
+   node installs that framework (Q3). This is a real constraint for the pilot, see §7.
+6. **Assembly version unification:** DiGi assemblies set `AssemblyVersion = Major.Minor.Build` (`Directory.Build.props`).
+   Inside one closure the pipeline guarantees one file per name, so no binding redirects are needed.
+
+## 6. Sizes and data transfer
+Measured on 2026-12-16 from the built `bin` folders and the NuGet cache. Compression is `gzip -6`.
+
+### 6.1 Runtimes and libraries
+| Item | Raw | Compressed | Where it lives |
+|---|---:|---:|---|
+| .NET 10 runtime (`Microsoft.NETCore.App`) | ≈ 70 MB | — | Installed once by the installer (prerequisite), or self-contained |
+| Current GIS tray `bin` (self-contained, everything) | **579 MB**, 614 files | — | What DiGi.Node.UI replaces |
+| All DLLs in that `bin` | 205 MB, 478 files | — | of which 174 MB is the .NET/WPF/ASP.NET runtime |
+| All 53 `DiGi.*.dll` | 8.6 MB | — | |
+| DiGi + Npgsql + NTS + MathNet + Serilog | 12.6 MB | **4.2 MB** | Upper bound of what any package closure needs today |
+| Pure-compute DiGi closure of the solar engine (Core, Geometry, GIS, Analytical, Solar, EPW, Math, Unit, …) | ≈ 1.4 MB | ≈ 0.5 MB | |
+| Solar closure as it stands (with `DiGi.GIS.PostgreSQL` 2.35 MB, Npgsql 1.4 MB, NTS 0.9 MB, MathNet 1.6 MB) | ≈ 7–8 MB | ≈ 2.5–3 MB | One download per machine, then cached |
+| Roslyn (`Microsoft.CodeAnalysis` + `.CSharp` + scripting) | 10.1 MB | ≈ 3.5 MB | **Server** with option B; node with option A |
+| IronPython (5 assemblies) | 4.8 MB | ≈ 1.8 MB | Node, only if IronPython is offered (§8) |
+| `DiGi.UI.Windows` | 18 KB | — | Tray |
+| `DiGi.Node.UI` + worker + runtime, estimated | 1–2 MB | < 1 MB | Velopack full package. Deltas are typically tens of KB |
+
+### 6.2 Payload data (real fixtures from `DiGi.Test/files`)
+| Item | Raw | gzip | Ratio |
+|---|---:|---:|---:|
+| `buildingmodel_5072294.json` (a typical single building) | 16 KB | 2 KB | 7.5× |
+| `BuildingModel_ValidGeometry.json` | 67 KB | 4 KB | 14.9× |
+| `BuildingModel_Envelope.json` (large) | 872 KB | 60 KB | 14.4× |
+| EPW weather file (Warsaw) | 1,581 KB | 226 KB | 7.0× |
+
+DiGi JSON compresses 7–15×. **Data dominates packages by orders of magnitude after the first run**: a node that solves
+10,000 buildings moves hundreds of MB of models (see [11 §4](11%20-%20Pilot%20-%20Solar%20Radiation.md#4-data-volumes)) against a one-off 3 MB package.
+Two consequences:
+1. **Response compression on `api.digiproject.uk`** for `application/json` (Brotli/gzip) is worth more than any package
+   optimisation. Whether the WindowsService host enables it is unverified (Q8). The broker sends
+   `Accept-Encoding: br, gzip` and decompresses.
+2. Script text (KBs) and input JSON (≤ 256 KiB) are negligible.
+
+## 7. Building system packages (and the `HintPath` trap)
+DiGi projects reference each other through `HintPath`, which **drops transitive NuGet packages**
+(`Coding - Host Dependencies.md`). A package assembled by copying `bin/*.dll` would miss a dependency and fail with a
+*partial result*, not an error. Rules for the pipeline:
+1. Each system package is a `net10.0` class library project (`DiGi.Node.Packages.<Name>`), published with
+   `dotnet publish`. The publish output **plus its `.deps.json`** is the closure.
+2. A publish-time check loads the closure in a fresh `AssemblyLoadContext`, resolves every reference of every assembly,
+   and fails on anything unresolved or on a forbidden framework (§5.5).
+3. The pipeline hashes the files, writes `manifest.json`, signs it with the release key on the signing machine, and
+   uploads with `POST node/admin/packages` (`key` header, `Coding - WebAPI Simple Authorization.md`).
+
+**Pilot constraint found during the survey.** `WebAPIBuildingSolarRadiationSolveTask` lives in the WPF library
+`DiGi.GIS.PostgreSQL.UI` (`net10.0-windows7.0`, `UseWPF`, ASP.NET framework reference). The client helpers it uses
+(`DiGi.GIS.WebAPI.Query.*`) live in `DiGi.GIS.WebAPI`, which carries `FrameworkReference Microsoft.AspNetCore.App`,
+Swashbuckle and JwtBearer, because the same assembly holds the server controllers. A package built on it would need the
+ASP.NET Core runtime on every node. Options, in order of preference (Q3):
+1. Split a **`DiGi.GIS.WebAPI.Client`** (`netstandard2.0` or `net10.0`, no ASP.NET) out of `DiGi.GIS.WebAPI`, holding the
+   route constants and the `Query.*Async` HTTP helpers. Move `WebAPIBuildingSolarRadiationSolveTask` into a UI-free
+   library (for example `DiGi.GIS.PostgreSQL.Solar` or a new `DiGi.GIS.Solar.WebAPI`). The YOLO runner hit the same
+   problem and solved it the same way (`DiGi.GIS.YOLO.UI/README.md`, "Why the pipeline lives here").
+2. Install the ASP.NET Core runtime with the node (≈ +20 MB) and allow `Microsoft.AspNetCore.App` in packages. This is
+   faster for the pilot, but every node then carries a web-server framework it never uses.
+
+## 8. Python
+| Option | Size | Capability | Isolation |
+|---|---|---|---|
+| IronPython 3.4 in the worker (DiGi.Scripting.Python today) | 4.8 MB | Pure Python 3.4 only; no numpy, no torch | Same worker sandbox |
+| **CPython embeddable distribution** (`python-3.x-embed-amd64.zip`) as a library package, run as a child of the worker | ≈ 10–15 MB + wheels | Real Python, wheels (numpy ≈ 15 MB, torch ≈ 200 MB+) | Same AppContainer. The Job Object must then allow one child process |
+| A user's own Python | 0 | Anything installed | None (their environment). Not acceptable for code the user did not write |
+
+**Recommendation:** Python only from stage 2, as CPython embeddable. The interpreter and wheels are content-addressed
+library packages, so numpy downloads once. IronPython is not worth offering: it cannot run the workloads that make
+Python attractive (ML, Year Built, YOLO), and DiGi already runs real Python out of process (`DiGi.Python`,
+`DiGi.GIS.YOLO.UI`). The entry contract stays the same: JSON in, JSON out, a progress and log protocol on stdout, and
+the broker for HTTP.
+
+## 9. Changes needed in DiGi.Scripting
+Needed only for option A (node-side compile) and for the server compile path of option B. Track them as DiGi.Scripting
+issues:
+1. `ExecuteAsync(..., CancellationToken cancellationToken)`, with the token last; pass it to `RunAsync`.
+2. Typed inputs: a `globalsType` supplied by the caller (`INodeJobContext`), in place of `[name]` text substitution.
+3. `References` as `MetadataReference`s from explicit file paths (the closure). Never names resolved from the host's
+   probing paths.
+4. Compile and emit to a byte array (`Compilation.Emit`) for option B, separate from running.
+5. A serializable `ScriptResult`/`CompilationResult` (diagnostics with line and column), so `Response` with its raw
+   `Exception` stays local.
+6. Drop `System.Type` from serialized `VariableType` for anything that crosses the network, or check it against an
+   allowlist (deserialization hardening, [07](07%20-%20Security.md)).
+
+## Sources
+- Microsoft, *Implementing an AppContainer* and *CreateProcess in a sandbox*: learn.microsoft.com/windows/win32/secauthz/implementing-an-appcontainer
+- R. Chen, *The Old New Thing*, 2023-02-09: create the process suspended, assign it to the job, then resume.
+- Velopack package and docs: nuget.org/packages/Velopack, velopack.io
+- Measurements: `DiGi.GIS.PostgreSQL.UI/bin`, `DiGi.Scripting/bin`, `DiGi.Solar/bin`, `DiGi.ComputeSharp/bin`, `%USERPROFILE%/.nuget/packages`, `DiGi.Test/files`.

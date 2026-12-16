@@ -1,0 +1,62 @@
+# DiGi.Node — Design Documentation
+
+Design of the DiGi.Node system: user machines that run DiGi calculations on behalf of their owner's account. Stage 0
+(this folder) covers design only: requirements, research, the threat model, alternatives and the open questions. No
+code exists yet.
+
+> [!NOTE]
+> Paths in these documents are workspace-relative (`DiGi.Scripting/...` means `<workspace>/DiGi.Scripting/...`).
+> Paths starting with `../../` are written relative to this folder. `documentation/API/` is reserved for the
+> generated API reference (`DefaultDocumentation`), once there is code.
+
+## Reading order
+| # | Document | What it answers |
+|---|---|---|
+| 01 | [Overview and Goals](01%20-%20Overview%20and%20Goals.md) | Why, what is in scope, the three stages, glossary |
+| 02 | [Current State](02%20-%20Current%20State.md) | What exists today: DiGi.Scripting, the GIS tray, `TrayApplicationContext`, Settings page, topology |
+| 03 | [Architecture](03%20-%20Architecture.md) | Components, repositories, responsibilities, data flow |
+| 04 | [Node Protocol](04%20-%20Node%20Protocol.md) | Pairing, heartbeat, job claim, progress, cancellation, results (HTTP contract) |
+| 05 | [Database](05%20-%20Database.md) | Tables, statuses, queue semantics, retention |
+| 06 | [Script Execution and Packages](06%20-%20Script%20Execution%20and%20Packages.md) | Worker process, scripts vs packages, sending DLLs with a job, sizes, transfer, versioning |
+| 07 | [Security](07%20-%20Security.md) | Threat model, risks, mitigations, alternatives considered |
+| 08 | [Tray Application](08%20-%20Tray%20Application.md) | DiGi.Node.UI: windows, menu, machine name, local settings |
+| 09 | [Installer and Updates](09%20-%20Installer%20and%20Updates.md) | Single-file installer, in-app update, signing, release feed |
+| 10 | [Web UI](10%20-%20Web%20UI.md) | Machine list on Settings, scripts and jobs pages, relay routes |
+| 11 | [Pilot - Solar Radiation](11%20-%20Pilot%20-%20Solar%20Radiation.md) | The first job end to end, with data volumes |
+| 12 | [Roadmap](12%20-%20Roadmap.md) | Phases, issues per repository, acceptance criteria |
+| 13 | [Decisions and Open Questions](13%20-%20Decisions%20and%20Open%20Questions.md) | Decision log with alternatives; questions for the owner with recommended answers |
+| 14 | [Guideline Alignment](14%20-%20Guideline%20Alignment.md) | How the design meets every relevant AI Guideline, and the guideline to add later |
+
+## The design in one page
+1. **One source of control:** every node, job, script and package is a row in PostgreSQL, owned by DiGi.Node.PostgreSQL.
+   The Settings page and the tray both read that state. Nodes never connect to PostgreSQL directly: production
+   PostgreSQL is not reachable from the internet, and a database password on every user machine is unacceptable. A node
+   talks HTTPS to a `DiGi.Node.WebAPI` extension on `api.digiproject.uk`, and that extension owns the SQL
+   ([03](03%20-%20Architecture.md), [04](04%20-%20Node%20Protocol.md)).
+2. **A machine joins by pairing, not by pasting a key:** the tray shows a short code, and the signed-in user confirms it
+   on the web. The server issues a per-machine credential that is stored only as a hash. Deleting the machine from the
+   list revokes the credential ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)). A personal access token stays possible as a fallback.
+3. **Everything that runs is a signed, content-addressed package.** A stage-1 "predefined script" is a package built
+   and signed by the release pipeline. A stage-2/3 user script is C# source that the **server** compiles into a package
+   and signs. The node caches packages by SHA-256. A job sends only hashes and JSON input, never DLLs, and the node
+   downloads a package once ([06](06%20-%20Script%20Execution%20and%20Packages.md)).
+4. **Each job runs in its own worker process:** a fresh process per job, never in the tray process. Version conflicts
+   disappear, Cancel can always kill, and the worker can be sandboxed: an AppContainer with no network, plus a Job
+   Object with CPU, memory and time caps. The worker reaches the DiGi Web API only through the tray, which acts as a
+   broker and enforces the job's route allowlist ([06 §3](06%20-%20Script%20Execution%20and%20Packages.md#3-the-worker-process), [07](07%20-%20Security.md)).
+5. **Installer and updates: Velopack.** One `Setup.exe`, per-user install, no administrator rights. The tray shows
+   "Update available"; one click downloads the delta, closes, applies and restarts ([09](09%20-%20Installer%20and%20Updates.md)).
+6. **Pilot: building solar radiation.** It runs on the existing client-side `WebAPIBuildingSolarRadiationSolveTask`
+   engine (CPU, Web API in and out), packaged as the first system package ([11](11%20-%20Pilot%20-%20Solar%20Radiation.md)).
+
+## Research method
+- Source surveys of DiGi.Scripting, DiGi.UI.Windows, DiGi.GIS.PostgreSQL.UI (with the Solar task chain),
+  DiGi.User.WebAPI(.UI), DiGi.GIS.WebAPI.UI and the AI Guidelines. Three parallel read-only sub-agents did these
+  surveys; their findings were checked against the cited files.
+- Measured, not estimated: DLL sizes from the built `bin` folders and the NuGet cache, and compression ratios of real
+  fixtures from `DiGi.Test/files` ([06 §6](06%20-%20Script%20Execution%20and%20Packages.md#6-sizes-and-data-transfer)).
+- External research covered Velopack, Azure Artifact Signing, and AppContainer plus Job Object sandboxing. Sources are
+  listed at the end of each document.
+- The local model (LM Studio, `Maintenance - Local Model Server.md`) produced a second-opinion review of the threat
+  model, which was merged into [07](07%20-%20Security.md), and the markdown check (`LocalModelServer.ps1 mdcheck`).
+  Design itself stays with the cloud model (§1 of that guideline).

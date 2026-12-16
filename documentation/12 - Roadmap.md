@@ -1,0 +1,82 @@
+# 12 — Roadmap
+
+Phases, the issues per repository, and the gates. Issues follow `GitHub - Sub-Issues.md`: **one tracking issue in
+DiGi.Node** holds the shared design (this folder) and one sub-issue per repository and phase. Sibling order is recorded
+as GitHub issue dependencies (`blocked_by`), never in prose alone. Every issue carries `type:`, `priority:` and exactly
+one `ai:` label, and is assigned to `ZiolkowskiJakub` (`GitHub - Issues.md`, `GitHub - Labels.md`).
+
+> [!NOTE]
+> The issues below are **proposed, not created**. Creating them is an outward-facing step for the owner to approve,
+> once the questions in [13](13%20-%20Decisions%20and%20Open%20Questions.md) are answered. The answers may merge or
+> split rows.
+
+## Phase 0 — Design (this folder) ✅
+Exit: the owner has answered the questions marked **Blocking** in [13 §2](13%20-%20Decisions%20and%20Open%20Questions.md#2-open-questions-for-the-owner).
+
+## Phase 1 — Foundations
+| # | Repository | Scope | Labels | Blocked by |
+|---|---|---|---|---|
+| 1.0 | DiGi.Node | **Tracking issue** "DiGi.Node — user machines as compute nodes": summary, link to `documentation/`, sub-issue table, end-to-end acceptance (stage 1) | `type: feature`, `priority: medium`, `ai: ultra` | — |
+| 1.1 | DiGi.Node | `DiGi.Node` + `DiGi.Node.Runtime` projects: contracts (`Node`, `NodeJob`, `PackageManifest`, `NodeTaskResult`), enums, status derivation `Query.NodeStatus`, manifest canonicalisation and signature checks, capability → route-template table. Serialization facts | `type: feature`, `priority: medium`, `ai: heavy` | 1.0 |
+| 1.2 | DiGi.Node | `DiGi.Node.PostgreSQL`: tables, claim/acknowledge, lease sweep, retention. Facts on `Node_PostgreSQL_Test.conf` | `type: feature`, `priority: medium`, `ai: heavy` | 1.1 |
+| 1.3 | DiGi.Node | `DiGi.Node.WebAPI`: pairing, heartbeat, credential rotation, jobs (node and user routes), packages, releases feed. `ControllerActivation` facts, ownership 404 facts | `type: feature`, `priority: medium`, `ai: heavy` | 1.2 |
+| 1.4 | DiGi.WebAPI | `IJobTokenValidator` (the twin of `IAccessTokenValidator`), plus `AccessTokenScope.NodeRegister` if the PAT fallback is kept | `type: feature`, `priority: medium`, `ai: standard` | 1.1 |
+| 1.5 | DiGi.GIS.WebAPI | Accept job tokens on the `gis.read` and `gis.write.solarradiation` routes through `IJobTokenValidator`. Every other route stays session-only | `type: feature`, `priority: medium`, `ai: heavy` | 1.4 |
+| 1.6 | DiGi.UI.Windows | `TrayApplicationContextOptions.SingleInstanceName` (named mutex + activation pipe with an explicit security descriptor) | `type: enhancement`, `priority: low`, `ai: standard` | — |
+| 1.7 | DiGi.Node.UI (new repository) | Stand up the repository (`Coding - Project Setup.md` §2), tray skeleton on `TrayApplicationContext`, pairing UI, heartbeat, settings, DPAPI credential | `type: feature`, `priority: medium`, `ai: heavy` | 1.3, 1.6 |
+| 1.8 | DiGi.Node.UI | `DiGi.Node.Worker`: AppContainer + Job Object launcher, package loader (`AssemblyLoadContext` from the file map), JSON-lines protocol, broker with the route allowlist, **canary package and facts** | `type: feature`, `priority: high`, `ai: ultra` | 1.7 |
+| 1.9 | DiGi.Node.UI | Velopack packaging, `Setup.exe`, update banner and flow, release-index signature check, Authenticode signing in the release script | `type: feature`, `priority: medium`, `ai: heavy` | 1.7 |
+| 1.10 | DiGi.User.WebAPI.UI | Relay routes `user/nodes...`, `digiUser.setupNodes`, `setupNodePairing`, `setupNodeJobs` | `type: feature`, `priority: medium`, `ai: standard` | 1.3 |
+| 1.11 | DiGi.GIS.WebAPI.UI | Machines card on Settings, pairing approval page, `/nodes` page markup and style. Browser check on desktop and phone | `type: feature`, `priority: medium`, `ai: standard` | 1.10 |
+| 1.12 | DiGi.Maintenance | `BuildAll.ps1` order (DiGi.Node after DiGi.Core and DiGi.WebAPI; DiGi.Node.UI after DiGi.UI.Windows); `CheckHostDependencies.ps1` entries for `DiGi.Node.UI` and the worker; `Deploy.ps1` for the extension, the signer and the releases folder; `PublishNodePackage.ps1` (build, closure check, sign, upload) | `type: maintenance`, `priority: medium`, `ai: standard` | 1.3, 1.9 |
+
+Gate to phase 2: **the sandbox canary passes on a clean Windows 11 and a clean Windows 10 machine**, and the
+security facts of [07 §9](07%20-%20Security.md#9-security-facts-and-checks-before-each-stage-gate) are green.
+
+## Phase 2 — Pilot (stage 1 with one script)
+| # | Repository | Scope | Labels | Blocked by |
+|---|---|---|---|---|
+| 2.1 | DiGi.GIS.WebAPI | R1: split `DiGi.GIS.WebAPI.Client` (no ASP.NET) | `type: refactor`, `priority: medium`, `ai: heavy` | — |
+| 2.2 | DiGi.GIS.PostgreSQL | R2 + R4: move `WebAPIBuildingSolarRadiationSolveTask` into a UI-free library on 2.1; optional token renewal | `type: refactor`, `priority: medium`, `ai: standard` | 2.1 |
+| 2.3 | DiGi.GIS.PostgreSQL.UI | Reference the moved class. No behaviour change | `type: refactor`, `priority: low`, `ai: light` | 2.2 |
+| 2.4 | DiGi.Node (or DiGi.Node.Packages) | `DiGi.Node.Packages.Solar`: the `SolveTask` adapter, parameter schema, facts against a fake broker | `type: feature`, `priority: medium`, `ai: standard` | 1.1, 2.2 |
+| 2.5 | DiGi.Node | P0 measurement report (data volumes, compression, server CPU), recorded in [11 §4](11%20-%20Pilot%20-%20Solar%20Radiation.md#4-data-volumes) | `type: performance`, `priority: high`, `ai: standard` | — (can start now) |
+| 2.6 | DiGi.Node | P3 end-to-end acceptance ([11 §6](11%20-%20Pilot%20-%20Solar%20Radiation.md#6-acceptance-criteria-pilot-done)) | `type: test`, `priority: medium`, `ai: heavy` | 1.8, 1.11, 2.4 |
+
+## Phase 3 — Stage 1 complete
+- Migrate further node-suitable tasks as system packages (verification, courtyard audit, heat demand once it has a Web
+  API variant; [02 §3](02%20-%20Current%20State.md#3-digigispostgresqlui-the-tray-being-replaced)). One issue per task in the repository that owns its engine, plus one
+  package issue.
+- Fan-out "split by county part" (P4).
+- A long-poll heartbeat if start latency matters (Q7).
+
+## Phase 4 — Stage 2: user scripts
+| Area | Work |
+|---|---|
+| DiGi.Scripting | Emit-to-bytes compilation, `MetadataReference`s from explicit paths, serializable `CompilationResult`, cancellation ([06 §9](06%20-%20Script%20Execution%20and%20Packages.md#9-changes-needed-in-digiscripting)) |
+| DiGi.Node.WebAPI | Compile endpoint (quota-limited), analyzer pass, the signer process, user packages, the release-key-signed server key list |
+| DiGi.Node.UI | First-run confirmation, per-hash approvals, `AutoApproveOwnScripts` |
+| Web | "My scripts" editor, validate and save, versions |
+| Security | Result-integrity decision (Q6) before any non-operator write capability; proof-of-possession credentials (Q4) |
+| Python | CPython embeddable as a library package (only if a concrete script needs it) |
+
+## Phase 5 — Stage 3: AI Assistant
+Server tools `list_node_packages`, `create_node_script`, `run_node_job` (with user confirmation) and `get_node_job` in
+the GIS harness host. A call-plan form first, scripts second. Apply `Coding - AI Assistant.md` §11 corrections first.
+Hostile-prompt browser checks.
+
+## Phase 6 — Server node (optional, Q11)
+DiGi.Node.UI on the database server under a service identity, paired to an operator account. Server-only packages
+(`trust 1`, `database.*` capabilities resolved by the broker to server-side connections) would replace
+DiGi.GIS.PostgreSQL.UI's server tasks, which completes "one source of control" (L1).
+
+## Timeline sketch (one developer with AI assistance)
+| Phase | Size |
+|---|---|
+| 1 Foundations | the largest: about 60 % of the stage-1 effort (protocol, queue, sandbox, installer) |
+| 2 Pilot | about 25 % |
+| 3 Stage 1 complete | about 15 %, then per migrated task |
+| 4–5 | each comparable to phase 1, dominated by security work |
+
+No calendar estimate is given: the sandbox (1.8) carries the most uncertainty and should be prototyped first. A
+**one-week spike** (AppContainer + Job Object + .NET 10 worker + canary on one machine) de-risks the whole design.
