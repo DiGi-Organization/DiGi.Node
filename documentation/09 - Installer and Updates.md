@@ -77,11 +77,11 @@ sequenceDiagram
   `Run` key, the Start-menu shortcut, and the cleanup of `data\` on uninstall (asking whether to keep the cache).
 
 ## 6. Installation experience
-1. The user downloads `DiGi.Node-win-Setup.exe` from a **Download** link on the Machines card ([10](10%20-%20Web%20UI.md)).
+1. The user downloads `DiGi.Node-win-Setup.exe` from a **Download** link in Settings → Nodes ([10 §2.1](10%20-%20Web%20UI.md#21-machines-brief-f2)).
 2. Setup installs per-user (and the .NET 10 Desktop Runtime if missing, which shows its own prompt), creates a
    Start-menu entry, launches the tray and opens the main window in the "Not paired" state.
 3. The user clicks **Connect**; the browser opens the approval page with the code pre-filled; the user confirms. The
-   machine appears on the Machines card as green.
+   machine appears in Settings → Nodes as green.
 
 That is three clicks after download, no keys to copy and no admin prompt (except the runtime prerequisite, if needed).
 

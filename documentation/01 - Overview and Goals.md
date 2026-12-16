@@ -23,7 +23,7 @@ them, controlled from one place: the account's web pages. The same work is visib
 | Id | Requirement | Source |
 |---|---|---|
 | F1 | A tray application registers the machine with the user's account | brief |
-| F2 | The Settings page (or a sub-page) lists the user's machines: name, tray version, status with a coloured dot (green available, red unavailable, …) and a delete icon | brief |
+| F2 | The Settings page lists the user's machines: name, tray version, status with a coloured dot (green available, red unavailable, …) and a delete icon. Settings is split into the tabs **Account**, **AI Integration** and **Nodes**; machines, runs and jobs live in **Nodes** | brief; tabs: owner decision Q1 |
 | F3 | The machine name defaults to the Windows machine name and can be overridden in the tray | brief |
 | F4 | A job is a C# or Python script (as text) plus JSON data, run through DiGi.Scripting | brief |
 | F5 | Progress and cancellation in both the tray and the web page | brief |
@@ -60,7 +60,7 @@ first, Python later.
 | Stage | User capability | What runs on the node | Gate before the next stage |
 |---|---|---|---|
 | 0 | — (this design) | — | Owner answers [13](13%20-%20Decisions%20and%20Open%20Questions.md) |
-| 1 | Pick a predefined script from the server list, fill its parameters, choose a machine, run, watch, cancel | **System packages**, built and signed by the release pipeline (pilot: solar radiation) | Sandbox proven by the canary facts ([07 §4](07%20-%20Security.md#4-the-sandbox)) |
+| 1 | In Settings → Nodes: pick a predefined script from the server list, fill its parameters, choose a machine, run, watch, cancel | **System packages**, built and signed by the release pipeline (pilot: solar radiation) | Sandbox proven by the canary facts ([07 §4](07%20-%20Security.md#4-the-sandbox)) |
 | 2 | Write a C# script in the browser, validate, save to "My scripts", run | **User packages**, compiled and signed by the server from the user's source, run only in the sandbox and only on the author's own machines | Per-user quotas, audit records and the first-run confirmation in place |
 | 3 | Ask the AI Assistant for a calculation. It writes a script, saves it to "My scripts" and runs it after the user approves | The same user packages, written by a model | The `Coding - AI Assistant.md` §6 corrections applied |
 

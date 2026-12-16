@@ -19,13 +19,14 @@ Each decision names the alternatives it beat. "Proposed" becomes "Accepted" when
 | D12 | Python via embeddable CPython from stage 2; no IronPython offered to nodes | IronPython in the worker | IronPython cannot run numpy or torch, the workloads that justify Python | Proposed |
 | D13 | The pilot uses the existing client engine `WebAPIBuildingSolarRadiationSolveTask` after the R1/R2 refactors | A new solar script written from scratch | Proven code; identical results to the server path; small adapter | Proposed (Q3) |
 | D14 | Reuse `TrayApplicationContext<TWindow>` from DiGi.UI.Windows | A new tray base | It already has the icon, dot indicator, hover text and window lifecycle; 18 KB, no DiGi dependency | Proposed |
+| D15 | Settings is split into tabs **Account**, **AI Integration**, **Nodes**, each its own route (`/settings/account`, `/settings/ai`, `/settings/nodes`). Machines, runs and jobs live in Nodes; access tokens move to AI Integration | A separate `/nodes` page; one long Settings page; client-side tabs | Owner decision. Page routes give deep links (tray pairing, job links), a working sign-in `returnUrl`, and polling only on the visible tab | **Accepted** (2026-12-16) |
 
 ## 2. Open questions for the owner
 **Blocking** questions must be answered before phase 1 starts. Each has a recommendation.
 
 | Id | Question | Options | Recommendation | Blocking |
 |---|---|---|---|---|
-| Q1 | Where do scripts and jobs live in the web UI? | (a) everything on Settings; (b) the machine list on Settings, Scripts and Jobs on a new `/nodes` ("Compute") page | **(b)**. Settings stays a settings page, and the job list can grow | yes |
+| Q1 | Where do scripts and jobs live in the web UI? | (a) everything on Settings; (b) the machine list on Settings, Scripts and Jobs on a new `/nodes` page | **Answered (2026-12-16):** Settings split into tabs Account, AI Integration and Nodes (D15, [10 §1](10%20-%20Web%20UI.md#1-settings-structure)) | ~~yes~~ answered |
 | Q2 | Compile user scripts on the server (D3), or on the node as the brief literally says? | (a) server compile → packages; (b) node compile inside the sandbox, with signed source | **(a)**. If (b), the worker gains about 10 MB of Roslyn and errors appear only at run time | yes (stage 2 design) |
 | Q3 | How do packages get the GIS client without ASP.NET? | (a) split `DiGi.GIS.WebAPI.Client` (R1) and move the solar client task (R2); (b) install the ASP.NET Core runtime on every node | **(a)**. It is the YOLO runner's lesson again; (b) only as a short-term pilot hack | yes |
 | Q4 | Node credential lifetime and hardening | (a) no clock expiry, server-enforced 30-day rotation, revoked after 90 days unused; (b) also proof of possession (a non-exportable CNG/TPM key signing every request) | **(a) in phase 1, (b) before stage 2** | no |
@@ -48,6 +49,8 @@ Each decision names the alternatives it beat. "Proposed" becomes "Accepted" when
 | Q21 | Who gets access in stage 1? | everyone signed in / an allowlist | **An allowlist** (`AllowedNodeUserIds`, empty = nobody, its own key), as `Coding - AI Assistant.md` §3.2 recommends for new capabilities. Widen after the pilot | yes |
 | Q22 | Where do system package projects live? | (a) `DiGi.Node.Packages` repository; (b) next to each engine (for example `DiGi.GIS.PostgreSQL/DiGi.Node.Packages.Solar`) | **(b)**. The adapter changes with its engine, and one repository per package is overkill. Build order already places the engine first | no |
 | Q23 | How many concurrent jobs per node? | 1 / configurable | **1** in stage 1. Solar already uses all cores through `Parallel.For` | no |
+| Q24 | Does `digi.digiproject.uk` (DiGi.WebAPI.UI) get the AI Integration and Nodes tabs too, or only Account? | Account only / all three | **Account only** until a non-GIS package exists; the tab routes 404 there by design | no |
+| Q25 | Assumed by D15: access tokens belong in **AI Integration**, and runs and jobs (not only machines) in **Nodes**. Correct? | confirm / adjust | Confirm | no |
 
 ## 3. Suggestions beyond the brief
 1. **Do P0 now.** The existing `UIWebAPIBuildingSolarRadiationSolveTask` already runs the solve on a client against the

@@ -20,7 +20,7 @@
 |---|---|
 | Icon | DiGi node icon. `SetIndicator(...)` dot: green = available, blue = busy (animated icons while a job runs, `SetAnimated(true)`), grey = paused, red = disconnected or sandbox failure, amber = update available |
 | Hover (`GetHoverText`) | `Studio workstation — Busy` / `Solar radiation 4,210 / 12,000 (35 %)` / `Update 0.1.4 available` |
-| Menu | Open · Pause / Resume · Cancel current job · *Update and restart* (shown only when an update is downloaded) · Open account page · Exit |
+| Menu | Open · Pause / Resume · Cancel current job · *Update and restart* (shown only when an update is downloaded) · Open in browser (`/settings/nodes`) · Exit |
 | Notifications | A balloon/toast on: paired, job finished or failed (if not started from this machine's window), update ready, machine removed |
 
 ## 3. Main window

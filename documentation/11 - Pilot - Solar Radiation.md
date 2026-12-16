@@ -91,12 +91,12 @@ average model, a 250 m tile and a 100 m maximum radius:
 | **P0 — measure today, no new code** | Run the existing client task `UIWebAPIBuildingSolarRadiationSolveTask` from a workstation against `api.digiproject.uk` for one mid-size county part. Record bytes in and out (a proxy log or `HttpClient` handler counters), wall time, workstation CPU, server CPU during the run, and whether responses are compressed | A table of real figures replacing the §4 estimate |
 | P1 — refactors | R1, R2, R4 (and R3 if cheap) | GIS tray unchanged in behaviour; facts green |
 | P2 — package | `DiGi.Node.Packages.Solar`, publish, closure check, sign, upload | The package passes the closure check, and the canary node runs it |
-| P3 — end to end | Run from `/nodes` on one machine, cancel mid-run, re-run with `skipExisting`, compare results with a server run on the same county | Results match within the solver's tolerance (bound a percentile, not the maximum). Cancellation ≤ 15 s. Progress visible in both UIs |
+| P3 — end to end | Run from Settings → Nodes on one machine, cancel mid-run, re-run with `skipExisting`, compare results with a server run on the same county | Results match within the solver's tolerance (bound a percentile, not the maximum). Cancellation ≤ 15 s. Progress visible in both UIs |
 | P4 — fan-out | "Split by county part" on the run form: one job per part, spread across available machines | Two machines finish one region in about half the time |
 
 ## 6. Acceptance criteria (pilot done)
-- A user installs DiGi Node from the Settings page, pairs it, and sees it green within 15 s.
-- They run "Solar radiation" for a county part on that machine from `/nodes`, see live progress in the browser and the
+- A user installs DiGi Node from Settings → Nodes, pairs it, and sees it green within 15 s.
+- They run "Solar radiation" for a county part on that machine from Settings → Nodes, see live progress in the browser and the
   tray, and cancel it from either side.
 - Results land in `building_solar_radiation` with `user_email` set to the owner and match a server run.
 - Deleting the machine stops a running job within 5 s and the machine disappears from the list.
