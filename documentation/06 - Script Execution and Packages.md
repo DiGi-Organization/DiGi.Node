@@ -34,6 +34,7 @@ package.zip
   "requirements": {
     "minimum": { "logicalProcessors": 2, "memoryMiB": 4096, "freeDiskGiB": 2 },
     "recommended": { "logicalProcessors": 16, "memoryMiB": 16384, "downKbps": 20000 } },
+  "resources": { "threads": { "min": 2, "preferred": 0 }, "processes": 1 },
   "limits": { "wallClockMinutes": 720, "memoryMiB": 16384 }
 }
 ```
@@ -58,7 +59,7 @@ package.zip
 ### 2.1 Requirements
 | Field (in `minimum` and `recommended`) | Compared with ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)) |
 |---|---|
-| `logicalProcessors` | `cpu.logicalProcessors` × the node's `MaxCpuPercent` (the cores a job may really use) |
+| `logicalProcessors` | `cpu.logicalProcessors` × the node's `MaxCpuPercent` (the budget in threads, §3.2). Whether the job can start **now** also depends on the threads other jobs have reserved |
 | `memoryMiB` | `memoryMiB` |
 | `freeDiskGiB` | `freeDiskGiB` |
 | `gpu` (`true`), `gpuMemoryMiB` | a GPU with `direct3D12` and `dedicatedMemoryMiB`. Needs the `gpu` capability too ([07 §3](07%20-%20Security.md#3-trust-levels-and-capabilities)) |
@@ -88,7 +89,7 @@ package.zip
 |---|---|
 | Start | The tray creates the process **suspended** inside a Job Object, applies limits, then resumes it, so no code runs outside the limits (Microsoft's recommended order, see Sources) |
 | Sandbox | AppContainer, one profile per job, with no Windows capabilities: no network, no access to user files or the registry outside its own folder ([07 §4](07%20-%20Security.md#4-the-sandbox)) |
-| Limits | Job Object: memory (job limit), CPU rate (`maxCpuPercent`), active processes = 1 (no child processes), kill-on-close, UI restrictions (no clipboard, no desktop switching) |
+| Limits | The job's own Job Object, nested in the node's budget Job Object (§3.2): memory = the job's reservation, core affinity = its granted threads, `BELOW_NORMAL` priority, active processes = `resources.processes` (default 1), kill-on-close, UI restrictions (no clipboard, no desktop switching). The CPU cap sits on the budget job |
 | Folder | `%LOCALAPPDATA%\DiGi.Node\jobs\<jobId>\`: a scratch folder, the only writable path, ACL-granted to the container SID and deleted after the job |
 | Loading | A custom `AssemblyLoadContext` resolves each assembly name to its file in the package cache, using the manifest's file map. Native libraries resolve through `LoadUnmanagedDll`. Nothing is copied |
 | Protocol | JSON lines on stdin/stdout, UTF-8 **without BOM**, `InvariantCulture`, `en-US` UI culture (`Coding - AI Assistant.md` §6.4). Stderr is for diagnostics only. The worker never initialises `DiGi.Serilog`: its file sink is not writable in the sandbox |
@@ -116,6 +117,79 @@ the token.
 
 **Cost:** two extra local hops (pipe in and out) per request. With batch requests of tens of KB to a few MB, the pipe
 adds well under 1 ms per MB and does not matter compared with the network.
+
+### 3.2 Machine budget and concurrent jobs
+**Owner decision (Q23, 2026-12-17):** a node runs **several jobs at once**, as many as its machine budget allows, and
+the machine must never lock up for lack of resources. Two layers do this: a **budget** that Windows enforces for all
+jobs together, and a **reservation** per job, made at the claim, that keeps the sum of jobs inside the budget. The
+measurements behind this design are in [18 §12](18%20-%20Workflows%20and%20Artifacts.md#12-sandbox-and-load-tests-2026-12-17).
+
+**1. The budget (tray settings, local authority, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)).** The server
+cannot raise it.
+
+| Setting | Default | Enforced by |
+|---|---|---|
+| `MaxCpuPercent` | 75 | A hard CPU rate cap on the **budget Job Object** that every job's Job Object is nested in. Measured exact: two jobs of 32 threads each used 51 % of the machine under a 50 % cap |
+| `MaxMemoryPercent` | 60 % of physical memory | `JOB_OBJECT_LIMIT_JOB_MEMORY` on the budget Job Object: a **backstop only** (see 3) |
+| `MinFreeMemoryGiB` | 4 | The pressure watch (5) |
+| `MaxDataDiskGiB` | 50 | Package and artifact caches and job folders; the tray's disk check |
+| `MaxConcurrentJobs` | `0` = automatic (as many as fit) | The claim; `1` restores the single-job behaviour |
+
+The budget in threads is `logicalProcessors × MaxCpuPercent / 100`, rounded down; in memory `physical × MaxMemoryPercent / 100`.
+
+**2. Reservations.** A package declares what one job takes:
+
+```json
+"resources": { "threads": { "min": 2, "preferred": 0 }, "processes": 1 },
+"limits": { "wallClockMinutes": 720, "memoryMiB": 16384 },
+"requirements": { "minimum": { "freeDiskGiB": 2 } }
+```
+- `threads.min` and `threads.preferred` (`0` = as many as are free): an elastic engine such as the solar `Parallel.For`
+  asks for `{ min: 2, preferred: 0 }`, a single-threaded tool run such as EnergyPlus for `{ min: 1, preferred: 1 }`.
+- The **memory reservation** is `limits.memoryMiB` and the **disk reservation** is `minimum.freeDiskGiB`.
+- `processes` is the Job Object's active-process limit (default 1; the EnergyPlus step declares 8, because one run
+  starts 6 processes).
+- The server keeps the reservations of every job a node holds (`Claimed`, `Running`, `CancelRequested`) and claims a
+  new job only if its reservation fits the node's budget minus those reservations, and `MaxConcurrentJobs` is not
+  reached ([05 §4](05%20-%20Database.md#4-claim-sql-shape)). It grants `threads` = the preferred count, capped by the free
+  threads, never below `min`, and returns the grant in the claim response. The server's sum is the authority, so a lost
+  response never double-books the machine.
+- A grant is fixed for the job's life in stage 1. Resizing a running job (giving an elastic job the cores another job
+  freed) is a later optimisation.
+
+**3. Each job's own Job Object**, nested inside the budget job (created suspended, assigned to the budget job, then to
+its own, then resumed):
+- `JOB_OBJECT_LIMIT_JOB_MEMORY` = the memory reservation. Measured: a job that exceeds its own limit fails alone, and the
+  other job runs on. The budget's memory limit alone would fail **whichever** job crosses it (measured too), which is
+  why reservations, not the budget limit, decide.
+- **Core affinity** = the granted threads, disjoint from other jobs' cores. Measured: each job then reports
+  `Environment.ProcessorCount` = its grant, so `Parallel.For` sizes itself correctly. A CPU rate cap alone does not:
+  under a 50 % cap .NET still reported all 32 processors. The worker also gets `DOTNET_PROCESSOR_COUNT` = the grant.
+  Affinity masks cover one processor group (64 logical processors); machines above that use CPU sets (spike item).
+- Priority class `BELOW_NORMAL`, `ActiveProcessLimit` = `resources.processes`, kill-on-close, the UI limits of
+  [07 §4.1](07%20-%20Security.md#41-layers).
+
+**4. Why the machine cannot lock up.** A fixed share of the CPU always stays free (the budget cap); memory is reserved
+before a claim and backed by a hard limit; disk is reserved per job and the scratch quota is checked; a runaway job fails
+alone; Exit or a crash kills every job at once (kill-on-close on the budget job).
+
+**5. Pressure from the user's own work.** The tray watches available physical memory (`GlobalMemoryStatusEx`, every
+5 s) and user input (`GetLastInputInfo`):
+- Available memory below `MinFreeMemoryGiB`: the node claims nothing (`state = Busy`, `busyReason = LowMemory`).
+- Below half of `MinFreeMemoryGiB` for 60 s: the tray interrupts the **most recently started** job (`abandon`), which
+  becomes `Interrupted` and resumes or runs again by the rules of
+  [16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again). Long-running jobs keep their progress.
+- `OnlyWhenIdle` and the user returns: the tray lowers the budget's CPU cap to 10 % while jobs keep running, and
+  restores it when idle again (Q16). Changing the cap of a running Job Object is a spike item.
+
+**6. What the budget does not cap:** memory bandwidth and cache contention between jobs, disk I/O (a Job Object I/O
+rate limit exists since Windows 10 and is untested here), the network (the tray runs at most two large downloads at a
+time on the data channel), and GPUs (one job per GPU, when GPU jobs exist, Q12).
+
+**7. Visibility.** The heartbeat reports the budget and the running jobs ([04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status));
+the Nodes tab shows a load line such as "3 jobs · 18 of 24 threads · 29 of 38 GB"
+([10 §2](10%20-%20Web%20UI.md#2-nodes-tab)), and the fit (D23) distinguishes "can run now" from "can run when the
+machine is free".
 
 ## 4. Scripts become packages
 The brief asks for scripts sent as strings, and asks to consider sending the DLLs with the script. Four ways to get from

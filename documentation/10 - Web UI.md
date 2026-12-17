@@ -66,8 +66,9 @@ id>')` stay as they are.
 │  Account │ AI Integration │ [Nodes]                                    │
 ├ Machines ─────────────────────────────────────── [Download DiGi Node] ┤
 │ Run DiGi calculations on your own computers.                           │
-│ ● Studio workstation (JAKUB-WS)   0.1.3   Available        2 s ago  🗑 │
+│ ● Studio workstation (JAKUB-WS)   0.1.3   Available · 2 jobs 2 s ago 🗑 │
 │   Ryzen 9 7950X · 16C/32T · 64 GB · RTX 5090 32 GB · 812 GB free  [▾] │
+│   Load: 2 jobs · 18 of 24 threads · 29 of 38 GB                       │
 │ ● Laptop (JAKUB-XPS)              0.1.3   Busy · Solar 35 % 4 s ago  🗑 │
 │   Core i7-1260P · 12C/16T · 16 GB · no GPU · 95 GB free · 🔋      [▾] │
 │ ● Office PC (DESK-02)             0.1.1   Unavailable      3 d ago  🗑 │
@@ -119,6 +120,10 @@ id>')` stay as they are.
   shared jobs in the tray shows "Waiting for the owner to allow shared jobs" ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)).
 - Status texts include the two connection states of [16 §9](16%20-%20Interruptions%20and%20Slow%20Networks.md#9-node-status-with-an-unreliable-connection):
   "Busy · connection delayed" and "Unavailable · job waiting (8 min)".
+- A machine running jobs with room left stays **Available** with its job count ("Available · 2 jobs"); **Busy** means
+  it takes nothing more right now: "Busy · full" (its budget is reserved), "Busy · low memory", or "Busy · another
+  Windows user". The **load line** shows the reserved part of the machine budget, from the server's record of the
+  reservations ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). A member of a shared machine sees the load line without whose jobs they are.
 
 #### 2.1.1 Machine details panel
 ```

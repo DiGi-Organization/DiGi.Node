@@ -97,9 +97,10 @@ Request:
 ```json
 { "appVersion": "0.1.3", "workerVersion": "0.1.3", "runtimeVersion": "10.0.1",
   "machineName": "JAKUB-WS", "displayName": "Studio workstation",
-  "state": 1, "busyReason": 0, "jobId": null, "claimId": null,
+  "state": 1, "busyReason": 0, "jobs": [ { "jobId": "5b0c…", "claimId": "e91d…" } ],
+  "budget": { "threads": 24, "memoryMiB": 39321, "diskGiB": 50, "maxConcurrentJobs": 0 }, "availableMemoryMiB": 30210,
   "specificationHash": "6c1f…", "specification": null, "onBattery": false, "downKbps": 48000, "rttMs": 31,
-  "settings": { "maxCpuPercent": 75, "onlyWhenIdle": false, "acceptSharedJobs": false, "ownerJobsFirst": true } }
+  "settings": { "maxCpuPercent": 75, "maxMemoryPercent": 60, "onlyWhenIdle": false, "acceptSharedJobs": false, "ownerJobsFirst": true } }
 ```
 Response:
 ```json
@@ -109,8 +110,13 @@ Response:
 ```
 
 - `state` is the node's own view, `NodeState`: `Undefined = 0` (never sent), `Idle = 1`, `Busy = 2`, `Paused = 3` (the
-  user paused it in the tray), `Updating = 4`. `busyReason` says why it is busy: `Job = 1`, or `OtherWindowsUser = 2`
-  when another Windows profile on the same PC runs a job ([15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)).
+  user paused it in the tray), `Updating = 4`. `Busy` means the node claims nothing more right now; `busyReason` says
+  why: `BudgetFull = 1` (its reservations or `maxConcurrentJobs` leave no room for any job), `OtherWindowsUser = 2`
+  when another Windows profile on the same PC runs jobs ([15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)),
+  `LowMemory = 3` (available memory below `MinFreeMemoryGiB`). A node running jobs with room left stays `Idle` and keeps claiming.
+- `jobs` lists every job the node holds; `budget` is its machine budget from the tray settings and `availableMemoryMiB`
+  the measured free physical memory ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). The server stores both and subtracts its own record of the
+  reservations, never the node's, when it claims.
 - `acceptSharedJobs` and `ownerJobsFirst` are the tray's local settings. The server uses them in the claim and shows
   the first to members; it never changes them ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)).
 - `eventSerial`: when it is higher than the tray's, the tray fetches `GET node/events?after=`, the events about this
@@ -194,7 +200,7 @@ then compares only scores of the same version (Q33).
 ## 4. Jobs (node-facing)
 | Route | Purpose | Notes |
 |---|---|---|
-| `POST node/jobs/claim` | Claim the next job for this node | Returns 204 when there is none. One job per node at a time (`maxConcurrentJobs = 1` in stage 1) |
+| `POST node/jobs/claim` | Claim the next job for this node | Returns 204 when there is none or none fits the node's free budget. Several jobs per node, as the budget allows ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)); the tray claims again while it has room |
 | `POST node/jobs/{id}/start` | Worker started (after the package was verified) | `claimed → running` |
 | `POST node/jobs/{id}/progress` | `{ claimId, seq, current, total, message, logLines[], checkpointJson?, checkpointSeq? }` | At most 1 per 2 s, and `logLines` ≤ 20 lines × 500 characters. **Response `{ cancel: bool, reason, leaseSeconds, jobToken? }`.** Renews the lease. The tray also sends one every 20 s with no new data, as the renewal. An older `seq` or `checkpointSeq` is ignored ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
 | `POST node/jobs/{id}/complete` | `{ claimId, resultJson, activity }` | ≤ 1 MiB (413 above). Larger outputs go to the job's own data routes (the pilot writes through the GIS API). Accepted from **any** claim of the job while it is not terminal; a repeat answers 200 ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
@@ -202,7 +208,7 @@ then compares only scores of the same version (Q33).
 | `POST node/jobs/{id}/canceled` | `{ claimId, activity }`: acknowledge a cancellation. `activity` (also on `complete` and `fail`) is the broker's summary of what the job read and wrote, per route group, with counts, bytes and refusals ([17 §4.2](17%20-%20User%20Information%20and%20Notifications.md#42-what-this-job-did-job-details)) | `CancelRequested → Canceled` |
 | `POST node/jobs/{id}/abandon` | `{ claimId, reason, workerAlive }` | The node hands the job back (shutdown, sleep, exit, update): `→ Interrupted` at once, so nobody waits for the lease ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
 | `POST node/jobs/{id}/resume` | `{ claimId, workerAlive }` | Only the node that held the job, within the resume window. Answers a new lease and job token; with `workerAlive: false` also a new `claimId` and the checkpoint, and counts an attempt. 409 when the job went elsewhere, was cancelled, or the window passed ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
-| `GET node/events?after=` | Events about this machine only, as the tray may show them: no other machine's events, no job input or result ([17 §7.3](17%20-%20User%20Information%20and%20Notifications.md#73-delivery)) |
+| `GET node/events?after=` | Events about this machine, as the tray may show them | No other machine's events, no job input or result ([17 §7.3](17%20-%20User%20Information%20and%20Notifications.md#73-delivery)) |
 | `GET node/access` | The node's members (masked e-mails) and grant options | For the tray's window and its consent prompt ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)) |
 | `GET node/packages/{sha256}` | Download a package ZIP | Only packages referenced by a job this node holds a lease on (404 otherwise). Immutable: `Cache-Control: immutable`, `ETag` = the hash, `Accept-Ranges: bytes`, so an interrupted download continues ([16 §8.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#84-packages-on-a-slow-link)) |
 | `GET node/packages/{sha256}/manifest` | Signed manifest | Verified before the ZIP is used ([06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package)) |
@@ -217,7 +223,8 @@ then compares only scores of the same version (Q33).
   "capabilities": ["gis.read", "gis.write.solarradiation"],
   "jobToken": "digi_job_…", "jobTokenExpiresAt": "2026-12-16T14:05:00Z",
   "execution": { "idempotent": true, "maxAttempts": 5, "checkpoints": false },
-  "limits": { "wallClockMinutes": 720, "memoryMiB": 16384, "maxCpuPercent": 75 } }
+  "limits": { "wallClockMinutes": 720, "memoryMiB": 16384, "maxCpuPercent": 75 },
+  "reservation": { "threads": 16, "memoryMiB": 16384, "diskGiB": 2, "processes": 1 } }
 ```
 
 ### 4.2 The job token

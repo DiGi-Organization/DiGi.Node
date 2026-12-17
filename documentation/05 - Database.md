@@ -204,6 +204,10 @@ next AS (
       AND (NOT p.requires_gpu OR @gpu_memory_mib >= COALESCE(p.min_gpu_memory_mib, 0))
       AND (p.min_benchmark_multi_thread IS NULL OR p.min_benchmark_multi_thread <= @benchmark_multi_thread)
       AND (p.allow_on_battery OR NOT @on_battery)
+      AND COALESCE(p.min_threads, 1) <= @free_threads
+      AND COALESCE(p.memory_limit_mib, 0) <= @free_memory_mib
+      AND COALESCE(p.min_free_disk_gib, 0) <= @free_disk_budget_gib
+      AND (@max_concurrent_jobs = 0 OR @held_jobs < @max_concurrent_jobs)
     ORDER BY (a.role = 1 AND @owner_jobs_first) DESC, a.last_served_at ASC NULLS FIRST,
              j.claimed_at ASC NULLS FIRST, j.created_at ASC
     LIMIT 1
@@ -230,6 +234,13 @@ RETURNING c.*;
   comparison `NULL`, which filters the job out: **an unknown value never passes a minimum**. `@on_battery` is passed as
   `COALESCE(on_battery, false)`, because a desktop reports no battery. The same rules live in `Query.NodeFitResult`
   for the web's fit routes; a fact runs one table of cases through both ([06 §2.1](06%20-%20Script%20Execution%20and%20Packages.md#21-requirements)).
+- The **free budget** ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)) is the node's reported `budget` minus the sums of `reserved_threads`,
+  `reserved_memory_mib` and `reserved_disk_gib` over the jobs it holds (`Claimed`, `Running`, `CancelRequested`), read in
+  the same transaction with the node row locked (`FOR UPDATE` on `node.node`), so two concurrent claims of one node
+  cannot both take the last threads. `@held_jobs` is the count of those jobs. The claim then writes the grant:
+  `reserved_threads` = `LEAST(@free_threads, COALESCE(NULLIF(p.preferred_threads, 0), @free_threads))`, never below
+  `min_threads`, plus the memory and disk reservations. The package row carries `min_threads`, `preferred_threads`,
+  `memory_limit_mib` and `processes` from the manifest's `resources` and `limits`.
 - `@accept_shared_jobs` and `@owner_jobs_first` come from the node's last heartbeat (its local settings, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)).
 - A job that came back to `Queued` after an interruption has a `claimed_at`, so it sorts after never-claimed jobs of
   the same account (the queue guideline's fairness rule, §3 there).

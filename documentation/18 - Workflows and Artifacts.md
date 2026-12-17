@@ -74,6 +74,7 @@ There is no `HttpClient` on `INodeStepContext`: a step has no network at all, no
                "weather": { "types": ["DiGi.EPW.Classes.EPWFile"], "count": "one" } },
   "outputs": { "result": { "types": ["DiGi.EnergyPlus.Classes.EnergyPlusResult"], "count": "one" } },
   "tools": ["energyplus@26.2"],
+  "resources": { "threads": { "min": 1, "preferred": 1 }, "processes": 8 },
   "execution": { "idempotent": true, "deterministic": true, "maxAttempts": 5, "checkpoints": false },
   "requirements": { "minimum": { "logicalProcessors": 1, "memoryMiB": 2048, "freeDiskGiB": 1 } },
   "limits": { "wallClockMinutes": 60, "memoryMiB": 4096 }
@@ -198,7 +199,8 @@ the Nodes tab; users choose one and fill in its parameters. User-composed workfl
   apply unchanged ([04](04%20-%20Node%20Protocol.md), [16](16%20-%20Interruptions%20and%20Slow%20Networks.md)). Its
   `inputJson` carries the artifact hashes and the parameters; completion carries the output hashes.
 - Each mapped job picks its own machine by the usual target rule and fit ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)),
-  so 50 variants spread over every machine the user can use.
+  so 50 variants spread over every machine the user can use. A machine runs as many of them at once as its budget
+  fits ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)): single-threaded EnergyPlus runs reserve one thread each, so a 24-thread budget takes up to 24.
 
 ### 5.4 Memoisation
 For a step whose manifest says `deterministic: true`, the server computes
@@ -228,7 +230,7 @@ A tool package is a signed set of native files that steps declare by name and ve
 | On the node | Files come from the content-addressed cache and are **materialised once** into `%LOCALAPPDATA%\DiGi.Node\tools\<packageHash>\` with the original layout (native programs look for their DLLs next to the executable) |
 | Access | The tools folder grants read and execute to the node's package-cache capability SID, which every job profile carries (phase-1 issue 1.8); that capability is the profile's **only** one. Tools are public, release-signed binaries, so another job reading them leaks nothing; what matters is that the folder is never writable from a job |
 | In the step | `context.ToolDirectory("energyplus")` returns the folder; the step passes the executable path to the engine (`Modify.RunAsync(…, path_Executable, …)`), so no `*.conf` is read on a node |
-| Child processes | Allowed inside the job's Job Object (EnergyPlus starts 6 processes for one run); `ActiveProcessLimit` comes from the manifest's limits, default 8 |
+| Child processes | Allowed inside the job's Job Object (EnergyPlus starts 6 processes for one run); `ActiveProcessLimit` comes from the manifest's `resources.processes` (default 1; the EnergyPlus step declares 8) |
 | Licence | Only tools whose licence allows redistribution become tool packages. EnergyPlus: a BSD-style licence that permits redistribution in binary form, with the licence text shipped alongside and a naming clause (an unchanged copy must be called "EnergyPlus version X", and the name may not be used for promotion). The tool package ships `LICENSE.txt` and is shown as "EnergyPlus version 26.2". A tool installed by the user cannot be sandboxed without administrator rights (ACLs on `Program Files`), so it is out of scope |
 | Code inside tool input | A tool that interprets code-bearing input must have that input checked by the step. EnergyPlus ships `python312.dll` and runs `PythonPlugin:*` objects from an IDF: the EnergyPlus step writes the IDF from DiGi objects and refuses any IDF object type outside its allowlist (T30) |
 | Size | `energyplus@26.2`: the top-level files plus `PostProcess`, 106 MB raw (of a 922 MB install); downloaded once per machine and version |
@@ -337,10 +339,12 @@ A reference's `expires_at` is set when its workflow reaches a terminal state; th
    list drives the next map) or a controller server step: stage 2 at the earliest.
 8. **Per-job overhead** (claim, downloads, worker start, upload) is seconds. Map items must be batched for short work.
 9. **New data sources need a server release** (server steps are not packages).
-10. **More to build than the stage-0 pilot design:** the artifact store, the scheduler and the workflow views. The
+10. **Concurrent jobs share what the budget does not cap:** memory bandwidth, caches, disk I/O and the network
+    ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs) item 6). Many parallel map jobs on one machine run slower each than one job alone.
+11. **More to build than the stage-0 pilot design:** the artifact store, the scheduler and the workflow views. The
     phasing in §13 keeps the pilot's scope to system workflows.
 
-## 12. Sandbox test (2026-12-17)
+## 12. Sandbox and load tests (2026-12-17)
 A throwaway harness launched processes the way the worker will: a fresh AppContainer profile per run with **no
 capabilities**, read and execute on the tool folder, modify on the job folder only, a Job Object with kill-on-close,
 a 4 GB memory cap and at most 8 processes, `TEMP` inside the job folder. EnergyPlus 26.2 as a tool folder (106 MB).
@@ -365,6 +369,23 @@ A .NET 10 process launched the same way:
 Conclusions: an AppContainer with no capabilities runs EnergyPlus with the same results and no measurable cost, and
 blocks files and network. Under LPAC one load-time dependency of `energyplus.exe` is denied; which one is a phase-1
 spike item (Process Monitor), and LPAC becomes a per-tool option rather than the default (Q12).
+
+**Load control with several jobs** (Q23, the design in [06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). Each test job ran in its own Job Object,
+nested in a parent budget Job Object, on a 32-thread machine; no AppContainer (nesting does not depend on it):
+
+| # | Setup | Result |
+|---|---|---|
+| A | No budget, 2 jobs × 32 threads, normal priority | 97 % of the machine used |
+| B | Budget CPU hard cap 50 %, below-normal priority | **51 %** in total, split 8.3 / 8.2 threads |
+| C | Budget CPU hard cap 50 %, idle priority | 51 %, split 8.5 / 7.9 |
+| D | Budget memory 3,000 MiB; jobs ask 1,500 and 2,000 MiB (each under its own 2,500 MiB limit) | The budget held; the job that crossed it (out of memory at 1,442 MiB) failed, not one a policy chose |
+| E | Job memory limit 1,000 MiB; one job asks 1,500, the other 500 | Only the greedy job failed; the other was unaffected |
+| F | Core affinity: job 1 cores 0–7, job 2 cores 8–15, 16 threads each | Each job used 7.8–7.9 threads and reported `Environment.ProcessorCount` = 8 |
+
+Conclusions: a CPU hard cap on the budget job is exact across jobs; the budget's memory limit is only a backstop, so
+per-job reservations decide; under a CPU cap alone .NET still reported all 32 processors (B), so jobs get core affinity
+and `DOTNET_PROCESSOR_COUNT`. Not measured: the effect on the user's own applications (a single-threaded probe did not
+slow down even at 97 % on 32 threads; a smaller machine is needed), changing a running job's cap, and I/O rate limits.
 
 ## 13. Phasing
 | Phase | Scope |

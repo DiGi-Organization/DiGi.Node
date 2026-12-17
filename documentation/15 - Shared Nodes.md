@@ -8,7 +8,7 @@ the tables in [05](05%20-%20Database.md), the threats in [07](07%20-%20Security.
 | Case | Example | Design |
 |---|---|---|
 | **A. One node, several DiGi accounts** | A studio workstation paired by its owner; three colleagues run their own calculations on it | **Access grants** (this document, §2–§9). The node keeps one owner; other accounts become members |
-| **B. One PC, several Windows accounts** | A shared office PC; two people each sign in to Windows with their own account | Each Windows profile installs its own tray and pairs its own node (per-user install, [09](09%20-%20Installer%20and%20Updates.md)). The only new rule is one running job per PC across profiles (§10) |
+| **B. One PC, several Windows accounts** | A shared office PC; two people each sign in to Windows with their own account | Each Windows profile installs its own tray and pairs its own node (per-user install, [09](09%20-%20Installer%20and%20Updates.md)). The only new rule is that one profile runs jobs at a time per PC (§10) |
 
 Case A is the request. Case B already works, apart from CPU contention.
 
@@ -91,7 +91,7 @@ With it, sharing needs the person who controls the machine.
   and the trust-level limit.
 
 ## 5. Scheduling
-One job at a time per node stays the rule (Q23). The claim picks the next job in this order:
+A node runs as many jobs as its machine budget fits ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs), Q23). Each claim picks, among the jobs that fit the free budget, the next one in this order:
 1. The owner's jobs first, if the tray setting `OwnerJobsFirst` is on (default on).
 2. Then the account **served least recently on this node** (`node.node_access.last_served_at`, set at every claim),
    so one member's queue of 20 jobs cannot starve the others.
@@ -162,12 +162,13 @@ signed package in the sandbox, and a member's user package needs the owner's app
 
 ## 10. Case B: several Windows accounts on one PC
 Each Windows profile runs its own tray, owns its own node and sees nothing of the other. Two nodes on one PC would each
-use up to `MaxCpuPercent` of the same cores. Rule: **one running job per PC**.
-- Before a claim, the tray takes a machine-wide named mutex `Global\DiGi.Node.Run`, created with an explicit security
+use up to its own budget of the same cores and memory. Rule: **one Windows profile runs jobs at a time per PC**; that
+profile may run several jobs within its budget.
+- Before its first claim, the tray takes a machine-wide named mutex `Global\DiGi.Node.Run`, created with an explicit security
   descriptor that grants `SYNCHRONIZE | MUTEX_MODIFY_STATE` to Authenticated Users. Creating a named mutex in `Global\`
   needs no administrator rights (only file mappings and symbolic links there need `SeCreateGlobalPrivilege`).
-- A mutex belongs to the thread that took it, so one dedicated tray thread takes it before the claim and releases it
-  when the job ends. If the process dies (crash, kill), Windows marks the mutex **abandoned** and the next waiter gets
+- A mutex belongs to the thread that took it, so one dedicated tray thread takes it before the first claim and releases
+  it when the profile's last job ends. If the process dies (crash, kill), Windows marks the mutex **abandoned** and the next waiter gets
   it (`AbandonedMutexException` in .NET, treated as acquired). A semaphore would be wrong here: its count is not given
   back when the holder dies, so a crashed tray would block the other profile until every handle closed.
 - If it cannot take it, the tray claims nothing and reports `state = Busy` with `busyReason = OtherWindowsUser`. Its

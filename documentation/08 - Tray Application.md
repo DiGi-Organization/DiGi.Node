@@ -81,13 +81,17 @@ of the machine, but never a member's job input, result or log ([15 §7](15%20-%2
 |---|---|---|
 | `DisplayName` | `null` | §4 |
 | `StartWithWindows` | `true` | `HKCU\...\Run` entry (no admin). Velopack hooks keep it pointing at the current version |
-| `MaxCpuPercent` | 75 | Job Object CPU rate cap; also sent to the server |
-| `OnlyWhenIdle` | `false` | Claim only after 5 minutes without input (`GetLastInputInfo`). A running job is paused or cancelled when the user returns (Q16) |
+| `MaxCpuPercent` | 75 | CPU hard cap on the budget Job Object, for all jobs together; the budget in threads ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). Sent to the server |
+| `MaxMemoryPercent` | 60 | The budget in memory; a hard backstop limit on the budget Job Object. Sent to the server |
+| `MinFreeMemoryGiB` | 4 | Below it the node claims nothing; below half of it for 60 s the newest job is interrupted |
+| `MaxDataDiskGiB` | 50 | Caches and job folders together |
+| `MaxConcurrentJobs` | `0` (automatic) | At most this many jobs at once; `0` = as many as the budget fits, `1` = one at a time. Sent to the server |
+| `OnlyWhenIdle` | `false` | Claim only after 5 minutes without input (`GetLastInputInfo`). When the user returns, running jobs continue under a 10 % CPU cap until idle again (Q16) |
 | `Paused` | `false` | No claims. A running job finishes unless it is cancelled |
 | `AutoApproveOwnScripts` | `false` | Skips the first-run confirmation for **user** packages written by the owner. Never for packages written by the assistant, never for a member's packages ([07](07%20-%20Security.md) T2, T14, T25) |
 | `AcceptSharedJobs` | `false` | Claim jobs of members, not only the owner's. The local consent that a web grant alone cannot give ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Sent in the heartbeat |
 | `OwnerJobsFirst` | `true` | The owner's queued jobs are claimed before members' ([15 §5](15%20-%20Shared%20Nodes.md#5-scheduling)). Sent in the heartbeat |
-| `ShareMachineWithOtherWindowsUsers` | `true` | At most one running job on this PC across Windows profiles (`Global\DiGi.Node.Run` mutex, [15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)) |
+| `ShareMachineWithOtherWindowsUsers` | `true` | At most one Windows profile on this PC runs jobs at a time, so two budgets never add up (`Global\DiGi.Node.Run` mutex, [15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)) |
 | `KeepAwakeWhileRunning` | `true` | `SetThreadExecutionState` stops idle sleep while a job runs ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
 | `UpdateChannel` | `stable` | `stable` / `beta` ([09](09%20-%20Installer%20and%20Updates.md)) |
 
