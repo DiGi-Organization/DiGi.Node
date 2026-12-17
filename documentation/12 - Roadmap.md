@@ -83,10 +83,10 @@ the assistant pick a machine from specifications and server-side fit ([10 §4.1]
 they can start once phase 2 is done. **Then** `create_node_script`. A call-plan form first, scripts second. Apply `Coding - AI Assistant.md` §11 corrections first.
 Hostile-prompt browser checks.
 
-## Phase 6 — Server node (optional, Q11)
-DiGi.Node.UI on the database server under a service identity, paired to an operator account. Server-only packages
-(`trust 1`, `database.*` capabilities resolved by the broker to server-side connections) would replace
-DiGi.GIS.PostgreSQL.UI's server tasks, which completes "one source of control" (L1).
+## No phase 6: the database server does not become a node (Q11, D41)
+The owner decided against a server node. DiGi.GIS.PostgreSQL.UI keeps its server tasks (DDL, bulk SQL, imports,
+statistics, users) and its `Server` mode. DiGi.Node solves L1 for user machines and for the workflow server steps
+inside `DiGi.Node.WebAPI`; the GIS tray's server tasks stay outside that control plane.
 
 ## Timeline sketch (one developer with AI assistance)
 | Phase | Size |

@@ -102,7 +102,7 @@ The node's next request gets 401, and so does its next session request. The tray
 node key and shows "This machine was removed from your account".
 
 ### 2.4 Fallback: a personal access token
-For headless or scripted installs (a server node, CI), the tray also accepts a PAT with a new scope
+For headless or scripted installs (CI, a machine nobody signs in to interactively), the tray also accepts a PAT with a new scope
 `AccessTokenScope.NodeRegister = "node.register"`. It is used **once**, to call
 `POST node/nodes/register {publicKey, keyKind, …}`, which registers the node key exactly as pairing does and returns
 the `nodeId`. The PAT is never stored by the tray. This keeps the rule that a PAT opens only routes that opt in for its

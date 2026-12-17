@@ -119,6 +119,7 @@ sequenceDiagram
 
 ## 5. What stays on the server
 DDL, bulk SQL and imports that need database credentials (the `UIPostgreSQL*` server tasks) remain in
-DiGi.GIS.PostgreSQL.UI until a server-side node exists. A **server node**, meaning DiGi.Node.UI installed on the database
-server under a service account and paired to an operator account, is the natural end state. It gives one control plane
-for server and user machines, and the same protocol ([13](13%20-%20Decisions%20and%20Open%20Questions.md), Q11).
+DiGi.GIS.PostgreSQL.UI. **The database server does not become a node** (Q11, D41): a server node would need a Windows
+service (T16 rules one out for the tray) and database access outside the sandbox (D32, [07 §4.4](07%20-%20Security.md#44-outside-the-sandbox-a-recorded-future-option-not-implemented)),
+and the owner chose not to add one. One control plane (L1) therefore covers user machines and the workflow server
+steps; the GIS tray's server tasks keep their own UI and logs.

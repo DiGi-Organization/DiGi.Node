@@ -64,7 +64,9 @@ by invitation ([15](15%20-%20Shared%20Nodes.md)); each job runs as the account t
 - Co-owners and ownership transfer of a node (Q27).
 - Linux or macOS nodes.
 - Nodes that hold server roles (PostgreSQL credentials).
-- Replacing the server-side tasks that must stay next to the database (DDL, imports, bulk refreshes).
+- Replacing the server-side tasks that must stay next to the database (DDL, imports, bulk refreshes): they stay in
+  DiGi.GIS.PostgreSQL.UI, and the database server does not become a node (Q11, D41). L1 is solved for user machines
+  and workflow server steps only.
 
 ## 5. Stages
 | Stage | User capability | What runs on the node | Gate before the next stage |

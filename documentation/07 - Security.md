@@ -240,7 +240,7 @@ the service-wide flag until they check the same writer list ([12](12%20-%20Roadm
 | **Windows Sandbox / Hyper-V / containers** | Strongest isolation (a VM) | Needs Windows Pro or Enterprise, admin to enable, and gigabytes, with slow starts. Fails N4 |
 | **A separate local Windows account for the worker** | A classic boundary | Needs admin to create the account and a stored password. AppContainer gives the same file isolation without admin |
 | **.NET Code Access Security / AppDomains** | — | Gone in .NET Core and later. Not an option |
-| **Run user code only on server-side nodes** | No risk to users' machines | Defeats the goal (shift compute to user machines). Fine for server tasks (Q11) |
+| **Run user code only on server-side nodes** | No risk to users' machines | Defeats the goal (shift compute to user machines). A server node was also declined for server tasks (Q11, D41) |
 
 ## 9. Security facts and checks (before each stage gate)
 - Canary facts (§4.3) in `DiGi.Test/DiGi.Node.UI.xUnit`, on a real Windows host (STA-free, `[MediumFact]`).

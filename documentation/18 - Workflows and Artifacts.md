@@ -257,8 +257,7 @@ release, not packages, because that is where validation and permissions belong.
   permission checks, and its parameters are bounded (for example at most 50 county parts per workflow, as in
   [11 §2](11%20-%20Pilot%20-%20Solar%20Radiation.md#2-package-design)).
 - Server steps run on a bounded background queue in the extension: one running step per account, at most 20 waiting per
-  account (more is refused with 429), their own timeouts. When the database server becomes a node (Q11, phase 6) they can
-  move there unchanged.
+  account (more is refused with 429), their own timeouts. They stay in the extension: the database server does not become a node (Q11, D41).
 
 ## 8. Example: EnergyPlus variants
 The `simulate` step, sketched (the real signatures of `ToEnergyPlus_String` take more inputs: climate, typology, the
