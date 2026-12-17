@@ -43,12 +43,14 @@ The browser may belong to the node's owner or to a member the owner invited; in 
 that created it ([15](15%20-%20Shared%20Nodes.md)).
 
 ## 2. Repositories and projects
-Both new repositories are public under `DiGi-Organization`, GPL-3.0, like their siblings (Q19, D35).
+The new repositories (DiGi.Node, DiGi.Node.UI and one per step package) are public under `DiGi-Organization`, GPL-3.0, like
+their siblings (Q19, D35, D49).
 
 | Repository | Project | Kind / target | Responsibility |
 |---|---|---|---|
 | **DiGi.Node** | `DiGi.Node` | library, `netstandard2.0` | Anemic contracts (`Classes/`), `Enums/` (`NodeStatus`, `NodeState`, `NodeJobStatus`, `NodeJobReason`, `NodeJobTarget`, `NodeAccessRole`, `PackageTrust`, `ScriptLanguage`; each starts with `Undefined`), and static `Query`/`Create`/`Modify`/`Convert`: status derivation (`Query.NodeStatus`, `Query.NodeJobStatus`), manifest validation, hash helpers |
 | | `DiGi.Node.Runtime` | library, `netstandard2.0`, **BCL only** | `INodeJobContext` and `INodeTask`, the stable API that packages compile against. Versioned by interface, never broken ([06 §5](06%20-%20Script%20Execution%20and%20Packages.md#5-versions-and-library-reuse)) |
+| | `DiGi.Node.Runtime.Testing` | library, `net10.0` | Test helpers for package repositories: a fake `INodeStepContext` and artifact fixtures (D49) |
 | | `DiGi.Node.PostgreSQL` | library, `net10.0` | `Create/TableAsync_*`, the converter, the claim/acknowledge queue with access rows, the lease and resume-window sweep ([05](05%20-%20Database.md)) |
 | | `DiGi.Node.WebAPI` | library, `net10.0`, Web API extension | Controllers `node/...` (node-facing) and `node/user/...` (user-facing, session only); the package store; server-side compilation of user scripts (stage 2) |
 | **DiGi.Node.UI** (later) | `DiGi.Node.UI` | `WinExe`, `net10.0-windows` | The tray: pairing, heartbeat, broker, package cache, worker supervisor, update UI. Built on `DiGi.UI.Windows.TrayApplicationContext<TWindow>` |
@@ -58,7 +60,7 @@ Both new repositories are public under `DiGi-Organization`, GPL-3.0, like their 
 | **DiGi.GIS.WebAPI.UI** | existing | — | Settings split into three tab views (`SettingsAccount`, `SettingsAI`, `SettingsNodes`) plus the tab bar partial |
 | **DiGi.WebAPI** | existing | — | New `AccessTokenScope` constants only if the PAT fallback is kept ([04 §2.4](04%20-%20Node%20Protocol.md#24-fallback-a-personal-access-token)) |
 | **DiGi.GIS.PostgreSQL** | existing | — | The pilot step's engine: the solar compute of `WebAPIBuildingSolarRadiationSolveTask`, separated from its HTTP calls (R2, [18 §9](18%20-%20Workflows%20and%20Artifacts.md#9-example-the-solar-pilot-as-a-workflow)) |
-| *next to each engine* (Q22) | `DiGi.Node.Packages.<Name>`, one project per system package | `net10.0` class libraries | System packages ("predefined scripts"): thin `INodeTask` adapters over existing engines, published per package ([06 §4](06%20-%20Script%20Execution%20and%20Packages.md#4-scripts-become-packages)). Pilot: `DiGi.GIS.PostgreSQL/DiGi.Node.Packages.Solar` |
+| **DiGi.Node.Packages.\<Name\>** (new, one per step package, D49) | `DiGi.Node.Packages.<Name>`; its tool-package recipes | `net10.0` class library | A system package ("predefined script"): a thin `INodeStep` adapter over an engine library ([06 §7](06%20-%20Script%20Execution%20and%20Packages.md#7-building-system-packages-and-the-hintpath-trap)). The version branch is the package version. References `DiGi.Node.Runtime` and its engine; nothing references it; built after both. Pilot: `DiGi.Node.Packages.Solar` |
 
 **Why `DiGi.Node.Runtime` is separate from `DiGi.Node`:** the worker and every package load it. If it carried the
 contracts and their `DiGi.Core` dependency, every package would be pinned to the node's `DiGi.Core`, which is exactly

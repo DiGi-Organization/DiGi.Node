@@ -319,8 +319,10 @@ Two consequences:
 DiGi projects reference each other through `HintPath`, which **drops transitive NuGet packages**
 (`Coding - Host Dependencies.md`). A package assembled by copying `bin/*.dll` would miss a dependency and fail with a
 *partial result*, not an error. Rules for the pipeline:
-1. Each system package is a `net10.0` class library project (`DiGi.Node.Packages.<Name>`), published with
-   `dotnet publish`. The publish output **plus its `.deps.json`** is the closure.
+1. Each system package is a `net10.0` class library project (`DiGi.Node.Packages.<Name>`) in **its own repository
+   of the same name** (D49; the version branch is the package version), published with `dotnet publish`. The publish output **plus its `.deps.json`** is the closure. Only
+   a computation that runs on a node gets a repository: the engine libraries ride in its closure, and library packages
+   (§5) are made from a library's own build without a project.
 2. A publish-time check loads the closure in a fresh `AssemblyLoadContext`, resolves every reference of every assembly,
    and fails on anything unresolved or on a forbidden framework (§5.5).
 3. The pipeline hashes the files, writes `manifest.json`, signs it with the release key on the signing machine, and
