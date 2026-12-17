@@ -36,7 +36,7 @@ account is deleted, and no transaction spans both databases. Five rules replace 
 - **Daily, in `NodeSweepService`:** collect every distinct `user_id` in `node.*`, ask `IUserDirectory.ExistingUserIdsAsync`
   in batches of 1,000, and mark each missing id with `orphaned_at` (table `node.orphaned_account`).
 - **After 7 days of grace** (an account restored within a week keeps its machines), the sweep deletes that id's data
-  in one `node_main` transaction: revoke its nodes (keys and sessions), end its queued and running jobs `Canceled` with reason
+  in one `node_main` transaction: revoke the nodes where it is the last active owner (keys and sessions), end its queued and running jobs `Canceled` with reason
   `AccountDeleted`, revoke its grants (as owner and as member), expire its artifact references, delete its
   notification preferences. Events addressed to it are deleted; events it caused for others stay, without the e-mail.
 - **A missing id that reappears** (a restore of the user database) is unmarked.
@@ -55,7 +55,7 @@ no longer has, or accounts that seem to have no machines.
 | Column | Type | Notes |
 |---|---|---|
 | `id` | `uuid` PK | Generated at pairing |
-| `email` | `text NOT NULL` | The owner, stored as `user_id` + e-mail copy (§1.1); no FK, removed by the reconciliation sweep (§1.2); index |
+| `email` | `text NOT NULL` | The account that paired the node ("Paired by"), stored as `user_id` + e-mail copy (§1.1); no FK. It grants nothing: owners are the active `Owner` rows of `node.node_access` (D53); index |
 | `public_key` | `text NOT NULL UNIQUE` | The node key's public part, SPKI Base64 (P-256). The private key never leaves the machine ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules) rule 5, D37) |
 | `key_kind` | `smallint NOT NULL` | `NodeKeyKind`: `Undefined = 0`, `Software = 1`, `Tpm = 2`. Shown in the Nodes tab. The tray's own report, not verified without TPM attestation, so it never grants anything ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules) rule 5) |
 | `key_created_at` | `timestamptz NOT NULL` | Age of the current key. Sessions of a key older than 30 days are accepted only on the rotate routes. Set to the confirm time when a rotation is confirmed |
@@ -85,7 +85,7 @@ One row per account that may run jobs on a node, the owner included ([15 §2](15
 | `id` | `uuid` PK | |
 | `node_id` | `uuid NOT NULL` | FK `node.node(id) ON DELETE CASCADE` |
 | `email` | `text NOT NULL` | The account, stored as `user_id` + e-mail copy (§1.1). `UNIQUE (node_id, user_id)` |
-| `role` | `smallint NOT NULL` | `NodeAccessRole`: `Undefined = 0`, `Owner = 1`, `Member = 2`. Exactly one `Owner` row per node (partial unique index `WHERE role = 1`) |
+| `role` | `smallint NOT NULL` | `NodeAccessRole`: `Undefined = 0`, `Owner = 1`, `Member = 2`. **1 to 5 active `Owner` rows per node** (co-owners, D53): every statement that revokes or demotes an owner checks, in the same transaction and under `SELECT … FOR UPDATE` on the node row, that another active owner remains; accepting an `Owner` invitation and promoting a member check the cap of 5 under the same lock |
 | `allow_user_packages` | `boolean NOT NULL DEFAULT false` | Set by the owner ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)) |
 | `allow_write` | `boolean NOT NULL DEFAULT false` | Set by the member at acceptance. `true` for the owner row |
 | `max_job_minutes` | `int NULL` | Per-member wall-clock cap; `NULL` = the package limit |
@@ -222,7 +222,7 @@ states are ≥ 10, so "active" is the sargable `status < 10`. The rules for `Int
 [16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions).
 
 ## 4. Claim SQL (shape)
-The claim goes through `node.node_access`, so the owner and the members of a node are claimed the same way, in the
+The claim goes through `node.node_access`, so the owners and the members of a node are claimed the same way, in the
 fairness order of [15 §5](15%20-%20Shared%20Nodes.md#5-scheduling):
 
 ```sql
@@ -231,7 +231,7 @@ WITH access AS (
     FROM node.node_access a
     WHERE a.node_id = @node_id
       AND a.accepted_at IS NOT NULL AND a.revoked_at IS NULL
-      AND (a.role = 1 OR @accept_shared_jobs)),
+      AND (a.user_id = @paired_by_user_id OR @accept_shared_jobs)),  -- only the pairing account skips the local consent (D53)
 next AS (
     SELECT j.id, j.email
     FROM node.job j

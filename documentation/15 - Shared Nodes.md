@@ -15,16 +15,26 @@ Case A is the request. Case B already works, apart from CPU contention.
 ## 2. Roles
 | Role | Who | Can |
 |---|---|---|
-| **Owner** | The account that paired the node. Exactly one per node | Everything in the single-user design; grant and revoke access; set per-member limits; see every job on the machine as metadata (§7); cancel any job on the machine; pause the machine for everyone |
-| **Member** | An account the owner invited, after it accepted | Run its own jobs on the node; see the node's name, status and capacity; cancel its own jobs; leave |
+| **Owner** | The account that paired the node, and every account an owner added as a **co-owner** (D53), up to 5 per node. All owners have equal rights | Everything in the single-user design; grant and revoke access; set per-member limits; see every job on the machine as metadata (§7); cancel any job on the machine; pause the machine for everyone |
+| **Member** | An account an owner invited, after it accepted | Run its own jobs on the node; see the node's name, status and capacity; cancel its own jobs; leave |
 
-- The owner stays the only account that can pair, rename (in the tray), delete or update the machine. There are no
-  co-owners and no ownership transfer in this version (Q27). "Replace an existing machine" ([04 §2.2](04%20-%20Node%20Protocol.md#22-re-pairing-and-reinstall))
-  carries the grants over to the new node.
-- The owner is stored as a row in `node.node_access` with role `Owner`, written at pairing. The claim then treats every
+- **Co-owners (Q27, D53).** An owner adds a co-owner by inviting an account with role `Owner`, or by promoting an
+  accepted member. The invitee accepts with a fresh session and a disclosure of what an owner can do (delete the
+  machine, share it, remove other owners, see every job's metadata). All owners are equal: any owner can share, change
+  grants, cancel any job, delete the machine, and remove or demote another owner. Removing or demoting an owner needs a
+  fresh session and is a **Security** event for every owner, the removed one included ([17](17%20-%20User%20Information%20and%20Notifications.md) §3.2).
+  An owner may leave unless it is the **last** one; the last owner deletes the machine instead. There is no transfer
+  as such: add the new owner, then leave.
+- Rename stays in the tray (D45) and the local switches stay at the machine; they belong to the machine, not to an
+  owner. Only the person at the machine pairs it. "Replace an existing machine" ([04 §2.2](04%20-%20Node%20Protocol.md#22-re-pairing-and-reinstall))
+  can be chosen by any owner and carries every grant, owners' and members', over to the new node.
+- A machine with a single owner whose account stays active but who is gone cannot be taken over from the web; a
+  team adds a second owner while both are present.
+- Each owner is stored as a row in `node.node_access` with role `Owner`; the first is written at pairing. The claim then treats every
   account the same way: a job is claimable when its owner has an active access row for the node ([05 §2](05%20-%20Database.md#2-tables)).
-- The node row keeps the owner (`user_id`): when the owner's account is deleted, the reconciliation sweep removes the
-  node and every grant on it after 7 days' grace ([05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)).
+- The node row keeps the account that paired it (`user_id`, shown as "Paired by"); it grants nothing. When an owner's
+  account is deleted, the reconciliation sweep revokes its owner row after 7 days' grace, and removes the node and every
+  grant on it only when **no owner** remains ([05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)).
 
 ## 3. Granting access
 ```mermaid
@@ -45,7 +55,7 @@ sequenceDiagram
     T->>T: first member on this machine: ask the person at the machine (§3.1)
 ```
 
-1. **Invitation:** the owner enters an e-mail address in the machine's **Share** dialog (Settings → Nodes,
+1. **Invitation:** an owner enters an e-mail address and a role (member, or co-owner) in the machine's **Share** dialog (Settings → Nodes,
    [10 §2.4](10%20-%20Web%20UI.md#24-sharing-a-machine)). The answer never reveals whether the address has a DiGi account
    (no account enumeration). An invitation to an unknown address is stored but can never be accepted, and expires.
 2. **Acceptance:** the invitee sees the invitation in their own Nodes tab (and an e-mail once e-mail is turned on, D40). Accepting
@@ -53,19 +63,21 @@ sequenceDiagram
    jobs on this machine may **write** data (`allowWrite`, default off, §8).
 3. **Expiry:** 7 days. A declined or expired invitation leaves no access.
 4. **Revocation:** the owner removes a member, or the member leaves, at any time (§9).
-5. **Limits:** 20 members per node, 20 invitations per owner per day, 50 shared nodes per member
+5. **Limits:** 5 owners and 20 members per node, 20 invitations per owner per day, 50 shared nodes per member
    ([04 §8](04%20-%20Node%20Protocol.md#8-limits-enforced-in-code-not-by-prompt)).
 
 ### 3.1 Consent at the machine
 A grant made on the web is not enough to run other people's jobs. The tray has a local setting `AcceptSharedJobs`,
 **off by default** ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)). When the first member appears, the tray
 asks the person at the machine: "Allow DiGi jobs from other accounts on this computer? Members: anna@…". Until it is
-on, the node claims only the owner's jobs and the web shows members "Waiting for the owner to allow shared jobs on this
+on, the node claims only the jobs of the account that paired it and the web shows members "Waiting for the owner to allow shared jobs on this
 machine".
 
 **Why a local switch:** the design rule is that controls live in the node, not on the server ([07](07%20-%20Security.md)).
 Without it, a stolen owner session could share every machine of the owner with the attacker's own account in one click.
-With it, sharing needs the person who controls the machine.
+With it, sharing needs the person who controls the machine. The switch covers **co-owners** too: a co-owner is an
+account other than the one at the machine, and a stolen session could add one as easily as a member. The tray shows
+the owners and members it serves.
 
 ## 4. Running a job on a shared node
 - **Target** (`NodeJobTarget`, stored on the job):
@@ -93,7 +105,7 @@ With it, sharing needs the person who controls the machine.
 
 ## 5. Scheduling
 A node runs as many jobs as its machine budget fits ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs), Q23). Each claim picks, among the jobs that fit the free budget, the next one in this order:
-1. The owner's jobs first, if the tray setting `OwnerJobsFirst` is on (default on).
+1. The owners' jobs first, if the tray setting `OwnerJobsFirst` is on (default on).
 2. Then the account **served least recently on this node** (`node.node_access.last_served_at`, set at every claim),
    so one member's queue of 20 jobs cannot starve the others.
 3. Within one account: never-claimed jobs first, then by `created_at` (the queue guideline's fairness rule,
@@ -119,18 +131,18 @@ The canary gains one probe: a job cannot read a file that the previous job wrote
 profile ([07 §4.3](07%20-%20Security.md#43-the-canary-every-tray-start-and-after-every-update)).
 
 ## 7. Who sees what
-| Data | Owner (web and tray) | Member (web) | Other members |
+| Data | Owners (web and tray) | Member (web) | Other members |
 |---|---|---|---|
 | Node display name, status, tray version | ✅ | ✅ | ✅ |
 | Specification: CPU model and cores, memory, GPUs and their memory, free disk, battery, benchmark, connection speed, the owner's Max CPU ([10 §2.1.1](10%20-%20Web%20UI.md#211-machine-details-panel)) | ✅ | ✅ (to choose a machine) | ✅ |
 | Fit of each script on the machine ("Can run") | ✅ | ✅ for the scripts the member can run | — |
 | Windows machine name, OS version, last country, pairing date, sandbox check | ✅ | — | — |
-| Members of the node | ✅ (e-mail, grant options, last served) | Only the owner's name, e-mail masked (`j…@…uk`) | — |
+| Owners and members of the node | ✅ (e-mail, role, grant options, last served) | Only the owners' names, e-mails masked (`j…@…uk`) | — |
 | A member's job: package name, status, progress, start and end time, the member's masked e-mail | ✅ (the tray shows the running one; the web lists them under the machine) | ✅ own jobs, in full | — |
 | A member's job input, result and log | — on the web. The tray does not show them either, but see §8 | ✅ own jobs | — |
 | "Busy" | ✅ with the job | ✅ "Busy", without whose job | ✅ "Busy" |
 
-The owner can cancel any job on their machine from the web or the tray. The job ends `Canceled` with reason
+Any owner can cancel any job on the machine from the web or the tray. The job ends `Canceled` with reason
 `NodeOwner`, and the member sees "Cancelled by the machine's owner".
 
 ## 8. Trust: what a member accepts
@@ -156,10 +168,12 @@ signed package in the sandbox, and a member's user package needs the owner's app
 ## 9. Revocation, leaving and deletion
 | Event | Effect |
 |---|---|
-| Owner removes a member, or the member leaves | `revoked_at` set on the grant. The member's queued jobs that target this node (`Node`) end `Canceled` with reason `AccessRevoked`; jobs with `AnyAccessibleNode` stay queued for other nodes. A running job of the member becomes `CancelRequested` and its job token stops working at once |
-| Owner deletes the node | Every grant ends with the node ([04 §2.3](04%20-%20Node%20Protocol.md#23-deleting-a-machine)) |
+| An owner removes a member, or the member leaves | `revoked_at` set on the grant. The member's queued jobs that target this node (`Node`) end `Canceled` with reason `AccessRevoked`; jobs with `AnyAccessibleNode` stay queued for other nodes. A running job of the member becomes `CancelRequested` and its job token stops working at once |
+| An owner removes or demotes another owner, or an owner leaves | The owner row is revoked, or becomes `Member`. Refused for the **last** owner. The removed owner's jobs on this node are treated like a removed member's. Security event for every owner (D53) |
+| An owner's account is deleted | The sweep revokes its owner row after 7 days' grace; the node is removed only if no owner remains |
+| An owner deletes the node | Every grant ends with the node, every owner's included; every other owner gets a Security event ([04 §2.3](04%20-%20Node%20Protocol.md#23-deleting-a-machine)) |
 | A member's account is deleted | The reconciliation sweep revokes its grants and cancels its jobs after 7 days' grace ([05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)); until then a claim skips its jobs |
-| The owner turns `AcceptSharedJobs` off in the tray | No new member jobs are claimed. A running member job finishes, unless the person at the machine cancels it |
+| The person at the machine turns `AcceptSharedJobs` off in the tray | No new member jobs are claimed. A running member job finishes, unless the person at the machine cancels it |
 
 ## 10. Case B: several Windows accounts on one PC
 Each Windows profile runs its own tray, owns its own node and sees nothing of the other. Two nodes on one PC would each

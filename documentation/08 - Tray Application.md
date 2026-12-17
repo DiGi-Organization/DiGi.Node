@@ -94,8 +94,8 @@ of the machine, but never a member's job input, result or log ([15 §7](15%20-%2
 | `OnlyWhenIdle` | `false` | Claim only after 5 minutes without input (`GetLastInputInfo`). When the user returns, running jobs continue under a 10 % CPU cap until 5 minutes without input, and a `gpu` job is handed back (D46). The tooltip says "Running slowly while you use this PC" |
 | `Paused` | `false` | No claims. A running job finishes unless it is cancelled |
 | `AutoApproveOwnScripts` | `false` | Skips the first-run confirmation for **user** packages written by the owner. Never for packages written by the assistant, never for a member's packages ([07](07%20-%20Security.md) T2, T14, T25) |
-| `AcceptSharedJobs` | `false` | Claim jobs of members, not only the owner's. The local consent that a web grant alone cannot give ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Sent in the heartbeat |
-| `OwnerJobsFirst` | `true` | The owner's queued jobs are claimed before members' ([15 §5](15%20-%20Shared%20Nodes.md#5-scheduling)). Sent in the heartbeat |
+| `AcceptSharedJobs` | `false` | Claim jobs of other accounts (co-owners and members), not only those of the account that paired the machine (D53). The local consent that a web grant alone cannot give ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Sent in the heartbeat |
+| `OwnerJobsFirst` | `true` | The owners' queued jobs (co-owners included, D53) are claimed before members' ([15 §5](15%20-%20Shared%20Nodes.md#5-scheduling)). Sent in the heartbeat |
 | `ShareMachineWithOtherWindowsUsers` | `true` | At most one Windows profile on this PC runs jobs at a time, so two budgets never add up (`Global\DiGi.Node.Run` mutex, [15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)) |
 | `KeepAwakeWhileRunning` | `true` | `SetThreadExecutionState` stops idle sleep while a job runs ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
 | `UpdateChannel` | `stable` | `stable` / `beta` ([09](09%20-%20Installer%20and%20Updates.md)) |

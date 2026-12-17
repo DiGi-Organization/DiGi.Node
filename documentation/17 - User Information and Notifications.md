@@ -41,7 +41,7 @@ raises the bell and the tray. **Security** raises the bell and the tray, stays p
 and cannot be muted.
 **Decision** means the user must act; it shows a banner until resolved.
 
-"Who is told": **C** the job's creator, **O** the machine's owner, **M** the member concerned, **I** an invitee.
+"Who is told": **C** the job's creator, **O** every owner of the machine (co-owners included, D53), **M** the member concerned, **I** an invitee.
 
 ### 3.1 Machines
 | Event | Who is told | Severity | Actions offered |
@@ -73,6 +73,8 @@ and cannot be muted.
 | A member's job started or ended on your machine | O (tray at the machine; web feed) | Info | Cancel it |
 | A member's own script **waits for approval** at your machine | O; tray at the machine | **Decision** | Approve or refuse in the tray |
 | You were removed from a machine, or a member left | M / O | Notice | — |
+| An owner was added, removed or demoted, or an owner left (D53) | O, the account concerned | **Security** | Open machine |
+| A machine was deleted by another owner | O | **Security** | — |
 | Your job on a shared machine was cancelled by its owner | C | Warning | Run again elsewhere |
 | A member's grant options changed (writes, user scripts, longest job) | M | Notice | Leave |
 

@@ -74,7 +74,7 @@ sequenceDiagram
    creation 106 ms and **13.8 ms per signature**, software 7 ms and 0.2 ms, and both refused a private-key
    export. Because a TPM signature is slow and shared with Windows Hello, the key signs **one challenge per session**, never every request.
 6. **Lifetime:** the node key does not expire on a clock, because nodes are unattended. It dies when the node is
-   deleted, when the owner's account is deleted (the reconciliation sweep, [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)), or when it is
+   deleted, when its last owner's account is deleted (the reconciliation sweep, [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)), or when it is
    rotated. The tray rotates it every 30 days, in **two phases**: it creates a new key, and
    `POST node/key/rotate {newPublicKey, newKeyKind, challenge, newKeySignature}`, sent with a session of the old key,
    registers it as pending (repeating it with the same key answers 200; a different key while one is pending answers
@@ -94,8 +94,8 @@ A reinstall produces a new node, and the old row turns "unavailable" until the u
 Identity follows the credential, never the machine name: two machines may share a name.
 
 ### 2.3 Deleting a machine
-`DELETE node/user/nodes?id=` (session only, owner only) sets `revoked_at`, ends every access grant on the node,
-cancels the queued and running jobs that target it, its owner's and its members' (`CancelRequested`, then `Canceled`
+`DELETE node/user/nodes?id=` (session only, any owner, a fresh session, D53) sets `revoked_at`, ends every access grant on the node,
+cancels the queued and running jobs that target it, its owners' and its members' (`CancelRequested`, then `Canceled`
 when the lease expires; reason `NodeDeleted`), and removes the row after the retention period ([05](05%20-%20Database.md)).
 Jobs with a wider target (`OwnNodes`, `AnyAccessibleNode`) stay queued for other nodes.
 The node's next request gets 401, and so does its next session request. The tray then stops its worker, deletes the
@@ -346,13 +346,13 @@ job with a token is a separate scope, `node.run`, and is not opted in until Q34 
 | Route | Purpose |
 |---|---|
 | `GET node/user/nodes` | **`node.read`**. The caller's machines, with derived status, and the machines shared with the caller (fields limited by [15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
-| `DELETE node/user/nodes?id=` | Remove a machine (§2.3). Owner only |
-| `GET node/user/nodes/{id}/access` | Members and invitations of a machine. Owner only |
-| `POST node/user/nodes/{id}/access` | `{ email, allowUserPackages, maxJobMinutes }`: invite. Always 202, whether or not the address has an account ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)) |
-| `POST node/user/nodes/{id}/access/{accessId}/update` | Change a member's options. Owner only |
-| `POST node/user/nodes/{id}/access/{accessId}/revoke` | Remove a member (owner) or leave (the member) |
+| `DELETE node/user/nodes?id=` | Remove a machine (§2.3). Any owner, fresh session |
+| `GET node/user/nodes/{id}/access` | Owners, members and invitations of a machine. Owners only |
+| `POST node/user/nodes/{id}/access` | `{ email, role, allowUserPackages, maxJobMinutes }`: invite a member or a co-owner (`role`: `Member` or `Owner`, D53). Owners only. Always 202, whether or not the address has an account ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)) |
+| `POST node/user/nodes/{id}/access/{accessId}/update` | Change a member's options, or its `role` (promote to co-owner, demote an owner; a fresh session; never the last owner). Owners only |
+| `POST node/user/nodes/{id}/access/{accessId}/revoke` | Remove a member or another owner (an owner; removing an owner needs a fresh session), or leave (the account itself). Refused for the last owner |
 | `GET node/user/access/invitations` | Invitations to the caller |
-| `POST node/user/access/{accessId}/accept` | `{ allowWrite }`. Fresh session, as for pairing approval |
+| `POST node/user/access/{accessId}/accept` | `{ allowWrite }`. Fresh session, as for pairing approval. Accepting an `Owner` invitation (and promoting a member) checks the 5-owner cap under the node-row lock, like revoke and demote (D53) |
 | `POST node/user/access/{accessId}/decline` | |
 | `GET node/user/nodes/{id}/jobs` | The node owner's view of every job on the machine: metadata only, no input, result or log ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
 | `POST node/user/nodes/{nodeId}/jobs/{id}/cancel` | The node owner cancels any job on the machine (§5) |
@@ -390,6 +390,7 @@ job with a token is a separate scope, `node.run`, and is not opted in until Q34 
 | Package size | 50 MiB (system), 5 MiB (user) |
 | Wall clock per job | 12 h (system), 1 h (user) |
 | Pairing attempts per IP | 10 per hour |
+| Owners per node | 5 (D53) |
 | Members per node | 20 |
 | Invitations per owner per day | 20 |
 | Nodes shared with one account | 50 |

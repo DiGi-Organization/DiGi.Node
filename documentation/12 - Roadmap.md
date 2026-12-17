@@ -64,10 +64,10 @@ stops new claims). Until stage 2 a member runs only release-signed system packag
 
 | # | Repository | Scope | Labels | Blocked by |
 |---|---|---|---|---|
-| 3.1 | DiGi.Node | Access routes (invite, accept, decline, revoke, update), the owner's job list and cancel for a machine, member-limited fields on `GET node/user/nodes`, `GET node/access`, `accessSerial`; `IJobTokenValidator` checks active access. Facts: no claim before acceptance, without `AcceptSharedJobs`, after revocation, or for a write the member did not allow; no enumeration through invite | `type: feature`, `priority: medium`, `ai: heavy` | 2.6 |
+| 3.1 | DiGi.Node | Access routes (invite, accept, decline, revoke, update) with **co-owners** (D53: role `Owner` on invite and update, 1–5 owners, never revoke or demote the last owner, fresh session to remove an owner, the sweep removes a node only with no owner left), the owner's job list and cancel for a machine, member-limited fields on `GET node/user/nodes`, `GET node/access`, `accessSerial`; `IJobTokenValidator` checks active access. Facts: no claim before acceptance, without `AcceptSharedJobs`, after revocation, or for a write the member did not allow; no enumeration through invite | `type: feature`, `priority: medium`, `ai: heavy` | 2.6 |
 | 3.2 | DiGi.Node.UI | `AcceptSharedJobs` consent prompt, `OwnerJobsFirst`, the job owner and members in the window, per-hash approval for members' user packages, the machine-wide `Global\DiGi.Node.Run` mutex (`ShareMachineWithOtherWindowsUsers`) | `type: feature`, `priority: medium`, `ai: heavy` | 3.1 |
 | 3.3 | DiGi.User.WebAPI.UI | Relay routes `user/nodes/access…`, `user/nodes/invitations…`, `user/nodes/machinejobs…`; `digiUser.setupNodeSharing` | `type: feature`, `priority: medium`, `ai: standard` | 3.1 |
-| 3.4 | DiGi.User.WebAPI.UI | Share dialog (shared views, D50), "Shared with me", invitations, acceptance disclosure, machine picker groups. Browser check on desktop and phone | `type: feature`, `priority: medium`, `ai: standard` | 3.3 |
+| 3.4 | DiGi.User.WebAPI.UI | Share dialog with the member/co-owner choice and the owner disclosure (shared views, D50), "Shared with me", invitations, acceptance disclosure, machine picker groups. Browser check on desktop and phone | `type: feature`, `priority: medium`, `ai: standard` | 3.3 |
 
 ## Phase 4 — Stage 2: user scripts
 | Area | Work |
