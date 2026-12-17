@@ -182,6 +182,7 @@ Users who want unattended recovery turn on Windows automatic sign-in themselves.
 |---|---|
 | Shutdown or restart (`SessionEnding`) | Calls `ShutdownBlockReasonCreate("A DiGi job is running (35 %)")`, so Windows names the job on its "apps are preventing shutdown" screen. It does not block. On `SessionEnded`: `POST node/jobs/{id}/abandon { claimId, reason: Shutdown }` with a 2 s timeout, then kills the worker. After the restart, §6.2 |
 | Sleep (`PowerModeChanged` Suspend) | `POST .../abandon { reason: Sleep, workerAlive: true }` with a 2 s timeout. The worker is frozen with the machine |
+| The user returns with `OnlyWhenIdle` on | CPU jobs continue under a 10 % cap; a `gpu` job is handed back with `abandon { reason: UserActive, workerAlive: false }` and resumes or runs again by §5 (D46) |
 | Resume from sleep | `POST .../resume { workerAlive: true }` at once. On 200 the frozen worker continues. On 409 the tray kills it |
 | Keeping the machine awake | While a job runs, `SetThreadExecutionState(ES_CONTINUOUS \| ES_SYSTEM_REQUIRED)` stops **idle** sleep. A closed lid or the Sleep button still sleeps. Setting `KeepAwakeWhileRunning`, default on ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)) |
 | Exit during a job | "A job is running. Hand it back and exit, or cancel it?" **Hand back** posts `abandon { reason: NodeExit }`: the job becomes `Interrupted`, and is resumed when the tray starts again within the window, or re-run elsewhere. **Cancel** ends it `Canceled` |

@@ -164,7 +164,8 @@ Response:
   user paused it in the tray), `Updating = 4`. `Busy` means the node claims nothing more right now; `busyReason` says
   why: `BudgetFull = 1` (its reservations or `maxConcurrentJobs` leave no room for any job), `OtherWindowsUser = 2`
   when another Windows profile on the same PC runs jobs ([15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)),
-  `LowMemory = 3` (available memory below `MinFreeMemoryGiB`). A node running jobs with room left stays `Idle` and keeps claiming.
+  `LowMemory = 3` (available memory below `MinFreeMemoryGiB`), `UserActive = 4` (`OnlyWhenIdle` is on and the user
+  used the PC in the last 5 minutes, D46). A node running jobs with room left stays `Idle` and keeps claiming.
 - `jobs` lists every job the node holds; `budget` is its machine budget from the tray settings and `availableMemoryMiB`
   the measured free physical memory ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). The server stores both and subtracts its own record of the
   reservations, never the node's, when it claims.

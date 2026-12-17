@@ -91,7 +91,7 @@ of the machine, but never a member's job input, result or log ([15 §7](15%20-%2
 | `MinFreeMemoryGiB` | 4 | Below it the node claims nothing; below half of it for 60 s the newest job is interrupted |
 | `MaxDataDiskGiB` | 50 | Caches and job folders together |
 | `MaxConcurrentJobs` | `0` (automatic) | At most this many jobs at once; `0` = as many as the budget fits, `1` = one at a time. Sent to the server |
-| `OnlyWhenIdle` | `false` | Claim only after 5 minutes without input (`GetLastInputInfo`). When the user returns, running jobs continue under a 10 % CPU cap until idle again (Q16) |
+| `OnlyWhenIdle` | `false` | Claim only after 5 minutes without input (`GetLastInputInfo`). When the user returns, running jobs continue under a 10 % CPU cap until 5 minutes without input, and a `gpu` job is handed back (D46). The tooltip says "Running slowly while you use this PC" |
 | `Paused` | `false` | No claims. A running job finishes unless it is cancelled |
 | `AutoApproveOwnScripts` | `false` | Skips the first-run confirmation for **user** packages written by the owner. Never for packages written by the assistant, never for a member's packages ([07](07%20-%20Security.md) T2, T14, T25) |
 | `AcceptSharedJobs` | `false` | Claim jobs of members, not only the owner's. The local consent that a web grant alone cannot give ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Sent in the heartbeat |

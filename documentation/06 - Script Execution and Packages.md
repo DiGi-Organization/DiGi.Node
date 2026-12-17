@@ -186,11 +186,15 @@ alone; Exit or a crash kills every job at once (kill-on-close on the budget job)
 **5. Pressure from the user's own work.** The tray watches available physical memory (`GlobalMemoryStatusEx`, every
 5 s) and user input (`GetLastInputInfo`):
 - Available memory below `MinFreeMemoryGiB`: the node claims nothing (`state = Busy`, `busyReason = LowMemory`).
-- Below half of `MinFreeMemoryGiB` for 60 s: the tray interrupts the **most recently started** job (`abandon`), which
+- Below half of `MinFreeMemoryGiB` for 60 s: the tray interrupts the **most recently started** job (`abandon`,
+  reason `LowMemory`), which
   becomes `Interrupted` and resumes or runs again by the rules of
   [16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again). Long-running jobs keep their progress.
-- `OnlyWhenIdle` and the user returns: the tray lowers the budget's CPU cap to 10 % while jobs keep running, and
-  restores it when idle again (Q16). Changing the cap of a running Job Object is a spike item.
+- `OnlyWhenIdle` and the user returns (D46): the tray lowers the budget's hard CPU cap to 10 % while jobs keep running,
+  claims nothing (`busyReason = UserActive`), and restores `MaxCpuPercent` after 5 minutes without input. The worker is
+  not told. Measured: changing the cap of a running Job Object takes effect at once (32 busy processes on 32 threads:
+  78.2 % of the machine at 75 %, 10.7 % after lowering to 10 %, 71.3 % after restoring; none died). A running `gpu` job
+  is interrupted instead (`abandon`, reason `UserActive`), because a GPU cannot be capped.
 
 **6. What the budget does not cap:** memory bandwidth and cache contention between jobs, disk I/O (a Job Object I/O
 rate limit exists since Windows 10 and is untested here), the network (the tray runs at most two large downloads at a
