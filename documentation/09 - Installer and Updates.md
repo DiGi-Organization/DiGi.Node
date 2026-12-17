@@ -27,15 +27,31 @@ available → restart".
   `GitHub - Branches and Commits.md` §4. A release is cut only on explicit request.
 
 ## 3. Code signing
-- An unsigned `Setup.exe` triggers SmartScreen "Windows protected your PC", which stops most users.
-- **Azure Artifact Signing** (formerly Trusted Signing): a managed Authenticode certificate, integrated with `signtool`
-  and `vpk` (`--azureTrustedSignFile`). Billed per signature, with a monthly quota. The individual price was not
-  visible in the public listing, so check it in the Azure calculator (Q18). Its availability for individual
-  developers versus registered organisations must be confirmed for the DiGi legal entity.
-- Sign: `Setup.exe`, `DiGi.Node.UI.exe`, `DiGi.Node.Worker.exe`, `Update.exe`.
-- Authenticode covers the binaries. **Package integrity of the update feed** is additionally covered by the
-  release-key signature over the release index ([07 §5](07%20-%20Security.md#5-signing-and-key-management)), checked by the
-  tray before `ApplyUpdatesAndRestart`.
+**Owner decision (Q18, D34, 2026-12-17): no Authenticode code signing for now; it is out of scope.** Releases ship
+unsigned.
+
+What that means:
+- **First install:** `Setup.exe` triggers SmartScreen "Windows protected your PC". The install instructions and the
+  Web UI's download page say so and show **More info → Run anyway**. Some managed machines (Smart App Control,
+  AppLocker or a company policy) refuse unsigned programs outright; those cannot run a node until signing exists.
+- **Updates stay protected.** Integrity does not depend on Authenticode: the tray checks the release-key signature
+  over the release index ([07 §5](07%20-%20Security.md#5-signing-and-key-management)) and each package's SHA-256 from
+  it before `ApplyUpdatesAndRestart`. A tampered or substituted package is refused whether or not the binaries are
+  signed. Velopack applies updates in the background, so SmartScreen does not prompt on an update.
+- **Antivirus:** unsigned executables are flagged more often. A false positive is reported to the vendor; it is not
+  worked around in code.
+
+**If signing comes back into scope** (the facts checked on 2026-12-17, for that decision):
+- **Azure Artifact Signing** (formerly Trusted Signing) issues Public Trust certificates to **organisations** in the
+  US, Canada, the EU, the UK and some other countries, but to **individual developers only in the US and Canada**. A
+  UK signer must therefore be a registered organisation (validation takes 1–30 business days, documents issued within
+  the last 12 months). It needs a paid Azure subscription; billing starts at account creation.
+- Basic tier: 5,000 signatures a month (a release signs four files). The price is not shown on the pricing page
+  without sign-in; check it in the Azure calculator.
+- **Signing does not remove the warning at once.** SmartScreen reputation builds over weeks and hundreds of clean
+  installs, and EV certificates no longer bypass it. Start signing a few weeks before any wide release.
+- Then sign `Setup.exe`, `DiGi.Node.UI.exe`, `DiGi.Node.Worker.exe` and `Update.exe` with a timestamp from
+  `PublishNodePackage.ps1` (`vpk --azureTrustedSignFile`).
 
 ## 4. Release feed (where updates come from)
 | Option | Pros | Cons |
@@ -93,3 +109,5 @@ the user deletes it.
 ## Sources
 - Velopack: nuget.org/packages/Velopack (1.2.161; 1.2.158 is deprecated for critical bugs), github.com/velopack/velopack, velopack.io docs.
 - Azure Artifact Signing pricing and overview: azure.microsoft.com/pricing/details/artifact-signing/ (Basic 5,000 and Premium 100,000 signatures per month; prices not shown without sign-in).
+- Azure Artifact Signing eligibility: learn.microsoft.com/azure/artifact-signing/quickstart (Prerequisites) and /faq (updated 2026-11-20).
+- SmartScreen reputation: learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation (updated 2026-08-17).
