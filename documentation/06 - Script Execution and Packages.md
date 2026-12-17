@@ -40,9 +40,12 @@ package.zip
 }
 ```
 
-- **Signature:** ECDSA P-256 with SHA-256 (`System.Security.Cryptography.ECDsa`, in the BCL, no native dependency) over the canonical `manifest.json` bytes. The manifest lists the SHA-256 of every file, so
+- **Signature (D43):** ECDSA P-256 with SHA-256 (`System.Security.Cryptography.ECDsa`, in the BCL, no native dependency) over the canonical `manifest.json` bytes. The manifest lists the SHA-256 of every file, so
   signing the manifest signs the whole package. The signature is stored next to the package
-  (`node.package.signature`) and sent with the manifest.
+  (`node.package.signature`, `node.package.signature_algorithm`) and sent with the manifest as an algorithm id
+  (`EcdsaP256Sha256`) plus the signature in **IEEE P1363** encoding (`r‖s`, 64 bytes; signer and verifier both pass
+  `DSASignatureFormat.IeeeP1363FixedFieldConcatenation`). An unknown or `Undefined` id, or a signature that is not
+  64 bytes (DER included), fails as `PackageRejected`. A later algorithm (ML-DSA) is a new id, not a format change.
 - **Two keys, two trust levels:**
   - **Release key** (offline, kept outside the server): signs system packages. Its public half is compiled into
     DiGi.Node.UI.

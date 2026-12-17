@@ -170,6 +170,12 @@ Nothing in the current design depends on this option: no tray setting, route or 
 | Node key | ECDSA P-256, export disabled | On each node: the TPM (`Microsoft Platform Crypto Provider`) where present, else the software key storage, under the Windows user that runs the tray. The server keeps only the public key | Signing one server challenge per 15-minute session, the pairing token call and key rotation ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)) | Every 30 days, two-phase, enforced by the server |
 | Authenticode | — (out of scope for now, Q18; Azure Artifact Signing if it returns, [09 §3](09%20-%20Installer%20and%20Updates.md#3-code-signing)) | — | Nothing signed: first install shows SmartScreen | — |
 
+All three keys use one algorithm, ECDSA P-256 + SHA-256 from the BCL (D8, D43): the TPM supports P-256 and not
+Ed25519, so a second algorithm would only add a native library to the tray. Every signature (package manifest, update
+index, session challenge) is written and read in **IEEE P1363** encoding (64 bytes) and carries an algorithm id
+(`NodeSignatureAlgorithm.EcdsaP256Sha256`); an unknown id or a wrong-length signature is rejected. Post-quantum ML-DSA
+can be added later as a new id.
+
 The release key is the crown jewel. With it, the T1 mitigation is gone. It is never put in `user files/` on a server,
 never in CI secrets of a public repository, and never pasted into chat.
 

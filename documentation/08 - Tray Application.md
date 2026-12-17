@@ -6,7 +6,7 @@
   `GISPostgreSQLTrayApplicationContext`.
 - `DiGi.Node.Worker.exe`: console, `net10.0`, no UI, started per job ([06 §3](06%20-%20Script%20Execution%20and%20Packages.md#3-the-worker-process)).
 - **Dependencies of the tray, kept small:** `DiGi.UI.Windows` (18 KB), `DiGi.Node` (contracts), `DiGi.Node.Runtime`,
-  `Velopack`, BCL `ECDsa` (P-256) for signature checks (no native crypto dependency; Ed25519 would need NSec/libsodium, Q13), and
+  `Velopack`, BCL `ECDsa` (P-256, IEEE P1363 encoding) for signature checks (no native crypto dependency; D43), and
   `DiGi.Serilog` for the tray's own log. **No** DiGi.GIS, DiGi.Geometry or Npgsql: calculation libraries arrive as
   packages.
 - Install folder: `%LOCALAPPDATA%\DiGi.Node\` (Velopack layout). Data: `%LOCALAPPDATA%\DiGi.Node\data\` (cache,

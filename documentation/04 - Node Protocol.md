@@ -118,7 +118,7 @@ The node key never leaves the machine; what travels is a short-lived bearer toke
    challenge instead of a timestamp means a wrong machine clock never locks a node out.
 2. `POST node/session {nodeId, challenge, signature}` → `{sessionToken "digi_node_…", expiresIn 900}`. The signature
    covers the UTF-8 bytes of `digi-node-session\n{nodeId}\n{challenge}`, so it cannot be replayed on another route or
-   node; the rotation's `newKeySignature` (§2.1 rule 6) uses its own prefix, `digi-node-rotate`, over a fresh
+   node. Every signature is ECDSA P-256 + SHA-256 in IEEE P1363 encoding (64 bytes, D43); the rotation's `newKeySignature` (§2.1 rule 6) uses its own prefix, `digi-node-rotate`, over a fresh
    challenge, and pairing signs `digi-node-pairing\n{deviceCode}`. The server checks it against `public_key` (or the
    pending key during a rotation), the owner check of
    [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep), `revoked_at` and the 90-day rule.

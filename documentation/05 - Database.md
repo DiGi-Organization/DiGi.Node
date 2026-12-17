@@ -122,7 +122,8 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 | `min_logical_processors`, `min_memory_mib`, `min_free_disk_gib`, `min_gpu_memory_mib`, `min_benchmark_multi_thread` | `int NULL` | `requirements.minimum` from the manifest; `NULL` = no minimum ([06 §2.1](06%20-%20Script%20Execution%20and%20Packages.md#21-requirements)) |
 | `requires_gpu`, `allow_on_battery` | `boolean NOT NULL` | Defaults `false` and `true` |
 | `idempotent`, `max_attempts` | `boolean NOT NULL`, `int NOT NULL` | From `execution`, after the server's ceilings ([16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again)) |
-| `signature` | `bytea NOT NULL` | ECDSA P-256 + SHA-256 over the canonical manifest bytes ([06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package)) |
+| `signature` | `bytea NOT NULL` | ECDSA P-256 + SHA-256 over the canonical manifest bytes, IEEE P1363 encoding (64 bytes) ([06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package), D43) |
+| `signature_algorithm` | `smallint NOT NULL` | `NodeSignatureAlgorithm`: `Undefined = 0`, `EcdsaP256Sha256 = 1`. Sent with the signature; the tray rejects an id it does not know (D43) |
 | `content` | `bytea NULL` | The ZIP, if stored in the database (≤ 50 MiB). Otherwise `content_path` |
 | `content_path` | `text NULL` | A file in the package store folder on the API server |
 | `source` | `text NULL` | C# source of a user package (stage 2/3), kept for audit and re-compilation |
