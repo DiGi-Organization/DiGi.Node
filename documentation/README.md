@@ -38,8 +38,8 @@ code exists yet.
    talks HTTPS to a `DiGi.Node.WebAPI` extension on `api.digiproject.uk`, and that extension owns the SQL
    ([03](03%20-%20Architecture.md), [04](04%20-%20Node%20Protocol.md)).
 2. **A machine joins by pairing, not by pasting a key:** the tray shows a short code, and the signed-in user confirms it
-   on the web. The server issues a per-machine credential that is stored only as a hash. Deleting the machine from the
-   list revokes the credential ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)). A personal access token stays possible as a fallback.
+   on the web. The machine keeps a key that cannot be copied off it (TPM where present) and signs a challenge for each
+   15-minute session; the server stores only the public key. Deleting the machine from the list revokes it ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)). A personal access token stays possible as a fallback.
 3. **Everything that runs is a signed, content-addressed package.** A stage-1 "predefined script" is a package built
    and signed by the release pipeline. A stage-2/3 user script is C# source that the **server** compiles into a package
    and signs. The node caches packages by SHA-256. A job sends only hashes and JSON input, never DLLs, and the node

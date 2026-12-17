@@ -95,18 +95,21 @@ of the machine, but never a member's job input, result or log ([15 §7](15%20-%2
 | `KeepAwakeWhileRunning` | `true` | `SetThreadExecutionState` stops idle sleep while a job runs ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
 | `UpdateChannel` | `stable` | `stable` / `beta` ([09](09%20-%20Installer%20and%20Updates.md)) |
 
-`settings.json`, `credential.bin`, `journal.json` and the outbox are written atomically (temp file, flush to disk,
+`settings.json`, `identity.json`, `journal.json` and the outbox are written atomically (temp file, flush to disk,
 `File.Replace`), so a power cut leaves the old file or the new one ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)).
 
-The **node credential** is stored separately in `data\credential.bin`, protected with
-`ProtectedData.Protect(..., DataProtectionScope.CurrentUser)` and an app-specific entropy. It is never shown, never
-logged and never copied to the clipboard.
+The **node key** (D37) is held by Windows, not in a file of the tray: a persisted CNG key with export disabled, in
+the TPM (`Microsoft Platform Crypto Provider`) when one is present, else in the software key storage, created under
+the Windows user that runs the tray. `data\identity.json` holds no secret, only `{ nodeId, keyName, keyKind,
+pendingKeyName }` (the key names are `DiGi.Node-<nodeId>-<n>`). The **session token** lives in memory only. Neither is
+ever shown, logged or copied to the clipboard. Uninstalling and "Remove this machine" delete the keys.
 
 ## 6. Background loops (in the tray process)
 | Loop | Interval | Work |
 |---|---|---|
 | Heartbeat | 15 s idle / 5 s busy (the server may change it) | §3 of [04](04%20-%20Node%20Protocol.md); handles `cancelJobIds`, `jobAvailable`, `minimumVersion`, `accessSerial`. Control channel |
 | Job supervisor | event-driven | outbox and journal first (§8) → claim → fetch the manifest and missing files → verify → first-run confirmation if needed → create the job's AppContainer profile → start the worker → relay progress, checkpoints and logs (throttled) → result to the outbox → complete, fail or canceled → delete the profile and the job folder |
+| Session | after 12 min, or at once after a 401 | Challenge → sign with the node key → new 15-minute session token ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)); every 30 days the two-phase key rotation (04 §2.1 rule 6). Control channel |
 | Lease renewal | every 20 s while a job runs | Control channel, never behind a data transfer; resume after a gap ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)) |
 | Outbox | on start, on reconnect, then with backoff | Delivers final transitions the server has not confirmed ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
 | Broker | per worker request | Allowlist check → HTTP to the fixed base URI with the job token → response back to the worker ([06 §3.1](06%20-%20Script%20Execution%20and%20Packages.md#31-the-broker)) |

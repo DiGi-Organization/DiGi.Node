@@ -27,7 +27,7 @@ flowchart LR
     SP --> GUI
     AI --> GUI
     GUI -- "Bearer session JWT" --> NAPI
-    TRAY -- "HTTPS 443, node credential" --> NAPI
+    TRAY -- "HTTPS 443, node session token (TPM key)" --> NAPI
     TRAY -- "HTTPS 443, job token, allowlisted routes" --> GAPI
     NAPI --> PG
     UAPI --> PG
@@ -104,7 +104,7 @@ sequenceDiagram
 | Choice | Picked | Main reason |
 |---|---|---|
 | Node ↔ state | HTTPS to `DiGi.Node.WebAPI`; PostgreSQL stays server-only | The database is not internet-facing (N5), and no database secret may sit on a user machine |
-| Machine identity | Pairing code, then a per-node credential | Per-machine revocation by deleting the row (F12); no secret for the user to copy |
+| Machine identity | Pairing code, then a non-exportable node key (TPM where present) that signs a challenge for each 15-minute session token (D37) | Per-machine revocation by deleting the row (F12); no secret for the user to copy, and nothing on disk that works on another machine |
 | Many users on one machine | One owner, invited members as access rows; the claim goes through access; local consent in the tray | The owner keeps control; every job still runs as its own account ([15](15%20-%20Shared%20Nodes.md)) |
 | Interruptions | Lease → `Interrupted` → resume window for the same node → re-run elsewhere only if idempotent; server-side checkpoints; a durable outbox | A power cut or a lost network does not lose a long job, and nothing is applied twice ([16](16%20-%20Interruptions%20and%20Slow%20Networks.md)) |
 | Slow networks | Separate control and data channels; stall timeouts, not total timeouts; held broker requests; resumable downloads | A slow transfer never costs a healthy job its lease ([16 §8](16%20-%20Interruptions%20and%20Slow%20Networks.md#8-slow-networks-e8)) |
@@ -112,7 +112,7 @@ sequenceDiagram
 | Unit of execution | A signed, content-addressed package | One mechanism for system and user code. DLLs are never resent; integrity is checked on the node |
 | Compilation of user scripts | On the server | The node needs no Roslyn (−10 MB). Errors appear at save time. The server can analyse and sign before anything ships |
 | Isolation | Process per job + AppContainer + Job Object | Kill-to-cancel, no version conflicts, an OS-enforced sandbox |
-| Data access from a job | Through the tray broker, with a short-lived job token and a route allowlist | The worker has no network and never sees the node credential |
+| Data access from a job | Through the tray broker, with a short-lived job token and a route allowlist | The worker has no network and never sees the node key or its session token |
 | Installer and updates | Velopack | Per-user, no admin, delta updates, a "restart to update" API |
 | Web live updates | Polling (3 s while a job runs), only on the Nodes tab | No push infrastructure exists. SSE is the later upgrade |
 | Web placement | Settings tabs Account · AI Integration · Nodes, each its own route | Owner decision (Q1); deep links from the tray land on the right tab |

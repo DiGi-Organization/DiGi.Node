@@ -10,7 +10,7 @@ the relay calls. Route and parameter names below are the proposal. Once a route 
 - Bodies are JSON. DiGi objects are written with `Content(Core.Convert.ToSystem_String(x), "application/json")`, never
   `Ok(x)`. Every POST checks `HasJsonContentType()`, because `[Consumes]` alone lets a request with no `Content-Type`
   through (`Coding - AI Assistant.md` §3).
-- Statuses: 400 for invalid input, 401 for a missing, unknown or revoked credential, 404 for an unknown resource or one
+- Statuses: 400 for invalid input, 401 for a missing, expired, unknown or revoked session token or node key, 404 for an unknown resource or one
   owned by someone else (never 403, which would confirm it exists), 409 for a state conflict (a job already finished,
   a lease lost), 413 when a body is over its limit, 426 when the node is below the minimum version, 429 for rate
   limits, 503 when the database is unavailable or `NodeServiceDisabled` when the `Node.json` kill switch is off (D36;
@@ -19,7 +19,8 @@ the relay calls. Route and parameter names below are the proposal. Once a route 
 - **Every node transition is idempotent and claim-checked:** it carries the `claimId` of the claim it belongs to.
   Repeating a transition that already happened answers 200 with the current state, because a response can be lost
   after the server committed ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)).
-- Every request from a node carries `Authorization: Bearer digi_node_…`, plus `X-DiGi-Node-Version: <app version>`.
+- Every request from a node carries `Authorization: Bearer digi_node_…`, a **15-minute session token** obtained by
+  signing a server challenge with the node key (§2.5, D37), plus `X-DiGi-Node-Version: <app version>`.
 - `CancellationToken` last in every action and passed through to the converter.
 - Enums travel as integers (`Coding - WebAPI Contracts.md`, client checklist).
 
@@ -33,15 +34,17 @@ sequenceDiagram
     participant T as Tray (unpaired)
     participant N as DiGi.Node.WebAPI
     actor U as User (signed in on gis.digiproject.uk)
-    T->>N: POST node/pairings {machineName, osVersion, appVersion, hardware}
+    T->>T: create a non-exportable P-256 node key (TPM, else software key storage)
+    T->>N: POST node/pairings {machineName, osVersion, appVersion, hardware, publicKey, keyKind}
     N-->>T: {deviceCode (secret), userCode "K7Q-4MZ", verificationUri, expiresIn 600, interval 5}
     T->>U: shows userCode and opens verificationUri?code=K7Q-4MZ in the default browser
     U->>N: (via relay) POST node/user/pairings/approve {userCode, name}
     loop every 5 s until approved or expired
-        T->>N: POST node/pairings/token {deviceCode}
+        T->>N: POST node/pairings/token {deviceCode, signature by the node key}
     end
-    N-->>T: {nodeId, nodeCredential "digi_node_…"} (a repeat within 2 min re-issues and revokes the first)
-    T->>T: store the credential with DPAPI (CurrentUser)
+    N-->>T: {nodeId} (no secret: a repeat within 2 min answers the same)
+    T->>N: POST node/session/challenge, then POST node/session (§2.5)
+    N-->>T: {sessionToken "digi_node_…", expiresIn 900}
 ```
 
 ### 2.1 Rules
@@ -53,23 +56,35 @@ sequenceDiagram
 3. Approval needs a fresh session (signed in within the last hour, which matches the existing 1-hour JWT). It is a
    POST through the relay, so it inherits the JSON-only CSRF defence.
 4. The token endpoint answers `authorization_pending` (400, as RFC 8628 does) while waiting, `slow_down` if polled
-   faster than `interval`, and `expired_token` after 10 minutes. **Only one credential is ever valid:** a repeat call
-   within 2 minutes of the first answer (the answer was lost, or the power failed before the tray stored it) issues a
-   new credential and revokes the previous one. The device code is deleted at the node's first heartbeat, or 2 minutes
-   after the first answer ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)).
-5. Credential: `digi_node_` + 32 random bytes Base64url. Only the SHA-256 is stored in `node.credential_hash`, the same
-   format rules as `digi_pat_` (`Coding - WebAPI Access Tokens.md` §2). The prefix lets secret scanners and logs
-   recognise it.
-6. **Lifetime:** the credential does not expire on a clock, because nodes are unattended. It dies when the node is
+   faster than `interval`, and `expired_token` after 10 minutes. The token call must carry a valid signature of the
+   device code by the key registered in the pairing request. This proves the tray holds that key, so nobody can
+   register a public key they do not own (for example another node's, which the `UNIQUE` index on `public_key` also
+   refuses).
+   **No secret is issued:** the answer is only the `nodeId`, so a repeat within 2 minutes of the first answer (the
+   answer was lost, or the power failed before the tray stored it) simply answers the same. The device code is deleted
+   at the node's first session, or 2 minutes after the first answer
+   ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)).
+5. **Node key (proof of possession, D37):** an ECDSA P-256 key created by the tray at pairing with export disabled.
+   The tray uses the TPM (`Microsoft Platform Crypto Provider`) when one is present, else the software key storage
+   (`Microsoft Software Key Storage Provider`), and reports which as `keyKind` (`NodeKeyKind`: `Undefined = 0`,
+   `Software = 1`, `Tpm = 2`). The server stores only the public key (`node.public_key`, SPKI Base64) and the kind; the
+   Nodes tab shows it. **The kind is the tray's own report:** without TPM key attestation the server cannot verify
+   it, so no server rule may grant more to a `Tpm` node; it is information for the owner. A rotation that moves a
+   node from `Tpm` to `Software` raises an event for the owner. Measured on 2026-12-17 (a Windows 11 machine): TPM key
+   creation 106 ms and **13.8 ms per signature**, software 7 ms and 0.2 ms, and both refused a private-key
+   export. Because a TPM signature is slow and shared with Windows Hello, the key signs **one challenge per session**, never every request.
+6. **Lifetime:** the node key does not expire on a clock, because nodes are unattended. It dies when the node is
    deleted, when the owner's account is deleted (the reconciliation sweep, [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)), or when it is
-   rotated. The tray rotates it every 30 days, in **two
-   phases**: `POST node/credential/rotate` returns a new secret, the tray stores it atomically, and
-   `POST node/credential/rotate/confirm` (sent with the new secret) ends the old one. Unconfirmed, the old secret stays
-   valid for 7 days, so a power cut between the two steps never locks the node out
+   rotated. The tray rotates it every 30 days, in **two phases**: it creates a new key, and
+   `POST node/key/rotate {newPublicKey, newKeyKind, challenge, newKeySignature}`, sent with a session of the old key,
+   registers it as pending (repeating it with the same key answers 200; a different key while one is pending answers
+   409); `POST node/key/rotate/confirm`, sent with a session obtained by the **new** key, ends the
+   old one, and the tray then deletes the old key. Unconfirmed, the old key stays valid for 7 days, so a power cut
+   between the two steps never locks the node out
    ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)). **The server
-   enforces rotation:** a credential older than 30 days is accepted only on the rotate route. A credential unused for
-   90 days is revoked automatically. Proof of possession (a non-exportable key) is the phase-2 hardening
-   ([07](07%20-%20Security.md) T6). (Q4 in [13](13%20-%20Decisions%20and%20Open%20Questions.md).)
+   enforces rotation:** a session of a key older than 30 days is accepted only on the rotate routes. A key unused for
+   90 days is revoked automatically. Losing the key (the TPM cleared, a motherboard swap, a Windows reinstall) means
+   pairing again with "Replace an existing machine" (§2.2). (Q4 and D37 in [13](13%20-%20Decisions%20and%20Open%20Questions.md).)
 7. Maximum **10 nodes per user** (configurable). Pairing beyond that answers 409.
 
 ### 2.2 Re-pairing and reinstall
@@ -83,14 +98,46 @@ Identity follows the credential, never the machine name: two machines may share 
 cancels the queued and running jobs that target it, its owner's and its members' (`CancelRequested`, then `Canceled`
 when the lease expires; reason `NodeDeleted`), and removes the row after the retention period ([05](05%20-%20Database.md)).
 Jobs with a wider target (`OwnNodes`, `AnyAccessibleNode`) stay queued for other nodes.
-The node's next request gets 401. The tray then stops its worker, deletes the stored credential and shows "This
-machine was removed from your account".
+The node's next request gets 401, and so does its next session request. The tray then stops its worker, deletes the
+node key and shows "This machine was removed from your account".
 
 ### 2.4 Fallback: a personal access token
 For headless or scripted installs (a server node, CI), the tray also accepts a PAT with a new scope
-`AccessTokenScope.NodeRegister = "node.register"`. It is used **once**, to call `POST node/nodes/register`, which returns
-a normal node credential. The PAT is never stored by the tray. This keeps the rule that a PAT opens only routes that opt
-in for its scope (`Coding - WebAPI Access Tokens.md` §3) and keeps day-to-day node traffic on per-node credentials.
+`AccessTokenScope.NodeRegister = "node.register"`. It is used **once**, to call
+`POST node/nodes/register {publicKey, keyKind, …}`, which registers the node key exactly as pairing does and returns
+the `nodeId`. The PAT is never stored by the tray. This keeps the rule that a PAT opens only routes that opt in for its
+scope (`Coding - WebAPI Access Tokens.md` §3) and keeps day-to-day node traffic on per-node keys and session tokens.
+
+### 2.5 Session tokens (proof of possession)
+The node key never leaves the machine; what travels is a short-lived bearer token obtained by signing a challenge.
+
+1. `POST node/session/challenge {nodeId}` → `{challenge, expiresIn 60}`: 32 random bytes, held in server memory for
+   60 s. Each call makes a new challenge, and several may be outstanding, so a stranger who asks for challenges with a
+   known `nodeId` takes nothing from the tray. A challenge is **removed at its first use, whether the signature is
+   valid or not**, so it can never be tried twice. A server restart only makes the tray ask again. A server
+   challenge instead of a timestamp means a wrong machine clock never locks a node out.
+2. `POST node/session {nodeId, challenge, signature}` → `{sessionToken "digi_node_…", expiresIn 900}`. The signature
+   covers the UTF-8 bytes of `digi-node-session\n{nodeId}\n{challenge}`, so it cannot be replayed on another route or
+   node; the rotation's `newKeySignature` (§2.1 rule 6) uses its own prefix, `digi-node-rotate`, over a fresh
+   challenge, and pairing signs `digi-node-pairing\n{deviceCode}`. The server checks it against `public_key` (or the
+   pending key during a rotation), the owner check of
+   [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep), `revoked_at` and the 90-day rule.
+3. The session token is `digi_node_` + 32 random bytes Base64url, the format of `digi_pat_`
+   (`Coding - WebAPI Access Tokens.md` §2). Only its SHA-256 is stored (`node.node_session`), with `expires_at`. It is
+   kept **in memory only** by the tray, never on disk, so a backup or a copied data folder holds nothing usable.
+   Every request checks the session's node for `revoked_at`, so deleting a machine ends its sessions at once. An
+   owner's deleted account ends them within the 5-minute owner cache of
+   [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep).
+4. The tray asks for a new session after 12 minutes, or at once after a 401. Both the control and the data channel
+   ([16 §8.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#81-two-channels)) use the same token. A session request is two
+   small round trips every 15 minutes, well inside the Cloudflare limits (D33).
+5. Limits: challenges 30 per IP per minute; sessions 10 per node per minute and 60 per hour. A failed signature never
+   locks the node (that would let a stranger lock it out), but repeated failures raise an event for the owner
+   ([17](17%20-%20User%20Information%20and%20Notifications.md)).
+6. **What a thief gets:** a copied session token works for at most 15 minutes, on the node routes only. Malware
+   running as the user on the machine can still ask the key for signatures while it is there (out of scope,
+   [07 §1](07%20-%20Security.md#1-assets-and-actors)), but cannot take the key away, so removing it ends its access within
+   15 minutes. A software key can be extracted by malware with administrator rights; a TPM key cannot.
 
 ## 3. Heartbeat and status
 `POST node/heartbeat` every **15 s** while idle and every **5 s** while a job runs (the job's progress posts count as
@@ -238,7 +285,7 @@ then compares only scores of the same version (Q33).
 - It authenticates the broker's calls to data routes **as the job owner**, limited to the routes of the job's
   capabilities. DiGi.GIS.WebAPI validates it through an `IJobTokenValidator`, which mirrors `IAccessTokenValidator`:
   it lives in DiGi.WebAPI so that GIS never references DiGi.Node, and resolves to `(email, capabilities)`.
-- Why not the node credential: a node credential can claim jobs; a job token cannot. Why not the user's session: nodes
+- Why not the node's session token: a session token can claim jobs; a job token cannot. Why not the user's session: nodes
   run unattended for hours. The token is the "act as the user, never more" rule (`Coding - AI Assistant.md` §1) applied
   to one job. On a shared node it acts as the **job owner** (the member), never as the node owner.
 
@@ -269,8 +316,8 @@ ends as `failed`, with the reason. This matches the `CancelableBackgroundTask` r
 
 ## 6. User-facing routes (session JWT; some read routes also accept a token)
 These are called by the `DiGi.User.WebAPI.UI` relay ([10](10%20-%20Web%20UI.md)) and by the AI Assistant's tools with the
-user's own session ([10 §4](10%20-%20Web%20UI.md#4-ai-models-choosing-and-using-machines)). A node credential or a job
-token is refused on all of them. A personal access token is refused too, **except** on the read routes marked
+user's own session ([10 §4](10%20-%20Web%20UI.md#4-ai-models-choosing-and-using-machines)). A node session token or a
+job token is refused on all of them. A personal access token is refused too, **except** on the read routes marked
 **`node.read`** below, which opt in for that one scope, so that an external AI model can see the user's machines, their
 specifications and fit (`Coding - WebAPI Access Tokens.md` §3: opt in per route, read routes by default). Running a
 job with a token is a separate scope, `node.run`, and is not opted in until Q34 is answered.

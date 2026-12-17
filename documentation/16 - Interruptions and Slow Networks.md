@@ -41,7 +41,7 @@ exceeds its limits is a **failure** (`Failed`), as before.
 6. **Control traffic is never queued behind data traffic** (§8.1).
 7. **Every local file that must survive a power cut is written atomically:** write to `<name>.tmp`,
    `FileStream.Flush(flushToDisk: true)`, then `File.Replace` (or `File.Move` when the target does not exist yet). The
-   reader sees the old file or the new one, never half of one. This covers `settings.json`, `credential.bin`,
+   reader sees the old file or the new one, never half of one. This covers `settings.json`, `identity.json`,
    `journal.json`, the outbox and every cached package file.
 
 ## 3. Job states with interruptions
@@ -173,9 +173,9 @@ On every start, before the first claim and after the canary:
 
 **Limit (unattended machines):** the tray starts at Windows sign-in (`HKCU\...\Run`). After a power cut, a machine that
 nobody signs in to does not come back. Its job is resumed elsewhere if it is re-runnable, or ends `Expired`. A task
-that starts without sign-in needs the user's password or an S4U logon, and DPAPI `CurrentUser` cannot open the node
-credential under S4U, so this is not offered (Q30). Users who want unattended recovery turn on Windows automatic
-sign-in themselves.
+that starts without sign-in needs the user's password or an S4U logon. A software node key is protected by the user's
+DPAPI keys, which S4U cannot open; whether a TPM key opens under S4U is untested. So this is not offered (Q30).
+Users who want unattended recovery turn on Windows automatic sign-in themselves.
 
 ### 6.3 Shutdown, sleep and exit (E2, E3, E5)
 | Event | Tray |
@@ -192,15 +192,18 @@ never arrives, the lease expiry gets to the same state within `leaseSeconds`.
 
 ### 6.4 Credentials and pairing survive a power cut
 Two existing flows lose the node's identity if power fails at the wrong moment. Both change ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)):
-- **Credential rotation becomes two-phase.** `POST node/credential/rotate` returns the new secret; the old one stays
-  valid. The tray writes the new secret atomically, then calls `POST node/credential/rotate/confirm` **with the new
-  secret**, and only then does the server drop the old one. Unconfirmed, the old one stays valid for 7 days. Before,
-  the old secret died after 5 minutes, so a power cut between the server's answer and the tray's write locked the node
-  out for good.
-- **Pairing completion can be repeated once.** The token endpoint may be called again with the same `deviceCode` for
-  2 minutes after the first answer. A repeat issues a new credential and revokes the previous one, so there is still
-  only one valid credential. The device code is deleted at the node's first heartbeat or after the 2 minutes. Before,
-  a power cut after the answer left a "Pending" node that could never connect.
+- **Key rotation is two-phase** (D21, with the node key of D37). The tray creates the new key and writes its name to
+  `identity.json` as `pendingKeyName` atomically, then calls `POST node/key/rotate` with a session of the old key; the
+  server keeps the new public key as pending and the old key valid. The tray then opens a session with the **new** key
+  and calls `POST node/key/rotate/confirm`; only then does the server drop the old key, and the tray deletes it.
+  Unconfirmed, the old key stays valid for 7 days. A power cut at any point leaves the tray holding a key the server
+  still accepts: before the rotate call the old one, after it both, after the confirm the new one. On start, a key
+refused with 401 while `pendingKeyName` is set makes the tray try the pending key, and promote it when it works.
+- **Pairing completion can be repeated.** The token endpoint may be called again with the same `deviceCode` for
+  2 minutes after the first answer. It issues no secret (the answer is the `nodeId`, the key never travels), so a
+  repeat answers the same. The device code is deleted at the node's first session or after the 2 minutes. Before,
+  a power cut after the answer left a "Pending" node that could never connect. The node key is created and its name
+  written to `identity.json` **before** the pairing request, so a power cut there only means starting the pairing again.
 
 ## 7. Lease, renewal and the worker during an outage (E6–E9)
 | Parameter | Value | Why |

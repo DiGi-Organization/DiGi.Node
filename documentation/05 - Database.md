@@ -36,12 +36,12 @@ account is deleted, and no transaction spans both databases. Five rules replace 
 - **Daily, in `NodeSweepService`:** collect every distinct `user_id` in `node.*`, ask `IUserDirectory.ExistingUserIdsAsync`
   in batches of 1,000, and mark each missing id with `orphaned_at` (table `node.orphaned_account`).
 - **After 7 days of grace** (an account restored within a week keeps its machines), the sweep deletes that id's data
-  in one `node_main` transaction: revoke its node credentials, end its queued and running jobs `Canceled` with reason
+  in one `node_main` transaction: revoke its nodes (keys and sessions), end its queued and running jobs `Canceled` with reason
   `AccountDeleted`, revoke its grants (as owner and as member), expire its artifact references, delete its
   notification preferences. Events addressed to it are deleted; events it caused for others stay, without the e-mail.
 - **A missing id that reappears** (a restore of the user database) is unmarked.
-- **Claim-time and rotation check:** a claim and a credential rotation check the job's creator and the node's owner
-  through `IUserDirectory`, cached for 5 minutes. A deleted owner's node is refused (`401`, `NodeOwnerDeleted`), and
+- **Claim-time and session check:** a claim, a new session and a key rotation check the job's creator and the node's
+  owner through `IUserDirectory`, cached for 5 minutes. A deleted owner's node is refused (`401`, `NodeOwnerDeleted`), and
   a deleted creator's job is skipped. The worst case is about 5 minutes of a deleted account's queued jobs still
   being claimed.
 
@@ -56,9 +56,11 @@ no longer has, or accounts that seem to have no machines.
 |---|---|---|
 | `id` | `uuid` PK | Generated at pairing |
 | `email` | `text NOT NULL` | The owner, stored as `user_id` + e-mail copy (§1.1); no FK, removed by the reconciliation sweep (§1.2); index |
-| `credential_hash` | `text NOT NULL UNIQUE` | SHA-256 hex of `digi_node_…` |
-| `previous_credential_hash` | `text NULL` | Valid until `previous_valid_until` (rotation overlap) |
-| `previous_valid_until` | `timestamptz NULL` | |
+| `public_key` | `text NOT NULL UNIQUE` | The node key's public part, SPKI Base64 (P-256). The private key never leaves the machine ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules) rule 5, D37) |
+| `key_kind` | `smallint NOT NULL` | `NodeKeyKind`: `Undefined = 0`, `Software = 1`, `Tpm = 2`. Shown in the Nodes tab. The tray's own report, not verified without TPM attestation, so it never grants anything ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules) rule 5) |
+| `key_created_at` | `timestamptz NOT NULL` | Age of the current key. Sessions of a key older than 30 days are accepted only on the rotate routes. Set to the confirm time when a rotation is confirmed |
+| `pending_public_key`, `pending_key_kind` | `text NULL UNIQUE`, `smallint NULL` | A rotation's new key, until confirmed |
+| `pending_since` | `timestamptz NULL` | The old key stays valid until the new one is confirmed, at most 7 days ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)) |
 | `machine_name` | `text NOT NULL` | `Environment.MachineName`, as reported |
 | `display_name` | `text NULL` | The tray's override. `NULL` means "use `machine_name`". 1–100 characters, no control characters |
 | `app_version`, `worker_version`, `runtime_api` | `text` | From the heartbeat |
@@ -66,7 +68,6 @@ no longer has, or accounts that seem to have no machines.
 | `specification_hash`, `specification_at` | `text NULL`, `timestamptz NULL` | `specification_at` gives "as of 3 days ago" for an unavailable machine |
 | `logical_processors`, `memory_mib`, `free_disk_gib`, `gpu_memory_mib`, `benchmark_multi_thread` | `int NULL` | Copied from `specification` for the claim's requirement filter. `gpu_memory_mib` is the largest `dedicatedMemoryMiB` among GPUs with `direct3D12`, `NULL` without one |
 | `max_cpu_percent`, `on_battery` | `smallint NULL`, `boolean NULL` | From the heartbeat (settings and live power state) |
-| `previous_confirmed_at` | `timestamptz NULL` | Two-phase rotation: the old hash stays valid until the new one is confirmed, at most 7 days ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)) |
 | `state` | `smallint NOT NULL DEFAULT 0` | The node's own state, `NodeState`: `Undefined = 0` (never reported), `Idle = 1`, `Busy = 2`, `Paused = 3`, `Updating = 4` |
 | `busy_reason` | `smallint NOT NULL DEFAULT 0` | `Undefined = 0`, `Job = 1`, `OtherWindowsUser = 2` ([15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)) |
 | `accept_shared_jobs` | `boolean NOT NULL DEFAULT false` | From the heartbeat: the tray's local consent ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Shown to members, never set by the server |
@@ -95,9 +96,16 @@ Indexes: `(email) WHERE revoked_at IS NULL` for "machines shared with me"; `(nod
 
 ### `node.pairing`
 `device_code_hash text PK`, `user_code text UNIQUE`, `machine_name`, `os_version`, `app_version`, `request_ip_country`,
-`expires_at`, `approved_email NULL`, `approved_name NULL`, `node_id NULL`, `token_issued_at NULL`. A row is deleted at
-the node's first heartbeat, 2 minutes after `token_issued_at`, or on expiry, so a lost token answer can be repeated
-once ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)).
+`public_key`, `key_kind`, `expires_at`, `approved_email NULL`, `approved_name NULL`, `node_id NULL`,
+`token_issued_at NULL`. A row is deleted at the node's first session, 2 minutes after `token_issued_at`, or on expiry,
+so a lost token answer can be repeated
+([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)).
+
+### `node.node_session`
+`token_hash text PK` (SHA-256 hex of the `digi_node_…` session token), `node_id uuid NOT NULL` (FK `node.node(id)
+ON DELETE CASCADE`), `key_public_hash text NOT NULL` (which key signed it, so a confirmed rotation can end the old
+key's sessions), `created_at`, `expires_at` (15 minutes). Index `(node_id)`. The sweep deletes expired rows every
+minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)).
 
 ### `node.package`
 | Column | Type | Notes |

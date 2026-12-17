@@ -88,7 +88,7 @@ Python follows C# in stage 2 at the earliest ([06 §8](06%20-%20Script%20Executi
 | **Checkpoint** | A small JSON document, stored on the server, that tells a resumed job how far it got ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
 | **Outbox** | The tray's durable folder of final results the server has not confirmed yet |
 | **Pairing** | The one-time flow that turns an anonymous install into a node owned by an account ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)) |
-| **Node credential** | The per-node secret (`digi_node_…`), stored on the server as a hash, revoked when the node is deleted |
+| **Node key** | The per-node ECDSA key, created at pairing with export disabled (TPM where present); the server stores only its public key. It signs a challenge for each 15-minute **session token** (`digi_node_…`, stored as a hash). Revoked when the node is deleted (D37) |
 | **Job** | One run of one package entry point with one JSON input, owned by the account that created it. After an interruption it may continue on the same or another node |
 | **Package** | An immutable, content-addressed (SHA-256), signed ZIP: assemblies, a manifest and an entry point |
 | **System package** | A package built and signed by the DiGi release pipeline with the offline release key. Stage-1 "predefined scripts" are these |
