@@ -21,7 +21,7 @@ code exists yet.
 | 07 | [Security](07%20-%20Security.md) | Threat model, risks, mitigations, alternatives considered |
 | 08 | [Tray Application](08%20-%20Tray%20Application.md) | DiGi.Node.UI: windows, menu, machine name, local settings |
 | 09 | [Installer and Updates](09%20-%20Installer%20and%20Updates.md) | Single-file installer, in-app update, signing, release feed |
-| 10 | [Web UI](10%20-%20Web%20UI.md) | Settings tabs (Account, AI Integration, Nodes); machines, runs and jobs in Nodes; relay routes |
+| 10 | [Web UI](10%20-%20Web%20UI.md) | Settings tabs (Account, Integrations, Nodes); machines, runs and jobs in Nodes; relay routes |
 | 11 | [Pilot - Solar Radiation](11%20-%20Pilot%20-%20Solar%20Radiation.md) | The first job end to end, with data volumes |
 | 12 | [Roadmap](12%20-%20Roadmap.md) | Phases, issues per repository, acceptance criteria |
 | 13 | [Decisions and Open Questions](13%20-%20Decisions%20and%20Open%20Questions.md) | Decision log with alternatives; questions for the owner with recommended answers |

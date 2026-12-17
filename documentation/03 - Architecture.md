@@ -5,7 +5,7 @@
 flowchart LR
     subgraph Browser["Browser (signed-in user)"]
         SA["Settings → Account"]
-        SI["Settings → AI Integration<br/>(access tokens)"]
+        SI["Settings → Integrations<br/>(access tokens)"]
         SP["Settings → Nodes<br/>(machines, run, jobs)"]
         AI["AI Assistant (stage 3)"]
     end
@@ -56,7 +56,7 @@ their siblings (Q19, D35, D49).
 | **DiGi.Node.UI** (later) | `DiGi.Node.UI` | `WinExe`, `net10.0-windows` | The tray: pairing, heartbeat, broker, package cache, worker supervisor, update UI. Built on `DiGi.UI.Windows.TrayApplicationContext<TWindow>` |
 | | `DiGi.Node.Worker` | `Exe`, `net10.0` | Loads one package into a fresh process, runs its entry point, and speaks JSON lines on stdin/stdout. **References only `DiGi.Node.Runtime`**, plus Roslyn only if the fallback in [06 §4](06%20-%20Script%20Execution%20and%20Packages.md#4-scripts-become-packages) is chosen |
 | | `installer/` | Velopack `vpk` scripts | `Setup.exe`, full and delta packages, release feed ([09](09%20-%20Installer%20and%20Updates.md)) |
-| **DiGi.User.WebAPI.UI** | existing | becomes a Razor class library | Page routes `/settings/{account,ai,nodes}`; **the settings views** (`SettingsAccount`, `SettingsAI`, `SettingsNodes`, `_SettingsTabs`) and their styles, shared by every host; the `SettingsTabs` host option; relay routes `user/nodes...`; `digiUser.setupNodes(...)` in `user.js` ([10](10%20-%20Web%20UI.md), D50) |
+| **DiGi.User.WebAPI.UI** | existing | becomes a Razor class library | Page routes `/settings/{account,integrations,nodes}`; **the settings views** (`SettingsAccount`, `SettingsIntegrations`, `SettingsNodes`, `_SettingsTabs`) and their styles, shared by every host; the `SettingsTabs` host option; relay routes `user/nodes...`; `digiUser.setupNodes(...)` in `user.js` ([10](10%20-%20Web%20UI.md), D50) |
 | **DiGi.GIS.WebAPI.UI** | existing | — | Drops its own `Settings.cshtml`; lists all three tabs in `SettingsTabs` (D50) |
 | **DiGi.WebAPI.UI** | existing | — | Drops its own `Settings.cshtml`; lists all three tabs in `SettingsTabs` (D50) |
 | **DiGi.WebAPI** | existing | — | New `AccessTokenScope` constants only if the PAT fallback is kept ([04 §2.4](04%20-%20Node%20Protocol.md#24-fallback-a-personal-access-token)) |
@@ -118,7 +118,7 @@ sequenceDiagram
 | Data access from a job | Through the tray broker, with a short-lived job token and a route allowlist | The worker has no network and never sees the node key or its session token |
 | Installer and updates | Velopack | Per-user, no admin, delta updates, a "restart to update" API |
 | Web live updates | Polling (3 s while a job runs), only on the Nodes tab | No push infrastructure exists. SSE is the later upgrade |
-| Web placement | Settings tabs Account · AI Integration · Nodes, each its own route | Owner decision (Q1); deep links from the tray land on the right tab |
+| Web placement | Settings tabs Account · Integrations · Nodes, each its own route | Owner decision (Q1); deep links from the tray land on the right tab |
 
 ## 5. What stays on the server
 DDL, bulk SQL and imports that need database credentials (the `UIPostgreSQL*` server tasks) remain in

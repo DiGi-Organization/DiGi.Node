@@ -23,7 +23,7 @@ them, controlled from one place: the account's web pages. The same work is visib
 | Id | Requirement | Source |
 |---|---|---|
 | F1 | A tray application registers the machine with the user's account | brief |
-| F2 | The Settings page lists the user's machines: name, tray version, status with a coloured dot (green available, red unavailable, …) and a delete icon. Settings is split into the tabs **Account**, **AI Integration** and **Nodes**; machines, runs and jobs live in **Nodes** | brief; tabs: owner decision Q1 |
+| F2 | The Settings page lists the user's machines: name, tray version, status with a coloured dot (green available, red unavailable, …) and a delete icon. Settings is split into the tabs **Account**, **Integrations** and **Nodes**; machines, runs and jobs live in **Nodes** | brief; tabs: owner decision Q1 |
 | F3 | The machine name defaults to the Windows machine name and can be overridden in the tray | brief |
 | F4 | A job is a C# or Python script (as text) plus JSON data, run through DiGi.Scripting | brief |
 | F5 | Progress and cancellation in both the tray and the web page | brief |

@@ -1,6 +1,6 @@
-# 10 — Web UI (Settings tabs: Account, AI Integration, Nodes)
+# 10 — Web UI (Settings tabs: Account, Integrations, Nodes)
 
-**Owner decision (Q1, 2026-12-16):** Settings is split into tabs: **Account**, **AI Integration** and **Nodes**. The
+**Owner decisions (Q1, 2026-12-16; Q25, D51, 2026-12-17):** Settings is split into tabs: **Account**, **Integrations** and **Nodes**. The
 machine list, running a script and the job list live in the **Nodes** tab. There is no separate `/nodes` page.
 
 Owners follow the access-token precedent (`Coding - WebAPI Access Tokens.md` §1, §4):
@@ -10,7 +10,7 @@ Owners follow the access-token precedent (`Coding - WebAPI Access Tokens.md` §1
 | Page routes `/settings/{tab}` (sign-in redirect, tab whitelist) | `DiGi.User.WebAPI.UI/…/Classes/Controller/UserController.cs`, which already serves `/settings` |
 | Relay routes `user/nodes...` (cookie → `Bearer` upstream, JSON-only POST) | the same controller library (`UserController` or a sibling `NodeController`) |
 | Script `digiUser.setupNodes(sectionId)`, `digiUser.setupNodeJobs(sectionId)`, `digiUser.setupNodePairing(sectionId)`, `digiUser.setupNodeSharing(sectionId)`, `digiUser.setupNodeActivity(sectionId)`, `digiUser.setupNodeBell(elementId)` | `DiGi.User.WebAPI.UI/wwwroot/js/user.js`, copied to hosts by `CopyUserAssets`. **Never forked** |
-| Markup and style: one view per tab plus the tab bar partial | The host: `DiGi.GIS.WebAPI.UI/Views/User/Settings*.cshtml`, `_SettingsTabs.cshtml`, `gis-theme.css` |
+| Markup and style: one view per tab plus the tab bar partial | `DiGi.User.WebAPI.UI/Views/User/Settings*.cshtml`, `_SettingsTabs.cshtml` and the settings styles, shared by every host (D50); the host keeps its layout and theme and lists its tabs in `SettingsTabs` |
 | Upstream routes | `DiGi.Node.WebAPI` `node/user/...` ([04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-some-read-routes-also-accept-a-token)) |
 
 ## 1. Settings structure
@@ -18,7 +18,7 @@ Owners follow the access-token precedent (`Coding - WebAPI Access Tokens.md` §1
 | Tab | URL | Content | Today |
 |---|---|---|---|
 | **Account** | `/settings/account` | Profile (first and last name), later password, sessions and account deletion | The hero card of today's `Settings.cshtml` |
-| **AI Integration** | `/settings/ai` | **Personal access tokens** (moved here: they exist so that scripts and AI models can call the API as the user; scopes include `node.read`, so a model can see machines and their specifications, §4.2); later the AI Assistant preferences (provider disclosure, history) and, in stage 3, the per-user switch "Let the assistant create node scripts" (shown only to users in its allowlist) | The access-token card of today's `Settings.cshtml` |
+| **Integrations** | `/settings/integrations` | **Personal access tokens** (moved here: they exist so that scripts and AI models can call the API as the user; scopes include `node.read`, so a model can see machines and their specifications, §4.2); later the AI Assistant preferences (provider disclosure, history) and, in stage 3, the per-user switch "Let the assistant create node scripts" (shown only to users in its allowlist) | The access-token card of today's `Settings.cshtml` |
 | **Nodes** | `/settings/nodes` | Machines, Run a calculation, Jobs; stage 2 adds My scripts (§2) | New |
 
 `/settings` itself answers **302 → `/settings/account`**, so the existing navigation link (`~/settings` in the GIS
@@ -41,7 +41,7 @@ Each tab is its own server route and its own view; the tab bar is a row of links
 |---|---|---|
 | `GET /settings` | 302 → `/settings/account` | — |
 | `GET /settings/account` | sign-in check → view | `Views/User/SettingsAccount.cshtml` |
-| `GET /settings/ai` | sign-in check → view | `Views/User/SettingsAI.cshtml` |
+| `GET /settings/integrations` | sign-in check → view | `Views/User/SettingsIntegrations.cshtml` |
 | `GET /settings/nodes` | sign-in check → view | `Views/User/SettingsNodes.cshtml` |
 | `GET /settings/nodes/pair?code=` | sign-in check → the Nodes view in pairing mode | `Views/User/SettingsNodes.cshtml` (model flag) |
 
@@ -52,7 +52,7 @@ Each tab is its own server route and its own view; the tab bar is a row of links
   its own at the same path.
 - **Which tabs a host offers:** each host lists them in its user options (`SettingsTabs`). A tab it does not list answers
   **404**, and the tab bar shows only the listed tabs. `gis.digiproject.uk` and `digi.digiproject.uk` (DiGi.WebAPI.UI)
-  both list Account, AI Integration and Nodes, so a user sees the same settings on either site. Sections that need a host
+  both list Account, Integrations and Nodes, so a user sees the same settings on either site. Sections that need a host
   feature (the AI Assistant preferences) show only on a host that has it.
 - **Sign-in stays per host:** the session cookie is host-only (`UserTokenCookieOptions`, no `Domain`), so a user signs
   in once on each site. The data is common because both hosts talk to the same user service. The tray's pairing link
@@ -61,13 +61,13 @@ Each tab is its own server route and its own view; the tab bar is a row of links
 ### 1.4 Guideline impact
 `Coding - WebAPI Access Tokens.md` §1 and §4 name the GIS host's `Views/User/Settings.cshtml` as the page of the token
 card. When the split lands, that guideline is updated in the same change (through the `digi-guideline-change`
-workflow): the card moves to `SettingsAI.cshtml` in DiGi.User.WebAPI.UI (D50), and the `data-role` hooks and `digiUser.setupAccessTokens('<section
+workflow): the card moves to `SettingsIntegrations.cshtml` in DiGi.User.WebAPI.UI (D50), and the `data-role` hooks and `digiUser.setupAccessTokens('<section
 id>')` stay as they are.
 
 ## 2. Nodes tab
 ```
 ┌ Settings ─────────────────────────────────────────────────────────────┐
-│  Account │ AI Integration │ [Nodes]                                    │
+│  Account │ Integrations │ [Nodes]                                      │
 ├ Machines ─────────────────────────────────────── [Download DiGi Node] ┤
 │ Run DiGi calculations on your own computers.                           │
 │ ● Studio workstation (JAKUB-WS)   0.1.3   Available · 2 jobs 2 s ago 🗑 │
@@ -266,7 +266,7 @@ shared system prompt.
 | `run_node_job` | **effect** | `packageId`, `inputJson`, `nodeId` or `target`, `reason` | "Waiting for the user's confirmation", then the job id. **The user must press Run** in a confirmation card | 1 |
 | `get_node_job` | read | `jobId` | Status, progress, machine, its recent events, what it wrote, and a short summary of the result | 1 |
 | `list_node_events` | read | `since?`, `nodeId?`, `jobId?` | The user's recent events as short lines (who, what, where), at most 30. Event text includes names from machines and other users, so it is treated as possibly injected (T28) | 1 |
-| `create_node_script` | effect | source, header | Diagnostics or a package id. Allowlisted per user (`AllowedNodeScriptUserIds`, its own key, deny by default), plus the user's switch in **AI Integration** (§1.1) | 3 |
+| `create_node_script` | effect | source, header | Diagnostics or a package id. Allowlisted per user (`AllowedNodeScriptUserIds`, its own key, deny by default), plus the user's switch in **Integrations** (§1.1) | 3 |
 
 The machine tools need only stage 1 (system packages), so they can ship before model-written scripts.
 
@@ -326,7 +326,7 @@ invocations, each with its machine). A full script is used only when no plan fit
 
 ### 4.2 External AI models with a personal access token
 A model outside DiGi (a desktop assistant, a script, an agent) uses a personal access token that the user creates in
-**AI Integration** (§1.1), sent as `Authorization: Bearer` straight to `api.digiproject.uk` (the relay forwards only the
+**Integrations** (§1.1), sent as `Authorization: Bearer` straight to `api.digiproject.uk` (the relay forwards only the
 session cookie, `Coding - WebAPI Access Tokens.md` §3–§5).
 
 | Scope | Routes | Status |
@@ -336,7 +336,7 @@ session cookie, `Coding - WebAPI Access Tokens.md` §3–§5).
 
 - The responses are the same JSON the page and the Assistant read, so an external model gets the same specification,
   verdict and rank, computed by the same server function.
-- The AI Integration tab lists both scopes with a plain explanation, and its "How an AI model uses a token" help lists
+- The Integrations tab lists both scopes with a plain explanation, and its "How an AI model uses a token" help lists
   the `node.read` addresses (`Coding - WebAPI Access Tokens.md` §3.4).
 - Jobs a token creates (if Q34 allows it) carry `created_by = AccessToken` and the token's name, and show a "Created by
   token 'Claude desktop'" badge in Jobs.

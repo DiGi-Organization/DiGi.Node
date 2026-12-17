@@ -148,7 +148,7 @@ Each of these shows, before the user confirms, what will happen and what it allo
 | Sharing a machine | Web (owner) | What members can and cannot do, and that shared jobs need the switch at the machine ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)) |
 | Accepting an invitation | Web (member) | The trust disclosure and the write option ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) |
 | Allowing shared jobs | Tray | Who the members are and what their jobs can do on this computer ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)) |
-| Creating a `node.*` token | Web, AI Integration | What a model with this token can read, or run ([10 §4.2](10%20-%20Web%20UI.md#42-external-ai-models-with-a-personal-access-token)) |
+| Creating a `node.*` token | Web, Integrations | What a model with this token can read, or run ([10 §4.2](10%20-%20Web%20UI.md#42-external-ai-models-with-a-personal-access-token)) |
 | Exiting the tray during a job | Tray | Hand back or cancel, and what each means ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
 | Updating during a job | Tray | Wait for the job, or hand it back and resume after the restart |
 | Removing a machine | Web | Its running and queued jobs, members losing access, the need to pair again |
