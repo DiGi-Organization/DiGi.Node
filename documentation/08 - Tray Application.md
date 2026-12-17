@@ -11,9 +11,13 @@
   packages.
 - Install folder: `%LOCALAPPDATA%\DiGi.Node\` (Velopack layout). Data: `%LOCALAPPDATA%\DiGi.Node\data\` (cache,
   jobs, logs, settings), which survives updates.
-- Single instance: a named mutex `Local\DiGi.Node.UI` in `App.OnStartup`. A second start brings the existing window
-  forward (a named pipe message) and exits. `TrayApplicationContext` has no single-instance support today. Add it to
-  DiGi.UI.Windows as `TrayApplicationContextOptions.SingleInstanceName` so the GIS tray can use it too (Q14).
+- Single instance (D44): `TrayApplicationContextOptions.SingleInstanceName = "DiGi.Node.UI"`, a shared option in
+  DiGi.UI.Windows (issue 1.6). The context takes the mutex `Global\DiGi.Node.UI-<user SID>` before it creates the icon,
+  so one Windows user runs one tray across all sessions, and one node key never has two claim loops. A second start
+  sends `activate` over `\\.\pipe\DiGi.Node.UI-<user SID>`, which brings the existing window forward, and exits
+  (`IsSecondaryInstance` → `Shutdown()`). If the running tray is in another Windows session, the second start shows
+  "DiGi Node is already running in another Windows session" instead. After a crash the abandoned mutex counts as
+  acquired; a Velopack restart waits for the old process to exit.
 
 ## 2. Tray icon and menu
 | Element | Behaviour |

@@ -30,8 +30,8 @@ offered to a model."* DiGi.Node follows the same rule for every script it did no
 - `net10.0-windows7.0`, WPF and WinForms, **18 KB, with no DiGi dependency**. No single-instance handling and no
   logging.
 - **Verdict: reuse it.** It already provides the icon, status dot, hover text and window lifecycle that DiGi.Node.UI
-  needs. A single-instance guard, either a named mutex in DiGi.Node.UI or a small addition to DiGi.UI.Windows, is the
-  only gap ([08](08%20-%20Tray%20Application.md)).
+  needs. A single-instance guard is the only gap; it is added to DiGi.UI.Windows as
+  `TrayApplicationContextOptions.SingleInstanceName` (D44, [08](08%20-%20Tray%20Application.md)).
 
 ## 3. DiGi.GIS.PostgreSQL.UI (the tray being replaced)
 - Two projects. A WPF library with about 45 DiGi `HintPath` references, Npgsql, NTS, SolarCalculator, Parquet, SQLite
