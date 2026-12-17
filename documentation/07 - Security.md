@@ -71,11 +71,11 @@ The node compiles in a **ceiling per trust level**. The server can ask for less,
 |---|---|:-:|:-:|
 | `gis.read` | GET on the GIS data routes as the owner | ✅ | ✅ |
 | `gis.write.<area>` | One named write route as the owner (for example `setsolarradiations`) | ✅ | ✅ with first-run confirmation |
-| `gpu` | D3D12 device access (ComputeSharp) | ✅ | ❌ (stage 3+, after testing GPU in an AppContainer, Q12) |
+| `gpu` | D3D12 device access (ComputeSharp), in a plain AppContainer (measured: [18 §12](18%20-%20Workflows%20and%20Artifacts.md#12-sandbox-and-load-tests-2026-12-17)); never LPAC; the worker refuses a software adapter | ✅ | ❌ (stage 3+) |
 | `files.read.user-picked` | Read a file or folder that **the user picks in the tray** for this job | ✅ | ✅ with confirmation |
 | `network.any` | Direct internet access | ❌ | ❌ |
 | `process.spawn` | One child process (needed by CPython). Children of an AppContainer process inherit its token, so they stay in the same container and the same Job Object. A canary proves that the child cannot open `%USERPROFILE%` or a socket either | only for the CPython library package | ❌ |
-| Unsandboxed | Run outside the AppContainer | ❌ (Q5: maybe for a few audited system packages) | ❌ |
+| Unsandboxed | Run outside the AppContainer | ❌ (Q5, D32: not in the current implementation; a recorded future option, §4.4) | ❌ |
 
 The mapping from capability to route templates lives in `DiGi.Node` and is compiled into the tray. A new capability
 needs a tray release. That is intentional.
@@ -101,12 +101,16 @@ breaks more of .NET's start-up (crypto providers, the globalization ICU data). T
 whether LPAC works is evaluated in phase 1 (Q12).
 
 ### 4.2 Known gaps (be explicit)
-- **GPU:** D3D12 inside an AppContainer is not verified. ComputeSharp jobs may need `trust 1` and the `gpu`
-  capability, possibly unsandboxed. Not needed for the pilot, which is CPU only.
+- **GPU:** closed for the plain AppContainer (measured 2026-12-17: a ComputeSharp 3.2 shader ran on the real GPU
+  with correct results). Under LPAC ComputeSharp silently falls back to the Microsoft Basic Render Driver (WARP), so
+  GPU jobs never use LPAC, and the worker fails a `gpu` job with `GpuUnavailable` when the device is a software adapter
+  instead of running it on the CPU.
 - **Shared .NET runtime files** must be readable by the container (the default ACLs on `Program Files\dotnet` include
   `ALL APPLICATION PACKAGES`). A self-contained worker inside `%LOCALAPPDATA%` needs an explicit ACL grant.
-- **Timing and cache side channels:** out of scope for a single-user machine. On a shared node jobs run one at a time,
-  so two users' jobs never share the CPU at the same moment; cache residue between consecutive jobs is not addressed.
+- **Timing and cache side channels:** out of scope for a single-user machine. On a shared node several jobs, also of
+  different users, run at once (D31) on **disjoint cores**, so they share no core-private cache but do share the
+  last-level cache and memory bandwidth. Cross-user timing side channels are accepted as out of scope, like cache
+  residue between consecutive jobs; an owner who needs more sets `MaxConcurrentJobs = 1`.
 - **Deploy and update reset ACLs:** an update that replaces the worker folder drops the grants (the same trap
   `Coding - AI Assistant.md` §6.3 notes for `SyncDirectory.ps1`). Fix: grant at every start, **verify the resulting
   DACL** (read it back and compare with the expected one), then run the canary.
@@ -128,6 +132,23 @@ The pattern comes from `Coding - AI Assistant.md` §6.3:
 - It runs at every start, after every update and after any change to sandbox ACLs.
 - Any failure means the tray **claims no jobs**, shows "Sandbox check failed", logs at Error, and reports
   `sandboxOk: false` in the heartbeat (the web shows it on the machine row). It never falls back to unsandboxed.
+
+### 4.4 Outside the sandbox: a recorded future option, not implemented
+**Owner decision (Q5, 2026-12-17):** the current implementation runs everything in the sandbox (D32). Running a
+package outside the AppContainer stays possible **if a future workload requires it**, and only under all of these
+preconditions, decided then as a new question with its own threat model:
+1. **A concrete workload** that was measured not to work in the sandbox (as GPU compute and Office file editing were
+   measured to work in it). Office automation is the known candidate: `Excel.Application` through COM is denied in an
+   AppContainer (`E_ACCESSDENIED`) and invisible under LPAC.
+2. **System packages only** (`trust 1`, the offline release key), audited, each named individually; never user
+   packages, never Assistant-written code.
+3. **Local consent per package hash** in the tray, off by default, shown permanently while it is on, asked again for
+   every new hash. No server flag can turn it on.
+4. **The owner's own jobs only:** never a member's job on a shared node.
+5. Still inside a Job Object (limits, kill-on-close) and the machine budget, with what it did reported in "What this
+   job did".
+
+Nothing in the current design depends on this option: no tray setting, route or manifest field exists for it.
 
 ## 5. Signing and key management
 | Key | Algorithm | Where | Used for | Rotation |

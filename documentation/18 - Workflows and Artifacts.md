@@ -387,6 +387,20 @@ per-job reservations decide; under a CPU cap alone .NET still reported all 32 pr
 and `DOTNET_PROCESSOR_COUNT`. Not measured: the effect on the user's own applications (a single-threaded probe did not
 slow down even at 97 % on 32 threads; a smaller machine is needed), changing a running job's cap, and I/O rate limits.
 
+**GPU and Office** (Q5, D32), the same launcher:
+
+| Test | Normal | AppContainer | LPAC |
+|---|---|---|---|
+| D3D12 device on the default adapter | created | **created** | `DXGI_ERROR_UNSUPPORTED` |
+| ComputeSharp 3.2 shader, 1,000,000 elements | RTX 5090, 0 wrong | **RTX 5090, 0 wrong** | silently ran on the Microsoft Basic Render Driver (WARP), 0 wrong |
+| Edit an `.xlsx` in the job folder (A1 = 42, A3 = `=A1+A2`, .NET base library only) | — | **works** | — |
+| Excel opens the file edited in the sandbox | A1 = 42, A3 = 44, formula kept | — | — |
+| Start Excel through COM (`Excel.Application`) | works | **denied** (`E_ACCESSDENIED`) | class not visible (`CO_E_CLASSSTRING`) |
+
+Conclusions: GPU compute needs no exception from the sandbox, but must never run under LPAC, where it silently becomes
+CPU work. Office documents are data a step reads and writes (with a library package such as the Open XML SDK in
+production); the Office application itself cannot be driven from the sandbox, and should not be ([07 §4.4](07%20-%20Security.md#44-outside-the-sandbox-a-recorded-future-option-not-implemented)).
+
 ## 13. Phasing
 | Phase | Scope |
 |---|---|

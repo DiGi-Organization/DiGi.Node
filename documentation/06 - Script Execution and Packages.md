@@ -184,7 +184,8 @@ alone; Exit or a crash kills every job at once (kill-on-close on the budget job)
 
 **6. What the budget does not cap:** memory bandwidth and cache contention between jobs, disk I/O (a Job Object I/O
 rate limit exists since Windows 10 and is untested here), the network (the tray runs at most two large downloads at a
-time on the data channel), and GPUs (one job per GPU, when GPU jobs exist, Q12).
+time on the data channel), and GPUs: a `gpu` job reserves a whole GPU (one job per GPU), runs in a plain AppContainer,
+never LPAC, and fails with `GpuUnavailable` if its device is a software adapter (D32).
 
 **7. Visibility.** The heartbeat reports the budget and the running jobs ([04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status));
 the Nodes tab shows a load line such as "3 jobs · 18 of 24 threads · 29 of 38 GB"
