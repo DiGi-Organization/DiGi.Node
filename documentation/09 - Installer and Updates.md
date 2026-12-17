@@ -17,10 +17,14 @@ available → restart".
 
 ## 2. Packaging
 - Publish `DiGi.Node.UI` (with the worker in the same folder) for `win-x64`.
-- **Runtime:** framework-dependent, with Velopack installing the **.NET 10 Desktop Runtime** as a prerequisite when it
-  is missing (`vpk pack --framework net10.0-x64-desktop`). This keeps the full package at a few MB, and Windows Update
-  services the runtime. Self-contained (≈ +70 MB per full package, deltas still small) is the fallback if the
-  prerequisite install proves fragile on locked-down machines (Q17).
+- **Runtime: self-contained (D47).** `dotnet publish -r win-x64 --self-contained -p:SatelliteResourceLanguages=en`, no
+  trimming (WPF does not support it, and DiGi serialization reflects by name). The tray and the worker share one .NET 10
+  runtime in the app folder; there is no prerequisite and no `--framework` argument to `vpk pack`. Measured on a minimal
+  WPF app: 132 MB, 244 files, **56.9 MB compressed**, the size of the first download (framework-dependent: 1 MB, but
+  the Desktop Runtime is a machine-wide install that needs admin).
+- **We patch the runtime.** The release checklist requires the latest 10.0.x servicing release; a .NET security
+  release triggers a patch release of DiGi.Node, and the server's `minimumVersion` can force it. The size of a Velopack
+  delta after a runtime patch is a spike item. The heartbeat's `runtimeVersion` lets the server see stragglers.
 - `vpk pack --packId DiGi.Node --packVersion <x.y.z> --packDir publish --mainExe DiGi.Node.UI.exe --icon node.ico
   --channel stable` produces `DiGi.Node-win-Setup.exe`, the full `.nupkg`, the delta `.nupkg` and `releases.stable.json`.
 - Version = the repository version branch / `Directory.Build.props` (`Major.Minor.Build`), consistent with
@@ -94,12 +98,12 @@ sequenceDiagram
 
 ## 6. Installation experience
 1. The user downloads `DiGi.Node-win-Setup.exe` from a **Download** link in Settings → Nodes ([10 §2.1](10%20-%20Web%20UI.md#21-machines-brief-f2)).
-2. Setup installs per-user (and the .NET 10 Desktop Runtime if missing, which shows its own prompt), creates a
+2. Setup installs per-user with the .NET runtime inside the app folder (no prerequisite, D47), creates a
    Start-menu entry, launches the tray and opens the main window in the "Not paired" state.
 3. The user clicks **Connect**; the browser opens the approval page with the code pre-filled; the user confirms. The
    machine appears in Settings → Nodes as green.
 
-That is three clicks after download, no keys to copy and no admin prompt (except the runtime prerequisite, if needed).
+That is three clicks after download, no keys to copy and no admin prompt.
 
 ## 7. Uninstall
 Uninstalling from Windows "Installed apps" calls the Velopack uninstall hook. It removes the `Run` key and tries

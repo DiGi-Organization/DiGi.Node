@@ -286,7 +286,7 @@ Measured on 2026-12-16 from the built `bin` folders and the NuGet cache. Compres
 ### 6.1 Runtimes and libraries
 | Item | Raw | Compressed | Where it lives |
 |---|---:|---:|---|
-| .NET 10 runtime (`Microsoft.NETCore.App`) | ≈ 70 MB | — | Installed once by the installer (prerequisite), or self-contained |
+| .NET 10 runtime with WPF, self-contained (D47) | 132 MB, 244 files (minimal WPF app, English resources only) | **56.9 MB** | In the app folder, shipped with every full package; deltas only after a runtime patch |
 | Current GIS tray `bin` (self-contained, everything) | **579 MB**, 614 files | — | What DiGi.Node.UI replaces |
 | All DLLs in that `bin` | 205 MB, 478 files | — | of which 174 MB is the .NET/WPF/ASP.NET runtime |
 | All 53 `DiGi.*.dll` | 8.6 MB | — | |

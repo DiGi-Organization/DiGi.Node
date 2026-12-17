@@ -117,8 +117,10 @@ SID or a capability stay reachable, which hides most system objects. Each packag
   with correct results). Under LPAC ComputeSharp silently falls back to the Microsoft Basic Render Driver (WARP), so
   GPU jobs never use LPAC, and the worker fails a `gpu` job with `GpuUnavailable` when the device is a software adapter
   instead of running it on the CPU.
-- **Shared .NET runtime files** must be readable by the container (the default ACLs on `Program Files\dotnet` include
-  `ALL APPLICATION PACKAGES`). A self-contained worker inside `%LOCALAPPDATA%` needs an explicit ACL grant.
+- **The .NET runtime files** must be readable by the container. The worker is self-contained in `%LOCALAPPDATA%`
+  (D47), so the tray grants `ALL APPLICATION PACKAGES` and `ALL RESTRICTED APP PACKAGES` read and execute on the app
+  root, which a Velopack update's new folder inherits. The worker's own DLLs need that grant anyway. The LPAC start
+  with the runtime in the app folder is measured by the canary (issue 1.8).
 - **Timing and cache side channels:** out of scope for a single-user machine. On a shared node several jobs, also of
   different users, run at once (D31) on **disjoint cores**, so they share no core-private cache but do share the
   last-level cache and memory bandwidth. Cross-user timing side channels are accepted as out of scope, like cache
