@@ -3,7 +3,8 @@
 > [!CAUTION]
 > **DiGi.Node is a remote code execution system by design.** Whoever can put a job in front of a node runs code on a
 > user's computer. Every control below exists so that "whoever" is only the machine's owner, and so that the code can
-> touch only what the job needs. A rule that holds only because a web page, a prompt or a manifest asks for it is not a
+> touch only what the job needs. On a shared node ([15](15%20-%20Shared%20Nodes.md)) "whoever" widens to accounts the owner
+> invited **and** the person at the machine allowed, and the code still runs only in the sandbox. A rule that holds only because a web page, a prompt or a manifest asks for it is not a
 > control. Controls are enforced by the node's own code and by the operating system.
 
 ## 1. Assets and actors
@@ -21,6 +22,8 @@
 | Internet attacker | Can reach every public route, can phish users |
 | Attacker with a stolen DiGi session or password | Everything the user can do on the web |
 | Malicious or careless script author (the user, or a model in stage 3) | Writes arbitrary C# that will run |
+| Member of a shared node | Queues jobs on a machine they do not control ([15](15%20-%20Shared%20Nodes.md)) |
+| Owner of a shared node, as seen by a member | Administers the machine where the member's job runs: can read its memory and job folder |
 | Prompt injection (stage 3) | Text in GIS data, files or chat steers the model's script |
 | Compromised API server | Controls the database, the job queue and the online server key |
 | Malware already on the user's machine | Out of scope as an attacker: it already owns the machine. In scope as a thief of node secrets |
@@ -42,7 +45,7 @@ Risk = likelihood × impact before mitigation (H/M/L). "Residual" is after mitig
 | T10 | **Update channel hijack** (fake update, malicious server, downgrade) | L × catastrophic | Velopack feed only over HTTPS from a fixed host. Releases Authenticode-signed (Azure Artifact Signing). The updater checks the package SHA from the release index. The index itself is signed with the **offline release key** and checked by the tray before it applies anything (§5), so a compromised server cannot ship a tray. **Monotonic versions:** the tray refuses any update to a version lower than or equal to its own. A key list that drops a currently trusted release key is refused unless it is signed by that key | L |
 | T11 | **Denial of service on the user's machine** (fork bomb, memory, disk, CPU) | M × M | Job Object: memory cap, CPU rate cap, active process count = 1, wall clock. Scratch folder quota checked by the tray (disk usage polled; job killed above the cap). "Only when idle" and "Pause" in the tray | L |
 | T12 | **Denial of service on the server** (job spam, compile spam, heartbeat floods) | M × M | Per-user limits ([04 §8](04%20-%20Node%20Protocol.md#8-limits-enforced-in-code-not-by-prompt)); compile endpoint gated (one compile at a time per user, 10 s CPU, 64 KB source); `nextHeartbeatSeconds` back-pressure; nginx rate limits | L |
-| T13 | **Cross-tenant access** (user A's node gets user B's job or data) | L × H | Every query filters on `email`. Claim joins job owner = node owner. Job tokens resolve to the job owner only. Facts: another user's job, node and package answer 404 | L |
+| T13 | **Cross-tenant access** (user A's node gets user B's job or data) | L × H | Every query filters on `email`. The claim joins the job owner to an **active access row** of the claiming node ([05 §4](05%20-%20Database.md#4-claim-sql-shape)): the owner's row, or an accepted, unrevoked member grant, with `AcceptSharedJobs` on at the machine. Job tokens resolve to the job owner only. Facts: another user's job, node and package answer 404; a revoked or unaccepted grant claims nothing; a member sees no other member's jobs | L |
 | T14 | **Prompt injection makes the model write harmful code** (stage 3) | H × M | The model is never a boundary (`Coding - AI Assistant.md` §1). Stage-3 scripts are user packages: sandbox, capabilities declared and **confirmed by the user** before the first run, no auto-approve for model-written packages | L–M |
 | T15 | **Data exfiltration by a script** | M × M | No network in the sandbox. HTTP only through the broker, to the fixed host, on allowlisted routes. Results capped and stored only in the owner's job row. **The channel is bounded, not closed:** a script can still encode data into results or into writes on allowed routes. The broker caps requests per minute and bytes per job per write route, and logs every write (route, size, status) to the job log. Write routes keep their own content validation | M |
 | T16 | **Local privilege escalation through the installer or updater** | L × H | Per-user install under `%LOCALAPPDATA%`, never elevated. No Windows service. The updater runs as the user. No writable directory on the machine-wide `PATH` | L |
@@ -53,6 +56,10 @@ Risk = likelihood × impact before mitigation (H/M/L). "Residual" is after mitig
 | T21 | **The broker as an attack surface** (the sandboxed code's only path into a full-privilege process) | M × H | The broker is a **small, separately tested parser**: a fixed JSON-lines schema, a length prefix and a per-message cap (8 MiB), and unknown fields rejected. Requests are matched against route templates **compiled into the tray**, after normalisation (no `..`, no encoded slashes, no absolute URI, no host). The pipe is the worker's only peer, so pipe ownership is the authentication. The tray **never loads package code** (no package assembly is ever loaded into the tray process). Fuzz facts on the parser. A broker exception kills the job, never the tray | L |
 | T22 | **Local IPC of the tray** (single-instance pipe, any loopback listener) | L × M | **No loopback HTTP listener at all.** Pairing uses the browser and the server, not localhost. The single-instance named pipe `\\.\pipe\DiGi.Node.UI-<user SID>` gets an explicit security descriptor (current user only, `PIPE_REJECT_REMOTE_CLIENTS`) and accepts exactly one message, `activate` | Negligible |
 | T23 | **Privacy: operator-side correlation** | L × L | The operator (database access) sees machine names and hardware per account, and could correlate machines across accounts. The data shown is minimal (§7). Revoked nodes are deleted after 30 days. Only a coarse country is kept, never the IP | L |
+| T24 | **The owner of a shared node reads or misuses a member's job** (inputs, results, the job token in the broker's memory) | M × M | Cannot be prevented on a machine the owner administers, so it is **disclosed** at acceptance ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)). Bounded: the job token lives 15 minutes, only with a live lease and active access, only for the job's capabilities; writes need the member's own `allowWrite` on that grant; revoking access kills the token at once. No member data is shown to the owner on the web | M, accepted by the member |
+| T25 | **A member's code on the owner's machine** (a hostile or compromised member account) | M × H | The same sandbox as any package (T1, T5, T11). Members' **user** packages need the owner's `allowUserPackages` on the grant **and** a per-hash approval at the machine; `AutoApproveOwnScripts` never covers them. Sharing itself needs the local `AcceptSharedJobs` consent, off by default, so a stolen owner session cannot open a machine to an attacker's account ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Per-member wall-clock cap, owner cancel, revoke | L |
+| T26 | **Residue between users' jobs** (one job leaves data or a trap for the next, another account's job) | M × M | One AppContainer profile **per job**, deleted after it; random job folders with explicit descriptors, deleted after; the package cache is read-only to the container and hash-checked at load. Canary probe: a job cannot read what the previous job wrote ([15 §6](15%20-%20Shared%20Nodes.md#6-isolation-between-users-on-one-machine)) | L |
+| T27 | **Duplicate or lost work after an interruption** (two nodes write for one job; a finished result lost to a power cut; a job that crashes its machine retried forever) | M × M | The job token dies with the lease, so a node that lost its lease cannot write; only idempotent packages are re-run elsewhere; results go through a durable outbox; claim-checked, idempotent transitions; restart-resumes count as attempts, so a poison job ends `Expired` and is logged at Error ([16](16%20-%20Interruptions%20and%20Slow%20Networks.md)) | L |
 
 ## 3. Trust levels and capabilities
 The node compiles in a **ceiling per trust level**. The server can ask for less, never more.
@@ -72,10 +79,13 @@ needs a tray release. That is intentional.
 
 ## 4. The sandbox
 ### 4.1 Layers
-1. **AppContainer profile** `DiGi.Node.Worker`, with **no capabilities**. That means no `internetClient`, no
-   `privateNetworkClientServer`, no library access. Objects with legacy ACLs (the user's profile, other programs' files)
-   deny access by default. Access is granted explicitly to the job folder (read/write) and to the package cache
-   (read-only).
+1. **AppContainer profile** `DiGi.Node.Worker.<jobId>`, one per job and deleted after it (T26), with **no Windows
+   capabilities**. That means no `internetClient`, no `privateNetworkClientServer`, no library access. Objects with
+   legacy ACLs (the user's profile, other programs' files) deny access by default. Access is granted explicitly to the
+   job folder (read/write, to the job's container SID) and to the package cache (read-only). The cache is granted
+   once, to a **custom capability SID** derived from the name `DiGi.Node.PackageCache`
+   (`DeriveCapabilitySidsFromName`), and every job's container is created with that one capability. Re-granting the
+   whole cache to a new container SID for every job would rewrite thousands of ACLs per job.
 2. **Job Object:** `JOB_OBJECT_LIMIT_JOB_MEMORY`, CPU rate control, `ACTIVE_PROCESS = 1`, `KILL_ON_JOB_CLOSE`, and UI
    limits (no clipboard, no global atoms, no desktop switching).
 3. **Restricted environment:** a minimal environment block (no `USERPROFILE` secrets, no proxy credentials), working
@@ -91,7 +101,8 @@ whether LPAC works is evaluated in phase 1 (Q12).
   capability, possibly unsandboxed. Not needed for the pilot, which is CPU only.
 - **Shared .NET runtime files** must be readable by the container (the default ACLs on `Program Files\dotnet` include
   `ALL APPLICATION PACKAGES`). A self-contained worker inside `%LOCALAPPDATA%` needs an explicit ACL grant.
-- **Timing and cache side channels:** out of scope for a single-user machine.
+- **Timing and cache side channels:** out of scope for a single-user machine. On a shared node jobs run one at a time,
+  so two users' jobs never share the CPU at the same moment; cache residue between consecutive jobs is not addressed.
 - **Deploy and update reset ACLs:** an update that replaces the worker folder drops the grants (the same trap
   `Coding - AI Assistant.md` §6.3 notes for `SyncDirectory.ps1`). Fix: grant at every start, **verify the resulting
   DACL** (read it back and compare with the expected one), then run the canary.
@@ -107,7 +118,8 @@ The pattern comes from `Coding - AI Assistant.md` §6.3:
 - **Negative, all of which must fail:** read a file in the user's profile (`%USERPROFILE%\Desktop`), read the tray's
   credential store, open a TCP socket to `api.digiproject.uk:443`, resolve DNS, start `cmd.exe`, write outside the job
   folder, read the clipboard, **escape the job folder through a junction or symlink created inside it**, **write to the
-  read-only package cache**, and **open a named object (event, section, mutex) created by the tray**. For the CPython
+  read-only package cache**, **open a named object (event, section, mutex) created by the tray**, and **read a file
+  that the previous job wrote to its job folder or to its AppContainer profile** (T26). For the CPython
   package: a spawned child fails the same file and socket probes.
 - It runs at every start, after every update and after any change to sandbox ACLs.
 - Any failure means the tray **claims no jobs**, shows "Sandbox check failed", logs at Error, and reports
@@ -140,7 +152,7 @@ is read by everyone) one user could publish fabricated results.
 | **R1. Permission gate (exists)** | Only users with `AllowUpdateSolarRadiationData` can write. Provenance is kept in `user_email` | None. Trust rests on whoever grants the permission |
 | **R2. Staging** | A node writes to `*_staging`; the server promotes after checks (ranges, NaN, counts) | One more table per result type |
 | **R3. Spot verification** | The server re-solves a random 1–5 % of buildings and compares within tolerance (`reference_parity_tolerance`: bound a percentile, not the maximum) | 1–5 % of the server CPU that was saved |
-| **R4. Redundancy (BOINC style)** | The same work unit on two nodes of different owners; accept on agreement | 2× compute. Needs multiple owners, so it is out of scope (no shared nodes) |
+| **R4. Redundancy (BOINC style)** | The same work unit on two nodes of different owners; accept on agreement | 2× compute. Shared nodes ([15](15%20-%20Shared%20Nodes.md)) make machines of different owners available to one account, but there is still no public pool to pick an independent second machine from. Not planned |
 
 **Recommendation:** R1 for the pilot, because only the owner's own nodes write, with an owner who already has the
 permission. Add R3 before any user other than the operator gets `gis.write.*` on a shared table (Q6).
@@ -148,7 +160,10 @@ permission. Add R3 before any user other than the operator gets `gis.write.*` on
 ## 7. Privacy
 - A node sends its machine name, OS version, CPU count, memory and GPU model. The country is derived on the server from
   the IP; the IP itself is not stored. All of it is shown to the user on the machine row.
-- Job inputs and results stay in the owner's rows. GIS data passing through a node is data the owner can already read.
+- Job inputs and results stay in the job owner's rows. GIS data passing through a node is data the job owner can
+  already read. On a shared node it passes through a machine the job owner does not control (T24).
+- A member sees a shared machine's display name, status and capacity, never its Windows name, OS, country or other
+  members; the owner sees each member's e-mail ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)).
 - The operator (anyone with database access) can see each account's machine names and hardware, and could correlate
   them across accounts. The Settings page says what is collected. Revoked nodes are deleted after 30 days ([05 §5](05%20-%20Database.md#5-retention)).
 - Stage 3: what the AI provider receives follows `Coding - AI Assistant.md` §9, including the disclosure line.
@@ -174,6 +189,10 @@ permission. Add R3 before any user other than the operator gets `gis.write.*` on
 - Ownership: another user's node, job and package give 404 on every user route. A node credential is refused on user
   routes, and a session JWT on node routes.
 - A revoked node gets 401 on its next request, and the worker is killed within 5 s.
+- Shared nodes: a member's job is not claimed before acceptance, without `AcceptSharedJobs`, after revocation, or when
+  it needs a write capability the member did not allow; its job token stops working at revocation; the owner's job
+  listing of the machine carries no input, result or log.
+- Interruptions: the facts and gate checks of [16 §10](16%20-%20Interruptions%20and%20Slow%20Networks.md#10-facts-and-gate-checks).
 - Cancellation: cooperative cancel within the grace period, a forced kill after it, a timeout ends as `failed`.
 - Before stage 3: the hostile-prompt checks of `Coding - AI Assistant.md` §10.
 

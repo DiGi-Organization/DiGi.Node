@@ -35,14 +35,19 @@ flowchart LR
 ```
 
 Every arrow that crosses a machine boundary is HTTPS on port 443, started by the client. Nothing connects **to** a
-user machine.
+user machine. The tray uses two connection pools to the API: a **control** channel (heartbeat, lease, transitions) and
+a **data** channel (packages, broker), so a large transfer never delays a lease renewal
+([16 §8.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#81-two-channels)).
+
+The browser may belong to the node's owner or to a member the owner invited; in both cases the job runs as the account
+that created it ([15](15%20-%20Shared%20Nodes.md)).
 
 ## 2. Repositories and projects
 | Repository | Project | Kind / target | Responsibility |
 |---|---|---|---|
-| **DiGi.Node** | `DiGi.Node` | library, `netstandard2.0` | Anemic contracts (`Classes/`), `Enums/` (`NodeStatus`, `NodeJobStatus`, `PackageTrust`, `ScriptLanguage`), and static `Query`/`Create`/`Modify`/`Convert`: status derivation, manifest validation, hash helpers |
+| **DiGi.Node** | `DiGi.Node` | library, `netstandard2.0` | Anemic contracts (`Classes/`), `Enums/` (`NodeStatus`, `NodeState`, `NodeJobStatus`, `NodeJobReason`, `NodeJobTarget`, `NodeAccessRole`, `PackageTrust`, `ScriptLanguage`; each starts with `Undefined`), and static `Query`/`Create`/`Modify`/`Convert`: status derivation (`Query.NodeStatus`, `Query.NodeJobStatus`), manifest validation, hash helpers |
 | | `DiGi.Node.Runtime` | library, `netstandard2.0`, **BCL only** | `INodeJobContext` and `INodeTask`, the stable API that packages compile against. Versioned by interface, never broken ([06 §5](06%20-%20Script%20Execution%20and%20Packages.md#5-versions-and-library-reuse)) |
-| | `DiGi.Node.PostgreSQL` | library, `net10.0` | `Create/TableAsync_*`, the converter, the claim/acknowledge queue ([05](05%20-%20Database.md)) |
+| | `DiGi.Node.PostgreSQL` | library, `net10.0` | `Create/TableAsync_*`, the converter, the claim/acknowledge queue with access rows, the lease and resume-window sweep ([05](05%20-%20Database.md)) |
 | | `DiGi.Node.WebAPI` | library, `net10.0`, Web API extension | Controllers `node/...` (node-facing) and `node/user/...` (user-facing, session only); the package store; server-side compilation of user scripts (stage 2) |
 | **DiGi.Node.UI** (later) | `DiGi.Node.UI` | `WinExe`, `net10.0-windows` | The tray: pairing, heartbeat, broker, package cache, worker supervisor, update UI. Built on `DiGi.UI.Windows.TrayApplicationContext<TWindow>` |
 | | `DiGi.Node.Worker` | `Exe`, `net10.0` | Loads one package into a fresh process, runs its entry point, and speaks JSON lines on stdin/stdout. **References only `DiGi.Node.Runtime`**, plus Roslyn only if the fallback in [06 §4](06%20-%20Script%20Execution%20and%20Packages.md#4-scripts-become-packages) is chosen |
@@ -69,13 +74,13 @@ sequenceDiagram
     participant T as Tray (node)
     participant W as Worker
     participant G as GIS Web API
-    U->>R: POST user/nodes/jobs {packageId, input, nodeId}
+    U->>R: POST user/nodes/jobs {packageId, input, target, nodeId, requestId}
     R->>N: POST node/user/jobs (Bearer session)
     N->>DB: INSERT node_job (status queued)
     T->>N: POST node/heartbeat (every 15 s idle)
     N-->>T: {jobAvailable: true}
     T->>N: POST node/jobs/claim
-    N->>DB: claim ... FOR UPDATE SKIP LOCKED
+    N->>DB: sweep leases, then claim through node_access ... FOR UPDATE SKIP LOCKED
     N-->>T: job + package hashes + input + job token
     T->>N: GET node/packages/{sha256} (only if not cached)
     T->>W: start sandboxed process, send {input, capabilities}
@@ -88,7 +93,8 @@ sequenceDiagram
     N-->>T: {cancel: false}
     U->>R: GET user/nodes/jobs (poll 3-5 s)
     W->>T: result
-    T->>N: POST node/jobs/{id}/complete {result}
+    T->>T: write the result to the outbox (atomic)
+    T->>N: POST node/jobs/{id}/complete {claimId, result}
     N->>DB: status succeeded, result, finished_at
 ```
 
@@ -97,6 +103,9 @@ sequenceDiagram
 |---|---|---|
 | Node ↔ state | HTTPS to `DiGi.Node.WebAPI`; PostgreSQL stays server-only | The database is not internet-facing (N5), and no database secret may sit on a user machine |
 | Machine identity | Pairing code, then a per-node credential | Per-machine revocation by deleting the row (F12); no secret for the user to copy |
+| Many users on one machine | One owner, invited members as access rows; the claim goes through access; local consent in the tray | The owner keeps control; every job still runs as its own account ([15](15%20-%20Shared%20Nodes.md)) |
+| Interruptions | Lease → `Interrupted` → resume window for the same node → re-run elsewhere only if idempotent; server-side checkpoints; a durable outbox | A power cut or a lost network does not lose a long job, and nothing is applied twice ([16](16%20-%20Interruptions%20and%20Slow%20Networks.md)) |
+| Slow networks | Separate control and data channels; stall timeouts, not total timeouts; held broker requests; resumable downloads | A slow transfer never costs a healthy job its lease ([16 §8](16%20-%20Interruptions%20and%20Slow%20Networks.md#8-slow-networks-e8)) |
 | Job delivery | Heartbeat poll, with long-poll as an option | Works through nginx and every home router. The load is tiny (≈ 4 requests a minute per idle node) |
 | Unit of execution | A signed, content-addressed package | One mechanism for system and user code. DLLs are never resent; integrity is checked on the node |
 | Compilation of user scripts | On the server | The node needs no Roslyn (−10 MB). Errors appear at save time. The server can analyse and sign before anything ships |

@@ -34,6 +34,9 @@ them, controlled from one place: the account's web pages. The same work is visib
 | F10 | Stage 3: the user chats with an AI model that writes a script, adds it and runs it | brief |
 | F11 | Pilot: the solar radiation background task as the first job | brief |
 | F12 | Deleting a machine stops it from receiving jobs, immediately and for good | derived from F2 |
+| F13 | **One machine can be used by many users:** the owner shares a node with other DiGi accounts, which then run their own jobs on it ([15](15%20-%20Shared%20Nodes.md)) | owner request (2026-12-17) |
+| F14 | **A machine switched off during a calculation** does not lose the job: it resumes on that machine when it comes back, or continues elsewhere from its last checkpoint when its package allows ([16](16%20-%20Interruptions%20and%20Slow%20Networks.md)) | owner request (2026-12-17) |
+| F15 | **A slow or unreliable network** does not fail a healthy job: transfers resume, the lease survives delayed renewals, and the job continues after a reconnect ([16 §7–§8](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)) | owner request (2026-12-17) |
 
 ### Non-functional
 | Id | Requirement |
@@ -45,13 +48,18 @@ them, controlled from one place: the account's web pages. The same work is visib
 | N5 | **Works behind home NAT and firewalls:** outbound HTTPS 443 only, with no inbound port |
 | N6 | Follows the DiGi AI Guidelines ([14](14%20-%20Guideline%20Alignment.md)) |
 | N7 | **Observable:** every job has a durable record of status, progress, timing and outcome, and a bounded log |
+| N8 | **Resilient:** no single power cut, crash, sleep or network outage loses a stored result or applies a transition twice. Every node-to-server transition is idempotent; every local file that must survive is written atomically |
+| N9 | **Isolated between users:** jobs of different accounts on one machine cannot see each other's data, and a member's job never acts with the node owner's permissions |
 
 ## 4. Scope
-**In scope (stages 1–3):** Windows 10/11 x64 nodes, one owner per node, jobs for the node owner's own account, C#
-first, Python later.
+**In scope (stages 1–3):** Windows 10/11 x64 nodes; one owner per node, who may share it with named DiGi accounts
+by invitation ([15](15%20-%20Shared%20Nodes.md)); each job runs as the account that created it; C# first, Python later.
 
 **Out of scope for now:**
-- Sharing a node with other users, or a public compute pool. This is BOINC-like volunteer computing; [07 §6](07%20-%20Security.md#6-result-integrity) explains why it changes the trust model.
+- A **public** compute pool, where any account's jobs run on strangers' machines. This is BOINC-like volunteer
+  computing; [07 §6](07%20-%20Security.md#6-result-integrity) explains why it changes the trust model. Sharing with
+  invited accounts (F13) is in scope; a pool is not.
+- Co-owners and ownership transfer of a node (Q27).
 - Linux or macOS nodes.
 - Nodes that hold server roles (PostgreSQL credentials).
 - Replacing the server-side tasks that must stay next to the database (DDL, imports, bulk refreshes).
@@ -61,7 +69,7 @@ first, Python later.
 |---|---|---|---|
 | 0 | — (this design) | — | Owner answers [13](13%20-%20Decisions%20and%20Open%20Questions.md) |
 | 1 | In Settings → Nodes: pick a predefined script from the server list, fill its parameters, choose a machine, run, watch, cancel | **System packages**, built and signed by the release pipeline (pilot: solar radiation) | Sandbox proven by the canary facts ([07 §4](07%20-%20Security.md#4-the-sandbox)) |
-| 2 | Write a C# script in the browser, validate, save to "My scripts", run | **User packages**, compiled and signed by the server from the user's source, run only in the sandbox and only on the author's own machines | Per-user quotas, audit records and the first-run confirmation in place |
+| 2 | Write a C# script in the browser, validate, save to "My scripts", run | **User packages**, compiled and signed by the server from the user's source, run only in the sandbox, on the author's own machines, or on a machine shared with the author when its owner allowed members' scripts and approved the package at the machine ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)) | Per-user quotas, audit records and the first-run confirmation in place |
 | 3 | Ask the AI Assistant for a calculation. It writes a script, saves it to "My scripts" and runs it after the user approves | The same user packages, written by a model | The `Coding - AI Assistant.md` §6 corrections applied |
 
 Python follows C# in stage 2 at the earliest ([06 §8](06%20-%20Script%20Execution%20and%20Packages.md#8-python)).
@@ -69,10 +77,17 @@ Python follows C# in stage 2 at the earliest ([06 §8](06%20-%20Script%20Executi
 ## 6. Glossary
 | Term | Meaning |
 |---|---|
-| **Node** | One installed DiGi.Node.UI on one Windows user profile, paired to one DiGi account |
+| **Node** | One installed DiGi.Node.UI on one Windows user profile, paired to one DiGi account (its owner) |
+| **Owner** | The account that paired a node. Manages it and decides who else may use it |
+| **Member** | An account the owner invited to a node, after it accepted. Runs its own jobs there ([15](15%20-%20Shared%20Nodes.md)) |
+| **Access grant** | A row in `node.node_access` that lets an account (the owner or a member) have its jobs claimed by a node |
+| **Interrupted** | A job whose node stopped reporting (power cut, sleep, shutdown, network). It waits for that node for the resume window ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
+| **Resume window** | 10 minutes after an interruption during which only the job's node can take it back |
+| **Checkpoint** | A small JSON document, stored on the server, that tells a resumed job how far it got ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
+| **Outbox** | The tray's durable folder of final results the server has not confirmed yet |
 | **Pairing** | The one-time flow that turns an anonymous install into a node owned by an account ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)) |
 | **Node credential** | The per-node secret (`digi_node_…`), stored on the server as a hash, revoked when the node is deleted |
-| **Job** | One run of one package entry point with one JSON input on one node |
+| **Job** | One run of one package entry point with one JSON input, owned by the account that created it. After an interruption it may continue on the same or another node |
 | **Package** | An immutable, content-addressed (SHA-256), signed ZIP: assemblies, a manifest and an entry point |
 | **System package** | A package built and signed by the DiGi release pipeline with the offline release key. Stage-1 "predefined scripts" are these |
 | **User package** | A package that the server compiles from a user's or a model's C# source and signs with the online server key |

@@ -10,7 +10,9 @@ nodes.
   `gis/buildingmodel/itemsbyreferences`, `itemsbycircle`, `gis/epwfile/locations`, `itembyid`,
   `gis/buildingsolarradiation/setsolarradiations`). No database credential is needed.
 - **Idempotent writes:** upsert on `(county_id, building_model_id, radius, solver_version)`, plus `SkipExisting`. A
-  cancelled or expired job can simply be run again.
+  cancelled or expired job can simply be run again, and an interrupted one can continue on another machine: its
+  manifest declares `"execution": { "idempotent": true, "maxAttempts": 5 }`
+  ([16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again)).
 - **Partitionable:** by county part. Several machines can share one region.
 - No GPU (ComputeSharp is not in the chain), so the sandbox open question about D3D12 does not block it.
 
@@ -48,6 +50,10 @@ owner's `AllowUpdateSolarRadiationData` on the server side, unchanged).
 **Progress:** the engine reports a running building count (`ProcessedBuildingCount`). The total is the number of
 references to solve, known after the references read. The message is `Tile t/T, batch b/B`.
 
+**Interruptions:** in P2 the package saves no checkpoint (`"checkpoints": false`). A resumed or re-run job starts again,
+and `skipExisting` skips what is stored. If P0 shows that re-reading the references of a large county part is
+expensive, R5 adds a tile checkpoint ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)).
+
 ## 3. Prerequisite refactors (outside DiGi.Node)
 The survey found that the client engine cannot ship as it is ([06 §7](06%20-%20Script%20Execution%20and%20Packages.md#7-building-system-packages-and-the-hintpath-trap)):
 
@@ -57,6 +63,7 @@ The survey found that the client engine cannot ship as it is ([06 §7](06%20-%20
 | R2 | Move `WebAPIBuildingSolarRadiationSolveTask` out of the WPF library `DiGi.GIS.PostgreSQL.UI` into a UI-free library on R1 | DiGi.GIS.PostgreSQL (or a new DiGi.GIS.Solar.WebAPI) | The WPF library needs `Microsoft.WindowsDesktop.App` and the ASP.NET framework |
 | R3 | Optional: split the engine base `BuildingSolarRadiationSolveTask` from `DiGi.GIS.PostgreSQL.Solar`'s Npgsql dependency | DiGi.GIS.PostgreSQL | Removes about 3.8 MB (`DiGi.GIS.PostgreSQL` 2.35 MB + Npgsql 1.4 MB) from the closure. Not required: unused types still load lazily |
 | R4 | Make the token-renewal loop optional (an `HttpClient` that already authenticates) | wherever R2 lands | The broker owns the job token. The engine's own renewal is unnecessary in a node |
+| R5 | Optional: report "tile done" after a tile's writes have been stored, and accept a set of completed tiles to skip | wherever R2 lands | A checkpoint that saves the references re-read on resume. Only if P0 shows the need |
 
 The GIS tray keeps working: `UIWebAPIBuildingSolarRadiationSolveTask` references the moved class.
 
@@ -88,7 +95,7 @@ average model, a 250 m tile and a 100 m maximum radius:
 ## 5. Phases
 | Phase | Work | Exit criterion |
 |---|---|---|
-| **P0 — measure today, no new code** | Run the existing client task `UIWebAPIBuildingSolarRadiationSolveTask` from a workstation against `api.digiproject.uk` for one mid-size county part. Record bytes in and out (a proxy log or `HttpClient` handler counters), wall time, workstation CPU, server CPU during the run, and whether responses are compressed | A table of real figures replacing the §4 estimate |
+| **P0 — measure today, no new code** | Run the existing client task `UIWebAPIBuildingSolarRadiationSolveTask` from a workstation against `api.digiproject.uk` for one mid-size county part. Record bytes in and out (a proxy log or `HttpClient` handler counters), wall time, workstation CPU, server CPU during the run, whether responses are compressed, the proxy's `client_max_body_size` and `proxy_read_timeout`, and the time to re-read the references of the county part (decides R5) | A table of real figures replacing the §4 estimate |
 | P1 — refactors | R1, R2, R4 (and R3 if cheap) | GIS tray unchanged in behaviour; facts green |
 | P2 — package | `DiGi.Node.Packages.Solar`, publish, closure check, sign, upload | The package passes the closure check, and the canary node runs it |
 | P3 — end to end | Run from Settings → Nodes on one machine, cancel mid-run, re-run with `skipExisting`, compare results with a server run on the same county | Results match within the solver's tolerance (bound a percentile, not the maximum). Cancellation ≤ 15 s. Progress visible in both UIs |
@@ -102,3 +109,11 @@ average model, a 250 m tile and a 100 m maximum radius:
 - Deleting the machine stops a running job within 5 s and the machine disappears from the list.
 - An update published during the pilot is offered in the tray, applied with one click, and the machine reappears with
   the new version.
+- **Power off:** the machine is switched off mid-run (a VM turned off). Back within 5 minutes, the job resumes on it;
+  back after 15 minutes, the job continues on a second machine. The stored results match a clean run
+  ([16 §10](16%20-%20Interruptions%20and%20Slow%20Networks.md#10-facts-and-gate-checks)).
+- **Slow network:** the job completes over a 1 Mbit/s link with 500 ms round trip and 5 % loss, and over a 1-minute
+  and a 15-minute cable pull, without a lost lease while renewals were only delayed.
+- **Shared machine:** a second account, invited and accepted, with shared jobs allowed in the tray, runs the pilot on
+  the owner's machine; the results carry the member's `user_email`; the owner sees the job without its input or result;
+  removing the member stops its running job.

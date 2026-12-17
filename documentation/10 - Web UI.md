@@ -9,7 +9,7 @@ Owners follow the access-token precedent (`Coding - WebAPI Access Tokens.md` §1
 |---|---|
 | Page routes `/settings/{tab}` (sign-in redirect, tab whitelist) | `DiGi.User.WebAPI.UI/…/Classes/Controller/UserController.cs`, which already serves `/settings` |
 | Relay routes `user/nodes...` (cookie → `Bearer` upstream, JSON-only POST) | the same controller library (`UserController` or a sibling `NodeController`) |
-| Script `digiUser.setupNodes(sectionId)`, `digiUser.setupNodeJobs(sectionId)`, `digiUser.setupNodePairing(sectionId)` | `DiGi.User.WebAPI.UI/wwwroot/js/user.js`, copied to hosts by `CopyUserAssets`. **Never forked** |
+| Script `digiUser.setupNodes(sectionId)`, `digiUser.setupNodeJobs(sectionId)`, `digiUser.setupNodePairing(sectionId)`, `digiUser.setupNodeSharing(sectionId)` | `DiGi.User.WebAPI.UI/wwwroot/js/user.js`, copied to hosts by `CopyUserAssets`. **Never forked** |
 | Markup and style: one view per tab plus the tab bar partial | The host: `DiGi.GIS.WebAPI.UI/Views/User/Settings*.cshtml`, `_SettingsTabs.cshtml`, `gis-theme.css` |
 | Upstream routes | `DiGi.Node.WebAPI` `node/user/...` ([04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-only-authorize)) |
 
@@ -70,17 +70,22 @@ id>')` stay as they are.
 │ ● Laptop (JAKUB-XPS)              0.1.3   Busy · Solar 35 % 4 s ago  🗑 │
 │ ● Office PC (DESK-02)             0.1.1   Unavailable      3 d ago  🗑 │
 │ ● Render box (RB-1)               0.0.9   Update required  1 m ago  🗑 │
+│   Shared with 2 people  [Share…]                                       │
 │ [Connect a machine…]                                                   │
+├ Shared with me ────────────────────────────────────────────────────────┤
+│ ● GPU rig — shared by Anna K.     0.1.3   Available              [Leave]│
+│ Invitation: Marek W. shares 'Office server'          [Accept] [Decline]│
 ├ Run a calculation ─────────────────────────────────────────────────────┤
 │ Script   [Solar radiation — buildings (1.0.0)        ▼]               │
 │          Computes surface solar radiation for buildings in counties.   │
 │ County   [1201 Kraków ×] [+]        Radii [0, 50, 100]                 │
 │ Skip existing [x]                                                      │
-│ Machine  [Any available ▼]                          [Run]              │
+│ Machine  [Any of my machines ▼]                     [Run]              │
 ├ Jobs ──────────────────────────────────────────────────────────────────┤
 │ Solar radiation   Laptop     ██████░░░░ 35 %  4,210/12,000  [Cancel]   │
 │ Verification      Studio     ✓ Succeeded   12 min   [Result] [Log]     │
-│ Solar radiation   Office PC  ✗ Expired (machine went offline) [Log]    │
+│ Solar radiation   Office PC  ⏸ Waiting for Office PC to reconnect (8 min)│
+│ Solar radiation   Desk       ✗ Expired (machine went offline) [Run again]│
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -96,13 +101,24 @@ id>')` stay as they are.
   It shows the requesting machine name, OS and country, plus "Is this your machine?" [Connect] [Cancel]
   ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules)).
 - Empty state: "No machines yet. Download DiGi Node, install it, and click Connect." with the Download button.
+- Under each own machine: "Shared with N people" and **Share…** (§2.4). Below the own machines, **Shared with me**
+  lists machines other accounts shared with the caller (display name, owner's name, status, version, CPU and memory,
+  **Leave**), and pending invitations with **Accept** and **Decline**. A shared machine whose owner has not allowed
+  shared jobs in the tray shows "Waiting for the owner to allow shared jobs" ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)).
+- Status texts include the two connection states of [16 §9](16%20-%20Interruptions%20and%20Slow%20Networks.md#9-node-status-with-an-unreliable-connection):
+  "Busy · connection delayed" and "Unavailable · job waiting (8 min)".
 
 ### 2.2 Run a calculation (stage 1)
 - The **run form is generated from the package's parameter schema** (integer, number, string, boolean, enum,
   array-of-integer; a county picker when the schema says `"format": "digi-county-id"`). It is validated in the browser,
   on the server and in the package.
-- **Machine:** "Any available" (the server picks among machines paired more than 24 h ago) or one named machine.
-  Unavailable machines are greyed out.
+- **Machine:** "Any of my machines" (target `OwnNodes`: the server picks among the caller's machines paired more than
+  24 h ago), "Any machine I can use" (`AnyAccessibleNode`: also machines shared with the caller), or one named machine,
+  grouped under **My machines** and **Shared with me**. Unavailable machines are greyed out. A shared machine is greyed
+  out for a script that writes data when the caller did not allow writes on that grant, with the reason on hover
+  ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)).
+- **Run** sends a client-generated `requestId` and stays disabled until the answer arrives, so a slow connection never
+  creates the job twice ([16 §8.6](16%20-%20Interruptions%20and%20Slow%20Networks.md#86-the-web-page-on-a-slow-link)).
 - The section is hidden while the user has no machine, with a one-line pointer to Machines above.
 
 ### 2.3 Jobs
@@ -110,10 +126,35 @@ id>')` stay as they are.
   `current/total` with a bar, plus the last progress message. **Cancel** → `POST user/nodes/jobs/cancel`.
 - The machine list polls `GET user/nodes` every **10 s**. Both stop while the tab is hidden
   (`document.visibilityState`).
+- **Slow or broken connection:** polls never overlap (the next one is scheduled when the previous one finished), each
+  is aborted after 10 s, and after two failures the section shows "Reconnecting… (updated 40 s ago)" and backs off to
+  30 s. The last data stays on screen ([16 §8.6](16%20-%20Interruptions%20and%20Slow%20Networks.md#86-the-web-page-on-a-slow-link)).
+- **Interrupted jobs:** "Waiting for <machine> to reconnect (8 min)", then "Queued (resumes from 35 %)" or "Expired
+  (machine went offline)" with **Run again**, which starts from the last checkpoint ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)).
+  Details list the claim history: which machine ran the job, when it went offline, and how it resumed.
+- A member's job cancelled by the machine's owner shows "Cancelled by the machine's owner".
 - **Details** (expanding row, or `/settings/nodes?job=<id>`): result JSON (in a collapsed tree, using the existing
   `json-tree.js` from the shared web assets), the last 200 log lines (rendered with `textContent` only), timings, the
   machine, and the package name, version and hash.
 - The list shows the newest 20 jobs, with "Show more" (`take`), because a jobs list inside Settings must stay short.
+
+### 2.4 Sharing a machine
+Owner side, the **Share…** dialog of an own machine ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)):
+- An e-mail field and the grant options: "Allow their own scripts (stage 2)" (`allowUserPackages`, off) and "Longest
+  job" (`maxJobMinutes`, empty = the script's limit). **Invite** always answers "Invitation sent. If this address has a
+  DiGi account, they will see it in Settings → Nodes", whether or not it does.
+- The member list: each member's e-mail, options and last served time, pending invitations with their expiry, and
+  **Remove** on each.
+- "Jobs on this machine": every job on the machine, the members' included, with package, account, status, progress and
+  times; **Cancel** on each. No input, result or log of a member's job ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)).
+- A note when the tray has not allowed shared jobs yet: "Members' jobs will run once you allow shared jobs in DiGi Node
+  on this machine."
+
+Member side, **Accept** opens the disclosure of [15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts) with
+the "Allow jobs on this machine to change data as me" checkbox (off). Accepting needs a fresh session, like pairing
+approval.
+
+All of it renders with `textContent` (§5). E-mail addresses of members are shown only to the machine's owner.
 
 ## 3. Stage 2 additions: "My scripts" (Nodes tab)
 A fourth section in the Nodes tab, below Jobs (or a sub-tab row Machines · Run · Jobs · My scripts if the page grows
@@ -163,5 +204,15 @@ too long; decided at stage 2 with real content).
 | `POST user/nodes/jobs/cancel` `{ id }` | `POST node/user/jobs/{id}/cancel` |
 | `POST user/nodes/scripts/validate`, `POST user/nodes/scripts` (stage 2) | `POST node/user/scripts/validate`, `POST node/user/scripts` |
 | `GET user/nodes/download` | 302 to `https://api.digiproject.uk/node/releases/DiGi.Node-win-Setup.exe` |
+| `GET user/nodes/access?nodeId=` | `GET node/user/nodes/{id}/access` |
+| `POST user/nodes/access` `{ nodeId, email, allowUserPackages, maxJobMinutes }` | `POST node/user/nodes/{id}/access` |
+| `POST user/nodes/access/update` `{ nodeId, accessId, … }` | `POST node/user/nodes/{id}/access/{accessId}/update` |
+| `POST user/nodes/access/revoke` `{ nodeId, accessId }` | `POST node/user/nodes/{id}/access/{accessId}/revoke` |
+| `GET user/nodes/invitations` | `GET node/user/access/invitations` |
+| `POST user/nodes/invitations/accept` `{ accessId, allowWrite }` | `POST node/user/access/{accessId}/accept` |
+| `POST user/nodes/invitations/decline` `{ accessId }` | `POST node/user/access/{accessId}/decline` |
+| `GET user/nodes/machinejobs?nodeId=` | `GET node/user/nodes/{id}/jobs` |
+| `POST user/nodes/machinejobs/cancel` `{ nodeId, id }` | `POST node/user/nodes/{nodeId}/jobs/{id}/cancel` |
+| `POST user/nodes/jobs/rerun` `{ id }` | `POST node/user/jobs/{id}/rerun` |
 
 The relay passes a 200 body through and mirrors other statuses without a body, as its existing private `Relay()` does.

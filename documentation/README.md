@@ -26,6 +26,8 @@ code exists yet.
 | 12 | [Roadmap](12%20-%20Roadmap.md) | Phases, issues per repository, acceptance criteria |
 | 13 | [Decisions and Open Questions](13%20-%20Decisions%20and%20Open%20Questions.md) | Decision log with alternatives; questions for the owner with recommended answers |
 | 14 | [Guideline Alignment](14%20-%20Guideline%20Alignment.md) | How the design meets every relevant AI Guideline, and the guideline to add later |
+| 15 | [Shared Nodes](15%20-%20Shared%20Nodes.md) | One machine, many users: owner and members, invitations, local consent, scheduling, isolation, who sees what |
+| 16 | [Interruptions and Slow Networks](16%20-%20Interruptions%20and%20Slow%20Networks.md) | A machine switched off mid-job, sleep, shutdown, lost and slow networks: resume, checkpoints, outbox, timeouts |
 
 ## The design in one page
 1. **One source of control:** every node, job, script and package is a row in PostgreSQL, owned by DiGi.Node.PostgreSQL.
@@ -46,7 +48,14 @@ code exists yet.
    broker and enforces the job's route allowlist ([06 §3](06%20-%20Script%20Execution%20and%20Packages.md#3-the-worker-process), [07](07%20-%20Security.md)).
 5. **Installer and updates: Velopack.** One `Setup.exe`, per-user install, no administrator rights. The tray shows
    "Update available"; one click downloads the delta, closes, applies and restarts ([09](09%20-%20Installer%20and%20Updates.md)).
-6. **Pilot: building solar radiation.** It runs on the existing client-side `WebAPIBuildingSolarRadiationSolveTask`
+6. **One machine, many users.** The owner can share a node with invited DiGi accounts. Each job runs as the account
+   that created it; members' jobs need the owner's consent at the machine, run one at a time in fair order, and each
+   job gets its own AppContainer profile ([15](15%20-%20Shared%20Nodes.md)).
+7. **A switched-off machine or a bad network does not lose a job.** A silent node's job becomes `Interrupted` and
+   waits 10 minutes for that node, which resumes it with the same worker or from a server-side checkpoint; after that
+   it runs elsewhere only if its package is idempotent. Results go through a durable outbox, every transition is
+   idempotent, and a slow transfer never delays a lease renewal ([16](16%20-%20Interruptions%20and%20Slow%20Networks.md)).
+8. **Pilot: building solar radiation.** It runs on the existing client-side `WebAPIBuildingSolarRadiationSolveTask`
    engine (CPU, Web API in and out), packaged as the first system package ([11](11%20-%20Pilot%20-%20Solar%20Radiation.md)).
 
 ## Research method

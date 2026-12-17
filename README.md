@@ -4,7 +4,8 @@ DiGi.Node moves DiGi calculations from the server onto the user's own Windows ma
 (**DiGi.Node.UI**, a separate repository) registers each machine with the user's DiGi account. The machine then appears
 on the account's Settings page with its name, version and live status. It receives jobs: a script or a signed package,
 plus JSON input. It runs them in an isolated worker process and reports progress and results back. A job can be
-cancelled from the tray or from the web page.
+cancelled from the tray or from the web page. The owner can share a machine with other DiGi accounts, and a job
+survives its machine being switched off or a slow, unreliable network.
 
 This repository will hold the shared, UI-free parts:
 

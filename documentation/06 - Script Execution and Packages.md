@@ -30,6 +30,7 @@ package.zip
   "capabilities": ["gis.read", "gis.write.solarradiation"],
   "parameters": { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "countyIds": { "type": "array", "items": { "type": "integer" } } } },
   "files": [ { "path": "lib/DiGi.Core.dll", "sha256": "…", "size": 252928 } ],
+  "execution": { "idempotent": true, "maxAttempts": 5, "checkpoints": false },
   "limits": { "wallClockMinutes": 720, "memoryMiB": 16384 }
 }
 ```
@@ -44,6 +45,9 @@ package.zip
   - The node checks: signature valid for the stated trust level → file hashes match → `runtimeApi` supported →
     capabilities allowed for that trust level ([07 §3](07%20-%20Security.md#3-trust-levels-and-capabilities)).
     Any failure means the job fails as `PackageRejected` and nothing is loaded.
+- **Execution:** whether the job may run again after an interruption (`idempotent`), how many claims it may take
+  (`maxAttempts`) and whether it saves checkpoints. The server caps both by trust level
+  ([16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again)).
 - **Parameters:** a JSON Schema subset (types, ranges, enums, required). The web page renders the run form from it
   ([10](10%20-%20Web%20UI.md)). The server validates `inputJson` against it before queueing, and the package validates again.
 
@@ -53,12 +57,12 @@ package.zip
 | Aspect | Design |
 |---|---|
 | Start | The tray creates the process **suspended** inside a Job Object, applies limits, then resumes it, so no code runs outside the limits (Microsoft's recommended order, see Sources) |
-| Sandbox | AppContainer with no capabilities: no network, no access to user files or the registry outside its own folder ([07 §4](07%20-%20Security.md#4-the-sandbox)) |
+| Sandbox | AppContainer, one profile per job, with no Windows capabilities: no network, no access to user files or the registry outside its own folder ([07 §4](07%20-%20Security.md#4-the-sandbox)) |
 | Limits | Job Object: memory (job limit), CPU rate (`maxCpuPercent`), active processes = 1 (no child processes), kill-on-close, UI restrictions (no clipboard, no desktop switching) |
 | Folder | `%LOCALAPPDATA%\DiGi.Node\jobs\<jobId>\`: a scratch folder, the only writable path, ACL-granted to the container SID and deleted after the job |
 | Loading | A custom `AssemblyLoadContext` resolves each assembly name to its file in the package cache, using the manifest's file map. Native libraries resolve through `LoadUnmanagedDll`. Nothing is copied |
 | Protocol | JSON lines on stdin/stdout, UTF-8 **without BOM**, `InvariantCulture`, `en-US` UI culture (`Coding - AI Assistant.md` §6.4). Stderr is for diagnostics only. The worker never initialises `DiGi.Serilog`: its file sink is not writable in the sandbox |
-| API to the job | `INodeJobContext` (in `DiGi.Node.Runtime`): `InputJson`, `CancellationToken`, `Report(long current, long? total, string? message)`, `Log(level, template, args)`, `HttpClient` (backed by the broker handler, §3.1), `ScratchDirectory` |
+| API to the job | `INodeJobContext` (in `DiGi.Node.Runtime`): `InputJson`, `CancellationToken`, `Report(long current, long? total, string? message)`, `Log(level, template, args)`, `HttpClient` (backed by the broker handler, §3.1), `ScratchDirectory`, `CheckpointJson` and `SaveCheckpointAsync` ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
 | Entry point | `INodeTask.ExecuteAsync(INodeJobContext context)` → `NodeTaskResult` (serializable, ends in `Result`) |
 
 ### 3.1 The broker
@@ -70,6 +74,11 @@ The worker has no network. Its `HttpClient` uses a `BrokerHttpMessageHandler`, w
 3. Sends it to the **fixed** base URI (`api.digiproject.uk`) with `Authorization: Bearer digi_job_…`, so a script cannot
    choose a host.
 4. Streams the response back, with the size capped.
+5. On a slow or broken link ([16 §8](16%20-%20Interruptions%20and%20Slow%20Networks.md#8-slow-networks-e8)): sends
+   `Accept-Encoding: br, gzip` and decompresses; uses the data channel, never the control channel; fails a transfer only
+   after 60 s without a byte; **holds** requests while the server is unreachable instead of failing them; retries GETs
+   and writes to routes marked idempotent in the compiled route table, and never retries any other write that was
+   already sent.
 
 Existing engines keep working unchanged: `WebAPIBuildingSolarRadiationSolveTask` takes an `HttpClient`, and the package
 hands it `context.HttpClient`. The token-renewal loop that the engine runs today becomes a no-op, because the broker owns
@@ -122,7 +131,10 @@ and should not download `DiGi.Core` twice when both use the same build.
 1. **Process per job** settles conflicts: each worker loads exactly one consistent closure. No two versions ever share
    a process.
 2. **File-level content addressing** settles reuse: the node's cache is `%LOCALAPPDATA%\DiGi.Node\files\<sha256>`.
-   A manifest lists file hashes, and the node downloads only the files it lacks. Two packages built against the same
+   A manifest lists file hashes, and the node downloads only the files it lacks. A file is downloaded to
+   `<sha256>.partial`, continued with an HTTP `Range` request after an interruption, and renamed into the cache only
+   after its hash matches, so a power cut never leaves a broken file in the cache
+   ([16 §8.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#84-packages-on-a-slow-link)). Two packages built against the same
    `DiGi.Core` build share one file. A different build is a different hash and is kept side by side.
 3. **Library packages** (`trust = 1`, no entry point) are named, versioned, signed sets of files: `digi.core@0.8.8`,
    `digi.gis.client@0.8.3`. System packages and user scripts depend on them by exact hash. "Updating a library" means

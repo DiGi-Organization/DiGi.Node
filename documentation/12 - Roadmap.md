@@ -17,22 +17,24 @@ Exit: the owner has answered the questions marked **Blocking** in [13 §2](13%20
 | # | Repository | Scope | Labels | Blocked by |
 |---|---|---|---|---|
 | 1.0 | DiGi.Node | **Tracking issue** "DiGi.Node — user machines as compute nodes": summary, link to `documentation/`, sub-issue table, end-to-end acceptance (stage 1) | `type: feature`, `priority: medium`, `ai: ultra` | — |
-| 1.1 | DiGi.Node | `DiGi.Node` + `DiGi.Node.Runtime` projects: contracts (`Node`, `NodeJob`, `PackageManifest`, `NodeTaskResult`), enums, status derivation `Query.NodeStatus`, manifest canonicalisation and signature checks, capability → route-template table. Serialization facts | `type: feature`, `priority: medium`, `ai: heavy` | 1.0 |
-| 1.2 | DiGi.Node | `DiGi.Node.PostgreSQL`: tables, claim/acknowledge, lease sweep, retention. Facts on `Node_PostgreSQL_Test.conf` | `type: feature`, `priority: medium`, `ai: heavy` | 1.1 |
-| 1.3 | DiGi.Node | `DiGi.Node.WebAPI`: pairing, heartbeat, credential rotation, jobs (node and user routes), packages, releases feed. `ControllerActivation` facts, ownership 404 facts | `type: feature`, `priority: medium`, `ai: heavy` | 1.2 |
+| 1.1 | DiGi.Node | `DiGi.Node` + `DiGi.Node.Runtime` projects: contracts (`Node`, `NodeJob`, `PackageManifest`, `NodeTaskResult`), enums (each starting with `Undefined`), status derivation `Query.NodeStatus` and `Query.NodeJobStatus` (lease → `Interrupted`), manifest canonicalisation with the `execution` block, signature checks, capability → route-template table with the idempotent-write flag. `INodeJobContext` with `CheckpointJson`/`SaveCheckpointAsync`. Serialization facts; pinned enum values | `type: feature`, `priority: medium`, `ai: heavy` | 1.0 |
+| 1.2 | DiGi.Node | `DiGi.Node.PostgreSQL`: tables (with `node_access` and its `Owner` row from the start, so sharing later needs no new claim), claim/acknowledge through access rows, `claim_id` and `job_claim` history, lease and resume-window sweep, checkpoints, retention. Facts on `Node_PostgreSQL_Test.conf`, including every interruption transition of [16 §10](16%20-%20Interruptions%20and%20Slow%20Networks.md#10-facts-and-gate-checks) | `type: feature`, `priority: medium`, `ai: heavy` | 1.1 |
+| 1.3 | DiGi.Node | `DiGi.Node.WebAPI`: pairing (repeatable token answer), heartbeat, two-phase credential rotation, jobs (node and user routes, `abandon`, `resume`, complete from any claim, `requestId`, `rerun`), packages with `Range`/`ETag`, releases feed. `ControllerActivation` facts, ownership 404 facts | `type: feature`, `priority: medium`, `ai: heavy` | 1.2 |
 | 1.4 | DiGi.WebAPI | `IJobTokenValidator` (the twin of `IAccessTokenValidator`), plus `AccessTokenScope.NodeRegister` if the PAT fallback is kept | `type: feature`, `priority: medium`, `ai: standard` | 1.1 |
 | 1.5 | DiGi.GIS.WebAPI | Accept job tokens on the `gis.read` and `gis.write.solarradiation` routes through `IJobTokenValidator`. Every other route stays session-only | `type: feature`, `priority: medium`, `ai: heavy` | 1.4 |
 | 1.6 | DiGi.UI.Windows | `TrayApplicationContextOptions.SingleInstanceName` (named mutex + activation pipe with an explicit security descriptor) | `type: enhancement`, `priority: low`, `ai: standard` | — |
-| 1.7 | DiGi.Node.UI (new repository) | Stand up the repository (`Coding - Project Setup.md` §2), tray skeleton on `TrayApplicationContext`, pairing UI, heartbeat, settings, DPAPI credential | `type: feature`, `priority: medium`, `ai: heavy` | 1.3, 1.6 |
-| 1.8 | DiGi.Node.UI | `DiGi.Node.Worker`: AppContainer + Job Object launcher, package loader (`AssemblyLoadContext` from the file map), JSON-lines protocol, broker with the route allowlist, **canary package and facts** | `type: feature`, `priority: high`, `ai: ultra` | 1.7 |
+| 1.7 | DiGi.Node.UI (new repository) | Stand up the repository (`Coding - Project Setup.md` §2), tray skeleton on `TrayApplicationContext`, pairing UI, heartbeat, settings, DPAPI credential. Control and data channels, atomic local writes, `journal.json` and the outbox, start after an unclean stop, sleep/shutdown/exit handling, `KeepAwakeWhileRunning` ([16 §6](16%20-%20Interruptions%20and%20Slow%20Networks.md#6-the-node-side)). `FaultInjectingHttpMessageHandler` facts | `type: feature`, `priority: medium`, `ai: heavy` | 1.3, 1.6 |
+| 1.8 | DiGi.Node.UI | `DiGi.Node.Worker`: AppContainer (one profile per job, the package-cache capability SID) + Job Object launcher, package loader (`AssemblyLoadContext` from the file map), resumable package downloads, JSON-lines protocol, broker with the route allowlist (holding requests during an outage, retrying only idempotent writes), checkpoints, **canary package and facts** (with the residue probe) | `type: feature`, `priority: high`, `ai: ultra` | 1.7 |
 | 1.9 | DiGi.Node.UI | Velopack packaging, `Setup.exe`, update banner and flow, release-index signature check, Authenticode signing in the release script | `type: feature`, `priority: medium`, `ai: heavy` | 1.7 |
 | 1.10 | DiGi.User.WebAPI.UI | Relay routes `user/nodes...`, `digiUser.setupNodes`, `setupNodePairing`, `setupNodeJobs` | `type: feature`, `priority: medium`, `ai: standard` | 1.3 |
 | 1.11 | DiGi.GIS.WebAPI.UI | Nodes tab markup and style: Machines, pairing approval, Run, Jobs. Browser check on desktop and phone | `type: feature`, `priority: medium`, `ai: standard` | 1.10, 1.13 |
 | 1.13 | DiGi.User.WebAPI.UI + DiGi.GIS.WebAPI.UI + DiGi.WebAPI.UI | **Settings tabs** (independent of nodes, can start now): routes `/settings` → `/settings/account`, `/settings/ai`, `/settings/nodes` with a missing-view 404; split the GIS `Settings.cshtml` into Account and AI Integration (access tokens move) plus `_SettingsTabs.cshtml`; DiGi.WebAPI.UI renames its view to `SettingsAccount.cshtml`; update `Coding - WebAPI Access Tokens.md` §1/§4 in the same change ([10 §1](10%20-%20Web%20UI.md#1-settings-structure)) | `type: enhancement`, `priority: medium`, `ai: standard` | — |
 | 1.12 | DiGi.Maintenance | `BuildAll.ps1` order (DiGi.Node after DiGi.Core and DiGi.WebAPI; DiGi.Node.UI after DiGi.UI.Windows); `CheckHostDependencies.ps1` entries for `DiGi.Node.UI` and the worker; `Deploy.ps1` for the extension, the signer and the releases folder; `PublishNodePackage.ps1` (build, closure check, sign, upload) | `type: maintenance`, `priority: medium`, `ai: standard` | 1.3, 1.9 |
 
-Gate to phase 2: **the sandbox canary passes on a clean Windows 11 and a clean Windows 10 machine**, and the
-security facts of [07 §9](07%20-%20Security.md#9-security-facts-and-checks-before-each-stage-gate) are green.
+Gate to phase 2: **the sandbox canary passes on a clean Windows 11 and a clean Windows 10 machine**, the
+security facts of [07 §9](07%20-%20Security.md#9-security-facts-and-checks-before-each-stage-gate) are green, and the
+power-off and slow-network gate checks of [16 §10](16%20-%20Interruptions%20and%20Slow%20Networks.md#10-facts-and-gate-checks)
+pass with the canary package (a long-running variant that saves checkpoints).
 
 ## Phase 2 — Pilot (stage 1 with one script)
 | # | Repository | Scope | Labels | Blocked by |
@@ -50,6 +52,14 @@ security facts of [07 §9](07%20-%20Security.md#9-security-facts-and-checks-befo
   package issue.
 - Fan-out "split by county part" (P4).
 - A long-poll heartbeat if start latency matters (Q7).
+
+### Shared nodes ([15](15%20-%20Shared%20Nodes.md))
+| # | Repository | Scope | Labels | Blocked by |
+|---|---|---|---|---|
+| 3.1 | DiGi.Node | Access routes (invite, accept, decline, revoke, update), the owner's job list and cancel for a machine, member-limited fields on `GET node/user/nodes`, `GET node/access`, `accessSerial`; `IJobTokenValidator` checks active access. Facts: no claim before acceptance, without `AcceptSharedJobs`, after revocation, or for a write the member did not allow; no enumeration through invite | `type: feature`, `priority: medium`, `ai: heavy` | 2.6 |
+| 3.2 | DiGi.Node.UI | `AcceptSharedJobs` consent prompt, `OwnerJobsFirst`, the job owner and members in the window, per-hash approval for members' user packages, the machine-wide `Global\DiGi.Node.Run` mutex (`ShareMachineWithOtherWindowsUsers`) | `type: feature`, `priority: medium`, `ai: heavy` | 3.1 |
+| 3.3 | DiGi.User.WebAPI.UI | Relay routes `user/nodes/access…`, `user/nodes/invitations…`, `user/nodes/machinejobs…`; `digiUser.setupNodeSharing` | `type: feature`, `priority: medium`, `ai: standard` | 3.1 |
+| 3.4 | DiGi.GIS.WebAPI.UI | Share dialog, "Shared with me", invitations, acceptance disclosure, machine picker groups. Browser check on desktop and phone | `type: feature`, `priority: medium`, `ai: standard` | 3.3 |
 
 ## Phase 4 — Stage 2: user scripts
 | Area | Work |

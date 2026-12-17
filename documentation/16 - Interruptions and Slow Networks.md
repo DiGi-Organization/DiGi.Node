@@ -1,0 +1,319 @@
+# 16 — Interruptions and Slow Networks
+
+What happens when a machine is switched off during a calculation, and when the network between a node and
+`api.digiproject.uk` is slow or unreliable. The first version of this design treated both as "the lease expires and the
+job ends `expired`". For a 12-hour job, that loses the work. This document replaces that rule; the summaries are in
+[04 §4.3](04%20-%20Node%20Protocol.md#43-lease-interruption-and-retry) and
+[08 §8](08%20-%20Tray%20Application.md#8-what-happens-on-exit-sleep-shutdown-and-power-loss).
+
+## 1. What can go wrong
+| # | Event | What the node knows | What the server knows |
+|---|---|---|---|
+| E1 | **Power cut, hard reset, blue screen** | Nothing until it starts again | Renewals stop; the lease expires |
+| E2 | Windows shutdown or restart (also a forced Windows Update restart) | `SessionEnding`, a few seconds | Whatever the node manages to post |
+| E3 | Sleep or hibernate (lid closed, power plan) | `PowerModeChanged` Suspend, about 2 s; Resume later | Renewals stop; the lease expires |
+| E4 | The tray crashes or is killed | Nothing (the worker dies with it: `KILL_ON_JOB_CLOSE`) | Renewals stop |
+| E5 | The user exits the tray during a job | Everything | Whatever the node posts |
+| E6 | Network lost for less than the lease (Wi-Fi roaming, router restart) | Requests fail | Renewals are late |
+| E7 | Network lost for minutes to hours | Requests fail | The lease expires |
+| E8 | **Slow link** (mobile hotspot, ADSL, a saturated uplink): low bandwidth, high latency, packet loss | Requests are slow or time out | Renewals are late, transfers long |
+| E9 | The server or the proxy is down or restarting (503, 502, connection refused) | Requests fail | Nothing, it is down |
+| E10 | A response is lost after the server committed the change | The request "failed" | The change happened |
+
+E1–E5 are **interruptions** of a healthy job. They are not the job's fault. A job that crashes its own worker or
+exceeds its limits is a **failure** (`Failed`), as before.
+
+## 2. Principles
+1. **An interruption is not a failure.** The job waits for its node, and moves to another node only when its package
+   declares that it may be run again (§5).
+2. **Detection never depends on the dead node.** The lease expires on the server. The sweep runs on every claim **and**
+   on every user read of jobs, and the status shown is derived from the lease, so a job never stays "Running" on the
+   web after its machine died ([05 §4](05%20-%20Database.md#4-claim-sql-shape)).
+3. **The server is the only clock.** The node never compares its clock with a server timestamp. It works with durations
+   from responses (`leaseSeconds`, `resumeWindowSeconds`) measured on a monotonic `Stopwatch`, and re-checks with the
+   server after any gap (resume from sleep, reconnect).
+4. **Every node-to-server transition is idempotent and claim-checked.** Each claim gets a `claimId`. A transition
+   carries it, and repeating a transition that already happened answers 200 with the current state, not an error (E10).
+5. **Nothing stored is lost.** A finished result goes to a durable **outbox** before it is posted (§6). A checkpoint
+   records only work whose results the data routes have already stored (§4). This is the queue guideline's golden
+   rule: never acknowledge before the target data is committed (`Coding - PostgreSQL Distributed Queue Processing.md` §4).
+6. **Control traffic is never queued behind data traffic** (§8.1).
+7. **Every local file that must survive a power cut is written atomically:** write to `<name>.tmp`,
+   `FileStream.Flush(flushToDisk: true)`, then `File.Replace` (or `File.Move` when the target does not exist yet). The
+   reader sees the old file or the new one, never half of one. This covers `settings.json`, `credential.bin`,
+   `journal.json`, the outbox and every cached package file.
+
+## 3. Job states with interruptions
+`Interrupted` is a new, non-terminal status ([05 §3](05%20-%20Database.md#3-job-states) holds the full diagram):
+
+```mermaid
+stateDiagram-v2
+    Running --> Interrupted: lease expired, or the node abandoned it (shutdown, sleep, exit)
+    Claimed --> Interrupted: lease expired
+    Interrupted --> Running: same node resumes within the window
+    Interrupted --> Queued: window passed, package re-runnable, attempts left
+    Interrupted --> Expired: window passed, not re-runnable or no attempts left
+    Interrupted --> Succeeded: the node delivers its result from the outbox
+    Interrupted --> Canceled: user cancels
+```
+
+- **Resume window:** `resumeWindowSeconds`, default **600 s** (10 minutes), counted from the moment the server marked
+  the job `Interrupted`. During the window only the node that held the job can take it back. That covers a reboot, a
+  Wi-Fi reconnect, a short sleep and a server restart, without moving a job to a machine that has to download the
+  package and start from the last checkpoint.
+- **Two ways to resume** (`POST node/jobs/{id}/resume { claimId, workerAlive }`, [04 §4](04%20-%20Node%20Protocol.md#4-jobs-node-facing)):
+
+| `workerAlive` | When | Server | `attempts` |
+|---|---|---|---|
+| `true` | E3, E6, E7 within the window: the worker never stopped (it was frozen, or only the network was gone) | New lease, new job token, same `claimId`. The worker continues as if nothing happened | Unchanged |
+| `false` | E1, E2, E4, E5: the process is gone | Allowed only if the package is re-runnable (§5) and `attempts < maxAttempts`. New `claimId`; the claim response carries the last checkpoint | `+ 1` |
+
+- A resume is refused with 409 when the window has passed, another node claimed the job, the job was cancelled, the
+  node lost access ([15 §9](15%20-%20Shared%20Nodes.md#9-revocation-leaving-and-deletion)) or the node was deleted. The
+  tray then stops the worker, keeps any finished result in the outbox (§6) and goes idle.
+- A restart-resume that counts as an attempt keeps a job that crashes its machine every time (out of memory, a driver
+  fault) from looping forever: after `maxAttempts` it ends `Expired` and is logged at Error, as the queue guideline
+  requires for poison rows (`Coding - PostgreSQL Distributed Queue Processing.md` §4).
+
+The web shows `Interrupted` as **"Waiting for Laptop to reconnect (8 min)"**, then "Queued (resumes from 35 %)" or
+"Machine went offline" for `Expired`. An expired job has **Run again**, which creates a new job with the same input and
+`resumeFromJobId`, so that it starts from the old job's last checkpoint (§4).
+
+## 4. Checkpoints
+A checkpoint is a small JSON document from the package that says how far it got. It is stored **on the server**
+(`node.job.checkpoint`), so it survives a dead disk and lets another machine continue.
+
+```csharp
+namespace DiGi.Node.Runtime.Interfaces
+{
+    public interface INodeJobContext
+    {
+        // Members of 06 §3 (InputJson, CancellationToken, Report, Log, HttpClient, ScratchDirectory) are unchanged.
+
+        /// <summary>
+        /// Gets the last checkpoint stored on the server for this job, or null when the job starts from the beginning.
+        /// </summary>
+        string? CheckpointJson { get; }
+
+        /// <summary>
+        /// Saves a checkpoint describing work whose results have already been stored through the data routes.
+        /// </summary>
+        /// <param name="checkpointJson">Checkpoint JSON, at most 256 KiB.</param>
+        /// <param name="cancellationToken">The cancellation token of the job.</param>
+        /// <returns>
+        /// True when the tray accepted the checkpoint for delivery; false when it is null, too large, or the job is ending.
+        /// </returns>
+        Task<bool> SaveCheckpointAsync(string? checkpointJson, CancellationToken cancellationToken = default);
+    }
+}
+```
+
+- Interface members stay instance members, and `CancellationToken` is last (`Coding - General.md` §1.8, §2).
+  `DiGi.Node.Runtime` is not released yet, so the members belong to `runtimeApi` 1. After the first release they would
+  go to `INodeJobContext2 : INodeJobContext` ([06 §5](06%20-%20Script%20Execution%20and%20Packages.md#5-versions-and-library-reuse)).
+- **Semantics:** the package saves a checkpoint only after the writes it describes have returned success. On a resume
+  it reads `CheckpointJson`, skips what is done, and repeats at most the work after the last checkpoint. That work must
+  be safe to repeat, which is what `idempotent` in the manifest promises (§5).
+- **Delivery:** the tray keeps only the newest checkpoint and sends it with the next renewal (`POST node/jobs/{id}/progress`
+  carries an optional `checkpointJson` and a monotonic `checkpointSeq`). At most one per 30 s reaches the server. The
+  server keeps the highest `checkpointSeq` and ignores an older one that arrives late.
+- **Without checkpoints** a re-run starts from the beginning. For the pilot that is acceptable: `skipExisting` makes a
+  re-run skip buildings already stored, at the cost of re-reading the references ([11 §2](11%20-%20Pilot%20-%20Solar%20Radiation.md#2-package-design)).
+  A tile checkpoint (`{ "countyId": 1201, "completedTiles": [0, 1, 2] }`) is added if the P0 measurement shows that
+  re-read is expensive ([11 §3](11%20-%20Pilot%20-%20Solar%20Radiation.md#3-prerequisite-refactors-outside-diginode), R5).
+
+## 5. Which jobs may run again
+The manifest gains an `execution` block, signed with the rest of the manifest:
+
+```json
+"execution": { "idempotent": true, "maxAttempts": 5, "checkpoints": true }
+```
+
+| Field | Meaning | Ceiling enforced by the server |
+|---|---|---|
+| `idempotent` | Running the job (or its tail after a checkpoint) twice gives the same stored state. The pilot is: it upserts on `(county_id, building_model_id, radius, solver_version)` | Default `false` |
+| `maxAttempts` | Claims allowed, counting restart-resumes and re-runs on other nodes | `1` when `idempotent` is `false`; at most 5 (system) or 3 (user) |
+| `checkpoints` | The package calls `SaveCheckpointAsync` | — |
+
+- **Not idempotent:** the job is never re-run silently, as the single-user design required. It can still resume with
+  its **live worker** within the window (nothing is repeated). After a power cut it ends `Expired`, and the user decides
+  whether to run it again.
+- **Idempotent:** after the window it returns to `Queued`. Any eligible node (own or shared, by the job's target) may
+  take it, and continues from the last checkpoint.
+- A stage-2 user script declares `idempotent` in its header, and the user confirms it at save time, as with
+  capabilities ([06 §4.1](06%20-%20Script%20Execution%20and%20Packages.md#41-what-a-user-script-looks-like-stage-2)).
+
+## 6. The node side
+### 6.1 Local journal and outbox
+`data\journal.json` (atomic, §2.7) records the job the node holds: `jobId`, `claimId`, the package hash, the job
+folder and the last renewal. It is written at claim and at every resume, and deleted when the job's final transition
+was accepted.
+
+`data\outbox\<jobId>.json` holds a final transition the server has not confirmed yet: `complete` (with the result),
+`fail` or `canceled`, plus the `claimId`. The worker's result is written to the outbox **before** the first `complete`
+post. The tray retries it with backoff (§8.2) until it gets 200, or a definitive 404/409, which it logs at Warning and
+keeps in `data\outbox\rejected\` for 7 days for diagnostics.
+
+The server accepts a `complete` from any claim of the job while the job is **not terminal**: `Interrupted`, `Queued`,
+or held by another node. In the last case the other node's next renewal answers `cancel: true` with reason
+`CompletedElsewhere`. A repeated `complete` for a job that is already `Succeeded` through the same claim answers 200
+(E10). After a terminal state the late result is refused with 409. That case is rare by construction: the tray stops a
+worker it cannot report for before the server's window can end (§7), so a result normally arrives while the job is
+still `Interrupted`.
+
+### 6.2 Start after an unclean stop (E1, E2, E4)
+On every start, before the first claim and after the canary:
+1. Deliver the outbox. A result that finished just before the power cut is posted first, so a 12-hour job is never
+   re-run because its last request was lost.
+2. If `journal.json` names a job: `POST node/jobs/{id}/resume { claimId, workerAlive: false }`. On 200, start a new
+   worker with the returned checkpoint. On 409, clean up and go idle.
+3. Delete `*.tmp` and `*.partial` files, job folders that no journal names, and leftover
+   `DiGi.Node.Worker.*` AppContainer profiles ([15 §6](15%20-%20Shared%20Nodes.md#6-isolation-between-users-on-one-machine)).
+
+**Limit (unattended machines):** the tray starts at Windows sign-in (`HKCU\...\Run`). After a power cut, a machine that
+nobody signs in to does not come back. Its job is resumed elsewhere if it is re-runnable, or ends `Expired`. A task
+that starts without sign-in needs the user's password or an S4U logon, and DPAPI `CurrentUser` cannot open the node
+credential under S4U, so this is not offered (Q30). Users who want unattended recovery turn on Windows automatic
+sign-in themselves.
+
+### 6.3 Shutdown, sleep and exit (E2, E3, E5)
+| Event | Tray |
+|---|---|
+| Shutdown or restart (`SessionEnding`) | Calls `ShutdownBlockReasonCreate("A DiGi job is running (35 %)")`, so Windows names the job on its "apps are preventing shutdown" screen. It does not block. On `SessionEnded`: `POST node/jobs/{id}/abandon { claimId, reason: Shutdown }` with a 2 s timeout, then kills the worker. After the restart, §6.2 |
+| Sleep (`PowerModeChanged` Suspend) | `POST .../abandon { reason: Sleep, workerAlive: true }` with a 2 s timeout. The worker is frozen with the machine |
+| Resume from sleep | `POST .../resume { workerAlive: true }` at once. On 200 the frozen worker continues. On 409 the tray kills it |
+| Keeping the machine awake | While a job runs, `SetThreadExecutionState(ES_CONTINUOUS \| ES_SYSTEM_REQUIRED)` stops **idle** sleep. A closed lid or the Sleep button still sleeps. Setting `KeepAwakeWhileRunning`, default on ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)) |
+| Exit during a job | "A job is running. Hand it back and exit, or cancel it?" **Hand back** posts `abandon { reason: NodeExit }`: the job becomes `Interrupted`, and is resumed when the tray starts again within the window, or re-run elsewhere. **Cancel** ends it `Canceled` |
+| Update during a job | The update waits for the job by default ("Update when the job finishes", [09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)). Updating now hands the job back (`reason: Update`) and resumes after the restart |
+
+`abandon` is a hint that saves the lease wait: the job becomes `Interrupted` at once and its window starts. If the post
+never arrives, the lease expiry gets to the same state within `leaseSeconds`.
+
+### 6.4 Credentials and pairing survive a power cut
+Two existing flows lose the node's identity if power fails at the wrong moment. Both change ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)):
+- **Credential rotation becomes two-phase.** `POST node/credential/rotate` returns the new secret; the old one stays
+  valid. The tray writes the new secret atomically, then calls `POST node/credential/rotate/confirm` **with the new
+  secret**, and only then does the server drop the old one. Unconfirmed, the old one stays valid for 7 days. Before,
+  the old secret died after 5 minutes, so a power cut between the server's answer and the tray's write locked the node
+  out for good.
+- **Pairing completion can be repeated once.** The token endpoint may be called again with the same `deviceCode` for
+  2 minutes after the first answer. A repeat issues a new credential and revokes the previous one, so there is still
+  only one valid credential. The device code is deleted at the node's first heartbeat or after the 2 minutes. Before,
+  a power cut after the answer left a "Pending" node that could never connect.
+
+## 7. Lease, renewal and the worker during an outage (E6–E9)
+| Parameter | Value | Why |
+|---|---|---|
+| `leaseSeconds` | 120 | How long a silent node keeps its job before it becomes `Interrupted` |
+| Renewal | Every 20 s while a job runs, a dedicated control request (progress posts renew as well) | Six chances per lease: five renewals in a row can be lost before the lease ends |
+| Request timeout, control | 15 s | A renewal that takes longer is retried, not waited on |
+| Lease considered lost by the node | `leaseSeconds` after the **send time** of the last successful renewal, on the `Stopwatch` | Conservative: the server's lease can only end later |
+| Worker kept alive without contact | Until the earlier of: the send time of the last successful renewal + `leaseSeconds + resumeWindowSeconds` (12 min), and the send time of an `abandon` + `resumeWindowSeconds` | Long enough to resume with the live worker. Both bounds fall before the server's window can end (the server's lease ends after the renewal was sent, and its window starts after the `abandon` arrived), so the node never computes for a job that can no longer come back to it |
+
+While the network is down the worker keeps computing. Its data requests go through the broker (§8.3), which **holds**
+them instead of failing them. When the network returns, the tray renews; if the lease has ended in the meantime it
+resumes with `workerAlive: true`, gets a new job token, and the broker sends the held requests with it. For the package
+the outage was a slow request, not an error.
+
+A job token is valid only while its claim's lease is alive ([04 §4.2](04%20-%20Node%20Protocol.md#42-the-job-token)). A
+worker that has lost its lease therefore cannot write: if the job was meanwhile given to another node, the old
+worker's writes fail with 401 and the tray stops it. Two nodes never write for the same job at the same time, except
+for requests already in flight when the lease ended, which idempotent writes make harmless.
+
+## 8. Slow networks (E8)
+### 8.1 Two channels
+| Channel | Requests | Handler |
+|---|---|---|
+| **Control** | Heartbeat, renewal, claim, resume, abandon, complete, fail | Its own `SocketsHttpHandler` and connection pool, small bodies (≤ 1 MiB). Never waits behind a data transfer |
+| **Data** | Package files, broker requests | A second handler with `MaxConnectionsPerServer = 4`, `AutomaticDecompression = All` (Brotli and gzip) |
+
+A 100 MB model read on a 2 Mbit/s uplink takes minutes. On one shared pool it would delay the renewal behind it and
+lose the lease of a perfectly healthy job.
+
+### 8.2 Timeouts and retries
+- **No total timeout on data transfers, a stall timeout instead:** a transfer fails when no byte arrives for 60 s, not
+  after a fixed time. A 50 MB download at 1 Mbit/s (7 minutes) succeeds; a dead connection is noticed in a minute.
+- **Retries:** exponential backoff with full jitter (`delay = random(0, min(60 s, 1 s × 2^attempt))`), so that 100
+  nodes coming back after a server restart do not arrive in the same second. A response with `Retry-After` (429, 503)
+  is obeyed.
+- **What is retried:** every control request (they are idempotent and claim-checked, §2.4), GET requests, and broker
+  writes to routes marked idempotent in the compiled route table (`gis.write.solarradiation` upserts). Any other write
+  that failed **after it was sent** is not retried: the package gets the error, because the tray cannot know whether
+  the server applied it (E10).
+- `nextHeartbeatSeconds` and `Retry-After` let the server slow every node down without a release ([04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status)).
+
+### 8.3 The broker on a slow or broken link
+- Requests are held, not failed, while the control channel reports the server unreachable, for as long as the worker
+  is kept alive (§7). The package's `HttpClient` timeout does not apply on the tray side; the package sees a slow
+  response.
+- `Accept-Encoding: br, gzip` on every request, and decompression in the tray. Compression on `api.digiproject.uk` is a
+  pilot prerequisite ([06 §6.2](06%20-%20Script%20Execution%20and%20Packages.md#62-payload-data-real-fixtures-from-digitestfiles), Q8): it
+  divides the pilot's data volume by about 10.
+- The tray measures throughput and round-trip time per job and reports `downKbps` and `rttMs` in the heartbeat. The
+  machine row shows them, and the "Any of my machines" and "Any machine I can use" choices prefer the faster of otherwise equal machines (Q31).
+
+### 8.4 Packages on a slow link
+- Files are downloaded one by one, content-addressed ([06 §5](06%20-%20Script%20Execution%20and%20Packages.md#5-versions-and-library-reuse)),
+  to `<sha256>.partial`. An interrupted download continues with an HTTP `Range` request (`If-Range` with the hash as
+  the `ETag`; the route sends `Accept-Ranges: bytes`). The file is renamed into the cache only after its SHA-256 matches.
+- A job waits for its package with the lease renewed. Download time counts against neither the lease nor the job's
+  wall clock.
+
+### 8.5 Progress and logs on a slow link
+- Progress posts are coalesced: only the newest counts are sent (at most one per 2 s, [04 §4](04%20-%20Node%20Protocol.md#4-jobs-node-facing)),
+  each with a monotonic `seq`. The server ignores an older `seq` that arrives late.
+- Log lines are queued in memory (at most 2,000, the server limit) and sent in batches. When the queue overflows, the
+  oldest lines are dropped and one line "N log lines dropped (connection)" is inserted.
+
+### 8.6 The web page on a slow link
+- Polls never overlap: the next poll is scheduled when the previous one has finished, and each is cancelled after
+  10 s with an `AbortController`.
+- After two failed polls the page shows "Reconnecting…" and the time of the last update, and backs off to 30 s. It
+  does not clear the list, so a slow connection never shows an empty machine list.
+- Actions (Run, Cancel, Remove) disable their button until the answer arrives, so a slow response is not sent twice.
+  Creating a job carries a client-generated `requestId`; a repeat with the same id within 10 minutes returns the job it
+  already created (E10).
+
+### 8.7 The proxy
+The request path runs through nginx (the Raspberry Pi proxy, [02 §7](02%20-%20Current%20State.md#7-deployment-topology-coding---deployed-webapimd-5)).
+Two settings decide whether large requests work at all, and both are checked in P0 (Q8):
+- `client_max_body_size` must be at least the largest request body: 8 MiB for a broker write, 1 MiB for a result.
+  nginx's default is 1 MiB, which would refuse a result near the limit with its own 413.
+- `proxy_read_timeout` (60 s by default) must exceed the long-poll wait (25 s) and the slowest single response
+  of a data route.
+
+## 9. Node status with an unreliable connection
+[04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status) derives the machine status from `last_seen_at`. Two rows change:
+
+| Status | Rule |
+|---|---|
+| Busy · **connection delayed** (blue, not pulsing) | The node holds a job whose lease is still alive, but its last request is older than 2 × `nextHeartbeatSeconds` |
+| Unavailable · **job waiting** (red) | The node is unavailable and holds an `Interrupted` job; the row shows the time left in the window |
+
+## 10. Facts and gate checks
+Facts follow `Coding - Automatic Tests.md`: database facts on `Node_PostgreSQL_Test.conf` as `[MediumSkippableFact]`,
+anything that starts a process or waits as `[MediumFact]`.
+
+| Project | Fact |
+|---|---|
+| `DiGi.Node.xUnit` | `Query.NodeJobStatus` derives `Interrupted` from a `Running` job whose lease has ended, and `Queued`/`Expired` after the window, by `idempotent` and `attempts`. Stored enum values are pinned (`(int)NodeJobStatus.Interrupted == 5`) |
+| `DiGi.Node.PostgreSQL.xUnit` | Sweep → `Interrupted`; live resume keeps `attempts`; restart resume adds one and returns the checkpoint; another node's resume → 409; window end → `Queued` or `Expired`; a late `complete` while `Interrupted` → `Succeeded`; a `complete` from the old claim while a new claim runs → `Succeeded` and `CompletedElsewhere` for the new claim; repeated `complete` → 200; older `checkpointSeq` ignored |
+| `DiGi.Node.WebAPI.xUnit` | Status codes of `resume`, `abandon`, `rotate/confirm` and the repeated pairing token, through `ControllerActivation` |
+| `DiGi.Node.UI.xUnit` | A `FaultInjectingHttpMessageHandler` (latency, bandwidth cap, dropped requests, 503, **response lost after the server committed**) drives the tray against a fake server: five lost renewals keep the lease; the broker holds requests during an outage; no transition is applied twice. Atomic writes: a child process killed during `journal.json`/outbox writes leaves the old file or the new one, never a broken one |
+
+Gate checks before stage 1 ends, recorded in the P3 acceptance ([11 §6](11%20-%20Pilot%20-%20Solar%20Radiation.md#6-acceptance-criteria-pilot-done)):
+1. **Hard power-off:** a Hyper-V VM running a solar job is turned off (`Stop-VM -TurnOff`), started again within
+   5 minutes: the job resumes on it. Started after 15 minutes: the job continues on another machine from its
+   checkpoint, and the results match a clean run.
+2. Shutdown, sleep and resume on a laptop: the job continues after resume with the same worker.
+3. Network cable out for 1 minute and for 15 minutes during a job.
+4. A slow link, 1 Mbit/s with 500 ms round trip and 5 % loss, from a network emulator in front of the VM: the job
+   completes, and no lease is lost while renewals are delayed.
+5. The API service is restarted during a job: every node continues without losing a job.
+
+## Sources
+- Microsoft Learn: *SetThreadExecutionState*, *ShutdownBlockReasonCreate*, *WM_QUERYENDSESSION*,
+  *SystemEvents.PowerModeChanged*, *DeleteAppContainerProfile*, *ReplaceFile*.
+- AWS Architecture Blog, *Exponential Backoff and Jitter* (full jitter).
+- RFC 9110 §14 (range requests, `If-Range`); nginx `client_max_body_size` and `proxy_read_timeout` defaults.
+- `Coding - PostgreSQL Distributed Queue Processing.md` §1, §3, §4 (lease, poison rows, acknowledge after store).

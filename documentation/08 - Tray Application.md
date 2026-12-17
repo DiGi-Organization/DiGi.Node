@@ -19,9 +19,9 @@
 | Element | Behaviour |
 |---|---|
 | Icon | DiGi node icon. `SetIndicator(...)` dot: green = available, blue = busy (animated icons while a job runs, `SetAnimated(true)`), grey = paused, red = disconnected or sandbox failure, amber = update available |
-| Hover (`GetHoverText`) | `Studio workstation — Busy` / `Solar radiation 4,210 / 12,000 (35 %)` / `Update 0.1.4 available` |
+| Hover (`GetHoverText`) | `Studio workstation — Busy` / `Solar radiation 4,210 / 12,000 (35 %)` / `Solar radiation for a…@…pl (35 %)` / `Offline — job waiting (8 min)` / `Update 0.1.4 available` |
 | Menu | Open · Pause / Resume · Cancel current job · *Update and restart* (shown only when an update is downloaded) · Open in browser (`/settings/nodes`) · Exit |
-| Notifications | A balloon/toast on: paired, job finished or failed (if not started from this machine's window), update ready, machine removed |
+| Notifications | A balloon/toast on: paired, job finished or failed (if not started from this machine's window), update ready, machine removed, a new member was granted access (asks for the shared-jobs consent, [15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)), a job resumed after an interruption |
 
 ## 3. Main window
 ```
@@ -30,13 +30,14 @@
 │   Account: j…@…uk  ·  Version 0.1.3  ·  Sandbox OK               │
 │ ┌ Update 0.1.4 is available ───────────────── [Update and restart]┐│
 │ └────────────────────────────────────────────────────────────────┘│
-│ Current job                                                        │
+│ Current job                          for a…@…pl (shared)            │
 │   Solar radiation (digi.solar.buildingradiation 1.0.0)             │
 │   ███████████░░░░░░░░░░░░░  4,210 / 12,000   35 %   01:12:40       │
 │   Tile 41/118, batch 3/7                          [Cancel job]     │
 │ Recent jobs                                                        │
 │   ✓ Solar radiation   12,000   2 h 03 m   today 09:14              │
 │   ✗ Verification      failed   0 m 12 s   yesterday  [Details]     │
+│ Shared with: a…@…pl, m…@…com          [x] Allow shared jobs        │
 │ Settings: [x] Start with Windows  [ ] Only when idle               │
 │           Max CPU [75 %]  [Pause]  [Logs folder]  [Copy diagnostics]│
 └────────────────────────────────────────────────────────────────────┘
@@ -49,7 +50,16 @@ States the window handles:
 3. **Removed:** "This machine was removed from your account" plus "Connect again".
 4. **Update required (426):** a banner with the update button only. No jobs run.
 5. **Sandbox failed:** a red banner, a link to the diagnostics, no jobs.
-6. **Offline:** "Cannot reach DiGi". It retries with backoff (5 s → 5 min) and keeps the last state visible.
+6. **Offline:** "Cannot reach DiGi". It retries with backoff and jitter (1 s → 60 s for a held job, 5 s → 5 min when
+   idle) and keeps the last state visible. A running job keeps running: "Offline — the job continues and reports when
+   the connection is back (8 min left)" ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)).
+7. **Resumed:** after a restart or a reconnect, "Resumed 'Solar radiation' from 35 %" for a few seconds.
+8. **Blocked by another Windows user:** "Another Windows user on this computer is running a DiGi job"
+   ([15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)).
+
+The window shows the account a running job belongs to (masked e-mail, "(shared)" for a member's job) and the members
+of the machine, but never a member's job input, result or log ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)).
+**Cancel job** works for any job on the machine, a member's included.
 
 ## 4. Machine name
 - Default: `Environment.MachineName`.
@@ -69,8 +79,15 @@ States the window handles:
 | `MaxCpuPercent` | 75 | Job Object CPU rate cap; also sent to the server |
 | `OnlyWhenIdle` | `false` | Claim only after 5 minutes without input (`GetLastInputInfo`). A running job is paused or cancelled when the user returns (Q16) |
 | `Paused` | `false` | No claims. A running job finishes unless it is cancelled |
-| `AutoApproveOwnScripts` | `false` | Skips the first-run confirmation for **user** packages written by the owner. Never for packages written by the assistant ([07](07%20-%20Security.md) T2, T14) |
+| `AutoApproveOwnScripts` | `false` | Skips the first-run confirmation for **user** packages written by the owner. Never for packages written by the assistant, never for a member's packages ([07](07%20-%20Security.md) T2, T14, T25) |
+| `AcceptSharedJobs` | `false` | Claim jobs of members, not only the owner's. The local consent that a web grant alone cannot give ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Sent in the heartbeat |
+| `OwnerJobsFirst` | `true` | The owner's queued jobs are claimed before members' ([15 §5](15%20-%20Shared%20Nodes.md#5-scheduling)). Sent in the heartbeat |
+| `ShareMachineWithOtherWindowsUsers` | `true` | At most one running job on this PC across Windows profiles (`Global\DiGi.Node.Run` mutex, [15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)) |
+| `KeepAwakeWhileRunning` | `true` | `SetThreadExecutionState` stops idle sleep while a job runs ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
 | `UpdateChannel` | `stable` | `stable` / `beta` ([09](09%20-%20Installer%20and%20Updates.md)) |
+
+`settings.json`, `credential.bin`, `journal.json` and the outbox are written atomically (temp file, flush to disk,
+`File.Replace`), so a power cut leaves the old file or the new one ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)).
 
 The **node credential** is stored separately in `data\credential.bin`, protected with
 `ProtectedData.Protect(..., DataProtectionScope.CurrentUser)` and an app-specific entropy. It is never shown, never
@@ -79,8 +96,10 @@ logged and never copied to the clipboard.
 ## 6. Background loops (in the tray process)
 | Loop | Interval | Work |
 |---|---|---|
-| Heartbeat | 15 s idle / 5 s busy (the server may change it) | §3 of [04](04%20-%20Node%20Protocol.md); handles `cancelJobIds`, `jobAvailable`, `minimumVersion` |
-| Job supervisor | event-driven | claim → fetch the manifest and missing files → verify → first-run confirmation if needed → start the worker → relay progress and logs (throttled) → complete, fail or canceled → clean the job folder |
+| Heartbeat | 15 s idle / 5 s busy (the server may change it) | §3 of [04](04%20-%20Node%20Protocol.md); handles `cancelJobIds`, `jobAvailable`, `minimumVersion`, `accessSerial`. Control channel |
+| Job supervisor | event-driven | outbox and journal first (§8) → claim → fetch the manifest and missing files → verify → first-run confirmation if needed → create the job's AppContainer profile → start the worker → relay progress, checkpoints and logs (throttled) → result to the outbox → complete, fail or canceled → delete the profile and the job folder |
+| Lease renewal | every 20 s while a job runs | Control channel, never behind a data transfer; resume after a gap ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)) |
+| Outbox | on start, on reconnect, then with backoff | Delivers final transitions the server has not confirmed ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
 | Broker | per worker request | Allowlist check → HTTP to the fixed base URI with the job token → response back to the worker ([06 §3.1](06%20-%20Script%20Execution%20and%20Packages.md#31-the-broker)) |
 | Update check | at start, then every 4 h | Velopack `CheckForUpdatesAsync` → `DownloadUpdatesAsync` in the background → banner ([09](09%20-%20Installer%20and%20Updates.md)) |
 | Cache sweep | daily | Delete cached files not used by any package in 30 days, keeping the cache ≤ 2 GB (configurable) |
@@ -95,10 +114,17 @@ All loops take the tray's root `CancellationToken`, rethrow only a requested can
 - **Copy diagnostics** collects versions, the sandbox canary result, the last 200 tray log lines and the heartbeat state,
   and **redacts** every `digi_node_`, `digi_job_`, `digi_pat_` and bearer pattern before writing it to the clipboard.
 
-## 8. What happens on exit, sleep and shutdown
-- Exit during a job asks "A job is running. Cancel it and exit?". Exiting cancels the job (cooperative, then kill) and
-  posts `canceled` with reason `NodeExit`.
-- Sleep or a lost network: the lease expires and the job ends `expired`, or is re-queued if the package allows retries.
-  On resume the tray sees 409 on its next progress post, kills the stale worker and goes idle.
-- Windows shutdown (`SessionEnding`): the worker is killed with the job object, and a best-effort `fail` is posted with
-  reason `Shutdown`.
+## 8. What happens on exit, sleep, shutdown and power loss
+The full rules are in [16](16%20-%20Interruptions%20and%20Slow%20Networks.md). In short:
+- **Exit during a job** asks "A job is running. Hand it back and exit, or cancel it?". Hand back posts `abandon`
+  (reason `NodeExit`): the job becomes `Interrupted` and resumes when the tray starts again within 10 minutes, or runs
+  elsewhere if its package allows. Cancel ends it `Canceled`.
+- **Sleep:** `abandon` with `workerAlive: true` before the machine sleeps; on resume, `resume` with the same frozen
+  worker, which simply continues. Idle sleep is prevented while a job runs (`KeepAwakeWhileRunning`).
+- **Windows shutdown** (`SessionEnding`): `ShutdownBlockReasonCreate` names the running job on Windows' shutdown screen
+  without blocking; `abandon` (reason `Shutdown`), then the worker is killed with the Job Object.
+- **Power loss, crash, kill:** nothing is posted. The lease expires on the server and the job becomes `Interrupted`.
+  At the next start the tray delivers its outbox, then resumes the job named in `journal.json` from the last
+  checkpoint, if it is still within the window ([16 §6.2](16%20-%20Interruptions%20and%20Slow%20Networks.md#62-start-after-an-unclean-stop-e1-e2-e4)).
+- **Lost network:** the job keeps running; the broker holds its requests; on reconnect the tray renews or resumes and
+  the job continues. If the job meanwhile went to another node, the tray gets 409 and stops the worker.

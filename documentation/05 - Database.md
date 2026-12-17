@@ -27,14 +27,38 @@ Facts use `Node_PostgreSQL_Test.conf` against a test database (`Coding - Postgre
 | `display_name` | `text NULL` | The tray's override. `NULL` means "use `machine_name`". 1–100 characters, no control characters |
 | `app_version`, `worker_version`, `runtime_api` | `text` | From the heartbeat |
 | `os_version`, `cpu_count`, `memory_mib`, `gpu` | | From the heartbeat. Shown on hover |
-| `state` | `smallint NOT NULL DEFAULT 0` | The node's own state (`Idle`, `Busy`, `Paused`, `Updating`) |
+| `previous_confirmed_at` | `timestamptz NULL` | Two-phase rotation: the old hash stays valid until the new one is confirmed, at most 7 days ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)) |
+| `state` | `smallint NOT NULL DEFAULT 0` | The node's own state, `NodeState`: `Undefined = 0` (never reported), `Idle = 1`, `Busy = 2`, `Paused = 3`, `Updating = 4` |
+| `busy_reason` | `smallint NOT NULL DEFAULT 0` | `Undefined = 0`, `Job = 1`, `OtherWindowsUser = 2` ([15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)) |
+| `accept_shared_jobs` | `boolean NOT NULL DEFAULT false` | From the heartbeat: the tray's local consent ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Shown to members, never set by the server |
+| `down_kbps`, `rtt_ms` | `int NULL` | Measured by the tray, from the heartbeat ([16 §8.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#83-the-broker-on-a-slow-or-broken-link)) |
 | `last_seen_at` | `timestamptz NULL` | |
 | `last_ip_country` | `text NULL` | Coarse location only; never the IP itself (privacy) |
 | `created_at`, `revoked_at` | `timestamptz` | |
 
+### `node.node_access`
+One row per account that may run jobs on a node, the owner included ([15 §2](15%20-%20Shared%20Nodes.md#2-roles)).
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | `uuid` PK | |
+| `node_id` | `uuid NOT NULL` | FK `node.node(id) ON DELETE CASCADE` |
+| `email` | `text NOT NULL` | The account. FK `users(email) ON DELETE CASCADE`. `UNIQUE (node_id, email)` |
+| `role` | `smallint NOT NULL` | `NodeAccessRole`: `Undefined = 0`, `Owner = 1`, `Member = 2`. Exactly one `Owner` row per node (partial unique index `WHERE role = 1`) |
+| `allow_user_packages` | `boolean NOT NULL DEFAULT false` | Set by the owner ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)) |
+| `allow_write` | `boolean NOT NULL DEFAULT false` | Set by the member at acceptance. `true` for the owner row |
+| `max_job_minutes` | `int NULL` | Per-member wall-clock cap; `NULL` = the package limit |
+| `invited_by_email` | `text NULL` | |
+| `invited_at`, `invitation_expires_at`, `accepted_at`, `revoked_at` | `timestamptz` | Active = `accepted_at IS NOT NULL AND revoked_at IS NULL` |
+| `last_served_at` | `timestamptz NULL` | Set at every claim of this account's job on this node; the fairness order of §4 |
+
+Indexes: `(email) WHERE revoked_at IS NULL` for "machines shared with me"; `(node_id) WHERE revoked_at IS NULL`.
+
 ### `node.pairing`
 `device_code_hash text PK`, `user_code text UNIQUE`, `machine_name`, `os_version`, `app_version`, `request_ip_country`,
-`expires_at`, `approved_email NULL`, `approved_name NULL`, `node_id NULL`. Rows are deleted on read or on expiry.
+`expires_at`, `approved_email NULL`, `approved_name NULL`, `node_id NULL`, `token_issued_at NULL`. A row is deleted at
+the node's first heartbeat, 2 minutes after `token_issued_at`, or on expiry, so a lost token answer can be repeated
+once ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)).
 
 ### `node.package`
 | Column | Type | Notes |
@@ -43,8 +67,11 @@ Facts use `Node_PostgreSQL_Test.conf` against a test database (`Coding - Postgre
 | `sha256` | `text NOT NULL UNIQUE` | Hash of the ZIP; the content address |
 | `name`, `version` | `text NOT NULL` | `UNIQUE (name, version, owner_email) NULLS NOT DISTINCT` (`Coding - PostgreSQL.md` §2) |
 | `owner_email` | `text NULL` | `NULL` for a system package |
-| `trust` | `smallint NOT NULL` | `System = 1`, `User = 2` |
-| `manifest` | `jsonb NOT NULL` | Entry point, capabilities, parameter schema, `runtimeApi`, dependency hashes |
+| `trust` | `smallint NOT NULL` | `PackageTrust`: `Undefined = 0`, `System = 1`, `User = 2` |
+| `manifest` | `jsonb NOT NULL` | Entry point, capabilities, parameter schema, `runtimeApi`, `execution`, dependency hashes |
+| `runtime_api` | `int NOT NULL` | Copied from the manifest, so the claim filters on a column, not on a `jsonb` cast |
+| `requires_write` | `boolean NOT NULL` | Any `gis.write.*` capability; the claim checks it against `node_access.allow_write` |
+| `idempotent`, `max_attempts` | `boolean NOT NULL`, `int NOT NULL` | From `execution`, after the server's ceilings ([16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again)) |
 | `signature` | `bytea NOT NULL` | ECDSA P-256 + SHA-256 over the canonical manifest bytes ([06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package)) |
 | `content` | `bytea NULL` | The ZIP, if stored in the database (≤ 50 MiB). Otherwise `content_path` |
 | `content_path` | `text NULL` | A file in the package store folder on the API server |
@@ -58,21 +85,36 @@ Facts use `Node_PostgreSQL_Test.conf` against a test database (`Coding - Postgre
 | `id` | `uuid` PK | |
 | `email` | `text NOT NULL` | Owner. FK cascade. **Every user-facing query filters on it** |
 | `package_id` | `uuid NOT NULL` | FK `node.package` |
-| `node_id` | `uuid NULL` | Target node. `NULL` = any available node of the owner |
-| `claimed_node_id` | `uuid NULL` | Who holds the lease |
+| `target` | `smallint NOT NULL` | `NodeJobTarget`: `Node = 1`, `OwnNodes = 2`, `AnyAccessibleNode = 3` ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)) |
+| `node_id` | `uuid NULL` | The named node when `target = Node`, otherwise `NULL` |
+| `request_id` | `uuid NULL` | Client-generated; `UNIQUE (email, request_id)`, so a repeated create returns the same job ([16 §8.6](16%20-%20Interruptions%20and%20Slow%20Networks.md#86-the-web-page-on-a-slow-link)) |
+| `resume_from_job_id` | `uuid NULL` | "Run again" of an expired job: its checkpoint is the starting point |
+| `claimed_node_id` | `uuid NULL` | Who holds, or last held, the lease |
+| `claim_id` | `uuid NULL` | The current claim. Every node transition is checked against it ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)) |
 | `input` | `jsonb NOT NULL` | ≤ 256 KiB |
 | `status` | `smallint NOT NULL` | §3 |
+| `reason` | `smallint NOT NULL DEFAULT 0` | `NodeJobReason` of the last interruption or the end: `Undefined = 0`, `User = 1`, `NodeOwner = 2`, `AccessRevoked = 3`, `NodeDeleted = 4`, `LeaseExpired = 5`, `Shutdown = 6`, `Sleep = 7`, `NodeExit = 8`, `Update = 9`, `CompletedElsewhere = 10`, `Timeout = 11`, `Crash = 12`, `PackageRejected = 13` |
 | `progress_current`, `progress_total` | `bigint NULL` | |
 | `progress_message` | `text NULL` | ≤ 500 characters |
+| `progress_seq` | `int NOT NULL DEFAULT 0` | A late, older progress post is ignored |
 | `claimed_at` | `timestamptz NULL` | Lease start/renewal (queue guideline naming) |
-| `attempts` | `int NOT NULL DEFAULT 0` | |
-| `job_token_hash` | `text NULL` | Cleared when the job ends |
+| `interrupted_at` | `timestamptz NULL` | Start of the resume window |
+| `attempts` | `int NOT NULL DEFAULT 0` | Claims, including restart-resumes ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
+| `checkpoint` | `jsonb NULL` | ≤ 256 KiB ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
+| `checkpoint_seq`, `checkpoint_at` | `int NOT NULL DEFAULT 0`, `timestamptz NULL` | |
+| `job_token_hash` | `text NULL` | Cleared when the job ends or is interrupted |
 | `result` | `jsonb NULL` | ≤ 1 MiB |
 | `error_type`, `error_message` | `text NULL` | |
 | `created_at`, `started_at`, `finished_at` | `timestamptz` | |
 
-Indexes: `(email, created_at DESC)` for the user's list; `(claimed_at ASC NULLS FIRST, created_at ASC) WHERE status = 0`
-for the claim; `idx_job_attempts` (queue guideline §2).
+Indexes: `(email, created_at DESC)` for the user's list; `(claimed_at ASC NULLS FIRST, created_at ASC) WHERE status = 1`
+for the claim; `(interrupted_at) WHERE status = 5` for the window sweep; `idx_job_attempts` (queue guideline §2).
+
+### `node.job_claim`
+One row per claim or restart-resume: `id uuid` PK (the `claimId`), `job_id` FK cascade, `node_id`, `claimed_at`,
+`ended_at`, `end_status smallint`, `reason smallint`. It answers "which machine went offline, and when" on the job's
+details, and lets a late `complete` from an earlier claim of the same job be recognised
+([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)).
 
 ### `node.job_log`
 `job_id uuid` FK cascade, `seq int`, `at timestamptz`, `level smallint`, `message text` (≤ 500). PK `(job_id, seq)`.
@@ -85,45 +127,116 @@ stateDiagram-v2
     Queued --> Claimed: node claims (lease)
     Queued --> Canceled: user cancels
     Claimed --> Running: worker started
-    Claimed --> Queued: lease expired, attempts < max
+    Claimed --> Interrupted: lease expired
     Running --> Succeeded: complete
     Running --> Failed: fail / crash / timeout
-    Running --> CancelRequested: user cancels on web
+    Running --> CancelRequested: user or node owner cancels on web
+    Running --> Interrupted: lease expired, or abandoned (shutdown, sleep, exit, update)
     CancelRequested --> Canceled: node acknowledges, or lease expires
-    Running --> Expired: lease expired, attempts >= max
-    Claimed --> Expired: lease expired, attempts >= max
+    Interrupted --> Running: same node resumes within the window
+    Interrupted --> Queued: window passed, idempotent, attempts < max
+    Interrupted --> Expired: window passed, not idempotent or attempts >= max
+    Interrupted --> Succeeded: late complete from the outbox
+    Interrupted --> Canceled: user cancels
     Succeeded --> [*]
     Failed --> [*]
     Canceled --> [*]
     Expired --> [*]
 ```
 
-`NodeJobStatus` values (stored as `smallint`, added and never renumbered): `Queued = 0`, `Claimed = 1`, `Running = 2`,
-`CancelRequested = 3`, `Succeeded = 10`, `Failed = 11`, `Canceled = 12`, `Expired = 13`. Terminal states are ≥ 10, so
-"active" is the sargable `status < 10`.
+`NodeJobStatus` values (stored as `smallint`, added and never renumbered once deployed): `Undefined = 0` (never
+stored), `Queued = 1`, `Claimed = 2`, `Running = 3`, `CancelRequested = 4`, `Interrupted = 5`, `Succeeded = 10`,
+`Failed = 11`, `Canceled = 12`, `Expired = 13`. `Undefined` comes first, as `Coding - General.md` §2 (Enums) requires;
+nothing is deployed yet, so the stage-0 numbering that started at `Queued = 0` is replaced, not migrated. Terminal
+states are ≥ 10, so "active" is the sargable `status < 10`. The rules for `Interrupted` are in
+[16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions).
 
 ## 4. Claim SQL (shape)
+The claim goes through `node.node_access`, so the owner and the members of a node are claimed the same way, in the
+fairness order of [15 §5](15%20-%20Shared%20Nodes.md#5-scheduling):
+
 ```sql
-WITH next AS (
-    SELECT j.id
+WITH access AS (
+    SELECT a.email, a.role, a.allow_user_packages, a.allow_write, a.last_served_at
+    FROM node.node_access a
+    WHERE a.node_id = @node_id
+      AND a.accepted_at IS NOT NULL AND a.revoked_at IS NULL
+      AND (a.role = 1 OR @accept_shared_jobs)),
+next AS (
+    SELECT j.id, j.email
     FROM node.job j
+    JOIN access a ON a.email = j.email
     JOIN node.package p ON p.id = j.package_id AND p.disabled_at IS NULL
-    WHERE j.status = 0
-      AND j.email = @email
-      AND (j.node_id IS NULL OR j.node_id = @node_id)
-      AND (p.manifest->>'runtimeApi')::int <= @runtime_api
-    ORDER BY j.claimed_at ASC NULLS FIRST, j.created_at ASC
+    WHERE j.status = 1
+      AND (j.node_id = @node_id
+           OR (j.target = 2 AND a.role = 1 AND @node_older_than_24h)
+           OR (j.target = 3 AND (a.role = 2 OR @node_older_than_24h)))
+      AND p.runtime_api <= @runtime_api
+      AND (p.trust = 1 OR a.role = 1 OR a.allow_user_packages)
+      AND (NOT p.requires_write OR a.allow_write)
+    ORDER BY (a.role = 1 AND @owner_jobs_first) DESC, a.last_served_at ASC NULLS FIRST,
+             j.claimed_at ASC NULLS FIRST, j.created_at ASC
     LIMIT 1
-    FOR UPDATE OF j SKIP LOCKED)
-UPDATE node.job j
-SET status = 1, claimed_node_id = @node_id, claimed_at = now(), attempts = j.attempts + 1,
-    job_token_hash = @job_token_hash
-FROM next WHERE j.id = next.id
-RETURNING j.*;
+    FOR UPDATE OF j SKIP LOCKED),
+claimed AS (
+    UPDATE node.job j
+    SET status = 2, claimed_node_id = @node_id, claim_id = @claim_id, claimed_at = now(),
+        attempts = j.attempts + 1, job_token_hash = @job_token_hash, reason = 0, interrupted_at = NULL
+    FROM next WHERE j.id = next.id
+    RETURNING j.*),
+history AS (
+    INSERT INTO node.job_claim (id, job_id, node_id, claimed_at)
+    SELECT c.claim_id, c.id, @node_id, c.claimed_at FROM claimed c)
+UPDATE node.node_access a
+SET last_served_at = now()
+FROM claimed c
+WHERE a.node_id = @node_id AND a.email = c.email
+RETURNING c.*;
 ```
-Before the claim, an expired-lease sweep moves `Claimed`/`Running` rows whose `claimed_at + lease < now()` back to
-`Queued`, or to `Expired` when `attempts >= @max_attempts`, and logs each expired job at Error (queue guideline §4).
-`CancelRequested` rows with an expired lease become `Canceled`.
+
+- `@node_older_than_24h` is computed from `node.created_at` by the server, not sent by the node ([07](07%20-%20Security.md) T3).
+- `@accept_shared_jobs` and `@owner_jobs_first` come from the node's last heartbeat (its local settings, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)).
+- A job that came back to `Queued` after an interruption has a `claimed_at`, so it sorts after never-claimed jobs of
+  the same account (the queue guideline's fairness rule, §3 there).
+
+**Sweep, before every claim and before every user read of jobs** (the read runs it for the caller's `email` only, so a
+job never shows "Running" after its node died, [16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)):
+
+```sql
+-- 1. Lease expired: Claimed/Running become Interrupted, CancelRequested becomes Canceled.
+UPDATE node.job
+SET status = CASE WHEN status = 4 THEN 12 ELSE 5 END,
+    reason = CASE WHEN status = 4 THEN reason ELSE 5 END,
+    interrupted_at = CASE WHEN status = 4 THEN NULL ELSE now() END,
+    finished_at = CASE WHEN status = 4 THEN now() ELSE NULL END,
+    job_token_hash = NULL
+WHERE status IN (2, 3, 4)
+  AND claimed_at < now() - (@lease_seconds * interval '1 second')
+RETURNING id, email, claimed_node_id, status;
+
+-- 2. Resume window passed: back to Queued when the package may run again, otherwise Expired.
+UPDATE node.job j
+SET status = CASE WHEN p.idempotent AND j.attempts < p.max_attempts THEN 1 ELSE 13 END,
+    finished_at = CASE WHEN p.idempotent AND j.attempts < p.max_attempts THEN NULL ELSE now() END,
+    interrupted_at = NULL
+FROM node.package p
+WHERE p.id = j.package_id
+  AND j.status = 5
+  AND j.interrupted_at < now() - (@resume_window_seconds * interval '1 second')
+RETURNING j.id, j.email, j.claimed_node_id, j.status;
+```
+
+Each job that ends `Expired` is logged at **Error** with its id, node and attempts (queue guideline §4: a retired row is
+a defect worth a look, and the log is on the API server). A failed sweep is logged at Error and does not void the
+claim, which still runs. The `job_claim` row of each interrupted or ended claim gets `ended_at`, `end_status` and
+`reason` in the same transaction.
+
+**Owner check of node transitions:** progress, checkpoint, abandon, fail and canceled are accepted only with the job's
+current `claim_id` from the node that holds it (409 otherwise). `resume` and `complete` follow the wider rules of
+[16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions) and
+[16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox). A `claim_id` (a `uuid`) is
+the queue guideline's `claimed_at` owner check with an exact key: a timestamp compared through two serialisations can
+lose precision.
 
 ## 5. Retention
 | Data | Kept |
@@ -132,8 +245,11 @@ Before the claim, an expired-lease sweep moves `Claimed`/`Running` rows whose `c
 | Revoked nodes | 30 days after `revoked_at`, then deleted (job rows keep `claimed_node_id`, without a FK) |
 | User packages | While referenced by a job inside retention, or while not disabled |
 | System packages | For good. A disabled package stays, for audit |
-| Pairings | Deleted on read or expiry |
+| Pairings | Deleted at the node's first heartbeat, 2 minutes after the token was issued, or on expiry |
+| Access grants | Revoked and expired ones: 30 days, then deleted. Active ones: while the node exists |
+| Claim history (`node.job_claim`) | With its job |
 
 ## 6. Volume estimate
 100 users × 3 nodes × a few jobs a day gives about 1,000 job rows a day and ≤ 2 M log rows within 90 days. That is
-small for PostgreSQL. Heartbeats overwrite one row per node and add no rows.
+small for PostgreSQL. Heartbeats overwrite one row per node and add no rows. Claim history adds one row per claim
+(about 1.1 per job with interruptions), and access rows are bounded by 20 members per node.

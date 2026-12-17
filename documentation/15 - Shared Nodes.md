@@ -1,0 +1,189 @@
+# 15 — Shared Nodes (one machine, many users)
+
+How one node serves several DiGi accounts: who may run what on someone else's machine, how the jobs of different users
+are scheduled and isolated, and what each side can see. The protocol changes are in [04](04%20-%20Node%20Protocol.md),
+the tables in [05](05%20-%20Database.md), the threats in [07](07%20-%20Security.md) (T24–T27).
+
+## 1. Two meanings of "many users"
+| Case | Example | Design |
+|---|---|---|
+| **A. One node, several DiGi accounts** | A studio workstation paired by its owner; three colleagues run their own calculations on it | **Access grants** (this document, §2–§9). The node keeps one owner; other accounts become members |
+| **B. One PC, several Windows accounts** | A shared office PC; two people each sign in to Windows with their own account | Each Windows profile installs its own tray and pairs its own node (per-user install, [09](09%20-%20Installer%20and%20Updates.md)). The only new rule is one running job per PC across profiles (§10) |
+
+Case A is the request. Case B already works, apart from CPU contention.
+
+## 2. Roles
+| Role | Who | Can |
+|---|---|---|
+| **Owner** | The account that paired the node. Exactly one per node | Everything in the single-user design; grant and revoke access; set per-member limits; see every job on the machine as metadata (§7); cancel any job on the machine; pause the machine for everyone |
+| **Member** | An account the owner invited, after it accepted | Run its own jobs on the node; see the node's name, status and capacity; cancel its own jobs; leave |
+
+- The owner stays the only account that can pair, rename (in the tray), delete or update the machine. There are no
+  co-owners and no ownership transfer in this version (Q27). "Replace an existing machine" ([04 §2.2](04%20-%20Node%20Protocol.md#22-re-pairing-and-reinstall))
+  carries the grants over to the new node.
+- The owner is stored as a row in `node.node_access` with role `Owner`, written at pairing. The claim then treats every
+  account the same way: a job is claimable when its owner has an active access row for the node ([05 §2](05%20-%20Database.md#2-tables)).
+- The node row keeps `email` (the owner) for the `ON DELETE CASCADE` foreign key: deleting the owner's account removes
+  the node and every grant on it.
+
+## 3. Granting access
+```mermaid
+sequenceDiagram
+    autonumber
+    actor O as Owner (browser)
+    participant N as DiGi.Node.WebAPI
+    actor M as Member (browser)
+    participant T as Tray (owner's machine)
+    O->>N: POST node/user/nodes/{id}/access {email, allowUserPackages, maxJobMinutes}
+    N-->>O: 202 (the same answer whether or not the address has an account)
+    M->>N: GET node/user/access/invitations
+    N-->>M: "Jakub Z. shares 'Render box' with you" + the disclosure (§8)
+    M->>N: POST node/user/access/{id}/accept {allowWrite}
+    T->>N: POST node/heartbeat
+    N-->>T: {accessSerial: 4}
+    T->>N: GET node/access
+    T->>T: first member on this machine: ask the person at the machine (§3.1)
+```
+
+1. **Invitation:** the owner enters an e-mail address in the machine's **Share** dialog (Settings → Nodes,
+   [10 §2.4](10%20-%20Web%20UI.md#24-sharing-a-machine)). The answer never reveals whether the address has a DiGi account
+   (no account enumeration). An invitation to an unknown address is stored but can never be accepted, and expires.
+2. **Acceptance:** the invitee sees the invitation in their own Nodes tab (and an e-mail, if Q10 allows). Accepting
+   needs a fresh session, like pairing approval, and shows the disclosure of §8. The member chooses there whether their
+   jobs on this machine may **write** data (`allowWrite`, default off, §8).
+3. **Expiry:** 7 days. A declined or expired invitation leaves no access.
+4. **Revocation:** the owner removes a member, or the member leaves, at any time (§9).
+5. **Limits:** 20 members per node, 20 invitations per owner per day, 50 shared nodes per member
+   ([04 §8](04%20-%20Node%20Protocol.md#8-limits-enforced-in-code-not-by-prompt)).
+
+### 3.1 Consent at the machine
+A grant made on the web is not enough to run other people's jobs. The tray has a local setting `AcceptSharedJobs`,
+**off by default** ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)). When the first member appears, the tray
+asks the person at the machine: "Allow DiGi jobs from other accounts on this computer? Members: anna@…". Until it is
+on, the node claims only the owner's jobs and the web shows members "Waiting for the owner to allow shared jobs on this
+machine".
+
+**Why a local switch:** the design rule is that controls live in the node, not on the server ([07](07%20-%20Security.md)).
+Without it, a stolen owner session could share every machine of the owner with the attacker's own account in one click.
+With it, sharing needs the person who controls the machine.
+
+## 4. Running a job on a shared node
+- **Target** (`NodeJobTarget`, stored on the job):
+
+| Value | Meaning |
+|---|---|
+| `Undefined = 0` | Never stored; the server refuses it |
+| `Node = 1` | One named node (the member's own or one shared with them) |
+| `OwnNodes = 2` | Any of the caller's **own** nodes paired more than 24 h ago ([07](07%20-%20Security.md) T3). The default |
+| `AnyAccessibleNode = 3` | Own nodes as above, plus nodes shared with the caller. Chosen explicitly in the run form |
+
+- **Identity:** the job belongs to its creator (`node.job.email`), wherever it runs. The job token resolves to the job
+  owner, so a member's job reads and writes as the **member**, with the member's permissions, and its results land in
+  the member's rows. The node owner gains no data permission from running it.
+- **Capabilities:** the claim refuses a member's job when the package needs a `gis.write.*` capability and the member
+  did not set `allowWrite` on this grant. The job token carries exactly the package's capabilities, never more
+  ([04 §4.2](04%20-%20Node%20Protocol.md#42-the-job-token)).
+- **User packages (stage 2):** a member's own scripts run on a shared node only when the owner allowed it on that
+  grant (`allowUserPackages`, default off) **and** the person at the machine approved that package hash in the tray.
+  `AutoApproveOwnScripts` never covers a member's package ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)).
+  System packages run without a prompt, as they do for the owner.
+- **Wall clock:** the effective limit is the smallest of the package limit, the member's `maxJobMinutes` on the grant
+  and the trust-level limit.
+
+## 5. Scheduling
+One job at a time per node stays the rule (Q23). The claim picks the next job in this order:
+1. The owner's jobs first, if the tray setting `OwnerJobsFirst` is on (default on).
+2. Then the account **served least recently on this node** (`node.node_access.last_served_at`, set at every claim),
+   so one member's queue of 20 jobs cannot starve the others.
+3. Within one account: never-claimed jobs first, then by `created_at` (the queue guideline's fairness rule,
+   `Coding - PostgreSQL Distributed Queue Processing.md` §3).
+
+There is **no preemption**: a running member's job is not stopped because the owner queued one. The owner can cancel it
+(§7). Preemption with checkpoints is possible later ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)),
+and is Q28.
+
+## 6. Isolation between users on one machine
+Jobs of different accounts run one after another on the same machine. Nothing a job leaves behind may reach the next
+job, whoever owns it:
+
+| Path | Rule |
+|---|---|
+| Job folder | Random name per job, created with an explicit security descriptor, deleted after the job ([07 §4.2](07%20-%20Security.md#42-known-gaps-be-explicit)) |
+| AppContainer profile | **One profile per job**, `DiGi.Node.Worker.<jobId>`, created before the worker starts and deleted (`DeleteAppContainerProfile`) after it ends. A shared profile would keep its own writable `AC` folder between jobs, which is a channel from one user's job to the next. The tray deletes leftover `DiGi.Node.Worker.*` profiles at start |
+| Package cache | Shared by every account, because it is content-addressed and signed. The container gets read-only access through one custom capability SID, so per-job profiles need no new grants ([07 §4.1](07%20-%20Security.md#41-layers)); hashes are rechecked when a file is loaded ([07](07%20-%20Security.md) T20). A member cannot place a file in the cache: only the tray writes it, after the signature and hash checks |
+| Tray process | Never loads package code ([07](07%20-%20Security.md) T21). The broker keeps one job token in memory, dropped when the job ends |
+| Local job log copy | In the job folder, deleted with it |
+
+The canary gains one probe: a job cannot read a file that the previous job wrote to its own folder or to its container
+profile ([07 §4.3](07%20-%20Security.md#43-the-canary-every-tray-start-and-after-every-update)).
+
+## 7. Who sees what
+| Data | Owner (web and tray) | Member (web) | Other members |
+|---|---|---|---|
+| Node display name, status, tray version | ✅ | ✅ | ✅ |
+| CPU count, memory, GPU | ✅ | ✅ (to choose a machine) | ✅ |
+| Windows machine name, OS version, last country, sandbox check | ✅ | — | — |
+| Members of the node | ✅ (e-mail, grant options, last served) | Only the owner's name, e-mail masked (`j…@…uk`) | — |
+| A member's job: package name, status, progress, start and end time, the member's masked e-mail | ✅ (the tray shows the running one; the web lists them under the machine) | ✅ own jobs, in full | — |
+| A member's job input, result and log | — on the web. The tray does not show them either, but see §8 | ✅ own jobs | — |
+| "Busy" | ✅ with the job | ✅ "Busy", without whose job | ✅ "Busy" |
+
+The owner can cancel any job on their machine from the web or the tray. The job ends `Canceled` with reason
+`NodeOwner`, and the member sees "Cancelled by the machine's owner".
+
+## 8. Trust: what a member accepts
+A machine's owner controls the hardware and the operating system, so **a member must trust the owner**. The software
+cannot stop an administrator of the machine from reading the worker's memory or its job folder. The acceptance dialog
+says so plainly:
+
+> Jobs you run on 'Render box' run on a computer that Jakub Z. controls. Jakub Z. can see the inputs and results of
+> those jobs, and while a job runs could use its access to DiGi data on your behalf, limited to that job's permissions.
+> [ ] Allow jobs on this machine to change data as me (writes). [Accept] [Decline]
+
+Controls that keep the exposure small:
+- A job token lives 15 minutes, only while the job's lease is alive, only for the job's capabilities
+  ([04 §4.2](04%20-%20Node%20Protocol.md#42-the-job-token)). It never authorises the member's session routes.
+- Writes are off unless the member allowed them on this grant (§4). A read-only grant exposes only data the member can
+  read for the job's routes.
+- Revoking the grant (either side) invalidates the job token at once: `IJobTokenValidator` checks that the job's
+  claim is live **and** that its owner still has active access to the claiming node.
+
+The reverse direction is the single-user threat model unchanged: a member's code reaches the owner's machine only as a
+signed package in the sandbox, and a member's user package needs the owner's approval at the machine (§4).
+
+## 9. Revocation, leaving and deletion
+| Event | Effect |
+|---|---|
+| Owner removes a member, or the member leaves | `revoked_at` set on the grant. The member's queued jobs that target this node (`Node`) end `Canceled` with reason `AccessRevoked`; jobs with `AnyAccessibleNode` stay queued for other nodes. A running job of the member becomes `CancelRequested` and its job token stops working at once |
+| Owner deletes the node | Every grant ends with the node ([04 §2.3](04%20-%20Node%20Protocol.md#23-deleting-a-machine)) |
+| A member's account is deleted | Its grants and jobs cascade |
+| The owner turns `AcceptSharedJobs` off in the tray | No new member jobs are claimed. A running member job finishes, unless the person at the machine cancels it |
+
+## 10. Case B: several Windows accounts on one PC
+Each Windows profile runs its own tray, owns its own node and sees nothing of the other. Two nodes on one PC would each
+use up to `MaxCpuPercent` of the same cores. Rule: **one running job per PC**.
+- Before a claim, the tray takes a machine-wide named mutex `Global\DiGi.Node.Run`, created with an explicit security
+  descriptor that grants `SYNCHRONIZE | MUTEX_MODIFY_STATE` to Authenticated Users. Creating a named mutex in `Global\`
+  needs no administrator rights (only file mappings and symbolic links there need `SeCreateGlobalPrivilege`).
+- A mutex belongs to the thread that took it, so one dedicated tray thread takes it before the claim and releases it
+  when the job ends. If the process dies (crash, kill), Windows marks the mutex **abandoned** and the next waiter gets
+  it (`AbandonedMutexException` in .NET, treated as acquired). A semaphore would be wrong here: its count is not given
+  back when the holder dies, so a crashed tray would block the other profile until every handle closed.
+- If it cannot take it, the tray claims nothing and reports `state = Busy` with `busyReason = OtherWindowsUser`. Its
+  window says "Another Windows user on this computer is running a DiGi job".
+- Risk: another local account can hold the mutex and block this node. That is a denial of service between people
+  who share one PC, which the PC's administrator settles. It cannot run code in the other profile.
+- The machine-wide rule is a tray setting, `ShareMachineWithOtherWindowsUsers` (default on). Q29 asks whether it should
+  be configurable at all.
+
+## 11. Changes by document
+| Document | Change |
+|---|---|
+| [01](01%20-%20Overview%20and%20Goals.md) | F13–F15, the scope line on sharing, glossary (Owner, Member, Access grant) |
+| [04](04%20-%20Node%20Protocol.md) | Access routes (user and node side), `accessSerial` in the heartbeat, owner cancel, limits |
+| [05](05%20-%20Database.md) | `node.node_access`, `node.job.target`, the claim through access rows with the fairness order |
+| [07](07%20-%20Security.md) | T13 updated; T24 (owner reads a member's job), T25 (a member's code on the owner's machine), T26 (residue between users) |
+| [08](08%20-%20Tray%20Application.md) | `AcceptSharedJobs`, `OwnerJobsFirst`, `ShareMachineWithOtherWindowsUsers`; the job owner in the window |
+| [10](10%20-%20Web%20UI.md) | Share dialog, "Shared with me", invitations, owner's view of member jobs, machine picker groups |
+| [12](12%20-%20Roadmap.md) | Phase 3 issues 3.1–3.4 |
+| [13](13%20-%20Decisions%20and%20Open%20Questions.md) | D16–D18; Q26–Q29 |

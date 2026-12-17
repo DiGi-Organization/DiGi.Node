@@ -14,6 +14,9 @@ the relay calls. Route and parameter names below are the proposal. Once a route 
   owned by someone else (never 403, which would confirm it exists), 409 for a state conflict (a job already finished,
   a lease lost), 413 when a body is over its limit, 426 when the node is below the minimum version, 429 for rate
   limits, 503 when the database is unavailable. Never an empty 200 for a failure.
+- **Every node transition is idempotent and claim-checked:** it carries the `claimId` of the claim it belongs to.
+  Repeating a transition that already happened answers 200 with the current state, because a response can be lost
+  after the server committed ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)).
 - Every request from a node carries `Authorization: Bearer digi_node_…`, plus `X-DiGi-Node-Version: <app version>`.
 - `CancellationToken` last in every action and passed through to the converter.
 - Enums travel as integers (`Coding - WebAPI Contracts.md`, client checklist).
@@ -35,7 +38,7 @@ sequenceDiagram
     loop every 5 s until approved or expired
         T->>N: POST node/pairings/token {deviceCode}
     end
-    N-->>T: {nodeId, nodeCredential "digi_node_…"} (exactly once)
+    N-->>T: {nodeId, nodeCredential "digi_node_…"} (a repeat within 2 min re-issues and revokes the first)
     T->>T: store the credential with DPAPI (CurrentUser)
 ```
 
@@ -48,14 +51,19 @@ sequenceDiagram
 3. Approval needs a fresh session (signed in within the last hour, which matches the existing 1-hour JWT). It is a
    POST through the relay, so it inherits the JSON-only CSRF defence.
 4. The token endpoint answers `authorization_pending` (400, as RFC 8628 does) while waiting, `slow_down` if polled
-   faster than `interval`, and `expired_token` after 10 minutes. It issues the credential **once**: the device code is
-   deleted when it is read.
+   faster than `interval`, and `expired_token` after 10 minutes. **Only one credential is ever valid:** a repeat call
+   within 2 minutes of the first answer (the answer was lost, or the power failed before the tray stored it) issues a
+   new credential and revokes the previous one. The device code is deleted at the node's first heartbeat, or 2 minutes
+   after the first answer ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)).
 5. Credential: `digi_node_` + 32 random bytes Base64url. Only the SHA-256 is stored in `node.credential_hash`, the same
    format rules as `digi_pat_` (`Coding - WebAPI Access Tokens.md` §2). The prefix lets secret scanners and logs
    recognise it.
 6. **Lifetime:** the credential does not expire on a clock, because nodes are unattended. It dies when the node is
-   deleted, when the user is deleted (cascade), or when it is rotated. The tray rotates it every 30 days with
-   `POST node/credential/rotate`: a new secret is returned and the old one stays valid for 5 minutes. **The server
+   deleted, when the user is deleted (cascade), or when it is rotated. The tray rotates it every 30 days, in **two
+   phases**: `POST node/credential/rotate` returns a new secret, the tray stores it atomically, and
+   `POST node/credential/rotate/confirm` (sent with the new secret) ends the old one. Unconfirmed, the old secret stays
+   valid for 7 days, so a power cut between the two steps never locks the node out
+   ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)). **The server
    enforces rotation:** a credential older than 30 days is accepted only on the rotate route. A credential unused for
    90 days is revoked automatically. Proof of possession (a non-exportable key) is the phase-2 hardening
    ([07](07%20-%20Security.md) T6). (Q4 in [13](13%20-%20Decisions%20and%20Open%20Questions.md).)
@@ -63,12 +71,15 @@ sequenceDiagram
 
 ### 2.2 Re-pairing and reinstall
 A reinstall produces a new node, and the old row turns "unavailable" until the user deletes it. The tray offers
-**"Replace an existing machine"** at pairing, which hands the old row's name and history over to the new node.
+**"Replace an existing machine"** at pairing, which hands the old row's name, history and access grants
+([15 §2](15%20-%20Shared%20Nodes.md#2-roles)) over to the new node.
 Identity follows the credential, never the machine name: two machines may share a name.
 
 ### 2.3 Deleting a machine
-`DELETE node/user/nodes?id=` (session only) sets `revoked_at`, cancels its queued and running jobs (`cancel_requested`,
-then `canceled` when the lease expires), and removes the row after the retention period ([05](05%20-%20Database.md)).
+`DELETE node/user/nodes?id=` (session only, owner only) sets `revoked_at`, ends every access grant on the node,
+cancels the queued and running jobs that target it, its owner's and its members' (`CancelRequested`, then `Canceled`
+when the lease expires; reason `NodeDeleted`), and removes the row after the retention period ([05](05%20-%20Database.md)).
+Jobs with a wider target (`OwnNodes`, `AnyAccessibleNode`) stay queued for other nodes.
 The node's next request gets 401. The tray then stops its worker, deletes the stored credential and shows "This
 machine was removed from your account".
 
@@ -86,16 +97,25 @@ Request:
 ```json
 { "appVersion": "0.1.3", "workerVersion": "0.1.3", "runtimeVersion": "10.0.1",
   "machineName": "JAKUB-WS", "displayName": "Studio workstation",
-  "state": 1, "jobId": null, "cpuCount": 32, "memoryMiB": 65536, "gpu": "NVIDIA RTX 5090",
-  "settings": { "maxCpuPercent": 75, "onlyWhenIdle": false } }
+  "state": 1, "busyReason": 0, "jobId": null, "claimId": null,
+  "cpuCount": 32, "memoryMiB": 65536, "gpu": "NVIDIA RTX 5090", "downKbps": 48000, "rttMs": 31,
+  "settings": { "maxCpuPercent": 75, "onlyWhenIdle": false, "acceptSharedJobs": false, "ownerJobsFirst": true } }
 ```
 Response:
 ```json
 { "jobAvailable": true, "cancelJobIds": [], "minimumVersion": "0.1.0", "latestVersion": "0.1.4",
-  "nextHeartbeatSeconds": 15, "displayName": "Studio workstation", "keyListSerial": 7 }
+  "nextHeartbeatSeconds": 15, "displayName": "Studio workstation", "keyListSerial": 7, "accessSerial": 4,
+  "leaseSeconds": 120, "resumeWindowSeconds": 600 }
 ```
 
-- `state` is the node's own view: `Idle`, `Busy`, `Paused` (the user paused it in the tray), `Updating`.
+- `state` is the node's own view, `NodeState`: `Undefined = 0` (never sent), `Idle = 1`, `Busy = 2`, `Paused = 3` (the
+  user paused it in the tray), `Updating = 4`. `busyReason` says why it is busy: `Job = 1`, or `OtherWindowsUser = 2`
+  when another Windows profile on the same PC runs a job ([15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)).
+- `acceptSharedJobs` and `ownerJobsFirst` are the tray's local settings. The server uses them in the claim and shows
+  the first to members; it never changes them ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)).
+- `accessSerial`: when it is higher than the tray's, the tray fetches `GET node/access` (the node's members, for its
+  window and the first-member consent prompt).
+- `downKbps` and `rttMs` are the tray's measurements ([16 §8.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#83-the-broker-on-a-slow-or-broken-link)).
 - The **status shown on the web is derived** by the server in `Query.NodeStatus(node, now)`. It is not stored, so a dead
   node can never stay "green":
 
@@ -104,9 +124,11 @@ Response:
 | Removed | — (hidden) | `revoked_at IS NOT NULL` |
 | Pending | grey ring | Paired, never seen |
 | Update required | amber | `app_version < minimumVersion` (the node gets no jobs) |
+| Unavailable · job waiting | **red** | Unavailable (next row) and it holds an `Interrupted` job; shows the time left in the resume window |
 | Unavailable | **red** | `now - last_seen_at > 3 × nextHeartbeatSeconds` (45 s idle) |
 | Paused | grey | `state = Paused` |
-| Busy | blue (pulsing) | `state = Busy` or it holds a claimed job |
+| Busy · connection delayed | blue (not pulsing) | It holds a job with a live lease, but `now - last_seen_at > 2 × nextHeartbeatSeconds` ([16 §9](16%20-%20Interruptions%20and%20Slow%20Networks.md#9-node-status-with-an-unreliable-connection)) |
+| Busy | blue (pulsing) | `state = Busy` or it holds a claimed job. A member sees "Busy" without whose job ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
 | Available | **green** | otherwise |
 
 - `nextHeartbeatSeconds` lets the server slow every node down under load without a release.
@@ -126,46 +148,60 @@ Response:
 |---|---|---|
 | `POST node/jobs/claim` | Claim the next job for this node | Returns 204 when there is none. One job per node at a time (`maxConcurrentJobs = 1` in stage 1) |
 | `POST node/jobs/{id}/start` | Worker started (after the package was verified) | `claimed → running` |
-| `POST node/jobs/{id}/progress` | `{ current, total, message, logLines[] }` | At most 1 per 2 s, and `logLines` ≤ 20 lines × 500 characters. **Response `{ cancel: bool, leaseSeconds }`.** Renews the lease |
-| `POST node/jobs/{id}/complete` | `{ resultJson }` | ≤ 1 MiB (413 above). Larger outputs go to the job's own data routes (the pilot writes through the GIS API) |
-| `POST node/jobs/{id}/fail` | `{ errorType, message, details }` | Message ≤ 4 KB. No stack traces from user packages, to avoid echoing secrets from a script |
-| `POST node/jobs/{id}/canceled` | Acknowledge a cancellation | `cancel_requested → canceled` |
-| `GET node/packages/{sha256}` | Download a package ZIP | Only packages referenced by a job this node holds a lease on (404 otherwise). Immutable: `Cache-Control: immutable` |
+| `POST node/jobs/{id}/progress` | `{ claimId, seq, current, total, message, logLines[], checkpointJson?, checkpointSeq? }` | At most 1 per 2 s, and `logLines` ≤ 20 lines × 500 characters. **Response `{ cancel: bool, reason, leaseSeconds, jobToken? }`.** Renews the lease. The tray also sends one every 20 s with no new data, as the renewal. An older `seq` or `checkpointSeq` is ignored ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
+| `POST node/jobs/{id}/complete` | `{ claimId, resultJson }` | ≤ 1 MiB (413 above). Larger outputs go to the job's own data routes (the pilot writes through the GIS API). Accepted from **any** claim of the job while it is not terminal; a repeat answers 200 ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
+| `POST node/jobs/{id}/fail` | `{ claimId, errorType, message, details }` | Message ≤ 4 KB. No stack traces from user packages, to avoid echoing secrets from a script |
+| `POST node/jobs/{id}/canceled` | `{ claimId }`: acknowledge a cancellation | `CancelRequested → Canceled` |
+| `POST node/jobs/{id}/abandon` | `{ claimId, reason, workerAlive }` | The node hands the job back (shutdown, sleep, exit, update): `→ Interrupted` at once, so nobody waits for the lease ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
+| `POST node/jobs/{id}/resume` | `{ claimId, workerAlive }` | Only the node that held the job, within the resume window. Answers a new lease and job token; with `workerAlive: false` also a new `claimId` and the checkpoint, and counts an attempt. 409 when the job went elsewhere, was cancelled, or the window passed ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
+| `GET node/access` | The node's members (masked e-mails) and grant options | For the tray's window and its consent prompt ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)) |
+| `GET node/packages/{sha256}` | Download a package ZIP | Only packages referenced by a job this node holds a lease on (404 otherwise). Immutable: `Cache-Control: immutable`, `ETag` = the hash, `Accept-Ranges: bytes`, so an interrupted download continues ([16 §8.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#84-packages-on-a-slow-link)) |
 | `GET node/packages/{sha256}/manifest` | Signed manifest | Verified before the ZIP is used ([06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package)) |
 
 ### 4.1 Claim response
 ```json
-{ "jobId": "5b0c…", "leaseSeconds": 120,
+{ "jobId": "5b0c…", "claimId": "e91d…", "leaseSeconds": 120, "resumeWindowSeconds": 600,
+  "jobOwner": { "isNodeOwner": false, "maskedEmail": "a…@…pl" },
+  "checkpointJson": null, "checkpointSeq": 0, "attempt": 1,
   "package": { "sha256": "9f2e…", "manifestSha256": "41aa…", "trust": 1, "entryPoint": "DiGi.Node.Packages.Solar.SolveTask" },
   "inputJson": "{ \"countyIds\": [1201], \"radii\": [0,50,100] }",
   "capabilities": ["gis.read", "gis.write.solarradiation"],
   "jobToken": "digi_job_…", "jobTokenExpiresAt": "2026-12-16T14:05:00Z",
+  "execution": { "idempotent": true, "maxAttempts": 5, "checkpoints": false },
   "limits": { "wallClockMinutes": 720, "memoryMiB": 16384, "maxCpuPercent": 75 } }
 ```
 
 ### 4.2 The job token
-- `digi_job_` + 32 random bytes, hash stored on the job row. It is valid **only** while the job is `claimed` or
-  `running` and its lease is alive. Lifetime is 15 minutes, renewed by the progress response.
+- `digi_job_` + 32 random bytes, hash stored on the job row. It is valid **only** while the job is `Claimed` or
+  `Running`, its lease is alive, and the job owner still has active access to the claiming node
+  ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)). Lifetime is 15 minutes, renewed by the progress
+  response. An interruption clears it; a resume issues a new one ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)).
 - It authenticates the broker's calls to data routes **as the job owner**, limited to the routes of the job's
   capabilities. DiGi.GIS.WebAPI validates it through an `IJobTokenValidator`, which mirrors `IAccessTokenValidator`:
   it lives in DiGi.WebAPI so that GIS never references DiGi.Node, and resolves to `(email, capabilities)`.
 - Why not the node credential: a node credential can claim jobs; a job token cannot. Why not the user's session: nodes
   run unattended for hours. The token is the "act as the user, never more" rule (`Coding - AI Assistant.md` §1) applied
-  to one job.
+  to one job. On a shared node it acts as the **job owner** (the member), never as the node owner.
 
-### 4.3 Lease and retry
+### 4.3 Lease, interruption and retry
 Claim follows `Coding - PostgreSQL Distributed Queue Processing.md`: `FOR UPDATE SKIP LOCKED`, `claimed_at`,
-`attempts + 1`, ordered `(claimed_at NULLS FIRST, created_at)`. The lease (120 s) is renewed by every progress post. A
-node that vanishes loses the lease. The job then returns to `queued` if `attempts < maxAttempts` (default 1 for
-stage 1: **a user job is not retried silently**) or ends `expired`. Owner check: progress, complete and fail are
-accepted only from the node that holds the lease (`node_id` **and** `claimed_at` match), 409 otherwise.
+`attempts + 1`, ordered `(claimed_at NULLS FIRST, created_at)`, through the node's access rows
+([05 §4](05%20-%20Database.md#4-claim-sql-shape)). The lease (120 s) is renewed every 20 s and by every progress post.
+A node that goes silent loses the lease, and the job becomes **`Interrupted`**, not `Expired`: for the resume window
+(10 minutes) only the same node can take it back, with its live worker or from the last checkpoint. After the window
+the job returns to `Queued` if its package is idempotent and attempts are left (default `maxAttempts` 1 for a package
+that is not idempotent: **a user job is still never re-run silently**), otherwise it ends `Expired`. The full rules,
+the outbox and the node side are in [16](16%20-%20Interruptions%20and%20Slow%20Networks.md). Owner check: node
+transitions are accepted only with the job's current `claimId` from the node that holds it, 409 otherwise; `resume` and
+`complete` have the wider rules of [16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions).
 
 ## 5. Cancellation
 | From | Path | Latency |
 |---|---|---|
 | Web | `POST node/user/jobs/{id}/cancel` → `cancel_requested`. The node sees `cancel: true` on its next progress response | ≤ 5 s |
-| Queued job, web | Same route → straight to `canceled` (no node involved) | immediate |
-| Tray | Cancel button → the worker gets `cancel` on stdin → the tray posts `canceled` | immediate |
+| Queued or `Interrupted` job, web | Same route → straight to `Canceled` (no node involved). A node that comes back gets 409 on `resume` | immediate |
+| Node owner, web, a member's job on their machine | `POST node/user/nodes/{nodeId}/jobs/{id}/cancel` → as above, reason `NodeOwner` ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) | ≤ 5 s |
+| Tray | Cancel button (any job on the machine, also a member's) → the worker gets `cancel` on stdin → the tray posts `canceled` | immediate |
 | Machine deleted | Revocation → 401 → the tray kills the worker | ≤ 5 s |
 
 In the worker, `cancel` trips the `CancellationToken` passed to the entry point. After a **10 s grace period** the tray
@@ -178,11 +214,21 @@ is refused on all of them, the same way token management is session-only.
 
 | Route | Purpose |
 |---|---|
-| `GET node/user/nodes` | The caller's machines, with derived status |
-| `DELETE node/user/nodes?id=` | Remove a machine (§2.3) |
+| `GET node/user/nodes` | The caller's machines, with derived status, and the machines shared with the caller (fields limited by [15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
+| `DELETE node/user/nodes?id=` | Remove a machine (§2.3). Owner only |
+| `GET node/user/nodes/{id}/access` | Members and invitations of a machine. Owner only |
+| `POST node/user/nodes/{id}/access` | `{ email, allowUserPackages, maxJobMinutes }`: invite. Always 202, whether or not the address has an account ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)) |
+| `POST node/user/nodes/{id}/access/{accessId}/update` | Change a member's options. Owner only |
+| `POST node/user/nodes/{id}/access/{accessId}/revoke` | Remove a member (owner) or leave (the member) |
+| `GET node/user/access/invitations` | Invitations to the caller |
+| `POST node/user/access/{accessId}/accept` | `{ allowWrite }`. Fresh session, as for pairing approval |
+| `POST node/user/access/{accessId}/decline` | |
+| `GET node/user/nodes/{id}/jobs` | The node owner's view of every job on the machine: metadata only, no input, result or log ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
+| `POST node/user/nodes/{nodeId}/jobs/{id}/cancel` | The node owner cancels any job on the machine (§5) |
 | `POST node/user/pairings/approve` | Approve a pairing code |
 | `GET node/user/packages` | Runnable packages: system ones, plus the user's own (stage 2) |
-| `POST node/user/jobs` | `{ packageId, nodeId?, inputJson }`. A null `nodeId` means "any of my available machines paired more than 24 h ago" ([07](07%20-%20Security.md) T3) |
+| `POST node/user/jobs` | `{ packageId, target, nodeId?, inputJson, requestId }`. `target` is `NodeJobTarget` ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)); `OwnNodes` means "any of my available machines paired more than 24 h ago" ([07](07%20-%20Security.md) T3). A repeated `requestId` returns the job it already created ([16 §8.6](16%20-%20Interruptions%20and%20Slow%20Networks.md#86-the-web-page-on-a-slow-link)) |
+| `POST node/user/jobs/{id}/rerun` | "Run again" for an `Expired` or `Failed` job: a new job with the same input and `resumeFromJobId` |
 | `GET node/user/jobs?state=&take=` | Jobs with progress |
 | `GET node/user/jobs/{id}` | One job, with its last log lines and result |
 | `POST node/user/jobs/{id}/cancel` | Cancel |
@@ -208,3 +254,9 @@ is refused on all of them, the same way token management is session-only.
 | Package size | 50 MiB (system), 5 MiB (user) |
 | Wall clock per job | 12 h (system), 1 h (user) |
 | Pairing attempts per IP | 10 per hour |
+| Members per node | 20 |
+| Invitations per owner per day | 20 |
+| Nodes shared with one account | 50 |
+| Checkpoint JSON | 256 KiB, at most 1 accepted per 30 s |
+| Lease / renewal / resume window | 120 s / 20 s / 600 s (server constants, sent in the heartbeat and claim) |
+| `maxAttempts` | 1 when not idempotent; at most 5 (system) or 3 (user) |
