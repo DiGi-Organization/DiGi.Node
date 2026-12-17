@@ -75,8 +75,9 @@ of the machine, but never a member's job input, result or log ([15 §7](15%20-%2
 - **Rename** sets a local `DisplayName` (1–100 characters, no control characters). It is saved in
   `data\settings.json` and sent with every heartbeat. The server stores `display_name` separately from
   `machine_name`, so the web shows "Studio workstation (JAKUB-WS)". Clearing the override returns to the Windows name.
-- The tray is the authority: the web page shows the name but does not edit it (brief F3). Q15 asks whether renaming
-  from the web should be allowed too, which would need a conflict rule.
+- The tray is the only place to rename (brief F3, D45): the web page shows the name read-only with the hint "Rename it
+  in DiGi Node on that machine", and no route changes it. Renaming from the web as well was rejected: the next heartbeat
+  would overwrite it unless a second synced setting with a conflict rule were added, for a cosmetic field.
 
 ## 5. Local settings
 `data\settings.json`, written by the tray only. It is not a `*.conf` and holds **no secret**:

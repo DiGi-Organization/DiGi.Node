@@ -150,7 +150,8 @@ id>')` stay as they are.
   without a bar. Core counts alone mislead: an old 8-thread laptop and a new 8-thread desktop differ threefold.
 - **DiGi Node** shows the part of the machine a job may really use: `Max CPU` turns 32 threads into 24, and that is the
   number requirements are checked against ([06 §2.1](06%20-%20Script%20Execution%20and%20Packages.md#21-requirements)).
-  The values are set in the tray and only shown here (F3, Q15).
+  The values are set in the tray and only shown here (F3, D45); next to the name a hint says "Rename it in DiGi Node on
+  that machine".
 - **Can run** comes from `GET user/nodes/fit?nodeId=` (server-side verdicts, never computed in the browser): ✓ fits,
   ⚠ below recommended (runs, slower), ✗ below a minimum (cannot be chosen for this script), each with its reason.
   Clicking a ✓ or ⚠ script opens the Run form with the script and this machine selected.
