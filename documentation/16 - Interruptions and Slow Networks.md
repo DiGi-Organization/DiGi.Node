@@ -210,7 +210,7 @@ refused with 401 while `pendingKeyName` is set makes the tray try the pending ke
 |---|---|---|
 | `leaseSeconds` | 120 | How long a silent node keeps its job before it becomes `Interrupted` |
 | Renewal | Every 20 s while a job runs, a dedicated control request (progress posts renew as well) | Six chances per lease: five renewals in a row can be lost before the lease ends |
-| Request timeout, control | 15 s | A renewal that takes longer is retried, not waited on |
+| Request timeout, control | 15 s; a long-poll heartbeat gets its `wait` on top (25 s by default) | A renewal that takes longer is retried, not waited on |
 | Lease considered lost by the node | `leaseSeconds` after the **send time** of the last successful renewal, on the `Stopwatch` | Conservative: the server's lease can only end later |
 | Worker kept alive without contact | Until the earlier of: the send time of the last successful renewal + `leaseSeconds + resumeWindowSeconds` (12 min), and the send time of an `abandon` + `resumeWindowSeconds` | Long enough to resume with the live worker. Both bounds fall before the server's window can end (the server's lease ends after the renewal was sent, and its window starts after the `abandon` arrived), so the node never computes for a job that can no longer come back to it |
 
@@ -307,7 +307,7 @@ either way.
 Two nginx settings decide whether large requests reach the backend, checked in P0:
 - `client_max_body_size` must be at least the largest request body: 8 MiB for a broker write, 1 MiB for a result.
   nginx's default is 1 MiB, which would refuse a result near the limit with its own 413.
-- `proxy_read_timeout` (60 s by default) must exceed the long-poll wait (25 s) and the slowest single response
+- `proxy_read_timeout` (60 s by default) must exceed the long-poll wait (10 s by default, at most 60 s, D39) and the slowest single response
   of a data route. It sits under Cloudflare's 100 s: raising it above 100 s gains nothing.
 
 ## 9. Node status with an unreliable connection

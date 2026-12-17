@@ -107,7 +107,7 @@ ever shown, logged or copied to the clipboard. Uninstalling and "Remove this mac
 ## 6. Background loops (in the tray process)
 | Loop | Interval | Work |
 |---|---|---|
-| Heartbeat | 15 s idle / 5 s busy (the server may change it) | §3 of [04](04%20-%20Node%20Protocol.md); handles `cancelJobIds`, `jobAvailable`, `minimumVersion`, `accessSerial`. Control channel |
+| Heartbeat | long-poll held up to `maxWaitSeconds` (10 s) while there is room for a job, 5 s while the budget is full, 15 s if the server turns long-poll off ([04 §3.3](04%20-%20Node%20Protocol.md#33-long-poll-d39)); a local state change cancels the held request and sends a fresh one | §3 of [04](04%20-%20Node%20Protocol.md); handles `cancelJobIds`, `jobAvailable`, `minimumVersion`, `accessSerial`. Control channel |
 | Job supervisor | event-driven | outbox and journal first (§8) → claim → fetch the manifest and missing files → verify → first-run confirmation if needed → create the job's AppContainer profile → start the worker → relay progress, checkpoints and logs (throttled) → result to the outbox → complete, fail or canceled → delete the profile and the job folder |
 | Session | after 12 min, or at once after a 401 | Challenge → sign with the node key → new 15-minute session token ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)); every 30 days the two-phase key rotation (04 §2.1 rule 6). Control channel |
 | Lease renewal | every 20 s while a job runs | Control channel, never behind a data transfer; resume after a gap ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)) |

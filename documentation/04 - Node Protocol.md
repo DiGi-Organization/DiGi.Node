@@ -140,8 +140,9 @@ The node key never leaves the machine; what travels is a short-lived bearer toke
    15 minutes. A software key can be extracted by malware with administrator rights; a TPM key cannot.
 
 ## 3. Heartbeat and status
-`POST node/heartbeat` every **15 s** while idle and every **5 s** while a job runs (the job's progress posts count as
-heartbeats).
+`POST node/heartbeat`. A node with room for another job **long-polls** (`?wait=10`, §3.3, D39); a node whose budget is
+full sends one every **5 s** while its jobs run (the job's progress posts count as heartbeats). With
+`maxWaitSeconds = 0` every node falls back to a plain heartbeat every **15 s** while idle.
 
 Request:
 ```json
@@ -155,7 +156,7 @@ Request:
 Response:
 ```json
 { "jobAvailable": true, "cancelJobIds": [], "minimumVersion": "0.1.0", "latestVersion": "0.1.4",
-  "nextHeartbeatSeconds": 15, "displayName": "Studio workstation", "keyListSerial": 7, "accessSerial": 4, "eventSerial": 112,
+  "nextHeartbeatSeconds": 15, "maxWaitSeconds": 10, "displayName": "Studio workstation", "keyListSerial": 7, "accessSerial": 4, "eventSerial": 112,
   "leaseSeconds": 120, "resumeWindowSeconds": 600, "specificationRequested": false }
 ```
 
@@ -185,7 +186,7 @@ Response:
 | Pending | grey ring | Paired, never seen |
 | Update required | amber | `app_version < minimumVersion` (the node gets no jobs) |
 | Unavailable · job waiting | **red** | Unavailable (next row) and it holds an `Interrupted` job; shows the time left in the resume window |
-| Unavailable | **red** | `now - last_seen_at > 3 × nextHeartbeatSeconds` (45 s idle) |
+| Unavailable | **red** | No heartbeat held open now, and `now - last_seen_at > maxWaitSeconds + 3 × nextHeartbeatSeconds` (55 s with the defaults; 45 s with long-poll off) |
 | Paused | grey | `state = Paused` |
 | Busy · connection delayed | blue (not pulsing) | It holds a job with a live lease, but `now - last_seen_at > 2 × nextHeartbeatSeconds` ([16 §9](16%20-%20Interruptions%20and%20Slow%20Networks.md#9-node-status-with-an-unreliable-connection)) |
 | Busy | blue (pulsing) | `state = Busy` or it holds a claimed job. A member sees "Busy" without whose job ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
@@ -195,7 +196,7 @@ Response:
 - `keyListSerial`: when it is higher than the tray's, the tray fetches the release-key-signed server key list
   ([07 §5](07%20-%20Security.md#5-signing-and-key-management)).
 - Heartbeats update `last_seen_at`, `app_version` and `display_name` with **one UPDATE per request**, never a history row.
-  Load at 100 nodes is about 7 UPDATE/s, which is negligible.
+  Load at 100 idle nodes is about 10 UPDATE/s with the 10 s long-poll (7 with plain 15 s polling), which is negligible.
 
 ### 3.1 Machine specification
 The tray describes the machine so that the user can decide which scripts to run where ([10 §2.1](10%20-%20Web%20UI.md#21-machines-brief-f2)),
@@ -241,11 +242,30 @@ all, skipped while a job runs or on battery). The score is relative work per sec
 because the workload and its package hash are fixed. A new benchmark package version starts a new scale, and the page
 then compares only scores of the same version (Q33).
 
-### Long-poll option
-`POST node/heartbeat?wait=25` holds the request open until a job is queued for this node or 25 s pass (nginx default
-`proxy_read_timeout` is 60 s). That cuts job start latency from ≤ 15 s to about 1 s. It needs an in-process signal in
-`DiGi.Node.WebAPI` when a job is inserted (one process hosts the extension today). Postpone it until latency matters
-(Q7).
+### 3.3 Long-poll (D39)
+A plain 15 s poll makes a job wait 7.5 s on average (15 s at worst) before it starts, and every node stage of a
+workflow ([18](18%20-%20Workflows%20and%20Artifacts.md)) waits again. So a node with room long-polls from phase 1 (Q7):
+
+1. **When:** the tray sends `POST node/heartbeat?wait=<maxWaitSeconds>` while it has room for another job (state
+   `Idle`). A node whose budget is full does not long-poll: it keeps the 5 s rhythm, and its progress posts carry cancels.
+2. **The server answers at once** when there is something to say: a claimable job or workflow step, a cancel, a higher
+   `keyListSerial`, `accessSerial` or `eventSerial`, a new `minimumVersion`. Otherwise it answers when `wait` runs out,
+   and the tray calls again at once. The node then claims as usual; if several nodes wake for one job, `SKIP LOCKED`
+   lets exactly one win (§4.3).
+3. **Wake-up:** `DiGi.Node.WebAPI` keeps an in-process signal per node. Inserting a job, or a workflow step becoming
+   claimable, signals every held heartbeat of a node that could claim it: the creator's own nodes and the shared nodes
+   that accept the creator's jobs. One process hosts the extension today; if it ever runs as several, the signal moves
+   to PostgreSQL `LISTEN/NOTIFY`.
+4. **Hold length:** the server sends `maxWaitSeconds`, **10 s by default**. The owner chose 10 s over 25 s
+   (2026-12-17): job start is about 1 s either way, and 10 s stays well under the idle drop of home routers and mobile
+   hotspots (about 30 s) and makes a dead node turn Unavailable sooner, for about 6 heartbeats a minute per idle node
+   instead of 2.4 (about 10 UPDATE/s at 100 nodes, still negligible). The ceiling is 60 s, below Cloudflare's 100 s
+   origin limit and nginx's 60 s `proxy_read_timeout` (D33, [16 §8.7](16%20-%20Interruptions%20and%20Slow%20Networks.md#87-the-proxies-cloudflare-free-plan-and-nginx)).
+   `maxWaitSeconds = 0` turns long-poll off for every node without a release.
+5. **Seen while held:** a heartbeat updates `last_seen_at` when it arrives, and a node with a heartbeat held open counts
+   as seen (the status rule above adds the wait).
+6. **Fresh state:** when the tray's local state changes (paused, settings, a job finished, the specification), it
+   cancels the held request and sends a new heartbeat at once, so the server never acts on stale state for 10 s.
 
 ## 4. Jobs (node-facing)
 | Route | Purpose | Notes |

@@ -79,8 +79,8 @@ sequenceDiagram
     U->>R: POST user/nodes/jobs {packageId, input, target, nodeId, requestId}
     R->>N: POST node/user/jobs (Bearer session)
     N->>DB: INSERT node_job (status queued)
-    T->>N: POST node/heartbeat (every 15 s idle)
-    N-->>T: {jobAvailable: true}
+    T->>N: POST node/heartbeat?wait=10 (held open while idle)
+    N-->>T: {jobAvailable: true} (at once, woken by the insert)
     T->>N: POST node/jobs/claim
     N->>DB: sweep leases, then claim through node_access ... FOR UPDATE SKIP LOCKED
     N-->>T: job + package hashes + input + job token
@@ -108,7 +108,7 @@ sequenceDiagram
 | Many users on one machine | One owner, invited members as access rows; the claim goes through access; local consent in the tray | The owner keeps control; every job still runs as its own account ([15](15%20-%20Shared%20Nodes.md)) |
 | Interruptions | Lease → `Interrupted` → resume window for the same node → re-run elsewhere only if idempotent; server-side checkpoints; a durable outbox | A power cut or a lost network does not lose a long job, and nothing is applied twice ([16](16%20-%20Interruptions%20and%20Slow%20Networks.md)) |
 | Slow networks | Separate control and data channels; stall timeouts, not total timeouts; held broker requests; resumable downloads | A slow transfer never costs a healthy job its lease ([16 §8](16%20-%20Interruptions%20and%20Slow%20Networks.md#8-slow-networks-e8)) |
-| Job delivery | Heartbeat poll, with long-poll as an option | Works through nginx and every home router. The load is tiny (≈ 4 requests a minute per idle node) |
+| Job delivery | Long-poll heartbeat, held up to 10 s, answered at once when a job is claimable (D39); plain 15 s polling when the server sets `maxWaitSeconds = 0` | A job starts in about 1 s, and every workflow stage gains the same. Works through Cloudflare, nginx and home routers (well under their idle timeouts). About 6 requests a minute per idle node |
 | Unit of execution | A signed, content-addressed package | One mechanism for system and user code. DLLs are never resent; integrity is checked on the node |
 | Compilation of user scripts | On the server | The node needs no Roslyn (−10 MB). Errors appear at save time. The server can analyse and sign before anything ships |
 | Isolation | Process per job + AppContainer + Job Object | Kill-to-cancel, no version conflicts, an OS-enforced sandbox |
