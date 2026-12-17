@@ -45,7 +45,7 @@ pass with the canary package (a long-running variant that saves checkpoints).
 | 2.2 | DiGi.GIS.PostgreSQL | R2: separate the solar compute of `WebAPIBuildingSolarRadiationSolveTask` from its HTTP calls into a UI-free library without ASP.NET | `type: refactor`, `priority: medium`, `ai: heavy` | — |
 | 2.3 | DiGi.GIS.PostgreSQL.UI | The tray's task calls the separated compute. No behaviour change | `type: refactor`, `priority: low`, `ai: light` | 2.2 |
 | 2.4 | DiGi.GIS.PostgreSQL (Q22) | `DiGi.Node.Packages.Solar`: the `SolveStep` adapter, parameter schema, facts on tile artifacts from `DiGi.Test/files` | `type: feature`, `priority: medium`, `ai: standard` | 1.14, 2.2 |
-| 2.5 | DiGi.Node | P0 measurement report (data volumes, compression, server CPU), recorded in [11 §4](11%20-%20Pilot%20-%20Solar%20Radiation.md#4-data-volumes) | `type: performance`, `priority: high`, `ai: standard` | — (can start now) |
+| 2.5 | DiGi.Node | P0 measurement report (data volumes, compression, server CPU), recorded in [11 §4](11%20-%20Pilot%20-%20Solar%20Radiation.md#4-data-volumes). Includes the uplink bytes for one county part before and after `gzip` in nginx, and nginx's `client_max_body_size` and `proxy_read_timeout` against [16 §8.7](16%20-%20Interruptions%20and%20Slow%20Networks.md#87-the-proxies-cloudflare-free-plan-and-nginx) | `type: performance`, `priority: high`, `ai: standard` | — (can start now) |
 | 2.6 | DiGi.Node | P3 end-to-end acceptance ([11 §6](11%20-%20Pilot%20-%20Solar%20Radiation.md#6-acceptance-criteria-pilot-done)) | `type: test`, `priority: medium`, `ai: heavy` | 1.11, 1.15, 2.1, 2.4 |
 
 ## Phase 3 — Stage 1 complete

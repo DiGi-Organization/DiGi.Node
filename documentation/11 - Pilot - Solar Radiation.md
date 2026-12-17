@@ -99,7 +99,9 @@ average model, a 250 m tile and a 100 m maximum radius:
 
 **Conclusions:**
 1. Without response compression, the 100k case moves 8 GB through the Raspberry Pi proxy and the server's uplink.
-   Compression on the JSON routes is a **pilot prerequisite** to verify (Q8).
+   **Q8 (2026-12-17):** Cloudflare compresses JSON for clients, and the pilot's tiles travel as gzip artifacts, so this
+   is no longer a pilot prerequisite. Whether the uplink carries compressed bytes depends on gzip in nginx; P0 measures
+   it ([16 §8.7](16%20-%20Interruptions%20and%20Slow%20Networks.md#87-the-proxies-cloudflare-free-plan-and-nginx)).
 2. The server still serialises every model. The pilot shifts the **solve** off the server, not the reads. Measure
    server CPU per building read against per building solved (phase P0 below). If reads dominate, a later
    optimisation is a cached, compressed tile bundle (`gis/buildingmodel/tile?…`), shaped to the solver's access

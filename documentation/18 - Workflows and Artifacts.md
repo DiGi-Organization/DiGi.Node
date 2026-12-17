@@ -114,6 +114,9 @@ workflow needs one; the pilot does not.
 - Download and upload use the **data channel** with `Range` resume and stall timeouts, exactly like package files
   ([16 §8.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#84-packages-on-a-slow-link)). Blobs are already gzip, so
   no response compression is needed for them.
+- **Uploads go in parts of at most 64 MiB** (`PUT …/parts/{n}`, then a commit that checks the whole hash), because
+  Cloudflare's Free plan refuses any request body above 100 MB with its own 413 ([16 §8.7](16%20-%20Interruptions%20and%20Slow%20Networks.md#87-the-proxies-cloudflare-free-plan-and-nginx)). A part that fails
+  is sent again; parts already stored are kept.
 - Nodes cache downloaded artifacts by hash in `%LOCALAPPDATA%\DiGi.Node\artifacts\`, with an LRU size cap (a local
   setting, default 5 GB). Fifty variants that share one EPW download it once per machine.
 - **No node-to-node transfer:** every artifact passes through the server. Nodes sit behind NAT, and a direct link would

@@ -95,6 +95,7 @@ offered to a model."* DiGi.Node follows the same rule for every script it did no
 |---|---|---|
 | Database server | Production PostgreSQL; `DiGi.WebAPI.WindowsService` hosting the GIS and User Web API extensions; the GIS tray | `api.digiproject.uk` |
 | Web server | IIS: DiGi.GIS.WebAPI.UI and DiGi.WebAPI.UI | `gis.`, `digi.digiproject.uk` |
+| Edge proxy | **Cloudflare, Free plan** (Q8): in front of every public host; compresses responses for clients; 100 MB request body and 100 s origin-timeout limits ([16 §8.7](16%20-%20Interruptions%20and%20Slow%20Networks.md#87-the-proxies-cloudflare-free-plan-and-nginx)) | every public name |
 | Reverse proxy | nginx on a Raspberry Pi; TLS termination; routes by SNI; ports 80/443 only | — |
 
 **PostgreSQL is not published to the internet.** The proxy forwards HTTPS host names only, and no guideline exposes

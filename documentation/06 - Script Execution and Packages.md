@@ -296,7 +296,8 @@ DiGi JSON compresses 7–15×. **Data dominates packages by orders of magnitude 
 10,000 buildings moves hundreds of MB of models (see [11 §4](11%20-%20Pilot%20-%20Solar%20Radiation.md#4-data-volumes)) against a one-off 3 MB package.
 Two consequences:
 1. **Response compression on `api.digiproject.uk`** for `application/json` (Brotli/gzip) is worth more than any package
-   optimisation. Whether the WindowsService host enables it is unverified (Q8). The broker sends
+   optimisation. Measured (Q8): Cloudflare compresses JSON for clients; the origin may not, see
+   [16 §8.7](16%20-%20Interruptions%20and%20Slow%20Networks.md#87-the-proxies-cloudflare-free-plan-and-nginx). The broker sends
    `Accept-Encoding: br, gzip` and decompresses.
 2. Script text (KBs) and input JSON (≤ 256 KiB) are negligible.
 

@@ -275,13 +275,37 @@ lose the lease of a perfectly healthy job.
   Creating a job carries a client-generated `requestId`; a repeat with the same id within 10 minutes returns the job it
   already created (E10).
 
-### 8.7 The proxy
-The request path runs through nginx (the Raspberry Pi proxy, [02 §7](02%20-%20Current%20State.md#7-deployment-topology-coding---deployed-webapimd-5)).
-Two settings decide whether large requests work at all, and both are checked in P0 (Q8):
+### 8.7 The proxies: Cloudflare (Free plan) and nginx
+The request path is **client → Cloudflare → nginx (the Raspberry Pi proxy) → backend**
+([02 §7](02%20-%20Current%20State.md#7-deployment-topology-coding---deployed-webapimd-5)). Every public response carries
+`Server: cloudflare` and a `CF-Ray` header (measured 2026-12-17).
+
+**Owner decision (Q8, 2026-12-17): `digiproject.uk` stays on Cloudflare's Free plan.** Its limits are part of the
+design. When a node or a client fails with one of the symptoms below, check this table before the backend:
+
+| Free-plan limit | Value | Symptom when exceeded | Design rule |
+|---|---|---|---|
+| Request body | **100 MB** per request | **HTTP 413** from Cloudflare (an HTML page, not JSON); the backend never sees the request | Artifact and package uploads go in **resumable parts of at most 64 MiB**; broker bodies (8 MiB) and results (1 MiB) are far below it |
+| Origin response timeout | **100 s** from the request reaching the origin to the first response byte | **HTTP 524** from Cloudflare; the backend may still be working and finish unseen | **No node request may take longer than 90 s**: long-poll ≤ 60 s (Q7), server steps run asynchronously ([18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)), compile ≤ 10 s CPU |
+| Edge cache file size | 512 MB per file | Larger files are passed through uncached | A later option: cache immutable package and tool files (`Cache-Control: immutable`, addressed by hash) at the edge, under the plan's terms |
+| Compression to clients | gzip and Brotli for `application/json`, on by default | — | Measured: 882 KB of Swagger JSON arrives as 93 KB; `Accept-Encoding: br, gzip` gets Brotli |
+| Request rate, WAF, bot rules | the Free plan's defaults | **HTTP 429**, 403 or a challenge page instead of JSON | The tray's back-off honours `Retry-After`; a challenge page (HTML where JSON was expected) is logged as `ProxyRejected` with the `CF-Ray` id, never parsed |
+
+Values are Cloudflare's published Free-plan limits on 2026-12-17; re-check them on the plan page when a symptom
+appears. Moving to a paid plan changes only the body limit (Business 200 MB, Enterprise more) and, on Enterprise, the
+timeout; the rules above hold on every plan.
+
+**Compression stops at Cloudflare unless the origin compresses too.** `DiGi.WebAPI.WindowsService` has no response
+compression, so unless nginx gzips, the home uplink carries uncompressed JSON to Cloudflare. nginx should set
+`gzip on; gzip_proxied any; gzip_types application/json;`, measured in P0. Artifacts are stored and served gzip
+([18 §4.1](18%20-%20Workflows%20and%20Artifacts.md#41-identity-and-format)), so node data is compressed end to end
+either way.
+
+Two nginx settings decide whether large requests reach the backend, checked in P0:
 - `client_max_body_size` must be at least the largest request body: 8 MiB for a broker write, 1 MiB for a result.
   nginx's default is 1 MiB, which would refuse a result near the limit with its own 413.
 - `proxy_read_timeout` (60 s by default) must exceed the long-poll wait (25 s) and the slowest single response
-  of a data route.
+  of a data route. It sits under Cloudflare's 100 s: raising it above 100 s gains nothing.
 
 ## 9. Node status with an unreliable connection
 [04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status) derives the machine status from `last_seen_at`. Two rows change:
