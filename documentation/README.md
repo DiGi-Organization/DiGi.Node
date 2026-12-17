@@ -29,6 +29,7 @@ code exists yet.
 | 15 | [Shared Nodes](15%20-%20Shared%20Nodes.md) | One machine, many users: owner and members, invitations, local consent, scheduling, isolation, who sees what |
 | 16 | [Interruptions and Slow Networks](16%20-%20Interruptions%20and%20Slow%20Networks.md) | A machine switched off mid-job, sleep, shutdown, lost and slow networks: resume, checkpoints, outbox, timeouts |
 | 17 | [User Information and Notifications](17%20-%20User%20Information%20and%20Notifications.md) | Every action and decision reaches the user: event catalogue, channels, consent points, "What this job did", what is collected |
+| 18 | [Workflows and Artifacts](18%20-%20Workflows%20and%20Artifacts.md) | Steps as pure functions, artifacts, map/reduce workflows, tool packages (EnergyPlus), server source and sink steps, the sandbox test |
 
 ## The design in one page
 1. **One source of control:** every node, job, script and package is a row in PostgreSQL, owned by DiGi.Node.PostgreSQL.
@@ -59,8 +60,13 @@ code exists yet.
 8. **Nothing happens silently.** Every action is an event, written with the change it records, shown in the activity
    feed, the bell, the tray and (for security and chosen categories) e-mail, with who did it and what the user can do
    next. The user can always see what is collected and what each job did ([17](17%20-%20User%20Information%20and%20Notifications.md)).
-9. **Pilot: building solar radiation.** It runs on the existing client-side `WebAPIBuildingSolarRadiationSolveTask`
-   engine (CPU, Web API in and out), packaged as the first system package ([11](11%20-%20Pilot%20-%20Solar%20Radiation.md)).
+9. **Nodes run steps, the server runs workflows.** A step is a pure function from DiGi objects to DiGi objects with
+   no network; steps exchange content-addressed artifacts through the server, which fans work out with `map`, collects
+   it with reduce, and alone reads and writes DiGi data. Native programs such as EnergyPlus ship as tool packages and
+   run in the same sandbox (measured: [18](18%20-%20Workflows%20and%20Artifacts.md)).
+10. **Pilot: building solar radiation.** The existing solar compute, separated from its HTTP calls, runs as a mapped
+    step between a server source (building tiles) and a server sink (validated results)
+    ([11](11%20-%20Pilot%20-%20Solar%20Radiation.md), [18 §9](18%20-%20Workflows%20and%20Artifacts.md#9-example-the-solar-pilot-as-a-workflow)).
 
 ## Research method
 - Source surveys of DiGi.Scripting, DiGi.UI.Windows, DiGi.GIS.PostgreSQL.UI (with the Solar task chain),

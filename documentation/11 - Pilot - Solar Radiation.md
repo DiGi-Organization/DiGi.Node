@@ -3,6 +3,13 @@
 The first system package, `digi.solar.buildingradiation`. It is the existing solar solve, moved from the GIS tray onto
 nodes.
 
+> [!NOTE]
+> **Owner decision (Q3, 2026-12-17):** the pilot is a **system workflow**, not one package that reads and writes over
+> HTTP. A server source step reads building tiles and the EPW, the package is a step mapped over the tiles (no network
+> on the node), and a server sink step validates and stores the results
+> ([18 §9](18%20-%20Workflows%20and%20Artifacts.md#9-example-the-solar-pilot-as-a-workflow)). The parameters, requirements,
+> data volumes and acceptance criteria below still apply; the package design, capabilities and refactors are updated.
+
 ## 1. Why this task
 - **CPU-heavy, data-light per building:** `Parallel.For` over buildings, each solved against its shading context.
 - **It already runs from a client:** `WebAPIBuildingSolarRadiationSolveTask` reads and writes only through the GIS Web
@@ -19,13 +26,14 @@ nodes.
 ## 2. Package design
 ```
 DiGi.Node.Packages.Solar (net10.0 class library)
-└── Classes/SolveTask.cs    : INodeTask        // the adapter, about 100 lines
+└── Classes/SolveStep.cs    : INodeStep        // the adapter, about 100 lines
       ExecuteAsync(context):
-        options  = Create.BuildingSolarRadiationSolveOptions(context.InputJson)   // validated
-        task     = new WebAPIBuildingSolarRadiationSolveTask(context.HttpClient, options)
-        progress = new Progress<long>(n => context.Report(n, total, message))
-        await task.ExecuteAsync(progress, context.CancellationToken)
-        return NodeTaskResult.Json({ solved, skipped, failed, failedSamples[], durationSeconds })
+        options  = Create.BuildingSolarRadiationSolveOptions(context.ParametersJson)   // validated
+        tile     = context.Inputs["tile"]       // receivers + context models (server.gis.buildingtiles)
+        epw      = context.Inputs["weather"]    // server.gis.epw
+        results  = <solar compute, separated from HTTP by R2>(tile, epw, options, progress, cancellationToken)
+        await context.AddOutputAsync("results", results)   // stored by server.gis.storesolarradiation
+        return NodeStepResult.Succeeded({ solved, skipped, failed, failedSamples[], durationSeconds })
 ```
 
 **Input schema** (the subset of `PostgreSQLBuildingSolarRadiationSolveOptions` that makes sense remotely):
@@ -49,8 +57,9 @@ DiGi.Node.Packages.Solar (net10.0 class library)
 deliberately low so that a laptop can take a small county part; the recommendation and the speed score in the machine
 list tell the user where a large one belongs. P0 replaces these figures with measured peaks.
 
-**Capabilities:** `gis.read`; `gis.write.solarradiation` (the one route `setsolarradiations`, which also requires the
-owner's `AllowUpdateSolarRadiationData` on the server side, unchanged).
+**Capabilities:** none on the node. The server source reads the tiles, and the server sink writes the results with the
+owner's `AllowUpdateSolarRadiationData`, unchanged ([18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)).
+`skipExisting` is applied by the source, which leaves solved buildings out of the tiles.
 
 **Progress:** the engine reports a running building count (`ProcessedBuildingCount`). The total is the number of
 references to solve, known after the references read. The message is `Tile t/T, batch b/B`.
@@ -64,13 +73,13 @@ The survey found that the client engine cannot ship as it is ([06 §7](06%20-%20
 
 | # | Change | Repository | Why |
 |---|---|---|---|
-| R1 | Split `DiGi.GIS.WebAPI.Client` (no ASP.NET): route constants plus the `Query.*Async` HTTP helpers | DiGi.GIS.WebAPI | `DiGi.GIS.WebAPI` carries `Microsoft.AspNetCore.App`, Swashbuckle and JwtBearer, which a node does not have |
-| R2 | Move `WebAPIBuildingSolarRadiationSolveTask` out of the WPF library `DiGi.GIS.PostgreSQL.UI` into a UI-free library on R1 | DiGi.GIS.PostgreSQL (or a new DiGi.GIS.Solar.WebAPI) | The WPF library needs `Microsoft.WindowsDesktop.App` and the ASP.NET framework |
+| R1 | **Not needed for the pilot (Q3).** Optional hygiene: split `DiGi.WebAPI.Client` and `DiGi.GIS.WebAPI.Client` (no ASP.NET) with route constants shared by client and controllers | DiGi.WebAPI, DiGi.GIS.WebAPI | The client helpers resolve routes through controller types, and `DiGi.WebAPI` itself references `Microsoft.AspNetCore.App`. Only a broker-based `kind: task` package would need it |
+| R2 | Separate the solar compute of `WebAPIBuildingSolarRadiationSolveTask` (tile models, context and EPW in; radiation results out) from its HTTP calls, in a UI-free library with no ASP.NET. The GIS tray's task keeps its HTTP calls and calls the compute | DiGi.GIS.PostgreSQL (or a new DiGi.GIS.Solar) | The WPF library needs `Microsoft.WindowsDesktop.App` and the ASP.NET framework; the step needs neither and no network |
 | R3 | Optional: split the engine base `BuildingSolarRadiationSolveTask` from `DiGi.GIS.PostgreSQL.Solar`'s Npgsql dependency | DiGi.GIS.PostgreSQL | Removes about 3.8 MB (`DiGi.GIS.PostgreSQL` 2.35 MB + Npgsql 1.4 MB) from the closure. Not required: unused types still load lazily |
-| R4 | Make the token-renewal loop optional (an `HttpClient` that already authenticates) | wherever R2 lands | The broker owns the job token. The engine's own renewal is unnecessary in a node |
+| R4 | **Dropped (Q3).** A step has no HTTP client, so there is no token to renew | — | — |
 | R5 | Optional: report "tile done" after a tile's writes have been stored, and accept a set of completed tiles to skip | wherever R2 lands | A checkpoint that saves the references re-read on resume. Only if P0 shows the need |
 
-The GIS tray keeps working: `UIWebAPIBuildingSolarRadiationSolveTask` references the moved class.
+The GIS tray keeps working: `UIWebAPIBuildingSolarRadiationSolveTask` keeps its HTTP calls and calls the separated compute.
 
 ## 4. Data volumes
 Measured inputs: a typical building model is 16 KB of JSON (a larger one 67 KB), compressing 7.5–15×. The EPW file is
@@ -101,8 +110,8 @@ average model, a 250 m tile and a 100 m maximum radius:
 | Phase | Work | Exit criterion |
 |---|---|---|
 | **P0 — measure today, no new code** | Run the existing client task `UIWebAPIBuildingSolarRadiationSolveTask` from a workstation against `api.digiproject.uk` for one mid-size county part. Record bytes in and out (a proxy log or `HttpClient` handler counters), wall time, workstation CPU, server CPU during the run, whether responses are compressed, the proxy's `client_max_body_size` and `proxy_read_timeout`, and the time to re-read the references of the county part (decides R5) | A table of real figures replacing the §4 estimate |
-| P1 — refactors | R1, R2, R4 (and R3 if cheap) | GIS tray unchanged in behaviour; facts green |
-| P2 — package | `DiGi.Node.Packages.Solar`, publish, closure check, sign, upload | The package passes the closure check, and the canary node runs it |
+| P1 — refactors and server steps | R2 (and R3 if cheap); the server steps `server.gis.buildingtiles`, `server.gis.epw` and `server.gis.storesolarradiation` | GIS tray unchanged in behaviour; the sink refuses a result for a building outside its tile; facts green |
+| P2 — package and workflow | `DiGi.Node.Packages.Solar` (a step), publish, closure check, sign, upload; the signed system workflow definition | The package passes the closure check, and the canary node runs it on a tile artifact |
 | P3 — end to end | Run from Settings → Nodes on one machine, cancel mid-run, re-run with `skipExisting`, compare results with a server run on the same county | Results match within the solver's tolerance (bound a percentile, not the maximum). Cancellation ≤ 15 s. Progress visible in both UIs |
 | P4 — fan-out | "Split by county part" on the run form: one job per part, spread across available machines | Two machines finish one region in about half the time |
 

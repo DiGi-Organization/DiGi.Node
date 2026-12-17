@@ -130,7 +130,20 @@ The brief asks for scripts sent as strings, and asks to consider sending the DLL
 
 **Recommendation: B, with file-level content addressing.** Stage-1 "predefined scripts" are system packages, normal C#
 projects built and signed by the pipeline. Stage-2/3 user scripts are C# source that the server turns into user
-packages. To the node, both are packages.
+packages. To the node, both are packages. **Owner decision (Q2, 2026-12-17): B.**
+
+### 4.0 The compile service
+Server-side compilation turns user source into code that runs on the API server's CPU, so the compile step is an attack
+surface of its own ([07](07%20-%20Security.md) T12, T29). `DiGi.Node.WebAPI` compiles under four rules:
+1. **Out of process.** Each compile runs in a short-lived child process under a Job Object (10 s CPU, a memory cap,
+   one compile at a time per user), never inside the WebAPI process. A timeout or crash is a compile error, not a
+   server fault.
+2. **Pinned references only.** The references are the library packages the script declares, resolved to exact hashes,
+   plus `DiGi.Node.Runtime`. A user cannot supply analyzers, source generators or DLLs of their own, because those run
+   code at compile time. The server's own analyzers run and are part of the server, not of the request.
+3. **Deterministic.** `Deterministic = true` and fixed compile options, so the same source and reference hashes always
+   produce the same IL and the same package hash. A re-save of unchanged source reuses the existing package.
+4. **Bounded input.** At most 64 KB of source per script, and a per-user save rate limit ([04 §8](04%20-%20Node%20Protocol.md#8-limits-enforced-in-code-not-by-prompt)).
 
 ### 4.1 What a user script looks like (stage 2)
 The user writes the body of an `INodeTask`. The server wraps it in a class with fixed usings, so the user sees a
@@ -148,11 +161,11 @@ return NodeTaskResult.Json(new JsonObject { ["count"] = buildingModels.Count });
 The "packages" line selects **library packages** (§5), which become compile references and runtime files. The
 "capabilities" line becomes the manifest's capabilities, which the user confirms at save time.
 
-### 4.2 Fallback if B is rejected
-If scripts must compile on the node (Q2), the worker carries Roslyn and DiGi.Scripting.CSharp, and compiles inside
-the sandbox from text whose hash and signature the server provides. The server still signs the **source**, so the node
-still verifies what it runs. The leak and the missing cancellation do not matter, because the process dies after one
-job.
+### 4.2 Rejected alternative: compile on the node
+Option A was rejected (Q2, 2026-12-17) and is kept here as the record. The worker would carry Roslyn and
+DiGi.Scripting.CSharp and compile inside the sandbox from text whose hash and signature the server provides. The server
+would still sign the **source**, so the node would still verify what it runs. The leak and the missing cancellation
+would not matter, because the process dies after one job.
 
 ## 5. Versions and library reuse
 The problem: package X was built against `DiGi.Core` 0.8.8 and package Y against 0.8.12. One machine must run both,
@@ -222,6 +235,13 @@ DiGi projects reference each other through `HintPath`, which **drops transitive 
    and fails on anything unresolved or on a forbidden framework (§5.5).
 3. The pipeline hashes the files, writes `manifest.json`, signs it with the release key on the signing machine, and
    uploads with `POST node/admin/packages` (`key` header, `Coding - WebAPI Simple Authorization.md`).
+
+> [!NOTE]
+> **Superseded for the pilot (Q3, 2026-12-17).** Packages no longer call DiGi APIs: they are steps over artifacts, and
+> server steps read and write DiGi data ([18](18%20-%20Workflows%20and%20Artifacts.md)). The finding below is kept because it
+> still applies to any broker-based `kind: task` package, and a deeper survey found the coupling larger than stated:
+> the client helpers resolve routes through the controller types, and `DiGi.WebAPI` itself references
+> `Microsoft.AspNetCore.App`.
 
 **Pilot constraint found during the survey.** `WebAPIBuildingSolarRadiationSolveTask` lives in the WPF library
 `DiGi.GIS.PostgreSQL.UI` (`net10.0-windows7.0`, `UseWPF`, ASP.NET framework reference). The client helpers it uses

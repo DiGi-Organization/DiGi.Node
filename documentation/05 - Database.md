@@ -136,6 +136,10 @@ CASCADE`), `type smallint` (`NodeEventType`), `severity smallint`, `actor smalli
 `email` PK (FK cascade), `preferences jsonb` (per category and channel, [17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)), `updated_at`. No row
 = the defaults.
 
+### Workflow and artifact tables
+`node.artifact`, `node.artifact_ref`, `node.workflow`, `node.workflow_step`, and the workflow columns of `node.job` (`workflow_id`,
+`step_id`, `memo_key`, `input_artifacts`, `output_artifacts`): [18 §10](18%20-%20Workflows%20and%20Artifacts.md#10-database).
+
 ### `node.job_log`
 `job_id uuid` FK cascade, `seq int`, `at timestamptz`, `level smallint`, `message text` (≤ 500). PK `(job_id, seq)`.
 At most 2,000 lines per job: insert, then delete everything older than the last 2,000 in the same statement batch.

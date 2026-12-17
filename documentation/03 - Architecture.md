@@ -55,7 +55,7 @@ that created it ([15](15%20-%20Shared%20Nodes.md)).
 | **DiGi.User.WebAPI.UI** | existing | — | Page routes `/settings/{account,ai,nodes}`; relay routes `user/nodes...`; `digiUser.setupNodes(...)` in `user.js` ([10](10%20-%20Web%20UI.md)) |
 | **DiGi.GIS.WebAPI.UI** | existing | — | Settings split into three tab views (`SettingsAccount`, `SettingsAI`, `SettingsNodes`) plus the tab bar partial |
 | **DiGi.WebAPI** | existing | — | New `AccessTokenScope` constants only if the PAT fallback is kept ([04 §2.4](04%20-%20Node%20Protocol.md#24-fallback-a-personal-access-token)) |
-| **DiGi.GIS.PostgreSQL** | existing | — | The pilot package's engine (`WebAPIBuildingSolarRadiationSolveTask`), unchanged |
+| **DiGi.GIS.PostgreSQL** | existing | — | The pilot step's engine: the solar compute of `WebAPIBuildingSolarRadiationSolveTask`, separated from its HTTP calls (R2, [18 §9](18%20-%20Workflows%20and%20Artifacts.md#9-example-the-solar-pilot-as-a-workflow)) |
 | *next to each engine* (Q22) | `DiGi.Node.Packages.<Name>`, one project per system package | `net10.0` class libraries | System packages ("predefined scripts"): thin `INodeTask` adapters over existing engines, published per package ([06 §4](06%20-%20Script%20Execution%20and%20Packages.md#4-scripts-become-packages)). Pilot: `DiGi.GIS.PostgreSQL/DiGi.Node.Packages.Solar` |
 
 **Why `DiGi.Node.Runtime` is separate from `DiGi.Node`:** the worker and every package load it. If it carried the

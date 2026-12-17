@@ -1,0 +1,402 @@
+# 18 — Workflows and Artifacts
+
+**Owner decision (Q3, 2026-12-17):** the unit of work on a node is a **step**, a pure function from DiGi objects to DiGi
+objects. Steps exchange **artifacts** (content-addressed data), the server runs **workflows** (small graphs of steps),
+native programs ship as **tool packages**, and only **server steps** read or write DiGi data. This replaces the
+stage-0 assumption that a package fetches its own data over HTTP and writes its results back
+([06 §3.1](06%20-%20Script%20Execution%20and%20Packages.md#31-the-broker)), which stays as an escape hatch (§3.3).
+Decisions D27–D30 in [13](13%20-%20Decisions%20and%20Open%20Questions.md).
+
+## 1. Why
+The stage-0 pilot design ran one program per job: read buildings from the GIS Web API, solve, write results back. Three
+problems followed:
+
+1. **Every engine needs a client for every API it touches.** The survey for Q3 found that the GIS client helpers depend
+   on the server controllers (`CreateHttpClient<Building2DController>(nameof(...))`, routes read from attributes by
+   reflection), and that `DiGi.WebAPI` itself carries `Microsoft.AspNetCore.App`. Splitting clients repository by
+   repository is work that grows with every new workflow.
+2. **It does not compose.** A workflow such as "50 variants of one `BuildingModel`, simulated in EnergyPlus on
+   different machines, then compared" has no place to fan out, no place to collect results and no way to reuse a
+   finished simulation.
+3. **Nodes write shared data.** A job that writes through the broker needs write capabilities on shared tables (T8, Q6).
+
+DiGi's engines already work on data, not on HTTP:
+- DiGi.Analytical: 7 projects, all `netstandard2.0`, no ASP.NET, no WPF. `BuildingModel` derives from
+  `SerializableObject` (`DiGi.Analytical.Building/Classes/BuildingModel.cs`).
+- DiGi.EnergyPlus (`net10.0`, no ASP.NET): `Convert.ToEnergyPlus_String(BuildingModel, EPWFile, …)` writes the IDF,
+  `Modify.RunAsync(text, path_EPW, path_Executable, directory, cancellationToken)` runs the native `energyplus.exe`
+  26.2 (path as a parameter, 10-minute inactivity timeout), and `Convert.ToDiGi_EnergyPlusResult(directory)` returns an
+  `EnergyPlusResult : SerializableResult`.
+- DiGi.Core serializes any `ISerializableObject` (`Convert.ToSystem_String`, `Convert.ToDiGi<T>`).
+
+So a step only has to receive objects and return objects. Everything that touches the network or the database moves
+to the server.
+
+## 2. The model
+```
+            ┌──────────── server (DiGi.Node.WebAPI) ─────────────┐
+ user ──▶   │ workflow ──▶ source step ──▶ artifacts ──▶ jobs    │ ──▶ claim ──▶ node: step in the sandbox
+            │              (reads DiGi data)        ▲            │                 (artifacts in, artifacts out)
+            │ sink step ◀── artifacts ◀─────────────┘ ◀──────────│ ◀── upload ◀──┘
+            │ (validates, writes DiGi data)                      │
+            └────────────────────────────────────────────────────┘
+```
+
+| Concept | What it is | Where it runs |
+|---|---|---|
+| **Step** | A signed package whose entry point implements `INodeStep`: typed inputs → typed outputs, no network | Node, in the AppContainer ([06 §3](06%20-%20Script%20Execution%20and%20Packages.md#3-the-worker-process)) |
+| **Artifact** | Immutable data addressed by SHA-256: a serialized DiGi object or a file | Stored on the server; cached on nodes |
+| **Workflow** | A JSON graph of steps with `map` and `reduce` | Expanded and scheduled by the server |
+| **Tool package** | A signed set of native files (for example `energyplus@26.2`) that a step declares | Cached on nodes, read and execute only |
+| **Server step** | Built-in code in `DiGi.Node.WebAPI` that reads (source) or validates and writes (sink) DiGi data | Server, never on a node |
+
+## 3. Steps
+### 3.1 The step API
+`DiGi.Node.Runtime` (`netstandard2.0`, BCL only, [03](03%20-%20Architecture.md)) gains:
+
+| Member | Meaning |
+|---|---|
+| `INodeStep.ExecuteAsync(INodeStepContext context)` → `NodeStepResult` | The entry point. `NodeStepResult` ends in `Result` (wire type) |
+| `INodeStepContext.Inputs` | Named inputs: each a list of artifact handles. A handle opens a stream or deserializes to `ISerializableObject` through the step's type allowlist (§4.4) |
+| `INodeStepContext.ParametersJson` | The step's parameters, validated against the manifest's JSON Schema |
+| `INodeStepContext.AddOutputAsync(string name, ISerializableObject value, CancellationToken)` and `AddOutputFileAsync(string name, string path, CancellationToken)` | Outputs, only under names the manifest declares |
+| `INodeStepContext.ToolDirectory(string toolName)` | The read-only folder of a declared tool package (§6) |
+| `INodeStepContext.ScratchDirectory`, `Report`, `Log`, `CancellationToken`, `CheckpointJson`/`SaveCheckpointAsync` | As in `INodeJobContext` ([06 §3](06%20-%20Script%20Execution%20and%20Packages.md#3-the-worker-process)) |
+
+There is no `HttpClient` on `INodeStepContext`: a step has no network at all, not even through the broker.
+
+### 3.2 Manifest additions
+```json
+{
+  "name": "digi.energyplus.simulate", "version": "1.0.0", "trust": 1, "kind": "step",
+  "entryPoint": { "assembly": "DiGi.Node.Packages.EnergyPlus.dll", "type": "DiGi.Node.Packages.EnergyPlus.Classes.SimulateStep" },
+  "inputs":  { "model": { "types": ["DiGi.Analytical.Building.Classes.BuildingModel"], "count": "one" },
+               "weather": { "types": ["DiGi.EPW.Classes.EPWFile"], "count": "one" } },
+  "outputs": { "result": { "types": ["DiGi.EnergyPlus.Classes.EnergyPlusResult"], "count": "one" } },
+  "tools": ["energyplus@26.2"],
+  "execution": { "idempotent": true, "deterministic": true, "maxAttempts": 5, "checkpoints": false },
+  "requirements": { "minimum": { "logicalProcessors": 1, "memoryMiB": 2048, "freeDiskGiB": 1 } },
+  "limits": { "wallClockMinutes": 60, "memoryMiB": 4096 }
+}
+```
+- `kind`: `step` (this document), `task` (the broker-based `INodeTask` of [06](06%20-%20Script%20Execution%20and%20Packages.md), §3.3), `library`, `tool`.
+- `inputs` and `outputs` name the artifacts and the **full type names allowed** in each (§4.4).
+- `deterministic: true` allows memoisation (§5.4). A step that reads the clock, uses randomness without a seed from its
+  parameters, or whose result depends on thread scheduling, declares `false`.
+- A step is idempotent by construction: it writes nothing outside its scratch folder and its declared outputs. The
+  server sets `idempotent: true` for every `kind: step`, so an interrupted step may run again on any machine
+  ([16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again)).
+
+### 3.3 The broker-based task stays as an escape hatch
+`kind: task` packages keep `INodeJobContext.HttpClient` and the broker with its route allowlist
+([06 §3.1](06%20-%20Script%20Execution%20and%20Packages.md#31-the-broker)). They are for work that cannot be a pure function:
+live queries whose shape depends on intermediate results, or long interactive tools. They need capabilities, job tokens
+on the target routes and, for writes, the result-integrity decision (Q6). **A task is not a workflow member in stage 1:**
+it produces no artifacts that a step could bind, so the artifact and write rules of §4 and §7 have no bypass. No planned
+workflow needs one; the pilot does not.
+
+## 4. Artifacts
+### 4.1 Identity and format
+- **Id:** SHA-256 of the stored bytes. The same bytes are one artifact, whoever produced them.
+- **Object artifacts:** a JSON array of `ISerializableObject`s (`Convert.ToSystem_String`), UTF-8 without BOM, gzip.
+  The row stores the element type names and the count, read on upload (§4.4), so the server can check a binding
+  without opening the blob.
+- **File artifacts:** any bytes (an EPW, an IDF, a CSV), stored gzip, with a media type and a file name.
+- **Limits** (server constants, sent to nodes): 256 MiB per artifact compressed, 1 GiB decompressed, 1,000,000 elements
+  per object artifact. The server enforces them while it streams an upload, before the blob is stored, so a gzip bomb
+  never reaches the disk or a worker.
+
+### 4.2 Storage and transfer
+- Blobs live on the API server's disk under a content-addressed folder (`artifacts/<aa>/<sha256>.gz`), with a row per
+  artifact in `node.artifact` (§10). The storage location is a key in the extension's `*.conf`, never a path in a
+  repository.
+- Download and upload use the **data channel** with `Range` resume and stall timeouts, exactly like package files
+  ([16 §8.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#84-packages-on-a-slow-link)). Blobs are already gzip, so
+  no response compression is needed for them.
+- Nodes cache downloaded artifacts by hash in `%LOCALAPPDATA%\DiGi.Node\artifacts\`, with an LRU size cap (a local
+  setting, default 5 GB). Fifty variants that share one EPW download it once per machine.
+- **No node-to-node transfer:** every artifact passes through the server. Nodes sit behind NAT, and a direct link would
+  expose one user's data and address to another user's machine.
+
+### 4.3 Ownership, access and retention
+- **Blobs are shared, access is not.** The same bytes are stored once, but an account can use an artifact only through
+  its own reference row (`node.artifact_ref`, §10), created when that account uploads it or one of its jobs or server
+  steps produces it. A workflow may bind only hashes the submitting account holds a reference for; any other hash is
+  refused as unknown (404, never 403), so a hash learned elsewhere opens nothing.
+- **No existence oracle:** an upload of bytes the server already holds is still received and hashed in full before the
+  reference is created, so an upload never reveals that another account stored the same data.
+- A job token may download only the job's input artifacts and upload only its declared outputs, and only while its claim
+  is alive ([04 §4.2](04%20-%20Node%20Protocol.md#42-the-job-token)).
+- Shared nodes: a member's artifacts reach the owner's disk while the job runs; the job folder is deleted afterwards and
+  the cache keeps only hashes the owner's own jobs may use again. T24 in [07](07%20-%20Security.md) already accepts
+  that the owner of the machine can read a running member's data.
+- **Retention** (server constants, per reference): intermediate artifacts 7 days after their workflow reaches any
+  terminal state (finished, failed or cancelled); final outputs 90 days; a user can pin an output. A blob is deleted when
+  its last reference expires.
+- **Quota** per account, default 20 GB, counted over the account's references (each hash once, pinned ones included).
+  At submission the server reserves an upper bound (fan-out × the step's declared output limit) and refuses a workflow
+  that cannot fit; an upload that would still exceed the quota fails its job with `QuotaExceeded`. At most 5 workflows
+  per account run at a time (a server constant).
+
+### 4.4 Types are an allowlist
+An object artifact carries `_type` names from the network: unsafe deserialization (T9) if the reader trusts them.
+1. On **upload** the server streams the JSON and refuses the artifact unless each top-level element's `_type` is in the
+   producing step's declared output types, and every nested `_type` is a type name the producer's closure declares.
+2. On **load** in the worker, `DiGi.Node.Runtime` (not package code) deserializes. A top-level element must be one of
+   the consuming step's declared input types; **every nested `_type`** in the graph must resolve to an
+   `ISerializableObject` in an assembly of the step's signed closure, or loading stops before any object is constructed.
+   A step that parses artifact bytes itself is refused by the package analysis.
+3. A binding in a workflow is valid only if the producer's output types are a subset of the consumer's input types; the
+   server checks this when the workflow is submitted.
+
+### 4.5 Versions are a contract
+An artifact written by a step built on `DiGi.Analytical` 0.8.8 may be read by a step built on 0.8.12. DiGi.Core's JSON
+serialization already reads older payloads where the type keeps its name and fields. A renamed type or field is a
+**breaking change for stored artifacts**, and the library's release notes must say so. The server refuses a binding
+whose types it cannot resolve in the consumer's declared list, so a break shows at submission, not on a node.
+
+## 5. Workflows
+### 5.1 Definition
+A workflow is a `NodeWorkflow : SerializableObject`, submitted from the web page, the Assistant (stage 3) or a
+`node.run` token (Q34). Stage 1 offers only **system workflows**: definitions signed with the release key and listed on
+the Nodes tab; users choose one and fill in its parameters. User-composed workflows come with stage 2.
+
+```json
+{
+  "name": "energyplus.variants", "version": "1.0.0",
+  "parameters": { "modelArtifact": "sha256:…", "weatherArtifact": "sha256:…", "variantCount": 50 },
+  "steps": [
+    { "id": "variants", "package": "digi.analytical.variants@1.0.0",
+      "inputs": { "model": "$params.modelArtifact" }, "parameters": { "count": "$params.variantCount" } },
+    { "id": "simulate", "package": "digi.energyplus.simulate@1.0.0",
+      "map": { "over": "variants.models", "batchSize": 1 },
+      "inputs": { "model": "$item", "weather": "$params.weatherArtifact" } },
+    { "id": "compare", "package": "digi.energyplus.compare@1.0.0",
+      "inputs": { "results": "simulate.result[*]" } }
+  ],
+  "failurePolicy": { "simulate": { "maxFailed": 5 } }
+}
+```
+
+### 5.2 Map and reduce
+- **`map`** fans a step out over the elements of a collection artifact: one job per `batchSize` elements. A batch
+  artifact is written by the server when it expands the map, so each job downloads only its own batch.
+- **Map elements are artifacts.** When the server expands a map, it splits the collection into one artifact per
+  element (content-addressed), and a job's input is the ordered list of its batch's element hashes. There is no batch
+  artifact, so a different `batchSize` never changes what a memoised element is (§5.4).
+- **An empty map** fails the workflow, unless the step declares `allowEmpty: true` (then its reduce receives an empty list).
+- **Reduce** is any step whose input binds `step.output[*]`: it becomes ready when every mapped job is in a terminal
+  state. Its context carries `ExpectedCount` and `ActualCount`, and the results page shows both, so a reduce over fewer
+  elements is never silent.
+- **Stage 1 has no loops and no conditions.** The graph is static and acyclic, checked at submission (§9).
+
+### 5.3 Expansion and scheduling
+- The server stores the workflow in `node.workflow` and one row per step in `node.workflow_step`. A step becomes ready
+  when all its input artifacts exist (a reduce: when every mapped job is terminal, §5.2); the server then creates its jobs in `node.job` (with `workflow_id` and `step_id`)
+  in the same transaction that records the input, together with the events ([17](17%20-%20User%20Information%20and%20Notifications.md), D25).
+- From then on a job is an ordinary job: claim, lease, renewal, `Interrupted`, resume, checkpoints and the outbox all
+  apply unchanged ([04](04%20-%20Node%20Protocol.md), [16](16%20-%20Interruptions%20and%20Slow%20Networks.md)). Its
+  `inputJson` carries the artifact hashes and the parameters; completion carries the output hashes.
+- Each mapped job picks its own machine by the usual target rule and fit ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)),
+  so 50 variants spread over every machine the user can use.
+
+### 5.4 Memoisation
+For a step whose manifest says `deterministic: true`, the server computes
+`memoKey = SHA-256(package hash, tool hashes, canonical parameters, input artifact hashes in input-name order)`.
+If a finished job with the same `memoKey` exists for the same account and its outputs are still stored, the server
+reuses its outputs instead of creating a job, and the job list shows "Reused from <date>". The lookup and the renewal of
+the reused outputs' `expires_at` happen in one transaction, so the retention sweep cannot delete them in between.
+Memoisation never crosses accounts: a cache hit would tell one user what another user computed. The key needs no
+separate library or serializer version: the package hash covers the step's closure and its declared types.
+
+### 5.5 Failure, cancellation and results
+- **Failure policy** per mapped step: `maxFailed`, a whole number of elements (default 0), before the workflow fails.
+  A failed job is retried by the normal `maxAttempts` rule first.
+- **Deadline:** every workflow has a wall-clock limit (default 7 days, a server constant). At the deadline the server
+  cancels its queued and running jobs and the workflow fails with `DeadlineExceeded`, so no workflow holds jobs, leases or
+  quota forever.
+- **Cancel** of a workflow cancels its queued and running jobs and creates no new ones.
+- The **workflow result** is its final step's outputs: downloadable from the job details, shown by the page through a
+  result renderer per type (a table for `EnergyPlusResult` comparisons), and readable by the Assistant.
+
+## 6. Tool packages
+A tool package is a signed set of native files that steps declare by name and version.
+
+| Item | Rule |
+|---|---|
+| Format | A package with `kind: tool`, `trust: 1` (release key only), files under `tool/` with their relative layout, and `entryFiles` (for example `tool/energyplus.exe`) |
+| On the node | Files come from the content-addressed cache and are **materialised once** into `%LOCALAPPDATA%\DiGi.Node\tools\<packageHash>\` with the original layout (native programs look for their DLLs next to the executable) |
+| Access | The tools folder grants read and execute to the node's package-cache capability SID, which every job profile carries (phase-1 issue 1.8); that capability is the profile's **only** one. Tools are public, release-signed binaries, so another job reading them leaks nothing; what matters is that the folder is never writable from a job |
+| In the step | `context.ToolDirectory("energyplus")` returns the folder; the step passes the executable path to the engine (`Modify.RunAsync(…, path_Executable, …)`), so no `*.conf` is read on a node |
+| Child processes | Allowed inside the job's Job Object (EnergyPlus starts 6 processes for one run); `ActiveProcessLimit` comes from the manifest's limits, default 8 |
+| Licence | Only tools whose licence allows redistribution become tool packages. EnergyPlus: a BSD-style licence that permits redistribution in binary form, with the licence text shipped alongside and a naming clause (an unchanged copy must be called "EnergyPlus version X", and the name may not be used for promotion). The tool package ships `LICENSE.txt` and is shown as "EnergyPlus version 26.2". A tool installed by the user cannot be sandboxed without administrator rights (ACLs on `Program Files`), so it is out of scope |
+| Code inside tool input | A tool that interprets code-bearing input must have that input checked by the step. EnergyPlus ships `python312.dll` and runs `PythonPlugin:*` objects from an IDF: the EnergyPlus step writes the IDF from DiGi objects and refuses any IDF object type outside its allowlist (T30) |
+| Size | `energyplus@26.2`: the top-level files plus `PostProcess`, 106 MB raw (of a 922 MB install); downloaded once per machine and version |
+
+## 7. Server steps
+Built-in steps run inside `DiGi.Node.WebAPI`, with the server's own access to DiGi data. They are code in a server
+release, not packages, because that is where validation and permissions belong.
+
+| Step | Kind | Does |
+|---|---|---|
+| `server.upload` | source | Turns a file or a DiGi object the user uploads into an artifact |
+| `server.gis.buildingtiles` | source | Reads the receiver buildings of a county part with their context radius, by `id` ([Coding - GIS Administrative Data.md](../../DiGi.Maintenance/documentation/AI%20Guidelines/Coding%20-%20GIS%20Administrative%20Data.md)), and writes one artifact per tile |
+| `server.gis.epw` | source | The EPW file for a location, as an artifact (one per location, shared by every tile) |
+| `server.gis.storesolarradiation` | sink | Validates each result (types, building references that belong to the tile, value ranges, solver version) and upserts through the existing permission (`AllowUpdateSolarRadiationData`) |
+| `server.result` | sink | Marks outputs as the workflow result (no write to shared data) |
+
+- A sink is the only way a workflow writes shared data, and it validates every element. Nodes never hold a write
+  capability on shared tables, which settles T8 for workflows and narrows Q6 to the escape hatch (§3.3).
+- A source reads only what the submitting account could read through the corresponding GIS route, with the same
+  permission checks, and its parameters are bounded (for example at most 50 county parts per workflow, as in
+  [11 §2](11%20-%20Pilot%20-%20Solar%20Radiation.md#2-package-design)).
+- Server steps run on a bounded background queue in the extension: one running step per account, at most 20 waiting per
+  account (more is refused with 429), their own timeouts. When the database server becomes a node (Q11, phase 6) they can
+  move there unchanged.
+
+## 8. Example: EnergyPlus variants
+The `simulate` step, sketched (the real signatures of `ToEnergyPlus_String` take more inputs: climate, typology, the
+heat demand result and neighbours):
+
+```csharp
+namespace DiGi.Node.Packages.EnergyPlus.Classes
+{
+    public sealed class SimulateStep : INodeStep
+    {
+        public async Task<NodeStepResult> ExecuteAsync(INodeStepContext context)
+        {
+            BuildingModel? buildingModel = await context.Inputs["model"].SingleAsync<BuildingModel>(context.CancellationToken);
+            string? path_EPW = await context.Inputs["weather"].SingleFileAsync(context.CancellationToken);
+            if (buildingModel is null || path_EPW is null)
+            {
+                return NodeStepResult.Failed("Missing input");
+            }
+
+            string directory = Path.Combine(context.ScratchDirectory, "run");
+            string path_Executable = Path.Combine(context.ToolDirectory("energyplus"), "energyplus.exe");
+
+            string? idf = DiGi.EnergyPlus.Convert.ToEnergyPlus_String(buildingModel, /* EPW, climate, typology, … */);
+            List<string> forbiddenObjectTypes = Query.ForbiddenObjectTypes(idf);   // IDF object allowlist, T30
+            if (forbiddenObjectTypes.Count != 0)
+            {
+                return NodeStepResult.Failed("Forbidden IDF objects: " + string.Join(", ", forbiddenObjectTypes));
+            }
+
+            await DiGi.EnergyPlus.Modify.RunAsync(idf, path_EPW, path_Executable, directory, context.CancellationToken);
+            EnergyPlusResult? energyPlusResult = DiGi.EnergyPlus.Convert.ToDiGi_EnergyPlusResult(directory);
+
+            await context.AddOutputAsync("result", energyPlusResult, context.CancellationToken);
+            return NodeStepResult.Succeeded();
+        }
+    }
+}
+```
+- The step returns an `EnergyPlusResult`, not the output folder: hourly CSVs and `eplusout.sql` stay in the scratch
+  folder, which is deleted with the job (§11, limitation 4).
+- The `variants` step (DiGi.Analytical, `netstandard2.0`) and the `compare` step (a reduce over `EnergyPlusResult`s)
+  are ordinary steps with no tool.
+
+## 9. Example: the solar pilot as a workflow
+```
+server.gis.buildingtiles (county part → tile artifacts: receivers + context models)
+server.gis.epw           (location → EPW artifact)
+  → map "digi.solar.buildingradiation" over tiles, batchSize 1  (node, no network, no tool)
+  → server.gis.storesolarradiation                               (validate, upsert)
+```
+- The node package wraps the solar compute (buildings, context and EPW in, radiation results out), separated from the
+  HTTP calls of `WebAPIBuildingSolarRadiationSolveTask` (refactor R2 in [11 §3](11%20-%20Pilot%20-%20Solar%20Radiation.md#3-prerequisite-refactors-outside-diginode)).
+- The data volumes of [11 §4](11%20-%20Pilot%20-%20Solar%20Radiation.md#4-data-volumes) are unchanged: a tile still
+  carries its context (≈ 3.2× the receivers). They now flow as gzip artifacts, so response compression (Q8) matters
+  less for the pilot, though it still matters for every other client.
+- "Split by county part" (P4) is the map itself.
+
+## 10. Database
+New tables in schema `node` ([05](05%20-%20Database.md)); every enum starts with `Undefined = 0` (D16).
+
+| Table | Key columns |
+|---|---|
+| `node.artifact` | `sha256` (PK), `kind` (`Object`/`File`), `type_names text[]`, `element_count`, `media_type`, `size_bytes`, `created_at` (the blob; no owner) |
+| `node.artifact_ref` | `owner_email` (FK → users, `ON DELETE CASCADE`) + `sha256` (PK together), `workflow_id NULL`, `role` (`Input`/`Intermediate`/`Output`), `expires_at`, `pinned` |
+| `node.workflow` | `id`, `owner_email`, `definition_hash`, `definition jsonb`, `status` (`NodeWorkflowStatus`), `created_by` (as `node.job`), `created_at`, `finished_at` |
+| `node.workflow_step` | `workflow_id`, `step_id`, `package_hash`, `status`, `memo_key`, `failed_count`, `total_count` |
+| `node.job` (changed) | adds `workflow_id NULL`, `step_id NULL`, `memo_key NULL`, `input_artifacts text[]`, `output_artifacts text[]` |
+
+A reference's `expires_at` is set when its workflow reaches a terminal state; the retention sweep in `NodeSweepService`
+(D26) deletes expired references and then blobs with no reference left.
+
+## 11. Limitations
+1. **Code in tool input.** A native tool may run code from its input (EnergyPlus `PythonPlugin:*`). The step must check
+   its tool's input (T30); the sandbox contains a failure, but code from data is still a defect.
+2. **Redistributable tools only** (§6). A tool installed by the user is out of scope.
+3. **LPAC does not run EnergyPlus yet** (§12). The plain AppContainer is the baseline.
+4. **All data passes through the server:** storage, retention and quotas are needed, and steps must reduce on the node.
+5. **Artifacts are a cross-version contract** (§4.5), and their types an allowlist (§4.4).
+6. **Purity is declared, not enforced.** Memoisation trusts `deterministic: true`; a wrong declaration reuses a stale
+   result for the same account only.
+7. **Static graphs only.** An iterative search (an optimiser, a convergence loop) needs a dynamic map (a step's output
+   list drives the next map) or a controller server step: stage 2 at the earliest.
+8. **Per-job overhead** (claim, downloads, worker start, upload) is seconds. Map items must be batched for short work.
+9. **New data sources need a server release** (server steps are not packages).
+10. **More to build than the stage-0 pilot design:** the artifact store, the scheduler and the workflow views. The
+    phasing in §13 keeps the pilot's scope to system workflows.
+
+## 12. Sandbox test (2026-12-17)
+A throwaway harness launched processes the way the worker will: a fresh AppContainer profile per run with **no
+capabilities**, read and execute on the tool folder, modify on the job folder only, a Job Object with kill-on-close,
+a 4 GB memory cap and at most 8 processes, `TEMP` inside the job folder. EnergyPlus 26.2 as a tool folder (106 MB).
+The harness was not committed.
+
+| Run | Normal | AppContainer | LPAC |
+|---|---|---|---|
+| `1ZoneUncontrolled.idf`, Chicago TMY3 | 7.46 s, 234 MiB, 6 processes | **7.30 s, 234 MiB, 6 processes; outputs byte-identical** | fails at start-up, `0xC0000022` |
+| `RefBldgMediumOfficeNew2004_Chicago.idf` (sizing periods only) | 1.20 s | **1.12 s; outputs byte-identical** | not run |
+| `energyplus --version` | | works | fails, `0xC0000022` |
+| `PostProcess\ReadVarsESO.exe` | | works | works |
+
+A .NET 10 process launched the same way:
+
+| Probe | Normal | AppContainer | LPAC |
+|---|---|---|---|
+| Start and run managed code | yes | yes | yes |
+| Read a file in the user's repository | allowed | **denied** | **denied** |
+| Write outside the job folder | allowed | **denied** | **denied** |
+| TCP to `api.digiproject.uk:443` | allowed | **denied** (no name resolution) | **denied** |
+
+Conclusions: an AppContainer with no capabilities runs EnergyPlus with the same results and no measurable cost, and
+blocks files and network. Under LPAC one load-time dependency of `energyplus.exe` is denied; which one is a phase-1
+spike item (Process Monitor), and LPAC becomes a per-tool option rather than the default (Q12).
+
+## 13. Phasing
+| Phase | Scope |
+|---|---|
+| 1 — foundations | Artifacts (store, routes, cache, type allowlist), `INodeStep` in the worker, the workflow engine with `map` and reduce, memoisation, server steps for upload and the pilot, system workflows only ([12](12%20-%20Roadmap.md) issues 1.14, 1.15) |
+| 2 — pilot | The solar workflow (§9) |
+| 3 — stage 1 complete | Tool packages and the EnergyPlus workflow (§8); workflow views on the Nodes tab; further system workflows |
+| 4 — stage 2 | User-composed workflows from the page; user steps (server-compiled, D3); dynamic map if a workflow needs it |
+| 5 — stage 3 | The Assistant composes workflows from allowlisted steps: the "call plans" of [13 §3](13%20-%20Decisions%20and%20Open%20Questions.md#3-suggestions-beyond-the-brief) item 4 |
+
+## 14. Facts and gate checks
+- **Artifacts:** an upload whose hash, size or declared output name does not match is refused; an element type outside
+  the producer's outputs, or a nested `_type` outside its closure, is refused; a gzip bomb is refused by the
+  decompressed-size cap; a load in the worker refuses a type outside the consumer's inputs (T9); a workflow binding
+  another account's hash gets 404, and uploading bytes another account holds reveals nothing.
+- **Quota and retention:** a workflow whose reservation does not fit is refused; a cancelled workflow's intermediates
+  expire after 7 days; a memo hit renews its outputs in the same transaction.
+- **Workflow validation:** a cycle, an unknown package, a binding whose types do not match, or a map over a non-collection
+  is refused at submission with the step id.
+- **Memoisation:** the same inputs and package reuse the outputs for the same account and never for another account; a
+  `deterministic: false` step always runs.
+- **Scheduling:** a reduce becomes ready only when every mapped job is terminal and receives the expected and actual
+  counts; an empty map fails unless `allowEmpty`; a workflow past its deadline cancels its jobs; a cancelled workflow
+  creates no new jobs; an interrupted mapped job resumes or reruns by [16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again).
+- **Job token:** downloads only the job's inputs, uploads only its outputs, and is refused after the claim ends.
+- **Tools (phase 3 gate):** the EnergyPlus step runs in the AppContainer on a clean Windows 11 and Windows 10 machine and
+  matches a normal run byte for byte; the tools folder is not writable from a job; an IDF with a `PythonPlugin:*` object
+  is refused before `energyplus.exe` starts.
+
+## Sources
+- DiGi.Analytical, DiGi.EnergyPlus, DiGi.Core and DiGi.GIS.WebAPI source surveys (2026-12-17, read-only sub-agents),
+  cited by file in §1.
+- Sandbox measurements: §12, on the owner's workstation (Windows 11 Pro 26300, EnergyPlus 26.2.0-4bd7a1f26f, .NET 10).
+- EnergyPlus licence: `LICENSE.txt` in the EnergyPlus 26.2 installation folder (redistribution conditions and clause 4,
+  the use of the name).
