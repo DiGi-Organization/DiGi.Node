@@ -59,7 +59,8 @@ sequenceDiagram
    format rules as `digi_pat_` (`Coding - WebAPI Access Tokens.md` §2). The prefix lets secret scanners and logs
    recognise it.
 6. **Lifetime:** the credential does not expire on a clock, because nodes are unattended. It dies when the node is
-   deleted, when the user is deleted (cascade), or when it is rotated. The tray rotates it every 30 days, in **two
+   deleted, when the owner's account is deleted (the reconciliation sweep, [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)), or when it is
+   rotated. The tray rotates it every 30 days, in **two
    phases**: `POST node/credential/rotate` returns a new secret, the tray stores it atomically, and
    `POST node/credential/rotate/confirm` (sent with the new secret) ends the old one. Unconfirmed, the old secret stays
    valid for 7 days, so a power cut between the two steps never locks the node out

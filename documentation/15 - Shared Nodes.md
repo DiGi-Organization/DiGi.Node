@@ -23,8 +23,8 @@ Case A is the request. Case B already works, apart from CPU contention.
   carries the grants over to the new node.
 - The owner is stored as a row in `node.node_access` with role `Owner`, written at pairing. The claim then treats every
   account the same way: a job is claimable when its owner has an active access row for the node ([05 §2](05%20-%20Database.md#2-tables)).
-- The node row keeps `email` (the owner) for the `ON DELETE CASCADE` foreign key: deleting the owner's account removes
-  the node and every grant on it.
+- The node row keeps the owner (`user_id`): when the owner's account is deleted, the reconciliation sweep removes the
+  node and every grant on it after 7 days' grace ([05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)).
 
 ## 3. Granting access
 ```mermaid
@@ -157,7 +157,7 @@ signed package in the sandbox, and a member's user package needs the owner's app
 |---|---|
 | Owner removes a member, or the member leaves | `revoked_at` set on the grant. The member's queued jobs that target this node (`Node`) end `Canceled` with reason `AccessRevoked`; jobs with `AnyAccessibleNode` stay queued for other nodes. A running job of the member becomes `CancelRequested` and its job token stops working at once |
 | Owner deletes the node | Every grant ends with the node ([04 §2.3](04%20-%20Node%20Protocol.md#23-deleting-a-machine)) |
-| A member's account is deleted | Its grants and jobs cascade |
+| A member's account is deleted | The reconciliation sweep revokes its grants and cancels its jobs after 7 days' grace ([05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)); until then a claim skips its jobs |
 | The owner turns `AcceptSharedJobs` off in the tray | No new member jobs are claimed. A running member job finishes, unless the person at the machine cancels it |
 
 ## 10. Case B: several Windows accounts on one PC

@@ -321,7 +321,7 @@ New tables in schema `node` ([05](05%20-%20Database.md)); every enum starts with
 | Table | Key columns |
 |---|---|
 | `node.artifact` | `sha256` (PK), `kind` (`Object`/`File`), `type_names text[]`, `element_count`, `media_type`, `size_bytes`, `created_at` (the blob; no owner) |
-| `node.artifact_ref` | `owner_email` (FK → users, `ON DELETE CASCADE`) + `sha256` (PK together), `workflow_id NULL`, `role` (`Input`/`Intermediate`/`Output`), `expires_at`, `pinned` |
+| `node.artifact_ref` | `owner_user_id` (no FK; the reconciliation sweep expires a deleted account's references, [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)) + `sha256` (PK together), `workflow_id NULL`, `role` (`Input`/`Intermediate`/`Output`), `expires_at`, `pinned` |
 | `node.workflow` | `id`, `owner_email`, `definition_hash`, `definition jsonb`, `status` (`NodeWorkflowStatus`), `created_by` (as `node.job`), `created_at`, `finished_at` |
 | `node.workflow_step` | `workflow_id`, `step_id`, `package_hash`, `status`, `memo_key`, `failed_count`, `total_count` |
 | `node.job` (changed) | adds `workflow_id NULL`, `step_id NULL`, `memo_key NULL`, `input_artifacts text[]`, `output_artifacts text[]` |

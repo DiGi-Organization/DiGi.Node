@@ -4,22 +4,58 @@ Owner: `DiGi.Node.PostgreSQL`. Idempotent DDL in `Create/TableAsync_*.cs`, run l
 DiGi.User.PostgreSQL does. Reads go in `Query/`, writes in `Modify/` (`Coding - PostgreSQL.md` §1).
 
 ## 1. Where the tables live
-**Recommendation: schema `node` inside the existing `user_main` database.** Every node row belongs to a user, and
-`user_access_tokens` already shows the pattern of a foreign key `email → users(email) ON DELETE CASCADE`. A separate
-database could not hold that foreign key, because PostgreSQL has no cross-database foreign keys
-(`Coding - PostgreSQL.md` §6: every table in a statement on the same database). Deleting a user then removes their
-nodes, jobs and scripts with no cleanup task.
+**Decision (Q9, D10, 2026-12-17): a separate database `node_main`, schema `node`, owned by its own role
+`digi_node`.** The role has no rights in the user database at all, so node code cannot reach password hashes or access
+tokens; node load (heartbeats, claims, events) cannot slow down sign-in; and `node_main` can move to another PostgreSQL
+server without a rewrite.
 
-The connection file is `user files/Node_PostgreSQL_Main.conf`, pointing at the same database. It is deployed with the
-`DiGi.WebAPI.WindowsService` extensions and never with the tray (Q9 in [13](13%20-%20Decisions%20and%20Open%20Questions.md)).
-Facts use `Node_PostgreSQL_Test.conf` against a test database (`Coding - PostgreSQL.md` §6).
+The connection file is `user files/Node_PostgreSQL_Main.conf`, pointing at `node_main` as `digi_node`. It is deployed
+with the `DiGi.WebAPI.WindowsService` extensions and never with the tray. Facts use `Node_PostgreSQL_Test.conf` against
+a test `node_main`, beside a test user database created with `DiGi.User.PostgreSQL`'s own `Create.TableAsync`, never
+copied from production (`Coding - PostgreSQL.md` §6). `node.node` uses `fillfactor = 70`, so heartbeat updates stay
+in place.
+
+**The price: PostgreSQL has no foreign keys across databases**, so nothing removes an account's node data when the
+account is deleted, and no transaction spans both databases. Five rules replace the cascade:
+
+### 1.1 The account key and the user directory
+- **Every account column is `user_id integer`**: `users.id`, a `SERIAL` that is never reused. An `email` column beside
+  it is a copy for display and mail, refreshed by the reconciliation sweep, never a key. The tables in §2 name the
+  account columns `email`, `owner_email`, `recipient_email` for readability; each is stored as the `user_id` pair
+  (`user_id`, `owner_user_id`, `recipient_user_id`) plus the e-mail copy, and every filter, join and unique key in the
+  SQL below uses the id.
+- **`IUserDirectory`** (in `DiGi.Node`, implemented by the User extension) is DiGi.Node's only way to read accounts:
+  `TryGetUserAsync(email)`, `TryGetUserAsync(userId)`, `ExistingUserIdsAsync(userIds)`. DiGi.Node never holds the
+  User connection file. Both extensions run in one WindowsService process, so the boundary is the code structure and
+  the two database roles, not a process boundary.
+- **Operations that touch both databases tolerate a missing account.** Inviting a member checks the account exists,
+  then writes the grant; if the account vanishes in between, the grant is an orphan the sweep removes. No
+  cross-database transaction is attempted.
+
+### 1.2 Deleted accounts: the reconciliation sweep
+- **Daily, in `NodeSweepService`:** collect every distinct `user_id` in `node.*`, ask `IUserDirectory.ExistingUserIdsAsync`
+  in batches of 1,000, and mark each missing id with `orphaned_at` (table `node.orphaned_account`).
+- **After 7 days of grace** (an account restored within a week keeps its machines), the sweep deletes that id's data
+  in one `node_main` transaction: revoke its node credentials, end its queued and running jobs `Canceled` with reason
+  `AccountDeleted`, revoke its grants (as owner and as member), expire its artifact references, delete its
+  notification preferences. Events addressed to it are deleted; events it caused for others stay, without the e-mail.
+- **A missing id that reappears** (a restore of the user database) is unmarked.
+- **Claim-time and rotation check:** a claim and a credential rotation check the job's creator and the node's owner
+  through `IUserDirectory`, cached for 5 minutes. A deleted owner's node is refused (`401`, `NodeOwnerDeleted`), and
+  a deleted creator's job is skipped. The worst case is about 5 minutes of a deleted account's queued jobs still
+  being claimed.
+
+### 1.3 Backup and restore
+Both databases are backed up on the same schedule. After restoring either one, run the reconciliation sweep (with
+the grace period) before the API accepts traffic again: a restore can leave node data for accounts the user database
+no longer has, or accounts that seem to have no machines.
 
 ## 2. Tables
 ### `node.node`
 | Column | Type | Notes |
 |---|---|---|
 | `id` | `uuid` PK | Generated at pairing |
-| `email` | `text NOT NULL` | FK `users(email) ON DELETE CASCADE`; index |
+| `email` | `text NOT NULL` | The owner, stored as `user_id` + e-mail copy (§1.1); no FK, removed by the reconciliation sweep (§1.2); index |
 | `credential_hash` | `text NOT NULL UNIQUE` | SHA-256 hex of `digi_node_…` |
 | `previous_credential_hash` | `text NULL` | Valid until `previous_valid_until` (rotation overlap) |
 | `previous_valid_until` | `timestamptz NULL` | |
@@ -46,7 +82,7 @@ One row per account that may run jobs on a node, the owner included ([15 §2](15
 |---|---|---|
 | `id` | `uuid` PK | |
 | `node_id` | `uuid NOT NULL` | FK `node.node(id) ON DELETE CASCADE` |
-| `email` | `text NOT NULL` | The account. FK `users(email) ON DELETE CASCADE`. `UNIQUE (node_id, email)` |
+| `email` | `text NOT NULL` | The account, stored as `user_id` + e-mail copy (§1.1). `UNIQUE (node_id, user_id)` |
 | `role` | `smallint NOT NULL` | `NodeAccessRole`: `Undefined = 0`, `Owner = 1`, `Member = 2`. Exactly one `Owner` row per node (partial unique index `WHERE role = 1`) |
 | `allow_user_packages` | `boolean NOT NULL DEFAULT false` | Set by the owner ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)) |
 | `allow_write` | `boolean NOT NULL DEFAULT false` | Set by the member at acceptance. `true` for the owner row |
@@ -69,7 +105,7 @@ once ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credential
 | `id` | `uuid` PK | |
 | `sha256` | `text NOT NULL UNIQUE` | Hash of the ZIP; the content address |
 | `name`, `version` | `text NOT NULL` | `UNIQUE (name, version, owner_email) NULLS NOT DISTINCT` (`Coding - PostgreSQL.md` §2) |
-| `owner_email` | `text NULL` | `NULL` for a system package |
+| `owner_email` | `text NULL` | `NULL` for a system package; stored as `owner_user_id` + e-mail copy (§1.1) |
 | `trust` | `smallint NOT NULL` | `PackageTrust`: `Undefined = 0`, `System = 1`, `User = 2` |
 | `manifest` | `jsonb NOT NULL` | Entry point, capabilities, parameter schema, `runtimeApi`, `execution`, dependency hashes |
 | `runtime_api` | `int NOT NULL` | Copied from the manifest, so the claim filters on a column, not on a `jsonb` cast |
@@ -88,7 +124,7 @@ once ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credential
 | Column | Type | Notes |
 |---|---|---|
 | `id` | `uuid` PK | |
-| `email` | `text NOT NULL` | Owner. FK cascade. **Every user-facing query filters on it** |
+| `email` | `text NOT NULL` | Owner, stored as `user_id` + e-mail copy (§1.1). **Every user-facing query filters on the id** |
 | `package_id` | `uuid NOT NULL` | FK `node.package` |
 | `target` | `smallint NOT NULL` | `NodeJobTarget`: `Node = 1`, `OwnNodes = 2`, `AnyAccessibleNode = 3` ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)) |
 | `node_id` | `uuid NULL` | The named node when `target = Node`, otherwise `NULL` |
@@ -125,15 +161,15 @@ details, and lets a late `complete` from an earlier claim of the same job be rec
 ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)).
 
 ### `node.event`
-The activity record of [17 §7.1](17%20-%20User%20Information%20and%20Notifications.md#71-the-event-record): `id uuid` PK, `recipient_email` (FK `users(email) ON DELETE
-CASCADE`), `type smallint` (`NodeEventType`), `severity smallint`, `actor smallint`, `node_id`, `job_id`, `access_id`
+The activity record of [17 §7.1](17%20-%20User%20Information%20and%20Notifications.md#71-the-event-record): `id uuid` PK, `recipient_email` (stored as
+`recipient_user_id` + e-mail copy, §1.1), `type smallint` (`NodeEventType`), `severity smallint`, `actor smallint`, `node_id`, `job_id`, `access_id`
 (`uuid NULL`, no FK, so an event outlives what it describes), `data jsonb` (message parameters only, ≤ 4 KiB),
 `created_at`, `read_at`, `resolved_at`, `emailed_at`. Written by the same transaction as the change it records. Indexes:
 `(recipient_email, created_at DESC)`; `(recipient_email) WHERE read_at IS NULL AND severity >= 3` for the bell;
 `(created_at) WHERE emailed_at IS NULL AND severity >= 2` for the mail sender.
 
 ### `node.notification_preference`
-`email` PK (FK cascade), `preferences jsonb` (per category and channel, [17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)), `updated_at`. No row
+`user_id` PK (§1.1), `preferences jsonb` (per category and channel, [17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)), `updated_at`. No row
 = the defaults.
 
 ### Workflow and artifact tables
@@ -292,6 +328,7 @@ lose precision.
 | Finished jobs and their logs | 90 days (the result is the deliverable; the log is diagnostics). The creator is told 7 days before ([17 §3.3](17%20-%20User%20Information%20and%20Notifications.md#33-jobs)) |
 | Events | 90 days; unresolved decisions are kept until resolved |
 | Revoked nodes | 30 days after `revoked_at`, then deleted (job rows keep `claimed_node_id`, without a FK) |
+| Data of a deleted account | 7 days after the reconciliation sweep first misses the account, then deleted (§1.2) |
 | User packages | While referenced by a job inside retention, or while not disabled |
 | System packages | For good. A disabled package stays, for audit |
 | Pairings | Deleted at the node's first heartbeat, 2 minutes after the token was issued, or on expiry |
