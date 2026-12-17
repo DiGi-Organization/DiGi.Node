@@ -1,0 +1,232 @@
+# 17 — User Information and Notifications
+
+How the user learns about everything DiGi.Node does for them, on their machines and with their data. It covers what
+happened, who or what did it, what they can do about it, and what information is collected and who can see it. It
+pulls together what the other documents say in passing, and replaces their individual notification lists with one
+event model.
+
+## 1. Principles
+1. **Nothing happens silently.** Every action that changes state, starts work, uses a machine, shares data, grants
+   access or needs a decision produces an **event**. The event is written in the same database transaction as the
+   change, so the record and the change cannot drift apart.
+2. **Every message answers four questions:**
+   - **What** happened ("Solar radiation was interrupted").
+   - **Who or what** did it: you, the AI Assistant, a token, the machine's owner, a member, the machine, or DiGi itself.
+   - **Where** it happened (machine, job, script).
+   - **What you can do now**, as buttons: Cancel, Run again, Approve on the machine, Remove, "This wasn't me".
+3. **The user is told before, not only after.** Every point where their consent is needed shows what will happen and
+   what it allows before they confirm (§5).
+4. **Security events cannot be muted.** They always reach the web feed, plus e-mail when available (Q10). Other
+   categories can be tuned per channel (§6).
+5. **Nobody learns more than they could see on the page.** A notification carries no secret, no job input or result,
+   and for shared machines only the fields of [15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what). E-mails carry a
+   summary and a link, never data.
+6. **Informed, not flooded.** Repeated and flapping events are combined (§7.2). Progress is shown on the page, never
+   sent as a notification.
+
+## 2. Channels
+| Channel | What it shows | When the user sees it |
+|---|---|---|
+| **Activity feed** (Settings → Nodes, [10 §2.5](10%20-%20Web%20UI.md#25-activity-and-notifications)) | Every event for the user, newest first, filterable by machine, job and category. The full record, kept 90 days | Whenever they open the page |
+| **Bell** in the site header, and the count on the **Nodes** tab | Unread events of severity Warning and above, plus decisions waiting for the user | On any page of the site, while signed in |
+| **Inline banners** on the Nodes tab | Open decisions: an invitation to answer, an approval waiting at a machine, an update that is required, a sandbox failure | On the Nodes tab, until resolved |
+| **Tray** (toasts, the window's banner and its **Activity** list, [08 §2](08%20-%20Tray%20Application.md#2-tray-icon-and-menu)) | Events about *this* machine: jobs starting and ending on it (a member's included), approvals needed at it, updates, sandbox, removal, lost connection | At the machine, also when the browser is closed |
+| **E-mail** (Q10) | Security events (always), plus the user's chosen categories, for example "long job finished" | Away from the site |
+| **AI Assistant chat** | For jobs it started: the confirmation card, then the outcome when the user next asks, through `get_node_job` and `list_node_events` ([10 §4.1](10%20-%20Web%20UI.md#41-the-ai-assistant-stage-1-tools-and-stage-3-scripts)) | In the conversation |
+
+## 3. Event catalogue
+Severity: **Info** goes to the feed only. **Notice** also goes to the tray and to e-mail when chosen. **Warning**
+raises the bell and the tray. **Security** raises the bell and the tray, always sends e-mail, and cannot be muted.
+**Decision** means the user must act; it shows a banner until resolved.
+
+"Who is told": **C** the job's creator, **O** the machine's owner, **M** the member concerned, **I** an invitee.
+
+### 3.1 Machines
+| Event | Who is told | Severity | Actions offered |
+|---|---|---|---|
+| A machine was paired to your account (name, OS, country) | O | **Security** | Open machine · **This wasn't me** (removes it at once, [07](07%20-%20Security.md) T3) |
+| Your account was used to approve a pairing from a new country | O | **Security** | This wasn't me |
+| A machine was renamed in its tray | O; members see the new name | Info | — |
+| A machine went offline while holding a job | O, C | Warning | Open job |
+| A machine has been offline for 24 h, or came back after more than 24 h | O | Notice | Remove machine |
+| A machine has been unused for 83 days and will be **disconnected in 7 days** (90-day rule, [04 §2.1](04%20-%20Node%20Protocol.md#21-rules)) | O | Warning | Keep it: start the tray · Remove now |
+| A machine was disconnected after 90 days unused | O | Notice | Connect again |
+| An update is available / **required** (the machine takes no jobs) | O; tray at the machine | Notice / **Decision** | Update on the machine |
+| A machine was updated to a new version | O | Info | — |
+| The **sandbox check failed** on a machine (it takes no jobs) | O; tray | **Decision** | Show diagnostics · Report problem |
+| The machine's specification changed: memory, processor, GPU or disk crossed a requirement boundary of a script the user ran recently | O | Notice | Open machine |
+| A machine was removed (by you, by "This wasn't me", or because your account was deleted) | O; members lose access | Notice / Security | — |
+| The trusted key list could not be refreshed; user scripts will stop on this machine in N days ([07 §5](07%20-%20Security.md#5-signing-and-key-management)) | O | Warning | Show diagnostics |
+
+### 3.2 Sharing ([15](15%20-%20Shared%20Nodes.md))
+| Event | Who is told | Severity | Actions offered |
+|---|---|---|---|
+| You invited someone to a machine | O | Info | Withdraw |
+| You were invited to a machine | I | **Decision** | Accept (with the disclosure of [15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) · Decline |
+| An invitation was accepted, declined or expired | O | Notice | Remove member |
+| Shared jobs were allowed or disallowed at the machine (`AcceptSharedJobs`) | O, every member | Notice | — |
+| A member's job started or ended on your machine | O (tray at the machine; web feed) | Info | Cancel it |
+| A member's own script **waits for approval** at your machine | O; tray at the machine | **Decision** | Approve or refuse in the tray |
+| You were removed from a machine, or a member left | M / O | Notice | — |
+| Your job on a shared machine was cancelled by its owner | C | Warning | Run again elsewhere |
+| A member's grant options changed (writes, user scripts, longest job) | M | Notice | Leave |
+
+### 3.3 Jobs
+| Event | Who is told | Severity | Actions offered |
+|---|---|---|---|
+| A job was created, by you, by the **AI Assistant** after your confirmation, or by a **token** (its name) | C | Info; **Notice** when created by a token | Open job · Cancel |
+| A job **cannot start**: no machine that fits is available, or every one is paused, offline or below the minimum (checked 2 minutes after queueing, then hourly) | C | Warning | Choose another machine · Cancel |
+| A job waits for **approval at the machine** (first run of a user script) | C; O at the tray | **Decision** | — on the web ("Approve it on Studio workstation"); Approve in the tray |
+| A job started on a machine | C | Info | — |
+| A job was **interrupted** (the machine went offline, slept or shut down) and waits for it | C | Warning | Cancel · Open job |
+| A job **resumed** on the same machine, or **moved** to another machine from its checkpoint | C | Notice | Open job |
+| A job **finished**, with the summary from its result (for example "12,000 buildings, 3 failed") and what it wrote (§4.2) | C | Notice | Result · Log |
+| A job **failed**, with the reason in plain words and what to try | C | Warning | Log · Run again |
+| A job was **cancelled**: by you, by the machine's owner, because access was revoked, or because the machine was removed | C | Notice; Warning if not by you | Run again |
+| A job **expired** (its machine did not come back in time) | C | Warning | Run again (from its last checkpoint) |
+| A result arrived after the job had ended and was not used | C | Notice | Log |
+| A job's results and log will be deleted in 7 days (90-day retention, [05 §5](05%20-%20Database.md#5-retention)) | C | Info | Download result |
+
+### 3.4 Account, tokens and the Assistant
+| Event | Who is told | Severity | Actions offered |
+|---|---|---|---|
+| A personal access token with a `node.*` scope was created | owner of the token | **Security** | Revoke |
+| A token was first used from a new country | owner of the token | **Security** | Revoke |
+| A token is about to expire (7 days) | owner of the token | Notice | Create a new one |
+| A job limit was reached (queued, per hour, members per node) | C / O | Warning | — |
+| A pairing code was locked after repeated failures ([07](07%20-%20Security.md) T4) | the account | **Security** | This wasn't me |
+
+The catalogue is the contract: a new action in DiGi.Node adds its event row here in the same change.
+
+## 4. What the user can always look up
+### 4.1 "What DiGi Node collects" panel
+A panel in Settings → Nodes, plus "About this machine's data" in the tray. It renders the same table everywhere:
+
+| Information | Collected from | Who can see it | Kept |
+|---|---|---|---|
+| Machine name and display name | The tray | You; members see the display name | While paired, then 30 days |
+| Specification (processor, memory, graphics, free disk, battery, speed) | The tray, [04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification) | You; members, without OS and country | While paired |
+| Country of the machine's IP address (never the address itself) | The server | You only | While paired |
+| Job inputs, results and logs | Your jobs | You. On a shared machine its owner *could* read them at the machine ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) | 90 days |
+| What each job read and wrote through DiGi (§4.2) | The tray's broker | You | With the job |
+| The activity feed | The server | You | 90 days |
+| Never collected | — | Serial numbers, MAC addresses, disk ids, user names, installed software, files outside the job folder | — |
+
+### 4.2 "What this job did" (job details)
+Every job's details show, beyond status and result:
+- **Who started it** (you, the Assistant with the time you confirmed, or a token by name) and **why this machine**
+  (picked by you, picked by the Assistant with its stated reason, or picked by the server for "Any of my machines").
+- **Where it ran:** the claim history, with each machine, start, interruption, resume and end
+  ([05 `node.job_claim`](05%20-%20Database.md#nodejob_claim)).
+- **What it was allowed to do:** its capabilities in plain words ("Read GIS data as you"; "Write solar radiation
+  results as you").
+- **What it actually did:** the broker's summary of the job's requests: reads (requests and MB per route group) and
+  **writes, per route, with counts and refusals** ("set solar radiations: 120 requests, 11,997 buildings; 0 refused").
+  The broker already logs every write ([07](07%20-%20Security.md) T15); the summary is posted with `complete`, `fail`
+  or `canceled` and stored on the job.
+- The package name, version and hash, and whether it is a system script, your script, or a script the Assistant wrote.
+
+### 4.3 What you can do in each state
+Each machine and job shows its available actions next to its status, and greyed-out actions explain why they are
+unavailable ("Run is unavailable: this machine is below the script's minimum memory"). The page never offers an
+action that the server would refuse without saying why.
+
+## 5. Informed-consent points
+Each of these shows, before the user confirms, what will happen and what it allows. Each is recorded as an event.
+
+| Point | Where | What the user is told before confirming |
+|---|---|---|
+| Pairing approval | Web | The machine's name, OS and country; "Is this your machine?" ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules)) |
+| Running a script | Web, chat card | Script, input, machine with its fit, capabilities in plain words, **shared machine** owner, the expected writes ("writes solar radiation results for county 1201 as you") |
+| First run of a user script | Tray | Script, author (you, a member, the Assistant), capabilities ([07](07%20-%20Security.md) T2) |
+| Sharing a machine | Web (owner) | What members can and cannot do, and that shared jobs need the switch at the machine ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)) |
+| Accepting an invitation | Web (member) | The trust disclosure and the write option ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) |
+| Allowing shared jobs | Tray | Who the members are and what their jobs can do on this computer ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)) |
+| Creating a `node.*` token | Web, AI Integration | What a model with this token can read, or run ([10 §4.2](10%20-%20Web%20UI.md#42-external-ai-models-with-a-personal-access-token)) |
+| Exiting the tray during a job | Tray | Hand back or cancel, and what each means ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
+| Updating during a job | Tray | Wait for the job, or hand it back and resume after the restart |
+| Removing a machine | Web | Its running and queued jobs, members losing access, the need to pair again |
+
+## 6. Preferences
+`Settings → Nodes → Notifications` (per account), stored on the server:
+
+| Category | Feed | Bell | Tray | E-mail (default) |
+|---|---|---|---|---|
+| Security | always | always | always | **always** |
+| Decisions | always | always | always | on |
+| Job finished / failed / expired | always | on | on | **only for jobs longer than 30 min** |
+| Job interrupted / resumed / moved | always | on | on | off |
+| Machine offline, updates | always | on | on | off |
+| Sharing | always | on | on | on |
+| Info | always | — | off | — |
+
+- The **feed always keeps everything**: preferences choose where an event *also* goes, never whether it is recorded.
+- The tray has its own local toggle for toasts ("Quiet while I work"); its window's Activity list is not affected.
+
+## 7. Implementation
+### 7.1 The event record
+Table `node.event` ([05 §2](05%20-%20Database.md#2-tables)): `id`, `recipient_email`, `type` (`NodeEventType`, starting
+with `Undefined = 0`; values are added, never renumbered), `severity` (`NodeEventSeverity`: `Undefined = 0`, `Info = 1`,
+`Notice = 2`, `Warning = 3`, `Decision = 4`, `Security = 5`), `actor` (`NodeEventActor`: `Undefined = 0`, `User = 1`,
+`Assistant = 2`, `AccessToken = 3`, `NodeOwner = 4`, `Member = 5`, `Node = 6`, `System = 7`), `node_id`, `job_id`,
+`access_id`, `data jsonb` (the message parameters: names, counts, reasons; never a secret, an input or a result),
+`created_at`, `read_at`, `resolved_at` (for decisions), `emailed_at`.
+
+- **One row per recipient**, so a shared machine's event for its owner and for a member can carry different fields
+  (masked e-mails for members, [15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)).
+- **Written in the same transaction as the change** by the `Modify` method that makes it (claim, sweep, transition,
+  grant). A change without its event is a defect, and a fact per transition checks it.
+- The text is rendered from `type` + `data` by `Query.NodeEventText` (English, `InvariantCulture` numbers), in one
+  place for the feed, the tray, e-mail and the Assistant. Data fields are rendered with `textContent`
+  ([10 §5](10%20-%20Web%20UI.md#5-rendering-and-security-rules-for-the-pages)).
+
+### 7.2 Timely events need a timer
+The status and lease sweeps were lazy: they ran on claims and on page reads ([05 §4](05%20-%20Database.md#4-claim-sql-shape)).
+That is enough to *show* the right state, but not to *tell* a user who is not looking that their machine died. So
+`DiGi.Node.WebAPI` runs a small hosted timer (`NodeSweepService`, every 60 s, one statement batch) that:
+1. runs the lease and resume-window sweeps of [05 §4](05%20-%20Database.md#4-claim-sql-shape) for all users, writing
+   the Interrupted, Queued and Expired events;
+2. detects machines that went offline holding a job, or crossed the 24-hour, 83-day and 90-day marks, and writes their
+   events;
+3. writes the "job cannot start" events for jobs queued more than 2 minutes with no available machine that fits, at
+   most once an hour per job;
+4. sends pending e-mails (Q10), batched per recipient per minute.
+
+The lazy sweeps stay, so the page is correct even if the timer is late. Status is still **derived on read**
+([13](13%20-%20Decisions%20and%20Open%20Questions.md) D9); the timer only adds events. It takes the cancellation token
+of the host, rethrows only a requested cancellation, and logs failures at Error through `Serilog.Modify.Log`
+templates. One host runs the extension today. If there are ever more, the batch takes a PostgreSQL advisory lock
+(`pg_try_advisory_xact_lock`) so that only one host sweeps at a time.
+
+**Combining:** an offline/online flap within 10 minutes is one event; ten jobs failing for the same reason within a
+minute are one event with a count; one job's events coalesce in the bell ("Solar radiation: interrupted, resumed").
+
+### 7.3 Delivery
+| Channel | Mechanism |
+|---|---|
+| Web feed, bell, tab count | `GET node/user/events?after=&take=` and `POST node/user/events/read`, polled with the machine list (10 s on the Nodes tab, 60 s for the bell elsewhere, paused when the tab is hidden). `node.read` tokens may read events ([04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-some-read-routes-also-accept-a-token)) |
+| Tray | The heartbeat answers `eventSerial`; when it is higher, the tray fetches `GET node/events?after=` for events about **its** machine (no other machine's events, no job inputs) |
+| E-mail | The timer sends pending rows by the recipient's preferences (Q10). Plain text, a summary and a link, no data. A "This wasn't me" link opens the signed-in page; it never acts from the e-mail itself |
+| Assistant | `list_node_events` (read, recent events about the user's machines and jobs) and `get_node_job` (with its events). Event text is data from machines and other users, so it is treated as possibly injected ([07](07%20-%20Security.md) T28) |
+
+## 8. Facts and checks
+- Every state change in [05 §3](05%20-%20Database.md#3-job-states), every grant change and every pairing writes exactly
+  one event per recipient, in the same transaction (a fact per transition on `Node_PostgreSQL_Test.conf`).
+- A member's event never contains the owner's private fields, and the owner's never contains a member's input or
+  result.
+- Security events ignore every mute preference.
+- The timer writes "interrupted" within 2 minutes of a machine going silent, with no page open.
+- Browser check ([`Coding - Browser Testing.md`](../../DiGi.Maintenance/documentation/AI%20Guidelines/Coding%20-%20Browser%20Testing.md)):
+  the bell, feed, banners and preferences on desktop and phone, including a hostile machine name rendered as text.
+
+## 9. Changes by document
+| Document | Change |
+|---|---|
+| [01](01%20-%20Overview%20and%20Goals.md) | N10 Transparent |
+| [04](04%20-%20Node%20Protocol.md) | Event routes, `eventSerial`, the broker summary in final transitions |
+| [05](05%20-%20Database.md) | `node.event`, `node.notification_preference`, `node.job.activity_summary`, retention |
+| [07](07%20-%20Security.md) | Privacy section points to §4.1 |
+| [08](08%20-%20Tray%20Application.md) | Toasts and the Activity list driven by events; "About this machine's data" |
+| [10](10%20-%20Web%20UI.md) | §2.5 Activity and notifications; job details "What this job did"; the Assistant's `list_node_events` |
+| [12](12%20-%20Roadmap.md) | Events in phase 1 issues; e-mail after Q10 |
+| [13](13%20-%20Decisions%20and%20Open%20Questions.md) | D25, D26; Q35 |

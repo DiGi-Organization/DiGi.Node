@@ -37,6 +37,7 @@ them, controlled from one place: the account's web pages. The same work is visib
 | F13 | **One machine can be used by many users:** the owner shares a node with other DiGi accounts, which then run their own jobs on it ([15](15%20-%20Shared%20Nodes.md)) | owner request (2026-12-17) |
 | F14 | **A machine switched off during a calculation** does not lose the job: it resumes on that machine when it comes back, or continues elsewhere from its last checkpoint when its package allows ([16](16%20-%20Interruptions%20and%20Slow%20Networks.md)) | owner request (2026-12-17) |
 | F15 | **A slow or unreliable network** does not fail a healthy job: transfers resume, the lease survives delayed renewals, and the job continues after a reconnect ([16 §7–§8](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)) | owner request (2026-12-17) |
+| F16 | The machine list shows each machine's **specification** (processor, cores, memory, graphics, free disk, a measured speed) and, per machine, which scripts it can run; the run form shows which machines fit the chosen script ([10 §2.1](10%20-%20Web%20UI.md#21-machines-brief-f2)). The same specifications and fit are available to **AI models** (the AI Assistant's tools, and external models through a `node.read` token), so a model can assign a script to a suitable machine, with the user confirming ([10 §4](10%20-%20Web%20UI.md#4-ai-models-choosing-and-using-machines)) | owner request (2026-12-17) |
 
 ### Non-functional
 | Id | Requirement |
@@ -50,6 +51,7 @@ them, controlled from one place: the account's web pages. The same work is visib
 | N7 | **Observable:** every job has a durable record of status, progress, timing and outcome, and a bounded log |
 | N8 | **Resilient:** no single power cut, crash, sleep or network outage loses a stored result or applies a transition twice. Every node-to-server transition is idempotent; every local file that must survive is written atomically |
 | N9 | **Isolated between users:** jobs of different accounts on one machine cannot see each other's data, and a member's job never acts with the node owner's permissions |
+| N10 | **Transparent:** every action DiGi.Node takes for the user, on their machines or with their data, is recorded as an event and reaches them with who did it and what they can do next; every consent point says what it allows before it is given; the user can always look up what is collected and who can see it ([17](17%20-%20User%20Information%20and%20Notifications.md)) |
 
 ## 4. Scope
 **In scope (stages 1–3):** Windows 10/11 x64 nodes; one owner per node, who may share it with named DiGi accounts

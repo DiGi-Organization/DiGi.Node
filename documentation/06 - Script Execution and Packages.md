@@ -31,6 +31,9 @@ package.zip
   "parameters": { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "countyIds": { "type": "array", "items": { "type": "integer" } } } },
   "files": [ { "path": "lib/DiGi.Core.dll", "sha256": "…", "size": 252928 } ],
   "execution": { "idempotent": true, "maxAttempts": 5, "checkpoints": false },
+  "requirements": {
+    "minimum": { "logicalProcessors": 2, "memoryMiB": 4096, "freeDiskGiB": 2 },
+    "recommended": { "logicalProcessors": 16, "memoryMiB": 16384, "downKbps": 20000 } },
   "limits": { "wallClockMinutes": 720, "memoryMiB": 16384 }
 }
 ```
@@ -48,8 +51,35 @@ package.zip
 - **Execution:** whether the job may run again after an interruption (`idempotent`), how many claims it may take
   (`maxAttempts`) and whether it saves checkpoints. The server caps both by trust level
   ([16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again)).
+- **Requirements:** what the machine must have (`minimum`) and what makes the job run well (`recommended`), §2.1.
 - **Parameters:** a JSON Schema subset (types, ranges, enums, required). The web page renders the run form from it
   ([10](10%20-%20Web%20UI.md)). The server validates `inputJson` against it before queueing, and the package validates again.
+
+### 2.1 Requirements
+| Field (in `minimum` and `recommended`) | Compared with ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)) |
+|---|---|
+| `logicalProcessors` | `cpu.logicalProcessors` × the node's `MaxCpuPercent` (the cores a job may really use) |
+| `memoryMiB` | `memoryMiB` |
+| `freeDiskGiB` | `freeDiskGiB` |
+| `gpu` (`true`), `gpuMemoryMiB` | a GPU with `direct3D12` and `dedicatedMemoryMiB`. Needs the `gpu` capability too ([07 §3](07%20-%20Security.md#3-trust-levels-and-capabilities)) |
+| `benchmarkMultiThread` | `benchmark.multiThread` |
+| `downKbps` | the measured `downKbps` (recommended only: a network speed is never a hard minimum) |
+| `allowOnBattery` (`minimum` only, default `true`) | `onBattery`. A 12-hour job may set `false`: a laptop on battery then claims nothing for it |
+
+- **`minimum` is enforced:** the claim never hands the job to a machine below it (the package row carries the minimums
+  as columns, [05 §4](05%20-%20Database.md#4-claim-sql-shape)), the run form greys out such machines, and an explicit
+  `nodeId` below the minimum answers 400 with the reasons. An unknown machine value fails a minimum.
+- **`recommended` is advice:** the machine stays selectable with a warning ("Below recommended: 8 of 16 cores, the job
+  will take longer").
+- The verdict comes from one function, `Query.NodeFitResult(NodeSpecification? nodeSpecification, PackageRequirements?
+  packageRequirements, int maxCpuPercent)`, returning a `NodeFitResult` (`IResult`, ends in `Result`) with the
+  `NodeFit` value and the unmet items. Null-tolerant: a null specification yields `DoesNotFit` with "Machine has not
+  reported its specification yet"; null requirements yield `Fits`. The server uses it for the fit routes and for the
+  400 on an explicit `nodeId`; the claim uses the equivalent SQL predicate, and a fact checks both agree on a table of
+  cases.
+- Stage-2 user scripts declare requirements in their header next to the capabilities
+  ([§4.1](#41-what-a-user-script-looks-like-stage-2)); the server caps them at sensible ceilings (no `minimum` above
+  256 GB memory or 128 processors).
 
 ## 3. The worker process
 `DiGi.Node.Worker.exe` (in DiGi.Node.UI): one process per job, started by the tray, killed when the job ends.
@@ -107,7 +137,7 @@ The user writes the body of an `INodeTask`. The server wraps it in a class with 
 script-like surface:
 
 ```csharp
-// Packages: digi.gis.client@0.8, digi.solar@0.8     Capabilities: gis.read
+// Packages: digi.gis.client@0.8, digi.solar@0.8     Capabilities: gis.read     Requires: memory 8 GB
 JsonObject input = context.Input;
 int countyId = (int)input["countyId"]!;
 IReadOnlyList<BuildingModel> buildingModels = await context.Gis.BuildingModelsByCountyIdAsync(countyId, context.CancellationToken);

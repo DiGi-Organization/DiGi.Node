@@ -44,6 +44,11 @@ DiGi.Node.Packages.Solar (net10.0 class library)
 
 `CommandTimeout` and other server-only fields are not exposed.
 
+**Requirements** ([06 §2.1](06%20-%20Script%20Execution%20and%20Packages.md#21-requirements)): minimum 2 usable threads,
+4 GB memory and 2 GB free disk; recommended 16 threads, 16 GB memory and 20 Mbit/s down. No GPU. The minimums are
+deliberately low so that a laptop can take a small county part; the recommendation and the speed score in the machine
+list tell the user where a large one belongs. P0 replaces these figures with measured peaks.
+
 **Capabilities:** `gis.read`; `gis.write.solarradiation` (the one route `setsolarradiations`, which also requires the
 owner's `AllowUpdateSolarRadiationData` on the server side, unchanged).
 

@@ -28,6 +28,7 @@ code exists yet.
 | 14 | [Guideline Alignment](14%20-%20Guideline%20Alignment.md) | How the design meets every relevant AI Guideline, and the guideline to add later |
 | 15 | [Shared Nodes](15%20-%20Shared%20Nodes.md) | One machine, many users: owner and members, invitations, local consent, scheduling, isolation, who sees what |
 | 16 | [Interruptions and Slow Networks](16%20-%20Interruptions%20and%20Slow%20Networks.md) | A machine switched off mid-job, sleep, shutdown, lost and slow networks: resume, checkpoints, outbox, timeouts |
+| 17 | [User Information and Notifications](17%20-%20User%20Information%20and%20Notifications.md) | Every action and decision reaches the user: event catalogue, channels, consent points, "What this job did", what is collected |
 
 ## The design in one page
 1. **One source of control:** every node, job, script and package is a row in PostgreSQL, owned by DiGi.Node.PostgreSQL.
@@ -55,7 +56,10 @@ code exists yet.
    waits 10 minutes for that node, which resumes it with the same worker or from a server-side checkpoint; after that
    it runs elsewhere only if its package is idempotent. Results go through a durable outbox, every transition is
    idempotent, and a slow transfer never delays a lease renewal ([16](16%20-%20Interruptions%20and%20Slow%20Networks.md)).
-8. **Pilot: building solar radiation.** It runs on the existing client-side `WebAPIBuildingSolarRadiationSolveTask`
+8. **Nothing happens silently.** Every action is an event, written with the change it records, shown in the activity
+   feed, the bell, the tray and (for security and chosen categories) e-mail, with who did it and what the user can do
+   next. The user can always see what is collected and what each job did ([17](17%20-%20User%20Information%20and%20Notifications.md)).
+9. **Pilot: building solar radiation.** It runs on the existing client-side `WebAPIBuildingSolarRadiationSolveTask`
    engine (CPU, Web API in and out), packaged as the first system package ([11](11%20-%20Pilot%20-%20Solar%20Radiation.md)).
 
 ## Research method

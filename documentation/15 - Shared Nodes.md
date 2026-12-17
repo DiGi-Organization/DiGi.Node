@@ -121,8 +121,9 @@ profile ([07 §4.3](07%20-%20Security.md#43-the-canary-every-tray-start-and-afte
 | Data | Owner (web and tray) | Member (web) | Other members |
 |---|---|---|---|
 | Node display name, status, tray version | ✅ | ✅ | ✅ |
-| CPU count, memory, GPU | ✅ | ✅ (to choose a machine) | ✅ |
-| Windows machine name, OS version, last country, sandbox check | ✅ | — | — |
+| Specification: CPU model and cores, memory, GPUs and their memory, free disk, battery, benchmark, connection speed, the owner's Max CPU ([10 §2.1.1](10%20-%20Web%20UI.md#211-machine-details-panel)) | ✅ | ✅ (to choose a machine) | ✅ |
+| Fit of each script on the machine ("Can run") | ✅ | ✅ for the scripts the member can run | — |
+| Windows machine name, OS version, last country, pairing date, sandbox check | ✅ | — | — |
 | Members of the node | ✅ (e-mail, grant options, last served) | Only the owner's name, e-mail masked (`j…@…uk`) | — |
 | A member's job: package name, status, progress, start and end time, the member's masked e-mail | ✅ (the tray shows the running one; the web lists them under the machine) | ✅ own jobs, in full | — |
 | A member's job input, result and log | — on the web. The tray does not show them either, but see §8 | ✅ own jobs | — |

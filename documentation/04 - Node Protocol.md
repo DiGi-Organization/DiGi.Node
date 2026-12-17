@@ -98,14 +98,14 @@ Request:
 { "appVersion": "0.1.3", "workerVersion": "0.1.3", "runtimeVersion": "10.0.1",
   "machineName": "JAKUB-WS", "displayName": "Studio workstation",
   "state": 1, "busyReason": 0, "jobId": null, "claimId": null,
-  "cpuCount": 32, "memoryMiB": 65536, "gpu": "NVIDIA RTX 5090", "downKbps": 48000, "rttMs": 31,
+  "specificationHash": "6c1f…", "specification": null, "onBattery": false, "downKbps": 48000, "rttMs": 31,
   "settings": { "maxCpuPercent": 75, "onlyWhenIdle": false, "acceptSharedJobs": false, "ownerJobsFirst": true } }
 ```
 Response:
 ```json
 { "jobAvailable": true, "cancelJobIds": [], "minimumVersion": "0.1.0", "latestVersion": "0.1.4",
-  "nextHeartbeatSeconds": 15, "displayName": "Studio workstation", "keyListSerial": 7, "accessSerial": 4,
-  "leaseSeconds": 120, "resumeWindowSeconds": 600 }
+  "nextHeartbeatSeconds": 15, "displayName": "Studio workstation", "keyListSerial": 7, "accessSerial": 4, "eventSerial": 112,
+  "leaseSeconds": 120, "resumeWindowSeconds": 600, "specificationRequested": false }
 ```
 
 - `state` is the node's own view, `NodeState`: `Undefined = 0` (never sent), `Idle = 1`, `Busy = 2`, `Paused = 3` (the
@@ -113,9 +113,13 @@ Response:
   when another Windows profile on the same PC runs a job ([15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)).
 - `acceptSharedJobs` and `ownerJobsFirst` are the tray's local settings. The server uses them in the claim and shows
   the first to members; it never changes them ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)).
+- `eventSerial`: when it is higher than the tray's, the tray fetches `GET node/events?after=`, the events about this
+  machine for its toasts and Activity list ([17 §7.3](17%20-%20User%20Information%20and%20Notifications.md#73-delivery)).
 - `accessSerial`: when it is higher than the tray's, the tray fetches `GET node/access` (the node's members, for its
   window and the first-member consent prompt).
 - `downKbps` and `rttMs` are the tray's measurements ([16 §8.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#83-the-broker-on-a-slow-or-broken-link)).
+- `specificationHash`, `specification` and `onBattery`: the machine specification (§3.1). The full `specification` is
+  sent only when its hash changed or the server asks for it (`specificationRequested: true`); `onBattery` is live.
 - The **status shown on the web is derived** by the server in `Query.NodeStatus(node, now)`. It is not stored, so a dead
   node can never stay "green":
 
@@ -137,6 +141,50 @@ Response:
 - Heartbeats update `last_seen_at`, `app_version` and `display_name` with **one UPDATE per request**, never a history row.
   Load at 100 nodes is about 7 UPDATE/s, which is negligible.
 
+### 3.1 Machine specification
+The tray describes the machine so that the user can decide which scripts to run where ([10 §2.1](10%20-%20Web%20UI.md#21-machines-brief-f2)),
+and so that the claim never gives a machine a job it cannot run (§4, [06 §2.1](06%20-%20Script%20Execution%20and%20Packages.md#21-requirements)).
+
+```json
+"specification": {
+  "cpu": { "model": "AMD Ryzen 9 7950X 16-Core Processor", "physicalCores": 16, "logicalProcessors": 32, "baseClockMHz": 4500 },
+  "memoryMiB": 65536,
+  "gpus": [ { "name": "NVIDIA GeForce RTX 5090", "vendor": "NVIDIA", "dedicatedMemoryMiB": 32768, "direct3D12": true } ],
+  "freeDiskGiB": 812, "osVersion": "Windows 11 Pro 24H2 (26100)", "dotNetRuntime": "10.0.1", "hasBattery": false,
+  "benchmark": { "singleThread": 1480, "multiThread": 31200, "measuredAt": "2026-12-17T08:12:00+01:00" } }
+```
+
+| Field | Source (no administrator rights, no WMI) | Shown as |
+|---|---|---|
+| `cpu.model`, `baseClockMHz` | `HKLM\HARDWARE\DESCRIPTION\System\CentralProcessor\0`: `ProcessorNameString`, `~MHz` (readable by every user) | "Ryzen 9 7950X, 4.5 GHz" |
+| `physicalCores`, `logicalProcessors` | `GetLogicalProcessorInformationEx` (`RelationProcessorCore`) | "16 cores / 32 threads" |
+| `memoryMiB` | `GlobalMemoryStatusEx` (`ullTotalPhys`) | "64 GB" |
+| `gpus[]` | DXGI `EnumAdapters1` (software adapters skipped): `Description`, `VendorId`, `DedicatedVideoMemory`; `direct3D12` = `D3D12CreateDevice` on the adapter at feature level 11_0 with no output device succeeds | "RTX 5090, 32 GB, DirectX 12" |
+| `freeDiskGiB` | `DriveInfo.AvailableFreeSpace` of the volume holding `data\` (cache and job folders), rounded down to whole GiB | "812 GB free" |
+| `osVersion`, `dotNetRuntime` | `RuntimeInformation`, the registry `CurrentVersion` key | "Windows 11 Pro 24H2" |
+| `hasBattery`; live `onBattery` | `GetSystemPowerStatus` | "Laptop", "on battery" |
+| `benchmark` | The canary package times a fixed CPU workload (§3.2) | "Speed 31,200 (single 1,480)" |
+
+- **Collected** at start, after resume from sleep, and every 10 minutes; **sent** only when the hash changes (free
+  disk is rounded to GiB, so it does not change the hash on every heartbeat). The specification is one `jsonb`
+  column plus the few columns the claim filters on ([05 §2](05%20-%20Database.md#2-tables)).
+- **Never collected:** serial numbers, MAC addresses, disk or volume ids, user names, installed software, the IP
+  address. The specification describes capacity, not identity ([07 §7](07%20-%20Security.md#7-privacy)).
+- A value the tray cannot read is `null` (for example a GPU whose driver hides its memory), and the page shows "—".
+  An unknown value never passes a requirement: a script that needs 8 GB of GPU memory does not run on a GPU of
+  unknown memory.
+- The contract is `NodeSpecification` (with `CpuSpecification`, `GpuSpecification`, `BenchmarkSpecification`), a
+  `SerializableObject` in `DiGi.Node` with a `SerializationCheck` fact (`Coding - Serialization.md`).
+
+### 3.2 Benchmark
+Core counts do not say how fast a machine is: a 2019 laptop with 8 threads and a current desktop with 8 threads can
+differ threefold. The canary package already runs at every start ([07 §4.3](07%20-%20Security.md#43-the-canary-every-tray-start-and-after-every-update));
+**after every update and once a week** it also times a fixed, deterministic CPU workload in the sandbox (a solar
+shading kernel on a bundled building, single-threaded and on every logical processor, best of three, about 5 s in
+all, skipped while a job runs or on battery). The score is relative work per second, comparable across machines
+because the workload and its package hash are fixed. A new benchmark package version starts a new scale, and the page
+then compares only scores of the same version (Q33).
+
 ### Long-poll option
 `POST node/heartbeat?wait=25` holds the request open until a job is queued for this node or 25 s pass (nginx default
 `proxy_read_timeout` is 60 s). That cuts job start latency from ≤ 15 s to about 1 s. It needs an in-process signal in
@@ -149,11 +197,12 @@ Response:
 | `POST node/jobs/claim` | Claim the next job for this node | Returns 204 when there is none. One job per node at a time (`maxConcurrentJobs = 1` in stage 1) |
 | `POST node/jobs/{id}/start` | Worker started (after the package was verified) | `claimed → running` |
 | `POST node/jobs/{id}/progress` | `{ claimId, seq, current, total, message, logLines[], checkpointJson?, checkpointSeq? }` | At most 1 per 2 s, and `logLines` ≤ 20 lines × 500 characters. **Response `{ cancel: bool, reason, leaseSeconds, jobToken? }`.** Renews the lease. The tray also sends one every 20 s with no new data, as the renewal. An older `seq` or `checkpointSeq` is ignored ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
-| `POST node/jobs/{id}/complete` | `{ claimId, resultJson }` | ≤ 1 MiB (413 above). Larger outputs go to the job's own data routes (the pilot writes through the GIS API). Accepted from **any** claim of the job while it is not terminal; a repeat answers 200 ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
-| `POST node/jobs/{id}/fail` | `{ claimId, errorType, message, details }` | Message ≤ 4 KB. No stack traces from user packages, to avoid echoing secrets from a script |
-| `POST node/jobs/{id}/canceled` | `{ claimId }`: acknowledge a cancellation | `CancelRequested → Canceled` |
+| `POST node/jobs/{id}/complete` | `{ claimId, resultJson, activity }` | ≤ 1 MiB (413 above). Larger outputs go to the job's own data routes (the pilot writes through the GIS API). Accepted from **any** claim of the job while it is not terminal; a repeat answers 200 ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
+| `POST node/jobs/{id}/fail` | `{ claimId, errorType, message, details, activity }` | Message ≤ 4 KB. No stack traces from user packages, to avoid echoing secrets from a script |
+| `POST node/jobs/{id}/canceled` | `{ claimId, activity }`: acknowledge a cancellation. `activity` (also on `complete` and `fail`) is the broker's summary of what the job read and wrote, per route group, with counts, bytes and refusals ([17 §4.2](17%20-%20User%20Information%20and%20Notifications.md#42-what-this-job-did-job-details)) | `CancelRequested → Canceled` |
 | `POST node/jobs/{id}/abandon` | `{ claimId, reason, workerAlive }` | The node hands the job back (shutdown, sleep, exit, update): `→ Interrupted` at once, so nobody waits for the lease ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
 | `POST node/jobs/{id}/resume` | `{ claimId, workerAlive }` | Only the node that held the job, within the resume window. Answers a new lease and job token; with `workerAlive: false` also a new `claimId` and the checkpoint, and counts an attempt. 409 when the job went elsewhere, was cancelled, or the window passed ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
+| `GET node/events?after=` | Events about this machine only, as the tray may show them: no other machine's events, no job input or result ([17 §7.3](17%20-%20User%20Information%20and%20Notifications.md#73-delivery)) |
 | `GET node/access` | The node's members (masked e-mails) and grant options | For the tray's window and its consent prompt ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)) |
 | `GET node/packages/{sha256}` | Download a package ZIP | Only packages referenced by a job this node holds a lease on (404 otherwise). Immutable: `Cache-Control: immutable`, `ETag` = the hash, `Accept-Ranges: bytes`, so an interrupted download continues ([16 §8.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#84-packages-on-a-slow-link)) |
 | `GET node/packages/{sha256}/manifest` | Signed manifest | Verified before the ZIP is used ([06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package)) |
@@ -208,13 +257,17 @@ In the worker, `cancel` trips the `CancellationToken` passed to the entry point.
 kills the job object, whatever the code does. Only a requested cancellation ends as `canceled`: a timeout or a crash
 ends as `failed`, with the reason. This matches the `CancelableBackgroundTask` rule in `Coding - Background Tasks.md` §1.
 
-## 6. User-facing routes (session JWT only, `[Authorize]`)
-These are called by the `DiGi.User.WebAPI.UI` relay ([10](10%20-%20Web%20UI.md)). A node credential, a job token or a PAT
-is refused on all of them, the same way token management is session-only.
+## 6. User-facing routes (session JWT; some read routes also accept a token)
+These are called by the `DiGi.User.WebAPI.UI` relay ([10](10%20-%20Web%20UI.md)) and by the AI Assistant's tools with the
+user's own session ([10 §4](10%20-%20Web%20UI.md#4-ai-models-choosing-and-using-machines)). A node credential or a job
+token is refused on all of them. A personal access token is refused too, **except** on the read routes marked
+**`node.read`** below, which opt in for that one scope, so that an external AI model can see the user's machines, their
+specifications and fit (`Coding - WebAPI Access Tokens.md` §3: opt in per route, read routes by default). Running a
+job with a token is a separate scope, `node.run`, and is not opted in until Q34 is answered.
 
 | Route | Purpose |
 |---|---|
-| `GET node/user/nodes` | The caller's machines, with derived status, and the machines shared with the caller (fields limited by [15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
+| `GET node/user/nodes` | **`node.read`**. The caller's machines, with derived status, and the machines shared with the caller (fields limited by [15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
 | `DELETE node/user/nodes?id=` | Remove a machine (§2.3). Owner only |
 | `GET node/user/nodes/{id}/access` | Members and invitations of a machine. Owner only |
 | `POST node/user/nodes/{id}/access` | `{ email, allowUserPackages, maxJobMinutes }`: invite. Always 202, whether or not the address has an account ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)) |
@@ -226,11 +279,16 @@ is refused on all of them, the same way token management is session-only.
 | `GET node/user/nodes/{id}/jobs` | The node owner's view of every job on the machine: metadata only, no input, result or log ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
 | `POST node/user/nodes/{nodeId}/jobs/{id}/cancel` | The node owner cancels any job on the machine (§5) |
 | `POST node/user/pairings/approve` | Approve a pairing code |
-| `GET node/user/packages` | Runnable packages: system ones, plus the user's own (stage 2) |
+| `GET node/user/packages` | **`node.read`**. Runnable packages: system ones, plus the user's own (stage 2), with their parameter schema and requirements |
+| `GET node/user/packages/{id}/fit` | **`node.read`**. For one package, every machine the caller can use with a fit verdict: `NodeFit` (`Undefined = 0`, `Fits = 1`, `BelowRecommended = 2`, `DoesNotFit = 3`) and the reasons ("needs 16 GB memory, has 8 GB"). Computed on the server by `Query.NodeFitResult` ([06 §2.1](06%20-%20Script%20Execution%20and%20Packages.md#21-requirements)), so neither the browser nor a model re-implements it. Ordered by the server's ranking ([10 §4.1](10%20-%20Web%20UI.md#41-the-ai-assistant-stage-1-tools-and-stage-3-scripts)) |
+| `GET node/user/nodes/{id}/fit` | **`node.read`**. For one machine, every runnable package with its verdict: the machine's "Can run" list ([10 §2.1](10%20-%20Web%20UI.md#21-machines-brief-f2)) |
 | `POST node/user/jobs` | `{ packageId, target, nodeId?, inputJson, requestId }`. `target` is `NodeJobTarget` ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)); `OwnNodes` means "any of my available machines paired more than 24 h ago" ([07](07%20-%20Security.md) T3). A repeated `requestId` returns the job it already created ([16 §8.6](16%20-%20Interruptions%20and%20Slow%20Networks.md#86-the-web-page-on-a-slow-link)) |
+| `GET node/user/events?after=&take=&nodeId=&jobId=` | **`node.read`**. The caller's activity feed ([17](17%20-%20User%20Information%20and%20Notifications.md)) |
+| `POST node/user/events/read` | `{ ids[] }` or `{ upTo }`: mark as read. A decision stays in the banner until it is resolved |
+| `GET node/user/notifications/preferences`, `POST node/user/notifications/preferences` | Where each category also goes; security cannot be muted ([17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)) |
 | `POST node/user/jobs/{id}/rerun` | "Run again" for an `Expired` or `Failed` job: a new job with the same input and `resumeFromJobId` |
-| `GET node/user/jobs?state=&take=` | Jobs with progress |
-| `GET node/user/jobs/{id}` | One job, with its last log lines and result |
+| `GET node/user/jobs?state=&take=` | **`node.read`**. Jobs with progress |
+| `GET node/user/jobs/{id}` | **`node.read`**. One job, with its last log lines and result |
 | `POST node/user/jobs/{id}/cancel` | Cancel |
 | `POST node/user/scripts` (stage 2) | Save C# source. The server compiles, analyses and signs it, and answers with diagnostics or a package id |
 

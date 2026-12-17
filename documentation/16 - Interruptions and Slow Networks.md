@@ -28,7 +28,8 @@ exceeds its limits is a **failure** (`Failed`), as before.
    declares that it may be run again (§5).
 2. **Detection never depends on the dead node.** The lease expires on the server. The sweep runs on every claim **and**
    on every user read of jobs, and the status shown is derived from the lease, so a job never stays "Running" on the
-   web after its machine died ([05 §4](05%20-%20Database.md#4-claim-sql-shape)).
+   web after its machine died. A 60-second timer runs the same sweep so that the user is **told** about the
+   interruption even with no page open ([17 §7.2](17%20-%20User%20Information%20and%20Notifications.md#72-timely-events-need-a-timer)) ([05 §4](05%20-%20Database.md#4-claim-sql-shape)).
 3. **The server is the only clock.** The node never compares its clock with a server timestamp. It works with durations
    from responses (`leaseSeconds`, `resumeWindowSeconds`) measured on a monotonic `Stopwatch`, and re-checks with the
    server after any gap (resume from sleep, reconnect).

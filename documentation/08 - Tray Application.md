@@ -21,13 +21,15 @@
 | Icon | DiGi node icon. `SetIndicator(...)` dot: green = available, blue = busy (animated icons while a job runs, `SetAnimated(true)`), grey = paused, red = disconnected or sandbox failure, amber = update available |
 | Hover (`GetHoverText`) | `Studio workstation — Busy` / `Solar radiation 4,210 / 12,000 (35 %)` / `Solar radiation for a…@…pl (35 %)` / `Offline — job waiting (8 min)` / `Update 0.1.4 available` |
 | Menu | Open · Pause / Resume · Cancel current job · *Update and restart* (shown only when an update is downloaded) · Open in browser (`/settings/nodes`) · Exit |
-| Notifications | A balloon/toast on: paired, job finished or failed (if not started from this machine's window), update ready, machine removed, a new member was granted access (asks for the shared-jobs consent, [15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)), a job resumed after an interruption |
+| Notifications | Toasts for the events about this machine of severity Notice and above ([17 §3](17%20-%20User%20Information%20and%20Notifications.md#3-event-catalogue)): paired, jobs starting and ending on it (a member's included), approvals and consents needed at the machine, updates, sandbox failures, removal, lost and restored connection, a job resumed after an interruption. "Quiet while I work" mutes toasts, never decisions or security events |
+| Activity | The window's **Activity** list: the same events, newest first, kept locally 30 days and refreshed through `eventSerial` ([04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status)) |
 
 ## 3. Main window
 ```
 ┌ DiGi Node ─────────────────────────────────────────────── ─ □ × ┐
 │ ● Available            Studio workstation   [Rename]             │
 │   Account: j…@…uk  ·  Version 0.1.3  ·  Sandbox OK               │
+│   Ryzen 9 7950X · 16C/32T · 64 GB · RTX 5090 32 GB · speed 31,200 │
 │ ┌ Update 0.1.4 is available ───────────────── [Update and restart]┐│
 │ └────────────────────────────────────────────────────────────────┘│
 │ Current job                          for a…@…pl (shared)            │
@@ -42,6 +44,9 @@
 │           Max CPU [75 %]  [Pause]  [Logs folder]  [Copy diagnostics]│
 └────────────────────────────────────────────────────────────────────┘
 ```
+
+The window also has **About this machine's data**: what this machine sends, who can see it, and how long it is kept
+([17 §4.1](17%20-%20User%20Information%20and%20Notifications.md#41-what-digi-node-collects-panel)).
 
 States the window handles:
 1. **Not paired:** a "Connect this machine to your DiGi account" button. It starts pairing ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)),
@@ -101,6 +106,7 @@ logged and never copied to the clipboard.
 | Lease renewal | every 20 s while a job runs | Control channel, never behind a data transfer; resume after a gap ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)) |
 | Outbox | on start, on reconnect, then with backoff | Delivers final transitions the server has not confirmed ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
 | Broker | per worker request | Allowlist check → HTTP to the fixed base URI with the job token → response back to the worker ([06 §3.1](06%20-%20Script%20Execution%20and%20Packages.md#31-the-broker)) |
+| Specification | at start, after resume from sleep, every 10 min | Collect the machine specification without WMI or admin rights; send it with the next heartbeat only when its hash changed ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)). Benchmark after every update and weekly, never during a job or on battery ([04 §3.2](04%20-%20Node%20Protocol.md#32-benchmark)) |
 | Update check | at start, then every 4 h | Velopack `CheckForUpdatesAsync` → `DownloadUpdatesAsync` in the background → banner ([09](09%20-%20Installer%20and%20Updates.md)) |
 | Cache sweep | daily | Delete cached files not used by any package in 30 days, keeping the cache ≤ 2 GB (configurable) |
 

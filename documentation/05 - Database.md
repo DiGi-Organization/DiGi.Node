@@ -26,7 +26,10 @@ Facts use `Node_PostgreSQL_Test.conf` against a test database (`Coding - Postgre
 | `machine_name` | `text NOT NULL` | `Environment.MachineName`, as reported |
 | `display_name` | `text NULL` | The tray's override. `NULL` means "use `machine_name`". 1–100 characters, no control characters |
 | `app_version`, `worker_version`, `runtime_api` | `text` | From the heartbeat |
-| `os_version`, `cpu_count`, `memory_mib`, `gpu` | | From the heartbeat. Shown on hover |
+| `specification` | `jsonb NULL` | `NodeSpecification` from the heartbeat, replaced when its hash changes ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)). Shown in the machine list and details panel |
+| `specification_hash`, `specification_at` | `text NULL`, `timestamptz NULL` | `specification_at` gives "as of 3 days ago" for an unavailable machine |
+| `logical_processors`, `memory_mib`, `free_disk_gib`, `gpu_memory_mib`, `benchmark_multi_thread` | `int NULL` | Copied from `specification` for the claim's requirement filter. `gpu_memory_mib` is the largest `dedicatedMemoryMiB` among GPUs with `direct3D12`, `NULL` without one |
+| `max_cpu_percent`, `on_battery` | `smallint NULL`, `boolean NULL` | From the heartbeat (settings and live power state) |
 | `previous_confirmed_at` | `timestamptz NULL` | Two-phase rotation: the old hash stays valid until the new one is confirmed, at most 7 days ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)) |
 | `state` | `smallint NOT NULL DEFAULT 0` | The node's own state, `NodeState`: `Undefined = 0` (never reported), `Idle = 1`, `Busy = 2`, `Paused = 3`, `Updating = 4` |
 | `busy_reason` | `smallint NOT NULL DEFAULT 0` | `Undefined = 0`, `Job = 1`, `OtherWindowsUser = 2` ([15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)) |
@@ -71,6 +74,8 @@ once ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credential
 | `manifest` | `jsonb NOT NULL` | Entry point, capabilities, parameter schema, `runtimeApi`, `execution`, dependency hashes |
 | `runtime_api` | `int NOT NULL` | Copied from the manifest, so the claim filters on a column, not on a `jsonb` cast |
 | `requires_write` | `boolean NOT NULL` | Any `gis.write.*` capability; the claim checks it against `node_access.allow_write` |
+| `min_logical_processors`, `min_memory_mib`, `min_free_disk_gib`, `min_gpu_memory_mib`, `min_benchmark_multi_thread` | `int NULL` | `requirements.minimum` from the manifest; `NULL` = no minimum ([06 §2.1](06%20-%20Script%20Execution%20and%20Packages.md#21-requirements)) |
+| `requires_gpu`, `allow_on_battery` | `boolean NOT NULL` | Defaults `false` and `true` |
 | `idempotent`, `max_attempts` | `boolean NOT NULL`, `int NOT NULL` | From `execution`, after the server's ceilings ([16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again)) |
 | `signature` | `bytea NOT NULL` | ECDSA P-256 + SHA-256 over the canonical manifest bytes ([06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package)) |
 | `content` | `bytea NULL` | The ZIP, if stored in the database (≤ 50 MiB). Otherwise `content_path` |
@@ -88,6 +93,8 @@ once ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credential
 | `target` | `smallint NOT NULL` | `NodeJobTarget`: `Node = 1`, `OwnNodes = 2`, `AnyAccessibleNode = 3` ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)) |
 | `node_id` | `uuid NULL` | The named node when `target = Node`, otherwise `NULL` |
 | `request_id` | `uuid NULL` | Client-generated; `UNIQUE (email, request_id)`, so a repeated create returns the same job ([16 §8.6](16%20-%20Interruptions%20and%20Slow%20Networks.md#86-the-web-page-on-a-slow-link)) |
+| `created_by` | `smallint NOT NULL` | `NodeJobCreator`: `Undefined = 0`, `User = 1` (the page), `Assistant = 2` (confirmed in the chat card), `AccessToken = 3` (only if Q34 opts `node.run` in) |
+| `access_token_id` | `uuid NULL` | The token that created the job, for the "Created by token" badge; never the secret |
 | `resume_from_job_id` | `uuid NULL` | "Run again" of an expired job: its checkpoint is the starting point |
 | `claimed_node_id` | `uuid NULL` | Who holds, or last held, the lease |
 | `claim_id` | `uuid NULL` | The current claim. Every node transition is checked against it ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)) |
@@ -104,6 +111,7 @@ once ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credential
 | `checkpoint_seq`, `checkpoint_at` | `int NOT NULL DEFAULT 0`, `timestamptz NULL` | |
 | `job_token_hash` | `text NULL` | Cleared when the job ends or is interrupted |
 | `result` | `jsonb NULL` | ≤ 1 MiB |
+| `activity_summary` | `jsonb NULL` | What the job read and wrote through the broker, per route group: requests, bytes, write counts, refusals ([17 §4.2](17%20-%20User%20Information%20and%20Notifications.md#42-what-this-job-did-job-details)) |
 | `error_type`, `error_message` | `text NULL` | |
 | `created_at`, `started_at`, `finished_at` | `timestamptz` | |
 
@@ -115,6 +123,18 @@ One row per claim or restart-resume: `id uuid` PK (the `claimId`), `job_id` FK c
 `ended_at`, `end_status smallint`, `reason smallint`. It answers "which machine went offline, and when" on the job's
 details, and lets a late `complete` from an earlier claim of the same job be recognised
 ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)).
+
+### `node.event`
+The activity record of [17 §7.1](17%20-%20User%20Information%20and%20Notifications.md#71-the-event-record): `id uuid` PK, `recipient_email` (FK `users(email) ON DELETE
+CASCADE`), `type smallint` (`NodeEventType`), `severity smallint`, `actor smallint`, `node_id`, `job_id`, `access_id`
+(`uuid NULL`, no FK, so an event outlives what it describes), `data jsonb` (message parameters only, ≤ 4 KiB),
+`created_at`, `read_at`, `resolved_at`, `emailed_at`. Written by the same transaction as the change it records. Indexes:
+`(recipient_email, created_at DESC)`; `(recipient_email) WHERE read_at IS NULL AND severity >= 3` for the bell;
+`(created_at) WHERE emailed_at IS NULL AND severity >= 2` for the mail sender.
+
+### `node.notification_preference`
+`email` PK (FK cascade), `preferences jsonb` (per category and channel, [17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)), `updated_at`. No row
+= the defaults.
 
 ### `node.job_log`
 `job_id uuid` FK cascade, `seq int`, `at timestamptz`, `level smallint`, `message text` (≤ 500). PK `(job_id, seq)`.
@@ -174,6 +194,12 @@ next AS (
       AND p.runtime_api <= @runtime_api
       AND (p.trust = 1 OR a.role = 1 OR a.allow_user_packages)
       AND (NOT p.requires_write OR a.allow_write)
+      AND (p.min_logical_processors IS NULL OR p.min_logical_processors <= @usable_processors)
+      AND (p.min_memory_mib IS NULL OR p.min_memory_mib <= @memory_mib)
+      AND (p.min_free_disk_gib IS NULL OR p.min_free_disk_gib <= @free_disk_gib)
+      AND (NOT p.requires_gpu OR @gpu_memory_mib >= COALESCE(p.min_gpu_memory_mib, 0))
+      AND (p.min_benchmark_multi_thread IS NULL OR p.min_benchmark_multi_thread <= @benchmark_multi_thread)
+      AND (p.allow_on_battery OR NOT @on_battery)
     ORDER BY (a.role = 1 AND @owner_jobs_first) DESC, a.last_served_at ASC NULLS FIRST,
              j.claimed_at ASC NULLS FIRST, j.created_at ASC
     LIMIT 1
@@ -195,12 +221,19 @@ RETURNING c.*;
 ```
 
 - `@node_older_than_24h` is computed from `node.created_at` by the server, not sent by the node ([07](07%20-%20Security.md) T3).
+- The requirement parameters come from the claiming node's row: `@usable_processors` = `logical_processors ×
+  max_cpu_percent / 100` (rounded down). A `NULL` parameter (a value the machine could not report) makes its
+  comparison `NULL`, which filters the job out: **an unknown value never passes a minimum**. `@on_battery` is passed as
+  `COALESCE(on_battery, false)`, because a desktop reports no battery. The same rules live in `Query.NodeFitResult`
+  for the web's fit routes; a fact runs one table of cases through both ([06 §2.1](06%20-%20Script%20Execution%20and%20Packages.md#21-requirements)).
 - `@accept_shared_jobs` and `@owner_jobs_first` come from the node's last heartbeat (its local settings, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)).
 - A job that came back to `Queued` after an interruption has a `claimed_at`, so it sorts after never-claimed jobs of
   the same account (the queue guideline's fairness rule, §3 there).
 
-**Sweep, before every claim and before every user read of jobs** (the read runs it for the caller's `email` only, so a
-job never shows "Running" after its node died, [16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)):
+**Sweep**, run in three places: before every claim; before every user read of jobs, for the caller's `email` only, so
+a job never shows "Running" after its node died ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles));
+and every 60 s from `NodeSweepService`, for everyone, so that the events telling users about interruptions are written
+while nobody is looking ([17 §7.2](17%20-%20User%20Information%20and%20Notifications.md#72-timely-events-need-a-timer)):
 
 ```sql
 -- 1. Lease expired: Claimed/Running become Interrupted, CancelRequested becomes Canceled.
@@ -241,7 +274,8 @@ lose precision.
 ## 5. Retention
 | Data | Kept |
 |---|---|
-| Finished jobs and their logs | 90 days (the result is the deliverable; the log is diagnostics) |
+| Finished jobs and their logs | 90 days (the result is the deliverable; the log is diagnostics). The creator is told 7 days before ([17 §3.3](17%20-%20User%20Information%20and%20Notifications.md#33-jobs)) |
+| Events | 90 days; unresolved decisions are kept until resolved |
 | Revoked nodes | 30 days after `revoked_at`, then deleted (job rows keep `claimed_node_id`, without a FK) |
 | User packages | While referenced by a job inside retention, or while not disabled |
 | System packages | For good. A disabled package stays, for audit |
