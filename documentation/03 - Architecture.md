@@ -111,7 +111,7 @@ sequenceDiagram
 | Job delivery | Long-poll heartbeat, held up to 10 s, answered at once when a job is claimable (D39); plain 15 s polling when the server sets `maxWaitSeconds = 0` | A job starts in about 1 s, and every workflow stage gains the same. Works through Cloudflare, nginx and home routers (well under their idle timeouts). About 6 requests a minute per idle node |
 | Unit of execution | A signed, content-addressed package | One mechanism for system and user code. DLLs are never resent; integrity is checked on the node |
 | Compilation of user scripts | On the server | The node needs no Roslyn (−10 MB). Errors appear at save time. The server can analyse and sign before anything ships |
-| Isolation | Process per job + AppContainer + Job Object | Kill-to-cancel, no version conflicts, an OS-enforced sandbox |
+| Isolation | Process per job + AppContainer (LPAC where the package declares it, D42) + Job Object | Kill-to-cancel, no version conflicts, an OS-enforced sandbox |
 | Data access from a job | Through the tray broker, with a short-lived job token and a route allowlist | The worker has no network and never sees the node key or its session token |
 | Installer and updates | Velopack | Per-user, no admin, delta updates, a "restart to update" API |
 | Web live updates | Polling (3 s while a job runs), only on the Nodes tab | No push infrastructure exists. SSE is the later upgrade |

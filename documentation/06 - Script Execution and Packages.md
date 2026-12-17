@@ -28,6 +28,7 @@ package.zip
   "runtimeApi": 1, "targetFramework": "net10.0", "frameworks": ["Microsoft.NETCore.App"],
   "entryPoint": { "assembly": "DiGi.Node.Packages.Solar.dll", "type": "DiGi.Node.Packages.Solar.Classes.SolveTask" },
   "capabilities": ["gis.read"],
+  "sandbox": "Lpac",
   "parameters": { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "countyIds": { "type": "array", "items": { "type": "integer" } } } },
   "files": [ { "path": "lib/DiGi.Core.dll", "sha256": "…", "size": 252928 } ],
   "execution": { "idempotent": true, "maxAttempts": 5, "checkpoints": false },
@@ -52,6 +53,12 @@ package.zip
 - **Execution:** whether the job may run again after an interruption (`idempotent`), how many claims it may take
   (`maxAttempts`) and whether it saves checkpoints. The server caps both by trust level
   ([16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again)).
+- **Sandbox** (D42): `Lpac` or `AppContainer` (`NodeSandboxMode`: `Undefined = 0`, `AppContainer = 1`, `Lpac = 2`),
+  part of the signed manifest, so no server flag can lower it. **`Lpac` is the default for a new package** and is kept
+  when the package's start fact passes under LPAC; `AppContainer` is chosen per package only with a recorded reason
+  (the denied DLL or object, measured). A missing or `Undefined` value, or `Lpac` together with the `gpu` capability,
+  fails as `PackageRejected` (under LPAC a GPU silently becomes the software adapter). Stage-2 user packages are always
+  `Lpac`: the compile service sets it and the user cannot choose.
 - **Requirements:** what the machine must have (`minimum`) and what makes the job run well (`recommended`), §2.1.
 - **Parameters:** a JSON Schema subset (types, ranges, enums, required). The web page renders the run form from it
   ([10](10%20-%20Web%20UI.md)). The server validates `inputJson` against it before queueing, and the package validates again.
@@ -88,7 +95,7 @@ package.zip
 | Aspect | Design |
 |---|---|
 | Start | The tray creates the process **suspended** inside a Job Object, applies limits, then resumes it, so no code runs outside the limits (Microsoft's recommended order, see Sources) |
-| Sandbox | AppContainer, one profile per job, with no Windows capabilities: no network, no access to user files or the registry outside its own folder ([07 §4](07%20-%20Security.md#4-the-sandbox)) |
+| Sandbox | AppContainer, one profile per job, with no Windows capabilities, **LPAC when the manifest says `Lpac`** (D42): no network, no access to user files or the registry outside its own folder ([07 §4](07%20-%20Security.md#4-the-sandbox)) |
 | Limits | The job's own Job Object, nested in the node's budget Job Object (§3.2): memory = the job's reservation, core affinity = its granted threads, `BELOW_NORMAL` priority, active processes = `resources.processes` (default 1), kill-on-close, UI restrictions (no clipboard, no desktop switching). The CPU cap sits on the budget job |
 | Folder | `%LOCALAPPDATA%\DiGi.Node\jobs\<jobId>\`: a scratch folder, the only writable path, ACL-granted to the container SID and deleted after the job |
 | Loading | A custom `AssemblyLoadContext` resolves each assembly name to its file in the package cache, using the manifest's file map. Native libraries resolve through `LoadUnmanagedDll`. Nothing is copied |
@@ -184,8 +191,8 @@ alone; Exit or a crash kills every job at once (kill-on-close on the budget job)
 
 **6. What the budget does not cap:** memory bandwidth and cache contention between jobs, disk I/O (a Job Object I/O
 rate limit exists since Windows 10 and is untested here), the network (the tray runs at most two large downloads at a
-time on the data channel), and GPUs: a `gpu` job reserves a whole GPU (one job per GPU), runs in a plain AppContainer,
-never LPAC, and fails with `GpuUnavailable` if its device is a software adapter (D32).
+time on the data channel), and GPUs: a `gpu` job reserves a whole GPU (one job per GPU), runs in a plain AppContainer
+(`"sandbox": "AppContainer"`, a `gpu` package declaring `Lpac` is rejected), and fails with `GpuUnavailable` if its device is a software adapter (D32).
 
 **7. Visibility.** The heartbeat reports the budget and the running jobs ([04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status));
 the Nodes tab shows a load line such as "3 jobs · 18 of 24 threads · 29 of 38 GB"

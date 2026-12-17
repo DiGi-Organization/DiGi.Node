@@ -74,7 +74,7 @@ The node compiles in a **ceiling per trust level**. The server can ask for less,
 |---|---|:-:|:-:|
 | `gis.read` | GET on the GIS data routes as the owner | ✅ | ✅ |
 | `gis.write.<area>` | One named write route as the owner. **None is defined for shared tables, and package publishing refuses one (D38):** shared data is written only by server sinks. Reserved for a future table private to its owner | reserved | reserved |
-| `gpu` | D3D12 device access (ComputeSharp), in a plain AppContainer (measured: [18 §12](18%20-%20Workflows%20and%20Artifacts.md#12-sandbox-and-load-tests-2026-12-17)); never LPAC; the worker refuses a software adapter | ✅ | ❌ (stage 3+) |
+| `gpu` | D3D12 device access (ComputeSharp), in a plain AppContainer (measured: [18 §12](18%20-%20Workflows%20and%20Artifacts.md#12-sandbox-and-load-tests-2026-12-17)); never LPAC (`gpu` + `"sandbox": "Lpac"` is rejected, D42); the worker refuses a software adapter | ✅ | ❌ (stage 3+) |
 | `files.read.user-picked` | Read a file or folder that **the user picks in the tray** for this job | ✅ | ✅ with confirmation |
 | `network.any` | Direct internet access | ❌ | ❌ |
 | `process.spawn` | One child process (needed by CPython). Children of an AppContainer process inherit its token, so they stay in the same container and the same Job Object. A canary proves that the child cannot open `%USERPROFILE%` or a socket either | only for the CPython library package | ❌ |
@@ -99,9 +99,18 @@ needs a tray release. That is intentional.
    directory set to the job folder.
 4. **Inherited anonymous pipes** as the only channel to the tray.
 
-Low-privilege AppContainer (LPAC, Windows 10 1703+) is stricter still, because it also hides most system objects. It
-breaks more of .NET's start-up (crypto providers, the globalization ICU data). The default is a plain AppContainer;
-whether LPAC works is evaluated in phase 1 (Q12).
+**LPAC per package (D42).** A low-privilege AppContainer (LPAC, Windows 10 1703+) is stricter still: the token opts
+out of `ALL APPLICATION PACKAGES`, so only objects granted to `ALL RESTRICTED APPLICATION PACKAGES`, the container
+SID or a capability stay reachable, which hides most system objects. Each package's signed manifest declares
+`"sandbox": "Lpac"` or `"AppContainer"` ([06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package)):
+- **`Lpac` is the default** and is kept when the package's start fact passes under LPAC. Measured: .NET 10 starts and
+  runs managed code under LPAC, and the job folder and the package-cache capability grants still apply.
+- **`AppContainer` only with a measured reason** recorded with the package: EnergyPlus (its `python312.dll` is denied
+  while it loads, [18 §12](18%20-%20Workflows%20and%20Artifacts.md#12-sandbox-and-load-tests-2026-12-17)) and every
+  `gpu` package (LPAC silently falls back to WARP). `gpu` + `Lpac` is rejected.
+- The worker logs the mode it used, and "What this job did" shows it. A new tool or package version re-runs the start
+  fact in its declared mode.
+- Stage-2 user packages are always `Lpac`.
 
 ### 4.2 Known gaps (be explicit)
 - **GPU:** closed for the plain AppContainer (measured 2026-12-17: a ComputeSharp 3.2 shader ran on the real GPU

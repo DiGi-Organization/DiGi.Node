@@ -333,7 +333,8 @@ A reference's `expires_at` is set when its workflow reaches a terminal state; th
 1. **Code in tool input.** A native tool may run code from its input (EnergyPlus `PythonPlugin:*`). The step must check
    its tool's input (T30); the sandbox contains a failure, but code from data is still a defect.
 2. **Redistributable tools only** (§6). A tool installed by the user is out of scope.
-3. **LPAC does not run EnergyPlus yet** (§12). The plain AppContainer is the baseline.
+3. **LPAC does not run EnergyPlus** (§12): its `python312.dll` is denied while it loads. The EnergyPlus step declares
+   `"sandbox": "AppContainer"` with that reason (D42); steps without a native tool or GPU declare `Lpac`.
 4. **All data passes through the server:** storage, retention and quotas are needed, and steps must reduce on the node.
 5. **Artifacts are a cross-version contract** (§4.5), and their types an allowlist (§4.4).
 6. **Purity is declared, not enforced.** Memoisation trusts `deterministic: true`; a wrong declaration reuses a stale
@@ -370,8 +371,23 @@ A .NET 10 process launched the same way:
 | TCP to `api.digiproject.uk:443` | allowed | **denied** (no name resolution) | **denied** |
 
 Conclusions: an AppContainer with no capabilities runs EnergyPlus with the same results and no measurable cost, and
-blocks files and network. Under LPAC one load-time dependency of `energyplus.exe` is denied; which one is a phase-1
-spike item (Process Monitor), and LPAC becomes a per-tool option rather than the default (Q12).
+blocks files and network. Under LPAC one load-time dependency of `energyplus.exe` is denied, measured below; LPAC is
+declared per package (Q12, D42).
+
+**Which DLL LPAC denies** (the same launcher, a probe calling `LoadLibraryExW` on each EnergyPlus dependency in turn):
+
+| DLL | AppContainer | LPAC |
+|---|---|---|
+| `vcruntime140.dll`, `vcruntime140_1.dll`, `msvcp140.dll` (tool folder) | loaded | loaded |
+| `shell32`, `user32`, `gdi32`, `ws2_32`, `wsock32`, `advapi32`, `bcrypt`, `version` (system) | loaded | loaded |
+| `python312.dll` (EnergyPlus's embedded Python, imported by `energyplusapi.dll`) | loaded | **error 5, access denied** |
+| `energyplusapi.dll` | loaded | error 5 (needs `python312.dll`) |
+| `python312.dll` with `DONT_RESOLVE_DLL_REFERENCES` or as a data file | loaded | **loaded** |
+| `python312.dll` with its embedded manifest removed | | error 5 |
+
+So the file itself is readable under LPAC; the denial happens while the loader initialises it (its imports or its
+`DllMain`), not on the file's ACL nor its manifest. The exact object is not identified (Process Monitor would show it)
+and is not needed: `energyplusapi.dll` imports `python312.dll` statically, so EnergyPlus needs the plain AppContainer.
 
 **Load control with several jobs** (Q23, the design in [06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). Each test job ran in its own Job Object,
 nested in a parent budget Job Object, on a 32-thread machine; no AppContainer (nesting does not depend on it):
@@ -428,7 +444,7 @@ production); the Office application itself cannot be driven from the sandbox, an
   counts; an empty map fails unless `allowEmpty`; a workflow past its deadline cancels its jobs; a cancelled workflow
   creates no new jobs; an interrupted mapped job resumes or reruns by [16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again).
 - **Job token:** downloads only the job's inputs, uploads only its outputs, and is refused after the claim ends.
-- **Tools (phase 3 gate):** the EnergyPlus step runs in the AppContainer on a clean Windows 11 and Windows 10 machine and
+- **Tools (phase 3 gate):** the EnergyPlus step runs in its declared mode (`AppContainer`, D42) on a clean Windows 11 and Windows 10 machine and
   matches a normal run byte for byte; the tools folder is not writable from a job; an IDF with a `PythonPlugin:*` object
   is refused before `energyplus.exe` starts.
 
