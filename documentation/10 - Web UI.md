@@ -37,7 +37,7 @@ Each tab is its own server route and its own view; the tab bar is a row of links
 - Refresh, back button and middle-click behave as users expect, with no JavaScript tab state.
 
 ### 1.3 Routes (DiGi.User.WebAPI.UI)
-| Route | Action | View (resolved by the host) |
+| Route | Action | View (shipped by DiGi.User.WebAPI.UI, D50) |
 |---|---|---|
 | `GET /settings` | 302 → `/settings/account` | — |
 | `GET /settings/account` | sign-in check → view | `Views/User/SettingsAccount.cshtml` |
@@ -47,17 +47,21 @@ Each tab is its own server route and its own view; the tab bar is a row of links
 
 - One public action per route, each with a unique route name (`UserController_SettingsAccount`, …), as
   `Coding - WebAPI Contracts.md` requires.
-- **A host that does not offer a tab:** the action checks the view exists (`ICompositeViewEngine.FindView`) and answers
-  **404**, never a 500 from a missing view. DiGi.WebAPI.UI (`digi.digiproject.uk`) offers only **Account** for now: its
-  current `Settings.cshtml` becomes `SettingsAccount.cshtml`, and its tab bar shows a single tab (or none; host choice).
-  Whether `digi.digiproject.uk` gets AI Integration and Nodes too is Q24 in [13](13%20-%20Decisions%20and%20Open%20Questions.md).
-- The tab bar partial `_SettingsTabs.cshtml` is **host markup** (it lists the tabs the host has), not part of the
-  library.
+- **Shared views (D50):** DiGi.User.WebAPI.UI is a Razor class library and ships the three tab views, the tab bar
+  partial `_SettingsTabs.cshtml` and the settings styles. A host keeps only its layout and may override a view by placing
+  its own at the same path.
+- **Which tabs a host offers:** each host lists them in its user options (`SettingsTabs`). A tab it does not list answers
+  **404**, and the tab bar shows only the listed tabs. `gis.digiproject.uk` and `digi.digiproject.uk` (DiGi.WebAPI.UI)
+  both list Account, AI Integration and Nodes, so a user sees the same settings on either site. Sections that need a host
+  feature (the AI Assistant preferences) show only on a host that has it.
+- **Sign-in stays per host:** the session cookie is host-only (`UserTokenCookieOptions`, no `Domain`), so a user signs
+  in once on each site. The data is common because both hosts talk to the same user service. The tray's pairing link
+  opens `gis.digiproject.uk/settings/nodes/pair`.
 
 ### 1.4 Guideline impact
 `Coding - WebAPI Access Tokens.md` §1 and §4 name the GIS host's `Views/User/Settings.cshtml` as the page of the token
 card. When the split lands, that guideline is updated in the same change (through the `digi-guideline-change`
-workflow): the card moves to `SettingsAI.cshtml`, and the `data-role` hooks and `digiUser.setupAccessTokens('<section
+workflow): the card moves to `SettingsAI.cshtml` in DiGi.User.WebAPI.UI (D50), and the `data-role` hooks and `digiUser.setupAccessTokens('<section
 id>')` stay as they are.
 
 ## 2. Nodes tab
