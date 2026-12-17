@@ -16,7 +16,8 @@ event model.
    - **What you can do now**, as buttons: Cancel, Run again, Approve on the machine, Remove, "This wasn't me".
 3. **The user is told before, not only after.** Every point where their consent is needed shows what will happen and
    what it allows before they confirm (§5).
-4. **Security events cannot be muted.** They always reach the web feed, plus e-mail when available (Q10). Other
+4. **Security events cannot be muted.** They always reach the web feed, the bell and the tray, and stay pinned in the
+   bell until read. E-mail joins them once it is turned on (D40: not in phase 1). Other
    categories can be tuned per channel (§6).
 5. **Nobody learns more than they could see on the page.** A notification carries no secret, no job input or result,
    and for shared machines only the fields of [15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what). E-mails carry a
@@ -31,12 +32,13 @@ event model.
 | **Bell** in the site header, and the count on the **Nodes** tab | Unread events of severity Warning and above, plus decisions waiting for the user | On any page of the site, while signed in |
 | **Inline banners** on the Nodes tab | Open decisions: an invitation to answer, an approval waiting at a machine, an update that is required, a sandbox failure | On the Nodes tab, until resolved |
 | **Tray** (toasts, the window's banner and its **Activity** list, [08 §2](08%20-%20Tray%20Application.md#2-tray-icon-and-menu)) | Events about *this* machine: jobs starting and ending on it (a member's included), approvals needed at it, updates, sandbox, removal, lost connection | At the machine, also when the browser is closed |
-| **E-mail** (Q10) | Security events (always), plus the user's chosen categories, for example "long job finished" | Away from the site |
+| **E-mail** (D40: **not in phase 1**) | Once turned on: security events (always), plus the user's chosen categories, for example "long job finished". Until then the Notifications page shows the column greyed out, "E-mail is not available yet" | Away from the site |
 | **AI Assistant chat** | For jobs it started: the confirmation card, then the outcome when the user next asks, through `get_node_job` and `list_node_events` ([10 §4.1](10%20-%20Web%20UI.md#41-the-ai-assistant-stage-1-tools-and-stage-3-scripts)) | In the conversation |
 
 ## 3. Event catalogue
 Severity: **Info** goes to the feed only. **Notice** also goes to the tray and to e-mail when chosen. **Warning**
-raises the bell and the tray. **Security** raises the bell and the tray, always sends e-mail, and cannot be muted.
+raises the bell and the tray. **Security** raises the bell and the tray, stays pinned in the bell until read, sends e-mail once e-mail is on (D40),
+and cannot be muted.
 **Decision** means the user must act; it shows a banner until resolved.
 
 "Who is told": **C** the job's creator, **O** the machine's owner, **M** the member concerned, **I** an invitee.
@@ -165,6 +167,8 @@ Each of these shows, before the user confirms, what will happen and what it allo
 | Info | always | — | off | — |
 
 - The **feed always keeps everything**: preferences choose where an event *also* goes, never whether it is recorded.
+- The **E-mail** column is greyed out with "E-mail is not available yet" until e-mail is turned on (D40); the chosen
+  defaults are stored already, so turning it on needs no user action.
 - The tray has its own local toggle for toasts ("Quiet while I work"); its window's Activity list is not affected.
 
 ## 7. Implementation
@@ -194,7 +198,8 @@ That is enough to *show* the right state, but not to *tell* a user who is not lo
    events;
 3. writes the "job cannot start" events for jobs queued more than 2 minutes with no available machine that fits, at
    most once an hour per job;
-4. sends pending e-mails (Q10), batched per recipient per minute.
+4. passes pending e-mails, batched per recipient per minute, to `INodeMailSender`. **Phase 1 registers a sender that
+   sends nothing** (D40), so `emailed_at` stays `NULL`; turning mail on later is configuration and one implementation.
 
 The lazy sweeps stay, so the page is correct even if the timer is late. Status is still **derived on read**
 ([13](13%20-%20Decisions%20and%20Open%20Questions.md) D9); the timer only adds events. It takes the cancellation token
@@ -210,7 +215,7 @@ minute are one event with a count; one job's events coalesce in the bell ("Solar
 |---|---|
 | Web feed, bell, tab count | `GET node/user/events?after=&take=` and `POST node/user/events/read`, polled with the machine list (10 s on the Nodes tab, 60 s for the bell elsewhere, paused when the tab is hidden). `node.read` tokens may read events ([04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-some-read-routes-also-accept-a-token)) |
 | Tray | The heartbeat answers `eventSerial`; when it is higher, the tray fetches `GET node/events?after=` for events about **its** machine (no other machine's events, no job inputs) |
-| E-mail | The timer sends pending rows by the recipient's preferences (Q10). Plain text, a summary and a link, no data. A "This wasn't me" link opens the signed-in page; it never acts from the e-mail itself |
+| E-mail | Off in phase 1 (D40). Once on: the timer hands pending rows to `INodeMailSender` by the recipient's preferences. Plain text, a summary and a link, no data. A "This wasn't me" link opens the signed-in page; it never acts from the e-mail itself |
 | Assistant | `list_node_events` (read, recent events about the user's machines and jobs) and `get_node_job` (with its events). Event text is data from machines and other users, so it is treated as possibly injected ([07](07%20-%20Security.md) T28) |
 
 ## 8. Facts and checks
@@ -232,5 +237,5 @@ minute are one event with a count; one job's events coalesce in the bell ("Solar
 | [07](07%20-%20Security.md) | Privacy section points to §4.1 |
 | [08](08%20-%20Tray%20Application.md) | Toasts and the Activity list driven by events; "About this machine's data" |
 | [10](10%20-%20Web%20UI.md) | §2.5 Activity and notifications; job details "What this job did"; the Assistant's `list_node_events` |
-| [12](12%20-%20Roadmap.md) | Events in phase 1 issues; e-mail after Q10 |
+| [12](12%20-%20Roadmap.md) | Events in phase 1 issues; the `INodeMailSender` seam in phase 1, e-mail turned on in phase 4 at the latest (D40) |
 | [13](13%20-%20Decisions%20and%20Open%20Questions.md) | D25, D26; Q35 |

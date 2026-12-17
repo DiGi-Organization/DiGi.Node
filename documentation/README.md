@@ -58,7 +58,7 @@ code exists yet.
    it runs elsewhere only if its package is idempotent. Results go through a durable outbox, every transition is
    idempotent, and a slow transfer never delays a lease renewal ([16](16%20-%20Interruptions%20and%20Slow%20Networks.md)).
 8. **Nothing happens silently.** Every action is an event, written with the change it records, shown in the activity
-   feed, the bell, the tray and (for security and chosen categories) e-mail, with who did it and what the user can do
+   feed, the bell, the tray and, once turned on (D40), e-mail for security and chosen categories, with who did it and what the user can do
    next. The user can always see what is collected and what each job did ([17](17%20-%20User%20Information%20and%20Notifications.md)).
 9. **Nodes run steps, the server runs workflows.** A step is a pure function from DiGi objects to DiGi objects with
    no network; steps exchange content-addressed artifacts through the server, which fans work out with `map`, collects

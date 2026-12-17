@@ -48,7 +48,7 @@ sequenceDiagram
 1. **Invitation:** the owner enters an e-mail address in the machine's **Share** dialog (Settings → Nodes,
    [10 §2.4](10%20-%20Web%20UI.md#24-sharing-a-machine)). The answer never reveals whether the address has a DiGi account
    (no account enumeration). An invitation to an unknown address is stored but can never be accepted, and expires.
-2. **Acceptance:** the invitee sees the invitation in their own Nodes tab (and an e-mail, if Q10 allows). Accepting
+2. **Acceptance:** the invitee sees the invitation in their own Nodes tab (and an e-mail once e-mail is turned on, D40). Accepting
    needs a fresh session, like pairing approval, and shows the disclosure of §8. The member chooses there whether their
    jobs on this machine may **write** data (`allowWrite`, default off, §8).
 3. **Expiry:** 7 days. A declined or expired invitation leaves no access.
