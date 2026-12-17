@@ -51,6 +51,9 @@ raises the bell and the tray. **Security** raises the bell and the tray, always 
 | A machine has been offline for 24 h, or came back after more than 24 h | O | Notice | Remove machine |
 | A machine has been unused for 83 days and will be **disconnected in 7 days** (90-day rule, [04 §2.1](04%20-%20Node%20Protocol.md#21-rules)) | O | Warning | Keep it: start the tray · Remove now |
 | A machine was disconnected after 90 days unused | O | Notice | Connect again |
+| A machine's key moved from TPM to software storage at a rotation ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules) rule 5) | O | **Security** | This wasn't me (removes the machine) |
+| Repeated failed session signatures for a machine ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)) | O | **Security** | Remove the machine |
+| A machine's results were **disputed**: a server spot check disagreed, the batch was rejected (D38, [07 §6](07%20-%20Security.md#6-result-integrity)) | O, C | Warning | Clear the mark (owner); Run again elsewhere |
 | An update is available / **required** (the machine takes no jobs) | O; tray at the machine | Notice / **Decision** | Update on the machine |
 | A machine was updated to a new version | O | Info | — |
 | The **sandbox check failed** on a machine (it takes no jobs) | O; tray | **Decision** | Show diagnostics · Report problem |
@@ -85,6 +88,7 @@ raises the bell and the tray. **Security** raises the bell and the tray, always 
 | A job was **cancelled**: by you, by the machine's owner, because access was revoked, or because the machine was removed | C | Notice; Warning if not by you | Run again |
 | A job **expired** (its machine did not come back in time) | C | Warning | Run again (from its last checkpoint) |
 | A result arrived after the job had ended and was not used | C | Notice | Log |
+| Results kept private: the account is not a shared-data writer, so the sink stored them as a workflow output instead of the shared table (D38) | C | Info | Download result |
 | A job's results and log will be deleted in 7 days (90-day retention, [05 §5](05%20-%20Database.md#5-retention)) | C | Info | Download result |
 
 ### 3.4 Account, tokens and the Assistant

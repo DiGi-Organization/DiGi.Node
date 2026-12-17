@@ -57,8 +57,8 @@ DiGi.Node.Packages.Solar (net10.0 class library)
 deliberately low so that a laptop can take a small county part; the recommendation and the speed score in the machine
 list tell the user where a large one belongs. P0 replaces these figures with measured peaks.
 
-**Capabilities:** none on the node. The server source reads the tiles, and the server sink writes the results with the
-owner's `AllowUpdateSolarRadiationData`, unchanged ([18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)).
+**Capabilities:** none on the node. The server source reads the tiles, and the server sink spot-checks 2 % of each batch and
+writes the results only for an account in `SharedDataWriterUserIds` (D38); other accounts get them as a private output ([18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)).
 `skipExisting` is applied by the source, which leaves solved buildings out of the tiles.
 
 **Progress:** the engine reports a running building count (`ProcessedBuildingCount`). The total is the number of

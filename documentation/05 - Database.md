@@ -73,6 +73,7 @@ no longer has, or accounts that seem to have no machines.
 | `accept_shared_jobs` | `boolean NOT NULL DEFAULT false` | From the heartbeat: the tray's local consent ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Shown to members, never set by the server |
 | `down_kbps`, `rtt_ms` | `int NULL` | Measured by the tray, from the heartbeat ([16 §8.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#83-the-broker-on-a-slow-or-broken-link)) |
 | `last_seen_at` | `timestamptz NULL` | |
+| `disputed_at`, `disputed_job_id` | `timestamptz NULL`, `uuid NULL` | Set when a server spot check disagreed with this machine's results (D38); the machine is left out of "any of my machines" and "any machine I can use" until the owner clears it |
 | `last_ip_country` | `text NULL` | Coarse location only; never the IP itself (privacy) |
 | `created_at`, `revoked_at` | `timestamptz` | |
 
@@ -117,7 +118,7 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 | `trust` | `smallint NOT NULL` | `PackageTrust`: `Undefined = 0`, `System = 1`, `User = 2` |
 | `manifest` | `jsonb NOT NULL` | Entry point, capabilities, parameter schema, `runtimeApi`, `execution`, dependency hashes |
 | `runtime_api` | `int NOT NULL` | Copied from the manifest, so the claim filters on a column, not on a `jsonb` cast |
-| `requires_write` | `boolean NOT NULL` | Any `gis.write.*` capability; the claim checks it against `node_access.allow_write` |
+| `requires_write` | `boolean NOT NULL` | Any `gis.write.*` capability; the claim checks it against `node_access.allow_write`. Always `false` today: no write capability on a shared table exists (D38) |
 | `min_logical_processors`, `min_memory_mib`, `min_free_disk_gib`, `min_gpu_memory_mib`, `min_benchmark_multi_thread` | `int NULL` | `requirements.minimum` from the manifest; `NULL` = no minimum ([06 §2.1](06%20-%20Script%20Execution%20and%20Packages.md#21-requirements)) |
 | `requires_gpu`, `allow_on_battery` | `boolean NOT NULL` | Defaults `false` and `true` |
 | `idempotent`, `max_attempts` | `boolean NOT NULL`, `int NOT NULL` | From `execution`, after the server's ceilings ([16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again)) |

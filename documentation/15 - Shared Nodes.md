@@ -81,7 +81,8 @@ With it, sharing needs the person who controls the machine.
   owner, so a member's job reads and writes as the **member**, with the member's permissions, and its results land in
   the member's rows. The node owner gains no data permission from running it.
 - **Capabilities:** the claim refuses a member's job when the package needs a `gis.write.*` capability and the member
-  did not set `allowWrite` on this grant. The job token carries exactly the package's capabilities, never more
+  did not set `allowWrite` on this grant. None exists today: shared tables are written only by server sinks (D38), so
+  the rule is for a future table private to its owner. The job token carries exactly the package's capabilities, never more
   ([04 §4.2](04%20-%20Node%20Protocol.md#42-the-job-token)).
 - **User packages (stage 2):** a member's own scripts run on a shared node only when the owner allowed it on that
   grant (`allowUserPackages`, default off) **and** the person at the machine approved that package hash in the tray.

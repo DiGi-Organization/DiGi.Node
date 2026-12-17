@@ -95,5 +95,5 @@ Python follows C# in stage 2 at the earliest ([06 §8](06%20-%20Script%20Executi
 | **User package** | A package that the server compiles from a user's or a model's C# source and signs with the online server key |
 | **Worker** | `DiGi.Node.Worker.exe`. One process per job, sandboxed, started by the tray |
 | **Broker** | The part of the tray that carries the worker's requests to the Web API and checks each one against the job's allowlist |
-| **Capability** | A named permission in the package manifest, such as `gis.read` or `gis.write.solarradiation`. It maps to a route allowlist |
+| **Capability** | A named permission in the package manifest, such as `gis.read` or `gpu`. It maps to a route allowlist |
 | **Heartbeat** | A node's periodic `POST` that keeps it "available" and returns any pending commands (cancel, update) |

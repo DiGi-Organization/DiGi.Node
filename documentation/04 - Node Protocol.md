@@ -270,7 +270,7 @@ then compares only scores of the same version (Q33).
   "checkpointJson": null, "checkpointSeq": 0, "attempt": 1,
   "package": { "sha256": "9f2e…", "manifestSha256": "41aa…", "trust": 1, "entryPoint": "DiGi.Node.Packages.Solar.SolveTask" },
   "inputJson": "{ \"countyIds\": [1201], \"radii\": [0,50,100] }",
-  "capabilities": ["gis.read", "gis.write.solarradiation"],
+  "capabilities": ["gis.read"],
   "jobToken": "digi_job_…", "jobTokenExpiresAt": "2026-12-16T14:05:00Z",
   "execution": { "idempotent": true, "maxAttempts": 5, "checkpoints": false },
   "limits": { "wallClockMinutes": 720, "memoryMiB": 16384, "maxCpuPercent": 75 },

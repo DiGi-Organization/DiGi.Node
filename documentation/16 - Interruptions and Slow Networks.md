@@ -241,7 +241,7 @@ lose the lease of a perfectly healthy job.
   nodes coming back after a server restart do not arrive in the same second. A response with `Retry-After` (429, 503)
   is obeyed.
 - **What is retried:** every control request (they are idempotent and claim-checked, §2.4), GET requests, and broker
-  writes to routes marked idempotent in the compiled route table (`gis.write.solarradiation` upserts). Any other write
+  writes to routes marked idempotent in the compiled route table (none on shared tables today, D38). Any other write
   that failed **after it was sent** is not retried: the package gets the error, because the tray cannot know whether
   the server applied it (E10).
 - `nextHeartbeatSeconds` and `Retry-After` let the server slow every node down without a release ([04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status)).

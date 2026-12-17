@@ -41,12 +41,13 @@ pass with the canary package (a long-running variant that saves checkpoints).
 ## Phase 2 — Pilot (stage 1 with one script)
 | # | Repository | Scope | Labels | Blocked by |
 |---|---|---|---|---|
-| 2.1 | DiGi.Node | Server steps for the pilot: `server.gis.buildingtiles` (by county part `id`, with the context radius and `skipExisting`), `server.gis.epw`, `server.gis.storesolarradiation` (validation per element, the existing permission) and the signed solar system workflow ([18 §9](18%20-%20Workflows%20and%20Artifacts.md#9-example-the-solar-pilot-as-a-workflow)) | `type: feature`, `priority: medium`, `ai: heavy` | 1.14 |
+| 2.1 | DiGi.Node | Server steps for the pilot: `server.gis.buildingtiles` (by county part `id`, with the context radius and `skipExisting`), `server.gis.epw`, `server.gis.storesolarradiation` (validation per element, `SharedDataWriterUserIds` with a fact per meaning, results of other accounts kept as a private output, the 2 % server re-solve with a parity fact and a planted-mismatch fact that rejects the batch, the disputed mark; D38, [07 §6](07%20-%20Security.md#6-result-integrity)) and the signed solar system workflow ([18 §9](18%20-%20Workflows%20and%20Artifacts.md#9-example-the-solar-pilot-as-a-workflow)) | `type: feature`, `priority: medium`, `ai: heavy` | 1.14 |
 | 2.2 | DiGi.GIS.PostgreSQL | R2: separate the solar compute of `WebAPIBuildingSolarRadiationSolveTask` from its HTTP calls into a UI-free library without ASP.NET | `type: refactor`, `priority: medium`, `ai: heavy` | — |
 | 2.3 | DiGi.GIS.PostgreSQL.UI | The tray's task calls the separated compute. No behaviour change | `type: refactor`, `priority: low`, `ai: light` | 2.2 |
 | 2.4 | DiGi.GIS.PostgreSQL (Q22) | `DiGi.Node.Packages.Solar`: the `SolveStep` adapter, parameter schema, facts on tile artifacts from `DiGi.Test/files` | `type: feature`, `priority: medium`, `ai: standard` | 1.14, 2.2 |
 | 2.5 | DiGi.Node | P0 measurement report (data volumes, compression, server CPU), recorded in [11 §4](11%20-%20Pilot%20-%20Solar%20Radiation.md#4-data-volumes). Includes the uplink bytes for one county part before and after `gzip` in nginx, and nginx's `client_max_body_size` and `proxy_read_timeout` against [16 §8.7](16%20-%20Interruptions%20and%20Slow%20Networks.md#87-the-proxies-cloudflare-free-plan-and-nginx) | `type: performance`, `priority: high`, `ai: standard` | — (can start now) |
 | 2.6 | DiGi.Node | P3 end-to-end acceptance ([11 §6](11%20-%20Pilot%20-%20Solar%20Radiation.md#6-acceptance-criteria-pilot-done)) | `type: test`, `priority: medium`, `ai: heavy` | 1.11, 1.15, 2.1, 2.4 |
+| 2.7 | DiGi.GIS.WebAPI | The direct write routes `setsolarradiation` and `setsolarradiations` check the same writer list as the sinks, instead of only the service-wide `AllowUpdateSolarRadiationData` flag (today every account writes while it is on, and the last writer wins; [07 §6](07%20-%20Security.md#6-result-integrity)). A refusal fact for an account outside the list. Independent of DiGi.Node, can start now | `type: bug`, `priority: high`, `ai: standard` | — |
 
 ## Phase 3 — Stage 1 complete
 - Migrate further node-suitable tasks as system packages (verification, courtyard audit, heat demand once it has a Web
@@ -71,7 +72,7 @@ pass with the canary package (a long-running variant that saves checkpoints).
 | DiGi.Node.WebAPI | Compile endpoint (quota-limited), analyzer pass, the signer process, user packages, the release-key-signed server key list |
 | DiGi.Node.UI | First-run confirmation, per-hash approvals, `AutoApproveOwnScripts` |
 | Web | "My scripts" editor, validate and save, versions |
-| Security | Result-integrity decision (Q6) before any non-operator write capability (proof of possession is in phase 1, D37) |
+| Security | Nothing left from Q4 and Q6: proof of possession is in phase 1 (D37), and shared writes go only through sinks with trusted writers and spot checks (D38, phase 2) |
 | Python | CPython embeddable as a library package (only if a concrete script needs it) |
 
 ## Phase 5 — Stage 3: AI Assistant

@@ -27,7 +27,7 @@ package.zip
   "name": "digi.solar.buildingradiation", "version": "1.0.0", "trust": 1,
   "runtimeApi": 1, "targetFramework": "net10.0", "frameworks": ["Microsoft.NETCore.App"],
   "entryPoint": { "assembly": "DiGi.Node.Packages.Solar.dll", "type": "DiGi.Node.Packages.Solar.Classes.SolveTask" },
-  "capabilities": ["gis.read", "gis.write.solarradiation"],
+  "capabilities": ["gis.read"],
   "parameters": { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "countyIds": { "type": "array", "items": { "type": "integer" } } } },
   "files": [ { "path": "lib/DiGi.Core.dll", "sha256": "…", "size": 252928 } ],
   "execution": { "idempotent": true, "maxAttempts": 5, "checkpoints": false },
@@ -100,7 +100,7 @@ package.zip
 The worker has no network. Its `HttpClient` uses a `BrokerHttpMessageHandler`, which serialises each request
 (`method`, relative path, query, headers from an allowlist, body ≤ 8 MiB) onto stdout. The tray:
 1. Matches the path template against the job's capability allowlist (for example `gis.read` → `GET gis/buildingmodel/*`,
-   `GET gis/epwfile/*`; `gis.write.solarradiation` → `POST gis/buildingsolarradiation/setsolarradiations`).
+   `GET gis/epwfile/*`). No write capability on a shared table exists: shared data is written only by server sinks (D38).
 2. Refuses anything else with a synthetic 403 and logs it to the job log.
 3. Sends it to the **fixed** base URI (`api.digiproject.uk`) with `Authorization: Bearer digi_job_…`, so a script cannot
    choose a host.

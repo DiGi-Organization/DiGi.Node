@@ -40,7 +40,7 @@ Risk = likelihood × impact before mitigation (H/M/L). "Residual" is after mitig
 | T5 | **Sandbox escape** (an AppContainer or kernel bug) | L × H | Job Object limits; no child processes; Windows kept up to date (the tray shows a warning when the OS is far behind); the startup canary (§4.3) catches a broken sandbox before any job runs | L |
 | T6 | **Node identity theft** (malware, backups, a shared PC) | M × M | **Proof of possession from phase 1 (Q4, D37):** the node key is a non-exportable P-256 key, TPM-backed where present, created at pairing; the server holds only its public key. Nothing usable is stored on disk: the 15-minute session token lives in the tray's memory, so a backup or a copied data folder holds no secret ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)). The worker never sees the key or the session token. **Key rotation is enforced by the server:** a session of a key older than 30 days opens only the rotate routes. Revocation by deleting the machine ends its sessions at once. A session can only claim jobs: it cannot read the user's data, create jobs or pair. Use from a new country raises a web warning (Q10) | L: malware on the machine can use the key while it is there (out of scope, §1); administrator malware can extract a **software** key, not a TPM key |
 | T7 | **Job token abuse** (leaked from the broker, a log or a dump) | L × M | 15-minute life, bound to the job's lease, capability-scoped. Never written to logs (Serilog templates log ids and hashes only). Dropped when the job ends | L |
-| T8 | **Result poisoning of shared data** | M × H | **In place for the pilot:** writes go only through existing validated routes with existing permissions (`AllowUpdateSolarRadiationData`), and rows carry `user_email` provenance. **Undecided:** staging or server-side spot checks (§6, Q6). Until decided, only the operator's own nodes get `gis.write.*` on shared tables. **Workflows (D30):** nodes write no shared data at all; a server sink validates every element and writes through the existing permission ([18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)) | **M** (pilot). Owner: the repository owner, decision before stage 2 |
+| T8 | **Result poisoning of shared data** | M × H | **Decided (Q6, D38):** nodes hold no write capability on shared tables; only server sinks write them (D30, [18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)). A sink writes only for accounts in `SharedDataWriterUserIds` (empty = nobody); other accounts get their results as a private workflow output. Every batch, trusted or not, passes a **2 % server re-solve**; a disagreement rejects the whole batch and marks the machine disputed. Rows keep `user_email` provenance (§6) | L: a trusted writer who fakes a few buildings in a large batch may pass the 2 % sample; the existing GIS write routes stay open to every account while `AllowUpdateSolarRadiationData` is on, until their own issue lands ([12](12%20-%20Roadmap.md) 2.7) |
 | T9 | **Unsafe deserialization** (`_type` / `System.Type` from network JSON) | M × H | The worker and the server check `_type` against an allowlist of assemblies before deserialising (`Coding - AI Assistant.md` §6.5). `VariableType` no longer carries `System.Type` across the network ([06 §9](06%20-%20Script%20Execution%20and%20Packages.md#9-changes-needed-in-digiscripting)). Size caps before parsing | L |
 | T10 | **Update channel hijack** (fake update, malicious server, downgrade) | L × catastrophic | Velopack feed only over HTTPS from a fixed host. Releases are **not** Authenticode-signed for now (Q18, [09 §3](09%20-%20Installer%20and%20Updates.md#3-code-signing)), which does not weaken this: the updater checks the package SHA from the release index. The index itself is signed with the **offline release key** and checked by the tray before it applies anything (§5), so a compromised server cannot ship a tray. **Monotonic versions:** the tray refuses any update to a version lower than or equal to its own. A key list that drops a currently trusted release key is refused unless it is signed by that key | L |
 | T11 | **Denial of service on the user's machine** (fork bomb, memory, disk, CPU), also by several jobs together | M × M | A **budget Job Object** caps all jobs together (CPU hard cap, memory backstop); each job's nested Job Object holds its reservation (memory limit, its own cores, active-process limit from the manifest), wall clock; the claim reserves before it starts a job; the tray stops claiming and interrupts the newest job under memory pressure ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). Scratch folder quota checked by the tray (disk usage polled; job killed above the cap). "Only when idle" and "Pause" in the tray | L |
@@ -73,7 +73,7 @@ The node compiles in a **ceiling per trust level**. The server can ask for less,
 | Capability | Meaning | System (`trust 1`) | User (`trust 2`) |
 |---|---|:-:|:-:|
 | `gis.read` | GET on the GIS data routes as the owner | ✅ | ✅ |
-| `gis.write.<area>` | One named write route as the owner (for example `setsolarradiations`) | ✅ | ✅ with first-run confirmation |
+| `gis.write.<area>` | One named write route as the owner. **None is defined for shared tables, and package publishing refuses one (D38):** shared data is written only by server sinks. Reserved for a future table private to its owner | reserved | reserved |
 | `gpu` | D3D12 device access (ComputeSharp), in a plain AppContainer (measured: [18 §12](18%20-%20Workflows%20and%20Artifacts.md#12-sandbox-and-load-tests-2026-12-17)); never LPAC; the worker refuses a software adapter | ✅ | ❌ (stage 3+) |
 | `files.read.user-picked` | Read a file or folder that **the user picks in the tray** for this job | ✅ | ✅ with confirmation |
 | `network.any` | Direct internet access | ❌ | ❌ |
@@ -176,15 +176,42 @@ A node runs code on hardware that the server does not control, so **a node's out
 owner's private data this is fine: the owner can only fool themselves. For **shared** tables (`building_solar_radiation`
 is read by everyone) one user could publish fabricated results.
 
+**What exists today (checked 2026-12-17).** `AllowUpdateSolarRadiationData` is **one service-wide flag**, not a
+per-user permission (`GISWebAPIConfigurationFileWatcher.AllowUpdateSolarRadiationData`): when it is on, the write
+routes `setsolarradiation(s)` accept any valid user token. The write is an upsert on
+`(county_id, building_model_id, radius, solver_version)`, so **the last writer wins**, whoever they are; `user_email`
+records who wrote, it does not protect. The checks (`Rejection` in `BuildingSolarRadiationController`) refuse missing
+fields, wrong hour counts and non-finite numbers, not plausible false values. Accounts are created by the operator
+(DiGi.User has no sign-up route), which narrows "every account" to people the operator let in.
+
 | Option | How | Cost |
 |---|---|---|
-| **R1. Permission gate (exists)** | Only users with `AllowUpdateSolarRadiationData` can write. Provenance is kept in `user_email` | None. Trust rests on whoever grants the permission |
-| **R2. Staging** | A node writes to `*_staging`; the server promotes after checks (ranges, NaN, counts) | One more table per result type |
-| **R3. Spot verification** | The server re-solves a random 1–5 % of buildings and compares within tolerance (`reference_parity_tolerance`: bound a percentile, not the maximum) | 1–5 % of the server CPU that was saved |
-| **R4. Redundancy (BOINC style)** | The same work unit on two nodes of different owners; accept on agreement | 2× compute. Shared nodes ([15](15%20-%20Shared%20Nodes.md)) make machines of different owners available to one account, but there is still no public pool to pick an independent second machine from. Not planned |
+| R1. The service-wide flag (exists) | Every account writes while the flag is on | None, and no protection between accounts |
+| R2. Staging per account | Each account publishes into its own layer; readers choose | Every GIS read path changes |
+| **R3. Spot verification** ✅ | The server re-solves a random sample and compares within tolerance (`reference_parity_tolerance`: bound a percentile, not the maximum) | 2 % of the server CPU that was saved |
+| R4. Redundancy (BOINC style) | The same work unit on two nodes of different owners; accept on agreement | 2× compute, and no public pool to pick an independent second machine from. Not planned |
+| **R5. Trusted writers** ✅ | A sink writes shared data only for accounts in `SharedDataWriterUserIds` | One configuration key |
 
-**Recommendation:** R1 for the pilot, because only the owner's own nodes write, with an owner who already has the
-permission. Add R3 before any user other than the operator gets `gis.write.*` on a shared table (Q6).
+**Decision (Q6, D38): R5 + R3, and no node write capability on shared tables.**
+1. **Only server sinks write shared tables** (D30). `gis.write.*` on a shared table is refused at package publishing
+   (§3), and the broker escape hatch ([18 §3.3](18%20-%20Workflows%20and%20Artifacts.md#33-the-broker-based-task-stays-as-an-escape-hatch))
+   gets read capabilities only.
+2. **Trusted writers.** A sink such as `server.gis.storesolarradiation` writes only for the job creator's account if
+   it is in `SharedDataWriterUserIds` (in `Node.json`, its own key, by account id, **empty = nobody**, a fact per
+   meaning, as `Coding - AI Assistant.md` §3.2 asks). For any other account the workflow still runs and the results
+   are kept as a private workflow output for 90 days ("Results kept private", [17](17%20-%20User%20Information%20and%20Notifications.md)).
+   This gates *publishing*, not *using* DiGi.Node, so D36 stands.
+3. **Spot verification for every batch, trusted writers included.** The sink re-solves a random **2 %** of the
+   batch's buildings (at least one) on the server, with the solver version the node reported, and compares them
+   within the parity tolerance at a percentile bound. Agreement: the batch is written. **Disagreement: nothing of the
+   batch is written**, the owner and the job creator get an event, and the machine is marked **disputed** (shown on
+   the Nodes tab) until its owner clears the mark. A disputed machine is not chosen by "any of my machines" or "any
+   machine I can use". The check also catches honest faults: a broken GPU, a bad driver, a bad build.
+4. The sample is drawn by the server after the batch arrives, so a node cannot know which buildings are checked.
+
+**Residual:** a trusted writer who fakes a few buildings in a large batch passes with high probability; the defence
+there is that the writer is trusted and named in `user_email`. The direct GIS write routes, outside DiGi.Node, keep
+the service-wide flag until they check the same writer list ([12](12%20-%20Roadmap.md) issue 2.7).
 
 ## 7. Privacy
 - A node sends its machine name and a **specification**: CPU model and core counts, memory, GPU models and memory,

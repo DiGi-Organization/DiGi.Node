@@ -91,8 +91,8 @@ There is no `HttpClient` on `INodeStepContext`: a step has no network at all, no
 ### 3.3 The broker-based task stays as an escape hatch
 `kind: task` packages keep `INodeJobContext.HttpClient` and the broker with its route allowlist
 ([06 §3.1](06%20-%20Script%20Execution%20and%20Packages.md#31-the-broker)). They are for work that cannot be a pure function:
-live queries whose shape depends on intermediate results, or long interactive tools. They need capabilities, job tokens
-on the target routes and, for writes, the result-integrity decision (Q6). **A task is not a workflow member in stage 1:**
+live queries whose shape depends on intermediate results, or long interactive tools. They need capabilities and job tokens
+on the target routes, and they **read only**: no write capability on shared tables exists for them (Q6, D38). **A task is not a workflow member in stage 1:**
 it produces no artifacts that a step could bind, so the artifact and write rules of §4 and §7 have no bypass. No planned
 workflow needs one; the pilot does not.
 
@@ -247,11 +247,12 @@ release, not packages, because that is where validation and permissions belong.
 | `server.upload` | source | Turns a file or a DiGi object the user uploads into an artifact |
 | `server.gis.buildingtiles` | source | Reads the receiver buildings of a county part with their context radius, by `id` ([Coding - GIS Administrative Data.md](../../DiGi.Maintenance/documentation/AI%20Guidelines/Coding%20-%20GIS%20Administrative%20Data.md)), and writes one artifact per tile |
 | `server.gis.epw` | source | The EPW file for a location, as an artifact (one per location, shared by every tile) |
-| `server.gis.storesolarradiation` | sink | Validates each result (types, building references that belong to the tile, value ranges, solver version) and upserts through the existing permission (`AllowUpdateSolarRadiationData`) |
+| `server.gis.storesolarradiation` | sink | Validates each result (types, building references that belong to the tile, value ranges, solver version), re-solves a random 2 % on the server and compares, then upserts only for an account in `SharedDataWriterUserIds`; any other account's results become a private output (D38, [07 §6](07%20-%20Security.md#6-result-integrity)) |
 | `server.result` | sink | Marks outputs as the workflow result (no write to shared data) |
 
-- A sink is the only way a workflow writes shared data, and it validates every element. Nodes never hold a write
-  capability on shared tables, which settles T8 for workflows and narrows Q6 to the escape hatch (§3.3).
+- A sink is the only way anything writes shared data, and it validates every element, spot-checks a 2 % sample on the
+  server and writes only for trusted writers (D38). Nodes never hold a write capability on shared tables, the escape
+  hatch included (§3.3), which settles T8.
 - A source reads only what the submitting account could read through the corresponding GIS route, with the same
   permission checks, and its parameters are bounded (for example at most 50 county parts per workflow, as in
   [11 §2](11%20-%20Pilot%20-%20Solar%20Radiation.md#2-package-design)).
