@@ -13,7 +13,9 @@ the relay calls. Route and parameter names below are the proposal. Once a route 
 - Statuses: 400 for invalid input, 401 for a missing, unknown or revoked credential, 404 for an unknown resource or one
   owned by someone else (never 403, which would confirm it exists), 409 for a state conflict (a job already finished,
   a lease lost), 413 when a body is over its limit, 426 when the node is below the minimum version, 429 for rate
-  limits, 503 when the database is unavailable. Never an empty 200 for a failure.
+  limits, 503 when the database is unavailable or `NodeServiceDisabled` when the `Node.json` kill switch is off (D36;
+  the heartbeat is then answered with that reason and nothing is claimed). Never an empty 200 for a failure.
+- **Access:** every signed-in account may use the node routes (D36); there is no allowlist. Anonymous calls get 401.
 - **Every node transition is idempotent and claim-checked:** it carries the `claimId` of the claim it belongs to.
   Repeating a transition that already happened answers 200 with the current state, because a response can be lost
   after the server committed ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)).
