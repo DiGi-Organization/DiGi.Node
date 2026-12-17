@@ -30,7 +30,8 @@ changes, re-check the row. If this design and a guideline disagree, the guidelin
 | `Maintenance - AI Guidelines Propagation.md` | New guideline via `Guidelines.json` + `UpdateAgents.ps1` | A `Coding - Node.md` guideline is proposed for **after** phase 2, when there is code to point at (§4) | §4 |
 
 ## 2. Remaining new-repository steps (`Coding - Project Setup.md` §2)
-Done: step 1 (root files from the template) and the `user files/` ignore proof. To do, once Q19 is answered:
+Done: step 1 (root files from the template), the `user files/` ignore proof, steps 7 and 8, and the public switch
+(Q19, D35: 2026-12-17, after a history scan; wiki, secret scanning, push protection and Dependabot are on). To do:
 
 | Step | Action | Note |
 |---|---|---|
@@ -39,8 +40,9 @@ Done: step 1 (root files from the template) and the `user files/` ignore proof. 
 | 4 | `SyncLabelsAllRepos.ps1 -Repo DiGi.Node` | Before the first issue |
 | 5 | `BuildAll.ps1` `$solutionOrder` | After DiGi.Core, DiGi.WebAPI, DiGi.User.* |
 | 6 | `CheckHostDependencies.ps1` | Only for DiGi.Node.UI (tray, worker) and the WindowsService deployment unit |
-| 7 | Version branch `0.1.0` off `main`, `git push -u origin 0.1.0` | Push on request only |
-| 8 | `gh repo edit DiGi-Organization/DiGi.Node --description "..."` | After the repository is created |
+| 7 | Version branch `0.1.0` off `main`, `git push -u origin 0.1.0` | Done (pushed 2026-12-17) |
+| 8 | `gh repo edit DiGi-Organization/DiGi.Node --description "..."` | Done |
+| 9 | `DiGi.Node.UI`: create it **public** from `templates/`, then steps 1–8 and the security settings of D35 (wiki, secret scanning, push protection, Dependabot) | At stage 1 (03 §2) |
 
 ## 3. Local model routing for the implementation
 Per `Maintenance - Local Model Server.md` §1 and §8. The cloud model reviews every draft and records a verdict.

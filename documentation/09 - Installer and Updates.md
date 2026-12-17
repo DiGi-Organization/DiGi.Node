@@ -56,8 +56,8 @@ What that means:
 ## 4. Release feed (where updates come from)
 | Option | Pros | Cons |
 |---|---|---|
-| **A. `api.digiproject.uk/node/releases/` static files** ✅ | One domain the node already trusts and reaches. The server can see adoption. Works with a private repository | The API server serves binaries (a few MB per update per node, small). Needs a deploy step |
-| B. GitHub Releases (`GithubSource`) | Free CDN, built into Velopack | Needs a public repository or a token on every node (unacceptable) |
+| **A. `api.digiproject.uk/node/releases/` static files** ✅ | One domain the node already trusts and reaches. The server can see adoption. Does not depend on repository visibility | The API server serves binaries (a few MB per update per node, small). Needs a deploy step |
+| B. GitHub Releases (`GithubSource`) | Free CDN, built into Velopack. Possible since the repository went public (D35) | A second domain the node must reach and trust; the server no longer sees adoption |
 | C. Blob storage / CDN (`SimpleWebSource`) | Scales | Another service and another domain |
 
 **Recommendation: A** with Velopack's `SimpleWebSource("https://api.digiproject.uk/node/releases")`, served as static

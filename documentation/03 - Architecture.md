@@ -43,6 +43,8 @@ The browser may belong to the node's owner or to a member the owner invited; in 
 that created it ([15](15%20-%20Shared%20Nodes.md)).
 
 ## 2. Repositories and projects
+Both new repositories are public under `DiGi-Organization`, GPL-3.0, like their siblings (Q19, D35).
+
 | Repository | Project | Kind / target | Responsibility |
 |---|---|---|---|
 | **DiGi.Node** | `DiGi.Node` | library, `netstandard2.0` | Anemic contracts (`Classes/`), `Enums/` (`NodeStatus`, `NodeState`, `NodeJobStatus`, `NodeJobReason`, `NodeJobTarget`, `NodeAccessRole`, `PackageTrust`, `ScriptLanguage`; each starts with `Undefined`), and static `Query`/`Create`/`Modify`/`Convert`: status derivation (`Query.NodeStatus`, `Query.NodeJobStatus`), manifest validation, hash helpers |
