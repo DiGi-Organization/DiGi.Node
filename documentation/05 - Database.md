@@ -185,7 +185,8 @@ The activity record of [17 §7.1](17%20-%20User%20Information%20and%20Notificati
 (`uuid NULL`, no FK, so an event outlives what it describes), `data jsonb` (message parameters only, ≤ 4 KiB),
 `created_at`, `read_at`, `resolved_at`, `emailed_at`. Written by the same transaction as the change it records. Indexes:
 `(recipient_email, created_at DESC)`; `(recipient_email) WHERE read_at IS NULL AND severity >= 3` for the bell;
-`(created_at) WHERE emailed_at IS NULL AND severity >= 2` for the mail sender.
+`(created_at) WHERE emailed_at IS NULL AND severity >= 2` for the mail sender. `emailed_at` means "handed to the shared
+mail queue" ([21 §4.1](21%20-%20E-mail%20System.md#41-queue)) or "no mail wanted by the preferences"; that queue knows whether it was delivered.
 
 ### `node.notification_preference`
 `user_id` PK (§1.1), `preferences jsonb` (per category and channel, [17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)), `updated_at`. No row

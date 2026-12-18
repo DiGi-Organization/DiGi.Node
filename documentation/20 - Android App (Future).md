@@ -46,7 +46,7 @@ Nothing here is built now, and each item can be added without changing what exis
    and a token cannot approve or manage anything.
 2. **Push messages.** They would go through Google's service (Firebase Cloud Messaging), so a message carries only the event's
    id and a general line ("A job needs your attention"); the app then loads the text from the DiGi server. New tables for the
-   phones and the sent messages, a **Phone** column in the preferences, and a sender beside `INodeMailSender`. Using
+   phones and the sent messages, a **Phone** column in the preferences, and a sender beside `INodeMailSender`, built like the mail queue of [21 §4](21%20-%20E-mail%20System.md#4-sending-reliably). Using
    Google's service is a decision for the owner at that time.
 3. **Pausing a machine from away.** Today only the tray pauses a machine, and the web cannot either. A remote pause would be an additional
    field in the heartbeat answer. It may only stop a machine from taking work: it never lifts a pause set at the machine.

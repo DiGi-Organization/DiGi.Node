@@ -32,6 +32,7 @@ code exists yet.
 | 18 | [Workflows and Artifacts](18%20-%20Workflows%20and%20Artifacts.md) | Steps as pure functions, artifacts, map/reduce workflows, tool packages (EnergyPlus), server source and sink steps, the sandbox test |
 | 19 | [AI Permissions](19%20-%20AI%20Permissions.md) | What an AI model may do with the user's machines: allow, ask or deny, modes, rules, approvals (D61) |
 | 20 | [Android App (Future)](20%20-%20Android%20App%20%28Future%29.md) | Out of scope now: what a phone app would do, and the rules that keep the design ready for it (D63) |
+| 21 | [E-mail System](21%20-%20E-mail%20System.md) | Out of scope now (D68): the finished design of one e-mail service for accounts, security and notifications, and why it can wait |
 
 ## The design in one page
 1. **One source of control:** every node, job, script and package is a row in PostgreSQL, owned by DiGi.Node.PostgreSQL.
@@ -61,7 +62,7 @@ code exists yet.
    24 hours while nobody else has (D59). Results go through a durable outbox, every transition is
    idempotent, and a slow transfer never delays a lease renewal ([16](16%20-%20Interruptions%20and%20Slow%20Networks.md)).
 8. **Nothing happens silently.** Every action is an event, written with the change it records, shown in the activity
-   feed, the bell, the tray and, once turned on (D40), e-mail for security and chosen categories, with who did it and what the user can do
+   feed, the bell, the tray and, in a later version ([21](21%20-%20E-mail%20System.md)), e-mail for security and chosen categories, with who did it and what the user can do
    next. The user can always see what is collected and what each job did ([17](17%20-%20User%20Information%20and%20Notifications.md)).
 9. **Nodes run steps, the server runs workflows.** A step is a pure function from DiGi objects to DiGi objects with
    no network; steps exchange content-addressed artifacts through the server, which fans work out with `map`, collects

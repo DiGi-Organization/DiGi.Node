@@ -61,6 +61,7 @@ by invitation ([15](15%20-%20Shared%20Nodes.md)); each job runs as the account t
 - A **public** compute pool, where any account's jobs run on strangers' machines. This is BOINC-like volunteer
   computing; [07 §6](07%20-%20Security.md#6-result-integrity) explains why it changes the trust model. Sharing with
   invited accounts (F13) is in scope; a pool is not.
+- **E-mail of any kind** (D68). The design is finished and kept for later ([21](21%20-%20E-mail%20System.md)); nothing in phases 1–3 needs it.
 - **An Android app** for users to watch and control their machines from a phone. Planned for later, not designed or built now; the
   routes and tables are kept ready for it ([20](20%20-%20Android%20App%20%28Future%29.md), D63).
 - Linux or macOS nodes.

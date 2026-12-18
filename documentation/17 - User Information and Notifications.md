@@ -17,7 +17,7 @@ event model.
 3. **The user is told before, not only after.** Every point where their consent is needed shows what will happen and
    what it allows before they confirm (§5).
 4. **Security events cannot be muted.** They always reach the web feed, the bell and the tray, and stay pinned in the
-   bell until read. E-mail joins them once it is turned on (D40: not in phase 1). Other
+   bell until read. E-mail joins them once it is turned on ([21](21%20-%20E-mail%20System.md), D64). Other
    categories can be tuned per channel (§6).
 5. **Nobody learns more than they could see on the page.** A notification carries no secret, no job input or result,
    and for shared machines only the fields of [15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what). E-mails carry a
@@ -32,7 +32,7 @@ event model.
 | **Bell** in the site header, and the count on the **Nodes** tab | Unread events of severity Warning and above, plus decisions waiting for the user | On any page of both sites (`gis.` and `digi.`), while signed in; a Decision or Security event also with a collapsed header (D62) |
 | **Inline banners** on the Nodes tab | Open decisions: an invitation to answer, an approval waiting at a machine, an update that is required, a sandbox failure | On the Nodes tab, until resolved |
 | **Tray** (toasts, the window's banner and its **Activity** list, [08 §2](08%20-%20Tray%20Application.md#2-tray-icon-and-menu)) | Events about *this* machine: jobs starting and ending on it (a member's included), approvals needed at it, updates, sandbox, removal, lost connection | At the machine, also when the browser is closed |
-| **E-mail** (D40: **not in phase 1**) | Once turned on: security events (always), plus the user's chosen categories, for example "long job finished". Until then the Notifications page shows the column greyed out, "E-mail is not available yet" | Away from the site |
+| **E-mail** (out of scope now, D68; [21](21%20-%20E-mail%20System.md)) | Once turned on: security events (always), plus the user's chosen categories, for example "long job finished". Until then the Notifications page shows the column greyed out, "E-mail is not available yet" | Away from the site |
 | **AI Assistant chat** | For jobs it started: the confirmation card, then the outcome when the user next asks, through `get_node_job` and `list_node_events` ([10 §4.1](10%20-%20Web%20UI.md#41-the-ai-assistant-stage-1-tools-and-stage-3-scripts)) | In the conversation |
 
 ## 3. Event catalogue
@@ -141,6 +141,7 @@ A panel in Settings → Nodes, plus "About this machine's data" in the tray. It 
 | Job inputs, results and logs | Your jobs | You. On a shared machine its owner *could* read them at the machine ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) | 90 days |
 | What each job read and wrote through DiGi (§4.2) | The tray's broker | You | With the job |
 | The activity feed | The server | You | 90 days |
+| Your e-mail address, name and the text of a message, once mail is on ([21 §10](21%20-%20E-mail%20System.md#10-privacy)) | Your account | You; the e-mail provider | The record of a message 90 days, without its text |
 | Never collected | — | Serial numbers, MAC addresses, disk ids, user names, installed software, files outside the job folder | — |
 
 ### 4.2 "What this job did" (job details)
@@ -228,8 +229,9 @@ That is enough to *show* the right state, but not to *tell* a user who is not lo
    events;
 3. writes the "job cannot start" events for jobs queued more than 2 minutes with no available machine that fits, at
    most once an hour per job, and the "stuck" events of workflows (§3.5);
-4. passes pending e-mails, batched per recipient per minute, to `INodeMailSender`. **Phase 1 registers a sender that
-   sends nothing** (D40), so `emailed_at` stays `NULL`; turning mail on later is configuration and one implementation.
+4. passes pending e-mails to `INodeMailSender`, which puts them into the shared mail queue ([21 §4.1](21%20-%20E-mail%20System.md#41-queue)); combining,
+   limits and retries happen there. **Until that service runs, a sender that sends nothing is registered** (D40), so `emailed_at`
+   stays `NULL`. Turning mail on skips events older than 24 hours, so nobody gets a pile of old messages.
 
 The lazy sweeps stay, so the page is correct even if the timer is late. Status is still **derived on read**
 ([13](13%20-%20Decisions%20and%20Open%20Questions.md) D9); the timer only adds events. It takes the cancellation token
@@ -245,7 +247,7 @@ minute are one event with a count; one job's events coalesce in the bell ("Solar
 |---|---|
 | Web feed, bell, tab count | `GET node/user/events?after=&take=` and `POST node/user/events/read`, polled with the machine list (10 s on the Nodes tab, paused when the tab is hidden). The bell polls only `GET node/user/events/summary`, every 60 s, and not at all for an account with nothing to report (D62). `node.read` tokens may read events ([04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-some-read-routes-also-accept-a-token)) |
 | Tray | The heartbeat answers `eventSerial`; when it is higher, the tray fetches `GET node/events?after=` for events about **its** machine (no other machine's events, no job inputs) |
-| E-mail | Off in phase 1 (D40). Once on: the timer hands pending rows to `INodeMailSender` by the recipient's preferences. Plain text, a summary and a link, no data. A "This wasn't me" link opens the signed-in page; it never acts from the e-mail itself |
+| E-mail | Out of scope now (D68); off until issue E8 of the later mail track ([21](21%20-%20E-mail%20System.md)). Then the timer hands pending rows to the shared queue by the recipient's preferences. A summary and a link, no data. A "This wasn't me" link opens the signed-in page; it never acts from the e-mail itself |
 | Assistant | `list_node_events` (read, recent events about the user's machines and jobs) and `get_node_job` (with its events). Event text is data from machines and other users, so it is treated as possibly injected ([07](07%20-%20Security.md) T28) |
 
 ## 8. Facts and checks
@@ -268,5 +270,5 @@ minute are one event with a count; one job's events coalesce in the bell ("Solar
 | [07](07%20-%20Security.md) | Privacy section points to §4.1 |
 | [08](08%20-%20Tray%20Application.md) | Toasts and the Activity list driven by events; "About this machine's data" |
 | [10](10%20-%20Web%20UI.md) | §2.5 Activity and notifications; job details "What this job did"; the Assistant's `list_node_events` |
-| [12](12%20-%20Roadmap.md) | Events in phase 1 issues; the `INodeMailSender` seam in phase 1, e-mail turned on in phase 4 at the latest (D40) |
+| [12](12%20-%20Roadmap.md) | Events in phase 1 issues; the `INodeMailSender` seam in phase 1, e-mail in track E (D64) |
 | [13](13%20-%20Decisions%20and%20Open%20Questions.md) | D25, D26, D62; Q35 |
