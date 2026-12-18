@@ -322,6 +322,8 @@ Facts: a difference just inside each limit passes and one just outside is reject
   ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)). It never sends serial numbers, MAC addresses,
   disk or volume ids, user names or installed software. The country is derived on the server from the IP; the IP itself
   is not stored. All of it is shown to the user on the machine row and its details panel.
+- It also sends its current processor use and free memory ([04 §3.5](04%20-%20Node%20Protocol.md#35-live-load-d108)). Only the last value is kept, and only the owners and their AI models see it, because it tells when
+  somebody uses the PC.
 - Job inputs and results stay in the job owner's rows. GIS data passing through a node is data the job owner can
   already read. On a shared node it passes through a machine the job owner does not control (T24).
 - A member sees a shared machine's display name, status and capacity, never its Windows name, OS, country or other

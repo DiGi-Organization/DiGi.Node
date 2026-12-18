@@ -189,6 +189,7 @@ owners-only access list.
 |---|---|---|---|
 | Node display name, status, tray version | ✅ | ✅ | ✅ |
 | Specification: CPU model and cores, memory, GPUs and their memory, free disk, battery, benchmark, connection speed, the owner's Max CPU ([10 §2.1.1](10%20-%20Web%20UI.md#211-machine-details-panel)) | ✅ | ✅ (to choose a machine) | ✅ |
+| Live load: processor and memory in use ([04 §3.5](04%20-%20Node%20Protocol.md#35-live-load-d108), D108) | ✅ | — (it tells when somebody uses the PC) | — |
 | Whether the machine is an account's default (D58) | Only their own choice | Only their own choice | — |
 | Fit of each script on the machine ("Can run") | ✅ | ✅ for the scripts the member can run | — |
 | Windows machine name, OS version, last country, pairing date, sandbox check | ✅ | — | — |

@@ -216,8 +216,8 @@ time on the data channel), and GPUs: a `gpu` job reserves a whole GPU (one job p
 (`"sandbox": "AppContainer"`, a `gpu` package declaring `Lpac` is rejected), and fails with `GpuUnavailable` if its device is a software adapter (D32).
 
 **7. Visibility.** The heartbeat reports the budget and the running jobs ([04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status));
-the Nodes tab shows a load line such as "3 jobs · 18 of 24 threads · 29 of 38 GB"
-([10 §2](10%20-%20Web%20UI.md#2-nodes-tab)), and the fit (D23) distinguishes "can run now" from "can run when the
+the Nodes tab shows a reserved line such as "Reserved 18 of 24 threads · 29 of 38 GB" next to the live load bar
+([10 §2](10%20-%20Web%20UI.md#2-nodes-tab), D108), and the fit (D23) distinguishes "can run now" from "can run when the
 machine is free".
 
 ## 4. Scripts become packages

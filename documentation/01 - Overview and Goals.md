@@ -23,7 +23,7 @@ them, controlled from one place: the account's web pages. The same work is visib
 | Id | Requirement | Source |
 |---|---|---|
 | F1 | A tray application registers the machine with the user's account | brief |
-| F2 | The Settings page lists the user's machines: name, tray version, status with a coloured dot (green available, red unavailable, …) and a delete icon. Settings is split into the tabs **Account**, **Integrations** and **Nodes**; machines, runs and jobs live in **Nodes** | brief; tabs: owner decision Q1 |
+| F2 | The Settings page lists the user's machines: name, tray version, status with a coloured dot (green available, red unavailable, …) a live load bar from 0 to 100 % that changes colour (D108) and a delete icon. Settings is split into the tabs **Account**, **Integrations** and **Nodes**; machines, runs and jobs live in **Nodes** | brief; tabs: owner decision Q1; load bar: owner request 2026-12-18 |
 | F3 | The machine name defaults to the Windows machine name and can be overridden in the tray | brief |
 | F4 | A job is a script plus JSON data. The brief asked for C# or Python text run through DiGi.Scripting; it became a **signed package** with an entry point (`INodeStep`, or `INodeTask` where a step does not fit): a predefined script is built by the release pipeline, a user's C# text is compiled by the server (D3, D27). Python later ([06 §8](06%20-%20Script%20Execution%20and%20Packages.md#8-python)) | brief, changed by Q2 and Q3 |
 | F5 | Progress and cancellation in both the tray and the web page | brief |

@@ -173,7 +173,7 @@ Request:
 { "appVersion": "0.1.3", "workerVersion": "0.1.3", "runtimeVersion": "10.0.1",
   "machineName": "JAKUB-WS", "displayName": "Studio workstation",
   "state": 1, "busyReason": 0, "sandboxOk": true, "jobs": [ { "jobId": "5b0c…", "claimId": "e91d…" } ],
-  "budget": { "threads": 24, "memoryMiB": 39321, "diskGiB": 50, "maxConcurrentJobs": 0 }, "availableMemoryMiB": 30210,
+  "budget": { "threads": 24, "memoryMiB": 39321, "diskGiB": 50, "maxConcurrentJobs": 0 }, "availableMemoryMiB": 30210, "cpuPercent": 62,
   "specificationHash": "6c1f…", "specification": null, "onBattery": false, "downKbps": 48000, "rttMs": 31,
   "settings": { "maxCpuPercent": 75, "maxMemoryPercent": 60, "onlyWhenIdle": false, "runOnBattery": false, "acceptSharedJobs": false, "ownerJobsFirst": true } }
 ```
@@ -196,6 +196,7 @@ Response:
 - `jobs` lists every job the node holds; `budget` is its machine budget from the tray settings and `availableMemoryMiB`
   the measured free physical memory ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). The server stores both and subtracts its own record of the
   reservations, never the node's, when it claims.
+- `cpuPercent` is the processor use of the whole machine, for the load bar (§3.5, D108).
 - `acceptSharedJobs` and `ownerJobsFirst` are the tray's local settings. The server uses them in the claim and shows
   the first to members; it never changes them ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). In the heartbeat
   `acceptSharedJobs` can only switch sharing off; switching it on needs the node key (§2.6).
@@ -332,12 +333,41 @@ or a colleague's shared PC while a faster own machine is idle.
    took another job), the job starts up to 3 s later. The wake-up after 3 s is in memory; if a server restart
    loses it, the next heartbeat finds the job, within 10 s (15 s with long-poll off).
 
+### 3.5 Live load (D108)
+The machine list shows how busy each machine is right now, as a bar from 0 to 100 % ([10 §2.1](10%20-%20Web%20UI.md#21-machines-brief-f2)).
+
+- **What it measures:** the processor use of the **whole machine**, all programs together, not only DiGi jobs. 100 % means
+  every thread is busy. The tray reads `GetSystemTimes` (no administrator rights) and sends the average since its last
+  report, over at least 5 s, as a whole number `cpuPercent`. A value it cannot read is `null`.
+- **When it is sent:** with every heartbeat and, because they replace heartbeats on a full node, with the progress posts. A
+  changed load alone never cancels a held long-poll (§3.3 point 6), so the value is at most about 10 s old while
+  the machine is connected (15 s with long-poll off, 20 s while a full node only renews its leases).
+- **Level:** the server derives `NodeLoadLevel` in `Query.NodeLoadLevel` and sends it with the number, so no client has its
+  own limits ([20 §2](20%20-%20Android%20App%20%28Future%29.md#2-rules-the-current-work-follows), A2):
+
+| `NodeLoadLevel` | Processor use | Colour |
+|---|---|---|
+| `Undefined = 0` | No current value | Empty bar, "—" |
+| `Low = 1` | below 60 % | green |
+| `Elevated = 2` | 60 % to below 85 % | amber |
+| `High = 3` | 85 % and more | red |
+
+- **No old value is shown as current:** the answer holds no load while the status is Pending, Checking connection,
+  Unavailable or "connection delayed". Each report replaces the stored value, also with `null`, and there is no history.
+- **Display only:** the load decides neither a claim nor the ranking. Those use the reservations and the free memory (§4), because a
+  processor busy for ten seconds says nothing about the next hours.
+- **Who sees it:** the owners and, through `node.read` and the Assistant, their own AI models. Members of a shared machine do not, because the load tells when somebody
+  uses the PC ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)).
+- **Memory:** the details panel also shows the memory in use, derived from `availableMemoryMiB` and the specification's `memoryMiB`.
+- Facts: the level at 0, 59, 60, 84, 85 and 100 %; a value outside 0–100 is stored as `null`; no load in the answer for each status
+  above; a member's answer holds no load.
+
 ## 4. Jobs (node-facing)
 | Route | Purpose | Notes |
 |---|---|---|
 | `POST node/jobs/claim` | Claim the next job for this node | Returns 204 when there is none or none fits the node's free budget. Several jobs per node, as the budget allows ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)); the tray claims again while it has room |
 | `POST node/jobs/{id}/start` | Worker started (after the package was verified) | `claimed → running` |
-| `POST node/jobs/{id}/progress` | `{ claimId, seq, current, total, message, logLines[], checkpointJson?, checkpointSeq? }` | At most 1 per 2 s, and `logLines` ≤ 20 lines × 500 characters. **Response `{ cancel: bool, reason, leaseSeconds, jobToken? }`.** Renews the lease. The tray also sends one every 20 s with no new data, as the renewal. An older `seq` or `checkpointSeq` is ignored ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
+| `POST node/jobs/{id}/progress` | `{ claimId, seq, current, total, message, logLines[], checkpointJson?, checkpointSeq?, cpuPercent?, availableMemoryMiB? }` | At most 1 per 2 s, and `logLines` ≤ 20 lines × 500 characters. **Response `{ cancel: bool, reason, leaseSeconds, jobToken? }`.** Renews the lease. The tray also sends one every 20 s with no new data, as the renewal. An older `seq` or `checkpointSeq` is ignored ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
 | `POST node/jobs/{id}/complete` | `{ claimId, resultJson, activity }` | ≤ 1 MiB (413 above). Larger outputs are artifacts (a step's declared outputs), uploaded before the `complete`. Accepted from **any** claim of the job while it is not terminal, and for 7 days after it `Expired` ("finished late"); a repeat answers 200 ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
 | `POST node/jobs/{id}/fail` | `{ claimId, errorType, message, details, activity }` | Message ≤ 4 KB. No stack traces from user packages, to avoid echoing secrets from a script |
 | `POST node/jobs/{id}/canceled` | `{ claimId, reason?, activity }`: acknowledge a cancellation, or report one made in the tray (`reason: AtMachine`). `activity` (also on `complete` and `fail`) is the broker's summary of what the job read and wrote, per route group, with counts, bytes and refusals ([17 §4.2](17%20-%20User%20Information%20and%20Notifications.md#42-what-this-job-did-job-details)) | `CancelRequested → Canceled`, or `→ Queued` when the reason is `HandedBack` (D54) |
@@ -470,7 +500,7 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 
 | Route | Purpose |
 |---|---|
-| `GET node/user/nodes` | **`node.read`**. The caller's machines, with derived status, and the machines shared with the caller (fields limited by [15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
+| `GET node/user/nodes` | **`node.read`**. The caller's machines, with derived status and, for an owner, the live load (§3.5), and the machines shared with the caller (fields limited by [15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
 | `DELETE node/user/nodes?id=` | Remove a machine (§2.3). Any owner, fresh session |
 | `POST node/user/nodes/{id}/default` | `{ isDefault }`: make this the caller's default machine, or stop (D58). Any account with active access to the machine, for itself only; setting one clears the previous one in the same transaction |
 | `GET node/user/nodes/{id}/access` | Owners, members and invitations of a machine. Owners only. This and the six access and invitation routes below come with sharing, later (D103, [12](12%20-%20Roadmap.md#later-shared-machines-d103)) |

@@ -161,6 +161,7 @@ A panel in Settings → Nodes, plus "About this machine's data" in the tray. It 
 |---|---|---|---|
 | Machine name and display name | The tray | You; members see the display name | While paired, then 30 days |
 | Specification (processor, memory, graphics, free disk, battery, speed) | The tray, [04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification) | You; members, without OS and country, and the AI models you or they use | While paired |
+| Current processor use and free memory | The tray, [04 §3.5](04%20-%20Node%20Protocol.md#35-live-load-d108) | You, and the AI models you use | Only the last value |
 | Country of the machine's IP address (never the address itself) | The server | You only | While paired |
 | Job inputs, results and logs | Your jobs | You. On a shared machine its owner *could* read them at the machine ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) | 90 days |
 | What each job read, produced and stored (§4.2) | The server; the tray's broker once it exists | You | With the job |

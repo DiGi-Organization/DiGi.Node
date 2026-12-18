@@ -77,13 +77,16 @@ id>')` stay as they are.
 │ Run DiGi calculations on your own computers.                           │
 │ ● Studio workstation (JAKUB-WS)   0.1.3   Available · 2 jobs 2 s ago 🗑 │
 │   Ryzen 9 7950X · 16C/32T · 64 GB · RTX 5090 32 GB · 812 GB free  [▾] │
-│   Load: 2 jobs · 18 of 24 threads · 29 of 38 GB                       │
+│   Load ██████░░░░ 62 %   Reserved 18 of 24 threads · 29 of 38 GB      │
 │ ● Laptop (JAKUB-XPS)              0.1.3   Busy · Solar 35 % 4 s ago  🗑 │
 │   Core i7-1260P · 12C/16T · 16 GB · no GPU · 95 GB free · 🔋      [▾] │
+│   Load █████████░ 88 %   Reserved 12 of 12 threads · 8 of 9 GB        │
 │ ● Office PC (DESK-02)             0.1.1   Unavailable      3 d ago  🗑 │
 │   Core i5-8500 · 6C/6T · 8 GB · no GPU · 40 GB free               [▾] │
+│   Load ░░░░░░░░░░ —                                                   │
 │ ● Render box (RB-1)               0.0.9   Update required  1 m ago  🗑 │
 │   Threadripper 7980X · 64C/128T · 256 GB · 2× RTX 6000 48 GB      [▾] │
+│   Load ░░░░░░░░░░ 4 %                                                 │
 │   Shared with 2 people  [Share…]                                       │
 │ [Connect a machine…]                                                   │
 ├ Shared with me ────────────────────────────────────────────────────────┤
@@ -114,6 +117,12 @@ id>')` stay as they are.
   memory, GPUs with their memory, free disk, and 🔋 for a laptop (amber "on battery" while it runs on battery). The
   values come from the tray ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)); "—" marks one the
   machine could not read, and "Specification not reported yet" a machine that never sent one.
+- **Load bar** under the specification line of each own machine (D108): the processor use of the whole machine right now, 0 to 100 %, with the number next to it. **Green** below 60 %,
+  **amber** from 60 %, **red** from 85 %; the level comes from the server ([04 §3.5](04%20-%20Node%20Protocol.md#35-live-load-d108)).
+  - The number and a tooltip always carry the meaning, so nobody depends on the colour: "Processor 88 % busy, all programs together". The bar is a `role="meter"` element with
+    `aria-valuenow` and the same text. A red bar is not an error, and the status dot stays the only sign of a problem.
+  - The bar changes with the list's 10 s poll (§2.3) and moves smoothly, without animation under `prefers-reduced-motion`.
+  - Without a current value (a machine that is off, for example) the bar is empty and shows "—".
 - **Set as default** in the row's menu, for own and shared machines; the default one carries a **Default** badge, and
   choosing another moves it (D58). Hint: "Jobs for 'any machine' run here when it is available."
 - **Expand a row (▾)** for the details panel (§2.1.1): the full specification, what DiGi Node may use of it, the
@@ -137,8 +146,9 @@ id>')` stay as they are.
   "Busy · connection delayed" and "Unavailable · job waiting (8 min)".
 - A machine running jobs with room left stays **Available** with its job count ("Available · 2 jobs"); **Busy** means
   it takes nothing more right now: "Busy · full" (its budget is reserved), "Busy · low memory", or "Busy · another
-  Windows user". The **load line** shows the reserved part of the machine budget, from the server's record of the
-  reservations ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). A member of a shared machine sees the load line without whose jobs they are.
+  Windows user". The **reserved line** next to the load bar shows the reserved part of the machine budget, from the server's record of the
+  reservations ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). A member of a shared machine sees the reserved line without whose jobs they are, and no load bar.
+  The two numbers differ on purpose: reserved is what DiGi jobs may use, load is what all programs use now.
 
 #### 2.1.1 Machine details panel
 ```
@@ -150,6 +160,7 @@ id>')` stay as they are.
 │ System      Windows 11 Pro 24H2 · .NET 10.0.1 · Desktop                  │
 │ Speed       31,200 multi-thread · 1,480 single-thread (measured 17 Dec)  │
 │             ███████████████████░  fastest of your machines               │
+│ Load now    Processor 62 % · memory 54 % in use                          │
 │ Connection  48 Mbit/s down · 31 ms                                       │
 │ DiGi Node   Max CPU 75 % (24 of 32 threads) · Only when idle: off         │
 │             Sandbox OK · GPU jobs OK                                     │
@@ -386,7 +397,7 @@ session cookie, `Coding - WebAPI Access Tokens.md` §3–§5).
   does for tokens). 503 → "service unavailable, try again". Each section degrades on its own
   (`Coding - WebAPI Contracts.md`, client checklist).
 - Phone layout: the tab bar becomes a horizontally scrollable row (no wrapping, the active tab scrolled into view);
-  Machines collapse to name + dot + menu; Jobs collapse to name + bar. Checked in a real browser on desktop and phone
+  Machines collapse to name + dot + load bar + menu; Jobs collapse to name + bar. Checked in a real browser on desktop and phone
   sizes (`Coding - Browser Testing.md`).
 
 ## 6. Relay routes (DiGi.User.WebAPI.UI)
