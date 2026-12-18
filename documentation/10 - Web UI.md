@@ -337,6 +337,7 @@ cap of `Coding - AI Assistant.md` §8):
 - **Rank** is the server's suggestion for that script: the user's default machine if it is available and meets the minimum
   (D58); then machines that fit before machines below recommended; available
   before busy, busy before unavailable; own before shared; fewer queued jobs; higher speed (no score yet = last among equals). `DoesNotFit` has no rank.
+  The connection counts only through the script's recommended speed, and an unmeasured connection does not put a machine below recommended (D57).
   The same ranking gives the best free machine its head start for "any machine" jobs ([04 §3.4](04%20-%20Node%20Protocol.md#34-head-start-for-the-best-ranked-machine-d57), D57).
   The model may choose another machine (the user asked for the laptop, say), and states why in `reason`.
 - A shared machine shows `"owner": "shared by Anna K."` and only the fields a member may see.
@@ -377,10 +378,12 @@ A model outside DiGi (a desktop assistant, a script, an agent) uses a personal a
 **Integrations** (§1.1), sent as `Authorization: Bearer` straight to `api.digiproject.uk` (the relay forwards only the
 session cookie, `Coding - WebAPI Access Tokens.md` §3–§5).
 
-| Scope | Routes | Status |
+The routes of both scopes are listed in one place, [04 §6.1](04%20-%20Node%20Protocol.md#61-what-a-token-may-call).
+
+| Scope | In short | Status |
 |---|---|---|
-| **`node.read`** (`AccessTokenScope.NodeRead`) | `GET node/user/nodes`, `GET node/user/nodes/{id}/fit`, `GET node/user/packages`, `GET node/user/packages/{id}/fit`, `GET node/user/jobs`, `GET node/user/jobs/{id}`, `GET node/user/events` | **Phase 1** (issue 1.4). Read only: the model sees machines, specifications, fit, rank and the user's jobs, and can recommend a machine |
-| **`node.run`** (`AccessTokenScope.NodeRun`) | `POST node/user/jobs`, `POST node/user/jobs/{id}/cancel`, and every `node.read` route | **Phase 3, after the pilot (D61).** What it may do is the user's choice: allow, ask or deny ([19](19%20-%20AI%20Permissions.md)) |
+| **`node.read`** (`AccessTokenScope.NodeRead`) | Read machines, specifications, fit, rank, jobs, workflows and events (no Security events) | **Phase 1** (issue 1.4), the workflow routes with issue 1.14. The model can recommend a machine |
+| **`node.run`** (`AccessTokenScope.NodeRun`) | Everything `node.read` allows, and start or cancel a job or a workflow | **Phase 3, after the pilot (D61).** What it may do is the user's choice: allow, ask or deny ([19](19%20-%20AI%20Permissions.md)) |
 
 - The responses are the same JSON the page and the Assistant read, so an external model gets the same specification,
   verdict and rank, computed by the same server function.
@@ -401,11 +404,15 @@ session cookie, `Coding - WebAPI Access Tokens.md` §3–§5).
   sizes (`Coding - Browser Testing.md`).
 
 ## 6. Relay routes (DiGi.User.WebAPI.UI)
-The relay adds the `Bearer` header and renames the path, nothing else: no check, text or calculation lives only here or in the
-page (D63). The one thing it must do itself is **protect its own cookie**. A `Bearer` header is never sent by a browser on its own, so the API has no such risk; the cookie is:
+The relay adds the `Bearer` header and renames the path: no check, text or calculation lives only here or in the
+page (D63). **There is one exception: on the `user/models` routes it encrypts the user's API key** before it passes it on, because only the web server may hold the secret
+that opens it (D110, [23 §4.1](23%20-%20Own%20AI%20Models.md#41-how-the-key-is-kept-d110)). What it must also do itself is **protect its own cookie**. A `Bearer` header is never sent by a browser on its own, so the API has no such risk; the cookie is:
 - The session cookie is `HttpOnly`, `Secure` and `SameSite=Lax`.
 - Every `POST` accepts only `application/json`: `HasJsonContentType()`, otherwise **415** (`Coding - AI Assistant.md` §3), as `UserController` does today. A form on another site cannot send that type, and a script there needs a
   CORS permission, which the relay never gives.
+- The one `PUT` (a part of an artifact upload) accepts only `application/octet-stream` of at most 64 MiB, otherwise 415 or 413. A browser asks for the same CORS permission
+  before any `PUT` from another site.
+- A downloaded artifact is always sent with `Content-Disposition: attachment` and `X-Content-Type-Options: nosniff`, so a user's file never runs as a page of the site.
 - No `GET` changes anything.
 
 This is the defence of an existing transport, not a rule about nodes, so another client (D63) needs no copy of it. Facts: each relay `POST` answers 415 to a form and to `text/plain`.
@@ -416,7 +423,7 @@ This is the defence of an existing transport, not a rule about nodes, so another
 | `POST user/nodes/remove` `{ id }` | `DELETE node/user/nodes?id=` |
 | `POST user/nodes/default` `{ id, isDefault }` | `POST node/user/nodes/{id}/default` |
 | `GET user/nodes/pairing?code=` | `GET node/user/pairings?userCode=` (shows the machine details before approval) |
-| `POST user/nodes/pairing/approve` `{ userCode }` | `POST node/user/pairings/approve` |
+| `POST user/nodes/pairing/approve` `{ userCode, name?, replaceNodeId? }` | `POST node/user/pairings/approve` |
 | `GET user/nodes/packages` | `GET node/user/packages` |
 | `POST user/nodes/jobs` | `POST node/user/jobs` |
 | `GET user/nodes/jobs?state=&take=` | `GET node/user/jobs` |
@@ -446,6 +453,16 @@ This is the defence of an existing transport, not a rule about nodes, so another
 | `GET user/nodes/packages/fit?packageId=` | `GET node/user/packages/{id}/fit` |
 | `GET user/nodes/workflows/definitions`, `GET user/nodes/workflows?state=&take=`, `GET user/nodes/workflows/item?id=` (phase 2) | `GET node/user/workflows/definitions`, `GET node/user/workflows`, `GET node/user/workflows/{id}` |
 | `POST user/nodes/workflows`, `POST user/nodes/workflows/cancel` `{ id }` (phase 2) | `POST node/user/workflows`, `POST node/user/workflows/{id}/cancel` |
+| `POST user/nodes/workflows/approve` `{ id, nodeId?, always }`, `POST user/nodes/workflows/deny` `{ id }` (phase 3) | `POST node/user/workflows/{id}/approve`, `POST node/user/workflows/{id}/deny` |
+| `GET user/nodes/artifacts?sha256=`, `POST user/nodes/artifacts/pin` `{ sha256, pinned }` (phase 2) | `GET node/user/artifacts/{sha256}`, `POST node/user/artifacts/{sha256}/pin` |
+| `POST user/nodes/artifacts/uploads`, `PUT user/nodes/artifacts/uploads/part?uploadId=&n=`, `POST user/nodes/artifacts/uploads/commit` `{ uploadId }` (phase 3, with the first workflow that takes a file) | `POST node/user/artifacts/uploads`, `PUT node/user/artifacts/uploads/{uploadId}/parts/{n}`, `POST node/user/artifacts/uploads/{uploadId}/commit` |
+| `GET user/models` (track M) | `GET user/models` |
+| `POST user/models`, `POST user/models/update` `{ id, … }` (track M) | `POST user/models`, `POST user/models/{id}/update`, with the key **encrypted by the relay** |
+| `POST user/models/default` `{ id }`, `POST user/models/remove` `{ id }` (track M) | `POST user/models/{id}/default`, `DELETE user/models?id=` |
+| `GET user/nodes/models` (track M, way B) | `GET node/user/models` |
+
+Some upstream routes have no relay row on purpose, because only the assistant's own server code calls them: `GET user/models/{id}/secret`, `POST user/models/{id}/status`,
+`POST user/assistant/usage` and `POST node/user/models/{nodeId}/complete` ([23 §11](23%20-%20Own%20AI%20Models.md#11-data-routes-and-code)).
 
 The relay passes a 200 body through and mirrors other statuses without a body, as its existing private `Relay()` does. It builds the upstream request itself: it
 forwards no header of the browser, `X-DiGi-Subject` included ([19 §7](19%20-%20AI%20Permissions.md)).

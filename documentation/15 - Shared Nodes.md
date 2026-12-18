@@ -31,7 +31,7 @@ Case A is the request. Case B already works, apart from CPU contention.
   as such: add the new owner, then leave.
 - Rename stays in the tray (D45) and the local switches stay at the machine; they belong to the machine, not to an
   owner. Only the person at the machine pairs it. "Replace an existing machine" ([04 §2.2](04%20-%20Node%20Protocol.md#22-re-pairing-and-reinstall))
-  can be chosen by any owner and carries every grant, owners' and members', over to the new node.
+  can be chosen by any owner on the approval page, where they pick the old machine. It carries every grant, owners' and members', over to the new node, but no approval given at the machine (§3.1).
 - A machine with a single owner whose account stays active but who is gone cannot be taken over from the web; a
   team adds a second owner while both are present.
 - Each owner is stored as a row in `node.node_access` with role `Owner`; the first is written at pairing. The claim then treats every

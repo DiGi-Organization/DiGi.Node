@@ -128,14 +128,14 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
   Cloudflare's Free plan refuses any request body above 100 MB with its own 413 ([16 §8.7](16%20-%20Interruptions%20and%20Slow%20Networks.md#87-the-proxies-cloudflare-free-plan-and-nginx)). A part that fails
   is sent again; parts already stored are kept.
 - **Every part is a gzip stream of its own** (a gzip file may consist of several, RFC 1952 §2.2), so the server can unpack each part alone, in any order.
-  While it receives a part it unpacks it in memory, counts, and throws the output away. It aborts and deletes the part when it passes 64 MiB
+  While it receives a part it unpacks it as a stream through one small buffer (64 KiB), counts the bytes and keeps none of them. It aborts and deletes the part when it passes 64 MiB
   compressed, or when all parts of the upload together pass the limits of §4.1. **A gzip bomb therefore never reaches a worker, and on the server's disk
   it takes at most its compressed size.** The commit reads the parts once more in order, checks the id and the types (§4.4), and only then makes the
   artifact visible.
 - **Unfinished uploads** (`node.artifact_upload`, §10) count against the account's quota, at most 2 GiB and 20 uploads per account, and are deleted
   24 hours after their last part.
 - Nodes cache downloaded artifacts by hash in `%LOCALAPPDATA%\DiGi.Node.Data\artifacts\`, with an LRU size cap (a local
-  setting, default 5 GB). Fifty variants that share one EPW download it once per machine.
+  setting, default 5 GB, which is a part of the 50 GB that `MaxDataDiskGiB` allows for all caches and job folders together, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)). Fifty variants that share one EPW download it once per machine.
 - **No node-to-node transfer:** every artifact passes through the server. Nodes sit behind NAT, and a direct link would
   expose one user's data and address to another user's machine.
 
@@ -205,7 +205,7 @@ quota per account (§4.3) there are limits for all accounts together. They are k
 ## 5. Workflows
 ### 5.1 Definition
 A workflow is a `NodeWorkflow : SerializableObject`, submitted from the web page, the Assistant (stage 3) or a
-`node.run` token (D61). Stage 1 offers only **system workflows**: definitions signed with the release key and listed on
+`node.run` token (D61, D115), the last two under the rules and limits of [19 §4](19%20-%20AI%20Permissions.md#4-rules). Stage 1 offers only **system workflows**: definitions signed with the release key and listed on
 the Nodes tab; users choose one and fill in its parameters. User-composed workflows come with stage 2.
 
 ```json
@@ -226,10 +226,9 @@ the Nodes tab; users choose one and fill in its parameters. User-composed workfl
 ```
 
 ### 5.2 Map and reduce
-- **`map`** fans a step out over the elements of a collection artifact: one job per `batchSize` elements. A batch
-  artifact is written by the server when it expands the map, so each job downloads only its own batch.
+- **`map`** fans a step out over the elements of a collection artifact: one job per `batchSize` elements.
 - **Map elements are artifacts.** When the server expands a map, it splits the collection into one artifact per
-  element (content-addressed), and a job's input is the ordered list of its batch's element hashes. There is no batch
+  element (content-addressed), and a job's input is the ordered list of its batch's element hashes, so it downloads only its own elements. There is no batch
   artifact, so a different `batchSize` never changes what a memoised element is (§5.4).
 - **An empty map** fails the workflow, unless the step declares `allowEmpty: true` (then its reduce receives an empty list).
 - **Reduce** is any step whose input binds `step.output[*]`: it becomes ready when every mapped job is in a terminal
@@ -282,14 +281,15 @@ separate library or serializer version: the package hash covers the step's closu
   result renderer per type (a table for `EnergyPlusResult` comparisons), and readable by the Assistant.
 
 ### 5.6 Routes
-User-facing, with the rules of [04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-some-read-routes-also-accept-a-token) (the caller's own things only, 404 otherwise; **R** = a `node.read` token may call it):
+User-facing, with the rules of [04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-some-read-routes-also-accept-a-token) (the caller's own things only, 404 otherwise). **R** and **W** mark the routes that a `node.read` or a `node.run` token may call; the list that counts is [04 §6.1](04%20-%20Node%20Protocol.md#61-what-a-token-may-call):
 
 | Route | Purpose |
 |---|---|
 | `GET node/user/workflows/definitions` (R) | The system workflows the caller can start, with their parameter schema |
-| `POST node/user/workflows` | `{ name, version, parameters, target, nodeId?, requestId }`. Starts one; repeatable by `requestId`, like a job |
-| `GET node/user/workflows?state=&take=`, `GET node/user/workflows/{id}` (R) | The list, and one workflow with its steps, the counts per step and the result |
-| `POST node/user/workflows/{id}/cancel` | Cancels it (§5.5) |
+| `POST node/user/workflows` (W) | `{ name, version, parameters, target, nodeId?, requestId }`. Starts one; repeatable by `requestId`, like a job. A model's request that must be asked about is stored as `AwaitingApproval`: no step runs and no job exists before the answer ([19 §5](19%20-%20AI%20Permissions.md#5-asking)) |
+| `GET node/user/workflows?state=&take=` (R), `GET node/user/workflows/{id}` (R) | The list, and one workflow with its steps, the counts per step and the result |
+| `POST node/user/workflows/{id}/cancel` (W) | Cancels it (§5.5) |
+| `POST node/user/workflows/{id}/approve` `{ nodeId?, always }`, `POST node/user/workflows/{id}/deny` (phase 3) | Answers a model's request, like a job's. Session only |
 | `POST node/user/artifacts/uploads` | `{ kind, sha256, mediaType?, fileName? }` → `{ uploadId }`. The upload behind `server.upload` |
 | `PUT node/user/artifacts/uploads/{uploadId}/parts/{n}`, `POST node/user/artifacts/uploads/{uploadId}/commit` | One part (`application/octet-stream`), then the commit |
 | `GET node/user/artifacts/{sha256}` | Download, through the caller's own reference |
@@ -321,7 +321,7 @@ its manifest, and the same checks use them (§4.4, the binding check of rule 3 i
 | Step | Kind | Input types | Output types | Does |
 |---|---|---|---|---|
 | `server.upload` | source | — (bytes from the user) | A fixed list in the server release: `BuildingModel`, `EPWFile`; or a file of the media types `text/csv`, `text/plain`, `application/json` | Turns a file or a DiGi object the user uploads into an artifact. Anything outside the list is refused with 400 |
-| `server.gis.buildingtiles` | source | — | The tile type of the pilot (issue 2.1) | Reads the receiver buildings of a county part with their context radius, by `id` ([Coding - GIS Administrative Data.md](../../DiGi.Maintenance/documentation/AI%20Guidelines/Coding%20-%20GIS%20Administrative%20Data.md)), and writes one artifact per tile |
+| `server.gis.buildingtiles` | source | — | The tile type of the pilot (defined with the separated solar compute, issue 2.2) | Reads the receiver buildings of a county part with their context radius, by `id` ([Coding - GIS Administrative Data.md](../../DiGi.Maintenance/documentation/AI%20Guidelines/Coding%20-%20GIS%20Administrative%20Data.md)), and writes one artifact per tile |
 | `server.gis.epw` | source | — | `EPWFile` | The EPW file for a location, as an artifact (one per location, shared by every tile) |
 | `server.gis.storesolarradiation` | sink | The result type of the solar step (issue 2.4) | The same, as a private output | Validates each result (types, building references that belong to the tile, value ranges, solver version), re-solves a random 2 % per machine on the server and compares, then upserts only for an account that may write shared data ([07 §6.1](07%20-%20Security.md#61-who-may-write-shared-data-d99)); any other account's results become a private output (D38, D99, [07 §6](07%20-%20Security.md#6-result-integrity)) |
 | `server.result` | sink | Any | The same | Marks outputs as the workflow result (no write to shared data) |
@@ -403,7 +403,7 @@ New tables in schema `node` ([05](05%20-%20Database.md)); every enum starts with
 | `node.artifact` | `sha256` (PK, the id of §4.1), `kind` (`Undefined = 0`, `Object = 1`, `File = 2`), `type_names text[]`, `element_count`, `stored_sha256`, `stored_bytes`, `content_bytes`, `created_at` (the blob; no owner) |
 | `node.artifact_upload` | `id uuid` (PK), `user_id`, `job_id NULL`, `claim_id NULL`, `output_name NULL`, `kind`, `sha256` (as promised), `parts jsonb` (number, size, unpacked size, hash), `updated_at` (an unfinished upload, §4.2); indexes `(user_id)` and `(updated_at)` |
 | `node.artifact_ref` | `owner_user_id` (no FK; the reconciliation sweep expires a deleted account's references, [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)) + `sha256` (PK together), `media_type NULL`, `file_name NULL`, `workflow_id NULL`, `role` (`Input`/`Intermediate`/`Output`), `expires_at`, `pinned` |
-| `node.workflow` | `id`, `owner_user_id` (with the e-mail copy), `request_id NULL` (unique per owner), `definition_hash`, `definition jsonb`, `status` (`NodeWorkflowStatus`), `reserved_bytes`, `created_by` (as `node.job`), `created_at`, `finished_at` |
+| `node.workflow` | `id`, `owner_user_id` (with the e-mail copy), `request_id NULL` (unique per owner), `definition_hash`, `definition jsonb`, `status` (`NodeWorkflowStatus`, with `AwaitingApproval` for a model's request, D115), `reserved_bytes`, `created_by`, `access_token_id`, `permission`, `allowed_node_ids` (all four as in `node.job`), `created_at`, `finished_at` |
 | `node.workflow_step` | `workflow_id`, `step_id`, `package_hash`, `status`, `memo_key`, `failed_count`, `total_count` |
 | `node.job` (changed) | adds `workflow_id NULL`, `step_id NULL`, `memo_key NULL`, `input_artifacts text[]`, `output_artifacts text[]` |
 

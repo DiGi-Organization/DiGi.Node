@@ -26,11 +26,11 @@ The machine tools of the AI Assistant need a switch per account, **"Assistant ma
 
 - **Who decides:** the **Superuser** for every account. Once organizations exist (track O, out of scope for now, D76), an **Org Admin** decides for the members of their own
   organization, if the Superuser allowed the function there ([22 §4](22%20-%20Organizations%20and%20Permissions.md#4-functions-and-the-permission-rule)). Today there is no admin role below the Superuser, so only the Superuser decides. It is on for their own account first.
-- **Also needed:** the account may use the Assistant at all: the setting "Assistant" per account ([23 §8](23%20-%20Own%20AI%20Models.md#8-who-may-use-an-own-model-d112), D112). Until track M builds it, this is `AllowedUserIds` in `Harness.json`. That list means **everyone** when it is empty, so it alone does not protect the
+- **Also needed:** the account may use the Assistant at all: the setting "Assistant" per account ([23 §8](23%20-%20Own%20AI%20Models.md#8-who-may-use-an-own-model-d112), D112, issue M2). Until track M builds it, this is `AllowedUserIds` in `Harness.json`. That list means **everyone** when it is empty, so it alone does not protect the
   machine tools. Without the switch the tools are not offered to the model, and a call is refused.
 - **`create_node_script`** needs this switch and "May write own scripts" ([06 §4.3](06%20-%20Script%20Execution%20and%20Packages.md#43-who-may-write-scripts-and-the-record-d106)).
-- **The budget** is a limit per account and day for messages and for tokens. It covers the whole Assistant, because normal chat costs money too. With a user's own model only the message limit counts, not the tokens ([23 §7](23%20-%20Own%20AI%20Models.md#7-cost-and-limits)). The Superuser sets the amounts when phase 5
-  starts, from measured use. When it is used up, the Assistant says so and when it continues; running jobs go on.
+- **The budget** is a limit per account and day for messages and for tokens with DiGi's models. It covers the whole Assistant, because normal chat costs money too. A user's own model has a daily limit of messages instead, and its tokens are not counted against the budget ([23 §7](23%20-%20Own%20AI%20Models.md#7-cost-and-limits)).
+  It is built in issue M4, before DiGi's models open to more accounts (D116). The Superuser sets the amounts before M4 is deployed, and again when phase 5 starts, from measured use. When it is used up, the Assistant says so and when it continues; running jobs go on.
 - **Opening the tools to every account** is the Superuser's decision, and only once the budget works.
 - What the Assistant may then do is unchanged: the rules below, with "Ask me" as the default (D61).
 
@@ -59,10 +59,11 @@ accept only the user's session. The Assistant acts **with** that session, so the
 neither asks the model:
 1. **In the host:** the general endpoint tool (`CallEndpointTool`) may POST only to the path templates in `files/Harness_GIS.json`, compared by the host before
    a request is sent (`Coding - AI Assistant.md` §4). No `node/...` template is listed there, `node/user/jobs` and `node/user/ai/...` included; only the node
-   tools of [10 §4.1](10%20-%20Web%20UI.md#41-the-ai-assistant-stage-1-tools-and-stage-3-scripts) call node routes, each a fixed one.
-2. **In the API:** every node call of the host carries the subject header, and a route that is closed to models answers **403 `NotForModels`** when it sees it.
+   tools of [10 §4.1](10%20-%20Web%20UI.md#41-the-ai-assistant-stage-1-tools-and-stage-3-scripts) call node routes, each a fixed one. The same tool reads other routes freely, so it also refuses **every**
+   path, `GET` included, under `node/`, `user/models` and `user/assistant`: otherwise a model could read the user's encrypted key ([23 §4.1](23%20-%20Own%20AI%20Models.md#41-how-the-key-is-kept-d110)).
+2. **In the API:** every call a tool makes, to a node route or another one, carries the subject header, and a route that is closed to models answers **403 `NotForModels`** when it sees it.
 
-Facts: the allowlist has no `node/` entry; each closed route refuses a session with the header and accepts the same one without it.
+Facts: the allowlist has no `node/` entry; the general endpoint tool refuses a `GET` on each of the three paths; each closed route refuses a session with the header and accepts the same one without it.
 
 ## 3. Modes
 A mode sets all defaults at once, so most users never open the table:
@@ -100,13 +101,17 @@ A rule narrows an action to a script, a machine, or both:
 - **The allowed machines are fixed with the answer.** For both "any" targets the job stores the machines the rules or
   the user's answer covered (`node.job.allowed_node_ids`), and the claim refuses every other one, so a machine paired or
   shared later never gets the job.
-- A workflow is one request. It needs the strictest answer among its steps, and is not asked about again per job.
+- A workflow is one request. It needs the strictest answer among its steps, and is not asked about again per job. While it waits, the workflow itself is
+  `AwaitingApproval` and none of its steps has started.
+- **A rule made with "Always allow" remembers which model asked** (`created_by_model` and, for an own model, its id, D117). It is shown with the rule and changes nothing about what the rule allows. Deleting that
+  own model offers to delete its rules too ([23 §6](23%20-%20Own%20AI%20Models.md#6-machines-and-scripts-the-same-rules-for-every-model)).
 - At most 50 rules per subject. A rule for a deleted machine is removed with the machine; it never falls back to a
   wider one.
 
 **Limits per subject**, which the user may lower or raise up to the account's own limits
 ([04 §8](04%20-%20Node%20Protocol.md#8-limits-enforced-in-code-not-by-prompt)): 5 active jobs and 20 new jobs per hour
-by default. They count inside the account's 20 active and 60 per hour. A workflow counts as one job in all of them (D87). At most 20 requests may wait for an answer; more
+by default. They count inside the account's 20 active and 60 per hour. A workflow counts as one job in all of them (D87). Because one can become
+thousands of jobs, a subject also has at most **2 running workflows** by default, inside the account's 5 (D115). At most 20 requests may wait for an answer; more
 are refused with 429. Waiting requests do not use up the account's 20 active jobs, so a model cannot block the user's
 own; each counts toward the subject's and the account's hourly limit when it is created. A `node.run` token lives at most 30 days.
 
@@ -148,7 +153,7 @@ own; each counts toward the subject's and the account's hourly limit when it is 
 ## 6. Where the user sets it
 Settings → **Integrations**, card **AI permissions**: the pause switch, the Assistant's mode, and one mode per `node.run`
 token. "Custom" opens the table of §2 and the rules of §4. Each rule shows when and how it was created ("from a
-question, 18 Dec") and has a delete button. Creating a `node.run` token asks for its mode on the same form.
+question by My Claude, 18 Dec") and has a delete button. Creating a `node.run` token asks for its mode on the same form.
 
 - **Loosening needs a fresh session** (signed in within the last hour), as deleting a machine does: a new Allow, a mode
   with more rights, a higher limit, or "Always allow" in a card. Tightening and pausing work at once.
@@ -161,10 +166,10 @@ question, 18 Dec") and has a delete button. Creating a `node.run` token asks for
 ## 7. Protocol, storage and code
 | Part | Design |
 |---|---|
-| Routes (session only) | `GET node/user/ai/permissions`, `POST node/user/ai/permissions` (one subject's mode, actions, rules and limits), `POST node/user/ai/pause` `{ paused, cancelJobs }`, `POST node/user/jobs/{id}/approve` `{ nodeId?, always }`, `POST node/user/jobs/{id}/deny` |
+| Routes (session only) | `GET node/user/ai/permissions`, `POST node/user/ai/permissions` (one subject's mode, actions, rules and limits), `POST node/user/ai/pause` `{ paused, cancelJobs }`, `POST node/user/jobs/{id}/approve` `{ nodeId?, always }`, `POST node/user/jobs/{id}/deny`, and the same two for a workflow (`node/user/workflows/{id}/…`) |
 | Who is asking | Derived by the server from the credential, stored as `node.job.created_by`, and never read from the body: a personal access token → `AccessToken` with its id; a session with `X-DiGi-Subject: Assistant` → `Assistant`; a session without it → `User`. The header can only lower what a request may do, so forging it gains nothing. An unknown value is refused with 400. The browser relay neither sends nor forwards it |
-| Budget | A run by the Assistant also counts against the per-user turn and token budget that `Coding - AI Assistant.md` §8 requires before a host is opened beyond an allowlist (§1.1, D107). That budget does not exist yet; it is a condition of phase 5 ([12](12%20-%20Roadmap.md)) |
-| Routes a `node.run` token may call | `POST node/user/jobs`, `POST node/user/jobs/{id}/cancel`, and every `node.read` route. Each checks the rules of §4 |
+| Budget | The chat that leads to a run counts against the limits of the model that answers (§1.1): messages and tokens with DiGi's models, messages only with an own one. This is the per-user budget that `Coding - AI Assistant.md` §8 requires before a host is opened beyond an allowlist. It comes with issue M4 (D116) and stays a condition of phase 5 ([12](12%20-%20Roadmap.md)) |
+| Routes a `node.run` token may call | The list of [04 §6.1](04%20-%20Node%20Protocol.md#61-what-a-token-may-call): start and cancel a job or a workflow, and every `node.read` route. Each write checks the rules of §4 |
 | Table `node.ai_permission` | One row per subject: `id uuid` PK, `user_id` + e-mail copy ([05 §1.1](05%20-%20Database.md#11-the-account-key-and-the-user-directory)), `subject smallint` (`NodePermissionSubject`: `Undefined = 0`, `Assistant = 1`, `AccessToken = 2`), `access_token_id uuid NULL`, `mode smallint` (`NodePermissionMode`: `Undefined = 0`, `ReadOnly = 1`, `AskMe = 2`, `AutomaticOwnMachines = 3`, `Custom = 4`), `settings jsonb` (actions, rules, limits; ≤ 32 KiB), `updated_at`. `UNIQUE NULLS NOT DISTINCT (user_id, subject, access_token_id)` |
 | Pause | `node.ai_pause`: `user_id` PK, `paused_at`. Checked before the rules |
 | Answers | `NodePermission`: `Undefined = 0`, `Deny = 1`, `Ask = 2`, `Allow = 3`. `Undefined`, an unknown value or unreadable settings count as `Deny` |
@@ -185,7 +190,8 @@ question, 18 Dec") and has a delete button. Creating a `node.run` token asks for
 deny, a target with one denied machine); a `node.read` token cannot create a job with any rules; every session-only route
 refuses a token; `AwaitingApproval` is never claimed; a rule for a signed script does not match an unsigned one with the same name; a machine
 paired after the answer does not get the job; an approval after the rules became stricter is refused; a
-24-hour-old request is cancelled; pause stops new runs of every subject, and cancels existing jobs only with `cancelJobs`; a token's cancel under "Ask"
+24-hour-old request is cancelled; a workflow started by a token passes the same table of cases, creates no job before the answer, and a third running one of
+the same subject is refused with 429; pause stops new runs of every subject, and cancels existing jobs only with `cancelJobs`; a token's cancel under "Ask"
 → 403 and one event; loosening without a fresh session → 403;
 settings that allow shared data or unsigned scripts are refused with 400. Browser check of the card on desktop and phone.
 

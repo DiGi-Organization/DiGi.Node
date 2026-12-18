@@ -45,7 +45,7 @@ DiGi.Node.Packages.Solar (net10.0 class library)
 | `skipExisting` | boolean | `true` | |
 | `buildingCountMax` | integer? | `null` | ≥ 1 |
 | `tileSize` | integer | 250 | 50–1000 |
-| `batchSize` | integer | 100 | 10–1000 |
+| `buildingBatchSize` | integer | 100 | 10–1000. Buildings the solver takes at once (the engine's `BatchSize`), not the `batchSize` of a workflow's `map` ([18 §5.2](18%20-%20Workflows%20and%20Artifacts.md#52-map-and-reduce)) |
 | `receiverCountMax` | integer | 400 | |
 | `casterTriangleCountMax` | integer | 32000 | |
 | `maxDegreeOfParallelism` | integer | 0 (the node decides, from `maxCpuPercent`) | 0–the node's cores |
@@ -113,8 +113,8 @@ average model, a 250 m tile and a 100 m maximum radius:
 | Phase | Work | Exit criterion |
 |---|---|---|
 | **P0 — measure today, no new code** | Run the existing client task `UIWebAPIBuildingSolarRadiationSolveTask` from a workstation against `api.digiproject.uk` for one mid-size county part. Record bytes in and out (a proxy log or `HttpClient` handler counters), wall time, workstation CPU, server CPU during the run, whether responses are compressed, the proxy's `client_max_body_size` and `proxy_read_timeout`, and the time to re-read the references of the county part (decides R5) | A table of real figures replacing the §4 estimate, and the row of §5.1 that applies |
-| P1 — refactors and server steps | R2 (and R3 if cheap); the server steps `server.gis.buildingtiles`, `server.gis.epw` and `server.gis.storesolarradiation` | GIS tray unchanged in behaviour; the sink refuses a result for a building outside its tile; facts green |
-| P2 — package and workflow | `DiGi.Node.Packages.Solar` (a step), publish, closure check, sign, upload; the signed system workflow definition | The package passes the closure check, and the canary node runs it on a tile artifact |
+| P1 — refactors | R2 (and R3 if cheap), with the types of a tile and of its result | GIS tray unchanged in behaviour; facts green |
+| P2 — package, server steps and workflow | `DiGi.Node.Packages.Solar` (a step), publish, closure check, sign, upload; then the server steps `server.gis.buildingtiles`, `server.gis.epw` and `server.gis.storesolarradiation`, whose spot check uses the compute of R2; the signed system workflow definition | The package passes the closure check, and the canary node runs it on a tile artifact; the sink refuses a result for a building outside its tile |
 | P3 — end to end | Run from Settings → Nodes on one machine, cancel mid-run, re-run with `skipExisting`, compare results with a server run on the same county | Results match within the limits of [07 §6.2](07%20-%20Security.md#62-how-much-a-solar-result-may-differ-d100) (D100). Cancellation ≤ 15 s. A job queued for an idle machine starts within 2 s (long-poll, D39). Progress visible in both UIs |
 | P4 — fan-out | "Split by county part" on the run form: one job per part, spread across available machines | Two machines finish one region in about half the time |
 

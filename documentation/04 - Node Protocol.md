@@ -94,9 +94,21 @@ sequenceDiagram
 7. Maximum **10 nodes per user** (configurable). Pairing beyond that answers 409.
 
 ### 2.2 Re-pairing and reinstall
-A reinstall produces a new node, and the old row turns "unavailable" until the user deletes it. The tray offers
-**"Replace an existing machine"** at pairing, which hands the old row's name, history and access grants
-([15 §2](15%20-%20Shared%20Nodes.md#2-roles)) over to the new node.
+A reinstall produces a new node, and the old row turns "unavailable" until the user deletes it. The approval page offers
+**"Replace an existing machine"**, which hands the old row's name, history and access grants
+([15 §2](15%20-%20Shared%20Nodes.md#2-roles)) over to the new node. The old key is usually lost, so it cannot prove anything here, and the user decides (D118):
+
+- **The user picks the old machine from a list** of the machines they own. Nothing is chosen beforehand, and the pairing request cannot suggest one, because an
+  attacker may have written that request. The server refuses a `replaceNodeId` the caller does not own (404).
+- **The page says what goes over before the user confirms:** "The new machine takes the place of 'Laptop', last seen 3 days ago. Anna and Marek can use it." A machine
+  that is online now gets an extra warning: "This machine is connected at the moment. Is it really being replaced?"
+- **The old machine is revoked in the same transaction,** and the jobs that name it are cancelled as in §2.3.
+- **Consents are not handed over.** Shared jobs are off, every account must be approved again at the new machine, and the 24-hour rule for "any machine" starts again (T3).
+- Every owner gets a Security event ([17 §3.1](17%20-%20User%20Information%20and%20Notifications.md#31-machines)).
+
+Facts: a machine of another account answers 404; without `replaceNodeId` nothing is handed over; after a replacement the old key opens no session, and no member's job is
+claimed before a new approval.
+
 Identity follows the credential, never the machine name: two machines may share a name.
 
 ### 2.3 Deleting a machine
@@ -165,7 +177,7 @@ make them:
 
 ## 3. Heartbeat and status
 `POST node/heartbeat`. A node with room for another job **long-polls** (`?wait=10`, §3.3, D39); a node whose budget is
-full sends one every **5 s** while its jobs run (the job's progress posts count as heartbeats). With
+full sends one whenever **5 s** have passed without a progress post, because those posts count as heartbeats. With
 `maxWaitSeconds = 0` every node falls back to a plain heartbeat every **15 s** while idle.
 
 Request:
@@ -323,7 +335,7 @@ or a colleague's shared PC while a faster own machine is idle.
    every machine at once. Neither does a job that returns to `Queued` after an interruption or a hand-back.
 2. **Who:** the server takes the machines that could claim the job **right now** (status Available, every condition of the
    claim including the free budget, from the same SQL fragment, in the
-   transaction that inserts the job) and orders them by the server's ranking, own before shared ([10 §4.1](10%20-%20Web%20UI.md#41-the-ai-assistant-stage-1-tools-and-stage-3-scripts)).
+   transaction that inserts the job) and orders them by the server's ranking, own before shared, a machine without a score yet last among equals ([10 §4.1](10%20-%20Web%20UI.md#41-the-ai-assistant-stage-1-tools-and-stage-3-scripts)).
    The creator's **default machine** (D58) comes before all others if it is among them, even when it is slower or below the
    script's recommendations. The first one is stored on the job as `preferred_node_id`, with `preferred_until` = now + **3 s** (a server constant).
    With no such machine both stay `NULL`, and the first machine to become free takes the job.
@@ -341,7 +353,7 @@ The machine list shows how busy each machine is right now, as a bar from 0 to 10
   report, over at least 5 s, as a whole number `cpuPercent`. A value it cannot read is `null`.
 - **When it is sent:** with every heartbeat and, because they replace heartbeats on a full node, with the progress posts. A
   changed load alone never cancels a held long-poll (§3.3 point 6), so the value is at most about 10 s old while
-  the machine is connected (15 s with long-poll off, 20 s while a full node only renews its leases).
+  the machine is connected (5 s on a full node, 15 s with long-poll off).
 - **Level:** the server derives `NodeLoadLevel` in `Query.NodeLoadLevel` and sends it with the number, so no client has its
   own limits ([20 §2](20%20-%20Android%20App%20%28Future%29.md#2-rules-the-current-work-follows), A2):
 
@@ -372,10 +384,10 @@ The machine list shows how busy each machine is right now, as a bar from 0 to 10
 | `POST node/jobs/{id}/fail` | `{ claimId, errorType, message, details, activity }` | Message ≤ 4 KB. No stack traces from user packages, to avoid echoing secrets from a script |
 | `POST node/jobs/{id}/canceled` | `{ claimId, reason?, activity }`: acknowledge a cancellation, or report one made in the tray (`reason: AtMachine`). `activity` (also on `complete` and `fail`) is the broker's summary of what the job read and wrote, per route group, with counts, bytes and refusals ([17 §4.2](17%20-%20User%20Information%20and%20Notifications.md#42-what-this-job-did-job-details)) | `CancelRequested → Canceled`, or `→ Queued` when the reason is `HandedBack` (D54) |
 | `POST node/jobs/{id}/deliver` | `{ claimId }` | Only the node that made that claim, with its session token. Answers `{ deliveryToken, expiresIn: 900 }`, which uploads the declared outputs of a step that finished after its lease had ended (§4.2, [16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
-| `POST node/jobs/{id}/abandon` | `{ claimId, reason, workerAlive }` | The node hands the job back (shutdown, sleep, exit, update): `→ Interrupted` at once, so nobody waits for the lease ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)). With reason `HandedBack`: `→ Queued`, or 409 when the package is not idempotent ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) |
+| `POST node/jobs/{id}/abandon` | `{ claimId, reason, workerAlive }` | The node hands the job back (shutdown, sleep, exit, update): `→ Interrupted` at once, so nobody waits for the lease ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)). With `workerAlive: false` a job that may not run again ends `Expired` at once ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)). With reason `HandedBack`: `→ Queued`, or 409 when the package is not idempotent ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) |
 | `POST node/jobs/{id}/resume` | `{ claimId, workerAlive }` | Only the node that held the job, while no other node has claimed it, up to `resumeLimitSeconds` (24 h) after the interruption (D59). Answers a new lease and job token; with `workerAlive: false` also a new `claimId` and the checkpoint, and counts an attempt. For a package that is not idempotent, `workerAlive: false` ends the job `Expired` at once, because it may never be run twice; the page then offers **Run again**. 409 when the job went elsewhere, was cancelled, or the limit passed ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
 | `GET node/events?after=` | Events about this machine, as the tray may show them | No other machine's events, no job input or result ([17 §7.3](17%20-%20User%20Information%20and%20Notifications.md#73-delivery)) |
-| `GET node/models/requests?wait=`, `POST node/models/requests/{id}/chunks` (track M) | The tray fetches a model call of its own account and returns the answer, only while its setting `OfferModel` is on | Held in memory only; one at a time; 4 MiB and 10 minutes ([23 §5](23%20-%20Own%20AI%20Models.md#5-a-model-on-the-users-own-computer)) |
+| `GET node/models/requests?wait=`, `POST node/models/requests/{id}/chunks` (track M) | The tray fetches a model call of its own account and returns the answer, only while its setting `OfferModel` is on | Held in memory only; one at a time; 4 MiB and 10 minutes. Fields, order and repeats: [23 §5.1](23%20-%20Own%20AI%20Models.md#51-the-chunk-protocol-d119) |
 | `GET node/access` | The node's owners and members (`accessId`, `acceptedAt`, role, masked e-mail) and grant options | For the tray's window and its approval prompt ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). An account that waits for approval comes with its full address |
 | `PUT node/access/approved` | `{ consent, challenge, signature }`; `consent` is a JSON string `{ acceptSharedJobs, approved: [ { accessId, acceptedAt } ] }` with the whole local list | Signed with the node key (§2.6). Sent when the list, the setting or the grants change, and when a heartbeat answers `consentRequested`. An entry whose `acceptedAt` is not the grant's current one is ignored |
 | `GET node/packages/{sha256}` | Download a package ZIP | Only packages referenced by a job this node holds a lease on (404 otherwise). Immutable: `Cache-Control: immutable`, `ETag` = the hash, `Accept-Ranges: bytes`, so an interrupted download continues ([16 §8.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#84-packages-on-a-slow-link)) |
@@ -490,8 +502,8 @@ user's own session ([10 §4](10%20-%20Web%20UI.md#4-ai-models-choosing-and-using
 job token is refused on all of them. A personal access token is refused too, **except** on the read routes marked
 **`node.read`** below, which opt in for that one scope, so that an external AI model can see the user's machines, their
 specifications and fit (`Coding - WebAPI Access Tokens.md` §3: opt in per route, read routes by default). Running a
-job with a token is a separate scope, `node.run`, which includes `node.read` and follows the user's AI permissions
-([19](19%20-%20AI%20Permissions.md), D61); it is not opted in before phase 3.
+job or a workflow with a token is a separate scope, `node.run`, which includes `node.read` and follows the user's AI permissions
+(§6.1, [19](19%20-%20AI%20Permissions.md), D61); it is not opted in before phase 3.
 
 Every route with an id checks that the thing belongs to the caller (the creator of a job, the recipient of an event, the invited account of a
 grant, an owner of a machine) and answers 404 otherwise.
@@ -515,13 +527,14 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `GET node/user/nodes/{id}/jobs` | The node owner's view of every job on the machine: metadata only, no input, result or log ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
 | `POST node/user/nodes/{nodeId}/jobs/{id}/cancel` | The node owner cancels any job on the machine (§5) |
 | `POST node/user/nodes/{nodeId}/jobs/{id}/handback` | The node owner returns a `Claimed` or `Running` job to the queue ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)). 409 when the package is not idempotent or the job is in another state |
-| `POST node/user/pairings/approve` | Approve a pairing code |
+| `GET node/user/pairings?userCode=` | Session only. The waiting pairing request for the approval page: machine name, OS, country (§2.1 rule 2). 404 for an unknown or expired code; failed lookups are limited (§8) |
+| `POST node/user/pairings/approve` | `{ userCode, name?, replaceNodeId? }`. Approve a pairing code; `replaceNodeId` is the machine the user chose to replace (§2.2). Fresh session |
 | `GET node/user/packages` | **`node.read`**. Runnable packages: system ones, plus the user's own (stage 2), with their parameter schema and requirements |
 | `GET node/user/packages/{id}/fit` | **`node.read`**. For one package, every machine the caller can use with a fit verdict: `NodeFit` (`Undefined = 0`, `Fits = 1`, `BelowRecommended = 2`, `DoesNotFit = 3`) and the reasons ("needs 16 GB memory, has 8 GB"). Computed on the server by `Query.NodeFitResult` ([06 §2.1](06%20-%20Script%20Execution%20and%20Packages.md#21-requirements)), so neither the browser nor a model re-implements it. Ordered by the server's ranking ([10 §4.1](10%20-%20Web%20UI.md#41-the-ai-assistant-stage-1-tools-and-stage-3-scripts)) |
 | `GET node/user/nodes/{id}/fit` | **`node.read`**. For one machine, every runnable package with its verdict: the machine's "Can run" list ([10 §2.1](10%20-%20Web%20UI.md#21-machines-brief-f2)) |
-| `POST node/user/jobs` | `{ packageId, target, nodeId?, inputJson, requestId }`. `target` is `NodeJobTarget` ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)); `OwnNodes` means "any of my available machines paired more than 24 h ago", and `AnyAccessibleNode` adds machines shared with the caller, whose grant must be older than 24 h too ([07](07%20-%20Security.md) T3). The body has no field for who asks: the server derives it from the credential ([19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code)). A repeated `requestId` returns the job it already created ([16 §8.6](16%20-%20Interruptions%20and%20Slow%20Networks.md#86-the-web-page-on-a-slow-link)) |
+| `POST node/user/jobs` | **`node.run`** (phase 3). `{ packageId, target, nodeId?, inputJson, requestId }`. `target` is `NodeJobTarget` ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)); `OwnNodes` means "any of my available machines paired more than 24 h ago", and `AnyAccessibleNode` adds machines shared with the caller, whose grant must be older than 24 h too ([07](07%20-%20Security.md) T3). The body has no field for who asks: the server derives it from the credential ([19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code)). A package with `files.read.user-picked` is refused with 400 unless the caller owns every machine the job could go to ([07 §3](07%20-%20Security.md#3-trust-levels-and-capabilities)). A repeated `requestId` returns the job it already created ([16 §8.6](16%20-%20Interruptions%20and%20Slow%20Networks.md#86-the-web-page-on-a-slow-link)) |
 | `GET node/user/events/summary` | Session only. `{ unread, pinned, poll }` for the bell: the count of unread Warning, Decision and Security events, whether a Decision or Security event is among them, and whether the page should keep polling (D62, [10 §2.5](10%20-%20Web%20UI.md#25-activity-and-notifications)) |
-| `GET node/user/events?after=&take=&nodeId=&jobId=&category=` | **`node.read`**. `take` at most 200 (50 by default). The caller's activity feed ([17](17%20-%20User%20Information%20and%20Notifications.md)) |
+| `GET node/user/events?after=&take=&nodeId=&jobId=&category=` | **`node.read`**, without Security events (§6.1). `take` at most 200 (50 by default). The caller's activity feed ([17](17%20-%20User%20Information%20and%20Notifications.md)) |
 | `POST node/user/events/read` | `{ ids[] }` or `{ upTo }`: mark the caller's own events as read; other ids are ignored. A decision stays in the banner until it is resolved |
 | `GET node/user/notifications/preferences`, `POST node/user/notifications/preferences` | Where each category also goes; security cannot be muted ([17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)) |
 | `POST node/user/jobs/{id}/rerun` | "Run again" for an `Expired`, `Failed` or `Canceled` job: a new job with the same input and `resumeFromJobId`. If its package version is disabled, the answer is 409 with the newest one; sending that as `packageId` starts it from the beginning, without a checkpoint (D102, [06 §5.1](06%20-%20Script%20Execution%20and%20Packages.md#51-how-long-old-versions-stay-usable-d102)) |
@@ -531,8 +544,27 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `POST node/user/jobs/{id}/approve`, `POST node/user/jobs/{id}/deny` | Answer a model's request that waits in `AwaitingApproval` ([19 §5](19%20-%20AI%20Permissions.md#5-asking)). Session only |
 | `GET node/user/ai/permissions`, `POST node/user/ai/permissions`, `POST node/user/ai/pause` | The user's AI permissions ([19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code)). Session only; loosening needs a fresh session |
 | `GET node/releases/current` | Anonymous: version, date, size and SHA-256 of the current `Setup.exe`, from the signed release index, for the download page ([10 §7](10%20-%20Web%20UI.md#7-download-page)) |
-| `node/user/workflows…`, `node/user/artifacts…` | Workflows and artifacts: [18 §5.6](18%20-%20Workflows%20and%20Artifacts.md#56-routes), with the routes a step's job token uses for its inputs and outputs |
-| `POST node/user/scripts` (stage 2) | Save C# source. The server compiles, analyses and signs it, and answers with diagnostics or a package id |
+| `node/user/workflows…`, `node/user/artifacts…` | Workflows and artifacts: [18 §5.6](18%20-%20Workflows%20and%20Artifacts.md#56-routes), with the routes a step's job token uses for its inputs and outputs. Which of them a token may call: §6.1 |
+| `POST node/user/scripts/validate` (stage 2) | Compiles and analyses C# source and answers with the diagnostics, with line and column. Stores and signs nothing |
+| `POST node/user/scripts` (stage 2) | Save C# source. The server compiles, analyses and signs it, and answers with diagnostics or a package id. Shares the limit of §8 with `validate` |
+
+### 6.1 What a token may call
+**This table is the only list of the two scopes.** Other documents point here. A route that is not in it refuses every personal access token.
+
+| Scope | Routes | Opted in |
+|---|---|---|
+| **`node.read`** | `GET node/user/nodes`, `GET node/user/nodes/{id}/fit`, `GET node/user/packages`, `GET node/user/packages/{id}/fit`, `GET node/user/jobs`, `GET node/user/jobs/{id}`, `GET node/user/events` | Phase 1 (1.3, 1.4) |
+| **`node.read`** | `GET node/user/workflows/definitions`, `GET node/user/workflows`, `GET node/user/workflows/{id}` | With the workflow routes (1.14) |
+| **`node.run`** | Every `node.read` route, and `POST node/user/jobs`, `POST node/user/jobs/{id}/cancel`, `POST node/user/workflows`, `POST node/user/workflows/{id}/cancel` | Phase 3 (3.5, 3.6) |
+
+- **Every `node.run` write goes through the rules and limits of [19 §4](19%20-%20AI%20Permissions.md#4-rules),** a workflow like a job. A workflow is one request with one
+  answer, and a subject has a limit of its own for running workflows (§8), because one `map` can become thousands of jobs (D115).
+- **A token never gets an event of severity `Security`** (D115): the feed, and the events inside a job or a workflow, leave them out. They tell about new countries, keys and
+  tokens, which helps a thief and no calculation. They need the user's session.
+- **Artifacts stay session only,** their download included. A token sees a job's result JSON, not its files.
+
+Facts: one fact calls every `node/user/...` route with a token of each scope and compares the outcome with this table, so a new route cannot open unnoticed; a token's feed
+holds no Security event, and the same request with a session does.
 
 ### Operator routes (D92)
 Used by the page "DiGi Node" in the GIS tray. They need the admin `key` header under the rules of [06 §7](06%20-%20Script%20Execution%20and%20Packages.md#7-building-system-packages-and-the-hintpath-trap), never a user session, a token or a node session.
@@ -560,6 +592,8 @@ Every action is logged with its reason. Facts: a denial per route and per cause;
   never claims a job whose package needs a newer runtime API than it has: the claim filters on it.
 
 ## 8. Limits (enforced in code, not by prompt)
+The complete list for the routes of DiGi.Node. Another document that names one of these limits points here.
+
 | Limit | Default |
 |---|---|
 | Nodes per user | 10 |
@@ -569,19 +603,26 @@ Every action is logged with its reason. Facts: a denial per route and per cause;
 | Artifacts of all accounts together; free space kept on that disk | 100 GB; 50 GB or 10 %, whichever is larger (D88, [18 §4.6](18%20-%20Workflows%20and%20Artifacts.md#46-limits-for-the-whole-server-d88)) |
 | Server steps running | 1 on the whole server, on at most 25 % of its processors (D88, [18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)) |
 | Jobs of one mapped workflow step | 2,000 (provisional, set again from the P0 figures; D87) |
-| Per AI subject (the Assistant, or one `node.run` token) | 5 active and 20 per hour by default, changeable by the user up to the account's 20 and 60 above; a workflow counts as one here too (D87); 20 waiting requests (D61) |
+| Per AI subject (the Assistant, or one `node.run` token) | 5 active and 20 per hour by default, changeable by the user up to the account's 20 and 60 above; a workflow counts as one here too (D87), and at most 2 of them run at a time, changeable up to the account's 5 (D115); 20 waiting requests (D61) |
 | Input JSON | 256 KiB (larger data travels as artifacts) |
 | Upload part; unfinished uploads per account | 64 MiB; 2 GiB and 20 uploads, kept 24 h ([18 §4.2](18%20-%20Workflows%20and%20Artifacts.md#42-storage-and-transfer)) |
 | Result JSON | 1 MiB |
 | Log lines kept per job | 2,000 (oldest dropped) |
 | Package size | 50 MiB (system), 5 MiB (user) |
 | Wall clock per job | 12 h (system), 1 h (user) |
-| Pairing attempts per IP | 10 per hour |
+| Pairing starts per IP | 10 per hour (`POST node/pairings`) |
+| Pairing starts from all addresses together | A server constant set in issue 1.3; beyond it 429 and an operator alarm ([17 §3.6](17%20-%20User%20Information%20and%20Notifications.md#36-operator-alarms-d92)) |
+| Pairing approvals per account | 10 failed per hour, then a 1-hour lockout with a Security event (`pairings/approve`; [07](07%20-%20Security.md) T4) |
+| Failed lookups of one pairing code | 5, then the code is invalid (`GET node/user/pairings`, `pairings/approve`) |
+| Session challenges per IP; sessions per node | 30 per minute; 10 per minute and 60 per hour (`node/session…`, §2.5) |
+| Validating and saving own scripts, per account (stage 2) | 30 per hour together, one at a time, 64 KB of source (`scripts/validate`, `scripts`; [06 §4.0](06%20-%20Script%20Execution%20and%20Packages.md#40-the-compile-service)) |
+| Signatures for own scripts | 60 per hour per account, and 1,000 per day for all accounts (the signer, [07 §5](07%20-%20Security.md#5-signing-and-key-management)) |
 | Owners per node | 5 (D53) |
 | Members per node | 20 |
 | Invitations per owner per day | 20 |
 | Nodes shared with one account | 50 |
 | Checkpoint JSON | 256 KiB, at most 1 accepted per 30 s |
-| Assistant with an own model | 10 models per account, 60 messages per hour, 16 tool calls per step, 2 MiB per answer ([23 §7](23%20-%20Own%20AI%20Models.md#7-cost-and-limits)) |
+| Assistant with an own model | 10 models per account, 60 messages per hour and 200 per day, 10 tests per hour, 16 tool calls per step, 2 MiB per answer (the web server; [23 §7](23%20-%20Own%20AI%20Models.md#7-cost-and-limits)) |
+| Model on an own computer (track M) | One request at a time per machine, 4 MiB, 10 minutes; `chunks` posts of at most 256 KiB, 5 per second ([23 §5.1](23%20-%20Own%20AI%20Models.md#51-the-chunk-protocol-d119)) |
 | Lease / renewal / resume window / resume limit | 120 s / 20 s / 600 s / 86,400 s (server constants, sent in the heartbeat and claim) |
 | `maxAttempts` | 1 when not idempotent; at most 5 (system) or 3 (user) |

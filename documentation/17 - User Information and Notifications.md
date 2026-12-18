@@ -47,6 +47,7 @@ and cannot be muted.
 | Event | Who is told | Severity | Actions offered |
 |---|---|---|---|
 | A machine was paired to your account (name, OS, country) | O | **Security** | Open machine · **This wasn't me** (removes it at once, [07](07%20-%20Security.md) T3) |
+| A new machine **took the place of an old one**, with its name, history and access grants (D118, [04 §2.2](04%20-%20Node%20Protocol.md#22-re-pairing-and-reinstall)) | O; members learn that they must be approved again | **Security**; members: Notice | This wasn't me (removes the new machine) |
 | Your account was used to approve a pairing from a new country | O | **Security** | This wasn't me |
 | A machine was renamed in its tray | O; members see the new name | Info | — |
 | A machine went offline while holding a job | O, C | Warning | Open job |
@@ -106,7 +107,7 @@ Built later, together with sharing (D103, [12](12%20-%20Roadmap.md#later-shared-
 | Event | Who is told | Severity | Actions offered |
 |---|---|---|---|
 | A personal access token with a `node.*` scope was created | owner of the token | **Security** | Revoke |
-| An own AI model was **added, changed or made the default** ([23 §9](23%20-%20Own%20AI%20Models.md#9-security), track M) | the account | **Security** | Open AI models · Remove it |
+| An own AI model was **added, changed, deleted or made the default** ([23 §9](23%20-%20Own%20AI%20Models.md#9-security), track M) | the account | **Security** | Open AI models · Remove it |
 | An AI model **asks to run a job** (its name, the script, the machine; [19 §5](19%20-%20AI%20Permissions.md#5-asking)) | C | **Decision** | Run once · Always allow · Deny |
 | A token **wanted to cancel** a job it may not cancel without asking ([19 §5](19%20-%20AI%20Permissions.md#5-asking)) | C | Notice | Cancel the job |
 | An AI model's permissions were **loosened**, or a rule "Always allow" was added | the account | **Security** | Open permissions · Pause all AI models |
@@ -167,7 +168,8 @@ A panel in Settings → Nodes, plus "About this machine's data" in the tray. It 
 | Job inputs, results and logs | Your jobs | You. On a shared machine its owner *could* read them at the machine ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) | 90 days |
 | What each job read, produced and stored (§4.2) | The server; the tray's broker once it exists | You | With the job |
 | The activity feed | The server | You | 90 days |
-| Your own AI models: service, model name, the encrypted key and its last four characters, last use (track M, [23 §10](23%20-%20Own%20AI%20Models.md#10-privacy)) | You | You, without the key | Until you remove the model or the account |
+| Your own AI models: service, model name, the encrypted key and its last four characters, the time of adding, the last use and the last test (track M, [23 §10](23%20-%20Own%20AI%20Models.md#10-privacy)) | You | You, without the key | Until you remove the model or the account |
+| How many messages and tokens you used with the assistants per day (track M) | The web server | You; the operator | 90 days |
 | The record of your own scripts: when one was saved or run, its name and hashes, and the machine, never the source (stage 2, [06 §4.3](06%20-%20Script%20Execution%20and%20Packages.md#43-who-may-write-scripts-and-the-record-d106)) | The server | You; the operator | 1 year |
 | Machine names, owners, states, job times and error types | The server | The operator too, on the page of D92. It shows no inputs, results or logs, but whoever runs the database *could* read them there | As above |
 | Your e-mail address, name and the text of a message, once mail is on ([21 §10](21%20-%20E-mail%20System.md#10-privacy)) | Your account | You; the e-mail provider | The record of a message 90 days, without its text |
@@ -204,6 +206,8 @@ Each of these shows, before the user confirms, what will happen and what it allo
 | Sharing a machine | Web (owner) | What members can and cannot do, that each person must be approved at the machine, and that a member's AI model, and the company behind it, can see the machine's details (D24) ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)) |
 | Accepting an invitation | Web (member) | The trust disclosure and the write option ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) |
 | Allowing shared jobs | Tray | Who the members are and what their jobs can do on this computer ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)) |
+| Adding an own AI model (track M) | Web, Integrations | Which service gets the conversation and the tool results, and that they can hold other people's data ([23 §10](23%20-%20Own%20AI%20Models.md#10-privacy)) |
+| Replacing a machine | Web, approval page | Which machine is replaced, when it was last seen, and who can use it ([04 §2.2](04%20-%20Node%20Protocol.md#22-re-pairing-and-reinstall)) |
 | Creating a `node.*` token | Web, Integrations | What a model with this token can read, or run ([10 §4.2](10%20-%20Web%20UI.md#42-external-ai-models-with-a-personal-access-token)) |
 | Exiting the tray during a job | Tray | Hand back or cancel, and what each means ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
 | Updating during a job | Tray | Wait for the job, or hand it back and resume after the restart |
@@ -252,8 +256,8 @@ with `Undefined = 0`; values are added, never renumbered), `severity` (`NodeEven
 The status and lease sweeps were lazy: they ran on claims and on page reads ([05 §4](05%20-%20Database.md#4-claim-sql-shape)).
 That is enough to *show* the right state, but not to *tell* a user who is not looking that their machine died. So
 `DiGi.Node.WebAPI` runs a small hosted timer (`NodeSweepService`, every 60 s, one statement batch) that:
-1. runs the four sweeps of [05 §4](05%20-%20Database.md#4-claim-sql-shape) for all users, writing
-   the Interrupted, Queued, Expired and Cancelled events. The lease and window sweeps and point 2 are skipped for 180 s after a server start, so an
+1. runs the five sweeps of [05 §4](05%20-%20Database.md#4-claim-sql-shape) for all users, writing
+   the Interrupted, Queued, Expired and Cancelled events. The lease and window sweeps and point 2 are skipped for 180 s after a server start or after the kill switch is turned on again, so an
    outage of the server never warns every user about their machine ([16 §7.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#71-after-a-server-restart));
 2. detects machines that went offline holding a job, or crossed the 24-hour, 83-day and 90-day marks, and writes their
    events: one per machine, not one per job it held. A machine that held only workflow jobs warns its owners, and not the
@@ -276,7 +280,7 @@ minute are one event with a count; one job's events coalesce in the bell ("Solar
 ### 7.3 Delivery
 | Channel | Mechanism |
 |---|---|
-| Web feed, bell, tab count | `GET node/user/events?after=&take=&category=` (the categories of §6) and `POST node/user/events/read`, polled with the machine list (10 s on the Nodes tab, paused when the tab is hidden). The bell polls only `GET node/user/events/summary`, every 60 s, and not at all for an account with nothing to report (D62). `node.read` tokens may read events ([04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-some-read-routes-also-accept-a-token)) |
+| Web feed, bell, tab count | `GET node/user/events?after=&take=&category=` (the categories of §6) and `POST node/user/events/read`, polled with the machine list (10 s on the Nodes tab, paused when the tab is hidden). The bell polls only `GET node/user/events/summary`, every 60 s, and not at all for an account with nothing to report (D62). `node.read` tokens may read events, except Security ones ([04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-some-read-routes-also-accept-a-token)) |
 | Tray | The heartbeat answers `eventSerial`; when it is higher, the tray fetches `GET node/events?after=` for events about **its** machine (no other machine's events, no job inputs) |
 | E-mail | Out of scope now (D68); off until issue E8 of the later mail track ([21](21%20-%20E-mail%20System.md)). Then the timer hands pending rows to the shared queue by the recipient's preferences. A summary and a link, no data. A "This wasn't me" link opens the signed-in page; it never acts from the e-mail itself |
 | Assistant | `list_node_events` (read, recent events about the user's machines and jobs) and `get_node_job` (with its events). Event text is data from machines and other users, so it is treated as possibly injected ([07](07%20-%20Security.md) T28) |

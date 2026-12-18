@@ -182,13 +182,13 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 | `allowed_node_ids` | `uuid[] NULL` | For a model's job with an "any" target: the machines the rules or the answer covered (D61). `NULL` = no restriction |
 | `permission` | `jsonb NULL` | For a job a model asked for: the answer (allowed or approved) and the rule behind it ([19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code)) |
 | `access_token_id` | `uuid NULL` | The token that created the job, for the "Created by token" badge; never the secret |
-| `created_by_model` | `text NULL` | The model that asked for the job, as the user named it, at most 100 characters; set by the assistant's host, only for the badge ([23 §6](23%20-%20Own%20AI%20Models.md#6-machines-and-scripts-the-same-rules-for-every-model), track M) |
+| `created_by_model`, `created_by_model_id` | `text NULL`, `uuid NULL` | The model that asked for the job, as the user named it, at most 100 characters without control characters, and the `user_model.id` of an own model. Set by the assistant's host, for the badge and the origin of a rule (D117), never for a permission check ([23 §6](23%20-%20Own%20AI%20Models.md#6-machines-and-scripts-the-same-rules-for-every-model), track M) |
 | `resume_from_job_id` | `uuid NULL` | "Run again" of an expired job: its checkpoint is the starting point |
 | `claimed_node_id` | `uuid NULL` | Who holds, or last held, the lease |
 | `claim_id` | `uuid NULL` | The current claim. Every node transition is checked against it ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)) |
 | `input` | `jsonb NOT NULL` | ≤ 256 KiB |
 | `status` | `smallint NOT NULL` | §3 |
-| `reason` | `smallint NOT NULL DEFAULT 0` | `NodeJobReason` of the last interruption or the end: `Undefined = 0`, `User = 1`, `NodeOwner = 2`, `AccessRevoked = 3`, `NodeDeleted = 4`, `LeaseExpired = 5`, `Shutdown = 6`, `Sleep = 7`, `NodeExit = 8`, `Update = 9`, `CompletedElsewhere = 10`, `Timeout = 11`, `Crash = 12`, `PackageRejected = 13`, `LowMemory = 14` (the tray freed memory for the user's own work), `UserActive = 15` (a `gpu` job interrupted by `OnlyWhenIdle`, D46), `HandedBack = 16` (returned to the queue by a machine owner or at the machine, D54), `ApprovalDenied = 17`, `ApprovalExpired = 18`, `AiPaused = 19` (a model's request that never ran, D61), `AccountDeleted = 20` (§1.2), `PackageDisabled = 21` (queued when its package was disabled), `AtMachine = 22` (cancelled in the tray by the person at the machine), `GpuUnavailable = 23` (D32), `OutputMismatch = 24`, `OutputLimitExceeded = 25` ([18 §3.2](18%20-%20Workflows%20and%20Artifacts.md#32-manifest-additions)), `QuotaExceeded = 26` (the account's artifact quota, [18 §4.3](18%20-%20Workflows%20and%20Artifacts.md#43-ownership-access-and-retention)), `OnBattery = 28` (D94), `NeverStarted = 29` (waited 7 days for a machine, D95), `StoppedByOperator = 27` ([04 §5.1](04%20-%20Node%20Protocol.md#51-stop-now-d93)) |
+| `reason` | `smallint NOT NULL DEFAULT 0` | `NodeJobReason` of the last interruption or the end: `Undefined = 0`, `User = 1`, `NodeOwner = 2`, `AccessRevoked = 3`, `NodeDeleted = 4`, `LeaseExpired = 5`, `Shutdown = 6`, `Sleep = 7`, `NodeExit = 8`, `Update = 9`, `CompletedElsewhere = 10`, `Timeout = 11`, `Crash = 12`, `PackageRejected = 13`, `LowMemory = 14` (the tray freed memory for the user's own work), `UserActive = 15` (a `gpu` job interrupted by `OnlyWhenIdle`, D46), `HandedBack = 16` (returned to the queue by a machine owner or at the machine, D54), `ApprovalDenied = 17`, `ApprovalExpired = 18`, `AiPaused = 19` (a model's request that never ran, D61), `AccountDeleted = 20` (§1.2), `PackageDisabled = 21` (queued when its package was disabled), `AtMachine = 22` (cancelled in the tray by the person at the machine), `GpuUnavailable = 23` (D32), `OutputMismatch = 24`, `OutputLimitExceeded = 25` ([18 §3.2](18%20-%20Workflows%20and%20Artifacts.md#32-manifest-additions)), `QuotaExceeded = 26` (the account's artifact quota, [18 §4.3](18%20-%20Workflows%20and%20Artifacts.md#43-ownership-access-and-retention)), `StoppedByOperator = 27` ([04 §5.1](04%20-%20Node%20Protocol.md#51-stop-now-d93)), `OnBattery = 28` (D94), `NeverStarted = 29` (waited 7 days for a machine, D95) |
 | `progress_current`, `progress_total` | `bigint NULL` | |
 | `progress_message` | `text NULL` | ≤ 500 characters |
 | `progress_seq` | `int NOT NULL DEFAULT 0` | A late, older progress post is ignored |
@@ -255,6 +255,24 @@ without `resumed_at`, and while it exists nothing is claimed and user routes ans
 ### `node.job_log`
 `job_id uuid` FK cascade, `seq int`, `at timestamptz`, `level smallint`, `message text` (≤ 500). PK `(job_id, seq)`.
 At most 2,000 lines per job: insert, then delete everything older than the last 2,000 in the same statement batch.
+
+### 2.1 Tables and columns in the user database
+Some settings of this design belong to the account, not to a machine. They are in the **user database**, owned by `DiGi.User.PostgreSQL`. DiGi.Node never reads them
+by SQL, only through `IUserDirectory` (§1.1).
+
+| Table or column | Holds | Defined in | Built in |
+|---|---|---|---|
+| `users.shared_data_writer` `boolean NOT NULL DEFAULT false` | "May write shared data" | [07 §6.1](07%20-%20Security.md#61-who-may-write-shared-data-d99) (D99) | 2.7 |
+| `users.script_author` `boolean NOT NULL DEFAULT false` | "May write own scripts" | [06 §4.3](06%20-%20Script%20Execution%20and%20Packages.md#43-who-may-write-scripts-and-the-record-d106) (D106) | Phase 4 |
+| `users.assistant_machines` `boolean NOT NULL DEFAULT false` | "Assistant may use machines" | [19 §1.1](19%20-%20AI%20Permissions.md#11-who-may-let-the-assistant-use-machines-d107) (D107) | Phase 5 |
+| `users.assistant_access` `smallint NOT NULL DEFAULT 0` | `AssistantAccess`: who may chat, and with which models. `0` = never set, counts as Off | [23 §8](23%20-%20Own%20AI%20Models.md#8-who-may-use-an-own-model-d112) (D112) | M2 |
+| `user_model` | The account's own AI models, with the encrypted key | [23 §11](23%20-%20Own%20AI%20Models.md#11-data-routes-and-code) (D109) | M2 |
+| `assistant_usage` | Messages and tokens per account and day | [23 §11](23%20-%20Own%20AI%20Models.md#11-data-routes-and-code) (D116) | M2 |
+
+- **They go with the account:** the two tables have a foreign key with `ON DELETE CASCADE`. A user can delete a `user_model` row at any time; `assistant_usage` rows are kept 90 days.
+- **Every change of one of the four switches is logged** through `Serilog.Modify.Log` with the account id, the old and the new value and the time. Adding, changing or
+  deleting a model is logged with its id and service, never with the key or a part of it.
+- A missing column, a missing row or an error counts as the most restrictive value.
 
 ## 3. Job states
 ```mermaid
@@ -438,7 +456,9 @@ The last line reads `claimed` itself, not the fairness update, so a claim that w
   only from its current state and `claim_id`, so only one of them succeeds. Whichever it is takes the attempt off
   (`attempts = GREATEST(attempts - 1, 0)`) and sets `handed_back_at` and `handed_back_node_id` in the same statement, so a hand-back never counts as an attempt and is never taken off twice. A cancel
   that arrives while a hand-back is in progress overwrites `reason`, so the job ends `Canceled`.
-- `@accept_shared_jobs` and `@owner_jobs_first` come from the node's last heartbeat (its local settings, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)).
+- `@accept_shared_jobs` and `@owner_jobs_first` come from the **node row** read by statement 1, never from a heartbeat body. The heartbeat writes `owner_jobs_first` as
+  reported ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)), but may only set `accept_shared_jobs` to `false`; `true` needs the signed consent of
+  [04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-need-the-node-key). Fact: after a heartbeat with `acceptSharedJobs: true` on a row that says `false`, no shared job is claimed.
 - Within one account, single jobs come before the jobs of a workflow (D87). Fact: a single job created after a workflow with
   100 queued jobs is claimed next.
 - A job that came back to `Queued` after an interruption has a `claimed_at`, so it sorts after never-claimed jobs of
@@ -448,7 +468,7 @@ The last line reads `claimed` itself, not the fairness update, so a claim that w
 a job never shows "Running" after its node died ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles));
 and every 60 s from `NodeSweepService`, for everyone, so that the events telling users about interruptions are written
 while nobody is looking ([17 §7.2](17%20-%20User%20Information%20and%20Notifications.md#72-timely-events-need-a-timer)).
-Statements 1 and 2 are **skipped for the first 180 s after the service starts**, so a server outage never interrupts
+Statements 1 and 2 are **skipped for the first 180 s after the service starts, or after the kill switch is turned on again**, so a server outage never interrupts
 every running job ([16 §7.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#71-after-a-server-restart)).
 
 Each statement takes **at most 1,000 rows** and skips rows another transaction holds; the timer repeats it until it finds fewer, and
@@ -487,6 +507,7 @@ WHERE p.id = j.package_id
 RETURNING j.id, j.user_id, j.claimed_node_id, j.status;
 
 -- 3. A model's request nobody answered within 24 hours (D61). Pause and a revoked token cancel theirs at once.
+--    The same statement runs on node.workflow for a waiting workflow (D115).
 UPDATE node.job
 SET status = 12, reason = 18, finished_at = now()
 WHERE status = 6

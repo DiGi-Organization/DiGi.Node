@@ -34,7 +34,7 @@ code exists yet.
 | 20 | [Android App (Future)](20%20-%20Android%20App%20%28Future%29.md) | Out of scope now: what a phone app would do, and the rules that keep the design ready for it (D63) |
 | 21 | [E-mail System](21%20-%20E-mail%20System.md) | Out of scope now (D68): the finished design of one e-mail service for accounts, security and notifications, and why it can wait |
 | 22 | [Organizations and Permissions](22%20-%20Organizations%20and%20Permissions.md) | Out of scope now (D76): organizations with seats, Superuser and Org Admin, which functions an account may use, registration, the Settings pages |
-| 23 | [Own AI Models](23%20-%20Own%20AI%20Models.md) | The user connects their own cloud model (own key) or the model on their own computer to the assistants: settings, safe keys, the way to the computer, limits (D109–D114) |
+| 23 | [Own AI Models](23%20-%20Own%20AI%20Models.md) | The user connects their own cloud model (own key) or the model on their own computer to the assistants: settings, safe keys, the way to the computer, limits (D109–D114, D116, D117, D119, D120) |
 
 ## The design in one page
 1. **One source of control:** every node, job, script and package is a row in PostgreSQL, owned by DiGi.Node.PostgreSQL.
