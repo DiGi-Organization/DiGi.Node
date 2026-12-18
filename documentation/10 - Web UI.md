@@ -228,9 +228,20 @@ All of it renders with `textContent` (§5). E-mail addresses of members are show
 
 ### 2.5 Activity and notifications
 The user is told about every action of [17](17%20-%20User%20Information%20and%20Notifications.md), with the actions they can take:
-- **Bell** in the site header (host layout markup, script `digiUser.setupNodeBell(elementId)` in `user.js`): the count
-  of unread Warning, Decision and Security events, and a short list with links. The **Nodes** tab label carries the
-  same count.
+- **Bell** in the site header, on **every page of both sites** (`gis.` and `digi.`, Q35, D62): the count of unread
+  Warning, Decision and Security events, and a short list with links, loaded when the user opens it. The **Nodes** tab
+  label carries the same count.
+  - **One shared bell:** DiGi.User.WebAPI.UI ships the partial `_NodeBell.cshtml` and its style (D50) and the script
+    `digiUser.setupNodeBell(elementId)` in `user.js`. Each host adds one line to its `_Layout.cshtml`, next to the
+    Profile button. It is rendered only while signed in.
+  - **Collapsed header:** both sites let the user collapse the header and remember it. While a Decision or Security
+    event is unread (`pinned`), a small bell stays visible in the corner of the page. Warnings wait until the header
+    is open again.
+  - **Polling:** `GET user/nodes/events/summary` every 60 s, only while signed in and the page is visible, with the
+    backoff of §2.3. The server answers `poll: false` for an account without a machine, a shared machine, an active job, an
+    invitation, a `node.run` token or an unread event; the page then asks once per page load and shows no bell.
+  - **Read on one site is read on the other,** because both read the same events. A host without the Nodes tab
+    (`SettingsTabs`) shows no bell.
 - **Banners** at the top of the Nodes tab for open decisions: an invitation, an approval waiting at a machine, an update
   required, a sandbox failure. Each has its action buttons and stays until resolved.
 - **Activity** section in the Nodes tab (`digiUser.setupNodeActivity(sectionId)`): every event of the last 90 days,
@@ -392,6 +403,7 @@ session cookie, `Coding - WebAPI Access Tokens.md` §3–§5).
 | `POST user/nodes/jobs/approve` `{ id, nodeId?, always }`, `POST user/nodes/jobs/deny` `{ id }` | `POST node/user/jobs/{id}/approve`, `POST node/user/jobs/{id}/deny` |
 | `GET user/nodes/ai/permissions`, `POST user/nodes/ai/permissions`, `POST user/nodes/ai/pause` | `GET node/user/ai/permissions`, `POST node/user/ai/permissions`, `POST node/user/ai/pause` |
 | `GET user/nodes/fit?nodeId=` | `GET node/user/nodes/{id}/fit` |
+| `GET user/nodes/events/summary` | `GET node/user/events/summary` |
 | `GET user/nodes/events?after=&take=` | `GET node/user/events` |
 | `POST user/nodes/events/read` | `POST node/user/events/read` |
 | `GET user/nodes/notifications`, `POST user/nodes/notifications` | `GET`/`POST node/user/notifications/preferences` |
