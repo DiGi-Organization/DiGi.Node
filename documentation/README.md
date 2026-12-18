@@ -34,6 +34,7 @@ code exists yet.
 | 20 | [Android App (Future)](20%20-%20Android%20App%20%28Future%29.md) | Out of scope now: what a phone app would do, and the rules that keep the design ready for it (D63) |
 | 21 | [E-mail System](21%20-%20E-mail%20System.md) | Out of scope now (D68): the finished design of one e-mail service for accounts, security and notifications, and why it can wait |
 | 22 | [Organizations and Permissions](22%20-%20Organizations%20and%20Permissions.md) | Out of scope now (D76): organizations with seats, Superuser and Org Admin, which functions an account may use, registration, the Settings pages |
+| 23 | [Own AI Models](23%20-%20Own%20AI%20Models.md) | The user connects their own cloud model (own key) or the model on their own computer to the assistants: settings, safe keys, the way to the computer, limits (D109–D114) |
 
 ## The design in one page
 1. **One source of control:** every node, job, script and package is a row in PostgreSQL, owned by DiGi.Node.PostgreSQL.
@@ -75,6 +76,8 @@ code exists yet.
     ([11](11%20-%20Pilot%20-%20Solar%20Radiation.md), phase 2; [18 §9](18%20-%20Workflows%20and%20Artifacts.md#9-example-the-solar-pilot-as-a-workflow)).
 11. **Ready for a phone app, which is not built now.** Everything a user can do is a plain web API route, so an Android app can
     be added later without changing the design ([20](20%20-%20Android%20App%20%28Future%29.md)).
+12. **Bring your own AI model.** The assistants can answer with the user's own cloud model (their key, stored encrypted) or with a model on their own
+    computer, reached through DiGi Node. Tools and permission rules stay the same ([23](23%20-%20Own%20AI%20Models.md)).
 
 ## Research method
 - Source surveys of DiGi.Scripting, DiGi.UI.Windows, DiGi.GIS.PostgreSQL.UI (with the Solar task chain),

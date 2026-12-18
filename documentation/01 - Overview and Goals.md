@@ -23,7 +23,7 @@ them, controlled from one place: the account's web pages. The same work is visib
 | Id | Requirement | Source |
 |---|---|---|
 | F1 | A tray application registers the machine with the user's account | brief |
-| F2 | The Settings page lists the user's machines: name, tray version, status with a coloured dot (green available, red unavailable, …) a live load bar from 0 to 100 % that changes colour (D108) and a delete icon. Settings is split into the tabs **Account**, **Integrations** and **Nodes**; machines, runs and jobs live in **Nodes** | brief; tabs: owner decision Q1; load bar: owner request 2026-12-18 |
+| F2 | The Settings page lists the user's machines: name, tray version, status with a coloured dot (green available, red unavailable, …), a live load bar from 0 to 100 % that changes colour (D108) and a delete icon. Settings is split into the tabs **Account**, **Integrations** and **Nodes**; machines, runs and jobs live in **Nodes** | brief; tabs: owner decision Q1; load bar: owner request 2026-12-18 |
 | F3 | The machine name defaults to the Windows machine name and can be overridden in the tray | brief |
 | F4 | A job is a script plus JSON data. The brief asked for C# or Python text run through DiGi.Scripting; it became a **signed package** with an entry point (`INodeStep`, or `INodeTask` where a step does not fit): a predefined script is built by the release pipeline, a user's C# text is compiled by the server (D3, D27). Python later ([06 §8](06%20-%20Script%20Execution%20and%20Packages.md#8-python)) | brief, changed by Q2 and Q3 |
 | F5 | Progress and cancellation in both the tray and the web page | brief |
@@ -38,6 +38,7 @@ them, controlled from one place: the account's web pages. The same work is visib
 | F14 | **A machine switched off during a calculation** does not lose the job: it resumes on that machine when it comes back, or continues elsewhere from its last checkpoint when its package allows ([16](16%20-%20Interruptions%20and%20Slow%20Networks.md)) | owner request (2026-12-17) |
 | F15 | **A slow or unreliable network** does not fail a healthy job: transfers resume, the lease survives delayed renewals, and the job continues after a reconnect ([16 §7–§8](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)) | owner request (2026-12-17) |
 | F16 | The machine list shows each machine's **specification** (processor, cores, memory, graphics, free disk, a measured speed) and, per machine, which scripts it can run; the run form shows which machines fit the chosen script ([10 §2.1](10%20-%20Web%20UI.md#21-machines-brief-f2)). The same specifications and fit are available to **AI models** (the AI Assistant's tools, and external models through a `node.read` token), so a model can assign a script to a suitable machine, with the user confirming ([10 §4](10%20-%20Web%20UI.md#4-ai-models-choosing-and-using-machines)) | owner request (2026-12-17) |
+| F17 | **Own AI models:** a user connects their own model in Settings, a cloud model with their own key or a model on their own computer, and uses the assistants with it, scripts included ([23](23%20-%20Own%20AI%20Models.md)) | owner request (2026-12-18) |
 
 ### Non-functional
 | Id | Requirement |

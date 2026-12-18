@@ -110,6 +110,7 @@ queue instead, after a confirmation; it is disabled for a script that cannot be 
 | `RunOnBattery` | `false` | Off: no new jobs on battery (§5.1, D94). On: jobs run on battery, except those of a package with `allowOnBattery: false`. Shown only on a machine with a battery. Sent in the heartbeat |
 | `KeepAwakeWhileRunning` | `true` | `SetThreadExecutionState` stops idle sleep while a job runs **and the machine is plugged in** ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
 | `UpdateWhenIdle` | `false` | Install a downloaded update by itself as soon as no job runs and the window is closed ([09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)). Off: the user clicks "Update and restart" |
+| `OfferModel`, `ModelPort` (track M) | `false`, found automatically | "Use the model on this computer in my DiGi assistants": LM Studio or Ollama on `127.0.0.1`, only for the account that paired the machine ([23 §5](23%20-%20Own%20AI%20Models.md#5-a-model-on-the-users-own-computer), D109). A token of the local program is kept apart, encrypted with Windows DPAPI |
 
 `settings.json`, `identity.json`, `journal.json` and the outbox are written atomically (temp file, flush to disk,
 `File.Replace`), so a power cut leaves the old file or the new one ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)).

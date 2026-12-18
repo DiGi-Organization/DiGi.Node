@@ -106,6 +106,7 @@ Built later, together with sharing (D103, [12](12%20-%20Roadmap.md#later-shared-
 | Event | Who is told | Severity | Actions offered |
 |---|---|---|---|
 | A personal access token with a `node.*` scope was created | owner of the token | **Security** | Revoke |
+| An own AI model was **added, changed or made the default** ([23 §9](23%20-%20Own%20AI%20Models.md#9-security), track M) | the account | **Security** | Open AI models · Remove it |
 | An AI model **asks to run a job** (its name, the script, the machine; [19 §5](19%20-%20AI%20Permissions.md#5-asking)) | C | **Decision** | Run once · Always allow · Deny |
 | A token **wanted to cancel** a job it may not cancel without asking ([19 §5](19%20-%20AI%20Permissions.md#5-asking)) | C | Notice | Cancel the job |
 | An AI model's permissions were **loosened**, or a rule "Always allow" was added | the account | **Security** | Open permissions · Pause all AI models |
@@ -166,6 +167,7 @@ A panel in Settings → Nodes, plus "About this machine's data" in the tray. It 
 | Job inputs, results and logs | Your jobs | You. On a shared machine its owner *could* read them at the machine ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) | 90 days |
 | What each job read, produced and stored (§4.2) | The server; the tray's broker once it exists | You | With the job |
 | The activity feed | The server | You | 90 days |
+| Your own AI models: service, model name, the encrypted key and its last four characters, last use (track M, [23 §10](23%20-%20Own%20AI%20Models.md#10-privacy)) | You | You, without the key | Until you remove the model or the account |
 | The record of your own scripts: when one was saved or run, its name and hashes, and the machine, never the source (stage 2, [06 §4.3](06%20-%20Script%20Execution%20and%20Packages.md#43-who-may-write-scripts-and-the-record-d106)) | The server | You; the operator | 1 year |
 | Machine names, owners, states, job times and error types | The server | The operator too, on the page of D92. It shows no inputs, results or logs, but whoever runs the database *could* read them there | As above |
 | Your e-mail address, name and the text of a message, once mail is on ([21 §10](21%20-%20E-mail%20System.md#10-privacy)) | Your account | You; the e-mail provider | The record of a message 90 days, without its text |

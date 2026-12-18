@@ -157,6 +157,24 @@ The owner decided against a server node. DiGi.GIS.PostgreSQL.UI keeps its server
 statistics, users) and its `Server` mode. DiGi.Node solves L1 for user machines and for the workflow server steps
 inside `DiGi.Node.WebAPI`; the GIS tray's server tasks stay outside that control plane.
 
+## Track M: own AI models (D109)
+The user connects their own cloud model or the model on their own computer ([23](23%20-%20Own%20AI%20Models.md)). It is a track beside the phases: **M1 to M4** (cloud models) need no DiGi.Node,
+**M5 and M6** (own computer) come after the pilot. The order is the owner's decision (D114). No issue exists yet.
+
+| # | Repository | Scope | Labels | Blocked by |
+|---|---|---|---|---|
+| M0 | DiGi.Harness | **Tracking issue** "Own AI models": summary, link to [23](23%20-%20Own%20AI%20Models.md), sub-issue table, the checks of [23 §12](23%20-%20Own%20AI%20Models.md#12-facts-and-checks) | `type: feature`, `priority: medium`, `ai: ultra` | — (can start now) |
+| M1 | DiGi.Harness, DiGi.Harness.WebAPI | **Safer calls, useful already today:** no redirects ([23 §4.2](23%20-%20Own%20AI%20Models.md#42-only-known-addresses)), at most 2 MiB per answer and 16 tool calls per step, a key is removed from error texts, separate error kinds for a refused key and a used-up limit. `UserProviders` in `Harness.json`. One sub-issue per repository | `type: enhancement`, `priority: high`, `ai: standard` | — (can start now) |
+| M2 | DiGi.User.PostgreSQL, DiGi.User.WebAPI, DiGi.GIS.PostgreSQL.UI | Table `user_model` and the `user/models` routes with a fresh session ([23 §11](23%20-%20Own%20AI%20Models.md#11-data-routes-and-code)); the setting "Assistant" per account, Off by default and all models for the owner (D112), in the GIS tray ([23 §8](23%20-%20Own%20AI%20Models.md#8-who-may-use-an-own-model-d112)). One sub-issue per repository | `type: feature`, `priority: medium`, `ai: heavy` | M0, 1.16 |
+| M3 | DiGi.User.WebAPI.UI | The card AI models in Integrations ([23 §3](23%20-%20Own%20AI%20Models.md#3-what-the-user-sees)), the relay that encrypts the key, `ModelKeys.json` with numbered secrets ([23 §4.1](23%20-%20Own%20AI%20Models.md#41-how-the-key-is-kept-d110)). Browser check on desktop and phone, both sites | `type: feature`, `priority: medium`, `ai: heavy` | M2, 1.13 |
+| M4 | DiGi.Harness.WebAPI, DiGi.GIS.WebAPI.UI | The user's models in the chat's picker, the test, no silent change of model (D111), the message limits ([23 §7](23%20-%20Own%20AI%20Models.md#7-cost-and-limits)), `AllowedUserIds` replaced by the setting of M2; the owner sets the existing accounts before it is deployed (D112). One key of each listed service is tried by hand. One sub-issue per repository | `type: feature`, `priority: medium`, `ai: heavy` | M1, M3 |
+| M5 | DiGi.Node | The way to the own computer ([23 §5](23%20-%20Own%20AI%20Models.md#5-a-model-on-the-users-own-computer)): the four `node/…/models` routes, in memory only, with cancel, keep-alive and limits; `created_by_model` on jobs | `type: feature`, `priority: medium`, `ai: heavy` | M4, 2.6 |
+| M6 | DiGi.Node.UI, DiGi.User.WebAPI.UI | The tray's switch, finding LM Studio and Ollama, the fixed address, paths and fields; "My computer" in the card. One sub-issue per repository | `type: feature`, `priority: medium`, `ai: standard` | M5 |
+| M7 | DiGi.Maintenance | `Coding - AI Assistant.md` §1, §3, §8 and §9: own models, no redirects, the new limits, the setting per account. Through the `digi-guideline-change` workflow, with M4 | `type: maintenance`, `priority: medium`, `ai: standard` | M4 |
+
+**Track M is done when** a user with their own key, and a user with LM Studio and no key, each ask a question that needs a tool and get the answer, on both sites; every check of [23 §12](23%20-%20Own%20AI%20Models.md#12-facts-and-checks) passes;
+and, once phase 5 is there, both start a job on a machine under the same permission rules as with DiGi's model.
+
 ## Later: shared machines (D103)
 Not part of phase 3 while there are two accounts (D76). The design in [15](15%20-%20Shared%20Nodes.md) stays valid, and the issues keep their numbers.
 

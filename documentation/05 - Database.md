@@ -182,6 +182,7 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 | `allowed_node_ids` | `uuid[] NULL` | For a model's job with an "any" target: the machines the rules or the answer covered (D61). `NULL` = no restriction |
 | `permission` | `jsonb NULL` | For a job a model asked for: the answer (allowed or approved) and the rule behind it ([19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code)) |
 | `access_token_id` | `uuid NULL` | The token that created the job, for the "Created by token" badge; never the secret |
+| `created_by_model` | `text NULL` | The model that asked for the job, as the user named it, at most 100 characters; set by the assistant's host, only for the badge ([23 §6](23%20-%20Own%20AI%20Models.md#6-machines-and-scripts-the-same-rules-for-every-model), track M) |
 | `resume_from_job_id` | `uuid NULL` | "Run again" of an expired job: its checkpoint is the starting point |
 | `claimed_node_id` | `uuid NULL` | Who holds, or last held, the lease |
 | `claim_id` | `uuid NULL` | The current claim. Every node transition is checked against it ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)) |

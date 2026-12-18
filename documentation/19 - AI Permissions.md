@@ -14,6 +14,8 @@ ignores them, or that was tricked by text it read, gets a refusal.
 | **The AI Assistant** on the site | One set per account | The host's tool code adds the header `X-DiGi-Subject: Assistant` to every node call; the model cannot set or remove it (§7) |
 | **Each access token** with the scope `node.run` (an external model or a script) | One set per token | The token itself (§7) |
 
+**An own model changes nothing here** (D109, [23 §6](23%20-%20Own%20AI%20Models.md#6-machines-and-scripts-the-same-rules-for-every-model)): the Assistant has one set of rules, whichever model answers.
+
 The user's own clicks on the page are not limited by these rules. A token with the scope `node.read` can only read,
 whatever the rules say: **the scope is the outer limit, the rules work inside it**. `node.run` includes everything
 `node.read` allows, so a model needs one token.
@@ -24,10 +26,10 @@ The machine tools of the AI Assistant need a switch per account, **"Assistant ma
 
 - **Who decides:** the **Superuser** for every account. Once organizations exist (track O, out of scope for now, D76), an **Org Admin** decides for the members of their own
   organization, if the Superuser allowed the function there ([22 §4](22%20-%20Organizations%20and%20Permissions.md#4-functions-and-the-permission-rule)). Today there is no admin role below the Superuser, so only the Superuser decides. It is on for their own account first.
-- **Also needed:** the account may use the Assistant at all (`AllowedUserIds` in `Harness.json`). That list means **everyone** when it is empty, so it alone does not protect the
+- **Also needed:** the account may use the Assistant at all: the setting "Assistant" per account ([23 §8](23%20-%20Own%20AI%20Models.md#8-who-may-use-an-own-model-d112), D112). Until track M builds it, this is `AllowedUserIds` in `Harness.json`. That list means **everyone** when it is empty, so it alone does not protect the
   machine tools. Without the switch the tools are not offered to the model, and a call is refused.
 - **`create_node_script`** needs this switch and "May write own scripts" ([06 §4.3](06%20-%20Script%20Execution%20and%20Packages.md#43-who-may-write-scripts-and-the-record-d106)).
-- **The budget** is a limit per account and day for messages and for tokens. It covers the whole Assistant, because normal chat costs money too. The Superuser sets the amounts when phase 5
+- **The budget** is a limit per account and day for messages and for tokens. It covers the whole Assistant, because normal chat costs money too. With a user's own model only the message limit counts, not the tokens ([23 §7](23%20-%20Own%20AI%20Models.md#7-cost-and-limits)). The Superuser sets the amounts when phase 5
   starts, from measured use. When it is used up, the Assistant says so and when it continues; running jobs go on.
 - **Opening the tools to every account** is the Superuser's decision, and only once the budget works.
 - What the Assistant may then do is unchanged: the rules below, with "Ask me" as the default (D61).
