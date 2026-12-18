@@ -91,10 +91,13 @@ sequenceDiagram
 - **"Update when idle"** option: apply automatically after the current job, if the user ticked it.
 - **Forced minimum:** if the server answers 426 or `minimumVersion > current`, the banner becomes "Update required"
   and the node claims nothing until it updates.
-- **Rollback:** Velopack keeps the previous version. If the canary fails after an update, the tray reports
-  `sandboxOk: false` and offers "Report problem". Automatic rollback is not built in; a hotfix release is the path.
+- **Rollback:** Velopack restores the previous version only when applying the update itself fails; after a successful
+  update it deletes it. If the canary fails after an update, the tray reports
+  `sandboxOk: false` and offers "Report problem". Automatic rollback is not built in. A faulty
+  release is fixed by a newer release, which the tray still finds while its sandbox check fails, or by running a working `Setup.exe` again, which keeps the
+  data folder ([08 §1](08%20-%20Tray%20Application.md#1-shape)).
 - Velopack hooks (`VelopackApp.Build().Run()` first in `Main`) handle install, update and uninstall events: the
-  `Run` key, the Start-menu shortcut, and the cleanup of `data\` on uninstall (asking whether to keep the cache).
+  `Run` key, the Start-menu shortcut, and the cleanup of `DiGi.Node.Data\` on uninstall (§7).
 
 ## 6. Installation experience
 1. The user downloads `DiGi.Node-win-Setup.exe` from a **Download** link in Settings → Nodes ([10 §2.1](10%20-%20Web%20UI.md#21-machines-brief-f2)).
@@ -110,7 +113,13 @@ Uninstalling from Windows "Installed apps" calls the Velopack uninstall hook. It
 `DELETE node/nodes/self` (best effort) so the machine leaves the list at once. Otherwise it shows as unavailable until
 the user deletes it.
 
+The hook then deletes the node keys, the identity, the settings and the job folders in `%LOCALAPPDATA%\DiGi.Node.Data\`,
+and asks whether to keep the downloaded scripts and tools for a later install. Velopack kills the hook after 60 s, so the required
+cleanup runs first and the question answers itself with "Remove" after 30 s. A silent uninstall does not ask and
+removes everything.
+
 ## Sources
+- Velopack source, read 2026-12-18 (`src/bins/src/commands/install.rs`, `uninstall.rs`, `apply_windows_impl.rs`): a repair renames and then deletes the install root, an uninstall empties it after a hook of at most 60 s, a successful update deletes the old version.
 - Velopack: nuget.org/packages/Velopack (1.2.161; 1.2.158 is deprecated for critical bugs), github.com/velopack/velopack, velopack.io docs.
 - Azure Artifact Signing pricing and overview: azure.microsoft.com/pricing/details/artifact-signing/ (Basic 5,000 and Premium 100,000 signatures per month; prices not shown without sign-in).
 - Azure Artifact Signing eligibility: learn.microsoft.com/azure/artifact-signing/quickstart (Prerequisites) and /faq (updated 2026-11-20).

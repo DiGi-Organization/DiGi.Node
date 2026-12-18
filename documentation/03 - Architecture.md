@@ -59,7 +59,7 @@ their siblings (Q19, D35, D49).
 | **DiGi.User.WebAPI.UI** | existing | becomes a Razor class library | Page routes `/settings/{account,integrations,nodes}`; **the settings views** (`SettingsAccount`, `SettingsIntegrations`, `SettingsNodes`, `_SettingsTabs`) and their styles, shared by every host; the `SettingsTabs` host option; relay routes `user/nodes...`; `digiUser.setupNodes(...)` in `user.js` ([10](10%20-%20Web%20UI.md), D50) |
 | **DiGi.GIS.WebAPI.UI** | existing | — | Drops its own `Settings.cshtml`; lists all three tabs in `SettingsTabs` (D50); shows the shared bell in its header (D62) |
 | **DiGi.WebAPI.UI** | existing | — | Drops its own `Settings.cshtml`; lists all three tabs in `SettingsTabs` (D50); shows the shared bell in its header (D62) |
-| **DiGi.WebAPI** | existing | — | `IJobTokenValidator`; new `AccessTokenScope` constants `NodeRead` and `NodeRun` ([12](12%20-%20Roadmap.md) issues 1.4 and 3.5) |
+| **DiGi.WebAPI** | existing | — | New `AccessTokenScope` constants `NodeRead` and `NodeRun` ([12](12%20-%20Roadmap.md) issues 1.4 and 3.5); `IJobTokenValidator` with the broker (D5) |
 | **DiGi.GIS.PostgreSQL** | existing | — | The pilot step's engine: the solar compute of `WebAPIBuildingSolarRadiationSolveTask`, separated from its HTTP calls (R2, [18 §9](18%20-%20Workflows%20and%20Artifacts.md#9-example-the-solar-pilot-as-a-workflow)) |
 | **DiGi.Node.Packages.\<Name\>** (new, one per step package, D49) | `DiGi.Node.Packages.<Name>`; its tool-package recipes | `net10.0` class library | A system package ("predefined script"): a thin `INodeStep` adapter over an engine library ([06 §7](06%20-%20Script%20Execution%20and%20Packages.md#7-building-system-packages-and-the-hintpath-trap)). The version branch is the package version. References `DiGi.Node.Runtime` and its engine; nothing references it; built after both. Pilot: `DiGi.Node.Packages.Solar` |
 
@@ -115,7 +115,7 @@ sequenceDiagram
 | Unit of execution | A signed, content-addressed package | One mechanism for system and user code. DLLs are never resent; integrity is checked on the node |
 | Compilation of user scripts | On the server | The node needs no Roslyn (−10 MB). Errors appear at save time. The server can analyse and sign before anything ships |
 | Isolation | Process per job + AppContainer (LPAC where the package declares it, D42) + Job Object | Kill-to-cancel, no version conflicts, an OS-enforced sandbox |
-| Data access from a job | Through the tray broker, with a short-lived job token and a route allowlist | The worker has no network and never sees the node key or its session token |
+| Data access from a job | None for a step: the tray passes it artifacts. A later `kind: task` package goes through the tray broker, with a short-lived job token and a route allowlist (built when first needed, D5) | The worker has no network and never sees the node key or its session token |
 | Installer and updates | Velopack | Per-user, no admin, delta updates, a "restart to update" API |
 | Web live updates | Polling (3 s while a job runs), only on the Nodes tab | No push infrastructure exists. SSE is the later upgrade |
 | Web placement | Settings tabs Account · Integrations · Nodes, each its own route | Owner decision (Q1); deep links from the tray land on the right tab |

@@ -216,7 +216,7 @@ and so that the claim never gives a machine a job it cannot run (§4, [06 §2.1]
 | `physicalCores`, `logicalProcessors` | `GetLogicalProcessorInformationEx` (`RelationProcessorCore`) | "16 cores / 32 threads" |
 | `memoryMiB` | `GlobalMemoryStatusEx` (`ullTotalPhys`) | "64 GB" |
 | `gpus[]` | DXGI `EnumAdapters1` (software adapters skipped): `Description`, `VendorId`, `DedicatedVideoMemory`; `direct3D12` = `D3D12CreateDevice` on the adapter at feature level 11_0 with no output device succeeds | "RTX 5090, 32 GB, DirectX 12" |
-| `freeDiskGiB` | `DriveInfo.AvailableFreeSpace` of the volume holding `data\` (cache and job folders), rounded down to whole GiB | "812 GB free" |
+| `freeDiskGiB` | `DriveInfo.AvailableFreeSpace` of the volume holding `DiGi.Node.Data\` (cache and job folders), rounded down to whole GiB | "812 GB free" |
 | `osVersion`, `dotNetRuntime` | `RuntimeInformation`, the registry `CurrentVersion` key | "Windows 11 Pro 24H2" |
 | `hasBattery`; live `onBattery` | `GetSystemPowerStatus` | "Laptop", "on battery" |
 | `benchmark` | The canary package times a fixed CPU workload (§3.2) | "Speed 31,200 (single 1,480)" |

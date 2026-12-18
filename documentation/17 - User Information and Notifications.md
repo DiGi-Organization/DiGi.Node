@@ -134,7 +134,8 @@ Every job's details show, beyond status and result:
 - **What it actually did:** the broker's summary of the job's requests: reads (requests and MB per route group) and
   **writes, per route, with counts and refusals** ("set solar radiations: 120 requests, 11,997 buildings; 0 refused").
   The broker already logs every write ([07](07%20-%20Security.md) T15); the summary is posted with `complete`, `fail`
-  or `canceled` and stored on the job.
+  or `canceled` and stored on the job. Until the broker exists (D5), jobs make no requests, and this part lists the
+  artifacts the step read and produced.
 - The package name, version and hash, and whether it is a system script, your script, or a script the Assistant wrote.
 
 ### 4.3 What you can do in each state

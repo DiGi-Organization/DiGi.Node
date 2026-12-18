@@ -62,7 +62,7 @@ Per `Maintenance - Local Model Server.md` §1 and §8. The cloud model reviews e
 `Coding - Node.md`, with a `## Checklist` that condenses the rules a future change must not break:
 - No job code in the tray process.
 - Every package is verified (signature → hashes → `runtimeApi` → capability ceiling) before loading.
-- No network in the worker; HTTP through the broker on compiled-in route templates.
+- No network in the worker; HTTP, once a package needs it (D5), through the broker on compiled-in route templates.
 - Capability ceilings live in the tray, never on the server.
 - Only a requested cancel ends as `canceled`.
 - A new capability needs a tray release.

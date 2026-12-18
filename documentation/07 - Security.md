@@ -79,7 +79,7 @@ The node compiles in a **ceiling per trust level**. The server can ask for less,
 | `gpu` | D3D12 device access (ComputeSharp), in a plain AppContainer (measured: [18 §12](18%20-%20Workflows%20and%20Artifacts.md#12-sandbox-and-load-tests-2026-12-17)); never LPAC (`gpu` + `"sandbox": "Lpac"` is rejected, D42); the worker refuses a software adapter | ✅ | ❌ (stage 3+) |
 | `files.read.user-picked` | Read a file or folder that **the user picks in the tray** for this job | ✅ | ✅ with confirmation |
 | `network.any` | Direct internet access | ❌ | ❌ |
-| `process.spawn` | One child process (needed by CPython). Children of an AppContainer process inherit its token, so they stay in the same container and the same Job Object. A canary proves that the child cannot open `%USERPROFILE%` or a socket either | only for the CPython library package | ❌ |
+| `process.spawn` | Child processes, up to the manifest's `resources.processes` (default 1 = none; the EnergyPlus step declares 8, [18 §6](18%20-%20Workflows%20and%20Artifacts.md#6-tool-packages)). Children of an AppContainer process inherit its token, so they stay in the same container and the same Job Object. A canary proves that the child cannot open `%USERPROFILE%` or a socket either | ✅ for steps that use a tool package | ❌ (Python: D12, [06 §8](06%20-%20Script%20Execution%20and%20Packages.md#8-python)) |
 | Unsandboxed | Run outside the AppContainer | ❌ (Q5, D32: not in the current implementation; a recorded future option, §4.4) | ❌ |
 
 The mapping from capability to route templates lives in `DiGi.Node` and is compiled into the tray. A new capability
@@ -121,7 +121,8 @@ SID or a capability stay reachable, which hides most system objects. Each packag
   instead of running it on the CPU.
 - **The .NET runtime files** must be readable by the container. The worker is self-contained in `%LOCALAPPDATA%`
   (D47), so the tray grants `ALL APPLICATION PACKAGES` and `ALL RESTRICTED APP PACKAGES` read and execute on the app
-  root, which a Velopack update's new folder inherits. The worker's own DLLs need that grant anyway. The LPAC start
+  root, which a Velopack update's new folder inherits. The data folder is outside that root (D6, [08 §1](08%20-%20Tray%20Application.md#1-shape)), so this broad
+  grant never covers the settings, the journal, the outbox or the cache. The worker's own DLLs need that grant anyway. The LPAC start
   with the runtime in the app folder is measured by the canary (issue 1.8).
 - **Timing and cache side channels:** out of scope for a single-user machine. On a shared node several jobs, also of
   different users, run at once (D31) on **disjoint cores**, so they share no core-private cache but do share the
@@ -143,8 +144,8 @@ The pattern comes from `Coding - AI Assistant.md` §6.3:
   credential store, open a TCP socket to `api.digiproject.uk:443`, resolve DNS, start `cmd.exe`, write outside the job
   folder, read the clipboard, **escape the job folder through a junction or symlink created inside it**, **write to the
   read-only package cache**, **open a named object (event, section, mutex) created by the tray**, and **read a file
-  that the previous job wrote to its job folder or to its AppContainer profile** (T26). For the CPython
-  package: a spawned child fails the same file and socket probes.
+  that the previous job wrote to its job folder or to its AppContainer profile** (T26). A
+  spawned child fails the same file and socket probes.
 - It runs at every start, after every update and after any change to sandbox ACLs.
 - Any failure means the tray **claims no jobs**, shows "Sandbox check failed", logs at Error, and reports
   `sandboxOk: false` in the heartbeat (the web shows it on the machine row). It never falls back to unsandboxed.
@@ -273,7 +274,7 @@ the service-wide flag until they check the same writer list ([12](12%20-%20Roadm
 - Canary facts (§4.3) in `DiGi.Test/DiGi.Node.UI.xUnit`, on a real Windows host (STA-free, `[MediumFact]`).
 - A tampered file, a tampered manifest, a wrong key, a wrong trust level and an unsupported `runtimeApi` are each
   rejected, with nothing loaded.
-- The broker refuses every route outside the capability set, including path traversal (`gis/../user/...`), encoded
+- When the broker is built (D5): it refuses every route outside the capability set, including path traversal (`gis/../user/...`), encoded
   slashes, absolute URIs and a different host.
 - Ownership: another user's node, job and package give 404 on every user route. A node session token is refused on
   user routes, and a session JWT on node routes.

@@ -9,8 +9,10 @@
   `Velopack`, BCL `ECDsa` (P-256, IEEE P1363 encoding) for signature checks (no native crypto dependency; D43), and
   `DiGi.Serilog` for the tray's own log. **No** DiGi.GIS, DiGi.Geometry or Npgsql: calculation libraries arrive as
   packages.
-- Install folder: `%LOCALAPPDATA%\DiGi.Node\` (Velopack layout). Data: `%LOCALAPPDATA%\DiGi.Node\data\` (cache,
-  jobs, logs, settings), which survives updates.
+- Install folder: `%LOCALAPPDATA%\DiGi.Node\` (Velopack layout). Data: a **separate folder next to it**,
+  `%LOCALAPPDATA%\DiGi.Node.Data\` (settings, identity, journal, outbox, cache, tools, jobs, logs), because running
+  `Setup.exe` again to repair the app, and uninstalling, delete the whole install folder (D6, checked in Velopack's source
+  on 2026-12-18). The data survives updates and repairs; uninstalling removes it as described in [09 §7](09%20-%20Installer%20and%20Updates.md#7-uninstall).
 - Single instance (D44): `TrayApplicationContextOptions.SingleInstanceName = "DiGi.Node.UI"`, a shared option in
   DiGi.UI.Windows (issue 1.6). The context takes the mutex `Global\DiGi.Node.UI-<user SID>` before it creates the icon,
   so one Windows user runs one tray across all sessions, and one node key never has two claim loops. A second start
@@ -74,14 +76,14 @@ queue instead, after a confirmation; it is disabled for a script that cannot be 
 ## 4. Machine name
 - Default: `Environment.MachineName`.
 - **Rename** sets a local `DisplayName` (1–100 characters, no control characters). It is saved in
-  `data\settings.json` and sent with every heartbeat. The server stores `display_name` separately from
+  `DiGi.Node.Data\settings.json` and sent with every heartbeat. The server stores `display_name` separately from
   `machine_name`, so the web shows "Studio workstation (JAKUB-WS)". Clearing the override returns to the Windows name.
 - The tray is the only place to rename (brief F3, D45): the web page shows the name read-only with the hint "Rename it
   in DiGi Node on that machine", and no route changes it. Renaming from the web as well was rejected: the next heartbeat
   would overwrite it unless a second synced setting with a conflict rule were added, for a cosmetic field.
 
 ## 5. Local settings
-`data\settings.json`, written by the tray only. It is not a `*.conf` and holds **no secret**:
+`DiGi.Node.Data\settings.json`, written by the tray only. It is not a `*.conf` and holds **no secret**:
 
 | Setting | Default | Effect |
 |---|---|---|
@@ -105,7 +107,7 @@ queue instead, after a confirmation; it is disabled for a script that cannot be 
 
 The **node key** (D37) is held by Windows, not in a file of the tray: a persisted CNG key with export disabled, in
 the TPM (`Microsoft Platform Crypto Provider`) when one is present, else in the software key storage, created under
-the Windows user that runs the tray. `data\identity.json` holds no secret, only `{ nodeId, keyName, keyKind,
+the Windows user that runs the tray. `DiGi.Node.Data\identity.json` holds no secret, only `{ nodeId, keyName, keyKind,
 pendingKeyName }` (the key names are `DiGi.Node-<nodeId>-<n>`). The **session token** lives in memory only. Neither is
 ever shown, logged or copied to the clipboard. Uninstalling and "Remove this machine" delete the keys.
 
@@ -117,7 +119,7 @@ ever shown, logged or copied to the clipboard. Uninstalling and "Remove this mac
 | Session | after 12 min, or at once after a 401 | Challenge → sign with the node key → new 15-minute session token ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)); every 30 days the two-phase key rotation (04 §2.1 rule 6). Control channel |
 | Lease renewal | every 20 s while a job runs | Control channel, never behind a data transfer; resume after a gap ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)) |
 | Outbox | on start, on reconnect, then with backoff | Delivers final transitions the server has not confirmed ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
-| Broker | per worker request | Allowlist check → HTTP to the fixed base URI with the job token → response back to the worker ([06 §3.1](06%20-%20Script%20Execution%20and%20Packages.md#31-the-broker)) |
+| Broker (not built until a package needs it, D5) | per worker request | Allowlist check → HTTP to the fixed base URI with the job token → response back to the worker ([06 §3.1](06%20-%20Script%20Execution%20and%20Packages.md#31-the-broker)) |
 | Specification | at start, after resume from sleep, every 10 min | Collect the machine specification without WMI or admin rights; send it with the next heartbeat only when its hash changed ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)). Benchmark on a relevant change and every 30 days, within the machine budget, never during a job or on battery; **Measure again** next to the speed in the window (D60, [04 §3.2](04%20-%20Node%20Protocol.md#32-benchmark)) |
 | Update check | at start, then every 4 h | Velopack `CheckForUpdatesAsync` → `DownloadUpdatesAsync` in the background → banner ([09](09%20-%20Installer%20and%20Updates.md)) |
 | Cache sweep | daily | Delete cached files not used by any package in 30 days, keeping the cache ≤ 2 GB (configurable) |
@@ -126,8 +128,8 @@ All loops take the tray's root `CancellationToken`, rethrow only a requested can
 `Serilog.Modify.Log` templates (`"{Type}: …"`), as `DiGi/CLAUDE.md` requires.
 
 ## 7. Logs and diagnostics
-- Tray log: `data\logs\DiGi.Node.UI-<date>.log` (Serilog file sink), kept 14 days.
-- The job log goes to the server (bounded), with a local copy in `data\jobs\<id>\job.log` until the job folder is
+- Tray log: `DiGi.Node.Data\logs\DiGi.Node.UI-<date>.log` (Serilog file sink), kept 14 days.
+- The job log goes to the server (bounded), with a local copy in `DiGi.Node.Data\jobs\<id>\job.log` until the job folder is
   cleaned.
 - **Copy diagnostics** collects versions, the sandbox canary result, the last 200 tray log lines and the heartbeat state,
   and **redacts** every `digi_node_`, `digi_job_`, `digi_pat_` and bearer pattern before writing it to the clipboard.

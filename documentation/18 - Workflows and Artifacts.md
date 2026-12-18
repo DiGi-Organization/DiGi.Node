@@ -94,7 +94,7 @@ There is no `HttpClient` on `INodeStepContext`: a step has no network at all, no
 live queries whose shape depends on intermediate results, or long interactive tools. They need capabilities and job tokens
 on the target routes, and they **read only**: no write capability on shared tables exists for them (Q6, D38). **A task is not a workflow member in stage 1:**
 it produces no artifacts that a step could bind, so the artifact and write rules of §4 and §7 have no bypass. No planned
-workflow needs one; the pilot does not.
+workflow needs one; the pilot does not. The broker is therefore not built until the first such package exists (D5).
 
 ## 4. Artifacts
 ### 4.1 Identity and format
@@ -117,7 +117,7 @@ workflow needs one; the pilot does not.
 - **Uploads go in parts of at most 64 MiB** (`PUT …/parts/{n}`, then a commit that checks the whole hash), because
   Cloudflare's Free plan refuses any request body above 100 MB with its own 413 ([16 §8.7](16%20-%20Interruptions%20and%20Slow%20Networks.md#87-the-proxies-cloudflare-free-plan-and-nginx)). A part that fails
   is sent again; parts already stored are kept.
-- Nodes cache downloaded artifacts by hash in `%LOCALAPPDATA%\DiGi.Node\artifacts\`, with an LRU size cap (a local
+- Nodes cache downloaded artifacts by hash in `%LOCALAPPDATA%\DiGi.Node.Data\artifacts\`, with an LRU size cap (a local
   setting, default 5 GB). Fifty variants that share one EPW download it once per machine.
 - **No node-to-node transfer:** every artifact passes through the server. Nodes sit behind NAT, and a direct link would
   expose one user's data and address to another user's machine.
@@ -231,7 +231,7 @@ A tool package is a signed set of native files that steps declare by name and ve
 | Item | Rule |
 |---|---|
 | Format | A package with `kind: tool`, `trust: 1` (release key only), files under `tool/` with their relative layout, and `entryFiles` (for example `tool/energyplus.exe`) |
-| On the node | Files come from the content-addressed cache and are **materialised once** into `%LOCALAPPDATA%\DiGi.Node\tools\<packageHash>\` with the original layout (native programs look for their DLLs next to the executable) |
+| On the node | Files come from the content-addressed cache and are **materialised once** into `%LOCALAPPDATA%\DiGi.Node.Data\tools\<packageHash>\` with the original layout (native programs look for their DLLs next to the executable) |
 | Access | The tools folder grants read and execute to the node's package-cache capability SID, which every job profile carries (phase-1 issue 1.8); that capability is the profile's **only** one. Tools are public, release-signed binaries, so another job reading them leaks nothing; what matters is that the folder is never writable from a job |
 | In the step | `context.ToolDirectory("energyplus")` returns the folder; the step passes the executable path to the engine (`Modify.RunAsync(…, path_Executable, …)`), so no `*.conf` is read on a node |
 | Child processes | Allowed inside the job's Job Object (EnergyPlus starts 6 processes for one run); `ActiveProcessLimit` comes from the manifest's `resources.processes` (default 1; the EnergyPlus step declares 8) |

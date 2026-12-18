@@ -100,13 +100,18 @@ package.zip
 | Start | The tray creates the process **suspended** inside a Job Object, applies limits, then resumes it, so no code runs outside the limits (Microsoft's recommended order, see Sources) |
 | Sandbox | AppContainer, one profile per job, with no Windows capabilities, **LPAC when the manifest says `Lpac`** (D42): no network, no access to user files or the registry outside its own folder ([07 §4](07%20-%20Security.md#4-the-sandbox)) |
 | Limits | The job's own Job Object, nested in the node's budget Job Object (§3.2): memory = the job's reservation, core affinity = its granted threads, `BELOW_NORMAL` priority, active processes = `resources.processes` (default 1), kill-on-close, UI restrictions (no clipboard, no desktop switching). The CPU cap sits on the budget job |
-| Folder | `%LOCALAPPDATA%\DiGi.Node\jobs\<jobId>\`: a scratch folder, the only writable path, ACL-granted to the container SID and deleted after the job |
+| Folder | `%LOCALAPPDATA%\DiGi.Node.Data\jobs\<jobId>\`: a scratch folder, the only writable path, ACL-granted to the container SID and deleted after the job |
 | Loading | A custom `AssemblyLoadContext` resolves each assembly name to its file in the package cache, using the manifest's file map. Native libraries resolve through `LoadUnmanagedDll`. Nothing is copied |
 | Protocol | JSON lines on stdin/stdout, UTF-8 **without BOM**, `InvariantCulture`, `en-US` UI culture (`Coding - AI Assistant.md` §6.4). Stderr is for diagnostics only. The worker never initialises `DiGi.Serilog`: its file sink is not writable in the sandbox |
 | API to the job | `INodeJobContext` (in `DiGi.Node.Runtime`): `InputJson`, `CancellationToken`, `Report(long current, long? total, string? message)`, `Log(level, template, args)`, `HttpClient` (backed by the broker handler, §3.1), `ScratchDirectory`, `CheckpointJson` and `SaveCheckpointAsync` ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
 | Entry point | `INodeTask.ExecuteAsync(INodeJobContext context)` → `NodeTaskResult` (serializable, ends in `Result`) |
 
 ### 3.1 The broker
+> [!NOTE]
+> **Not built in phases 1 to 3 (D5, 2026-12-18).** Every planned package is a step, which has no network and makes no
+> requests ([18 §3](18%20-%20Workflows%20and%20Artifacts.md#3-steps)). The broker is built with the first `kind: task` package that needs a
+> DiGi route, at the earliest with user scripts (phase 4). Until then a job asking for a data route is `PackageRejected`.
+
 The worker has no network. Its `HttpClient` uses a `BrokerHttpMessageHandler`, which serialises each request
 (`method`, relative path, query, headers from an allowlist, body ≤ 8 MiB) onto stdout. The tray:
 1. Matches the path template against the job's capability allowlist (for example `gis.read` → `GET gis/buildingmodel/*`,
@@ -262,7 +267,7 @@ and should not download `DiGi.Core` twice when both use the same build.
 
 1. **Process per job** settles conflicts: each worker loads exactly one consistent closure. No two versions ever share
    a process.
-2. **File-level content addressing** settles reuse: the node's cache is `%LOCALAPPDATA%\DiGi.Node\files\<sha256>`.
+2. **File-level content addressing** settles reuse: the node's cache is `%LOCALAPPDATA%\DiGi.Node.Data\files\<sha256>`.
    A manifest lists file hashes, and the node downloads only the files it lacks. A file is downloaded to
    `<sha256>.partial`, continued with an HTTP `Range` request after an interruption, and renamed into the cache only
    after its hash matches, so a power cut never leaves a broken file in the cache
@@ -354,11 +359,18 @@ ASP.NET Core runtime on every node. Options, in order of preference (Q3):
 | **CPython embeddable distribution** (`python-3.x-embed-amd64.zip`) as a library package, run as a child of the worker | ≈ 10–15 MB + wheels | Real Python, wheels (numpy ≈ 15 MB, torch ≈ 200 MB+) | Same AppContainer. The Job Object must then allow one child process |
 | A user's own Python | 0 | Anything installed | None (their environment). Not acceptable for code the user did not write |
 
-**Recommendation:** Python only from stage 2, as CPython embeddable. The interpreter and wheels are content-addressed
+**Decision (D12, 2026-12-18):** Python only when a concrete script needs it, from stage 2 at the earliest, as CPython embeddable. The interpreter and wheels are content-addressed
 library packages, so numpy downloads once. IronPython is not worth offering: it cannot run the workloads that make
 Python attractive (ML, Year Built, YOLO), and DiGi already runs real Python out of process (`DiGi.Python`,
 `DiGi.GIS.YOLO.UI`). The entry contract stays the same: JSON in, JSON out, a progress and log protocol on stdout, and
 the broker for HTTP.
+
+**Test first.** Two rules stand against Python in user scripts today: they always run under LPAC (D42), and they may not
+start a child process ([07 §3](07%20-%20Security.md#3-trust-levels-and-capabilities)). EnergyPlus's `python312.dll` is denied while it loads under LPAC
+([18 §12](18%20-%20Workflows%20and%20Artifacts.md#12-sandbox-and-load-tests-2026-12-17)); the standard embeddable CPython has not been tested. The Python
+work therefore starts with a start fact for the embeddable distribution (with numpy) under LPAC, as a child process and loaded into
+the worker. If it fails, whether Python may run in the plain AppContainer is a new question for the owner, not an
+implementation choice.
 
 ## 9. Changes needed in DiGi.Scripting
 Needed only for option A (node-side compile) and for the server compile path of option B. Track them as DiGi.Scripting

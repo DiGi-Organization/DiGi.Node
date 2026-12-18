@@ -167,14 +167,14 @@ The manifest gains an `execution` block, signed with the rest of the manifest:
 
 ## 6. The node side
 ### 6.1 Local journal and outbox
-`data\journal.json` (atomic, §2.7) records the job the node holds: `jobId`, `claimId`, the package hash, the job
+`DiGi.Node.Data\journal.json` (atomic, §2.7) records the job the node holds: `jobId`, `claimId`, the package hash, the job
 folder and the last renewal. It is written at claim and at every resume, and deleted when the job's final transition
 was accepted.
 
-`data\outbox\<jobId>.json` holds a final transition the server has not confirmed yet: `complete` (with the result),
+`DiGi.Node.Data\outbox\<jobId>.json` holds a final transition the server has not confirmed yet: `complete` (with the result),
 `fail` or `canceled`, plus the `claimId`. The worker's result is written to the outbox **before** the first `complete`
 post. The tray retries it with backoff (§8.2) until it gets 200, or a definitive 404/409, which it logs at Warning and
-keeps in `data\outbox\rejected\` for 7 days for diagnostics.
+keeps in `DiGi.Node.Data\outbox\rejected\` for 7 days for diagnostics.
 
 The server accepts a `complete` from any claim of the job while the job is **not terminal**: `Interrupted`, `Queued`,
 or held by another node. In the last case the other node's next renewal answers `cancel: true` with reason
@@ -276,6 +276,8 @@ lose the lease of a perfectly healthy job.
 - `nextHeartbeatSeconds` and `Retry-After` let the server slow every node down without a release ([04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status)).
 
 ### 8.3 The broker on a slow or broken link
+This applies once the broker exists (D5). Steps use no broker; the tray's measurements below apply from phase 1.
+
 - Requests are held, not failed, while the control channel reports the server unreachable, for as long as the worker
   is kept alive (§7). The package's `HttpClient` timeout does not apply on the tray side; the package sees a slow
   response.
@@ -357,7 +359,7 @@ anything that starts a process or waits as `[MediumFact]`.
 | `DiGi.Node.xUnit` | `Query.NodeJobStatus` derives `Interrupted` from a `Running` job whose lease has ended, and `Queued` after the window or `Expired` after the limit, by `idempotent` and `attempts`. Stored enum values are pinned (`(int)NodeJobStatus.Interrupted == 5`) |
 | `DiGi.Node.PostgreSQL.xUnit` | Sweep → `Interrupted`; live resume keeps `attempts`; restart resume adds one and returns the checkpoint; a repeated restart resume returns the same claim and adds none; another node's resume → 409; window end → `Queued`, or still `Interrupted` when not re-runnable; the node takes its job back from `Queued`, and gets 409 once another node claimed it; a claim and a resume at the same moment: exactly one wins; not re-runnable → `Expired` after 24 h, or at once with `workerAlive: false`; a late `complete` while `Interrupted` → `Succeeded`; a `complete` from the old claim while a new claim runs → `Succeeded` and `CompletedElsewhere` for the new claim; repeated `complete` → 200; older `checkpointSeq` ignored |
 | `DiGi.Node.WebAPI.xUnit` | Status codes of `resume`, `abandon`, `rotate/confirm` and the repeated pairing token, through `ControllerActivation` |
-| `DiGi.Node.UI.xUnit` | A `FaultInjectingHttpMessageHandler` (latency, bandwidth cap, dropped requests, 503, **response lost after the server committed**) drives the tray against a fake server: five lost renewals keep the lease; the broker holds requests during an outage; no transition is applied twice. Atomic writes: a child process killed during `journal.json`/outbox writes leaves the old file or the new one, never a broken one |
+| `DiGi.Node.UI.xUnit` | A `FaultInjectingHttpMessageHandler` (latency, bandwidth cap, dropped requests, 503, **response lost after the server committed**) drives the tray against a fake server: five lost renewals keep the lease; the broker, once built (D5), holds requests during an outage; no transition is applied twice. Atomic writes: a child process killed during `journal.json`/outbox writes leaves the old file or the new one, never a broken one |
 
 Gate checks before stage 1 ends, recorded in the P3 acceptance ([11 §6](11%20-%20Pilot%20-%20Solar%20Radiation.md#6-acceptance-criteria-pilot-done)):
 1. **Hard power-off:** a Hyper-V VM running a solar job is turned off (`Stop-VM -TurnOff`), started again within
