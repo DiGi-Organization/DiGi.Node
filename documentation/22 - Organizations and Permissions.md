@@ -52,6 +52,7 @@ Two separate things, stored in two places: what an account is **on the platform*
 - **One active organization per account** (D70). The tables allow several over time. Several at once would need a switch on every page and an
   organization on every record.
 - An organization may have several Org Admins and always keeps at least one.
+- **Limits:** an Org Admin may also lower the limits marked **A** in [24 §2](24%20-%20Settings.md#2-for-the-superuser) for a member, never above what the Superuser allows ([24 §1](24%20-%20Settings.md#1-three-levels)). That part is added with track O.
 
 ## 3. Data model
 In the user database, in DiGi.User.PostgreSQL. Accounts are referenced by `users.id`. Enums are stored as integers and start with

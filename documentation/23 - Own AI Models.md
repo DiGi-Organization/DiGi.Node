@@ -54,7 +54,7 @@ Settings → **Integrations**, a new card **AI models** above "AI permissions":
     2 minutes)" with **Cancel**; a page that is closed ends the test.
 - **Default:** one of the models, for new chats on both sites. The chat panel has the picker it has today, with the user's own models in it. A chat keeps its model until it ends.
 - The chat panel always names where the conversation goes: "Answers come from **your Anthropic account**", "… from **Studio workstation**", "… from DiGi's model at Anthropic".
-- **At 10 models** "Add a model…" is disabled and says why: "You have 10 models, the most an account can have. Remove one first."
+- **At the limit (10 models)** "Add a model…" is disabled and says why: "You have 10 models, the most an account can have. Remove one first."
 - Advice next to the key field: create a separate key for DiGi and set a monthly spending limit at the service.
 
 **No silent change of model (D111).** When the user's model does not answer, the assistant says so and offers the picker. It never continues with another model by itself: that
@@ -205,17 +205,18 @@ The user pays the service directly; DiGi neither sees nor adds a price. The dail
 
 | Limit | Value |
 |---|---|
-| Own models per account | 10 |
-| Messages per account | 60 per hour, 1 at a time per chat, whichever model answers |
-| Messages with own models per account and day | 200 (`OwnModelMaxMessagesPerDay`) |
-| Messages and tokens with DiGi's models per account and day (D107) | `MaxMessagesPerDay`, `MaxTokensPerDay`; the Superuser sets them before issue M4 is deployed |
+| Own models per account | 10 (`assistant.maxOwnModels`) |
+| Messages per account | 60 per hour (`assistant.messagesPerHour`), 1 at a time per chat, whichever model answers |
+| Messages with own models per account and day | 200 (`assistant.ownMessagesPerDay`); the user can choose a lower number in the card AI models |
+| Messages and tokens with DiGi's models per account and day (D107) | `assistant.messagesPerDay`, `assistant.tokensPerDay`: 0 until the Superuser sets them, before issue M4 is deployed |
 | Tests on request | 10 per hour |
 | Tool steps per message | As today (`MaxToolIterations`) |
 | Tool calls in one step | 16; the rest get "Too many calls in one step" (new; unlimited today) |
 | Answer of one model call | 2 MiB of text, then the call ends (new; unlimited today) |
 | Request to an own computer | 4 MiB, 10 minutes |
 
-- The three daily values are keys in each host's `Harness.json`. **A missing value counts as 0,** so a forgotten key closes the models and opens nothing.
+- The named values are settings in the user database, for everybody or for one account, each with a range ([24 §2.4](24%20-%20Settings.md#24-assistants-track-m), D124). So both sites use the same ones, and a change needs no deployment.
+  **The two for DiGi's models start at 0,** so a forgotten value opens nothing. A value that cannot be read refuses the message.
 - **The count is kept in the user database** (`assistant_usage`, §11), not in memory, so a restart does not reset it and both sites count together. A day is a day in UTC.
 - The assistant adds the message before the first model call and the tokens after each call, and stops when a value is reached. So a day can pass the token budget by one model call at most.
   If the count cannot be read or written, the message is refused.
@@ -290,6 +291,7 @@ Routes of the API:
 | `POST user/models/{id}/default` | Fresh session |
 | `GET user/models/{id}/secret` | The encrypted key, for the web server's turn. Closed to models (§4.1) |
 | `POST user/models/{id}/status` | `{ testResult?, used?, key? }`: the result of a test, the time of the last use, and the same key encrypted again with a newer secret (§4.1). Changes nothing else; a `key_version` that is not higher is refused. A thief of a session could store a key that does not open; the user then enters theirs again, and nothing is revealed |
+| `GET user/assistant/settings`, `POST user/assistant/settings` | The effective limits, and the user's own lower one ([24 §6](24%20-%20Settings.md#6-storage-and-code)). The `POST` needs a fresh session |
 | `POST user/assistant/usage` | `{ ownModel, messages, tokens }`: adds to today's count in one statement and answers with the totals. A negative number is refused, so nobody can win room with it |
 | `POST node/user/models/{nodeId}/complete` | Way B: one model call, answered as a stream. The account that offers the model, only with its own session |
 | `GET node/user/models` | Way B: the caller's machines that offer a model, with the model names |
@@ -314,7 +316,7 @@ Routes of the web server itself, in DiGi.Harness.WebAPI. They need the readable 
 - A redirect is not followed, and neither the key nor the conversation arrives at the second address.
 - Each changing route refuses a token, a session that is not fresh, and the Assistant's header; another account's id answers 404. `secret` refuses a token and the header, and works with a session that is no longer
   fresh; the general endpoint tool cannot read any path under `user/models` or `user/assistant`.
-- Limits: the 201st message of a day with own models is refused, also after a restart and on the other site; a missing key in `Harness.json` refuses; an unreachable count refuses; two messages at the same moment are both
+- Limits: the 201st message of a day with own models is refused, also after a restart and on the other site; a missing value for DiGi's models refuses; a changed limit counts for the next message on both sites, and the user's own lower limit wins; an unreachable count refuses; two messages at the same moment are both
   counted; the 11th test in an hour is refused.
 - A model name with control characters is not offered, and one that looks like HTML appears as text in the picker and the Jobs badge.
 - Deleting a model offers exactly the rules that began with it, and deletes none when the user unticks them.

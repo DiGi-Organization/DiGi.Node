@@ -156,8 +156,10 @@ cannot raise it.
 | `MaxCpuPercent` | 75 | A hard CPU rate cap on the **budget Job Object** that every job's Job Object is nested in. Measured exact: two jobs of 32 threads each used 51 % of the machine under a 50 % cap |
 | `MaxMemoryPercent` | 60 % of physical memory | `JOB_OBJECT_LIMIT_JOB_MEMORY` on the budget Job Object: a **backstop only** (see 3) |
 | `MinFreeMemoryGiB` | 4 | The pressure watch (5) |
-| `MaxDataDiskGiB` | 50, and 20 GB of the disk always stay free (D94) | Package and artifact caches and job folders; the tray's disk check |
+| `MaxDataDiskGiB` | 50, and `MinFreeDiskGiB` (20) of the disk always stay free (D94) | Package and artifact caches and job folders; the tray's disk check |
 | `MaxConcurrentJobs` | `0` = automatic (as many as fit) | The claim; `1` restores the single-job behaviour |
+
+Their ranges are in [24 §4](24%20-%20Settings.md#4-at-the-machine).
 
 The budget in threads is `logicalProcessors × MaxCpuPercent / 100`, rounded down; in memory `physical × MaxMemoryPercent / 100`.
 
@@ -204,8 +206,8 @@ alone; Exit or a crash kills every job at once (kill-on-close on the budget job)
   reason `LowMemory`), which
   becomes `Interrupted` and resumes or runs again by the rules of
   [16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again). Long-running jobs keep their progress.
-- `OnlyWhenIdle` and the user returns (D46): the tray lowers the budget's hard CPU cap to 10 % while jobs keep running,
-  claims nothing (`busyReason = UserActive`), and restores `MaxCpuPercent` after 5 minutes without input. The worker is
+- `OnlyWhenIdle` and the user returns (D46): the tray lowers the budget's hard CPU cap to `InUseCpuPercent` (10 %) while jobs keep running,
+  claims nothing (`busyReason = UserActive`), and restores `MaxCpuPercent` after `IdleMinutes` (5) without input. The worker is
   not told. Measured: changing the cap of a running Job Object takes effect at once (32 busy processes on 32 threads:
   78.2 % of the machine at 75 %, 10.7 % after lowering to 10 %, 71.3 % after restoring; none died). A running `gpu` job
   is interrupted instead (`abandon`, reason `UserActive`), because a GPU cannot be capped.

@@ -39,6 +39,7 @@ them, controlled from one place: the account's web pages. The same work is visib
 | F15 | **A slow or unreliable network** does not fail a healthy job: transfers resume, the lease survives delayed renewals, and the job continues after a reconnect ([16 §7–§8](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)) | owner request (2026-12-17) |
 | F16 | The machine list shows each machine's **specification** (processor, cores, memory, graphics, free disk, a measured speed) and, per machine, which scripts it can run; the run form shows which machines fit the chosen script ([10 §2.1](10%20-%20Web%20UI.md#21-machines-brief-f2)). The same specifications and fit are available to **AI models** (the AI Assistant's tools, and external models through a `node.read` token), so a model can assign a script to a suitable machine, with the user confirming ([10 §4](10%20-%20Web%20UI.md#4-ai-models-choosing-and-using-machines)) | owner request (2026-12-17) |
 | F17 | **Own AI models:** a user connects their own model in Settings, a cloud model with their own key or a model on their own computer, and uses the assistants with it, scripts included ([23](23%20-%20Own%20AI%20Models.md)) | owner request (2026-12-18) |
+| F18 | **Adjustable values:** the Superuser, later an Org Admin, and the user can change agreed limits and periods within a range, without a release. The agreed values are the defaults ([24](24%20-%20Settings.md)) | owner request (2026-12-18) |
 
 ### Non-functional
 | Id | Requirement |

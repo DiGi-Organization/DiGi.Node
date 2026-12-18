@@ -48,9 +48,12 @@
 │   ✗ Verification      failed   0 m 12 s   yesterday  [Details]     │
 │ Shared with: a…@…pl, m…@…com [Allow]  [x] Allow shared jobs        │
 │ Settings: [x] Start with Windows  [ ] Only when idle               │
-│           Max CPU [75 %]  [Pause]  [Logs folder]  [Copy diagnostics]│
+│           Max CPU [75 %]  [Pause]  [More settings…] [Diagnostics ▾]│
 └────────────────────────────────────────────────────────────────────┘
 ```
+
+**More settings…** opens a window with every setting of §5, each with its range, its default and **Reset to default**. **Diagnostics** holds the logs folder,
+Copy diagnostics and Report problem (§7).
 
 **Loading** (`Coding - WPF Deferred Loading.md`): the window opens at once with what the tray already knows. Whatever comes from the server
 (members, recent events, the account of a job) is read in the background through a `Func<CancellationToken, Task<T?>>` with a progress bar at the bottom left;
@@ -92,7 +95,7 @@ queue instead, after a confirmation; it is disabled for a script that cannot be 
   would overwrite it unless a second synced setting with a conflict rule were added, for a cosmetic field.
 
 ## 5. Local settings
-`DiGi.Node.Data\settings.json`, written by the tray only. It is not a `*.conf` and holds **no secret**:
+`DiGi.Node.Data\settings.json`, written by the tray only. It is not a `*.conf` and holds **no secret**. The range of each number is in [24 §4](24%20-%20Settings.md#4-at-the-machine):
 
 | Setting | Default | Effect |
 |---|---|---|
@@ -101,16 +104,22 @@ queue instead, after a confirmation; it is disabled for a script that cannot be 
 | `MaxCpuPercent` | 75 | CPU hard cap on the budget Job Object, for all jobs together; the budget in threads ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). Sent to the server |
 | `MaxMemoryPercent` | 60 | The budget in memory; a hard backstop limit on the budget Job Object. Sent to the server |
 | `MinFreeMemoryGiB` | 4 | Below it the node claims nothing; below half of it for 60 s the newest job is interrupted |
-| `MaxDataDiskGiB` | 50 | Caches and job folders together. Whatever the value, the tray keeps **20 GB of the disk free** (D94): it reports a smaller disk budget and empties its caches first |
+| `MaxDataDiskGiB` | 50 | Caches and job folders together. Whatever the value, the tray keeps `MinFreeDiskGiB` of the disk free (D94): it reports a smaller disk budget and empties its caches first |
+| `MinFreeDiskGiB` | 20 | The free space of the line above. It can be raised, not lowered |
+| `PackageCacheGiB`, `ArtifactCacheGiB` | 2, 5 | The parts of `MaxDataDiskGiB` for packages and tools, and for input files used again ([18 §4.2](18%20-%20Workflows%20and%20Artifacts.md#42-storage-and-transfer)) |
 | `MaxConcurrentJobs` | `0` (automatic) | At most this many jobs at once; `0` = as many as the budget fits, `1` = one at a time. Sent to the server |
-| `OnlyWhenIdle` | `false` | Claim only after 5 minutes without input (`GetLastInputInfo`). When the user returns, running jobs continue under a 10 % CPU cap until 5 minutes without input, and a `gpu` job is handed back (D46). The tooltip says "Running slowly while you use this PC" |
+| `OnlyWhenIdle` | `false` | Claim only after `IdleMinutes` without input (`GetLastInputInfo`). When the user returns, running jobs continue under a CPU cap of `InUseCpuPercent` until `IdleMinutes` without input, and a `gpu` job is handed back (D46). The tooltip says "Running slowly while you use this PC" |
+| `IdleMinutes`, `InUseCpuPercent` | 5, 10 | The two numbers of `OnlyWhenIdle`. Shown only while it is on |
 | `Paused` | `false` | No claims. A running job finishes unless it is cancelled |
 | `AutoApproveOwnScripts` | `false` | Skips the first-run confirmation for **user** packages written by the owner. Never for packages written by the assistant, never for a member's packages, and never for one that uses `files.read.user-picked`, whose file the user picks at the machine each time ([07](07%20-%20Security.md) T2, T14, T25) |
 | `AcceptSharedJobs` | `false` | Claim jobs of other accounts (co-owners and members), not only those of the account that paired the machine (D53), and only of the accounts approved one by one in `ApprovedAccess` (D18). The local consent that a web grant alone cannot give ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). The heartbeat can only switch it off at the server; switching it on needs the consent request signed by the node key ([04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-need-the-node-key)) |
 | `OwnerJobsFirst` | `true` | The owners' queued jobs (co-owners included, D53) are claimed before members', and no new member job starts while an owner's job for this machine waits for room (D54, [15 §5](15%20-%20Shared%20Nodes.md#5-scheduling)). Sent in the heartbeat |
 | `RunOnBattery` | `false` | Off: no new jobs on battery (§5.1, D94). On: jobs run on battery, except those of a package with `allowOnBattery: false`. Shown only on a machine with a battery. Sent in the heartbeat |
+| `StopOnBatteryPercent` | 30 | The battery level at which a running job is interrupted (§5.1). Shown only on a machine with a battery |
 | `KeepAwakeWhileRunning` | `true` | `SetThreadExecutionState` stops idle sleep while a job runs **and the machine is plugged in** ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
 | `UpdateWhenIdle` | `false` | Install a downloaded update by itself as soon as no job runs and the window is closed ([09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)). Off: the user clicks "Update and restart" |
+| `QuietWhileWorking` | `false` | "Quiet while I work": no toasts except Security and Decisions ([17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)) |
+| `LogDays` | 14 | How long the tray keeps its log files (§7) |
 | `OfferModel`, `ModelPort`, `OfferedModels` (track M) | `false`, found automatically, none | "Use the model on this computer in my DiGi assistants": LM Studio or Ollama on `127.0.0.1`, only the models the user ticked (D119), only for the account that paired the machine ([23 §5](23%20-%20Own%20AI%20Models.md#5-a-model-on-the-users-own-computer), D109). A token of the local program is kept apart, encrypted with Windows DPAPI |
 
 `settings.json`, `identity.json`, `journal.json` and the outbox are written atomically (temp file, flush to disk,
@@ -133,12 +142,12 @@ The user decides whether a laptop works on battery, not only the package. With `
 | Situation | What the tray does |
 |---|---|
 | The laptop is on battery | Claims nothing (`state = Busy`, `busyReason = OnBattery`). The tray and the Nodes tab show "On battery" |
-| It is unplugged during a job | The job goes on until the battery falls to **30 %**. Then the tray interrupts every job (`abandon`, reason `OnBattery`, `workerAlive: false`) |
+| It is unplugged during a job | The job goes on until the battery falls to `StopOnBatteryPercent`, **30 %** by default. Then the tray interrupts every job (`abandon`, reason `OnBattery`, `workerAlive: false`) |
 | It is plugged in again | Claims again at once. It resumes an interrupted job by the usual rules, unless another machine has taken it meanwhile ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
 
 - With `RunOnBattery` on, a job of a package that forbids battery is treated as above.
 - The tray asks for no wake lock on battery, so an unplugged laptop goes to sleep as usual.
-- A battery level that cannot be read counts as below 30 %.
+- A battery level that cannot be read counts as below that level.
 
 Facts: no claim on battery with the setting off; a job goes on at 31 % and is interrupted at 30 %; a package that forbids battery is never claimed on battery; a desktop is
 never "on battery".
@@ -154,13 +163,13 @@ never "on battery".
 | Broker (not built until a package needs it, D5) | per worker request | Allowlist check → HTTP to the fixed base URI with the job token → response back to the worker ([06 §3.1](06%20-%20Script%20Execution%20and%20Packages.md#31-the-broker)) |
 | Specification | at start, after resume from sleep, every 10 min | Collect the machine specification without WMI or admin rights; send it with the next heartbeat only when its hash changed ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)). Benchmark on a relevant change and every 30 days, within the machine budget, never during a job or on battery; **Measure again** next to the speed in the window (D60, [04 §3.2](04%20-%20Node%20Protocol.md#32-benchmark)) |
 | Update check | at start, then every 4 h | Velopack `CheckForUpdatesAsync` → `DownloadUpdatesAsync` in the background → signature, hash and version checks → banner ([09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)) |
-| Cache sweep | daily | Delete cached files not used by any package in 30 days, keeping the cache ≤ 2 GB (configurable) |
+| Cache sweep | daily | Delete cached files not used by any package in 30 days, keeping the cache ≤ `PackageCacheGiB` (2) |
 
 All loops take the tray's root `CancellationToken`, rethrow only a requested cancellation, and log through
 `Serilog.Modify.Log` templates (`"{Type}: …"`), as `DiGi/CLAUDE.md` requires.
 
 ## 7. Logs and diagnostics
-- Tray log: `DiGi.Node.Data\logs\DiGi.Node.UI-<date>.log` (Serilog file sink), kept 14 days.
+- Tray log: `DiGi.Node.Data\logs\DiGi.Node.UI-<date>.log` (Serilog file sink), kept for `LogDays` (14).
 - The job log goes to the server (bounded), with a local copy in `DiGi.Node.Data\jobs\<id>\job.log` until the job folder is
   cleaned.
 - **Copy diagnostics** collects versions, the sandbox canary result, the last 200 tray log lines and the heartbeat state,

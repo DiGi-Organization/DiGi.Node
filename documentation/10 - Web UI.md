@@ -19,7 +19,7 @@ Owners follow the access-token precedent (`Coding - WebAPI Access Tokens.md` §1
 |---|---|---|---|
 | **Account** | `/settings/account` | Profile (first and last name), later password, sessions and account deletion | The hero card of today's `Settings.cshtml` |
 | **Integrations** | `/settings/integrations` | **Personal access tokens** (moved here: they exist so that scripts and AI models can call the API as the user; scopes include `node.read`, so a model can see machines and their specifications, §4.2); **AI permissions** (what each model may do, [19 §6](19%20-%20AI%20Permissions.md#6-where-the-user-sets-it), D61); **AI models** (the user's own cloud model or own computer, [23 §3](23%20-%20Own%20AI%20Models.md#3-what-the-user-sees), D109); later the AI Assistant preferences (provider disclosure, history) and, in stage 3, the per-user switch "Let the assistant create node scripts" (shown only to users in its allowlist) | The access-token card of today's `Settings.cshtml` |
-| **Nodes** | `/settings/nodes` | Machines, Run a calculation, Jobs; stage 2 adds My scripts (§2) | New |
+| **Nodes** | `/settings/nodes` | Machines, Run a calculation, Jobs, Activity, Limits and storage ([24 §3](24%20-%20Settings.md#3-for-the-user)); stage 2 adds My scripts (§2) | New |
 | **Organization**, **Platform** (later, D76) | `/settings/organization`, `/settings/platform` | Members, seats and functions of the user's organization, or the form to become one; the second tab only for Superusers ([22 §10](22%20-%20Organizations%20and%20Permissions.md#10-pages)) | New |
 
 `/settings` itself answers **302 → `/settings/account`**, so the existing navigation link (`~/settings` in the GIS
@@ -270,11 +270,13 @@ The user is told about every action of [17](17%20-%20User%20Information%20and%20
     (`SettingsTabs`) shows no bell.
 - **Banners** at the top of the Nodes tab for open decisions: an invitation, an approval waiting at a machine, an update
   required, a sandbox failure. Each has its action buttons and stays until resolved.
-- **Activity** section in the Nodes tab (`digiUser.setupNodeActivity(sectionId)`): every event of the last 90 days,
+- **Activity** section in the Nodes tab (`digiUser.setupNodeActivity(sectionId)`): every event still kept (90 days by default),
   newest first, filterable by machine, job and category (the categories of [17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences), filtered by the server), each with who did it and its actions ("Run again",
   "This wasn't me", "Open job").
 - **Notifications** preferences (a dialog from the Activity section): where each category also goes, with Security
   fixed on ([17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)).
+- **Limits and storage** (`digiUser.setupNodeSettings(sectionId)`, below Activity): what the account uses of its limits, and how long its jobs and files are kept
+  ([24 §3](24%20-%20Settings.md#3-for-the-user)).
 - **What DiGi Node collects** (a link next to Download): the table of [17 §4.1](17%20-%20User%20Information%20and%20Notifications.md#41-what-digi-node-collects-panel).
 - Every action button that is unavailable explains why on hover and as visible text on phones.
 
@@ -450,6 +452,8 @@ This is the defence of an existing transport, not a rule about nodes, so another
 | `GET user/nodes/events?after=&take=&nodeId=&jobId=&category=` | `GET node/user/events` |
 | `POST user/nodes/events/read` | `POST node/user/events/read` |
 | `GET user/nodes/notifications`, `POST user/nodes/notifications` | `GET`/`POST node/user/notifications/preferences` |
+| `GET user/nodes/settings`, `POST user/nodes/settings` `{ key, value }` | `GET node/user/settings`, `POST node/user/settings` |
+| `GET user/assistant/settings`, `POST user/assistant/settings` `{ key, value }` (track M) | `GET user/assistant/settings`, `POST user/assistant/settings` |
 | `GET user/nodes/packages/fit?packageId=` | `GET node/user/packages/{id}/fit` |
 | `GET user/nodes/workflows/definitions`, `GET user/nodes/workflows?state=&take=`, `GET user/nodes/workflows/item?id=` (phase 2) | `GET node/user/workflows/definitions`, `GET node/user/workflows`, `GET node/user/workflows/{id}` |
 | `POST user/nodes/workflows`, `POST user/nodes/workflows/cancel` `{ id }` (phase 2) | `POST node/user/workflows`, `POST node/user/workflows/{id}/cancel` |

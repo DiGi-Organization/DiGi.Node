@@ -114,6 +114,8 @@ Built later, together with sharing (D103, [12](12%20-%20Roadmap.md#later-shared-
 | A token was first used from a new country | owner of the token | **Security** | Revoke |
 | A token is about to expire (7 days) | owner of the token | Notice | Create a new one |
 | A job limit was reached (queued, per hour, members per node) | C / O | Warning | — |
+| The operator **changed a limit of the account**, with the old and the new value ([24 §7](24%20-%20Settings.md#7-rules-for-a-change), D122) | the account | Notice | Open Limits and storage |
+| Data will be **kept for a shorter time** from a date 7 days ahead, because the operator shortened a period (D125) | every account with data it concerns | Notice | Open Jobs · Pin outputs |
 | A pairing code was locked after repeated failures ([07](07%20-%20Security.md) T4) | the account | **Security** | This wasn't me |
 
 ### 3.5 Workflows
@@ -157,7 +159,8 @@ The catalogue is the contract: a new action in DiGi.Node adds its event row here
 
 ## 4. What the user can always look up
 ### 4.1 "What DiGi Node collects" panel
-A panel in Settings → Nodes, plus "About this machine's data" in the tray. It renders the same table everywhere:
+A panel in Settings → Nodes, plus "About this machine's data" in the tray. It renders the same table everywhere, with the periods that are
+set at the moment; the numbers here are the defaults ([24 §2.3](24%20-%20Settings.md#23-how-long-data-is-kept)):
 
 | Information | Collected from | Who can see it | Kept |
 |---|---|---|---|
@@ -232,7 +235,8 @@ Each of these shows, before the user confirms, what will happen and what it allo
   defaults are stored already, so turning it on needs no user action.
 - A channel can be added later, for example a phone app (D63): a stored preference for a channel the server does not know is
   kept, not dropped.
-- The tray has its own local toggle for toasts ("Quiet while I work"); its window's Activity list is not affected.
+- Two times can be changed on the same page ([24 §3](24%20-%20Settings.md#3-for-the-user)): when a job counts as long (30 min), and when "cannot start" is reported (2 min).
+- The tray has its own local toggle for toasts ("Quiet while I work", `QuietWhileWorking`; Security and Decisions still show); its window's Activity list is not affected.
 
 ## 7. Implementation
 ### 7.1 The event record
@@ -262,7 +266,7 @@ That is enough to *show* the right state, but not to *tell* a user who is not lo
 2. detects machines that went offline holding a job, or crossed the 24-hour, 83-day and 90-day marks, and writes their
    events: one per machine, not one per job it held. A machine that held only workflow jobs warns its owners, and not the
    workflow's creator, who gets the "stuck" event if it comes to that (§3.5);
-3. writes the "job cannot start" events for jobs queued more than 2 minutes with no available machine that fits, at
+3. writes the "job cannot start" events for jobs queued more than 2 minutes (or the longer time the creator chose, §6) with no available machine that fits, at
    most once an hour per job and **never for a job of a workflow**, and the "stuck" events of workflows (§3.5);
 4. passes pending e-mails to `INodeMailSender`, which puts them into the shared mail queue ([21 §4.1](21%20-%20E-mail%20System.md#41-queue)); combining,
    limits and retries happen there. **Until that service runs, a sender that sends nothing is registered** (D40), so `emailed_at`

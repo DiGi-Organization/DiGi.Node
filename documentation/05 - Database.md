@@ -37,7 +37,7 @@ account is deleted, and no transaction spans both databases. Five rules replace 
 - **After 7 days of grace** (an account restored within a week keeps its machines), the sweep deletes that id's data
   in one `node_main` transaction: revoke the nodes where it is the last active owner (keys and sessions), end its queued and running jobs `Canceled` with reason
   `AccountDeleted`, revoke its grants (as owner and as member), expire its artifact references, delete its
-  notification preferences and AI permissions. Events addressed to it are deleted; events it caused for others stay, without the e-mail.
+  notification preferences, settings and AI permissions. Events addressed to it are deleted; events it caused for others stay, without the e-mail.
 - **Its jobs and packages go in the next daily run**, so that a machine still working for it receives the cancel first: the
   account's job rows (with input, result, checkpoint, log lines and claim history), its workflows, and its user packages with
   their C# source and stored ZIP (`content` and the file at `content_path`). A fact checks that no row in `node.*` carries the id afterwards.
@@ -241,6 +241,9 @@ mail queue" ([21 §4.1](21%20-%20E-mail%20System.md#41-queue)) or "no mail wante
 `user_id` PK (§1.1), `preferences jsonb` (per category and channel, [17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)), `updated_at`. No row
 = the defaults.
 
+### `node.setting`
+Changed values for everybody, for one account and by the user: [24 §6](24%20-%20Settings.md#6-storage-and-code). No row = the default.
+
 ### `node.ai_permission` and `node.ai_pause`
 The user's AI permissions, one row per subject, and the pause switch: [19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code).
 
@@ -268,8 +271,9 @@ by SQL, only through `IUserDirectory` (§1.1).
 | `users.assistant_access` `smallint NOT NULL DEFAULT 0` | `AssistantAccess`: who may chat, and with which models. `0` = never set, counts as Off | [23 §8](23%20-%20Own%20AI%20Models.md#8-who-may-use-an-own-model-d112) (D112) | M2 |
 | `user_model` | The account's own AI models, with the encrypted key | [23 §11](23%20-%20Own%20AI%20Models.md#11-data-routes-and-code) (D109) | M2 |
 | `assistant_usage` | Messages and tokens per account and day | [23 §11](23%20-%20Own%20AI%20Models.md#11-data-routes-and-code) (D116) | M2 |
+| `assistant_setting` | The limits of the assistants, for everybody and per account | [24 §6](24%20-%20Settings.md#6-storage-and-code) (D124) | M2 |
 
-- **They go with the account:** the two tables have a foreign key with `ON DELETE CASCADE`. A user can delete a `user_model` row at any time; `assistant_usage` rows are kept 90 days.
+- **They go with the account:** the three tables have a foreign key with `ON DELETE CASCADE`. A user can delete a `user_model` row at any time; `assistant_usage` rows are kept 90 days.
 - **Every change of one of the four switches is logged** through `Serilog.Modify.Log` with the account id, the old and the new value and the time. Adding, changing or
   deleting a model is logged with its id and service, never with the key or a part of it.
 - A missing column, a missing row or an error counts as the most restrictive value.
@@ -563,7 +567,9 @@ the queue guideline's `claimed_at` owner check with an exact key: a timestamp co
 lose precision.
 
 ## 5. Retention
-The periods were decided on 2026-12-18 (D95).
+The periods were decided on 2026-12-18 (D95). Those for jobs, output files, intermediate files, events and waiting jobs are defaults that the Superuser can change
+([24 §2](24%20-%20Settings.md#2-for-the-superuser)), and a user can keep their own jobs and files for a shorter time ([24 §3](24%20-%20Settings.md#3-for-the-user)). A shorter period starts after 7 days, and a value that cannot be
+read deletes nothing ([24 §7](24%20-%20Settings.md#7-rules-for-a-change)).
 
 | Data | Kept |
 |---|---|
@@ -589,7 +595,7 @@ owner asks for it**. No page, route or scheduled task can start it.
 
 | Cleared | Kept |
 |---|---|
-| Jobs, workflows, logs, checkpoints, claim history | Accounts and their switches |
+| Jobs, workflows, logs, checkpoints, claim history | Accounts, their switches and all settings |
 | Artifacts of every kind with their files, pinned ones too | Paired machines, access rows and preferences |
 | Users' own scripts, with source and all versions | Signed system, library and tool packages |
 | Events and the audit record of §5 | Releases of the tray, the configuration, the server log files |

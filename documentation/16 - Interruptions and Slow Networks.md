@@ -62,7 +62,7 @@ stateDiagram-v2
     Running --> Queued: handed back (no window)
 ```
 
-- **Resume window:** `resumeWindowSeconds`, default **600 s** (10 minutes), counted from the moment the server marked
+- **Resume window:** `resumeWindowSeconds`, default **600 s** (10 minutes; this and the 24-hour limit below are settings, [24 §2](24%20-%20Settings.md#2-for-the-superuser)), counted from the moment the server marked
   the job `Interrupted`. During the window only the node that held the job can take it back. That covers a reboot, a
   Wi-Fi reconnect, a short sleep and a server restart, without moving a job to a machine that has to download the
   package and start from the last checkpoint.
@@ -239,8 +239,8 @@ DPAPI keys, which S4U cannot open; whether a TPM key opens under S4U is untested
 |---|---|
 | Shutdown or restart (`SessionEnding`) | Calls `ShutdownBlockReasonCreate("A DiGi job is running (35 %)")`, so Windows names the job on its "apps are preventing shutdown" screen. It does not block. On `SessionEnded`: `POST node/jobs/{id}/abandon { claimId, reason: Shutdown }` with a 2 s timeout, then kills the worker. After the restart, §6.2 |
 | Sleep (`PowerModeChanged` Suspend) | `POST .../abandon { reason: Sleep, workerAlive: true }` with a 2 s timeout. The worker is frozen with the machine |
-| The user returns with `OnlyWhenIdle` on | CPU jobs continue under a 10 % cap; a `gpu` job is handed back with `abandon { reason: UserActive, workerAlive: false }` and resumes or runs again by §5 (D46) |
-| On battery with `RunOnBattery` off | No new jobs. A running job goes on down to 30 % battery, then `abandon { reason: OnBattery, workerAlive: false }` ([08 §5.1](08%20-%20Tray%20Application.md#51-on-battery-d94), D94) |
+| The user returns with `OnlyWhenIdle` on | CPU jobs continue under the cap `InUseCpuPercent` (10 %); a `gpu` job is handed back with `abandon { reason: UserActive, workerAlive: false }` and resumes or runs again by §5 (D46) |
+| On battery with `RunOnBattery` off | No new jobs. A running job goes on down to `StopOnBatteryPercent` (30 %), then `abandon { reason: OnBattery, workerAlive: false }` ([08 §5.1](08%20-%20Tray%20Application.md#51-on-battery-d94), D94) |
 | Resume from sleep | `POST .../resume { workerAlive: true }` at once. On 200 the frozen worker continues. On 409 the tray kills it |
 | Keeping the machine awake | While a job runs and the machine is plugged in (D94), `SetThreadExecutionState(ES_CONTINUOUS \| ES_SYSTEM_REQUIRED)` stops **idle** sleep. A closed lid or the Sleep button still sleeps. Setting `KeepAwakeWhileRunning`, default on ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)) |
 | Exit during a job | "A job is running. Hand it back and exit, or cancel it?" **Hand back** posts `abandon { reason: NodeExit }`: the job becomes `Interrupted`, and is resumed when the tray starts again, unless another node took it after the window (§3). **Cancel** ends it `Canceled` |

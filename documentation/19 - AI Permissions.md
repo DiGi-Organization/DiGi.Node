@@ -30,7 +30,7 @@ The machine tools of the AI Assistant need a switch per account, **"Assistant ma
   machine tools. Without the switch the tools are not offered to the model, and a call is refused.
 - **`create_node_script`** needs this switch and "May write own scripts" ([06 §4.3](06%20-%20Script%20Execution%20and%20Packages.md#43-who-may-write-scripts-and-the-record-d106)).
 - **The budget** is a limit per account and day for messages and for tokens with DiGi's models. It covers the whole Assistant, because normal chat costs money too. A user's own model has a daily limit of messages instead, and its tokens are not counted against the budget ([23 §7](23%20-%20Own%20AI%20Models.md#7-cost-and-limits)).
-  It is built in issue M4, before DiGi's models open to more accounts (D116). The Superuser sets the amounts before M4 is deployed, and again when phase 5 starts, from measured use. When it is used up, the Assistant says so and when it continues; running jobs go on.
+  It is built in issue M4, before DiGi's models open to more accounts (D116). The Superuser sets the amounts, for everybody or for one account ([24 §2.4](24%20-%20Settings.md#24-assistants-track-m)), before M4 is deployed, and again when phase 5 starts, from measured use. When it is used up, the Assistant says so and when it continues; running jobs go on.
 - **Opening the tools to every account** is the Superuser's decision, and only once the budget works.
 - What the Assistant may then do is unchanged: the rules below, with "Ask me" as the default (D61).
 
@@ -54,7 +54,7 @@ Facts: without the switch no machine tool is offered and each refuses a direct c
   ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)).
 
 **Never possible for a model, with any rule:** pair, rename, share or delete a machine, change the default machine,
-create or use access tokens, change these permissions, approve its own requests, or change tray settings. Those routes
+create or use access tokens, change these permissions or a setting of [24](24%20-%20Settings.md), approve its own requests, or change tray settings. Those routes
 accept only the user's session. The Assistant acts **with** that session, so the session alone does not keep it out. Two checks in code do, and
 neither asks the model:
 1. **In the host:** the general endpoint tool (`CallEndpointTool`) may POST only to the path templates in `files/Harness_GIS.json`, compared by the host before
@@ -134,7 +134,7 @@ own; each counts toward the subject's and the account's hourly limit when it is 
 3. **Run** → `Queued`, after the server has checked access, fit, limits, the pause switch and the rules again: an action
    that is now denied stays denied. **Deny** → `Canceled` with
    the reason `ApprovalDenied`.
-4. No answer within **24 hours** → `Canceled` with the reason `ApprovalExpired`, by the 60-second sweep
+4. No answer within **24 hours** (the user can choose 1 to 72, [24 §3](24%20-%20Settings.md#3-for-the-user)) → `Canceled` with the reason `ApprovalExpired`, by the 60-second sweep
    ([05 §4](05%20-%20Database.md#4-claim-sql-shape)). The caller is never left waiting.
 
 - **Asking about a cancel** works in the Assistant's chat only, with a card; nothing is stored. A token that may not cancel a job without asking gets
@@ -190,7 +190,7 @@ question by My Claude, 18 Dec") and has a delete button. Creating a `node.run` t
 deny, a target with one denied machine); a `node.read` token cannot create a job with any rules; every session-only route
 refuses a token; `AwaitingApproval` is never claimed; a rule for a signed script does not match an unsigned one with the same name; a machine
 paired after the answer does not get the job; an approval after the rules became stricter is refused; a
-24-hour-old request is cancelled; a workflow started by a token passes the same table of cases, creates no job before the answer, and a third running one of
+request older than the chosen time is cancelled; a workflow started by a token passes the same table of cases, creates no job before the answer, and a third running one of
 the same subject is refused with 429; pause stops new runs of every subject, and cancels existing jobs only with `cancelJobs`; a token's cancel under "Ask"
 → 403 and one event; loosening without a fresh session → 403;
 settings that allow shared data or unsigned scripts are refused with 400. Browser check of the card on desktop and phone.

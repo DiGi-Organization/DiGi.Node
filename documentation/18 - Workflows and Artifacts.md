@@ -135,7 +135,7 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
 - **Unfinished uploads** (`node.artifact_upload`, §10) count against the account's quota, at most 2 GiB and 20 uploads per account, and are deleted
   24 hours after their last part.
 - Nodes cache downloaded artifacts by hash in `%LOCALAPPDATA%\DiGi.Node.Data\artifacts\`, with an LRU size cap (a local
-  setting, default 5 GB, which is a part of the 50 GB that `MaxDataDiskGiB` allows for all caches and job folders together, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)). Fifty variants that share one EPW download it once per machine.
+  setting, `ArtifactCacheGiB`, default 5 GB, which is a part of the 50 GB that `MaxDataDiskGiB` allows for all caches and job folders together, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)). Fifty variants that share one EPW download it once per machine.
 - **No node-to-node transfer:** every artifact passes through the server. Nodes sit behind NAT, and a direct link would
   expose one user's data and address to another user's machine.
 
@@ -152,15 +152,15 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
 - Shared nodes: a member's artifacts reach the owner's disk while the job runs; the job folder is deleted afterwards and
   the cache keeps only hashes the owner's own jobs may use again. T24 in [07](07%20-%20Security.md) already accepts
   that the owner of the machine can read a running member's data.
-- **Retention** (server constants, per reference): intermediate artifacts 7 days after their workflow reaches any
+- **Retention** (settings, [24 §2.3](24%20-%20Settings.md#23-how-long-data-is-kept); per reference): intermediate artifacts 7 days after their workflow reaches any
   terminal state (finished, failed or cancelled); final outputs 90 days; a user can pin an output, and the record of its job or workflow then stays
   as long as the pin ([05 §5](05%20-%20Database.md#5-retention), D95). A blob is deleted when
   its last reference expires.
-- **Quota** per account, default 20 GB, counted over the account's references (each hash once, pinned ones included).
+- **Quota** per account, default 20 GB (a setting, [24 §2.2](24%20-%20Settings.md#22-storage-and-server-load)), counted over the account's references (each hash once, pinned ones included).
   Sizes are compressed. At submission the server reserves an upper bound (fan-out × the step's `limits.outputMiB`, kept in
   `node.workflow.reserved_bytes` and released when the workflow ends) and refuses a workflow that cannot fit. A fan-out that is known only
   after an earlier step is reserved when the step expands (§5.3), and the workflow fails there with `QuotaExceeded` if it does not fit; an upload that would still exceed the quota fails its job with `QuotaExceeded`. At most 5 workflows
-  per account run at a time (a server constant).
+  per account run at a time (a setting).
 
 ### 4.4 Types are an allowlist
 An object artifact carries `_type` names from the network: unsafe deserialization (T9) if the reader trusts them.
@@ -185,7 +185,7 @@ whose types it cannot resolve in the consumer's declared list, so a break shows 
 
 ### 4.6 Limits for the whole server (D88)
 The artifacts lie on the machine that also runs the production PostgreSQL. A full disk there would stop the whole platform, so besides the
-quota per account (§4.3) there are limits for all accounts together. They are keys in `Node.json`:
+quota per account (§4.3) there are limits for all accounts together. They are settings of the Superuser ([24 §2.2](24%20-%20Settings.md#22-storage-and-server-load)):
 
 | Limit | Default |
 |---|---|
@@ -200,7 +200,7 @@ quota per account (§4.3) there are limits for all accounts together. They are k
 - **Nothing is deleted before its time:** the retention periods of §4.3 hold when space is short, too.
 - The server measures the free space at every submission and every uploaded part, and in `NodeSweepService`.
 - The artifact folder is a configuration key (§4.2), so it can move to a disk of its own without a change in the design. Do so if P0 shows the need.
-- The deployment checks that the defaults fit the server's real disk; its size is not recorded here.
+- The deployment checks that the limits fit the server's real disk; its size is not recorded here.
 
 ## 5. Workflows
 ### 5.1 Definition
@@ -244,8 +244,8 @@ the Nodes tab; users choose one and fill in its parameters. User-composed workfl
   apply unchanged ([04](04%20-%20Node%20Protocol.md), [16](16%20-%20Interruptions%20and%20Slow%20Networks.md)). Its
   `inputJson` carries the artifact hashes and the parameters; completion carries the output hashes.
 - **Limits (D87, [04 §8](04%20-%20Node%20Protocol.md#8-limits-enforced-in-code-not-by-prompt)).** A workflow counts as **one** job in the limits of its account and of an AI model; the jobs it
-  creates do not count. Its own limits are 5 running workflows per account and **2,000 jobs per mapped step**, a server
-  constant that is set again from the P0 figures. When the number follows from the parameters, a larger workflow is refused
+  creates do not count. Its own limits are 5 running workflows per account and **2,000 jobs per mapped step**, both
+  settings ([24 §2](24%20-%20Settings.md#2-for-the-superuser)); the second default is set again from the P0 figures. When the number follows from the parameters, a larger workflow is refused
   at submission. When it is known only after an earlier step (the tiles of a county part), the server checks it as it expands
   the step: it creates none of the jobs, and the workflow fails with `FanOutLimitExceeded`. Both messages give the number, the
   limit and what helps: a larger `batchSize` or fewer elements.
@@ -273,7 +273,7 @@ separate library or serializer version: the package hash covers the step's closu
   - The details list every failed element with its reason in plain words (for a tile also its buildings).
 - **Run the missing ones again** starts a new run of the same workflow. A source with `skipExisting` leaves out what is stored, and memoisation (§5.4) reuses what is
   not stored but finished.
-- **Deadline:** every workflow has a wall-clock limit (default 7 days, a server constant). At the deadline the server
+- **Deadline:** every workflow has a wall-clock limit (default 7 days, a setting). At the deadline the server
   cancels its queued and running jobs and the workflow fails with `DeadlineExceeded`, so no workflow holds jobs, leases or
   quota forever.
 - **Cancel** of a workflow cancels its queued and running jobs and creates no new ones.
@@ -333,7 +333,7 @@ its manifest, and the same checks use them (§4.4, the binding check of rule 3 i
   permission checks, and its parameters are bounded (for example at most 50 county parts per workflow, as in
   [11 §2](11%20-%20Pilot%20-%20Solar%20Radiation.md#2-package-design)).
 - Server steps run on a bounded background queue in the extension: **one running step on the whole server** (D88), the accounts taking
-  turns, at most 20 waiting per account (more is refused with 429), their own timeouts. A step uses at most 25 % of the server's logical
+  turns, at most 20 waiting per account (more is refused with 429), their own timeouts. A step uses at most 25 % (a setting) of the server's logical
   processors, on threads of below-normal priority, because the production database runs on the same machine. A long step therefore makes
   the other account wait; P0 measures for how long. They stay in the extension: the database server does not become a node (Q11, D41).
 

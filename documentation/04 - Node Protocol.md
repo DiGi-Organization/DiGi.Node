@@ -91,7 +91,7 @@ sequenceDiagram
    enforces rotation:** a session of a key older than 30 days is accepted only on the rotate routes. A key unused for
    90 days is revoked automatically. Losing the key (the TPM cleared, a motherboard swap, a Windows reinstall) means
    pairing again with "Replace an existing machine" (§2.2). (Q4 and D37 in [13](13%20-%20Decisions%20and%20Open%20Questions.md).)
-7. Maximum **10 nodes per user** (configurable). Pairing beyond that answers 409.
+7. Maximum **10 nodes per user** (the setting `nodes.maxPerAccount`, [24 §2](24%20-%20Settings.md#2-for-the-superuser)). Pairing beyond that answers 409.
 
 ### 2.2 Re-pairing and reinstall
 A reinstall produces a new node, and the old row turns "unavailable" until the user deletes it. The approval page offers
@@ -204,7 +204,7 @@ Response:
   why: `BudgetFull = 1` (its reservations or `maxConcurrentJobs` leave no room for any job), `OtherWindowsUser = 2`
   when another Windows profile on the same PC runs jobs or is due its turn (D55; `jobAvailable` is answered as usual, [15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)),
   `LowMemory = 3` (available memory below `MinFreeMemoryGiB`), `UserActive = 4` (`OnlyWhenIdle` is on and the user
-  used the PC in the last 5 minutes, D46), `OnBattery = 5` (on battery, and `RunOnBattery` is off, [08 §5.1](08%20-%20Tray%20Application.md#51-on-battery-d94)). A node running jobs with room left stays `Idle` and keeps claiming.
+  used the PC within `IdleMinutes`, 5 by default, D46), `OnBattery = 5` (on battery, and `RunOnBattery` is off, [08 §5.1](08%20-%20Tray%20Application.md#51-on-battery-d94)). A node running jobs with room left stays `Idle` and keeps claiming.
 - `jobs` lists every job the node holds; `budget` is its machine budget from the tray settings and `availableMemoryMiB`
   the measured free physical memory ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). The server stores both and subtracts its own record of the
   reservations, never the node's, when it claims.
@@ -542,6 +542,7 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `GET node/user/jobs/{id}` | **`node.read`**. One job, with its last log lines and result |
 | `POST node/user/jobs/{id}/cancel` | **`node.run`** (phase 3). Cancel |
 | `POST node/user/jobs/{id}/approve`, `POST node/user/jobs/{id}/deny` | Answer a model's request that waits in `AwaitingApproval` ([19 §5](19%20-%20AI%20Permissions.md#5-asking)). Session only |
+| `GET node/user/settings`, `POST node/user/settings` | The caller's limits, current use and own values ([24 §6](24%20-%20Settings.md#6-storage-and-code)). Session only, closed to models; the `POST` needs a fresh session |
 | `GET node/user/ai/permissions`, `POST node/user/ai/permissions`, `POST node/user/ai/pause` | The user's AI permissions ([19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code)). Session only; loosening needs a fresh session |
 | `GET node/releases/current` | Anonymous: version, date, size and SHA-256 of the current `Setup.exe`, from the signed release index, for the download page ([10 §7](10%20-%20Web%20UI.md#7-download-page)) |
 | `node/user/workflows…`, `node/user/artifacts…` | Workflows and artifacts: [18 §5.6](18%20-%20Workflows%20and%20Artifacts.md#56-routes), with the routes a step's job token uses for its inputs and outputs. Which of them a token may call: §6.1 |
@@ -574,6 +575,7 @@ Used by the page "DiGi Node" in the GIS tray. They need the admin `key` header u
 | `GET node/admin/nodes` | Every machine: name, owners, status, version, last seen, dispute mark with its evidence |
 | `GET node/admin/jobs?state=&nodeId=&take=` | Jobs and workflows: account, script, machine, state, times, error type. **No input, result, log or error message**, because a message can quote data |
 | `GET node/admin/alarms` | The open alarms and those of the last 90 days ([17 §3.6](17%20-%20User%20Information%20and%20Notifications.md#36-operator-alarms-d92)) |
+| `GET node/admin/settings?userId=`, `POST node/admin/settings` `{ key, userId?, value, reason }` | Reads and sets the values for everybody or for one account ([24 §6](24%20-%20Settings.md#6-storage-and-code), D122) |
 | `POST node/admin/nodes/{id}/dispute/clear` `{ reason }` | Clears a dispute mark, the third one included; the owners are told |
 | `POST node/admin/packages/{id}/disable` `{ reason }` | Withdraws a package ([05 §2](05%20-%20Database.md#nodepackage)) |
 | `POST node/admin/packages/{id}/stop` `{ reason }` | Stop now, one package (§5.1) |
@@ -592,7 +594,9 @@ Every action is logged with its reason. Facts: a denial per route and per cause;
   never claims a job whose package needs a newer runtime API than it has: the claim filters on it.
 
 ## 8. Limits (enforced in code, not by prompt)
-The complete list for the routes of DiGi.Node. Another document that names one of these limits points here.
+The complete list for the routes of DiGi.Node. Another document that names one of these limits points here. **Some of them are settings:**
+the Superuser can change them for everybody or for one account within a range, and the number here is the default ([24 §2](24%20-%20Settings.md#2-for-the-superuser)).
+Which ones stay fixed, and why, is in [24 §5](24%20-%20Settings.md#5-what-is-not-a-setting-and-why).
 
 | Limit | Default |
 |---|---|
@@ -624,5 +628,5 @@ The complete list for the routes of DiGi.Node. Another document that names one o
 | Checkpoint JSON | 256 KiB, at most 1 accepted per 30 s |
 | Assistant with an own model | 10 models per account, 60 messages per hour and 200 per day, 10 tests per hour, 16 tool calls per step, 2 MiB per answer (the web server; [23 §7](23%20-%20Own%20AI%20Models.md#7-cost-and-limits)) |
 | Model on an own computer (track M) | One request at a time per machine, 4 MiB, 10 minutes; `chunks` posts of at most 256 KiB, 5 per second ([23 §5.1](23%20-%20Own%20AI%20Models.md#51-the-chunk-protocol-d119)) |
-| Lease / renewal / resume window / resume limit | 120 s / 20 s / 600 s / 86,400 s (server constants, sent in the heartbeat and claim) |
+| Lease / renewal / resume window / resume limit | 120 s / 20 s / 600 s / 86,400 s (sent in the heartbeat and claim). The first two are server constants, the last two settings ([24 §2](24%20-%20Settings.md#2-for-the-superuser)) |
 | `maxAttempts` | 1 when not idempotent; at most 5 (system) or 3 (user) |
