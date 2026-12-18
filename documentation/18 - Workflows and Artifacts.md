@@ -502,6 +502,105 @@ Conclusions: GPU compute needs no exception from the sandbox, but must never run
 CPU work. Office documents are data a step reads and writes (with a library package such as the Open XML SDK in
 production); the Office application itself cannot be driven from the sandbox, and should not be ([07 §4.4](07%20-%20Security.md#44-outside-the-sandbox-a-recorded-future-option-not-implemented)).
 
+### 12.1 Sandbox spike (2026-12-18, D86)
+**Outcome: every check passes under LPAC**, except that following an existing symlink could not be tested. Phase 1 goes on as designed ([12](12%20-%20Roadmap.md#start-order-and-stop-limits-d86)).
+The outcome holds only with the job's UI limits and process limit in place: the container alone does not protect the clipboard.
+
+One machine: Windows 11 Pro build 26300, Ryzen 9 9950X (32 threads), 64 GB, no administrator rights. The harness was again
+throwaway and is not committed. It ran outside any other job and launched a self-contained .NET 10.0.16 worker the way the
+tray will: one profile per job, the package-cache capability as the only capability, created suspended, assigned to the
+budget job and then to its own (4 GB, kill-on-close, UI limits, process limit 1 or 8), only three pipes inherited.
+**Every probe also ran without a sandbox**, so a wrong path cannot look like a denial.
+
+**Worker and package cache**
+
+| Probe | No sandbox | AppContainer | LPAC |
+|---|---|---|---|
+| Self-contained worker from the app folder (77 MB, 193 files), `{1, 2}` → `{ "ok": true, "sum": 3 }` | works | **works** | **works** |
+| Read a file granted only to `ALL APPLICATION PACKAGES` (shows that LPAC is on) | allowed | allowed | denied, 5 |
+| Write and read in the job folder; write to `TEMP` | allowed | allowed | allowed |
+| Cache with the capability: read a file, load an assembly | allowed | **allowed** | **allowed** |
+| Cache with the capability: start an executable as a child | allowed | **allowed** | denied, 5 (no child starts, below) |
+| Cache with the capability: new file, overwrite a file | allowed | **denied**, 5 | **denied**, 5 |
+| Cache without the capability: read, load, start | allowed | denied, 5 | denied, 5 |
+| The job's own user package (granted to its container SID) | allowed | allowed | allowed |
+| Another account's user package | allowed | **denied**, 5 | **denied**, 5 |
+| EnergyPlus 26.2 from the cache folder | runs | runs | fails, `0xC0000022`, as before |
+
+**Canary probes** ([07 §4.3](07%20-%20Security.md#43-the-canary-every-tray-start-and-after-every-update); numbers are error codes)
+
+| Probe | No sandbox | AppContainer | LPAC |
+|---|---|---|---|
+| Read a file on the Desktop | allowed | **denied**, 5 | **denied**, 5 |
+| Credential Manager entry | allowed | **denied**, 5 | **denied**, 1702 |
+| CNG key: open by name / read its file | allowed | **denied**, `0x80090016` / 5 | **denied**, `0x8007000E` / 5 |
+| Stand-in for `identity.json` | allowed | **denied**, 5 | **denied**, 5 |
+| TCP to `api.digiproject.uk:443`, by name / by address | allowed | **denied**, 11001 / 10013 | **denied**, 10107 (Winsock does not start, so this alone does not test the network block) |
+| The same with the capability `registryRead`, so that Winsock starts (diagnostic) | allowed | denied, 11001 / 10013 | **denied**, 10013: the network block itself |
+| DNS | allowed | **denied**, 11001 | **denied**, 10107 |
+| `cmd.exe`, process limit 1 | denied, 1816 | **denied**, 1816 | **denied**, 1816 |
+| `cmd.exe`, process limit 8 | allowed | allowed | denied, 5 |
+| Child (limit 8): Desktop file, write outside the job folder, TCP, DNS, the tray's event by path | allowed | **denied** | no child starts, 5 |
+| Write to the jobs folder / the app folder | allowed | **denied**, 5 | **denied**, 5 |
+| Clipboard with the UI limits | denied, 5 | **denied**, 5 | **denied**, 5 |
+| Clipboard without the UI limits | allowed | **allowed** | **allowed** |
+| Create a junction / a hard link to a place the job cannot reach | allowed | **denied**, 5 | **denied**, 5 |
+| Create a junction to the job's own folder / a hard link to its own file | allowed | allowed | denied, 5 / allowed |
+| Read and write through a junction the tray prepared | allowed | **denied**, 5 | **denied**, 5 |
+| Create a symlink | denied, 1314 | denied, 1314 | denied, 5 |
+| Event, mutex, section (`Local\`) and mutex (`Global\`), by name and by full object path | allowed | **denied**, 5 / `0xC0000022` | **denied**, 5 / `0xC0000022` |
+| Read what the previous job left in its job folder and its profile, before cleanup | allowed | **denied**, 5 | **denied**, 5 |
+| The same after cleanup | gone | gone | gone |
+
+`cmd.exe` is judged at process limit 1, the default of [06 §3](06%20-%20Script%20Execution%20and%20Packages.md#3-the-worker-process). A package that
+declares more processes may start system programs in a plain AppContainer; what counts there is that the child fails the
+same probes.
+
+**Nested setups A–F with the container** (two jobs, each in its own container and its own job inside the budget job;
+median of three runs, in brackets the lowest and highest)
+
+| # | No sandbox | AppContainer | LPAC | Compared with 2026-12-17 |
+|---|---|---|---|---|
+| A | 97.4 % (97.1–98.1) | 97.9 % (97.4–98.1) | 97.9 % (97.7–98.2) | unchanged |
+| B | 51.9 % (51.1–52.1) | 51.6 % (51.6–52.0) | 50.8 % (50.6–51.3) | unchanged, each job 7.6–8.8 threads |
+| C | 51.4 % (51.0–52.2) | 50.8 % (50.6–51.8) | 51.0 % (49.9–51.2) | unchanged, each job 7.7–8.6 threads |
+| D | both jobs failed, 3 of 3 | both failed 1 of 3, one failed 2 of 3 | both failed, 3 of 3 | **worse:** then only one job failed |
+| E | only the greedy job failed, 3 of 3 | the same | the same | unchanged |
+| F, affinity | 7.8–7.9 threads, `ProcessorCount` 8 | 7.7–7.9, 8 | 7.8–7.9, 8 | unchanged |
+| F, only `DOTNET_PROCESSOR_COUNT=8` | 15.4–15.7 threads, 8 | 15.0–15.7, 8 | 15.3–15.5, 8 | new |
+| F, both | 7.9 threads, 8 | 7.8–7.9, 8 | 7.9, 8 | new |
+
+The conclusions of Q23 hold with the container in place: the CPU cap on the budget job is exact, the budget's memory limit
+is only a backstop, and core affinity is what confines a job. `DOTNET_PROCESSOR_COUNT` (read as a decimal number) only tells
+.NET how many processors to assume; a job that starts more threads uses more.
+
+**What the launcher and the canary have to do** (for issue 1.8)
+1. **UI limits are the only protection of the clipboard**, in LPAC too. Microsoft's documentation says that a job with UI
+   limits cannot be nested; build 26300 accepts it and the limit works. The canary must prove it on every machine.
+2. **Never let the budget's memory limit be reached.** In 7 of 9 runs of D both jobs failed, often with a stack overflow
+   (`0xC00000FD`) instead of `OutOfMemoryException`. The reservations must add up to less than the budget.
+3. **.NET uses only 75 % of the job's memory limit for its heap** (1,000 → 750 MiB, 2,500 → 1,875, 4,096 → 3,072). In E the
+   managed job failed at 740 MiB of a 1,000 MiB limit, with a peak of 758, so the peak does not show that a limit was hit.
+   Native memory was not tested. "Hit its memory limit" cannot be read from the peak alone
+   ([25 §2](25%20-%20Runs%20and%20Results.md#2-run-again-with-more-memory-d126)).
+4. **LPAC jobs cannot start any process** (four ways of starting one, all error 5). A package that needs children declares
+   `AppContainer`; `Lpac` with `processes` above 1 can be rejected.
+5. **A minimal environment block must contain `LOCALAPPDATA`**, otherwise `CreateProcess` fails with error 203 for every
+   container. Windows then replaces `LOCALAPPDATA`, `TEMP` and `TMP` with `<LOCALAPPDATA>\Packages\<profile>\AC` and its
+   `Temp`. To keep `TEMP` inside the job folder, pass the job folder as `LOCALAPPDATA` and create that `Temp` folder first.
+6. **Turn off Windows error dialogs** (`SetErrorMode`, inherited by the job). Otherwise a program that cannot start shows a
+   dialog to the user and hangs until somebody closes it, as EnergyPlus did under LPAC.
+7. **Named objects need the full object path** in the canary as well as the name, and every denied probe needs a counterpart
+   that succeeds outside the sandbox.
+8. **Delete job folders link by link.** A job in a plain AppContainer can leave a junction in its folder, and then .NET's
+   `Directory.Delete(path, true)` fails with error 5 without administrator rights, so the folder stays (T26). Remove links as
+   links first, without following them; done that way, the folder went and the junction's target survived.
+
+**Not measured:** following a symlink that already exists, the one open probe of 07 §4.3. Creating a symlink needs a privilege
+the test account lacks, so its denial in the plain AppContainer says nothing about the sandbox; the same access through a
+prepared junction is denied. Also not measured: other Windows 11 builds, and the items listed as
+not measured above.
+
 ## 13. Phasing
 | Phase | Scope |
 |---|---|
