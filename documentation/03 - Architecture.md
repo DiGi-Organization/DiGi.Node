@@ -96,7 +96,7 @@ sequenceDiagram
     W->>T: progress(processed, total)
     T->>N: POST node/jobs/{id}/progress (throttled)
     N-->>T: {cancel: false}
-    U->>R: GET user/nodes/jobs (poll 3-5 s)
+    U->>R: GET user/nodes/jobs (poll 3 s while running)
     W->>T: result
     T->>T: write the result to the outbox (atomic)
     T->>N: POST node/jobs/{id}/complete {claimId, result}
@@ -117,7 +117,7 @@ sequenceDiagram
 | Isolation | Process per job + AppContainer (LPAC where the package declares it, D42) + Job Object | Kill-to-cancel, no version conflicts, an OS-enforced sandbox |
 | Data access from a job | None for a step: the tray passes it artifacts. A later `kind: task` package goes through the tray broker, with a short-lived job token and a route allowlist (built when first needed, D5) | The worker has no network and never sees the node key or its session token |
 | Installer and updates | Velopack | Per-user, no admin, delta updates, a "restart to update" API |
-| Web live updates | Polling (3 s while a job runs), only on the Nodes tab | No push infrastructure exists. SSE is the later upgrade |
+| Web live updates | Polling (3 s while a job runs, 10 s while it waits), only on the Nodes tab; the bell every 60 s (D62) | No push infrastructure exists. SSE is the later upgrade |
 | Web placement | Settings tabs Account · Integrations · Nodes, each its own route | Owner decision (Q1); deep links from the tray land on the right tab |
 
 ## 5. What stays on the server

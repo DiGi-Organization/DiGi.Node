@@ -130,7 +130,8 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
 - **No existence oracle:** an upload of bytes the server already holds is still received and hashed in full before the
   reference is created, so an upload never reveals that another account stored the same data.
 - A job token may download only the job's input artifacts and upload only its declared outputs, and only while its claim
-  is alive ([04 §4.2](04%20-%20Node%20Protocol.md#42-the-job-token)).
+  is alive ([04 §4.2](04%20-%20Node%20Protocol.md#42-the-job-token)). Outputs of a step that finished offline are uploaded later with a delivery
+  token ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)).
 - Shared nodes: a member's artifacts reach the owner's disk while the job runs; the job folder is deleted afterwards and
   the cache keeps only hashes the owner's own jobs may use again. T24 in [07](07%20-%20Security.md) already accepts
   that the owner of the machine can read a running member's data.
@@ -444,7 +445,8 @@ production); the Office application itself cannot be driven from the sandbox, an
 - **Scheduling:** a reduce becomes ready only when every mapped job is terminal and receives the expected and actual
   counts; an empty map fails unless `allowEmpty`; a workflow past its deadline cancels its jobs; a cancelled workflow
   creates no new jobs; an interrupted mapped job resumes or reruns by [16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again).
-- **Job token:** downloads only the job's inputs, uploads only its outputs, and is refused after the claim ends.
+- **Job token:** downloads only the job's inputs, uploads only its outputs, and is refused after the claim ends. A delivery token uploads only the
+  declared outputs of its claim and downloads nothing.
 - **Tools (phase 3 gate):** the EnergyPlus step runs in its declared mode (`AppContainer`, D42) on a clean Windows 11 and Windows 10 machine and
   matches a normal run byte for byte; the tools folder is not writable from a job; an IDF with a `PythonPlugin:*` object
   is refused before `energyplus.exe` starts.

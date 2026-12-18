@@ -188,7 +188,9 @@ id>')` stay as they are.
 - The section is hidden while the user has no machine, with a one-line pointer to Machines above.
 
 ### 2.3 Jobs
-- Polls `GET user/nodes/jobs` every **3 s while any job is active**, and every 30 s otherwise. Progress is
+- Polls `GET user/nodes/jobs` every **3 s while a job is starting, running or stopping** (`Claimed`, `Running`,
+  `CancelRequested`, or `Queued` for less than a minute), every **10 s while jobs only wait** (`Queued` longer, `Interrupted`,
+  `AwaitingApproval`), and every 30 s otherwise. Progress is
   `current/total` with a bar, plus the last progress message. **Cancel** → `POST user/nodes/jobs/cancel`.
 - The machine list polls `GET user/nodes` every **10 s**. Both stop while the tab is hidden
   (`document.visibilityState`).

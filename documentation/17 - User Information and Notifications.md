@@ -92,7 +92,8 @@ and cannot be muted.
 | A job was **cancelled**: by you, by the machine's owner, because access was revoked, or because the machine was removed | C | Notice; Warning if not by you | Run again |
 | A job was **handed back** to the queue by the machine's owner (D54, [15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) | C | Notice | Open job · Cancel |
 | A job **expired** (its machine did not come back in time, or came back without the running job) | C | Warning | Run again (from its last checkpoint) |
-| A result arrived after the job had ended and was not used | C | Notice | Log |
+| An expired job **finished late**: its result arrived within 7 days and was kept (D20) | C | Notice | Result · Log |
+| A result arrived after the job was cancelled or had finished elsewhere, and was not used | C | Notice | Log |
 | Results kept private: the account is not a shared-data writer, so the sink stored them as a workflow output instead of the shared table (D38) | C | Info | Download result |
 | A job's results and log will be deleted in 7 days (90-day retention, [05 §5](05%20-%20Database.md#5-retention)) | C | Info | Download result |
 
@@ -199,7 +200,8 @@ The status and lease sweeps were lazy: they ran on claims and on page reads ([05
 That is enough to *show* the right state, but not to *tell* a user who is not looking that their machine died. So
 `DiGi.Node.WebAPI` runs a small hosted timer (`NodeSweepService`, every 60 s, one statement batch) that:
 1. runs the lease and resume-window sweeps of [05 §4](05%20-%20Database.md#4-claim-sql-shape) for all users, writing
-   the Interrupted, Queued and Expired events;
+   the Interrupted, Queued and Expired events. This and point 2 are skipped for 180 s after a server start, so an
+   outage of the server never warns every user about their machine ([16 §7.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#71-after-a-server-restart));
 2. detects machines that went offline holding a job, or crossed the 24-hour, 83-day and 90-day marks, and writes their
    events;
 3. writes the "job cannot start" events for jobs queued more than 2 minutes with no available machine that fits, at
@@ -230,7 +232,7 @@ minute are one event with a count; one job's events coalesce in the bell ("Solar
 - A member's event never contains the owner's private fields, and the owner's never contains a member's input or
   result.
 - Security events ignore every mute preference.
-- The timer writes "interrupted" within 2 minutes of a machine going silent, with no page open.
+- The timer writes "interrupted" within 2 minutes of a machine going silent, with no page open, and writes none when only the server was down.
 - Browser check ([`Coding - Browser Testing.md`](../../DiGi.Maintenance/documentation/AI%20Guidelines/Coding%20-%20Browser%20Testing.md)):
   the bell, feed, banners and preferences on desktop and phone, including a hostile machine name rendered as text.
 

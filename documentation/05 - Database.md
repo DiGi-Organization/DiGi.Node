@@ -162,10 +162,12 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 | `checkpoint` | `jsonb NULL` | ≤ 256 KiB ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
 | `checkpoint_seq`, `checkpoint_at` | `int NOT NULL DEFAULT 0`, `timestamptz NULL` | |
 | `job_token_hash` | `text NULL` | Cleared when the job ends or is interrupted |
+| `delivery_token_hash`, `delivery_token_expires_at` | `text NULL`, `timestamptz NULL` | For uploading the outputs of a job that finished offline ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)). Cleared when the job succeeds or is cancelled |
 | `result` | `jsonb NULL` | ≤ 1 MiB |
 | `activity_summary` | `jsonb NULL` | What the job read and wrote through the broker, per route group: requests, bytes, write counts, refusals ([17 §4.2](17%20-%20User%20Information%20and%20Notifications.md#42-what-this-job-did-job-details)) |
 | `error_type`, `error_message` | `text NULL` | |
 | `created_at`, `started_at`, `finished_at` | `timestamptz` | |
+| `finished_late` | `boolean NOT NULL DEFAULT false` | The result arrived after the job had expired ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
 
 Indexes: `(email, created_at DESC)` for the user's list; `(claimed_at ASC NULLS FIRST, created_at ASC) WHERE status = 1`
 for the claim; `(interrupted_at) WHERE status = 5` for the window sweep; `idx_job_attempts` (queue guideline §2).
@@ -224,6 +226,7 @@ stateDiagram-v2
     Queued --> Running: the interrupted node takes it back, up to 24 h
     Interrupted --> Expired: not idempotent or attempts >= max, after 24 h or when the worker is known to be gone
     Interrupted --> Succeeded: late complete from the outbox
+    Expired --> Succeeded: late complete within 7 days
     Interrupted --> Canceled: user cancels
     Succeeded --> [*]
     Failed --> [*]
@@ -340,7 +343,9 @@ RETURNING c.*;
 **Sweep**, run in three places: before every claim; before every user read of jobs, for the caller's `email` only, so
 a job never shows "Running" after its node died ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles));
 and every 60 s from `NodeSweepService`, for everyone, so that the events telling users about interruptions are written
-while nobody is looking ([17 §7.2](17%20-%20User%20Information%20and%20Notifications.md#72-timely-events-need-a-timer)):
+while nobody is looking ([17 §7.2](17%20-%20User%20Information%20and%20Notifications.md#72-timely-events-need-a-timer)).
+Statements 1 and 2 are **skipped for the first 180 s after the service starts**, so a server outage never interrupts
+every running job ([16 §7.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#71-after-a-server-restart)):
 
 ```sql
 -- 1. Lease expired: Claimed/Running become Interrupted, CancelRequested becomes Canceled, or Queued when handed back (16).

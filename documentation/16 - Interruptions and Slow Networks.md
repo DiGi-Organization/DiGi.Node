@@ -56,6 +56,7 @@ stateDiagram-v2
     Queued --> Running: the same node takes it back (up to 24 h)
     Interrupted --> Expired: not re-runnable or no attempts left, after 24 h or when its worker is known to be gone
     Interrupted --> Succeeded: the node delivers its result from the outbox
+    Expired --> Succeeded: a late result within 7 days
     Interrupted --> Canceled: user cancels
     Claimed --> Queued: handed back (no window)
     Running --> Queued: handed back (no window)
@@ -172,16 +173,33 @@ folder and the last renewal. It is written at claim and at every resume, and del
 was accepted.
 
 `DiGi.Node.Data\outbox\<jobId>.json` holds a final transition the server has not confirmed yet: `complete` (with the result),
-`fail` or `canceled`, plus the `claimId`. The worker's result is written to the outbox **before** the first `complete`
+`fail` or `canceled`, plus the `claimId` and, for a step, the hashes of its output files, which are moved to
+`DiGi.Node.Data\outbox\<jobId>\` first and deleted once the `complete` is confirmed. The worker's result is written to the outbox **before** the first `complete`
 post. The tray retries it with backoff (§8.2) until it gets 200, or a definitive 404/409, which it logs at Warning and
 keeps in `DiGi.Node.Data\outbox\rejected\` for 7 days for diagnostics.
 
 The server accepts a `complete` from any claim of the job while the job is **not terminal**: `Interrupted`, `Queued`,
 or held by another node. In the last case the other node's next renewal answers `cancel: true` with reason
 `CompletedElsewhere`. A repeated `complete` for a job that is already `Succeeded` through the same claim answers 200
-(E10). After a terminal state the late result is refused with 409. That case is rare by construction: the tray stops a
-worker it cannot report for before the server's 24-hour limit can end (§7), so a result normally arrives while the job
-is still `Interrupted`, `Queued` or held by another node.
+(E10).
+
+**Output files after the lease has ended (D20).** The job token uploads a step's outputs only while the lease is alive, so a job that
+finished offline could report its result and not deliver its files. The tray then asks for a **delivery token**:
+`POST node/jobs/{id}/deliver { claimId }`, with its session token. It is valid for 15 minutes, can be asked for again, and only
+uploads the declared outputs of that claim: it reads nothing, writes no shared data and cannot claim. The server issues it while a `complete` of
+that claim would be accepted and the job's account still has access to the node. Every output is uploaded before the
+`complete` is posted, so a job never becomes `Succeeded` with a file missing.
+
+**A late result of an expired job is accepted for 7 days (D20).** A job may finish on Friday without a network and the PC stay off until
+Monday, when a job that is not re-runnable has long been `Expired`. A `complete` for an `Expired` job within
+`lateResultDays` = 7 of its end therefore moves it to `Succeeded` with `finished_late = true`; the creator is told, and the web shows
+"Finished late". A workflow that has already ended is not reopened: the result is kept as that job's output, and
+a new run of a `deterministic` step reuses it (memoisation). A job run again in the meantime is a job of its own and is
+not affected.
+
+`Canceled`, `Failed` and `Succeeded` through another claim still refuse a late result with 409, and so does an `Expired` job after 7 days. The tray
+stops a worker it cannot report for before the server's 24-hour limit can end (§7), so only finished results arrive late, never
+new work.
 
 ### 6.2 Start after an unclean stop (E1, E2, E4)
 On every start, before the first claim and after the canary:
@@ -252,6 +270,19 @@ A job token is valid only while its claim's lease is alive ([04 §4.2](04%20-%20
 worker that has lost its lease therefore cannot write: if the job was meanwhile given to another node, the old
 worker's writes fail with 401 and the tray stops it. Two nodes never write for the same job at the same time, except
 for requests already in flight when the lease ended, which idempotent writes make harmless.
+
+### 7.1 After a server restart
+While the server is down no node can renew, so after an outage longer than the lease every running job would look
+abandoned. The first sweep would mark them all `Interrupted` and tell every creator that a machine went offline, although only
+the server was away. Therefore **silence counts only from the moment the server listens** (D9, D26):
+- For **`startupGraceSeconds` = 180 s** after the service starts, or after the kill switch is turned on again (D36), sweeps 1 and 2 of
+  [05 §4](05%20-%20Database.md#4-claim-sql-shape) and the "went offline" events are skipped, in all three places the sweep runs.
+  180 s covers the longest retry delay of a tray (60 s, §8.2) and one whole lease.
+- During the grace a job keeps its stored status, also when the status is derived on read. A renewal, a progress post, a `complete` or a
+  `resume { workerAlive: true }` with the current `claimId` is accepted as if the lease were alive, and renews it.
+- A machine not heard from since the start shows **Checking connection** ([04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status)),
+  not Unavailable. A machine that really died during the outage is noticed up to 3 minutes later.
+- The grace is measured on the process's `Stopwatch`. Claims, new jobs and explicit `abandon` posts work normally.
 
 ## 8. Slow networks (E8)
 ### 8.1 Two channels
@@ -357,8 +388,8 @@ anything that starts a process or waits as `[MediumFact]`.
 | Project | Fact |
 |---|---|
 | `DiGi.Node.xUnit` | `Query.NodeJobStatus` derives `Interrupted` from a `Running` job whose lease has ended, and `Queued` after the window or `Expired` after the limit, by `idempotent` and `attempts`. Stored enum values are pinned (`(int)NodeJobStatus.Interrupted == 5`) |
-| `DiGi.Node.PostgreSQL.xUnit` | Sweep → `Interrupted`; live resume keeps `attempts`; restart resume adds one and returns the checkpoint; a repeated restart resume returns the same claim and adds none; another node's resume → 409; window end → `Queued`, or still `Interrupted` when not re-runnable; the node takes its job back from `Queued`, and gets 409 once another node claimed it; a claim and a resume at the same moment: exactly one wins; not re-runnable → `Expired` after 24 h, or at once with `workerAlive: false`; a late `complete` while `Interrupted` → `Succeeded`; a `complete` from the old claim while a new claim runs → `Succeeded` and `CompletedElsewhere` for the new claim; repeated `complete` → 200; older `checkpointSeq` ignored |
-| `DiGi.Node.WebAPI.xUnit` | Status codes of `resume`, `abandon`, `rotate/confirm` and the repeated pairing token, through `ControllerActivation` |
+| `DiGi.Node.PostgreSQL.xUnit` | Sweep → `Interrupted`; live resume keeps `attempts`; restart resume adds one and returns the checkpoint; a repeated restart resume returns the same claim and adds none; another node's resume → 409; window end → `Queued`, or still `Interrupted` when not re-runnable; the node takes its job back from `Queued`, and gets 409 once another node claimed it; a claim and a resume at the same moment: exactly one wins; not re-runnable → `Expired` after 24 h, or at once with `workerAlive: false`; a late `complete` while `Interrupted` → `Succeeded`; a `complete` from the old claim while a new claim runs → `Succeeded` and `CompletedElsewhere` for the new claim; repeated `complete` → 200; a `complete` for an `Expired` job → `Succeeded` with `finished_late` within 7 days, 409 after them and for a `Canceled` job; after a simulated 10-minute server outage no job is `Interrupted` and no event is written, and a node that stays silent is found after the 180 s; older `checkpointSeq` ignored |
+| `DiGi.Node.WebAPI.xUnit` | Status codes of `resume`, `abandon`, `deliver` (refused for a `Canceled` job, a revoked grant and another node; the token uploads only declared outputs), `rotate/confirm` and the repeated pairing token, through `ControllerActivation` |
 | `DiGi.Node.UI.xUnit` | A `FaultInjectingHttpMessageHandler` (latency, bandwidth cap, dropped requests, 503, **response lost after the server committed**) drives the tray against a fake server: five lost renewals keep the lease; the broker, once built (D5), holds requests during an outage; no transition is applied twice. Atomic writes: a child process killed during `journal.json`/outbox writes leaves the old file or the new one, never a broken one |
 
 Gate checks before stage 1 ends, recorded in the P3 acceptance ([11 §6](11%20-%20Pilot%20-%20Solar%20Radiation.md#6-acceptance-criteria-pilot-done)):

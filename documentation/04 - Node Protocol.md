@@ -184,6 +184,7 @@ Response:
 | Removed | — (hidden) | `revoked_at IS NOT NULL` |
 | Pending | grey ring | Paired, never seen |
 | Update required | amber | `app_version < minimumVersion` (the node gets no jobs) |
+| Checking connection | grey | The server started less than 180 s ago and has not heard from the node since ([16 §7.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#71-after-a-server-restart)) |
 | Unavailable · job waiting | **red** | Unavailable (next row) and it holds an `Interrupted` job; shows the time left in the resume window, or until the 24-hour limit for a job no other machine may run |
 | Unavailable | **red** | No heartbeat held open now, and `now - last_seen_at > maxWaitSeconds + 3 × nextHeartbeatSeconds` (55 s with the defaults; 45 s with long-poll off) |
 | Paused | grey | `state = Paused` |
@@ -303,9 +304,10 @@ or a colleague's shared PC while a faster own machine is idle.
 | `POST node/jobs/claim` | Claim the next job for this node | Returns 204 when there is none or none fits the node's free budget. Several jobs per node, as the budget allows ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)); the tray claims again while it has room |
 | `POST node/jobs/{id}/start` | Worker started (after the package was verified) | `claimed → running` |
 | `POST node/jobs/{id}/progress` | `{ claimId, seq, current, total, message, logLines[], checkpointJson?, checkpointSeq? }` | At most 1 per 2 s, and `logLines` ≤ 20 lines × 500 characters. **Response `{ cancel: bool, reason, leaseSeconds, jobToken? }`.** Renews the lease. The tray also sends one every 20 s with no new data, as the renewal. An older `seq` or `checkpointSeq` is ignored ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
-| `POST node/jobs/{id}/complete` | `{ claimId, resultJson, activity }` | ≤ 1 MiB (413 above). Larger outputs go to the job's own data routes (the pilot writes through the GIS API). Accepted from **any** claim of the job while it is not terminal; a repeat answers 200 ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
+| `POST node/jobs/{id}/complete` | `{ claimId, resultJson, activity }` | ≤ 1 MiB (413 above). Larger outputs go to the job's own data routes (the pilot writes through the GIS API). Accepted from **any** claim of the job while it is not terminal, and for 7 days after it `Expired` ("finished late"); a repeat answers 200 ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
 | `POST node/jobs/{id}/fail` | `{ claimId, errorType, message, details, activity }` | Message ≤ 4 KB. No stack traces from user packages, to avoid echoing secrets from a script |
 | `POST node/jobs/{id}/canceled` | `{ claimId, activity }`: acknowledge a cancellation. `activity` (also on `complete` and `fail`) is the broker's summary of what the job read and wrote, per route group, with counts, bytes and refusals ([17 §4.2](17%20-%20User%20Information%20and%20Notifications.md#42-what-this-job-did-job-details)) | `CancelRequested → Canceled`, or `→ Queued` when the reason is `HandedBack` (D54) |
+| `POST node/jobs/{id}/deliver` | `{ claimId }` | Answers `{ deliveryToken, expiresIn: 900 }`, which uploads the declared outputs of a step that finished after its lease had ended ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
 | `POST node/jobs/{id}/abandon` | `{ claimId, reason, workerAlive }` | The node hands the job back (shutdown, sleep, exit, update): `→ Interrupted` at once, so nobody waits for the lease ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)). With reason `HandedBack`: `→ Queued`, or 409 when the package is not idempotent ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) |
 | `POST node/jobs/{id}/resume` | `{ claimId, workerAlive }` | Only the node that held the job, while no other node has claimed it, up to `resumeLimitSeconds` (24 h) after the interruption (D59). Answers a new lease and job token; with `workerAlive: false` also a new `claimId` and the checkpoint, and counts an attempt. 409 when the job went elsewhere, was cancelled, or the limit passed ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
 | `GET node/events?after=` | Events about this machine, as the tray may show them | No other machine's events, no job input or result ([17 §7.3](17%20-%20User%20Information%20and%20Notifications.md#73-delivery)) |
@@ -331,7 +333,8 @@ or a colleague's shared PC while a faster own machine is idle.
 - `digi_job_` + 32 random bytes, hash stored on the job row. It is valid **only** while the job is `Claimed` or
   `Running`, its lease is alive, and the job owner still has active access to the claiming node
   ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)). Lifetime is 15 minutes, renewed by the progress
-  response. An interruption clears it; a resume issues a new one ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)).
+  response. Outputs of a job that finished offline are uploaded with a separate delivery token (`deliver`, §4).
+  An interruption clears it; a resume issues a new one ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)).
 - It authenticates the broker's calls to data routes **as the job owner**, limited to the routes of the job's
   capabilities. DiGi.GIS.WebAPI validates it through an `IJobTokenValidator`, which mirrors `IAccessTokenValidator`:
   it lives in DiGi.WebAPI so that GIS never references DiGi.Node, and resolves to `(email, capabilities)`.
