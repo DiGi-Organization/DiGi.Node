@@ -15,13 +15,13 @@ Case A is the request. Case B already works, apart from CPU contention.
 ## 2. Roles
 | Role | Who | Can |
 |---|---|---|
-| **Owner** | The account that paired the node, and every account an owner added as a **co-owner** (D53), up to 5 per node. All owners have equal rights | Everything in the single-user design; grant and revoke access; set per-member limits; see every job on the machine as metadata (§7); cancel any job on the machine; pause the machine for everyone |
+| **Owner** | The account that paired the node, and every account an owner added as a **co-owner** (D53), up to 5 per node. All owners have equal rights | Everything in the single-user design; grant and revoke access; set per-member limits; see every job on the machine as metadata (§7); cancel any job on the machine or hand it back (§5.1); pause the machine for everyone |
 | **Member** | An account an owner invited, after it accepted | Run its own jobs on the node; see the node's name, status and capacity; cancel its own jobs; leave |
 
 - **Co-owners (Q27, D53).** An owner adds a co-owner by inviting an account with role `Owner`, or by promoting an
   accepted member. The invitee accepts with a fresh session and a disclosure of what an owner can do (delete the
   machine, share it, remove other owners, see every job's metadata). All owners are equal: any owner can share, change
-  grants, cancel any job, delete the machine, and remove or demote another owner. Removing or demoting an owner needs a
+  grants, cancel or hand back any job, delete the machine, and remove or demote another owner. Removing or demoting an owner needs a
   fresh session and is a **Security** event for every owner, the removed one included ([17](17%20-%20User%20Information%20and%20Notifications.md) §3.2).
   An owner may leave unless it is the **last** one; the last owner deletes the machine instead. There is no transfer
   as such: add the new owner, then leave.
@@ -111,9 +111,36 @@ A node runs as many jobs as its machine budget fits ([06 §3.2](06%20-%20Script%
 3. Within one account: never-claimed jobs first, then by `created_at` (the queue guideline's fairness rule,
    `Coding - PostgreSQL Distributed Queue Processing.md` §3).
 
-There is **no preemption**: a running member's job is not stopped because the owner queued one. The owner can cancel it
-(§7). Preemption with checkpoints is possible later ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)),
-and is Q28.
+There is **no pre-emption** (D54): a running member's job is never stopped automatically because an owner queued one.
+Two rules keep the machine useful to its owners:
+- **Waiting rule.** Order alone is not enough: an owner's job that needs 16 GB does not fit while 10 GB is free, but
+  members' small jobs do, so they could keep it waiting without end. Therefore, with `OwnerJobsFirst` on, the node claims
+  no new member job while an owner's queued job (a) targets **this** node (`Node`), so that one "any of my machines" job
+  does not hold back several machines, (b) passes every other condition of the claim, and (c) fits the machine's
+  **whole** budget, so that a job that can never run here holds nobody back. Running jobs finish; owners' other jobs
+  are still claimed.
+- **Hand back** (§5.1), when the owner cannot wait. `maxJobMinutes` on the grant limits the wait in advance.
+
+Automatic pre-emption is looked at again once packages save checkpoints ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)).
+
+### 5.1 Hand back
+An owner on the web, or the person at the machine in the tray, can **return a running job to the queue** instead of
+cancelling it. It works for any job on the machine.
+
+| Rule | Why |
+|---|---|
+| Only when the package is `idempotent` ([16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again)). Otherwise the button is disabled ("This script cannot be restarted. Cancel it instead") and the server answers 409 | Such a job is never re-run silently |
+| Only in `Claimed` or `Running`; 409 otherwise | A queued or interrupted job holds no part of the budget |
+| The worker stops as for a cancel (10 s grace, the job token stops at once). The tray sends the newest checkpoint it holds before it confirms | At most the work since the last checkpoint is repeated. Without checkpoints the job starts from the beginning |
+| The job goes straight to `Queued`, with reason `HandedBack`, without the 10-minute resume window | The window reserves the job for this machine, which is the opposite of what the owner wants |
+| This machine does not claim it again for **15 minutes** (a server constant) | Otherwise the freed machine would take the same job back at once |
+| The attempt is not counted | The job did nothing wrong; five hand-backs must not expire it |
+| A cancel, a revoked access or a deleted machine wins over a hand-back that is still in progress | The job then ends `Canceled` with that reason |
+
+A job with the target `AnyAccessibleNode` or `OwnNodes` may start on another machine at once. A job that targets this
+machine waits for it; the member can cancel it and choose another. The confirmation says so: "Give this job back to
+the queue? It may have to start again from the beginning." The member sees "Handed back by the machine's owner. Queued
+again".
 
 ## 6. Isolation between users on one machine
 Jobs of different accounts run one after another on the same machine. Nothing a job leaves behind may reach the next
@@ -143,7 +170,8 @@ profile ([07 §4.3](07%20-%20Security.md#43-the-canary-every-tray-start-and-afte
 | "Busy" | ✅ with the job | ✅ "Busy", without whose job | ✅ "Busy" |
 
 Any owner can cancel any job on the machine from the web or the tray. The job ends `Canceled` with reason
-`NodeOwner`, and the member sees "Cancelled by the machine's owner".
+`NodeOwner`, and the member sees "Cancelled by the machine's owner". **Hand back** (§5.1) returns the job to the queue
+instead.
 
 ## 8. Trust: what a member accepts
 A machine's owner controls the hardware and the operating system, so **a member must trust the owner**. The software
@@ -197,8 +225,8 @@ profile may run several jobs within its budget.
 | Document | Change |
 |---|---|
 | [01](01%20-%20Overview%20and%20Goals.md) | F13–F15, the scope line on sharing, glossary (Owner, Member, Access grant) |
-| [04](04%20-%20Node%20Protocol.md) | Access routes (user and node side), `accessSerial` in the heartbeat, owner cancel, limits |
-| [05](05%20-%20Database.md) | `node.node_access`, `node.job.target`, the claim through access rows with the fairness order |
+| [04](04%20-%20Node%20Protocol.md) | Access routes (user and node side), `accessSerial` in the heartbeat, owner cancel and hand-back, limits |
+| [05](05%20-%20Database.md) | `node.node_access`, `node.job.target`, the claim through access rows with the fairness order and the waiting rule, `handed_back_at`, `handed_back_node_id` |
 | [07](07%20-%20Security.md) | T13 updated; T24 (owner reads a member's job), T25 (a member's code on the owner's machine), T26 (residue between users) |
 | [08](08%20-%20Tray%20Application.md) | `AcceptSharedJobs`, `OwnerJobsFirst`, `ShareMachineWithOtherWindowsUsers`; the job owner in the window |
 | [10](10%20-%20Web%20UI.md) | Share dialog, "Shared with me", invitations, owner's view of member jobs, machine picker groups |

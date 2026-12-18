@@ -146,13 +146,14 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 | `claim_id` | `uuid NULL` | The current claim. Every node transition is checked against it ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)) |
 | `input` | `jsonb NOT NULL` | ≤ 256 KiB |
 | `status` | `smallint NOT NULL` | §3 |
-| `reason` | `smallint NOT NULL DEFAULT 0` | `NodeJobReason` of the last interruption or the end: `Undefined = 0`, `User = 1`, `NodeOwner = 2`, `AccessRevoked = 3`, `NodeDeleted = 4`, `LeaseExpired = 5`, `Shutdown = 6`, `Sleep = 7`, `NodeExit = 8`, `Update = 9`, `CompletedElsewhere = 10`, `Timeout = 11`, `Crash = 12`, `PackageRejected = 13`, `LowMemory = 14` (the tray freed memory for the user's own work), `UserActive = 15` (a `gpu` job interrupted by `OnlyWhenIdle`, D46) |
+| `reason` | `smallint NOT NULL DEFAULT 0` | `NodeJobReason` of the last interruption or the end: `Undefined = 0`, `User = 1`, `NodeOwner = 2`, `AccessRevoked = 3`, `NodeDeleted = 4`, `LeaseExpired = 5`, `Shutdown = 6`, `Sleep = 7`, `NodeExit = 8`, `Update = 9`, `CompletedElsewhere = 10`, `Timeout = 11`, `Crash = 12`, `PackageRejected = 13`, `LowMemory = 14` (the tray freed memory for the user's own work), `UserActive = 15` (a `gpu` job interrupted by `OnlyWhenIdle`, D46), `HandedBack = 16` (returned to the queue by a machine owner or at the machine, D54) |
 | `progress_current`, `progress_total` | `bigint NULL` | |
 | `progress_message` | `text NULL` | ≤ 500 characters |
 | `progress_seq` | `int NOT NULL DEFAULT 0` | A late, older progress post is ignored |
 | `claimed_at` | `timestamptz NULL` | Lease start/renewal (queue guideline naming) |
 | `interrupted_at` | `timestamptz NULL` | Start of the resume window |
-| `attempts` | `int NOT NULL DEFAULT 0` | Claims, including restart-resumes ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
+| `handed_back_at`, `handed_back_node_id` | `timestamptz NULL`, `uuid NULL` | Last hand-back and the machine it came from (D54). That machine does not claim the job again for 15 minutes ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) |
+| `attempts` | `int NOT NULL DEFAULT 0` | Claims, including restart-resumes; a hand-back takes its claim off again ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
 | `checkpoint` | `jsonb NULL` | ≤ 256 KiB ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
 | `checkpoint_seq`, `checkpoint_at` | `int NOT NULL DEFAULT 0`, `timestamptz NULL` | |
 | `job_token_hash` | `text NULL` | Cleared when the job ends or is interrupted |
@@ -200,8 +201,12 @@ stateDiagram-v2
     Claimed --> Interrupted: lease expired
     Running --> Succeeded: complete
     Running --> Failed: fail / crash / timeout
-    Running --> CancelRequested: user or node owner cancels on web
+    Running --> CancelRequested: user or node owner cancels, or node owner hands back on web
     Running --> Interrupted: lease expired, or abandoned (shutdown, sleep, exit, update)
+    Claimed --> CancelRequested: user or node owner cancels, or node owner hands back on web
+    Claimed --> Queued: handed back in the tray
+    Running --> Queued: handed back in the tray
+    CancelRequested --> Queued: handed back (node acknowledges, or lease expires)
     CancelRequested --> Canceled: node acknowledges, or lease expires
     Interrupted --> Running: same node resumes within the window
     Interrupted --> Queued: window passed, idempotent, attempts < max
@@ -232,6 +237,17 @@ WITH access AS (
     WHERE a.node_id = @node_id
       AND a.accepted_at IS NOT NULL AND a.revoked_at IS NULL
       AND (a.user_id = @paired_by_user_id OR @accept_shared_jobs)),  -- only the pairing account skips the local consent (D53)
+owner_waiting AS (  -- an owner's job for this node that fits the whole budget: no new member job meanwhile (D54)
+    SELECT 1
+    FROM node.job j
+    JOIN access a ON a.email = j.email AND a.role = 1
+    JOIN node.package p ON p.id = j.package_id AND p.disabled_at IS NULL
+    WHERE @owner_jobs_first AND j.status = 1 AND j.node_id = @node_id
+      -- plus next's conditions from the hand-back hold to allow_on_battery, shared as one SQL fragment
+      AND COALESCE(p.min_threads, 1) <= @budget_threads
+      AND COALESCE(p.memory_limit_mib, 0) <= @budget_memory_mib
+      AND COALESCE(p.min_free_disk_gib, 0) <= @budget_disk_gib
+    LIMIT 1),
 next AS (
     SELECT j.id, j.email
     FROM node.job j
@@ -241,6 +257,9 @@ next AS (
       AND (j.node_id = @node_id
            OR (j.target = 2 AND a.role = 1 AND @node_older_than_24h)
            OR (j.target = 3 AND (a.role = 2 OR @node_older_than_24h)))
+      AND (a.role = 1 OR NOT EXISTS (SELECT 1 FROM owner_waiting))
+      AND (j.handed_back_at IS NULL OR j.handed_back_node_id IS DISTINCT FROM @node_id
+           OR j.handed_back_at < now() - (@hand_back_hold_seconds * interval '1 second'))
       AND p.runtime_api <= @runtime_api
       AND (p.trust = 1 OR a.role = 1 OR a.allow_user_packages)
       AND (NOT p.requires_write OR a.allow_write)
@@ -287,6 +306,14 @@ RETURNING c.*;
   `reserved_threads` = `LEAST(@free_threads, COALESCE(NULLIF(p.preferred_threads, 0), @free_threads))`, never below
   `min_threads`, plus the memory and disk reservations. The package row carries `min_threads`, `preferred_threads`,
   `memory_limit_mib` and `processes` from the manifest's `resources` and `limits`.
+- **Waiting rule and hand-back (D54, [15 §5](15%20-%20Shared%20Nodes.md#5-scheduling)):** `@budget_*` is the node's whole reported budget, not the free
+  part. An owner's waiting job that already fits the free budget is first in the order anyway, so the rule only matters
+  for one that does not fit yet. `@hand_back_hold_seconds` is 900. Facts: a member's small job is not claimed while an
+  owner's larger job waits; it is claimed when that job exceeds the whole budget, targets `OwnNodes`, or
+  `OwnerJobsFirst` is off; a handed-back job is claimed by another node at once and by the same node after the hold.
+- **One transition per hand-back:** the acknowledgement, the tray's `abandon` and the sweep each move the job to `Queued`
+  only from its current state and `claim_id`, so only one of them succeeds and the attempt is taken off once. A cancel
+  that arrives while a hand-back is in progress overwrites `reason`, so the job ends `Canceled`.
 - `@accept_shared_jobs` and `@owner_jobs_first` come from the node's last heartbeat (its local settings, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)).
 - A job that came back to `Queued` after an interruption has a `claimed_at`, so it sorts after never-claimed jobs of
   the same account (the queue guideline's fairness rule, §3 there).
@@ -297,12 +324,15 @@ and every 60 s from `NodeSweepService`, for everyone, so that the events telling
 while nobody is looking ([17 §7.2](17%20-%20User%20Information%20and%20Notifications.md#72-timely-events-need-a-timer)):
 
 ```sql
--- 1. Lease expired: Claimed/Running become Interrupted, CancelRequested becomes Canceled.
+-- 1. Lease expired: Claimed/Running become Interrupted, CancelRequested becomes Canceled, or Queued when handed back (16).
 UPDATE node.job
-SET status = CASE WHEN status = 4 THEN 12 ELSE 5 END,
+SET status = CASE WHEN status <> 4 THEN 5 WHEN reason = 16 THEN 1 ELSE 12 END,
     reason = CASE WHEN status = 4 THEN reason ELSE 5 END,
     interrupted_at = CASE WHEN status = 4 THEN NULL ELSE now() END,
-    finished_at = CASE WHEN status = 4 THEN now() ELSE NULL END,
+    finished_at = CASE WHEN status = 4 AND reason <> 16 THEN now() ELSE NULL END,
+    handed_back_at = CASE WHEN status = 4 AND reason = 16 THEN now() ELSE handed_back_at END,
+    handed_back_node_id = CASE WHEN status = 4 AND reason = 16 THEN claimed_node_id ELSE handed_back_node_id END,
+    attempts = CASE WHEN status = 4 AND reason = 16 THEN GREATEST(attempts - 1, 0) ELSE attempts END,
     job_token_hash = NULL
 WHERE status IN (2, 3, 4)
   AND claimed_at < now() - (@lease_seconds * interval '1 second')

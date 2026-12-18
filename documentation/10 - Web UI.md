@@ -193,7 +193,8 @@ id>')` stay as they are.
 - **Interrupted jobs:** "Waiting for <machine> to reconnect (8 min)", then "Queued (resumes from 35 %)" or "Expired
   (machine went offline)" with **Run again**, which starts from the last checkpoint ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)).
   Details list the claim history: which machine ran the job, when it went offline, and how it resumed.
-- A member's job cancelled by the machine's owner shows "Cancelled by the machine's owner".
+- A member's job cancelled by the machine's owner shows "Cancelled by the machine's owner". One that was handed back
+  shows "Handed back by the machine's owner. Queued again" (D54).
 - **Details** (expanding row, or `/settings/nodes?job=<id>`): result JSON (in a collapsed tree, using the existing
   `json-tree.js` from the shared web assets), the last 200 log lines (rendered with `textContent` only), timings, the
   machine, and the package name, version and hash. **What this job did** ([17 §4.2](17%20-%20User%20Information%20and%20Notifications.md#42-what-this-job-did-job-details)):
@@ -209,7 +210,8 @@ Owner side, the **Share…** dialog of an own machine ([15 §3](15%20-%20Shared%
 - The member list: each member's e-mail, options and last served time, pending invitations with their expiry, and
   **Remove** on each.
 - "Jobs on this machine": every job on the machine, the members' included, with package, account, status, progress and
-  times; **Cancel** on each. No input, result or log of a member's job ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)).
+  times; **Hand back** and **Cancel** on each. Hand back asks first ("It may have to start again from the beginning") and
+  is disabled for a script that cannot be restarted ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)). No input, result or log of a member's job ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)).
 - A note when the tray has not allowed shared jobs yet: "Members' jobs will run once you allow shared jobs in DiGi Node
   on this machine."
 
@@ -375,6 +377,7 @@ session cookie, `Coding - WebAPI Access Tokens.md` §3–§5).
 | `POST user/nodes/invitations/decline` `{ accessId }` | `POST node/user/access/{accessId}/decline` |
 | `GET user/nodes/machinejobs?nodeId=` | `GET node/user/nodes/{id}/jobs` |
 | `POST user/nodes/machinejobs/cancel` `{ nodeId, id }` | `POST node/user/nodes/{nodeId}/jobs/{id}/cancel` |
+| `POST user/nodes/machinejobs/handback` `{ nodeId, id }` | `POST node/user/nodes/{nodeId}/jobs/{id}/handback` |
 | `POST user/nodes/jobs/rerun` `{ id }` | `POST node/user/jobs/{id}/rerun` |
 | `GET user/nodes/fit?nodeId=` | `GET node/user/nodes/{id}/fit` |
 | `GET user/nodes/events?after=&take=` | `GET node/user/events` |

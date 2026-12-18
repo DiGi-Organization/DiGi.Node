@@ -56,6 +56,8 @@ stateDiagram-v2
     Interrupted --> Expired: window passed, not re-runnable or no attempts left
     Interrupted --> Succeeded: the node delivers its result from the outbox
     Interrupted --> Canceled: user cancels
+    Claimed --> Queued: handed back (no window)
+    Running --> Queued: handed back (no window)
 ```
 
 - **Resume window:** `resumeWindowSeconds`, default **600 s** (10 minutes), counted from the moment the server marked
@@ -69,6 +71,8 @@ stateDiagram-v2
 | `true` | E3, E6, E7 within the window: the worker never stopped (it was frozen, or only the network was gone) | New lease, new job token, same `claimId`. The worker continues as if nothing happened | Unchanged |
 | `false` | E1, E2, E4, E5: the process is gone | Allowed only if the package is re-runnable (§5) and `attempts < maxAttempts`. New `claimId`; the claim response carries the last checkpoint | `+ 1` |
 
+- **Handed back by the machine's owner or at the machine** (D54): no window. The job returns to `Queued` at once, keeps
+  its checkpoint, and the attempt is not counted ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)).
 - A resume is refused with 409 when the window has passed, another node claimed the job, the job was cancelled, the
   node lost access ([15 §9](15%20-%20Shared%20Nodes.md#9-revocation-leaving-and-deletion)) or the node was deleted. The
   tray then stops the worker, keeps any finished result in the outbox (§6) and goes idle.

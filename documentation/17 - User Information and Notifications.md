@@ -90,6 +90,7 @@ and cannot be muted.
 | A job **finished**, with the summary from its result (for example "12,000 buildings, 3 failed") and what it wrote (§4.2) | C | Notice | Result · Log |
 | A job **failed**, with the reason in plain words and what to try | C | Warning | Log · Run again |
 | A job was **cancelled**: by you, by the machine's owner, because access was revoked, or because the machine was removed | C | Notice; Warning if not by you | Run again |
+| A job was **handed back** to the queue by the machine's owner (D54, [15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) | C | Notice | Open job · Cancel |
 | A job **expired** (its machine did not come back in time) | C | Warning | Run again (from its last checkpoint) |
 | A result arrived after the job had ended and was not used | C | Notice | Log |
 | Results kept private: the account is not a shared-data writer, so the sink stored them as a workflow output instead of the shared table (D38) | C | Info | Download result |
