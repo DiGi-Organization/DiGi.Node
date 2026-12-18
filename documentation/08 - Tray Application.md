@@ -63,7 +63,8 @@ The window also has **About this machine's data**: what this machine sends, who 
 States the window handles:
 1. **Not paired:** a "Connect this machine to your DiGi account" button. It starts pairing ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)),
    shows the code large, opens the browser, and polls. Also offers "Replace an existing machine".
-2. **Paired:** as in the sketch.
+2. **Paired:** as in the sketch. The first time, one line says what the machine gives: "DiGi Node may use up to 24 of 32 threads, 38 GB of memory and 50 GB of disk.
+   [Change]". It asks nothing and disappears once it is closed (D94).
 3. **Removed:** "This machine was removed from your account" plus "Connect again".
 4. **Update required (426):** a banner with the update button only. No jobs run.
 5. **Sandbox failed:** a red banner, a link to the diagnostics, no jobs.
@@ -99,14 +100,15 @@ queue instead, after a confirmation; it is disabled for a script that cannot be 
 | `MaxCpuPercent` | 75 | CPU hard cap on the budget Job Object, for all jobs together; the budget in threads ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). Sent to the server |
 | `MaxMemoryPercent` | 60 | The budget in memory; a hard backstop limit on the budget Job Object. Sent to the server |
 | `MinFreeMemoryGiB` | 4 | Below it the node claims nothing; below half of it for 60 s the newest job is interrupted |
-| `MaxDataDiskGiB` | 50 | Caches and job folders together |
+| `MaxDataDiskGiB` | 50 | Caches and job folders together. Whatever the value, the tray keeps **20 GB of the disk free** (D94): it reports a smaller disk budget and empties its caches first |
 | `MaxConcurrentJobs` | `0` (automatic) | At most this many jobs at once; `0` = as many as the budget fits, `1` = one at a time. Sent to the server |
 | `OnlyWhenIdle` | `false` | Claim only after 5 minutes without input (`GetLastInputInfo`). When the user returns, running jobs continue under a 10 % CPU cap until 5 minutes without input, and a `gpu` job is handed back (D46). The tooltip says "Running slowly while you use this PC" |
 | `Paused` | `false` | No claims. A running job finishes unless it is cancelled |
 | `AutoApproveOwnScripts` | `false` | Skips the first-run confirmation for **user** packages written by the owner. Never for packages written by the assistant, never for a member's packages, and never for one that uses `files.read.user-picked`, whose file the user picks at the machine each time ([07](07%20-%20Security.md) T2, T14, T25) |
 | `AcceptSharedJobs` | `false` | Claim jobs of other accounts (co-owners and members), not only those of the account that paired the machine (D53), and only of the accounts approved one by one in `ApprovedAccess` (D18). The local consent that a web grant alone cannot give ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). The heartbeat can only switch it off at the server; switching it on needs the consent request signed by the node key ([04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-need-the-node-key)) |
 | `OwnerJobsFirst` | `true` | The owners' queued jobs (co-owners included, D53) are claimed before members', and no new member job starts while an owner's job for this machine waits for room (D54, [15 §5](15%20-%20Shared%20Nodes.md#5-scheduling)). Sent in the heartbeat |
-| `KeepAwakeWhileRunning` | `true` | `SetThreadExecutionState` stops idle sleep while a job runs ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
+| `RunOnBattery` | `false` | Off: no new jobs on battery (§5.1, D94). On: jobs run on battery, except those of a package with `allowOnBattery: false`. Shown only on a machine with a battery. Sent in the heartbeat |
+| `KeepAwakeWhileRunning` | `true` | `SetThreadExecutionState` stops idle sleep while a job runs **and the machine is plugged in** ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
 | `UpdateWhenIdle` | `false` | Install a downloaded update by itself as soon as no job runs and the window is closed ([09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)). Off: the user clicks "Update and restart" |
 
 `settings.json`, `identity.json`, `journal.json` and the outbox are written atomically (temp file, flush to disk,
@@ -122,6 +124,22 @@ the TPM (`Microsoft Platform Crypto Provider`) when one is present, else in the 
 the Windows user that runs the tray. `DiGi.Node.Data\identity.json` holds no secret, only `{ nodeId, keyName, keyKind,
 pendingKeyName }` (the key names are `DiGi.Node-<nodeId>-<n>`). The **session token** lives in memory only. Neither is
 ever shown, logged or copied to the clipboard. Uninstalling and "Remove this machine" delete the keys.
+
+### 5.1 On battery (D94)
+The user decides whether a laptop works on battery, not only the package. With `RunOnBattery` off:
+
+| Situation | What the tray does |
+|---|---|
+| The laptop is on battery | Claims nothing (`state = Busy`, `busyReason = OnBattery`). The tray and the Nodes tab show "On battery" |
+| It is unplugged during a job | The job goes on until the battery falls to **30 %**. Then the tray interrupts every job (`abandon`, reason `OnBattery`, `workerAlive: false`) |
+| It is plugged in again | Claims again at once. It resumes an interrupted job by the usual rules, unless another machine has taken it meanwhile ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
+
+- With `RunOnBattery` on, a job of a package that forbids battery is treated as above.
+- The tray asks for no wake lock on battery, so an unplugged laptop goes to sleep as usual.
+- A battery level that cannot be read counts as below 30 %.
+
+Facts: no claim on battery with the setting off; a job goes on at 31 % and is interrupted at 30 %; a package that forbids battery is never claimed on battery; a desktop is
+never "on battery".
 
 ## 6. Background loops (in the tray process)
 | Loop | Interval | Work |
@@ -145,6 +163,20 @@ All loops take the tray's root `CancellationToken`, rethrow only a requested can
   cleaned.
 - **Copy diagnostics** collects versions, the sandbox canary result, the last 200 tray log lines and the heartbeat state,
   and **redacts** every `digi_node_`, `digi_job_`, `digi_pat_` and bearer pattern before writing it to the clipboard.
+
+### 7.1 Reporting a problem (D97)
+**Report problem** shows the diagnostics in a window first. The user can read them and remove lines, then the tray copies the text and opens the user's own e-mail
+program with the operator's address and a subject. The user pastes the text and sends it; a mail link is too short to carry it.
+
+- The address is `ProblemReportAddress` in `Node.json`, sent with the heartbeat and remembered by the tray, so it is **not in the public source code**. Without one the
+  button only copies the diagnostics and says so.
+- Nothing is sent automatically, and the server stores no reports.
+- Diagnostics can show machine and script names even without keys. They never go into a public issue, and the window says so.
+
+**Security holes** are reported elsewhere: every public DiGi Node repository has a short `SECURITY.md` that points to GitHub's private vulnerability reporting, so only
+the owner sees a report before the fix is released ([09 §5.1](09%20-%20Installer%20and%20Updates.md#51-security-releases-and-forced-updates-d91)). Switching that on is a GitHub setting the owner changes or approves.
+
+Facts: the text shown is the text copied; a line the user removed is not copied; no key or token pattern is in it; without an address no mail program opens.
 
 ## 8. What happens on exit, sleep, shutdown and power loss
 The full rules are in [16](16%20-%20Interruptions%20and%20Slow%20Networks.md). In short:

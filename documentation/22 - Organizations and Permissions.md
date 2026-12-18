@@ -32,7 +32,7 @@ Checked in the code on 2026-12-18.
 | Signed-in functions | Orto Data, Building shape, saving a solar result, the AI Assistant, access tokens | These can be controlled per account |
 | Public functions | Maps, buildings, tables, 3D, terrain and typology need no sign-in, on the site and on `api.digiproject.uk` | **A permission cannot restrict what an anonymous visitor may read.** To control one of these, it must first require a sign-in (§12) |
 | Bulk writes | The `key` header (`Coding - WebAPI Simple Authorization.md`) | Not a user function, stays as it is |
-| The AI Assistant | Its own list, `AllowedUserIds` in `Harness.json` | Stays as an additional limit: both must allow |
+| The AI Assistant | Its own list, `AllowedUserIds` in `Harness.json` | Stays as an additional limit: both must allow. Empty means everyone |
 | New accounts | The operator creates them in the GIS tray and passes the password on (D68) | §5 replaces the passed-on password with a link |
 | Addresses | `users.email` is unique, but upper and lower case make different accounts | Must be fixed before other people add accounts (§3) |
 
@@ -162,6 +162,7 @@ Every entry is something that exists or is already planned. A key is stored with
 | **Building shape** | `gis.buildingshape.label` | Opening the tool and saving labels | — | on / on / Everyone |
 | **Solar** | `gis.solar.save` | Storing a calculated result for others to see | — | on / on / Everyone |
 | **AI** | `assistant.use` | The GIS Assistant, within the list in `Harness.json` | — | on / on / Everyone |
+| | `assistant.machines` | The Assistant's machine tools; replaces the switch of [19 §1.1](19%20-%20AI%20Permissions.md#11-who-may-let-the-assistant-use-machines-d107) | `assistant.use` | off / off / Selected |
 | **Integrations** | `integrations.accesstokens` | Creating and using personal access tokens | — | on / on / Everyone |
 | **Nodes** (phase 1) | `nodes.connect` | Connecting one's own machine | — | on / on / Everyone |
 | | `nodes.run` | Starting calculations | — | on / on / Everyone |
@@ -172,7 +173,7 @@ Every entry is something that exists or is already planned. A key is stored with
   matrix could turn them off, an organization could lock itself out.
 - **Not included, because DiGi has none today:** projects or workspaces, and billing. Each adds its keys (`projects.*`, `billing.*`)
   when it is built. Until then the Superuser sets the seats, and nothing is sold on the site.
-- Writing shared data from a node stays on the trusted-writer list (D38). No organization setting can grant it.
+- Writing shared data from a node needs the operator's switch per account (D38, D99, [07 §6.1](07%20-%20Security.md#61-who-may-write-shared-data-d99)). No organization setting can grant it.
 
 ### 4.2 The rule
 A function is allowed when **every** line that applies is true (D71):

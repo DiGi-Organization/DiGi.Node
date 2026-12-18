@@ -153,11 +153,13 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
   the cache keeps only hashes the owner's own jobs may use again. T24 in [07](07%20-%20Security.md) already accepts
   that the owner of the machine can read a running member's data.
 - **Retention** (server constants, per reference): intermediate artifacts 7 days after their workflow reaches any
-  terminal state (finished, failed or cancelled); final outputs 90 days; a user can pin an output. A blob is deleted when
+  terminal state (finished, failed or cancelled); final outputs 90 days; a user can pin an output, and the record of its job or workflow then stays
+  as long as the pin ([05 §5](05%20-%20Database.md#5-retention), D95). A blob is deleted when
   its last reference expires.
 - **Quota** per account, default 20 GB, counted over the account's references (each hash once, pinned ones included).
   Sizes are compressed. At submission the server reserves an upper bound (fan-out × the step's `limits.outputMiB`, kept in
-  `node.workflow.reserved_bytes` and released when the workflow ends) and refuses a workflow that cannot fit; an upload that would still exceed the quota fails its job with `QuotaExceeded`. At most 5 workflows
+  `node.workflow.reserved_bytes` and released when the workflow ends) and refuses a workflow that cannot fit. A fan-out that is known only
+  after an earlier step is reserved when the step expands (§5.3), and the workflow fails there with `QuotaExceeded` if it does not fit; an upload that would still exceed the quota fails its job with `QuotaExceeded`. At most 5 workflows
   per account run at a time (a server constant).
 
 ### 4.4 Types are an allowlist
@@ -180,6 +182,25 @@ An artifact written by a step built on `DiGi.Analytical` 0.8.8 may be read by a 
 serialization already reads older payloads where the type keeps its name and fields. A renamed type or field is a
 **breaking change for stored artifacts**, and the library's release notes must say so. The server refuses a binding
 whose types it cannot resolve in the consumer's declared list, so a break shows at submission, not on a node.
+
+### 4.6 Limits for the whole server (D88)
+The artifacts lie on the machine that also runs the production PostgreSQL. A full disk there would stop the whole platform, so besides the
+quota per account (§4.3) there are limits for all accounts together. They are keys in `Node.json`:
+
+| Limit | Default |
+|---|---|
+| All stored artifacts and unfinished uploads together | 100 GB |
+| The **floor**: free space on the disk of the artifact folder | 50 GB or 10 % of the disk, whichever is larger |
+
+| State | What the server does |
+|---|---|
+| Over the total, or below the floor | Refuses new workflows and `server.upload` with 503 `StorageFull`, and runs the retention sweep at once. Workflows that already run go on |
+| Below half the floor | Also refuses job outputs with 503 `StorageFull` and `Retry-After`, starts no server step, and hands out no job of `kind: step`. The machines keep finished outputs and deliver them later ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
+
+- **Nothing is deleted before its time:** the retention periods of §4.3 hold when space is short, too.
+- The server measures the free space at every submission and every uploaded part, and in `NodeSweepService`.
+- The artifact folder is a configuration key (§4.2), so it can move to a disk of its own without a change in the design. Do so if P0 shows the need.
+- The deployment checks that the defaults fit the server's real disk; its size is not recorded here.
 
 ## 5. Workflows
 ### 5.1 Definition
@@ -223,6 +244,13 @@ the Nodes tab; users choose one and fill in its parameters. User-composed workfl
 - From then on a job is an ordinary job: claim, lease, renewal, `Interrupted`, resume, checkpoints and the outbox all
   apply unchanged ([04](04%20-%20Node%20Protocol.md), [16](16%20-%20Interruptions%20and%20Slow%20Networks.md)). Its
   `inputJson` carries the artifact hashes and the parameters; completion carries the output hashes.
+- **Limits (D87, [04 §8](04%20-%20Node%20Protocol.md#8-limits-enforced-in-code-not-by-prompt)).** A workflow counts as **one** job in the limits of its account and of an AI model; the jobs it
+  creates do not count. Its own limits are 5 running workflows per account and **2,000 jobs per mapped step**, a server
+  constant that is set again from the P0 figures. When the number follows from the parameters, a larger workflow is refused
+  at submission. When it is known only after an earlier step (the tiles of a county part), the server checks it as it expands
+  the step: it creates none of the jobs, and the workflow fails with `FanOutLimitExceeded`. Both messages give the number, the
+  limit and what helps: a larger `batchSize` or fewer elements.
+- **Order:** within one account, single jobs are claimed before the jobs of a workflow ([05 §4](05%20-%20Database.md#4-claim-sql-shape)).
 - Each mapped job picks its own machine by the usual target rule and fit ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)),
   so 50 variants spread over every machine the user can use. A step with one job gives the best-ranked free machine a 3 s
   head start; a `map` step with several does not ([04 §3.4](04%20-%20Node%20Protocol.md#34-head-start-for-the-best-ranked-machine-d57)). A machine runs as many of them at once as its budget
@@ -238,8 +266,14 @@ Memoisation never crosses accounts: a cache hit would tell one user what another
 separate library or serializer version: the package hash covers the step's closure and its declared types.
 
 ### 5.5 Failure, cancellation and results
-- **Failure policy** per mapped step: `maxFailed`, a whole number of elements (default 0), before the workflow fails.
-  A failed job is retried by the normal `maxAttempts` rule first.
+- **Failure policy** per mapped step: `maxFailed`, a whole number of elements (default 0), or `maxFailedPercent` (D101), a share of them, rounded down but
+  at least one; a step sets one of the two. A failed job is retried by the normal `maxAttempts` rule first.
+  - **Within the limit** the next step gets the good elements, and the workflow ends as finished with a warning that counts the failed ones.
+  - **Beyond it** the cause is probably general, so the workflow fails at once, its waiting jobs are cancelled and no sink runs. The results that are
+    already there become final outputs of the workflow (90 days), so finished work is not lost.
+  - The details list every failed element with its reason in plain words (for a tile also its buildings).
+- **Run the missing ones again** starts a new run of the same workflow. A source with `skipExisting` leaves out what is stored, and memoisation (§5.4) reuses what is
+  not stored but finished.
 - **Deadline:** every workflow has a wall-clock limit (default 7 days, a server constant). At the deadline the server
   cancels its queued and running jobs and the workflow fails with `DeadlineExceeded`, so no workflow holds jobs, leases or
   quota forever.
@@ -289,7 +323,7 @@ its manifest, and the same checks use them (§4.4, the binding check of rule 3 i
 | `server.upload` | source | — (bytes from the user) | A fixed list in the server release: `BuildingModel`, `EPWFile`; or a file of the media types `text/csv`, `text/plain`, `application/json` | Turns a file or a DiGi object the user uploads into an artifact. Anything outside the list is refused with 400 |
 | `server.gis.buildingtiles` | source | — | The tile type of the pilot (issue 2.1) | Reads the receiver buildings of a county part with their context radius, by `id` ([Coding - GIS Administrative Data.md](../../DiGi.Maintenance/documentation/AI%20Guidelines/Coding%20-%20GIS%20Administrative%20Data.md)), and writes one artifact per tile |
 | `server.gis.epw` | source | — | `EPWFile` | The EPW file for a location, as an artifact (one per location, shared by every tile) |
-| `server.gis.storesolarradiation` | sink | The result type of the solar step (issue 2.4) | The same, as a private output | Validates each result (types, building references that belong to the tile, value ranges, solver version), re-solves a random 2 % per machine on the server and compares, then upserts only for an account in `SharedDataWriterUserIds`; any other account's results become a private output (D38, [07 §6](07%20-%20Security.md#6-result-integrity)) |
+| `server.gis.storesolarradiation` | sink | The result type of the solar step (issue 2.4) | The same, as a private output | Validates each result (types, building references that belong to the tile, value ranges, solver version), re-solves a random 2 % per machine on the server and compares, then upserts only for an account that may write shared data ([07 §6.1](07%20-%20Security.md#61-who-may-write-shared-data-d99)); any other account's results become a private output (D38, D99, [07 §6](07%20-%20Security.md#6-result-integrity)) |
 | `server.result` | sink | Any | The same | Marks outputs as the workflow result (no write to shared data) |
 
 - A sink is the only way anything writes shared data, and it validates every element, spot-checks a 2 % sample on the
@@ -298,8 +332,10 @@ its manifest, and the same checks use them (§4.4, the binding check of rule 3 i
 - A source reads only what the submitting account could read through the corresponding GIS route, with the same
   permission checks, and its parameters are bounded (for example at most 50 county parts per workflow, as in
   [11 §2](11%20-%20Pilot%20-%20Solar%20Radiation.md#2-package-design)).
-- Server steps run on a bounded background queue in the extension: one running step per account, at most 20 waiting per
-  account (more is refused with 429), their own timeouts. They stay in the extension: the database server does not become a node (Q11, D41).
+- Server steps run on a bounded background queue in the extension: **one running step on the whole server** (D88), the accounts taking
+  turns, at most 20 waiting per account (more is refused with 429), their own timeouts. A step uses at most 25 % of the server's logical
+  processors, on threads of below-normal priority, because the production database runs on the same machine. A long step therefore makes
+  the other account wait; P0 measures for how long. They stay in the extension: the database server does not become a node (Q11, D41).
 
 ## 8. Example: EnergyPlus variants
 The `simulate` step, sketched (the real signatures of `ToEnergyPlus_String` take more inputs: climate, typology, the
@@ -350,6 +386,8 @@ server.gis.epw           (location → EPW artifact)
   → map "digi.solar.buildingradiation" over tiles, batchSize 1  (node, no network, no tool)
   → server.gis.storesolarradiation                               (validate, upsert)
 ```
+- **Failed tiles (D101):** `maxFailedPercent: 10` for the solar step. With up to 10 % failed tiles the good ones are checked and stored ("116 of 118 tiles, 2 failed,
+  340 buildings missing"); with more, nothing is written to the shared table. A **disagreement** in the spot check is no failure: it still rejects the whole batch (D38).
 - The node package wraps the solar compute (buildings, context and EPW in, radiation results out), separated from the
   HTTP calls of `WebAPIBuildingSolarRadiationSolveTask` (refactor R2 in [11 §3](11%20-%20Pilot%20-%20Solar%20Radiation.md#3-prerequisite-refactors-outside-diginode)).
 - The data volumes of [11 §4](11%20-%20Pilot%20-%20Solar%20Radiation.md#4-data-volumes) are unchanged: a tile still
@@ -479,6 +517,13 @@ production); the Office application itself cannot be driven from the sandbox, an
   several; parts of an unfinished upload are gone after 24 hours; the same content compressed at two levels has one id, and a file and an object with
   the same bytes have two; a hostile file name is refused, and an accepted one never appears in a path; a load in the worker refuses a type outside the consumer's inputs (T9); a workflow binding
   another account's hash gets 404, and uploading bytes another account holds reveals nothing.
+- **Server limits (D88):** over the total or below the floor a new workflow gets 503 `StorageFull` and a running one finishes; below half the
+  floor an output is refused, stays on the machine, is delivered once there is space, and its job is not run a second time; no artifact is
+  deleted before its retention ends; two accounts with waiting server steps take turns, and never do two steps run at once.
+- **Failed elements (D101):** with 10 % allowed, 11 failed of 118 store the rest and 12 store nothing but keep the good results as outputs; 1 failed of 3 is
+  allowed; a step with both limits is refused at submission.
+- **Workflow limits (D87):** a workflow with 50 jobs runs in an account whose limit is 20 and counts as one there and for an AI model; a step over
+  2,000 jobs is refused at submission, or fails at expansion with no job created; a sixth running workflow is refused.
 - **Quota and retention:** a workflow whose reservation does not fit is refused; a cancelled workflow's intermediates
   expire after 7 days; a memo hit renews its outputs in the same transaction.
 - **Outputs:** a step that leaves out a declared output, or adds two under a `count: "one"` name, ends `Failed`; one over `outputMiB` ends `OutputLimitExceeded`.
@@ -491,7 +536,7 @@ production); the Office application itself cannot be driven from the sandbox, an
   creates no new jobs; an interrupted mapped job resumes or reruns by [16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again).
 - **Job token:** downloads only the job's inputs, uploads only its outputs, and is refused after the claim ends. A delivery token uploads only the
   declared outputs of its claim and downloads nothing.
-- **Tools (phase 3 gate):** the EnergyPlus step runs in its declared mode (`AppContainer`, D42) on a clean Windows 11 and Windows 10 machine and
+- **Tools (phase 3 gate):** the EnergyPlus step runs in its declared mode (`AppContainer`, D42) on a clean Windows 11 machine and
   matches a normal run byte for byte; the tools folder is not writable from a job; an IDF with a `PythonPlugin:*` object
   is refused before `energyplus.exe` starts.
 

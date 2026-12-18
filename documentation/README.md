@@ -55,7 +55,7 @@ code exists yet.
    in the tray that passes on allowlisted requests is designed, and built only when a package needs it (D5; none of phases 1 to 3 does) ([06 §3](06%20-%20Script%20Execution%20and%20Packages.md#3-the-worker-process), [07](07%20-%20Security.md)).
 5. **Installer and updates: Velopack.** One `Setup.exe`, per-user install, no administrator rights. The tray shows
    "Update available"; one click downloads the delta, closes, applies and restarts ([09](09%20-%20Installer%20and%20Updates.md)).
-6. **One machine, many users (phase 3, after the pilot, D52).** The owner can share a node with invited DiGi accounts. Each job runs as the account
+6. **One machine, many users (later, D103: with a third account or a concrete need).** The owner can share a node with invited DiGi accounts. Each job runs as the account
    that created it; each person is approved at the machine, jobs run in fair order within the machine's budget, and each
    job gets its own AppContainer profile ([15](15%20-%20Shared%20Nodes.md)).
 7. **A switched-off machine or a bad network does not lose a job.** A silent node's job becomes `Interrupted` and

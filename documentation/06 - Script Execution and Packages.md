@@ -82,7 +82,7 @@ package.zip
 | `gpu` (`true`), `gpuMemoryMiB` | a GPU with `direct3D12` and `dedicatedMemoryMiB`. Needs the `gpu` capability too ([07 §3](07%20-%20Security.md#3-trust-levels-and-capabilities)) |
 | `benchmarkMultiThread` | `benchmark.multiThread` |
 | `downKbps` | the measured `downKbps` (recommended only: a network speed is never a hard minimum). Not measured yet = not compared |
-| `allowOnBattery` (`minimum` only, default `true`) | `onBattery`. A 12-hour job may set `false`: a laptop on battery then claims nothing for it |
+| `allowOnBattery` (`minimum` only, default `true`) | `onBattery`. A 12-hour job may set `false`: a laptop on battery then claims nothing for it. It can only forbid: on battery a job runs only if the machine's setting `RunOnBattery` allows it too ([08 §5.1](08%20-%20Tray%20Application.md#51-on-battery-d94), D94) |
 
 - **`minimum` is enforced:** the claim never hands the job to a machine below it (the package row carries the minimums
   as columns, [05 §4](05%20-%20Database.md#4-claim-sql-shape)), the run form greys out such machines, and an explicit
@@ -156,7 +156,7 @@ cannot raise it.
 | `MaxCpuPercent` | 75 | A hard CPU rate cap on the **budget Job Object** that every job's Job Object is nested in. Measured exact: two jobs of 32 threads each used 51 % of the machine under a 50 % cap |
 | `MaxMemoryPercent` | 60 % of physical memory | `JOB_OBJECT_LIMIT_JOB_MEMORY` on the budget Job Object: a **backstop only** (see 3) |
 | `MinFreeMemoryGiB` | 4 | The pressure watch (5) |
-| `MaxDataDiskGiB` | 50 | Package and artifact caches and job folders; the tray's disk check |
+| `MaxDataDiskGiB` | 50, and 20 GB of the disk always stay free (D94) | Package and artifact caches and job folders; the tray's disk check |
 | `MaxConcurrentJobs` | `0` = automatic (as many as fit) | The claim; `1` restores the single-job behaviour |
 
 The budget in threads is `logicalProcessors × MaxCpuPercent / 100`, rounded down; in memory `physical × MaxMemoryPercent / 100`.
@@ -235,6 +235,8 @@ The brief asks for scripts sent as strings, and asks to consider sending the DLL
 projects built and signed by the pipeline. Stage-2/3 user scripts are C# source that the server turns into user
 packages. To the node, both are packages. **Owner decision (Q2, 2026-12-17): B.**
 
+A script and its results belong to the user who wrote or ran it. DiGi may only store, compile and run it for them (D105, [12](12%20-%20Roadmap.md#later-privacy-notice-and-terms-d105)).
+
 ### 4.0 The compile service
 Server-side compilation turns user source into code that runs on the API server's CPU, so the compile step is an attack
 surface of its own ([07](07%20-%20Security.md) T12, T29). `DiGi.Node.WebAPI` compiles under four rules:
@@ -274,6 +276,28 @@ DiGi.Scripting.CSharp and compile inside the sandbox from text whose hash and si
 would still sign the **source**, so the node would still verify what it runs. The leak and the missing cancellation
 would not matter, because the process dies after one job.
 
+### 4.3 Who may write scripts, and the record (D106)
+**A switch per account, "May write own scripts",** in the accounts part of the GIS tray, next to "May write shared data" ([07 §6.1](07%20-%20Security.md#61-who-may-write-shared-data-d99)) and stored and read by the same rules:
+`users.script_author`, `boolean NOT NULL DEFAULT false`; a missing account, a missing column or an error means **no**. The operator turns it on for their own account first. Signed system
+scripts do not need it.
+
+**Switched off later:** no new script and no new run, and waiting jobs of own scripts are cancelled. Running jobs finish, unless the operator uses "Stop now" ([04 §5.1](04%20-%20Node%20Protocol.md#51-stop-now-d93)). The scripts
+stay and can be read and copied.
+
+**The audit record** (`node.script_record`, one row per saved version and per run) is kept **1 year**, also after the script or the job was deleted:
+
+| Entry | Holds |
+|---|---|
+| A script was saved | Account, time, script name, package hash, hash of the source, capabilities |
+| A script was run | Account, time, package hash, machine, how it ended |
+
+- **Never in it:** the source, inputs, results and logs. The source is kept only as long as the script exists, so a hash proves later which script it was, not what it did.
+- **Who sees it:** the operator on the page of D92, and each user their own entries. The panel of [17 §4.1](17%20-%20User%20Information%20and%20Notifications.md#41-what-digi-node-collects-panel) names it.
+- It goes with the account when that is deleted, and with a fresh start ([05 §5.1](05%20-%20Database.md#51-starting-from-scratch-d106)).
+
+Facts: off, missing column and database error each refuse saving and running; a system script still runs; a deleted script leaves its record without the source; an
+entry older than a year is gone; another account cannot read the entries.
+
 ## 5. Versions and library reuse
 The problem: package X was built against `DiGi.Core` 0.8.8 and package Y against 0.8.12. One machine must run both,
 and should not download `DiGi.Core` twice when both use the same build.
@@ -290,7 +314,7 @@ and should not download `DiGi.Core` twice when both use the same build.
    ([15 §6](15%20-%20Shared%20Nodes.md#6-isolation-between-users-on-one-machine)).
 3. **Library packages** (`trust = 1`, no entry point) are named, versioned, signed sets of files: `digi.core@0.8.8`,
    `digi.gis.client@0.8.3`. System packages and user scripts depend on them by exact hash. "Updating a library" means
-   publishing a new library package. Old packages keep their old hashes and keep working until they are disabled.
+   publishing a new library package. Old packages keep their old hashes and keep working until they are disabled (§5.1).
 4. **`DiGi.Node.Runtime` is the only shared surface.** It is BCL-only and loaded by the worker, never shipped inside a
    package. Its interfaces only grow: `INodeJobContext2 : INodeJobContext`, never a changed signature. The manifest
    states the `runtimeApi` integer it needs.
@@ -299,6 +323,24 @@ and should not download `DiGi.Core` twice when both use the same build.
    node installs that framework (Q3). This is a real constraint for the pilot, see §7.
 6. **Assembly version unification:** DiGi assemblies set `AssemblyVersion = Major.Minor.Build` (`Directory.Build.props`).
    Inside one closure the pipeline guarantees one file per name, so no binding redirects are needed.
+
+### 5.1 How long old versions stay usable (D102)
+These rules are for system packages that run as jobs. A user's own script versions stay until the user disables them. A library or tool package stays as long as an enabled package uses it.
+
+| Case | What happens |
+|---|---|
+| A new version, same solver version | New runs use the newest. The old one can still be chosen for **30 days** after the new one was published, then the sweep disables it ([05 §4](05%20-%20Database.md#4-claim-sql-shape)) |
+| **The solver version changes** | The server checks results with its own solver and has only the current one ([07 §6](07%20-%20Security.md#6-result-integrity)). It therefore disables, when it starts with the new solver, every package made for another solver version. Waiting jobs are cancelled with the reason `PackageDisabled` |
+| Jobs already running then | They finish, and their results stay a private output. They are not stored and not spot-checked, and the machine is **not** marked as disputed |
+| A faulty or unsafe version | The operator disables it at once, with "Stop now" if needed ([04 §5.1](04%20-%20Node%20Protocol.md#51-stop-now-d93)) |
+
+- The manifest of a package whose results a server step checks states its `solverVersion`. The sink compares it with the server's own before it solves anything again. A batch that contains another version is kept private as a whole.
+- **Release order:** the package for the new solver is published right after the server is updated. Until then the script shows "A new version is being prepared" and cannot be started.
+- **Run again** uses the original version while it is enabled. Otherwise it offers the newest and says that results may differ. The new job then starts from the beginning, because a checkpoint of another version may not fit.
+- A disabled version is kept for good, so every stored result can be traced to the version that made it.
+
+Facts: an old version is disabled after 30 days and not before, and the newest one never; a changed solver version disables at the start, cancels a waiting job and keeps a
+running job's result private without a disputed mark; a re-run of a disabled version without a chosen replacement is refused, and with one carries no checkpoint.
 
 ## 6. Sizes and data transfer
 Measured on 2026-12-16 from the built `bin` folders and the NuGet cache. Compression is `gzip -6`.
@@ -348,7 +390,7 @@ DiGi projects reference each other through `HintPath`, which **drops transitive 
 3. The pipeline hashes the files, writes `manifest.json`, signs it with the release key (connected only for the signing), and
    uploads with `POST node/admin/packages` (`key` header, `Coding - WebAPI Simple Authorization.md`).
 
-**`POST node/admin/packages`** is the only route under `node/admin/`, and it follows that guideline in full:
+**`POST node/admin/packages`** was the first route under `node/admin/`; the operator routes ([04](04%20-%20Node%20Protocol.md#operator-routes-d92), D92) share its key and its configuration. All of them follow that guideline in full:
 - **Deny by default.** The key comes from `[FromHeader(Name = "key")]`, never the query. A missing or unreadable configuration, `Enabled = false`, a blank configured
   key and a blank or wrong supplied key each answer **401**, and one fact covers each, next to the one that accepts.
 - `NodeAdminConfiguration` (`Key`, `Enabled`) is built by a factory that fails closed and is registered once as a singleton. The committed

@@ -18,6 +18,22 @@ The user's own clicks on the page are not limited by these rules. A token with t
 whatever the rules say: **the scope is the outer limit, the rules work inside it**. `node.run` includes everything
 `node.read` allows, so a model needs one token.
 
+### 1.1 Who may let the Assistant use machines (D107)
+The machine tools of the AI Assistant need a switch per account, **"Assistant may use machines"**, in the accounts part of the GIS tray. It is stored and read by the rules of
+[07 §6.1](07%20-%20Security.md#61-who-may-write-shared-data-d99) (`users.assistant_machines`, off by default; a missing account, a missing column or an error means **no**).
+
+- **Who decides:** the **Superuser** for every account. Once organizations exist (track O, out of scope for now, D76), an **Org Admin** decides for the members of their own
+  organization, if the Superuser allowed the function there ([22 §4](22%20-%20Organizations%20and%20Permissions.md#4-functions-and-the-permission-rule)). Today there is no admin role below the Superuser, so only the Superuser decides. It is on for their own account first.
+- **Also needed:** the account may use the Assistant at all (`AllowedUserIds` in `Harness.json`). That list means **everyone** when it is empty, so it alone does not protect the
+  machine tools. Without the switch the tools are not offered to the model, and a call is refused.
+- **`create_node_script`** needs this switch and "May write own scripts" ([06 §4.3](06%20-%20Script%20Execution%20and%20Packages.md#43-who-may-write-scripts-and-the-record-d106)).
+- **The budget** is a limit per account and day for messages and for tokens. It covers the whole Assistant, because normal chat costs money too. The Superuser sets the amounts when phase 5
+  starts, from measured use. When it is used up, the Assistant says so and when it continues; running jobs go on.
+- **Opening the tools to every account** is the Superuser's decision, and only once the budget works.
+- What the Assistant may then do is unchanged: the rules below, with "Ask me" as the default (D61).
+
+Facts: without the switch no machine tool is offered and each refuses a direct call, also with an empty `AllowedUserIds`; a used-up budget stops the next message and no running job.
+
 ## 2. Actions and what the user may choose
 | Action | Deny | Ask | Allow | Default |
 |---|---|---|---|---|
@@ -88,7 +104,7 @@ A rule narrows an action to a script, a machine, or both:
 
 **Limits per subject**, which the user may lower or raise up to the account's own limits
 ([04 §8](04%20-%20Node%20Protocol.md#8-limits-enforced-in-code-not-by-prompt)): 5 active jobs and 20 new jobs per hour
-by default. They count inside the account's 20 active and 60 per hour. At most 20 requests may wait for an answer; more
+by default. They count inside the account's 20 active and 60 per hour. A workflow counts as one job in all of them (D87). At most 20 requests may wait for an answer; more
 are refused with 429. Waiting requests do not use up the account's 20 active jobs, so a model cannot block the user's
 own; each counts toward the subject's and the account's hourly limit when it is created. A `node.run` token lives at most 30 days.
 
@@ -145,7 +161,7 @@ question, 18 Dec") and has a delete button. Creating a `node.run` token asks for
 |---|---|
 | Routes (session only) | `GET node/user/ai/permissions`, `POST node/user/ai/permissions` (one subject's mode, actions, rules and limits), `POST node/user/ai/pause` `{ paused, cancelJobs }`, `POST node/user/jobs/{id}/approve` `{ nodeId?, always }`, `POST node/user/jobs/{id}/deny` |
 | Who is asking | Derived by the server from the credential, stored as `node.job.created_by`, and never read from the body: a personal access token → `AccessToken` with its id; a session with `X-DiGi-Subject: Assistant` → `Assistant`; a session without it → `User`. The header can only lower what a request may do, so forging it gains nothing. An unknown value is refused with 400. The browser relay neither sends nor forwards it |
-| Budget | A run by the Assistant also counts against the per-user turn and token budget that `Coding - AI Assistant.md` §8 requires before a host is opened beyond an allowlist. That budget does not exist yet; it is a condition of phase 5 ([12](12%20-%20Roadmap.md)) |
+| Budget | A run by the Assistant also counts against the per-user turn and token budget that `Coding - AI Assistant.md` §8 requires before a host is opened beyond an allowlist (§1.1, D107). That budget does not exist yet; it is a condition of phase 5 ([12](12%20-%20Roadmap.md)) |
 | Routes a `node.run` token may call | `POST node/user/jobs`, `POST node/user/jobs/{id}/cancel`, and every `node.read` route. Each checks the rules of §4 |
 | Table `node.ai_permission` | One row per subject: `id uuid` PK, `user_id` + e-mail copy ([05 §1.1](05%20-%20Database.md#11-the-account-key-and-the-user-directory)), `subject smallint` (`NodePermissionSubject`: `Undefined = 0`, `Assistant = 1`, `AccessToken = 2`), `access_token_id uuid NULL`, `mode smallint` (`NodePermissionMode`: `Undefined = 0`, `ReadOnly = 1`, `AskMe = 2`, `AutomaticOwnMachines = 3`, `Custom = 4`), `settings jsonb` (actions, rules, limits; ≤ 32 KiB), `updated_at`. `UNIQUE NULLS NOT DISTINCT (user_id, subject, access_token_id)` |
 | Pause | `node.ai_pause`: `user_id` PK, `paused_at`. Checked before the rules |

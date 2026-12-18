@@ -61,10 +61,12 @@ and cannot be muted.
 | A machine was updated to a new version | O | Info | — |
 | The **sandbox check failed** on a machine (it takes no jobs) | O; tray | **Decision** | Show diagnostics · Report problem |
 | The machine's specification changed: memory, processor, GPU or disk crossed a requirement boundary of a script the user ran recently | O | Notice | Open machine |
-| A machine was removed (by you, by "This wasn't me", or because your account was deleted) | O; members lose access | Notice / Security | — |
+| A machine was removed (by you, by "This wasn't me", by the operator for the whole account (D104, [04 §5.2](04%20-%20Node%20Protocol.md#52-stopping-one-account-d104)), or because your account was deleted) | O; members lose access | Notice / Security | — |
 | The trusted key list could not be refreshed; user scripts will stop on this machine in N days ([07 §5](07%20-%20Security.md#5-signing-and-key-management)) | O | Warning | Show diagnostics |
 
 ### 3.2 Sharing ([15](15%20-%20Shared%20Nodes.md))
+Built later, together with sharing (D103, [12](12%20-%20Roadmap.md#later-shared-machines-d103)).
+
 | Event | Who is told | Severity | Actions offered |
 |---|---|---|---|
 | You invited someone to a machine | O | Info | Withdraw |
@@ -85,15 +87,16 @@ and cannot be muted.
 |---|---|---|---|
 | A job was created, by you, by the **AI Assistant** after your confirmation, or by a **token** (its name) | C | Info; **Notice** when created by a token | Open job · Cancel |
 | A job **cannot start**: no machine that fits is available, or every one is paused, offline or below the minimum (checked 2 minutes after queueing, then hourly) | C | Warning | Choose another machine · Cancel |
+| A job has **waited 6 days** for a machine and will end tomorrow (D95) | C | Warning | Choose another machine · Cancel |
 | A job waits for **approval at the machine** (first run of a user script) | C; O at the tray | **Decision** | — on the web ("Approve it on Studio workstation"); Approve in the tray |
 | A job started on a machine | C | Info | — |
 | A job was **interrupted** (the machine went offline, slept or shut down) and waits for it | C | Warning | Cancel · Open job |
 | A job **resumed** on the same machine, or **moved** to another machine from its checkpoint | C | Notice | Open job |
 | A job **finished**, with the summary from its result (for example "12,000 buildings, 3 failed") and what it wrote (§4.2) | C | Notice | Result · Log |
 | A job **failed**, with the reason in plain words and what to try | C | Warning | Log · Run again |
-| A job was **cancelled**: by you, by the machine's owner, at the machine, because access was revoked, because its machine was removed, or because its script was withdrawn (`PackageDisabled`) | C | Notice; Warning if not by you | Run again |
+| A job was **cancelled**: by you, by the machine's owner, at the machine, because access was revoked, because its machine was removed, because its script was withdrawn (`PackageDisabled`), or because the operator stopped it (`StoppedByOperator`, D93) | C | Notice; Warning if not by you | Run again |
 | A job was **handed back** to the queue by the machine's owner or at the machine (D54, [15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) | C | Notice | Open job · Cancel |
-| A job **expired** (its machine did not come back in time, or came back without the running job) | C | Warning | Run again (from its last checkpoint) |
+| A job **expired** (its machine did not come back in time, came back without the running job, or no machine took it within 7 days, D95) | C | Warning | Run again (from its last checkpoint, if it has one) |
 | An expired job **finished late**: its result arrived within 7 days and was kept (D20) | C | Notice | Result · Log |
 | A result arrived after the job was cancelled or had finished elsewhere, and was not used | C | Notice | Log |
 | Results kept private: the account is not a shared-data writer, so the sink stored them as a workflow output instead of the shared table (D38) | C | Info | Download result |
@@ -118,8 +121,8 @@ messages and none that says it is done.
 | Event | Who is told | Severity | Actions offered |
 |---|---|---|---|
 | A workflow was started, by you, by the **AI Assistant** after your confirmation, or by a **token** (its name) | C | Info; **Notice** when started by a token | Open workflow · Cancel |
-| A workflow **finished**, with the summary of its final step and the elements that failed within its `maxFailed` ("48 of 50 variants, 2 failed") | C | Notice; Warning when elements failed | Result · Open workflow |
-| A workflow **failed**, with the step, the reason in plain words and what to try | C | Warning | Open workflow · Run again |
+| A workflow **finished**, with the summary of its final step and the elements that failed within its limit ("48 of 50 variants, 2 failed"; D101) | C | Notice; Warning when elements failed | Result · Open workflow · Run the missing ones again |
+| A workflow **failed**, with the step, the reason in plain words, what to try, and the results kept as outputs when too many elements failed (D101) | C | Warning | Open workflow · Run again |
 | A workflow is **stuck**: for 10 minutes none of its jobs has been running and none could start (no machine that fits is available, or every one left waits for its machine). Once, until it moves again | C | Warning | Choose another machine · Cancel |
 | A workflow was **cancelled**, not by you | C | Notice | Run again |
 | A member's workflow first used your machine | O (tray at the machine; web feed) | Info | Open "Jobs on this machine" |
@@ -128,6 +131,25 @@ messages and none that says it is done.
 in the claim history (`node.job_claim`) and shown in the workflow's details. Three things are still told per job, because
 somebody has to act on them or know about them: an approval that is waiting (at a machine, or for an AI model), a security event, and a disputed
 result. A run of a single script that the server executes as a one-step workflow counts as a job and follows §3.3.
+
+### 3.6 Operator alarms (D92)
+What is wrong with the service itself is told to the operator in the normal bell, under a category of its own, "Operator". The receivers are the accounts in
+`OperatorUserIds` (`Node.json`, by account id, **empty = nobody**, then only the server log has it). No other account sees these events.
+
+| Event | Severity |
+|---|---|
+| The free space is below the floor, or the artifacts are over their total ([18 §4.6](18%20-%20Workflows%20and%20Artifacts.md#46-limits-for-the-whole-server-d88)); again below half the floor | Warning |
+| The same server step failed three times in a row | Warning |
+| `NodeSweepService` has not finished a run for 15 minutes | Warning |
+| Unusually many pairing attempts: the global budget is used up ([07 §2](07%20-%20Security.md#2-threats-and-mitigations) T4) | Security |
+| A machine got its third dispute within 30 days; only the operator can clear it ([07 §6](07%20-%20Security.md#6-result-integrity)) | Decision |
+| `minimumVersion` is above the newest release and was ignored ([09 §5.1](09%20-%20Installer%20and%20Updates.md#51-security-releases-and-forced-updates-d91)) | Warning |
+
+- An alarm is raised once and again only after it was over. It names the machine or step, never a job's input, result or log.
+- The operator acts on the page "DiGi Node" in the GIS tray, through the operator routes ([04](04%20-%20Node%20Protocol.md#operator-routes-d92)).
+- A sweep that hangs cannot report itself, so the request that reads the events checks the time of its last run.
+- **Not covered yet:** whether the server runs at all. Until the check from outside exists (due before the official release), the operator's own tray turns red
+  when it cannot reach the server.
 
 The catalogue is the contract: a new action in DiGi.Node adds its event row here in the same change.
 
@@ -143,8 +165,12 @@ A panel in Settings → Nodes, plus "About this machine's data" in the tray. It 
 | Job inputs, results and logs | Your jobs | You. On a shared machine its owner *could* read them at the machine ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) | 90 days |
 | What each job read, produced and stored (§4.2) | The server; the tray's broker once it exists | You | With the job |
 | The activity feed | The server | You | 90 days |
+| The record of your own scripts: when one was saved or run, its name and hashes, and the machine, never the source (stage 2, [06 §4.3](06%20-%20Script%20Execution%20and%20Packages.md#43-who-may-write-scripts-and-the-record-d106)) | The server | You; the operator | 1 year |
+| Machine names, owners, states, job times and error types | The server | The operator too, on the page of D92. It shows no inputs, results or logs, but whoever runs the database *could* read them there | As above |
 | Your e-mail address, name and the text of a message, once mail is on ([21 §10](21%20-%20E-mail%20System.md#10-privacy)) | Your account | You; the e-mail provider | The record of a message 90 days, without its text |
 | Never collected | — | Serial numbers, MAC addresses, disk ids, user names, installed software, files outside the job folder | — |
+
+This table is also the basis of the privacy notice, which is written before the official release with external users (D105, [12](12%20-%20Roadmap.md#later-privacy-notice-and-terms-d105)).
 
 ### 4.2 "What this job did" (job details)
 Every job's details show, beyond status and result:
@@ -192,6 +218,7 @@ Each of these shows, before the user confirms, what will happen and what it allo
 | Machine offline, updates | always | on | on | off |
 | Sharing | always | on | on | on |
 | Info | always | — | off | — |
+| Operator (only accounts in `OperatorUserIds`, D92) | always | always | — | on |
 
 - The **feed always keeps everything**: preferences choose where an event *also* goes, never whether it is recorded.
 - The **E-mail** column is greyed out with "E-mail is not available yet" until e-mail is turned on (D40); the chosen

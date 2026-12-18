@@ -54,7 +54,7 @@ them, controlled from one place: the account's web pages. The same work is visib
 | N10 | **Transparent:** every action DiGi.Node takes for the user, on their machines or with their data, is recorded as an event and reaches them with who did it and what they can do next; every consent point says what it allows before it is given; the user can always look up what is collected and who can see it ([17](17%20-%20User%20Information%20and%20Notifications.md)) |
 
 ## 4. Scope
-**In scope (stages 1–3):** Windows 10/11 x64 nodes; one to five owners per node (co-owners, D53), who may share it with named DiGi accounts
+**In scope (stages 1–3):** Windows 11 x64 nodes (D90); one to five owners per node (co-owners, D53), who may share it with named DiGi accounts
 by invitation ([15](15%20-%20Shared%20Nodes.md)); each job runs as the account that created it; C# first, Python later.
 
 **Out of scope for now:**

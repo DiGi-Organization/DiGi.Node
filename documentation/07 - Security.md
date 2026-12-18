@@ -34,13 +34,13 @@ Risk = likelihood × impact before mitigation (H/M/L). "Residual" is after mitig
 | # | Threat | Risk | Mitigations | Residual |
 |---|---|---|---|---|
 | T1 | **Server compromise pushes malicious code to every node (botnet)** | H × catastrophic | System packages need the **offline release key**, so a compromised server cannot sign them. User packages signed by the online key run **only in the sandbox** (no network, no files). A user manifest carries its owner's account id, and a node refuses one whose owner is neither an owner of the node nor an account approved at the machine: this stops a bug from crossing tenants, though not a server that forges the field. Nodes reject unsigned or wrongly-signed packages before loading anything. The capability ceiling per trust level is compiled into the node, not read from the server (§3). The server key sits in a separate signer process whose identity alone can read it, not in the API worker (§5) | L: an attacker can burn CPU in the sandbox or write junk through the owner's own data routes |
-| T2 | **Stolen account runs code on the victim's machines** | M × H | Sandbox, as in T1. Stage 2: **first-run confirmation in the tray** for every new user-package hash ("Run 'X' from your account? Capabilities: gis.read"). The tray records approvals locally, per hash. A changed hash asks again, and no server flag can mark a package approved. The optional `AutoApproveOwnScripts` is a local setting only. The node cannot tell the owner's script from one an account thief saved, so turning it on accepts that risk, and the setting says so. Pairing and deletion need a fresh session. A Security event on a new script and a new pairing (feed, bell, tray; e-mail once turned on, D40) | L–M: with auto-approve on, sandboxed code runs |
+| T2 | **Stolen account runs code on the victim's machines** | M × H | Sandbox, as in T1. Stage 2: **first-run confirmation in the tray** for every new user-package hash ("Run 'X' from your account? Capabilities: gis.read"). The tray records approvals locally, per hash. A changed hash asks again, and no server flag can mark a package approved. The optional `AutoApproveOwnScripts` is a local setting only. The node cannot tell the owner's script from one an account thief saved, so turning it on accepts that risk, and the setting says so. Pairing and deletion need a fresh session. A Security event on a new script and a new pairing (feed, bell, tray; e-mail once turned on, D40). The operator stops one account with a new password and "Disconnect all machines of this account" (D104, [04 §5.2](04%20-%20Node%20Protocol.md#52-stopping-one-account-d104)) | L–M: with auto-approve on, sandboxed code runs |
 | T3 | **Malicious pairing (attacker's code, victim approves)** | M × M | The harm is data, not code: the victim's jobs, with their inputs, would run on the *attacker's* machine, and the attacker gains no code execution on the victim's. Controls: a **Security event on every new pairing** (pinned in the bell until read, a toast in the tray; e-mail once turned on, D40), with a one-click "This wasn't me" that revokes the node. Without e-mail a user away from the site learns of it at the next visit, so the 24-hour rule below carries more weight until then. A job that does not name its machine goes only to nodes **paired more than 24 h ago, through a grant older than 24 h** (own and shared machines alike, [05 §4](05%20-%20Database.md#4-claim-sql-shape)); a machine the user picked explicitly has no such wait. The approval page shows the machine name, OS and request country, and a single-use 10-minute code. The 10-node cap applies | L–M |
-| T4 | **Pairing-code brute force** | L | 8 characters from a 31-symbol alphabet (≈ 8.5 × 10¹¹ combinations) and a 10-minute life. Approval needs a signed-in user. Limits: 10 failed approvals per account per hour, then a 1-hour lockout with an alert; 10 pairing starts per IP per hour; a global budget with an alarm on spikes. A code is invalidated after 5 failed lookups against it | Negligible |
-| T5 | **Sandbox escape** (an AppContainer or kernel bug) | L × H | Job Object limits; child processes inherit the container's token and the Job Object, and the manifest's `resources.processes` caps them (§3, `process.spawn`; none by default, never for user packages); Windows kept up to date (the tray shows a warning when the OS is far behind); the startup canary (§4.3) catches a broken sandbox before any job runs | L |
+| T4 | **Pairing-code brute force** | L | 8 characters from a 31-symbol alphabet (≈ 8.5 × 10¹¹ combinations) and a 10-minute life. Approval needs a signed-in user. Limits: 10 failed approvals per account per hour, then a 1-hour lockout with an alert to the account; 10 pairing starts per IP per hour; a global budget with an alarm to the operator ([17 §3.6](17%20-%20User%20Information%20and%20Notifications.md#36-operator-alarms-d92)). A code is invalidated after 5 failed lookups against it | Negligible |
+| T5 | **Sandbox escape** (an AppContainer or kernel bug) | L × H | Job Object limits; child processes inherit the container's token and the Job Object, and the manifest's `resources.processes` caps them (§3, `process.spawn`; none by default, never for user packages); only Windows 11 versions that still get security updates receive jobs, with a warning when the last update is older than 60 days (D90, [09 §6.1](09%20-%20Installer%20and%20Updates.md#61-supported-windows-d90)); the startup canary (§4.3) catches a broken sandbox before any job runs | L |
 | T6 | **Node identity theft** (malware, backups, a shared PC) | M × M | **Proof of possession from phase 1 (Q4, D37):** the node key is a non-exportable P-256 key, TPM-backed where present, created at pairing; the server holds only its public key. Nothing usable is stored on disk: the 15-minute session token lives in the tray's memory, so a backup or a copied data folder holds no secret ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)). The worker never sees the key or the session token. **Key rotation is enforced by the server:** a session of a key older than 30 days opens only the rotate routes. Revocation by deleting the machine ends its sessions at once. **A session token alone can do exactly this:** send heartbeats, claim jobs for this machine (with their inputs), report on jobs it holds, upload their outputs, download their packages, read the machine's events and access list, and switch sharing **off**. It cannot rotate the key, give consent for shared jobs or approve an account, or remove the machine: those need a signature by the node key ([04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-need-the-node-key)). It opens no user route, so it cannot read the user's other data, create jobs or pair. Use from a new country raises a Security event | L: malware on the machine can use the key while it is there (out of scope, §1); administrator malware can extract a **software** key, not a TPM key |
 | T7 | **Job token abuse** (leaked from the broker, a log or a dump) | L × M | 15-minute life, bound to the job's lease, capability-scoped. Never written to logs (Serilog templates log ids and hashes only). Dropped when the job ends | L |
-| T8 | **Result poisoning of shared data** | M × H | **Decided (Q6, D38):** nodes hold no write capability on shared tables; only server sinks write them (D30, [18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)). A sink writes only for accounts in `SharedDataWriterUserIds` (empty = nobody); other accounts get their results as a private workflow output. Every batch, trusted or not, passes a **2 % server re-solve**; a disagreement rejects the whole batch and marks the machine disputed. Rows keep `user_email` provenance (§6) | L: a trusted writer who fakes a few buildings in a large batch may pass the 2 % sample; the existing GIS write routes stay open to every account while `AllowUpdateSolarRadiationData` is on, until their own issue lands ([12](12%20-%20Roadmap.md) 2.7) |
+| T8 | **Result poisoning of shared data** | M × H | **Decided (Q6, D38):** nodes hold no write capability on shared tables; only server sinks write them (D30, [18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)). A sink writes only for accounts with the switch "May write shared data" (§6.1, off by default); other accounts get their results as a private workflow output. Every batch, trusted or not, passes a **2 % server re-solve**; a disagreement rejects the whole batch and marks the machine disputed. Rows keep `user_email` provenance (§6) | L: a trusted writer who fakes a few buildings in a large batch may pass the 2 % sample; the existing GIS write routes stay open to every account while `AllowUpdateSolarRadiationData` is on, until their own issue lands ([12](12%20-%20Roadmap.md) 2.7) |
 | T9 | **Unsafe deserialization** (`_type` / `System.Type` from network JSON) | M × H | The worker and the server check `_type` against an allowlist of assemblies before deserialising (`Coding - AI Assistant.md` §6.5). `VariableType` no longer carries `System.Type` across the network ([06 §9](06%20-%20Script%20Execution%20and%20Packages.md#9-changes-needed-in-digiscripting)). Size caps before parsing | L |
 | T10 | **Update channel hijack** (fake update, malicious server, downgrade) | L × catastrophic | Velopack feed only over HTTPS from a fixed host. Releases are **not** Authenticode-signed for now (Q18, [09 §3](09%20-%20Installer%20and%20Updates.md#3-code-signing)), which does not weaken this: the updater checks the package SHA from the release index. The index itself is signed with the **offline release key** and checked by the tray before it applies anything (§5), so a compromised server cannot ship a tray. **Monotonic versions:** the tray refuses any update to a version lower than or equal to its own. A key list that drops a currently trusted release key is refused unless it is signed by that key | L |
 | T11 | **Denial of service on the user's machine** (fork bomb, memory, disk, CPU), also by several jobs together | M × M | A **budget Job Object** caps all jobs together (CPU hard cap, memory backstop); each job's nested Job Object holds its reservation (memory limit, its own cores, active-process limit from the manifest), wall clock; the claim reserves before it starts a job; the tray stops claiming and interrupts the newest job under memory pressure ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). Scratch folder quota checked by the tray (disk usage polled; job killed above the cap). "Only when idle" and "Pause" in the tray | L |
@@ -192,12 +192,17 @@ stored in **different places**, so a lost, broken or stolen medium does not stop
 with the next key, drops the old public key and adds a new next one. If both are lost, no installed tray accepts an
 update any more, and every user has to install DiGi Node again.
 
-**Accepted residual: a stolen release key cannot be revoked at once.** A tray trusts the public keys compiled into it, so it
+**Who may use the keys (D96, 2026-12-18).** For now the owner alone holds both. Without the owner there are no updates, but installed machines keep working, and
+the kill switch and "Stop now" need no release key. **Before stage 2 or the official release with external users, whichever comes first,** the second key is
+sealed with a trusted person, with written instructions and its passphrase kept separately. From stage 2 on this is more than a convenience: without a newly signed
+key list all user scripts stop within 90 days (below). The software needs no change for it.
+
+**Accepted residual (confirmed by the owner, D96): a stolen release key cannot be revoked at once.** A tray trusts the public keys compiled into it, so it
 trusts a stolen key until it installs a release that drops it. To use the stolen key an attacker must also serve the update or
 package, which means controlling `api.digiproject.uk` or its TLS. The answer is to publish a release signed with the next key at once; trays that are
-switched on take it within their normal update check, and the operator can stop all node features with the kill switch meanwhile. A
+switched on take it within their normal update check, and the operator can meanwhile stop everything at once, running jobs included (D93, [04 §5.1](04%20-%20Node%20Protocol.md#51-stop-now-d93)). A
 remote revocation list would need a third key above both, kept just as safely, which moves the problem rather than
-solving it. This is looked at again if the number of installations grows beyond people the operator can reach.
+solving it. This is looked at again before the official release with external users, and whenever the number of installations grows beyond people the operator can reach.
 
 **What the signer checks (server key).** The signer is a program, not a signing function, because the API that calls it may be the part
 that is compromised. It signs only when all of this holds, and refuses on anything else, an error or an unknown field included:
@@ -241,20 +246,20 @@ fields, wrong hour counts and non-finite numbers, not plausible false values. Ac
 | R2. Staging per account | Each account publishes into its own layer; readers choose | Every GIS read path changes |
 | **R3. Spot verification** ✅ | The server re-solves a random sample and compares within tolerance (`reference_parity_tolerance`: bound a percentile, not the maximum) | 2 % of the server CPU that was saved |
 | R4. Redundancy (BOINC style) | The same work unit on two nodes of different owners; accept on agreement | 2× compute, and no public pool to pick an independent second machine from. Not planned |
-| **R5. Trusted writers** ✅ | A sink writes shared data only for accounts in `SharedDataWriterUserIds` | One configuration key |
+| **R5. Trusted writers** ✅ | A sink writes shared data only for accounts with the switch "May write shared data" (§6.1) | One column and a switch in the GIS tray |
 
 **Decision (Q6, D38): R5 + R3, and no node write capability on shared tables.**
 1. **Only server sinks write shared tables** (D30). `gis.write.*` on a shared table is refused at package publishing
    (§3), and the broker escape hatch ([18 §3.3](18%20-%20Workflows%20and%20Artifacts.md#33-the-broker-based-task-stays-as-an-escape-hatch))
    gets read capabilities only.
 2. **Trusted writers.** A sink such as `server.gis.storesolarradiation` writes only for the job creator's account if
-   it is in `SharedDataWriterUserIds` (in `Node.json`, its own key, by account id, **empty = nobody**, a fact per
+   its switch "May write shared data" is on (§6.1, D99; off by default, a fact per
    meaning, as `Coding - AI Assistant.md` §3.2 asks). For any other account the workflow still runs and the results
    are kept as a private workflow output for 90 days ("Results kept private", [17](17%20-%20User%20Information%20and%20Notifications.md)).
    This gates *publishing*, not *using* DiGi.Node, so D36 stands.
 3. **Spot verification for every batch, trusted writers included.** The sink re-solves a random **2 %** of the
-   buildings **of each machine** in the batch, and **at least 5 per machine** (all of them when there are fewer), on the server, with the solver version the node reported, and compares them
-   within the parity tolerance at a percentile bound. Counting per machine means that small batches are not checked less, and a machine's
+   buildings **of each machine** in the batch, and **at least 5 per machine** (all of them when there are fewer), on the server, and compares them
+   within the limits of §6.2 (D100). The server has only its own solver version: a batch made with another one is kept private and not checked (D102, [06 §5.1](06%20-%20Script%20Execution%20and%20Packages.md#51-how-long-old-versions-stay-usable-d102)). Counting per machine means that small batches are not checked less, and a machine's
    few buildings cannot hide among those of others. Agreement: the batch is written. **Disagreement: nothing of the
    batch is written**, the owner and the job creator get an event, and the machine is marked **disputed** (shown on
    the Nodes tab) until its owner clears the mark. A disputed machine is not chosen by "any of my machines" or "any
@@ -269,7 +274,47 @@ fields, wrong hour counts and non-finite numbers, not plausible false values. Ac
 
 **Residual:** a trusted writer who fakes a few buildings in a large batch passes with high probability; the defence
 there is that the writer is trusted and named in `user_email`. The direct GIS write routes, outside DiGi.Node, keep
-the service-wide flag until they check the same writer list ([12](12%20-%20Roadmap.md) issue 2.7).
+the service-wide flag until they check the same switch ([12](12%20-%20Roadmap.md) issue 2.7).
+
+### 6.1 Who may write shared data (D99)
+A switch per account, **"May write shared data"**, decides it. It is off for every account; the operator turns it on for their own at the set-up of issue 2.7, and later for
+others when wanted.
+
+- **Where:** in the accounts part of the GIS tray, next to creating a user and setting a password. No page of the website has it, because no page checks the
+  Superuser level today ([22 §0](22%20-%20Organizations%20and%20Permissions.md#0-two-accounts-are-enough-for-now)).
+- **Stored** as `users.shared_data_writer` (`boolean NOT NULL DEFAULT false`) in the user database, so the node sinks and the direct GIS routes read the same value. DiGi.Node
+  reads it through `IUserDirectory.IsSharedDataWriterAsync(userId)`. A missing account, a missing column or an error means **no**.
+- **When it counts:** at the moment of storing, not when the job was created, and without a cache. Switching it off therefore stops the very next write. Results stored earlier stay.
+- **An account without it** still computes and sees its results: a workflow keeps them as a private output, and the website shows a solar result without storing it
+  and without an error.
+- Every change is written to the server log with the account and the time.
+
+The switch says who is trusted, not that a result is right: the spot check of §6 applies to every writer. If track O is built, this switch becomes a permission there.
+
+Facts: off, missing column, missing account and database error each refuse; on accepts; a job created while it was on and stored after it was switched off ends as a
+private output; the website shows the result of an account without the switch and reports no error.
+
+### 6.2 How much a solar result may differ (D100)
+Processors can round differently, so exact equality could reject an honest machine, and too much room would hide a fault. The spot check and the pilot's comparison use
+the same limits. **Starting values,** until the measurement below:
+
+| Quantity | 99 % of the values within | No single value above |
+|---|---|---|
+| Hourly shading factors, sky and ground visibility (0 to 1) | 1e-9 | 1e-6 |
+| Irradiation and energy per surface, relative | 0.0001 % | 0.1 % |
+| Energy per building, relative | — | 0.1 % |
+| Set of surfaces, number of hours, solver version | exactly equal | — |
+
+- **Two limits:** the percentile, taken over all values of a machine's sample, finds small errors everywhere. The hard limit finds one clearly wrong building, also when
+  only 5 are checked. One value beyond it is a disagreement (D38).
+- **Where they come from:** the solver's own parity facts (`DiGi.Solar.xUnit`, `ShadingSolverCPU.cs`) found 96 to 100 % of the shading factors equal between a processor
+  and a graphics card on one PC, with a largest difference of 2.2e-16. Their bounds are 1e-12 and 1e-9. No measurement across different processors is known, hence the extra room.
+- **Measurement (issue 2.1):** the pilot's county part is solved on at least three processor types, the server included. The report shows the distribution of the
+  differences per quantity, and the absolute difference below which a value near zero counts as equal. **The owner approves the final values** before 2.1 is closed.
+- **An honest machine beyond the limits** is a finding: its cause is looked for first. The limit is not simply raised.
+- The values are constants stored per solver version, so a new solver can have its own.
+
+Facts: a difference just inside each limit passes and one just outside is rejected; one wrong building among 5 is found; a missing surface or hour is rejected.
 
 ## 7. Privacy
 - A node sends its machine name and a **specification**: CPU model and core counts, memory, GPU models and memory,
@@ -281,6 +326,7 @@ the service-wide flag until they check the same writer list ([12](12%20-%20Roadm
   already read. On a shared node it passes through a machine the job owner does not control (T24).
 - A member sees a shared machine's display name, status and capacity, never its Windows name, OS, country or other
   members; the owner sees each member's e-mail ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)).
+- The operator's page shows machines and jobs without inputs, results or logs (D92). Whoever has access to the database could still read those.
 - The operator (anyone with database access) can see each account's machine names and hardware, and could correlate
   them across accounts. The Settings page says what is collected. Revoked nodes are deleted after 30 days ([05 §5](05%20-%20Database.md#5-retention)).
 - The user can always see what is collected, who can see it and for how long ([17 §4.1](17%20-%20User%20Information%20and%20Notifications.md#41-what-digi-node-collects-panel)),

@@ -4,6 +4,10 @@ How one node serves several DiGi accounts: who may run what on someone else's ma
 are scheduled and isolated, and what each side can see. The protocol changes are in [04](04%20-%20Node%20Protocol.md),
 the tables in [05](05%20-%20Database.md), the threats in [07](07%20-%20Security.md) (T24–T27).
 
+> [!NOTE]
+> **Built later (D103):** case A waits for a third account or a concrete need, and comes at the latest before the official release with external users ([12](12%20-%20Roadmap.md#later-shared-machines-d103)). Until then only the
+> account that paired a machine can use it. The rules below, and the sharing parts of the other documents, apply from then on. Case B works from phase 1.
+
 ## 1. Two meanings of "many users"
 | Case | Example | Design |
 |---|---|---|
@@ -125,7 +129,8 @@ A node runs as many jobs as its machine budget fits ([06 §3.2](06%20-%20Script%
 1. The owners' jobs first, if the tray setting `OwnerJobsFirst` is on (default on).
 2. Then the account **served least recently on this node** (`node.node_access.last_served_at`, set at every claim),
    so one member's queue of 20 jobs cannot starve the others.
-3. Within one account: never-claimed jobs first, then by `created_at` (the queue guideline's fairness rule,
+3. Within one account: single jobs before the jobs of a workflow (D87), so that a small job does not wait behind a large
+   workflow. Then never-claimed jobs first, then by `created_at` (the queue guideline's fairness rule,
    `Coding - PostgreSQL Distributed Queue Processing.md` §3).
 
 There is **no pre-emption** (D54): a running member's job is never stopped automatically because an owner queued one.
@@ -274,5 +279,5 @@ to run in parallel share **one** node (case A), which has one budget.
 | [07](07%20-%20Security.md) | T13 updated; T24 (owner reads a member's job), T25 (a member's code on the owner's machine), T26 (residue between users) |
 | [08](08%20-%20Tray%20Application.md) | `AcceptSharedJobs`, `OwnerJobsFirst`, the turn between Windows profiles (D55); the job owner in the window |
 | [10](10%20-%20Web%20UI.md) | Share dialog, "Shared with me", invitations, owner's view of member jobs, machine picker groups |
-| [12](12%20-%20Roadmap.md) | Phase 3 issues 3.1–3.4 |
+| [12](12%20-%20Roadmap.md) | "Later: shared machines", issues 3.1–3.4 (D103) |
 | [13](13%20-%20Decisions%20and%20Open%20Questions.md) | D16–D18; Q26–Q29 |

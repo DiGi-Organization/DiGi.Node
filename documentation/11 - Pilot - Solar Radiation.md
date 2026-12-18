@@ -59,7 +59,7 @@ list tell the user where a large one belongs. P0 replaces these figures with mea
 
 **Sandbox:** `"sandbox": "Lpac"` (D42): managed code only, no native tool, no GPU; the package's start fact runs it under
 LPAC. **Capabilities:** none on the node. The server source reads the tiles, and the server sink spot-checks 2 % of each batch and
-writes the results only for an account in `SharedDataWriterUserIds` (D38); other accounts get them as a private output ([18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)).
+writes the results only for an account that may write shared data (D38, D99, [07 §6.1](07%20-%20Security.md#61-who-may-write-shared-data-d99)); other accounts get them as a private output ([18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)).
 `skipExisting` is applied by the source, which leaves solved buildings out of the tiles.
 
 **Progress:** the engine reports a running building count (`ProcessedBuildingCount`). The total is the number of
@@ -112,17 +112,28 @@ average model, a 250 m tile and a 100 m maximum radius:
 ## 5. Phases
 | Phase | Work | Exit criterion |
 |---|---|---|
-| **P0 — measure today, no new code** | Run the existing client task `UIWebAPIBuildingSolarRadiationSolveTask` from a workstation against `api.digiproject.uk` for one mid-size county part. Record bytes in and out (a proxy log or `HttpClient` handler counters), wall time, workstation CPU, server CPU during the run, whether responses are compressed, the proxy's `client_max_body_size` and `proxy_read_timeout`, and the time to re-read the references of the county part (decides R5) | A table of real figures replacing the §4 estimate |
+| **P0 — measure today, no new code** | Run the existing client task `UIWebAPIBuildingSolarRadiationSolveTask` from a workstation against `api.digiproject.uk` for one mid-size county part. Record bytes in and out (a proxy log or `HttpClient` handler counters), wall time, workstation CPU, server CPU during the run, whether responses are compressed, the proxy's `client_max_body_size` and `proxy_read_timeout`, and the time to re-read the references of the county part (decides R5) | A table of real figures replacing the §4 estimate, and the row of §5.1 that applies |
 | P1 — refactors and server steps | R2 (and R3 if cheap); the server steps `server.gis.buildingtiles`, `server.gis.epw` and `server.gis.storesolarradiation` | GIS tray unchanged in behaviour; the sink refuses a result for a building outside its tile; facts green |
 | P2 — package and workflow | `DiGi.Node.Packages.Solar` (a step), publish, closure check, sign, upload; the signed system workflow definition | The package passes the closure check, and the canary node runs it on a tile artifact |
-| P3 — end to end | Run from Settings → Nodes on one machine, cancel mid-run, re-run with `skipExisting`, compare results with a server run on the same county | Results match within the solver's tolerance (bound a percentile, not the maximum). Cancellation ≤ 15 s. A job queued for an idle machine starts within 2 s (long-poll, D39). Progress visible in both UIs |
+| P3 — end to end | Run from Settings → Nodes on one machine, cancel mid-run, re-run with `skipExisting`, compare results with a server run on the same county | Results match within the limits of [07 §6.2](07%20-%20Security.md#62-how-much-a-solar-result-may-differ-d100) (D100). Cancellation ≤ 15 s. A job queued for an idle machine starts within 2 s (long-poll, D39). Progress visible in both UIs |
 | P4 — fan-out | "Split by county part" on the run form: one job per part, spread across available machines | Two machines finish one region in about half the time |
+
+### 5.1 Limits that decide what follows P0 (D86)
+P0 runs before the rest of phase 1. The limits were fixed before the measurement. The share is **the server's CPU time for the reads, the storing and the
+2 % spot check, divided by the CPU time of the solve itself**, for the same buildings. The spot check is calculated from the solve (P0 has none yet), and the
+report names both processors, because the two times come from different machines.
+
+| Share | What follows |
+|---|---|
+| Up to 25 % | Go on as designed |
+| Over 25 %, up to 50 % | The cached, compressed tile bundle (§4, conclusion 2) is built before the pilot |
+| Over 50 % | Phase 2 does not start with this task; the owner chooses another pilot task |
 
 ## 6. Acceptance criteria (pilot done)
 - A user installs DiGi Node from Settings → Nodes, pairs it, and sees it green within 15 s.
 - They run "Solar radiation" for a county part on that machine from Settings → Nodes, see live progress in the browser and the
   tray, and cancel it from either side.
-- Results land in `building_solar_radiation` with `user_email` set to the owner and match a server run.
+- Results land in `building_solar_radiation` with `user_email` set to the owner and match a server run, reached in the two steps of §6.1.
 - Deleting the machine stops a running job within 5 s and the machine disappears from the list.
 - An update published during the pilot is offered in the tray, applied with one click, and the machine reappears with
   the new version.
@@ -131,4 +142,13 @@ average model, a 250 m tile and a 100 m maximum radius:
   ([16 §10](16%20-%20Interruptions%20and%20Slow%20Networks.md#10-facts-and-gate-checks)).
 - **Slow network:** the job completes over a 1 Mbit/s link with 500 ms round trip and 5 % loss, and over a 1-minute
   and a 15-minute cable pull, without a lost lease while renewals were only delayed.
-- **Not part of the pilot:** running it on a shared machine. Shared nodes ship in phase 3 (D52), and that check is in the phase-3 gate ([12](12%20-%20Roadmap.md#shared-nodes-15)).
+- **Not part of the pilot:** running it on a shared machine. Shared machines come later (D103), and that check is in their own gate ([12](12%20-%20Roadmap.md#later-shared-machines-d103)).
+
+### 6.1 Writing to production in two steps (D99)
+A node result and a server result share one key (`SolarSolverVersion` is the constant 1), so a new one overwrites the old one and nothing would be left to compare. Therefore:
+
+1. **Compare first.** The workflow runs with `skipExisting` off, so that buildings with a stored result are solved too, and with the owner's switch "May write shared data" off, so its results stay a private output. They are compared with a server run of the same buildings.
+2. **Then store.** When they match, the existing rows of that county part are exported to a file, because there are no backups yet (D89). The switch is turned on, and the same
+   county part runs again with `skipExisting` off and is stored in the production table. If anything looks wrong, the file puts the old rows back.
+
+It is **one mid-size county part** (by `id`) with the default radii 0, 50 and 100 m. P0 uses the same one, and the owner names it when P0 starts.

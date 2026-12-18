@@ -99,7 +99,7 @@ stateDiagram-v2
 The web shows `Interrupted` as **"Waiting for Laptop to reconnect (8 min)"** (for a job that is not re-runnable: "Only
 Laptop can continue this job. Waiting up to 24 h", with Cancel), then "Queued (resumes from 35 %)" or
 "Machine went offline" for `Expired`. An expired job has **Run again**, which creates a new job with the same input and
-`resumeFromJobId`, so that it starts from the old job's last checkpoint (§4).
+`resumeFromJobId`, so that it starts from the old job's last checkpoint (§4). With another package version it starts from the beginning (D102, [06 §5.1](06%20-%20Script%20Execution%20and%20Packages.md#51-how-long-old-versions-stay-usable-d102)).
 
 ## 4. Checkpoints
 A checkpoint is a small JSON document from the package that says how far it got. It is stored **on the server**
@@ -197,6 +197,10 @@ uploads the declared outputs of that claim, as the job's creator: it reads nothi
 that claim would be accepted and the job's account still has access to the node. Every output is uploaded before the
 `complete` is posted, so a job never becomes `Succeeded` with a file missing.
 
+**The server is short of space (D88, [18 §4.6](18%20-%20Workflows%20and%20Artifacts.md#46-limits-for-the-whole-server-d88)).** An upload answered with 503 `StorageFull` is tried again after its
+`Retry-After`, and the files stay in the outbox. The tray keeps renewing the lease meanwhile, so finished work is not given to another
+machine and done twice.
+
 **A late result of an expired job is accepted for 7 days (D20).** A job may finish on Friday without a network and the PC stay off until
 Monday, when a job that is not re-runnable has long been `Expired`. A `complete` for an `Expired` job within
 `lateResultDays` = 7 of its end therefore moves it to `Succeeded` with `finished_late = true`; the creator is told, and the web shows
@@ -236,8 +240,9 @@ DPAPI keys, which S4U cannot open; whether a TPM key opens under S4U is untested
 | Shutdown or restart (`SessionEnding`) | Calls `ShutdownBlockReasonCreate("A DiGi job is running (35 %)")`, so Windows names the job on its "apps are preventing shutdown" screen. It does not block. On `SessionEnded`: `POST node/jobs/{id}/abandon { claimId, reason: Shutdown }` with a 2 s timeout, then kills the worker. After the restart, §6.2 |
 | Sleep (`PowerModeChanged` Suspend) | `POST .../abandon { reason: Sleep, workerAlive: true }` with a 2 s timeout. The worker is frozen with the machine |
 | The user returns with `OnlyWhenIdle` on | CPU jobs continue under a 10 % cap; a `gpu` job is handed back with `abandon { reason: UserActive, workerAlive: false }` and resumes or runs again by §5 (D46) |
+| On battery with `RunOnBattery` off | No new jobs. A running job goes on down to 30 % battery, then `abandon { reason: OnBattery, workerAlive: false }` ([08 §5.1](08%20-%20Tray%20Application.md#51-on-battery-d94), D94) |
 | Resume from sleep | `POST .../resume { workerAlive: true }` at once. On 200 the frozen worker continues. On 409 the tray kills it |
-| Keeping the machine awake | While a job runs, `SetThreadExecutionState(ES_CONTINUOUS \| ES_SYSTEM_REQUIRED)` stops **idle** sleep. A closed lid or the Sleep button still sleeps. Setting `KeepAwakeWhileRunning`, default on ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)) |
+| Keeping the machine awake | While a job runs and the machine is plugged in (D94), `SetThreadExecutionState(ES_CONTINUOUS \| ES_SYSTEM_REQUIRED)` stops **idle** sleep. A closed lid or the Sleep button still sleeps. Setting `KeepAwakeWhileRunning`, default on ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)) |
 | Exit during a job | "A job is running. Hand it back and exit, or cancel it?" **Hand back** posts `abandon { reason: NodeExit }`: the job becomes `Interrupted`, and is resumed when the tray starts again, unless another node took it after the window (§3). **Cancel** ends it `Canceled` |
 | Update during a job | The update waits for the job by default ("Update when the job finishes", [09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)). Updating now hands the job back (`reason: Update`) and resumes after the restart |
 

@@ -14,7 +14,8 @@ the relay calls. Route and parameter names below are the proposal. Once a route 
   owned by someone else (never 403, which would confirm it exists), 409 for a state conflict (a job already finished,
   a lease lost), 413 when a body is over its limit, 426 when the node is below the minimum version, 429 for rate
   limits, 503 when the database is unavailable or `NodeServiceDisabled` when the `Node.json` kill switch is off (D36;
-  the heartbeat is then answered with that reason and nothing is claimed). Never an empty 200 for a failure.
+  the heartbeat is then answered with that reason and nothing is claimed) or `StorageFull` when the server is short of space (D88,
+  [18 §4.6](18%20-%20Workflows%20and%20Artifacts.md#46-limits-for-the-whole-server-d88)). Never an empty 200 for a failure.
 - **Access:** every signed-in account may use the node routes (D36); there is no allowlist. Anonymous calls get 401.
 - **Every node transition is idempotent and claim-checked:** it carries the `claimId` of the claim it belongs to.
   Repeating a transition that already happened answers 200 with the current state, because a response can be lost
@@ -174,11 +175,12 @@ Request:
   "state": 1, "busyReason": 0, "sandboxOk": true, "jobs": [ { "jobId": "5b0c…", "claimId": "e91d…" } ],
   "budget": { "threads": 24, "memoryMiB": 39321, "diskGiB": 50, "maxConcurrentJobs": 0 }, "availableMemoryMiB": 30210,
   "specificationHash": "6c1f…", "specification": null, "onBattery": false, "downKbps": 48000, "rttMs": 31,
-  "settings": { "maxCpuPercent": 75, "maxMemoryPercent": 60, "onlyWhenIdle": false, "acceptSharedJobs": false, "ownerJobsFirst": true } }
+  "settings": { "maxCpuPercent": 75, "maxMemoryPercent": 60, "onlyWhenIdle": false, "runOnBattery": false, "acceptSharedJobs": false, "ownerJobsFirst": true } }
 ```
 Response:
 ```json
-{ "jobAvailable": true, "cancelJobIds": [], "minimumVersion": "0.1.0", "latestVersion": "0.1.4",
+{ "jobAvailable": true, "cancelJobIds": [], "minimumVersion": "0.1.0", "latestVersion": "0.1.4", "minimumWindowsBuild": 26100,
+  "nextMinimumVersion": null, "nextMinimumVersionAt": null, "problemReportAddress": null,
   "nextHeartbeatSeconds": 15, "maxWaitSeconds": 10, "displayName": "Studio workstation", "keyListSerial": 7, "accessSerial": 4, "eventSerial": 112,
   "leaseSeconds": 120, "resumeWindowSeconds": 600, "resumeLimitSeconds": 86400, "specificationRequested": false, "consentRequested": false }
 ```
@@ -190,7 +192,7 @@ Response:
   why: `BudgetFull = 1` (its reservations or `maxConcurrentJobs` leave no room for any job), `OtherWindowsUser = 2`
   when another Windows profile on the same PC runs jobs or is due its turn (D55; `jobAvailable` is answered as usual, [15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)),
   `LowMemory = 3` (available memory below `MinFreeMemoryGiB`), `UserActive = 4` (`OnlyWhenIdle` is on and the user
-  used the PC in the last 5 minutes, D46). A node running jobs with room left stays `Idle` and keeps claiming.
+  used the PC in the last 5 minutes, D46), `OnBattery = 5` (on battery, and `RunOnBattery` is off, [08 §5.1](08%20-%20Tray%20Application.md#51-on-battery-d94)). A node running jobs with room left stays `Idle` and keeps claiming.
 - `jobs` lists every job the node holds; `budget` is its machine budget from the tray settings and `availableMemoryMiB`
   the measured free physical memory ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). The server stores both and subtracts its own record of the
   reservations, never the node's, when it claims.
@@ -212,6 +214,7 @@ Response:
 | Removed | — (hidden) | `revoked_at IS NOT NULL` |
 | Pending | grey ring | Paired, never seen |
 | Update required | amber | `app_version < minimumVersion` (the node gets no jobs) |
+| Windows too old | amber | `os_build` is below `minimumWindowsBuild` or unknown (the node gets no jobs, [09 §6.1](09%20-%20Installer%20and%20Updates.md#61-supported-windows-d90)) |
 | Sandbox check failed | amber | `sandbox_ok = false`. The details say "This machine failed its security check and runs no jobs. Restart DiGi Node, or reinstall it" |
 | Checking connection | grey | The server started less than 180 s ago and has not heard from the node since ([16 §7.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#71-after-a-server-restart)) |
 | Unavailable · job waiting | **red** | Unavailable (next row) and it holds an `Interrupted` job; shows the time left in the resume window, or until the 24-hour limit for a job no other machine may run |
@@ -236,7 +239,8 @@ and so that the claim never gives a machine a job it cannot run (§4, [06 §2.1]
   "cpu": { "model": "AMD Ryzen 9 7950X 16-Core Processor", "physicalCores": 16, "logicalProcessors": 32, "baseClockMHz": 4500 },
   "memoryMiB": 65536,
   "gpus": [ { "name": "NVIDIA GeForce RTX 5090", "vendor": "NVIDIA", "dedicatedMemoryMiB": 32768, "direct3D12": true } ],
-  "freeDiskGiB": 812, "osVersion": "Windows 11 Pro 24H2 (26100)", "dotNetRuntime": "10.0.1", "hasBattery": false,
+  "freeDiskGiB": 812, "osVersion": "Windows 11 Pro 24H2 (26100)", "osBuild": 26100, "osUpdatedAt": "2026-12-09",
+  "dotNetRuntime": "10.0.1", "hasBattery": false,
   "benchmark": { "singleThread": 1480, "multiThread": 31200, "threads": 24, "version": 1, "measuredAt": "2026-12-17T08:12:00+01:00" } }
 ```
 
@@ -247,7 +251,8 @@ and so that the claim never gives a machine a job it cannot run (§4, [06 §2.1]
 | `memoryMiB` | `GlobalMemoryStatusEx` (`ullTotalPhys`) | "64 GB" |
 | `gpus[]` | DXGI `EnumAdapters1` (software adapters skipped): `Description`, `VendorId`, `DedicatedVideoMemory`; `direct3D12` = `D3D12CreateDevice` on the adapter at feature level 11_0 with no output device succeeds | "RTX 5090, 32 GB, DirectX 12" |
 | `freeDiskGiB` | `DriveInfo.AvailableFreeSpace` of the volume holding `DiGi.Node.Data\` (cache and job folders), rounded down to whole GiB | "812 GB free" |
-| `osVersion`, `dotNetRuntime` | `RuntimeInformation`, the registry `CurrentVersion` key | "Windows 11 Pro 24H2" |
+| `osVersion`, `osBuild`, `dotNetRuntime` | `RuntimeInformation`, the registry `CurrentVersion` key | "Windows 11 Pro 24H2" |
+| `osUpdatedAt` | The day of the last Windows quality update; source found in issue 1.7 ([09 §6.1](09%20-%20Installer%20and%20Updates.md#61-supported-windows-d90)) | "Windows updated 9 days ago"; a warning after 60 days |
 | `hasBattery`; live `onBattery` | `GetSystemPowerStatus` | "Laptop", "on battery" |
 | `benchmark` | The canary package times a fixed CPU workload (§3.2) | "Speed 31,200 (single 1,480)" |
 
@@ -404,8 +409,49 @@ transitions are accepted only with the job's current `claimId` from the node tha
 | Machine deleted | Revocation → 401 → the tray kills the worker | ≤ 5 s |
 
 In the worker, `cancel` trips the `CancellationToken` passed to the entry point. After a **10 s grace period** the tray
-kills the job object, whatever the code does. Only a requested cancellation ends as `canceled`: a timeout or a crash
+kills the job object, whatever the code does. Only "Stop now" skips the grace period (§5.1). Only a requested cancellation ends as `canceled`: a timeout or a crash
 ends as `failed`, with the reason. This matches the `CancelableBackgroundTask` rule in `Coding - Background Tasks.md` §1.
+
+### 5.1 Stop now (D93)
+Withdrawing a package and the kill switch let running jobs finish, which is right for an old version but not for a harmful one. The operator therefore has
+a separate **Stop now**:
+
+| Action | New and queued jobs | Running jobs |
+|---|---|---|
+| Withdraw a package | No new ones; queued ones are cancelled | Finish |
+| **Stop now, one package** | The same; the package is withdrawn as well | Stopped on every machine that is online, ≤ 5 s |
+| Kill switch (D36) | Nothing is handed out; queued jobs wait | Finish |
+| **Stop now, everything** | As the kill switch; queued jobs wait | Stopped on every machine that is online, ≤ 5 s, and running server steps too |
+
+- **The server ends the jobs first.** `Claimed`, `Running`, `CancelRequested` and `Interrupted` jobs become `Canceled` with reason `StoppedByOperator` in one
+  step, not through `CancelRequested`, so a result that arrives a second later is refused (409). A workflow that has such a job, or still needs the stopped
+  package, is cancelled as a whole.
+- **Then the machines stop the work.** A held heartbeat is answered at once. The next heartbeat or progress of a machine that still lists such a job gets its
+  cancel with `reason: StoppedByOperator`, and the tray ends the worker **without the 10 s grace period**: a harmful script must not get that time.
+- **A machine that is offline** cannot be reached. Its script runs on inside the sandbox, without network, and is stopped when the machine reconnects. Its
+  result is refused.
+- **Everything stopped** is stored in the database (`node.service_stop`), so it survives a restart of the server. Node features are on only when `Enabled` in
+  `Node.json` is `true` **and** no stop is active. Heartbeats are answered as with the kill switch, with the cancels. The operator ends the stop with a route of its own.
+- Results that were stored earlier stay. The operator decides what to do with them.
+
+Facts: a running canary job ends within 5 s without a grace period; its `complete` is refused; the jobs of other packages run on; a stop of everything survives a
+restart and is lifted only by its route; a machine that was offline stops the worker at its first contact.
+
+### 5.2 Stopping one account (D104)
+A new password ends the sessions and access tokens of an account (issue 1.18), but not its machines, which have keys of their own. **Disconnect all machines of this account** closes that gap:
+
+- Its waiting and running jobs and workflows become `Canceled` with reason `StoppedByOperator`, and the machines stop the work as in §5.1.
+- Its machines are removed as in §2.3: their sessions end at once, and each must be paired again. A machine that has another owner (later, D53) only loses this account as an owner.
+- Nothing else is deleted: results, scripts, job history and settings stay. The account gets one Security event with the number of machines and jobs.
+- It works for the operator's own account too, for the case that this is the stolen one.
+
+**To stop an account:** first set a new password in the GIS tray, with the access tokens ended, and then disconnect its machines. In the other order, somebody who is still signed
+in could pair a machine again. A running host sees the new password within 60 s, so the tray page offers the second step after that time.
+
+**Later, before a third account:** one switch **"Block account"** does both and refuses every sign-in and pairing until the operator lifts it ([12](12%20-%20Roadmap.md#later-block-an-account-d104)).
+
+Facts: a running job of the account ends within 5 s and one of another account runs on; a machine of the account gets 401 at its next request; results and scripts are
+still there; after a new password an old session can pair nothing.
 
 ## 6. User-facing routes (session JWT; some read routes also accept a token)
 These are called by the `DiGi.User.WebAPI.UI` relay ([10](10%20-%20Web%20UI.md)) and by the AI Assistant's tools with the
@@ -427,7 +473,7 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `GET node/user/nodes` | **`node.read`**. The caller's machines, with derived status, and the machines shared with the caller (fields limited by [15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
 | `DELETE node/user/nodes?id=` | Remove a machine (§2.3). Any owner, fresh session |
 | `POST node/user/nodes/{id}/default` | `{ isDefault }`: make this the caller's default machine, or stop (D58). Any account with active access to the machine, for itself only; setting one clears the previous one in the same transaction |
-| `GET node/user/nodes/{id}/access` | Owners, members and invitations of a machine. Owners only |
+| `GET node/user/nodes/{id}/access` | Owners, members and invitations of a machine. Owners only. This and the six access and invitation routes below come with sharing, later (D103, [12](12%20-%20Roadmap.md#later-shared-machines-d103)) |
 | `POST node/user/nodes/{id}/access` | `{ email, role, allowUserPackages, maxJobMinutes }`: invite a member or a co-owner (`role`: `Member` or `Owner`, D53). Owners only. Always 202, whether or not the address has an account ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)) |
 | `POST node/user/nodes/{id}/access/{accessId}/update` | Change a member's options, or its `role` (promote to co-owner, demote an owner; a fresh session; never the last owner). Owners only |
 | `POST node/user/nodes/{id}/access/{accessId}/revoke` | Remove a member or another owner (an owner; removing an owner needs a fresh session), or leave (the account itself). Refused for the last owner |
@@ -446,7 +492,7 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `GET node/user/events?after=&take=&nodeId=&jobId=&category=` | **`node.read`**. `take` at most 200 (50 by default). The caller's activity feed ([17](17%20-%20User%20Information%20and%20Notifications.md)) |
 | `POST node/user/events/read` | `{ ids[] }` or `{ upTo }`: mark the caller's own events as read; other ids are ignored. A decision stays in the banner until it is resolved |
 | `GET node/user/notifications/preferences`, `POST node/user/notifications/preferences` | Where each category also goes; security cannot be muted ([17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)) |
-| `POST node/user/jobs/{id}/rerun` | "Run again" for an `Expired` or `Failed` job: a new job with the same input and `resumeFromJobId` |
+| `POST node/user/jobs/{id}/rerun` | "Run again" for an `Expired`, `Failed` or `Canceled` job: a new job with the same input and `resumeFromJobId`. If its package version is disabled, the answer is 409 with the newest one; sending that as `packageId` starts it from the beginning, without a checkpoint (D102, [06 §5.1](06%20-%20Script%20Execution%20and%20Packages.md#51-how-long-old-versions-stay-usable-d102)) |
 | `GET node/user/jobs?state=&take=` | **`node.read`**. Jobs with progress. `take` at most 200 (50 by default) |
 | `GET node/user/jobs/{id}` | **`node.read`**. One job, with its last log lines and result |
 | `POST node/user/jobs/{id}/cancel` | **`node.run`** (phase 3). Cancel |
@@ -456,9 +502,26 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `node/user/workflows…`, `node/user/artifacts…` | Workflows and artifacts: [18 §5.6](18%20-%20Workflows%20and%20Artifacts.md#56-routes), with the routes a step's job token uses for its inputs and outputs |
 | `POST node/user/scripts` (stage 2) | Save C# source. The server compiles, analyses and signs it, and answers with diagnostics or a package id |
 
+### Operator routes (D92)
+Used by the page "DiGi Node" in the GIS tray. They need the admin `key` header under the rules of [06 §7](06%20-%20Script%20Execution%20and%20Packages.md#7-building-system-packages-and-the-hintpath-trap), never a user session, a token or a node session.
+
+| Route | Does |
+|---|---|
+| `GET node/admin/nodes` | Every machine: name, owners, status, version, last seen, dispute mark with its evidence |
+| `GET node/admin/jobs?state=&nodeId=&take=` | Jobs and workflows: account, script, machine, state, times, error type. **No input, result, log or error message**, because a message can quote data |
+| `GET node/admin/alarms` | The open alarms and those of the last 90 days ([17 §3.6](17%20-%20User%20Information%20and%20Notifications.md#36-operator-alarms-d92)) |
+| `POST node/admin/nodes/{id}/dispute/clear` `{ reason }` | Clears a dispute mark, the third one included; the owners are told |
+| `POST node/admin/packages/{id}/disable` `{ reason }` | Withdraws a package ([05 §2](05%20-%20Database.md#nodepackage)) |
+| `POST node/admin/packages/{id}/stop` `{ reason }` | Stop now, one package (§5.1) |
+| `POST node/admin/stop`, `POST node/admin/resume` `{ reason }` | Stop now, everything (§5.1), and its end |
+| `POST node/admin/accounts/{userId}/disconnect` `{ reason }` | Disconnects all machines of one account and ends its jobs (§5.2) |
+
+Every action is logged with its reason. Facts: a denial per route and per cause; the job list holds none of the excluded fields.
+
 ## 7. Versioning and compatibility
 - The tray sends `X-DiGi-Node-Version`. The server answers **426** with `minimumVersion` when the node is too old. The
-  tray shows "Update required" and keeps heartbeating, so the web still sees it.
+  tray shows "Update required" and keeps heartbeating, so the web still sees it. The routes of a job the node already holds are
+  not refused, so running work finishes. When the minimum may be raised: [09 §5.1](09%20-%20Installer%20and%20Updates.md#51-security-releases-and-forced-updates-d91) (D91).
 - New response fields are additive, and the tray ignores unknown fields. A breaking change gets a new route
   (`node/v2/...`), never a silent rename. The same holds for `node/user/...` (D63).
 - A package's manifest declares `runtimeApi` (the `DiGi.Node.Runtime` interface version, [06 §5](06%20-%20Script%20Execution%20and%20Packages.md#5-versions-and-library-reuse)). A node
@@ -468,9 +531,13 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | Limit | Default |
 |---|---|
 | Nodes per user | 10 |
-| Queued + running jobs per user | 20 |
-| Jobs created per user per hour | 60 |
-| Per AI subject (the Assistant, or one `node.run` token) | 5 active and 20 per hour by default, changeable by the user up to the two limits above; 20 waiting requests (D61) |
+| Queued + running jobs per user | 20; an unfinished workflow counts as one, its own jobs do not count (D87, [18 §5.3](18%20-%20Workflows%20and%20Artifacts.md#53-expansion-and-scheduling)) |
+| Jobs created per user per hour | 60; a workflow counts as one when it is submitted (D87) |
+| Workflows running per user | 5 |
+| Artifacts of all accounts together; free space kept on that disk | 100 GB; 50 GB or 10 %, whichever is larger (D88, [18 §4.6](18%20-%20Workflows%20and%20Artifacts.md#46-limits-for-the-whole-server-d88)) |
+| Server steps running | 1 on the whole server, on at most 25 % of its processors (D88, [18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)) |
+| Jobs of one mapped workflow step | 2,000 (provisional, set again from the P0 figures; D87) |
+| Per AI subject (the Assistant, or one `node.run` token) | 5 active and 20 per hour by default, changeable by the user up to the account's 20 and 60 above; a workflow counts as one here too (D87); 20 waiting requests (D61) |
 | Input JSON | 256 KiB (larger data travels as artifacts) |
 | Upload part; unfinished uploads per account | 64 MiB; 2 GiB and 20 uploads, kept 24 h ([18 §4.2](18%20-%20Workflows%20and%20Artifacts.md#42-storage-and-transfer)) |
 | Result JSON | 1 MiB |

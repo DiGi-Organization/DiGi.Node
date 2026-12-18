@@ -127,6 +127,7 @@ id>')` stay as they are.
   signed-in user's click. The page still takes it out of the address bar and the browser history at once (`history.replaceState`), sends
   `Referrer-Policy: no-referrer` and `Cache-Control: no-store`, and loads nothing from other hosts; the server logs the path without the query.
 - Empty state: "No machines yet. Download DiGi Node, install it, and click Connect." with the Download button.
+- *The sharing parts of this page are built later (D103, [12](12%20-%20Roadmap.md#later-shared-machines-d103)) and are not shown before.*
 - Under each own machine: "Shared with N people" and **Share…** (§2.4). Below the own machines, **Shared with me**
   lists machines other accounts shared with the caller (display name, owner's name, status, version, the specification line,
   **Leave**), and pending invitations with **Accept** and **Decline**. Leave uses the caller's own `accessId`, which the machine list returns for a shared machine ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)).
@@ -300,9 +301,9 @@ shared system prompt.
 | `run_node_job` | **effect** | `packageId`, `inputJson`, `nodeId` or `target`, `reason` | "Waiting for the user's confirmation", then the job id. **The user must press Run** in a confirmation card | 1 |
 | `get_node_job` | read | `jobId` | Status, progress, machine, its recent events, what it wrote, and a short summary of the result | 1 |
 | `list_node_events` | read | `since?`, `nodeId?`, `jobId?` | The user's recent events as short lines (who, what, where), at most 30. Event text includes names from machines and other users, so it is treated as possibly injected (T28) | 1 |
-| `create_node_script` | effect | source, header | Diagnostics or a package id. Allowlisted per user (`AllowedNodeScriptUserIds`, its own key, deny by default), plus the user's switch in **Integrations** (§1.1) | 3 |
+| `create_node_script` | effect | source, header | Diagnostics or a package id. Only for an account with both switches, "Assistant may use machines" and "May write own scripts" (D106, D107, [19 §1.1](19%20-%20AI%20Permissions.md#11-who-may-let-the-assistant-use-machines-d107)), plus the user's switch in **Integrations** (§1.1) | 3 |
 
-The machine tools need only stage 1 (system packages), so they can ship before model-written scripts.
+The machine tools need only stage 1 (system packages), so they can ship before model-written scripts. They are offered only to an account with the switch "Assistant may use machines" (D107, [19 §1.1](19%20-%20AI%20Permissions.md#11-who-may-let-the-assistant-use-machines-d107)).
 
 **`list_node_machines` result** (compact JSON, at most 20 machines, about 150 characters each, within the tool result
 cap of `Coding - AI Assistant.md` §8):
@@ -444,7 +445,7 @@ forwards no header of the browser, `X-DiGi-Subject` included ([19 §7](19%20-%20
 
 ```
 ┌ Download DiGi Node ───────────────────────────────────────────────────┐
-│ Version 0.1.3 · 17 December 2026 · 57 MB · Windows 10 or 11, 64-bit    │
+│ Version 0.1.3 · 17 December 2026 · 57 MB · Windows 11, 64-bit          │
 │ [Download DiGi.Node-win-Setup.exe]                                     │
 │                                                                        │
 │ 1. Open the downloaded file. No administrator rights are needed.       │

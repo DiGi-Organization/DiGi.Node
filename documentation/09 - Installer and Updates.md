@@ -23,7 +23,7 @@ available → restart".
   WPF app: 132 MB, 244 files, **56.9 MB compressed**, the size of the first download (framework-dependent: 1 MB, but
   the Desktop Runtime is a machine-wide install that needs admin).
 - **We patch the runtime.** The release checklist requires the latest 10.0.x servicing release; a .NET security
-  release triggers a patch release of DiGi.Node, and the server's `minimumVersion` can force it. The size of a Velopack
+  fix leads to a release under the rules of §5.1 (D91), which the owner approves. The size of a Velopack
   delta after a runtime patch is a spike item. The heartbeat's `runtimeVersion` lets the server see stragglers.
 - `vpk pack --packId DiGi.Node --packVersion <x.y.z> --packDir publish --mainExe DiGi.Node.UI.exe --icon node.ico
   --channel stable` produces `DiGi.Node-win-Setup.exe`, the full `.nupkg`, the delta `.nupkg` and `releases.stable.json`.
@@ -101,14 +101,35 @@ sequenceDiagram
 - **Update when idle** (`UpdateWhenIdle`, off by default, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)): the tray applies a downloaded and checked update by itself
   when no job runs, no result waits in the outbox and its window is closed.
 - **Forced minimum:** if the server answers 426 or `minimumVersion > current`, the banner becomes "Update required"
-  and the node claims nothing until it updates.
+  and the node claims nothing until it updates. Jobs it already runs finish. When an update may be forced: §5.1.
 - **Rollback:** Velopack restores the previous version only when applying the update itself fails; after a successful
   update it deletes it. If the canary fails after an update, the tray reports
-  `sandboxOk: false` and offers "Report problem". Automatic rollback is not built in. A faulty
+  `sandboxOk: false` and offers "Report problem" ([08 §7.1](08%20-%20Tray%20Application.md#71-reporting-a-problem-d97)). Automatic rollback is not built in. A faulty
   release is fixed by a newer release, which the tray still finds while its sandbox check fails, or by the user running an earlier working `Setup.exe` again (a person's decision at the machine, not the server's), which keeps the
   data folder ([08 §1](08%20-%20Tray%20Application.md#1-shape)).
 - Velopack hooks (`VelopackApp.Build().Run()` first in `Main`) handle install, update and uninstall events: the
   `Run` key, the Start-menu shortcut, and the cleanup of `DiGi.Node.Data\` on uninstall (§7).
+
+### 5.1 Security releases and forced updates (D91)
+Windows does not patch the .NET inside DiGi Node (D47), so its security fixes arrive only with our own releases. **The owner approves every release**, security
+releases included, and signs it with the offline release key.
+
+| Case | Release | Forced through `minimumVersion` |
+|---|---|---|
+| A .NET security fix that does not affect how DiGi Node uses .NET | Within 7 days | No, the normal banner |
+| A fault that can be exploited in DiGi Node, in its own code or in .NET | As soon as possible | Yes, as soon as the release is published |
+| A server change that old trays cannot work with | Planned | Yes, announced in the tray 14 days before |
+| Anything else | When the owner asks for it | No |
+
+- **No dead end:** the server ignores a `minimumVersion` above the newest published release, keeps the last valid one and logs an error. Otherwise every
+  machine would stop with nothing to install.
+- **Announcement:** two keys in `Node.json`, the next minimum version and its date, travel with the heartbeat (`nextMinimumVersion`, `nextMinimumVersionAt`).
+  The banner then says "Update before 14 January, or this machine gets no more jobs". On that day the minimum applies by itself.
+- **Running jobs finish.** A machine below the minimum may still renew, report and deliver the jobs it holds; it only claims nothing new.
+- A machine with **Update when idle** on updates by itself. Others wait for a click, so an update is forced only in the two cases above.
+
+Facts: a minimum above the newest release changes nothing; a machine below the minimum completes its running job and claims no other; an announced minimum
+applies on its date and not before.
 
 ## 6. Installation experience
 1. **Download DiGi Node** in Settings → Nodes opens the download page ([10 §7](10%20-%20Web%20UI.md#7-download-page)), which explains the SmartScreen warning and shows the
@@ -119,6 +140,23 @@ sequenceDiagram
    machine appears in Settings → Nodes as green.
 
 That is three clicks after the download and Windows' own warning, no keys to copy and no admin prompt.
+
+### 6.1 Supported Windows (D90)
+DiGi Node runs on **Windows 11, 64-bit, in a version that still gets security updates**. The sandbox is only as safe as the Windows under it.
+
+| Case | What happens |
+|---|---|
+| Windows 10 or older | The installer refuses: "DiGi Node needs Windows 11". The tray makes the same check at every start, so a copied folder does not run either |
+| A Windows 11 build below `minimumWindowsBuild` | The machine stays paired and visible as "Windows too old" and gets no jobs. The tray says which version is needed |
+| The last Windows quality update is older than 60 days | A warning in the tray and on the machine row. Jobs still run |
+
+- `minimumWindowsBuild` is a key in `Node.json`, sent with the heartbeat, so it can rise without a release. It starts as the oldest build that Microsoft
+  still updates for Home and Pro on the day of the first release, and is checked again at every release.
+- A build the tray cannot read gets no jobs. An unknown update date gives no warning.
+- Virus definitions arrive daily and do not count as an update. Issue 1.7 finds a source for the date that needs no administrator rights and no WMI.
+- Windows 10 can be looked at again for the official release with external users. Its consumer security updates end on 2027-10-12.
+
+Facts: a build below the minimum gets no job, also when its tray asks for one; raising the minimum stops new claims within one heartbeat, and running jobs finish.
 
 ## 7. Uninstall
 Uninstalling from Windows "Installed apps" calls the Velopack uninstall hook. It removes the `Run` key and then tries
