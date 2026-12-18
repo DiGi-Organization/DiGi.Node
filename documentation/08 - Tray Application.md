@@ -63,8 +63,8 @@ States the window handles:
    idle) and keeps the last state visible. A running job keeps running: "Offline — the job continues and reports when
    the connection is back (8 min left)" ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)).
 7. **Resumed:** after a restart or a reconnect, "Resumed 'Solar radiation' from 35 %" for a few seconds.
-8. **Blocked by another Windows user:** "Another Windows user on this computer is running a DiGi job"
-   ([15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)).
+8. **Waiting for another Windows user:** "Another Windows user on this computer is running a DiGi job. Yours starts when
+   theirs finishes" (D55, [15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)).
 
 The window shows the account a running job belongs to (masked e-mail, "(shared)" for a member's job) and the members
 of the machine, but never a member's job input, result or log ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)).
@@ -97,7 +97,6 @@ queue instead, after a confirmation; it is disabled for a script that cannot be 
 | `AutoApproveOwnScripts` | `false` | Skips the first-run confirmation for **user** packages written by the owner. Never for packages written by the assistant, never for a member's packages ([07](07%20-%20Security.md) T2, T14, T25) |
 | `AcceptSharedJobs` | `false` | Claim jobs of other accounts (co-owners and members), not only those of the account that paired the machine (D53). The local consent that a web grant alone cannot give ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Sent in the heartbeat |
 | `OwnerJobsFirst` | `true` | The owners' queued jobs (co-owners included, D53) are claimed before members', and no new member job starts while an owner's job for this machine waits for room (D54, [15 §5](15%20-%20Shared%20Nodes.md#5-scheduling)). Sent in the heartbeat |
-| `ShareMachineWithOtherWindowsUsers` | `true` | At most one Windows profile on this PC runs jobs at a time, so two budgets never add up (`Global\DiGi.Node.Run` mutex, [15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)) |
 | `KeepAwakeWhileRunning` | `true` | `SetThreadExecutionState` stops idle sleep while a job runs ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
 | `UpdateChannel` | `stable` | `stable` / `beta` ([09](09%20-%20Installer%20and%20Updates.md)) |
 

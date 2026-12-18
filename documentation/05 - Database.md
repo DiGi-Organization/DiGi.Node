@@ -69,7 +69,7 @@ no longer has, or accounts that seem to have no machines.
 | `logical_processors`, `memory_mib`, `free_disk_gib`, `gpu_memory_mib`, `benchmark_multi_thread` | `int NULL` | Copied from `specification` for the claim's requirement filter. `gpu_memory_mib` is the largest `dedicatedMemoryMiB` among GPUs with `direct3D12`, `NULL` without one |
 | `max_cpu_percent`, `on_battery` | `smallint NULL`, `boolean NULL` | From the heartbeat (settings and live power state) |
 | `state` | `smallint NOT NULL DEFAULT 0` | The node's own state, `NodeState`: `Undefined = 0` (never reported), `Idle = 1`, `Busy = 2`, `Paused = 3`, `Updating = 4` |
-| `busy_reason` | `smallint NOT NULL DEFAULT 0` | `Undefined = 0`, `Job = 1`, `OtherWindowsUser = 2` ([15 §10](15%20-%20Shared%20Nodes.md#10-case-b-several-windows-accounts-on-one-pc)) |
+| `busy_reason` | `smallint NOT NULL DEFAULT 0` | Why a `Busy` node claims nothing, as the tray reports it: `Undefined = 0`, `BudgetFull = 1`, `OtherWindowsUser = 2`, `LowMemory = 3`, `UserActive = 4` ([04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status)) |
 | `accept_shared_jobs` | `boolean NOT NULL DEFAULT false` | From the heartbeat: the tray's local consent ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Shown to members, never set by the server |
 | `down_kbps`, `rtt_ms` | `int NULL` | Measured by the tray, from the heartbeat ([16 §8.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#83-the-broker-on-a-slow-or-broken-link)) |
 | `last_seen_at` | `timestamptz NULL` | |

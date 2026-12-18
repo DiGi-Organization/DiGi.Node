@@ -8,7 +8,7 @@ the tables in [05](05%20-%20Database.md), the threats in [07](07%20-%20Security.
 | Case | Example | Design |
 |---|---|---|
 | **A. One node, several DiGi accounts** | A studio workstation paired by its owner; three colleagues run their own calculations on it | **Access grants** (this document, §2–§9). The node keeps one owner; other accounts become members |
-| **B. One PC, several Windows accounts** | A shared office PC; two people each sign in to Windows with their own account | Each Windows profile installs its own tray and pairs its own node (per-user install, [09](09%20-%20Installer%20and%20Updates.md)). The only new rule is that one profile runs jobs at a time per PC (§10) |
+| **B. One PC, several Windows accounts** | A shared office PC; two people each sign in to Windows with their own account | Each Windows profile installs its own tray and pairs its own node (per-user install, [09](09%20-%20Installer%20and%20Updates.md)). The only new rule is that one profile runs jobs at a time per PC, in fair turns (§10) |
 
 Case A is the request. Case B already works, apart from CPU contention.
 
@@ -205,21 +205,38 @@ signed package in the sandbox, and a member's user package needs the owner's app
 
 ## 10. Case B: several Windows accounts on one PC
 Each Windows profile runs its own tray, owns its own node and sees nothing of the other. Two nodes on one PC would each
-use up to its own budget of the same cores and memory. Rule: **one Windows profile runs jobs at a time per PC**; that
-profile may run several jobs within its budget.
-- Before its first claim, the tray takes a machine-wide named mutex `Global\DiGi.Node.Run`, created with an explicit security
+use up to its own budget of the same cores and memory: 150 % of the CPU and 120 % of the memory with the defaults.
+Rule (D55): **one Windows profile runs jobs at a time per PC, always**; that profile may run several jobs within its
+budget. There is no setting, because one profile's opt-out would remove the other's protection. Two people who want
+to run in parallel share **one** node (case A), which has one budget.
+- Before its first claim (a resume after a restart included), the tray takes a machine-wide named mutex `Global\DiGi.Node.Run`, created with an explicit security
   descriptor that grants `SYNCHRONIZE | MUTEX_MODIFY_STATE` to Authenticated Users. Creating a named mutex in `Global\`
   needs no administrator rights (only file mappings and symbolic links there need `SeCreateGlobalPrivilege`).
 - A mutex belongs to the thread that took it, so one dedicated tray thread takes it before the first claim and releases
-  it when the profile's last job ends. If the process dies (crash, kill), Windows marks the mutex **abandoned** and the next waiter gets
+  it when the profile's last job ends, or when its turn is over (below). If the process dies (crash, kill), Windows marks the mutex **abandoned** and the next waiter gets
   it (`AbandonedMutexException` in .NET, treated as acquired). A semaphore would be wrong here: its count is not given
   back when the holder dies, so a crashed tray would block the other profile until every handle closed.
 - If it cannot take it, the tray claims nothing and reports `state = Busy` with `busyReason = OtherWindowsUser`. Its
   window says "Another Windows user on this computer is running a DiGi job".
-- Risk: another local account can hold the mutex and block this node. That is a denial of service between people
+- **Fair turns.** Without them a profile that always has a next job would never release the mutex:
+  1. A profile that has a job to run (`jobAvailable`) but not the mutex sets the manual-reset event
+     `Global\DiGi.Node.Run.Waiting`, sets it again every 30 s, and waits for the mutex on the dedicated thread. It stops
+     waiting when its job is gone.
+  2. The profile that has the mutex checks the event before each claim. Once its turn is **10 minutes** old and the event
+     is set, it claims nothing new, reports `busyReason = OtherWindowsUser`, finishes its running jobs, and releases
+     the mutex. It queues up again if it has more work. The 10 minutes keep many short jobs (a workflow's `map`) from
+     changing profile after every job.
+  3. Windows gives a released mutex to a thread that already waits for it. The new holder resets the event first.
+
+  A long job still makes the other profile wait until it ends. Nothing is interrupted.
+- **Opening the objects:** the event has the same security descriptor idea (`SYNCHRONIZE | EVENT_MODIFY_STATE` for
+  Authenticated Users). A profile opens an existing object with exactly those rights (`MutexAcl.TryOpenExisting`,
+  `EventWaitHandleAcl.TryOpenExisting`) and creates it only if it is missing; the plain `new Mutex(name)` asks for full
+  access, which another account's object refuses.
+- **Measured** (2026-12-18, standard rights, two processes of one user): both objects were created in `Global\`, and 10
+  turns alternated, each handed over within about 1 ms. Two different Windows accounts are still to be checked (issue 1.7).
+- Risk: another local account can hold the mutex, or keep setting the event, and block this node or shorten its turns. That is a denial of service between people
   who share one PC, which the PC's administrator settles. It cannot run code in the other profile.
-- The machine-wide rule is a tray setting, `ShareMachineWithOtherWindowsUsers` (default on). Q29 asks whether it should
-  be configurable at all.
 
 ## 11. Changes by document
 | Document | Change |
@@ -228,7 +245,7 @@ profile may run several jobs within its budget.
 | [04](04%20-%20Node%20Protocol.md) | Access routes (user and node side), `accessSerial` in the heartbeat, owner cancel and hand-back, limits |
 | [05](05%20-%20Database.md) | `node.node_access`, `node.job.target`, the claim through access rows with the fairness order and the waiting rule, `handed_back_at`, `handed_back_node_id` |
 | [07](07%20-%20Security.md) | T13 updated; T24 (owner reads a member's job), T25 (a member's code on the owner's machine), T26 (residue between users) |
-| [08](08%20-%20Tray%20Application.md) | `AcceptSharedJobs`, `OwnerJobsFirst`, `ShareMachineWithOtherWindowsUsers`; the job owner in the window |
+| [08](08%20-%20Tray%20Application.md) | `AcceptSharedJobs`, `OwnerJobsFirst`, the turn between Windows profiles (D55); the job owner in the window |
 | [10](10%20-%20Web%20UI.md) | Share dialog, "Shared with me", invitations, owner's view of member jobs, machine picker groups |
 | [12](12%20-%20Roadmap.md) | Phase 3 issues 3.1–3.4 |
 | [13](13%20-%20Decisions%20and%20Open%20Questions.md) | D16–D18; Q26–Q29 |
