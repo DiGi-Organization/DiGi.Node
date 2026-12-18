@@ -169,8 +169,8 @@ id>')` stay as they are.
 - The **run form is generated from the package's parameter schema** (integer, number, string, boolean, enum,
   array-of-integer; a county picker when the schema says `"format": "digi-county-id"`). It is validated in the browser,
   on the server and in the package.
-- **Machine:** "Any of my machines" (target `OwnNodes`: the server picks among the caller's machines paired more than
-  24 h ago), "Any machine I can use" (`AnyAccessibleNode`: also machines shared with the caller), or one named machine,
+- **Machine:** "Any of my machines" (target `OwnNodes`: the caller's machines paired more than
+  24 h ago; the best-ranked free one gets the job first, D57), "Any machine I can use" (`AnyAccessibleNode`: also machines shared with the caller), or one named machine,
   grouped under **My machines** and **Shared with me**. Unavailable machines are greyed out. A shared machine is greyed
   out for a script that writes data when the caller did not allow writes on that grant, with the reason on hover
   ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)).
@@ -178,7 +178,8 @@ id>')` stay as they are.
   each machine in the picker ✓, ⚠ (below recommended, with the reason, still selectable) or ✗ (below a minimum, greyed
   out, with the reason). Under the script's description: "Needs at least 2 threads, 4 GB memory, 2 GB disk;
   recommended 16 threads, 16 GB". "Any of my machines" and "Any machine I can use" pick only among machines that meet
-  the minimum, and say so when none does: "None of your machines meets this script's minimum (16 GB memory)". a client-generated `requestId` and stays disabled until the answer arrives, so a slow connection never
+  the minimum, and say so when none does: "None of your machines meets this script's minimum (16 GB memory)".
+- **Run** sends a client-generated `requestId` and stays disabled until the answer arrives, so a slow connection never
   creates the job twice ([16 §8.6](16%20-%20Interruptions%20and%20Slow%20Networks.md#86-the-web-page-on-a-slow-link)).
 - The section is hidden while the user has no machine, with a one-line pointer to Machines above.
 
@@ -292,6 +293,7 @@ cap of `Coding - AI Assistant.md` §8):
   checked against. `speedPercent` is relative to the fastest machine in the list.
 - **Rank** is the server's suggestion for that script: machines that fit before machines below recommended; available
   before busy, busy before unavailable; own before shared; fewer queued jobs; higher speed. `DoesNotFit` has no rank.
+  The same ranking gives the best free machine its head start for "any machine" jobs ([04 §3.4](04%20-%20Node%20Protocol.md#34-head-start-for-the-best-ranked-machine-d57), D57).
   The model may choose another machine (the user asked for the laptop, say), and states why in `reason`.
 - A shared machine shows `"owner": "shared by Anna K."` and only the fields a member may see.
 

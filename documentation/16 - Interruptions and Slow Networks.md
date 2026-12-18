@@ -265,7 +265,8 @@ lose the lease of a perfectly healthy job.
   pilot prerequisite ([06 §6.2](06%20-%20Script%20Execution%20and%20Packages.md#62-payload-data-real-fixtures-from-digitestfiles), Q8): it
   divides the pilot's data volume by about 10.
 - The tray measures throughput and round-trip time per job and reports `downKbps` and `rttMs` in the heartbeat. The
-  machine row shows them, and the "Any of my machines" and "Any machine I can use" choices prefer the faster of otherwise equal machines (Q31).
+  machine row shows them. A package that moves much data states a recommended `downKbps`; a machine measured below it
+  ranks lower, for the user's choice and for the head start of "any machine" jobs (D57).
 
 ### 8.4 Packages on a slow link
 - Files are downloaded one by one, content-addressed ([06 §5](06%20-%20Script%20Execution%20and%20Packages.md#5-versions-and-library-reuse)),

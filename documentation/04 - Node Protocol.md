@@ -255,7 +255,7 @@ workflow ([18](18%20-%20Workflows%20and%20Artifacts.md)) waits again. So a node 
    lets exactly one win (§4.3).
 3. **Wake-up:** `DiGi.Node.WebAPI` keeps an in-process signal per node. Inserting a job, or a workflow step becoming
    claimable, signals every held heartbeat of a node that could claim it: the creator's own nodes and the shared nodes
-   that accept the creator's jobs. One process hosts the extension today; if it ever runs as several, the signal moves
+   that accept the creator's jobs (the best-ranked one first, §3.4). One process hosts the extension today; if it ever runs as several, the signal moves
    to PostgreSQL `LISTEN/NOTIFY`.
 4. **Hold length:** the server sends `maxWaitSeconds`, **10 s by default**. The owner chose 10 s over 25 s
    (2026-12-17): job start is about 1 s either way, and 10 s stays well under the idle drop of home routers and mobile
@@ -267,6 +267,24 @@ workflow ([18](18%20-%20Workflows%20and%20Artifacts.md)) waits again. So a node 
    as seen (the status rule above adds the wait).
 6. **Fresh state:** when the tray's local state changes (paused, settings, a job finished, the specification), it
    cancels the held request and sends a new heartbeat at once, so the server never acts on stale state for 10 s.
+
+### 3.4 Head start for the best-ranked machine (D57)
+Machines ask for jobs, so without a rule the first one to answer takes a job that several could run, even a slow laptop
+or a colleague's shared PC while a faster own machine is idle.
+
+1. **When:** a job with the target `OwnNodes` or `AnyAccessibleNode` becomes claimable for the first time (created, or
+   created by a workflow step with **one** job). A `map` step with several jobs gets none: its jobs should spread over
+   every machine at once. Neither does a job that returns to `Queued` after an interruption or a hand-back.
+2. **Who:** the server takes the machines that could claim the job **right now** (status Available, every condition of the
+   claim including the free budget, from the same SQL fragment, in the
+   transaction that inserts the job) and orders them by the server's ranking, own before shared ([10 §4.1](10%20-%20Web%20UI.md#41-the-ai-assistant-stage-1-tools-and-stage-3-scripts)).
+   The first one is stored on the job as `preferred_node_id`, with `preferred_until` = now + **3 s** (a server constant).
+   With no such machine both stay `NULL`, and the first machine to become free takes the job.
+3. **Effect:** the server wakes the preferred machine at once and the others when the head start ends. Until then the
+   claim, and `jobAvailable`, skip the job for every other machine ([05 §4](05%20-%20Database.md#4-claim-sql-shape)).
+4. **Cost:** none when the preferred machine answers (about 1 s, as before). If it does not (it just went offline, or
+   took another job), the job starts up to 3 s later. The wake-up after 3 s is in memory; if a server restart
+   loses it, the next heartbeat finds the job, within 10 s (15 s with long-poll off).
 
 ## 4. Jobs (node-facing)
 | Route | Purpose | Notes |

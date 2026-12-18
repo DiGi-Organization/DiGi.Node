@@ -138,6 +138,7 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 | `package_id` | `uuid NOT NULL` | FK `node.package` |
 | `target` | `smallint NOT NULL` | `NodeJobTarget`: `Node = 1`, `OwnNodes = 2`, `AnyAccessibleNode = 3` ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)) |
 | `node_id` | `uuid NULL` | The named node when `target = Node`, otherwise `NULL` |
+| `preferred_node_id`, `preferred_until` | `uuid NULL`, `timestamptz NULL` | The best-ranked free machine and the end of its 3 s head start ([04 §3.4](04%20-%20Node%20Protocol.md#34-head-start-for-the-best-ranked-machine-d57)). Set once, when the job is created; `NULL` = no head start. `CHECK ((preferred_node_id IS NULL) = (preferred_until IS NULL))`, because a head start without an end would hide the job from every other machine for good |
 | `request_id` | `uuid NULL` | Client-generated; `UNIQUE (email, request_id)`, so a repeated create returns the same job ([16 §8.6](16%20-%20Interruptions%20and%20Slow%20Networks.md#86-the-web-page-on-a-slow-link)) |
 | `created_by` | `smallint NOT NULL` | `NodeJobCreator`: `Undefined = 0`, `User = 1` (the page), `Assistant = 2` (confirmed in the chat card), `AccessToken = 3` (only if Q34 opts `node.run` in) |
 | `access_token_id` | `uuid NULL` | The token that created the job, for the "Created by token" badge; never the secret |
@@ -255,9 +256,10 @@ next AS (
     JOIN node.package p ON p.id = j.package_id AND p.disabled_at IS NULL
     WHERE j.status = 1
       AND (j.node_id = @node_id
-           OR (j.target = 2 AND a.role = 1 AND @node_older_than_24h)
-           OR (j.target = 3 AND (a.role = 2 OR @node_older_than_24h)))
+           OR (j.target = 2 AND a.role = 1 AND @node_older_than_24h AND NOT @node_disputed)
+           OR (j.target = 3 AND (a.role = 2 OR @node_older_than_24h) AND NOT @node_disputed))
       AND (a.role = 1 OR NOT EXISTS (SELECT 1 FROM owner_waiting))
+      AND (j.preferred_node_id IS NULL OR j.preferred_node_id = @node_id OR j.preferred_until <= now())
       AND (j.handed_back_at IS NULL OR j.handed_back_node_id IS DISTINCT FROM @node_id
            OR j.handed_back_at < now() - (@hand_back_hold_seconds * interval '1 second'))
       AND p.runtime_api <= @runtime_api
@@ -294,6 +296,7 @@ RETURNING c.*;
 ```
 
 - `@node_older_than_24h` is computed from `node.created_at` by the server, not sent by the node ([07](07%20-%20Security.md) T3).
+  `@node_disputed` is `disputed_at IS NOT NULL` (D38): such a machine gets only jobs that name it.
 - The requirement parameters come from the claiming node's row: `@usable_processors` = `logical_processors ×
   max_cpu_percent / 100` (rounded down). A `NULL` parameter (a value the machine could not report) makes its
   comparison `NULL`, which filters the job out: **an unknown value never passes a minimum**. `@on_battery` is passed as
@@ -311,6 +314,9 @@ RETURNING c.*;
   for one that does not fit yet. `@hand_back_hold_seconds` is 900. Facts: a member's small job is not claimed while an
   owner's larger job waits; it is claimed when that job exceeds the whole budget, targets `OwnNodes`, or
   `OwnerJobsFirst` is off; a handed-back job is claimed by another node at once and by the same node after the hold.
+- **Head start (D57):** `now()` is the database's clock in both places, so no machine clock matters. Facts: during the head
+  start only the preferred node claims the job; after it any eligible node does; a `map` step with several jobs, a
+  target `Node`, and a job created while no machine is free have no head start; an own node is preferred to an equal shared one.
 - **One transition per hand-back:** the acknowledgement, the tray's `abandon` and the sweep each move the job to `Queued`
   only from its current state and `claim_id`, so only one of them succeeds and the attempt is taken off once. A cancel
   that arrives while a hand-back is in progress overwrites `reason`, so the job ends `Canceled`.

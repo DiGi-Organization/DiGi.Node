@@ -202,7 +202,8 @@ the Nodes tab; users choose one and fill in its parameters. User-composed workfl
   apply unchanged ([04](04%20-%20Node%20Protocol.md), [16](16%20-%20Interruptions%20and%20Slow%20Networks.md)). Its
   `inputJson` carries the artifact hashes and the parameters; completion carries the output hashes.
 - Each mapped job picks its own machine by the usual target rule and fit ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)),
-  so 50 variants spread over every machine the user can use. A machine runs as many of them at once as its budget
+  so 50 variants spread over every machine the user can use. A step with one job gives the best-ranked free machine a 3 s
+  head start; a `map` step with several does not ([04 §3.4](04%20-%20Node%20Protocol.md#34-head-start-for-the-best-ranked-machine-d57)). A machine runs as many of them at once as its budget
   fits ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)): single-threaded EnergyPlus runs reserve one thread each, so a 24-thread budget takes up to 24.
 
 ### 5.4 Memoisation

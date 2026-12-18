@@ -74,7 +74,7 @@ package.zip
 | `freeDiskGiB` | `freeDiskGiB` |
 | `gpu` (`true`), `gpuMemoryMiB` | a GPU with `direct3D12` and `dedicatedMemoryMiB`. Needs the `gpu` capability too ([07 §3](07%20-%20Security.md#3-trust-levels-and-capabilities)) |
 | `benchmarkMultiThread` | `benchmark.multiThread` |
-| `downKbps` | the measured `downKbps` (recommended only: a network speed is never a hard minimum) |
+| `downKbps` | the measured `downKbps` (recommended only: a network speed is never a hard minimum). Not measured yet = not compared |
 | `allowOnBattery` (`minimum` only, default `true`) | `onBattery`. A 12-hour job may set `false`: a laptop on battery then claims nothing for it |
 
 - **`minimum` is enforced:** the claim never hands the job to a machine below it (the package row carries the minimums
