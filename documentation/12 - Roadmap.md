@@ -10,8 +10,10 @@ one `ai:` label, and is assigned to `ZiolkowskiJakub` (`GitHub - Issues.md`, `Gi
 > once the questions in [13](13%20-%20Decisions%20and%20Open%20Questions.md) are answered. The answers may merge or
 > split rows.
 
-## Phase 0 — Design (this folder) ✅
+## Phase 0 — Design (this folder)
 Exit: the owner has answered the questions marked **Blocking** in [13 §2](13%20-%20Decisions%20and%20Open%20Questions.md#2-open-questions-for-the-owner).
+**Still open: Q39** (start order and stop limits). Q40–Q60 do not hold up the start, but each names the issue that waits for it, so it is
+answered before that issue starts.
 
 ## Phase 1 — Foundations
 | # | Repository | Scope | Labels | Blocked by |
