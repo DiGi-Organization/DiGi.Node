@@ -93,7 +93,8 @@ one notification that is not about nodes (token expiry).
 - **Changing an account's address.** The address is stored as the user's identity in several GIS tables, so this is a
   migration of its own.
 - **Receiving mail.** Replies go to a normal mailbox at Zoho (`Reply-To`, set in the configuration).
-- **Self-registration:** not for now; the operator creates accounts (Q37).
+- **Self-registration:** not for now; the operator creates accounts (Q37). Registration by request is proposed in
+  [22 §5.2](22%20-%20Organizations%20and%20Permissions.md#52-registration) (D74, Q38); it sends nothing by itself.
 
 ## 4. Sending reliably
 ### 4.1 Queue

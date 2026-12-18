@@ -105,6 +105,21 @@ The owner decided against a server node. DiGi.GIS.PostgreSQL.UI keeps its server
 statistics, users) and its `Server` mode. DiGi.Node solves L1 for user machines and for the workflow server steps
 inside `DiGi.Node.WebAPI`; the GIS tray's server tasks stay outside that control plane.
 
+## Later: track O, organizations and permissions ([22](22%20-%20Organizations%20and%20Permissions.md), D70–D76)
+**Out of scope now (D76): no issue below is created or started.** D70–D75 are proposals until then. Independent of the node phases; only O8 needs the node service. No issue of phases 1–5 waits for it.
+
+| # | Repository | Scope | Labels | Blocked by |
+|---|---|---|---|---|
+| O0 | DiGi.User.WebAPI | **Tracking issue** "Organizations and permissions": summary, link to [22](22%20-%20Organizations%20and%20Permissions.md), sub-issue table, acceptance of phases A–E | `type: feature`, `priority: high`, `ai: ultra` | — |
+| O1 | DiGi.WebAPI, DiGi.User | The list of functions, the provider interface and the 403 answer in DiGi.WebAPI; organization classes, enums and the rule as a pure function in DiGi.User, with the table of cases ([22 §4](22%20-%20Organizations%20and%20Permissions.md#4-functions-and-the-permission-rule)). One sub-issue per repository | `type: feature`, `priority: high`, `ai: heavy` | — |
+| O2 | DiGi.User.PostgreSQL | Tables, migration (existing accounts keep everything; addresses that differ only in case are listed first), seat and last-admin locks, history in the same transaction ([22 §3](22%20-%20Organizations%20and%20Permissions.md#3-data-model)) | `type: feature`, `priority: high`, `ai: heavy` | O1 |
+| O3 | DiGi.User.WebAPI | The provider with its 60 s memory, `GET user/functions`, the organization and platform routes ([22 §9](22%20-%20Organizations%20and%20Permissions.md#9-routes)), sign-in without regard to case. Facts with two organizations | `type: feature`, `priority: high`, `ai: heavy` | O2, 1.16 |
+| O4 | DiGi.GIS.WebAPI, DiGi.Harness.WebAPI, DiGi.GIS.WebAPI.UI | The check on every signed-in route, first only logging, then refusing; the menu and buttons follow the functions; the fact that no signed-in route is forgotten. One sub-issue per repository | `type: feature`, `priority: high`, `ai: standard` | O3 |
+| O5 | DiGi.User.WebAPI.UI (and both hosts) | Settings tabs **Organization** and **Platform** with their relays ([22 §10](22%20-%20Organizations%20and%20Permissions.md#10-pages)). Browser check as every role, desktop and phone, both sites | `type: feature`, `priority: high`, `ai: heavy` | O3, 1.13 |
+| O6 | DiGi.User.PostgreSQL, DiGi.User.WebAPI, DiGi.User.WebAPI.UI | Links to join and to set a password (`user_action_token`, taken over from E5), the Join page, deactivating ends sessions. One sub-issue per repository | `type: feature`, `priority: high`, `ai: heavy` | O5, 1.17, 1.18 |
+| O7 | DiGi.User.WebAPI, DiGi.User.WebAPI.UI | Requests: conversion from Solo, more seats, the registration page behind its switch (Q38). One sub-issue per repository | `type: feature`, `priority: medium`, `ai: standard` | O6 |
+| O8 | DiGi.Node | `nodes.connect`, `nodes.run`, `nodes.share` in the node routes; queued jobs of a blocked account are cancelled with the reason | `type: feature`, `priority: medium`, `ai: standard` | O3, 1.3 |
+
 ## Later: track E, e-mail ([21](21%20-%20E-mail%20System.md), D64–D68)
 **Out of scope now (D68): no issue below is created or started.** No issue of phases 1–5 waits for one of them. When it is taken up, E0–E7 are
 independent of the node phases and only E8 needs the node service. The provider is Zoho ZeptoMail (D67).

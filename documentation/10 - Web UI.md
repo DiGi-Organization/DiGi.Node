@@ -20,6 +20,7 @@ Owners follow the access-token precedent (`Coding - WebAPI Access Tokens.md` §1
 | **Account** | `/settings/account` | Profile (first and last name), later password, sessions and account deletion | The hero card of today's `Settings.cshtml` |
 | **Integrations** | `/settings/integrations` | **Personal access tokens** (moved here: they exist so that scripts and AI models can call the API as the user; scopes include `node.read`, so a model can see machines and their specifications, §4.2); **AI permissions** (what each model may do, [19 §6](19%20-%20AI%20Permissions.md#6-where-the-user-sets-it), D61); later the AI Assistant preferences (provider disclosure, history) and, in stage 3, the per-user switch "Let the assistant create node scripts" (shown only to users in its allowlist) | The access-token card of today's `Settings.cshtml` |
 | **Nodes** | `/settings/nodes` | Machines, Run a calculation, Jobs; stage 2 adds My scripts (§2) | New |
+| **Organization**, **Platform** (later, D76) | `/settings/organization`, `/settings/platform` | Members, seats and functions of the user's organization, or the form to become one; the second tab only for Superusers ([22 §10](22%20-%20Organizations%20and%20Permissions.md#10-pages)) | New |
 
 `/settings` itself answers **302 → `/settings/account`**, so the existing navigation link (`~/settings` in the GIS
 layout) and any bookmark keep working.
