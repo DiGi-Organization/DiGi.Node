@@ -50,9 +50,14 @@ package.zip
   - **Release key** (offline, on a hardware key or an encrypted USB drive, [07 §5](07%20-%20Security.md#5-signing-and-key-management)): signs system packages.
     Its public half is compiled into DiGi.Node.UI.
   - **Server key** (online, held by a separate signer process on the API server): signs user packages, and only with `trust = 2`.
+    Its public half is **not** compiled in: the tray takes it from the key list signed by the release key
+    ([07 §5](07%20-%20Security.md#5-signing-and-key-management)). Each signature names its key id, and an id that is not in a valid list fails as `PackageRejected`.
   - The node checks: signature valid for the stated trust level → file hashes match → `runtimeApi` supported →
     capabilities allowed for that trust level ([07 §3](07%20-%20Security.md#3-trust-levels-and-capabilities)).
     Any failure means the job fails as `PackageRejected` and nothing is loaded.
+- **File paths:** every `files[].path` is relative, uses `/`, stays inside `lib/`, `runtimes/` or `tool/`, and has no `..`, `.`, empty segment, drive,
+  colon, control character, trailing dot or space, or Windows device name (`con`, `nul`, `com1` …); two paths that differ only in case are refused.
+  The publishing route and the tray both check it, before anything is extracted or written, and fail as `PackageRejected`. A ZIP entry that the manifest does not list is refused too.
 - **Execution:** whether the job may run again after an interruption (`idempotent`), how many claims it may take
   (`maxAttempts`) and whether it saves checkpoints. The server caps both by trust level
   ([16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again)).
@@ -62,6 +67,8 @@ package.zip
   (the denied DLL or object, measured). A missing or `Undefined` value, or `Lpac` together with the `gpu` capability,
   fails as `PackageRejected` (under LPAC a GPU silently becomes the software adapter). Stage-2 user packages are always
   `Lpac`: the compile service sets it and the user cannot choose.
+- **Limits and resources:** `limits.memoryMiB` and `limits.wallClockMinutes` are required; a step also needs `limits.outputMiB`, the most its outputs may
+  take together, compressed ([18 §3.2](18%20-%20Workflows%20and%20Artifacts.md#32-manifest-additions)). Missing `resources` mean one thread minimum, as many as are free, and one process.
 - **Requirements:** what the machine must have (`minimum`) and what makes the job run well (`recommended`), §2.1.
 - **Parameters:** a JSON Schema subset (types, ranges, enums, required). The web page renders the run form from it
   ([10](10%20-%20Web%20UI.md)). The server validates `inputJson` against it before queueing, and the package validates again.
@@ -114,7 +121,9 @@ package.zip
 
 The worker has no network. Its `HttpClient` uses a `BrokerHttpMessageHandler`, which serialises each request
 (`method`, relative path, query, headers from an allowlist, body ≤ 8 MiB) onto stdout. The tray:
-1. Matches the path template against the job's capability allowlist (for example `gis.read` → `GET gis/buildingmodel/*`,
+1. Parses the path before it matches anything: relative only, no scheme, host, user or port; no `..` or `.` segment, no backslash, no encoded
+   slash, backslash or dot (`%2F`, `%5C`, `%2E`), no second decoding. Query names are limited to those of the matched route. What does not parse is refused, never repaired
+   ([07 §9](07%20-%20Security.md#9-security-facts-and-checks-before-each-stage-gate) tests it). Then matches the path template against the job's capability allowlist (for example `gis.read` → `GET gis/buildingmodel/*`,
    `GET gis/epwfile/*`). No write capability on a shared table exists: shared data is written only by server sinks (D38).
 2. Refuses anything else with a synthetic 403 and logs it to the job log.
 3. Sends it to the **fixed** base URI (`api.digiproject.uk`) with `Authorization: Bearer digi_job_…`, so a script cannot
@@ -245,12 +254,16 @@ script-like surface:
 
 ```csharp
 // Packages: digi.gis.client@0.8, digi.solar@0.8     Capabilities: gis.read     Requires: memory 8 GB
-JsonObject input = context.Input;
-int countyId = (int)input["countyId"]!;
-IReadOnlyList<BuildingModel> buildingModels = await context.Gis.BuildingModelsByCountyIdAsync(countyId, context.CancellationToken);
+JsonNode? jsonNode = JsonNode.Parse(context.InputJson);
+int countyId = (int)jsonNode!["countyId"]!;
+List<BuildingModel> buildingModels = await BuildingModelsByCountyIdAsync(context.HttpClient, countyId, cancellationToken: context.CancellationToken);
 context.Report(buildingModels.Count, buildingModels.Count, "Loaded");
 return NodeTaskResult.Json(new JsonObject { ["count"] = buildingModels.Count });
 ```
+
+The script uses only the members of `INodeJobContext` (§3). Reading helpers such as `BuildingModelsByCountyIdAsync` (an illustrative name) come from the library package
+`digi.gis.client` and take the context's `HttpClient`; the context itself knows nothing about GIS. A script whose data is all artifacts is written as a step instead
+(phase 4, [18 §13](18%20-%20Workflows%20and%20Artifacts.md#13-phasing)).
 
 The "packages" line selects **library packages** (§5), which become compile references and runtime files. The
 "capabilities" line becomes the manifest's capabilities, which the user confirms at save time.
@@ -272,7 +285,9 @@ and should not download `DiGi.Core` twice when both use the same build.
    `<sha256>.partial`, continued with an HTTP `Range` request after an interruption, and renamed into the cache only
    after its hash matches, so a power cut never leaves a broken file in the cache
    ([16 §8.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#84-packages-on-a-slow-link)). Two packages built against the same
-   `DiGi.Core` build share one file. A different build is a different hash and is kept side by side.
+   `DiGi.Core` build share one file. A different build is a different hash and is kept side by side. This shared cache holds system and
+   library files only. The compiled files of a **user** package are kept per account, outside it, and only that account's jobs can open them
+   ([15 §6](15%20-%20Shared%20Nodes.md#6-isolation-between-users-on-one-machine)).
 3. **Library packages** (`trust = 1`, no entry point) are named, versioned, signed sets of files: `digi.core@0.8.8`,
    `digi.gis.client@0.8.3`. System packages and user scripts depend on them by exact hash. "Updating a library" means
    publishing a new library package. Old packages keep their old hashes and keep working until they are disabled.
@@ -332,6 +347,14 @@ DiGi projects reference each other through `HintPath`, which **drops transitive 
    and fails on anything unresolved or on a forbidden framework (§5.5).
 3. The pipeline hashes the files, writes `manifest.json`, signs it with the release key (connected only for the signing), and
    uploads with `POST node/admin/packages` (`key` header, `Coding - WebAPI Simple Authorization.md`).
+
+**`POST node/admin/packages`** is the only route under `node/admin/`, and it follows that guideline in full:
+- **Deny by default.** The key comes from `[FromHeader(Name = "key")]`, never the query. A missing or unreadable configuration, `Enabled = false`, a blank configured
+  key and a blank or wrong supplied key each answer **401**, and one fact covers each, next to the one that accepts.
+- `NodeAdminConfiguration` (`Key`, `Enabled`) is built by a factory that fails closed and is registered once as a singleton. The committed
+  `files/NodeAdmin.json` has `Enabled = false` and an empty key; the real one is in `user files/`. Keys are compared with `CryptographicOperations.FixedTimeEquals`.
+- **The key is not what makes a package trusted.** The route also checks the release-key signature, every file hash and the file paths (§2), so a stolen admin key can upload
+  nothing new that a node would run. Releases of the tray are not published through a route: `Deploy.ps1` copies the signed files to the releases folder.
 
 > [!NOTE]
 > **Superseded for the pilot (Q3, 2026-12-17).** Packages no longer call DiGi APIs: they are steps over artifacts, and

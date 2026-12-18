@@ -118,7 +118,7 @@ namespace DiGi.Node.Runtime.Interfaces
         string? CheckpointJson { get; }
 
         /// <summary>
-        /// Saves a checkpoint describing work whose results have already been stored through the data routes.
+        /// Saves a checkpoint from which the job can continue on any machine.
         /// </summary>
         /// <param name="checkpointJson">Checkpoint JSON, at most 256 KiB.</param>
         /// <param name="cancellationToken">The cancellation token of the job.</param>
@@ -133,12 +133,18 @@ namespace DiGi.Node.Runtime.Interfaces
 - Interface members stay instance members, and `CancellationToken` is last (`Coding - General.md` §1.8, §2).
   `DiGi.Node.Runtime` is not released yet, so the members belong to `runtimeApi` 1. After the first release they would
   go to `INodeJobContext2 : INodeJobContext` ([06 §5](06%20-%20Script%20Execution%20and%20Packages.md#5-versions-and-library-reuse)).
-- **Semantics:** the package saves a checkpoint only after the writes it describes have returned success. On a resume
+- **Semantics for a task** (`kind: task`): the package saves a checkpoint only after the writes it describes have returned success. On a resume
   it reads `CheckpointJson`, skips what is done, and repeats at most the work after the last checkpoint. That work must
   be safe to repeat, which is what `idempotent` in the manifest promises (§5).
+- **Semantics for a step:** a step writes nothing until it ends, and its scratch folder and undelivered outputs do not survive a move to another
+  machine. Its checkpoint must therefore be **complete in itself**: everything needed to go on, inside the 256 KiB (an iteration number, a seed, running
+  sums). It never names a file in the scratch folder or an output. A step whose state does not fit declares `"checkpoints": false` and starts again; long
+  work is better split with `map`, where every finished element is already stored. No step of phases 1 to 3 saves checkpoints except the canary variant of §10.
 - **Delivery:** the tray keeps only the newest checkpoint and sends it with the next renewal (`POST node/jobs/{id}/progress`
   carries an optional `checkpointJson` and a monotonic `checkpointSeq`). At most one per 30 s reaches the server. The
-  server keeps the highest `checkpointSeq` and ignores an older one that arrives late.
+  server keeps the highest `checkpointSeq` and ignores an older one that arrives late. The number belongs to the job, not to the claim: the
+  claim and every `resume` answer return the stored `checkpointSeq`, and the tray counts on from there, so a restarted tray or another machine
+  never starts again at 1 and gets ignored.
 - **Without checkpoints** a re-run starts from the beginning. For the pilot that is acceptable: `skipExisting` makes a
   re-run skip buildings already stored, at the cost of re-reading the references ([11 §2](11%20-%20Pilot%20-%20Solar%20Radiation.md#2-package-design)).
   A tile checkpoint (`{ "countyId": 1201, "completedTiles": [0, 1, 2] }`) is added if the P0 measurement shows that
@@ -186,7 +192,8 @@ or held by another node. In the last case the other node's next renewal answers 
 **Output files after the lease has ended (D20).** The job token uploads a step's outputs only while the lease is alive, so a job that
 finished offline could report its result and not deliver its files. The tray then asks for a **delivery token**:
 `POST node/jobs/{id}/deliver { claimId }`, with its session token. It is valid for 15 minutes, can be asked for again, and only
-uploads the declared outputs of that claim: it reads nothing, writes no shared data and cannot claim. The server issues it while a `complete` of
+uploads the declared outputs of that claim, as the job's creator: it reads nothing, writes no shared data and cannot claim
+([04 §4.2](04%20-%20Node%20Protocol.md#42-the-job-token)). Only the node that made the claim can ask for it, so no user has to be signed in, on a shared machine either. The server issues it while a `complete` of
 that claim would be accepted and the job's account still has access to the node. Every output is uploaded before the
 `complete` is posted, so a job never becomes `Succeeded` with a file missing.
 
@@ -219,7 +226,7 @@ that starts without sign-in needs the user's password or an S4U logon. A softwar
 DPAPI keys, which S4U cannot open; whether a TPM key opens under S4U is untested. So this is not offered (Q30).
 - **Planned restarts** (Windows Update): Windows can sign the user back in and lock the screen by itself, where the
   user's sign-in options allow it ("Use my sign-in info to automatically finish setting up after an update"). The tray
-  should then start as usual. Untested: gate check 6 (§10). It does not help after a power cut.
+  should then start as usual. Untested: the measurement in §10. It does not help after a power cut.
 - **Windows automatic sign-in** is the user's own choice for unattended recovery, and DiGi Node never turns it on.
   **Risk:** anyone who can reach the PC gets into that Windows account, so it suits only a machine in a locked room.
 
@@ -240,8 +247,9 @@ never arrives, the lease expiry gets to the same state within `leaseSeconds`.
 ### 6.4 Credentials and pairing survive a power cut
 Two existing flows lose the node's identity if power fails at the wrong moment. Both change ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)):
 - **Key rotation is two-phase** (D21, with the node key of D37). The tray creates the new key and writes its name to
-  `identity.json` as `pendingKeyName` atomically, then calls `POST node/key/rotate` with a session of the old key; the
-  server keeps the new public key as pending and the old key valid. The tray then opens a session with the **new** key
+  `identity.json` as `pendingKeyName` atomically, then calls `POST node/key/rotate`, signed by the old and by the new key
+  ([04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-need-the-node-key)); the server keeps the new public key as pending and the old key valid. If the tray
+  lost the pending key, it simply rotates again: the newer request replaces the pending one. The tray then opens a session with the **new** key
   and calls `POST node/key/rotate/confirm`; only then does the server drop the old key, and the tray deletes it.
   Unconfirmed, the old key stays valid for 7 days. A power cut at any point leaves the tray holding a key the server
   still accepts: before the rotate call the old one, after it both, after the confirm the new one. On start, a key
@@ -257,7 +265,7 @@ refused with 401 while `pendingKeyName` is set makes the tray try the pending ke
 |---|---|---|
 | `leaseSeconds` | 120 | How long a silent node keeps its job before it becomes `Interrupted` |
 | Renewal | Every 20 s while a job runs, a dedicated control request (progress posts renew as well) | Six chances per lease: five renewals in a row can be lost before the lease ends |
-| Request timeout, control | 15 s; a long-poll heartbeat gets its `wait` on top (25 s by default) | A renewal that takes longer is retried, not waited on |
+| Request timeout, control | 15 s; a long-poll heartbeat gets its `wait` on top (10 s by default, D39) | A renewal that takes longer is retried, not waited on |
 | Lease considered lost by the node | `leaseSeconds` after the **send time** of the last successful renewal, on the `Stopwatch` | Conservative: the server's lease can only end later |
 | Worker kept alive without contact | Until the earlier of: the send time of the last successful renewal + `leaseSeconds + resumeLimitSeconds` (about 24 h), and the send time of an `abandon` + `resumeLimitSeconds` | Long enough to resume with the live worker. Both bounds fall before the server's limit can end (the server's lease ends after the renewal was sent, and the limit counts from when the `abandon` arrived), so the node never computes past the limit. Offline it cannot know that another node took the job, so it may compute in vain for a while; it cannot write, and the first finished result wins (§6.1) |
 
@@ -338,8 +346,8 @@ This applies once the broker exists (D5). Steps use no broker; the tray's measur
 - After two failed polls the page shows "Reconnecting…" and the time of the last update, and backs off to 30 s. It
   does not clear the list, so a slow connection never shows an empty machine list.
 - Actions (Run, Cancel, Remove) disable their button until the answer arrives, so a slow response is not sent twice.
-  Creating a job carries a client-generated `requestId`; a repeat with the same id within 10 minutes returns the job it
-  already created (E10).
+  Creating a job carries a client-generated `requestId`; a repeat with the same id returns the job it
+  already created (E10), for as long as that job exists. The same id with a different script, input or target answers 409.
 
 ### 8.7 The proxies: Cloudflare (Free plan) and nginx
 The request path is **client → Cloudflare → nginx (the Raspberry Pi proxy) → backend**
@@ -352,7 +360,7 @@ design. When a node or a client fails with one of the symptoms below, check this
 | Free-plan limit | Value | Symptom when exceeded | Design rule |
 |---|---|---|---|
 | Request body | **100 MB** per request | **HTTP 413** from Cloudflare (an HTML page, not JSON); the backend never sees the request | Artifact and package uploads go in **resumable parts of at most 64 MiB**; broker bodies (8 MiB) and results (1 MiB) are far below it |
-| Origin response timeout | **100 s** from the request reaching the origin to the first response byte | **HTTP 524** from Cloudflare; the backend may still be working and finish unseen | **No node request may take longer than 90 s**: long-poll ≤ 60 s (Q7), server steps run asynchronously ([18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)), compile ≤ 10 s CPU |
+| Origin response timeout | **100 s** from the request reaching the origin to the first response byte | **HTTP 524** from Cloudflare; the backend may still be working and finish unseen | **No node request may wait longer than 90 s for the first byte of its response** (a long download may go on, §8.2): long-poll ≤ 60 s (Q7), server steps run asynchronously ([18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)), compile ≤ 10 s CPU |
 | Edge cache file size | 512 MB per file | Larger files are passed through uncached | A later option: cache immutable package and tool files (`Cache-Control: immutable`, addressed by hash) at the edge, under the plan's terms |
 | Compression to clients | gzip and Brotli for `application/json`, on by default | — | Measured: 882 KB of Swagger JSON arrives as 93 KB; `Accept-Encoding: br, gzip` gets Brotli |
 | Request rate, WAF, bot rules | the Free plan's defaults | **HTTP 429**, 403 or a challenge page instead of JSON | The tray's back-off honours `Retry-After`; a challenge page (HTML where JSON was expected) is logged as `ProxyRejected` with the `CF-Ray` id, never parsed |
@@ -368,8 +376,9 @@ compression, so unless nginx gzips, the home uplink carries uncompressed JSON to
 either way.
 
 Two nginx settings decide whether large requests reach the backend, checked in P0:
-- `client_max_body_size` must be at least the largest request body: 8 MiB for a broker write, 1 MiB for a result.
-  nginx's default is 1 MiB, which would refuse a result near the limit with its own 413.
+- `client_max_body_size` must be at least the largest request body: **64 MiB**, one part of an artifact or package upload (broker writes take 8 MiB,
+  results 1 MiB). Set it to 65 MiB for `node/` only, so that other routes keep their own limit; the Web API enforces the smaller limit of each
+  node route. nginx's default is 1 MiB, which would refuse every larger part with its own 413.
 - `proxy_read_timeout` (60 s by default) must exceed the long-poll wait (10 s by default, at most 60 s, D39) and the slowest single response
   of a data route. It sits under Cloudflare's 100 s: raising it above 100 s gains nothing.
 
@@ -383,7 +392,8 @@ Two nginx settings decide whether large requests reach the backend, checked in P
 
 ## 10. Facts and gate checks
 Facts follow `Coding - Automatic Tests.md`: database facts on `Node_PostgreSQL_Test.conf` as `[MediumSkippableFact]`,
-anything that starts a process or waits as `[MediumFact]`.
+anything that starts a process or waits as `[MediumFact]`. The items between semicolons below are **separate facts**, one behaviour each, so that a
+failure names the rule that broke.
 
 | Project | Fact |
 |---|---|
@@ -392,8 +402,10 @@ anything that starts a process or waits as `[MediumFact]`.
 | `DiGi.Node.WebAPI.xUnit` | Status codes of `resume`, `abandon`, `deliver` (refused for a `Canceled` job, a revoked grant and another node; the token uploads only declared outputs), `rotate/confirm` and the repeated pairing token, through `ControllerActivation` |
 | `DiGi.Node.UI.xUnit` | A `FaultInjectingHttpMessageHandler` (latency, bandwidth cap, dropped requests, 503, **response lost after the server committed**) drives the tray against a fake server: five lost renewals keep the lease; the broker, once built (D5), holds requests during an outage; no transition is applied twice. Atomic writes: a child process killed during `journal.json`/outbox writes leaves the old file or the new one, never a broken one |
 
-Gate checks before stage 1 ends, recorded in the P3 acceptance ([11 §6](11%20-%20Pilot%20-%20Solar%20Radiation.md#6-acceptance-criteria-pilot-done)):
-1. **Hard power-off:** a Hyper-V VM running a solar job is turned off (`Stop-VM -TurnOff`), started again within
+Gate checks **before phase 2 starts**, with the canary package's long-running variant that saves checkpoints; they need no solar package. The
+results are recorded in the phase-1 gate issue ([12](12%20-%20Roadmap.md), issue 1.20). The pilot repeats checks 1, 3 and 4 with a real job
+([11 §6](11%20-%20Pilot%20-%20Solar%20Radiation.md#6-acceptance-criteria-pilot-done)):
+1. **Hard power-off:** a Hyper-V VM running the job is turned off (`Stop-VM -TurnOff`), started again within
    5 minutes: the job resumes on it. Started after 15 minutes: the job continues on another machine from its
    checkpoint, and the results match a clean run.
 2. Shutdown, sleep and resume on a laptop: the job continues after resume with the same worker, after 5 minutes and after
@@ -402,8 +414,8 @@ Gate checks before stage 1 ends, recorded in the P3 acceptance ([11 §6](11%20-%
 4. A slow link, 1 Mbit/s with 500 ms round trip and 5 % loss, from a network emulator in front of the VM: the job
    completes, and no lease is lost while renewals are delayed.
 5. The API service is restarted during a job: every node continues without losing a job.
-6. A Windows Update restart with nobody at the PC: whether Windows signs the user back in, the tray starts behind the
-   lock screen, and the job resumes. The result is recorded either way (D56).
+One **measurement** is recorded with them and blocks nothing: after a Windows Update restart with nobody at the PC, whether Windows signs the
+user back in, the tray starts behind the lock screen, and the job resumes (D56).
 
 ## Sources
 - Microsoft Learn: *SetThreadExecutionState*, *ShutdownBlockReasonCreate*, *WM_QUERYENDSESSION*,

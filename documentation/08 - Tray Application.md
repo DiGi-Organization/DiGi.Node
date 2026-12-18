@@ -19,7 +19,8 @@
   sends `activate` over `\\.\pipe\DiGi.Node.UI-<user SID>`, which brings the existing window forward, and exits
   (`IsSecondaryInstance` → `Shutdown()`). If the running tray is in another Windows session, the second start shows
   "DiGi Node is already running in another Windows session" instead. After a crash the abandoned mutex counts as
-  acquired; a Velopack restart waits for the old process to exit.
+  acquired; a Velopack restart waits for the old process to exit. Another Windows account could create the mutex or the pipe
+  first: the tray checks the owner of an existing object, and when it is not the current user it does not start and says so ([07](07%20-%20Security.md) T22).
 
 ## 2. Tray icon and menu
 | Element | Behaviour |
@@ -27,7 +28,7 @@
 | Icon | DiGi node icon. `SetIndicator(...)` dot: green = available, blue = busy (animated icons while a job runs, `SetAnimated(true)`), grey = paused, red = disconnected or sandbox failure, amber = update available |
 | Hover (`GetHoverText`) | `Studio workstation — Busy` / `Solar radiation 4,210 / 12,000 (35 %)` / `Solar radiation for a…@…pl (35 %)` / `Offline — job waiting (8 min)` / `Update 0.1.4 available` |
 | Menu | Open · Pause / Resume · Cancel current job · *Update and restart* (shown only when an update is downloaded) · Open in browser (`/settings/nodes`) · Exit |
-| Notifications | Toasts for the events about this machine of severity Notice and above ([17 §3](17%20-%20User%20Information%20and%20Notifications.md#3-event-catalogue)): paired, jobs starting and ending on it (a member's included), approvals and consents needed at the machine, updates, sandbox failures, removal, lost and restored connection, a job resumed after an interruption. "Quiet while I work" mutes toasts, never decisions or security events |
+| Notifications | Toasts for the events about this machine of severity Notice and above ([17 §3](17%20-%20User%20Information%20and%20Notifications.md#3-event-catalogue)): paired, jobs starting and ending on it (a member's included), approvals and consents needed at the machine, updates, sandbox failures, removal, lost and restored connection, a job resumed after an interruption. "Quiet while I work" mutes toasts, never decisions or security events. A toast is an XML document, and its text holds names chosen by others (a script, a member's address), so it is built with an XML writer that escapes them, never by joining strings; a fact shows a name with `<`, `&` and `"` as text. The toast's buttons carry only an event id, never a link from the text |
 | Activity | The window's **Activity** list: the same events, newest first, kept locally 30 days and refreshed through `eventSerial` ([04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status)) |
 
 ## 3. Main window
@@ -51,6 +52,11 @@
 └────────────────────────────────────────────────────────────────────┘
 ```
 
+**Loading** (`Coding - WPF Deferred Loading.md`): the window opens at once with what the tray already knows. Whatever comes from the server
+(members, recent events, the account of a job) is read in the background through a `Func<CancellationToken, Task<T?>>` with a progress bar at the bottom left;
+a failed read says "unknown", never an empty list; `Closed` cancels the read. STA facts cover no read, pending, completed, failed, and closed before the data arrives; the
+layout is checked in an off-screen render.
+
 The window also has **About this machine's data**: what this machine sends, who can see it, and how long it is kept
 ([17 §4.1](17%20-%20User%20Information%20and%20Notifications.md#41-what-digi-node-collects-panel)).
 
@@ -70,7 +76,8 @@ States the window handles:
 
 The window shows the account a running job belongs to (masked e-mail, "(shared)" for a member's job) and the members
 of the machine, but never a member's job input, result or log ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)).
-**Cancel job** works for any job on the machine, a member's included. **Hand back** next to it returns the job to the
+**Cancel job** works for any job on the machine, a member's included. The tray does not know who sits at the PC, so the job's creator reads "Cancelled at the machine",
+not "by the owner" (`AtMachine`). **Hand back** next to it returns the job to the
 queue instead, after a confirmation; it is disabled for a script that cannot be restarted (D54, [15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)).
 
 ## 4. Machine name
@@ -96,14 +103,19 @@ queue instead, after a confirmation; it is disabled for a script that cannot be 
 | `MaxConcurrentJobs` | `0` (automatic) | At most this many jobs at once; `0` = as many as the budget fits, `1` = one at a time. Sent to the server |
 | `OnlyWhenIdle` | `false` | Claim only after 5 minutes without input (`GetLastInputInfo`). When the user returns, running jobs continue under a 10 % CPU cap until 5 minutes without input, and a `gpu` job is handed back (D46). The tooltip says "Running slowly while you use this PC" |
 | `Paused` | `false` | No claims. A running job finishes unless it is cancelled |
-| `AutoApproveOwnScripts` | `false` | Skips the first-run confirmation for **user** packages written by the owner. Never for packages written by the assistant, never for a member's packages ([07](07%20-%20Security.md) T2, T14, T25) |
-| `AcceptSharedJobs` | `false` | Claim jobs of other accounts (co-owners and members), not only those of the account that paired the machine (D53), and only of the accounts approved one by one in `ApprovedAccess` (D18). The local consent that a web grant alone cannot give ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Sent in the heartbeat |
+| `AutoApproveOwnScripts` | `false` | Skips the first-run confirmation for **user** packages written by the owner. Never for packages written by the assistant, never for a member's packages, and never for one that uses `files.read.user-picked`, whose file the user picks at the machine each time ([07](07%20-%20Security.md) T2, T14, T25) |
+| `AcceptSharedJobs` | `false` | Claim jobs of other accounts (co-owners and members), not only those of the account that paired the machine (D53), and only of the accounts approved one by one in `ApprovedAccess` (D18). The local consent that a web grant alone cannot give ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). The heartbeat can only switch it off at the server; switching it on needs the consent request signed by the node key ([04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-need-the-node-key)) |
 | `OwnerJobsFirst` | `true` | The owners' queued jobs (co-owners included, D53) are claimed before members', and no new member job starts while an owner's job for this machine waits for room (D54, [15 §5](15%20-%20Shared%20Nodes.md#5-scheduling)). Sent in the heartbeat |
 | `KeepAwakeWhileRunning` | `true` | `SetThreadExecutionState` stops idle sleep while a job runs ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
-| `UpdateChannel` | `stable` | `stable` / `beta` ([09](09%20-%20Installer%20and%20Updates.md)) |
+| `UpdateWhenIdle` | `false` | Install a downloaded update by itself as soon as no job runs and the window is closed ([09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)). Off: the user clicks "Update and restart" |
 
 `settings.json`, `identity.json`, `journal.json` and the outbox are written atomically (temp file, flush to disk,
 `File.Replace`), so a power cut leaves the old file or the new one ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)).
+
+**Who can change these files.** They are protected from other Windows accounts by the profile's permissions and from jobs by the sandbox. A program that already runs
+as the same Windows user can change them, and it can use the node key as well, so it could also give the consent for shared jobs: a checksum
+would not stop it. That program is **out of scope** ([07 §1](07%20-%20Security.md#1-assets-and-actors)), because it already has everything the user has. What the design does guarantee: nobody
+can turn sharing on **from elsewhere**. A file that is damaged or has values out of range is replaced by the defaults, which share nothing, with an Error in the log.
 
 The **node key** (D37) is held by Windows, not in a file of the tray: a persisted CNG key with export disabled, in
 the TPM (`Microsoft Platform Crypto Provider`) when one is present, else in the software key storage, created under
@@ -116,12 +128,12 @@ ever shown, logged or copied to the clipboard. Uninstalling and "Remove this mac
 |---|---|---|
 | Heartbeat | long-poll held up to `maxWaitSeconds` (10 s) while there is room for a job, 5 s while the budget is full, 15 s if the server turns long-poll off ([04 §3.3](04%20-%20Node%20Protocol.md#33-long-poll-d39)); a local state change cancels the held request and sends a fresh one | §3 of [04](04%20-%20Node%20Protocol.md); handles `cancelJobIds`, `jobAvailable`, `minimumVersion`, `accessSerial`. Control channel |
 | Job supervisor | event-driven | outbox and journal first (§8) → claim → fetch the manifest and missing files → verify → first-run confirmation if needed → create the job's AppContainer profile → start the worker → relay progress, checkpoints and logs (throttled) → result to the outbox → complete, fail or canceled → delete the profile and the job folder |
-| Session | after 12 min, or at once after a 401 | Challenge → sign with the node key → new 15-minute session token ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)); every 30 days the two-phase key rotation (04 §2.1 rule 6). Control channel |
+| Session | after 12 min, or at once after a 401 | Challenge → sign with the node key → new 15-minute session token ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)); every 30 days the two-phase key rotation, signed by the old and the new key (04 §2.1 rule 6, [04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-need-the-node-key)). Control channel |
 | Lease renewal | every 20 s while a job runs | Control channel, never behind a data transfer; resume after a gap ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)) |
 | Outbox | on start, on reconnect, then with backoff | Delivers final transitions the server has not confirmed ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
 | Broker (not built until a package needs it, D5) | per worker request | Allowlist check → HTTP to the fixed base URI with the job token → response back to the worker ([06 §3.1](06%20-%20Script%20Execution%20and%20Packages.md#31-the-broker)) |
 | Specification | at start, after resume from sleep, every 10 min | Collect the machine specification without WMI or admin rights; send it with the next heartbeat only when its hash changed ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)). Benchmark on a relevant change and every 30 days, within the machine budget, never during a job or on battery; **Measure again** next to the speed in the window (D60, [04 §3.2](04%20-%20Node%20Protocol.md#32-benchmark)) |
-| Update check | at start, then every 4 h | Velopack `CheckForUpdatesAsync` → `DownloadUpdatesAsync` in the background → banner ([09](09%20-%20Installer%20and%20Updates.md)) |
+| Update check | at start, then every 4 h | Velopack `CheckForUpdatesAsync` → `DownloadUpdatesAsync` in the background → signature, hash and version checks → banner ([09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)) |
 | Cache sweep | daily | Delete cached files not used by any package in 30 days, keeping the cache ≤ 2 GB (configurable) |
 
 All loops take the tray's root `CancellationToken`, rethrow only a requested cancellation, and log through

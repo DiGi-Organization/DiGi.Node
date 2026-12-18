@@ -2,17 +2,17 @@
 
 DiGi.Node moves DiGi calculations from the server onto the user's own Windows machines. A small tray application
 (**DiGi.Node.UI**, a separate repository) registers each machine with the user's DiGi account. The machine then appears
-on the account's Settings page with its name, version and live status. It receives jobs: a script or a signed package,
-plus JSON input. It runs them in an isolated worker process and reports progress and results back. A job can be
-cancelled from the tray or from the web page. The owner can share a machine with other DiGi accounts, and a job
-survives its machine being switched off or a slow, unreliable network.
+on the account's Settings page with its name, version and live status. It receives jobs: a signed package
+plus its input. It runs them in an isolated worker process and reports progress and results back. A job can be
+cancelled from the tray or from the web page, and it survives its machine being switched off or a slow, unreliable network.
+Later the owner can share a machine with other DiGi accounts.
 
 This repository will hold the shared, UI-free parts:
 
 | Project (planned) | Target | Role |
 |---|---|---|
 | `DiGi.Node` | `netstandard2.0` | Contracts: node, job, package manifest, statuses, progress; `Query`/`Create`/`Modify`/`Convert` |
-| `DiGi.Node.Runtime` | `netstandard2.0` | The only API a script or package sees: `INodeJobContext` (input, progress, cancellation, brokered HTTP) |
+| `DiGi.Node.Runtime` | `netstandard2.0` | The only API a script or package sees: `INodeStep` with typed inputs and outputs, progress, checkpoints and cancellation |
 | `DiGi.Node.PostgreSQL` | `net10.0` | Tables and the claim/acknowledge job queue |
 | `DiGi.Node.WebAPI` | `net10.0` | Web API extension on `api.digiproject.uk`: pairing, heartbeat, jobs, packages; the user's machine list |
 
@@ -23,8 +23,8 @@ This repository will hold the shared, UI-free parts:
 
 ## Related repositories
 - `DiGi.Node.UI`: the tray application, the sandboxed worker and the installer/updater (created later).
-- `DiGi.User.WebAPI.UI`: the relay routes and `user.js` section for the machine list.
-- `DiGi.GIS.WebAPI.UI`: the host markup of the Settings page.
+- `DiGi.User.WebAPI.UI`: the Settings pages, the relay routes and the `user.js` section for the machine list.
+- `DiGi.GIS.WebAPI.UI`, `DiGi.WebAPI.UI`: the two sites that show these pages.
 - `DiGi.Scripting`: C# (Roslyn) and Python (IronPython) script execution.
 - `DiGi.UI.Windows`: `TrayApplicationContext<TWindow>`.
 - `DiGi.GIS.PostgreSQL.UI`: the tray application this work replaces, step by step.

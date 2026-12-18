@@ -25,7 +25,7 @@ them, controlled from one place: the account's web pages. The same work is visib
 | F1 | A tray application registers the machine with the user's account | brief |
 | F2 | The Settings page lists the user's machines: name, tray version, status with a coloured dot (green available, red unavailable, …) and a delete icon. Settings is split into the tabs **Account**, **Integrations** and **Nodes**; machines, runs and jobs live in **Nodes** | brief; tabs: owner decision Q1 |
 | F3 | The machine name defaults to the Windows machine name and can be overridden in the tray | brief |
-| F4 | A job is a C# or Python script (as text) plus JSON data, run through DiGi.Scripting | brief |
+| F4 | A job is a script plus JSON data. The brief asked for C# or Python text run through DiGi.Scripting; it became a **signed package** with an entry point (`INodeStep`, or `INodeTask` where a step does not fit): a predefined script is built by the release pipeline, a user's C# text is compiled by the server (D3, D27). Python later ([06 §8](06%20-%20Script%20Execution%20and%20Packages.md#8-python)) | brief, changed by Q2 and Q3 |
 | F5 | Progress and cancellation in both the tray and the web page | brief |
 | F6 | In-app update: "update available", then one click downloads, closes, applies and reopens | brief |
 | F7 | A single-file installer with a proper installation process | brief |
@@ -83,7 +83,7 @@ Python follows C# in stage 2 at the earliest ([06 §8](06%20-%20Script%20Executi
 ## 6. Glossary
 | Term | Meaning |
 |---|---|
-| **Node** | One installed DiGi.Node.UI on one Windows user profile, paired to one DiGi account (its owner) |
+| **Node** | One installed DiGi.Node.UI on one Windows user profile, paired by one DiGi account, its first owner |
 | **Owner** | The account that paired a node, or a co-owner it added (1 to 5 equal owners, D53). Manages it and decides who else may use it |
 | **Member** | An account the owner invited to a node, after it accepted. Runs its own jobs there ([15](15%20-%20Shared%20Nodes.md)) |
 | **Access grant** | A row in `node.node_access` that lets an account (the owner or a member) have its jobs claimed by a node |
@@ -92,10 +92,15 @@ Python follows C# in stage 2 at the earliest ([06 §8](06%20-%20Script%20Executi
 | **Checkpoint** | A small JSON document, stored on the server, that tells a resumed job how far it got ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
 | **Outbox** | The tray's durable folder of final results the server has not confirmed yet |
 | **Pairing** | The one-time flow that turns an anonymous install into a node owned by an account ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)) |
-| **Node key** | The per-node ECDSA key, created at pairing with export disabled (TPM where present); the server stores only its public key. It signs a challenge for each 15-minute **session token** (`digi_node_…`, stored as a hash). Revoked when the node is deleted (D37) |
-| **Job** | One run of one package entry point with one JSON input, owned by the account that created it. After an interruption it may continue on the same or another node |
+| **Node key** | The per-node ECDSA key, created at pairing with export disabled (in the TPM where present; a software key is refused to export, but an administrator of the PC could recover it); the server stores only its public key. It signs a challenge for each 15-minute **session token** (`digi_node_…`, stored as a hash). Revoked when the node is deleted (D37) |
+| **Job** | One run of one package entry point with one JSON input, owned by the account that created it. After an interruption it may continue on the same or another node. **A step is the program, a job is one run of it:** a step mapped over 50 tiles is 50 jobs |
+| **Step** | A package entry point that is a pure function: typed input artifacts in, typed output artifacts out, no network (`INodeStep`, [18 §3](18%20-%20Workflows%20and%20Artifacts.md)) |
+| **Server step** | A step built into `DiGi.Node.WebAPI`. A **source** reads DiGi data into artifacts; a **sink** checks results and stores them. Only server steps touch DiGi data (D30) |
+| **Workflow** | A graph of steps that the server runs: it creates the jobs, passes artifacts between them, fans out with `map` and collects with a reduce step ([18 §5](18%20-%20Workflows%20and%20Artifacts.md)) |
+| **Artifact** | An immutable piece of data between steps: DiGi objects as JSON, or a file. Named by the SHA-256 of its kind and content, stored on the server, cached on nodes ([18 §4](18%20-%20Workflows%20and%20Artifacts.md)) |
 | **Package** | An immutable, content-addressed (SHA-256), signed ZIP: assemblies, a manifest and an entry point |
 | **System package** | A package built and signed by the DiGi release pipeline with the offline release key. Stage-1 "predefined scripts" are these |
+| **Tool package** | A system package that holds a native program, such as EnergyPlus, for a step to start inside the sandbox ([18 §6](18%20-%20Workflows%20and%20Artifacts.md#6-tool-packages)) |
 | **User package** | A package that the server compiles from a user's or a model's C# source and signs with the online server key |
 | **Worker** | `DiGi.Node.Worker.exe`. One process per job, sandboxed, started by the tray |
 | **Broker** | The part of the tray that carries the worker's requests to the Web API and checks each one against the job's allowlist. Designed, and built only when a package needs it (D5) |

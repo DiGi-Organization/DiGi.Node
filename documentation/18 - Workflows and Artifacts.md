@@ -56,12 +56,12 @@ to the server.
 
 | Member | Meaning |
 |---|---|
-| `INodeStep.ExecuteAsync(INodeStepContext context)` → `NodeStepResult` | The entry point. `NodeStepResult` ends in `Result` (wire type) |
+| `INodeStep.ExecuteAsync(INodeStepContext context)` → `NodeStepResult` | The entry point. `NodeStepResult` ends in `Result` (wire type). When it says succeeded, the worker compares the outputs with the manifest: a missing output, or a number that breaks its `count`, makes the job `Failed` with `OutputMismatch`. Outputs of a failed step are not uploaded |
 | `INodeStepContext.Inputs` | Named inputs: each a list of artifact handles. A handle opens a stream or deserializes to `ISerializableObject` through the step's type allowlist (§4.4) |
 | `INodeStepContext.ParametersJson` | The step's parameters, validated against the manifest's JSON Schema |
-| `INodeStepContext.AddOutputAsync(string name, ISerializableObject value, CancellationToken)` and `AddOutputFileAsync(string name, string path, CancellationToken)` | Outputs, only under names the manifest declares |
+| `INodeStepContext.AddOutputAsync(string name, ISerializableObject value, CancellationToken)` and `AddOutputFileAsync(string name, string path, CancellationToken)` | Outputs, only under names the manifest declares; any other name throws, and so does a second object under a name with `count: "one"` |
 | `INodeStepContext.ToolDirectory(string toolName)` | The read-only folder of a declared tool package (§6) |
-| `INodeStepContext.ScratchDirectory`, `Report`, `Log`, `CancellationToken`, `CheckpointJson`/`SaveCheckpointAsync` | As in `INodeJobContext` ([06 §3](06%20-%20Script%20Execution%20and%20Packages.md#3-the-worker-process)) |
+| `INodeStepContext.ScratchDirectory`, `Report`, `Log`, `CancellationToken`, `CheckpointJson`/`SaveCheckpointAsync` | As in `INodeJobContext` ([06 §3](06%20-%20Script%20Execution%20and%20Packages.md#3-the-worker-process)). A step's checkpoint must be complete in itself ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
 
 There is no `HttpClient` on `INodeStepContext`: a step has no network at all, not even through the broker.
 
@@ -77,11 +77,14 @@ There is no `HttpClient` on `INodeStepContext`: a step has no network at all, no
   "resources": { "threads": { "min": 1, "preferred": 1 }, "processes": 8 },
   "execution": { "idempotent": true, "deterministic": true, "maxAttempts": 5, "checkpoints": false },
   "requirements": { "minimum": { "logicalProcessors": 1, "memoryMiB": 2048, "freeDiskGiB": 1 } },
-  "limits": { "wallClockMinutes": 60, "memoryMiB": 4096 }
+  "limits": { "wallClockMinutes": 60, "memoryMiB": 4096, "outputMiB": 16 }
 }
 ```
 - `kind`: `step` (this document), `task` (the broker-based `INodeTask` of [06](06%20-%20Script%20Execution%20and%20Packages.md), §3.3), `library`, `tool`.
-- `inputs` and `outputs` name the artifacts and the **full type names allowed** in each (§4.4).
+- `inputs` and `outputs` name the artifacts and the **full type names allowed** in each (§4.4). `count` is `one` (exactly one) or `many` (any number,
+  zero included). A port for files says `"kind": "File"` with the allowed `mediaTypes` instead of `types`.
+- `limits.outputMiB` (required for a step) is the most all outputs of one job may take together, compressed. The server reserves quota with it
+  (§4.3) and refuses the part that exceeds it: the job ends `Failed` with `OutputLimitExceeded`.
 - `deterministic: true` allows memoisation (§5.4). A step that reads the clock, uses randomness without a seed from its
   parameters, or whose result depends on thread scheduling, declares `false`.
 - A step is idempotent by construction: it writes nothing outside its scratch folder and its declared outputs. The
@@ -98,14 +101,21 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
 
 ## 4. Artifacts
 ### 4.1 Identity and format
-- **Id:** SHA-256 of the stored bytes. The same bytes are one artifact, whoever produced them.
+- **Id:** SHA-256 over the kind and the **uncompressed** content: the bytes `digi-object\n` or `digi-file\n`, then the content. The same content is one
+  artifact, whoever produced it and however it was compressed, so memoisation (§5.4) does not depend on a gzip version or level. The kind is part of the
+  id, so a file and an object with the same bytes are two artifacts, and neither can change what the other is. A separate `stored_sha256` covers the
+  compressed blob and serves as its `ETag`.
 - **Object artifacts:** a JSON array of `ISerializableObject`s (`Convert.ToSystem_String`), UTF-8 without BOM, gzip.
   The row stores the element type names and the count, read on upload (§4.4), so the server can check a binding
   without opening the blob.
-- **File artifacts:** any bytes (an EPW, an IDF, a CSV), stored gzip, with a media type and a file name.
+- **File artifacts:** any bytes (an EPW, an IDF, a CSV), stored gzip, with a media type and a file name. Both belong to the account's reference (§10),
+  not to the shared blob, so no account sees how another one named the same file.
+- **A file name is a label, never a path.** The server accepts 1–255 characters without `/`, `\`, `:`, control characters, a trailing dot or space, or a
+  Windows device name, and refuses others with 400. The worker never uses it to write: `SingleFileAsync` puts the content at
+  `inputs\<input name>\<index>` plus an extension of at most 8 letters or digits, inside the job folder. Input and output names come from the manifest
+  (`[a-z][a-zA-Z0-9]*`).
 - **Limits** (server constants, sent to nodes): 256 MiB per artifact compressed, 1 GiB decompressed, 1,000,000 elements
-  per object artifact. The server enforces them while it streams an upload, before the blob is stored, so a gzip bomb
-  never reaches the disk or a worker.
+  per object artifact. How an upload is held to them: §4.2.
 
 ### 4.2 Storage and transfer
 - Blobs live on the API server's disk under a content-addressed folder (`artifacts/<aa>/<sha256>.gz`), with a row per
@@ -117,6 +127,13 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
 - **Uploads go in parts of at most 64 MiB** (`PUT …/parts/{n}`, then a commit that checks the whole hash), because
   Cloudflare's Free plan refuses any request body above 100 MB with its own 413 ([16 §8.7](16%20-%20Interruptions%20and%20Slow%20Networks.md#87-the-proxies-cloudflare-free-plan-and-nginx)). A part that fails
   is sent again; parts already stored are kept.
+- **Every part is a gzip stream of its own** (a gzip file may consist of several, RFC 1952 §2.2), so the server can unpack each part alone, in any order.
+  While it receives a part it unpacks it in memory, counts, and throws the output away. It aborts and deletes the part when it passes 64 MiB
+  compressed, or when all parts of the upload together pass the limits of §4.1. **A gzip bomb therefore never reaches a worker, and on the server's disk
+  it takes at most its compressed size.** The commit reads the parts once more in order, checks the id and the types (§4.4), and only then makes the
+  artifact visible.
+- **Unfinished uploads** (`node.artifact_upload`, §10) count against the account's quota, at most 2 GiB and 20 uploads per account, and are deleted
+  24 hours after their last part.
 - Nodes cache downloaded artifacts by hash in `%LOCALAPPDATA%\DiGi.Node.Data\artifacts\`, with an LRU size cap (a local
   setting, default 5 GB). Fifty variants that share one EPW download it once per machine.
 - **No node-to-node transfer:** every artifact passes through the server. Nodes sit behind NAT, and a direct link would
@@ -139,18 +156,22 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
   terminal state (finished, failed or cancelled); final outputs 90 days; a user can pin an output. A blob is deleted when
   its last reference expires.
 - **Quota** per account, default 20 GB, counted over the account's references (each hash once, pinned ones included).
-  At submission the server reserves an upper bound (fan-out × the step's declared output limit) and refuses a workflow
-  that cannot fit; an upload that would still exceed the quota fails its job with `QuotaExceeded`. At most 5 workflows
+  Sizes are compressed. At submission the server reserves an upper bound (fan-out × the step's `limits.outputMiB`, kept in
+  `node.workflow.reserved_bytes` and released when the workflow ends) and refuses a workflow that cannot fit; an upload that would still exceed the quota fails its job with `QuotaExceeded`. At most 5 workflows
   per account run at a time (a server constant).
 
 ### 4.4 Types are an allowlist
 An object artifact carries `_type` names from the network: unsafe deserialization (T9) if the reader trusts them.
 1. On **upload** the server streams the JSON and refuses the artifact unless each top-level element's `_type` is in the
-   producing step's declared output types, and every nested `_type` is a type name the producer's closure declares.
+   producing step's declared output types, and every nested `_type` is a type name the producer's closure declares. The scan reads `_type` as
+   **text**: the server never resolves a type from it and **never constructs an object** to check an upload. A `_type` that is not the first property of
+   its object, or appears twice, is refused. A server step declares its types in §7, as a package does in its manifest. `server.upload` has no producer to
+   trust, so it accepts only the fixed list in its row.
 2. On **load** in the worker, `DiGi.Node.Runtime` (not package code) deserializes. A top-level element must be one of
    the consuming step's declared input types; **every nested `_type`** in the graph must resolve to an
    `ISerializableObject` in an assembly of the step's signed closure, or loading stops before any object is constructed.
-   A step that parses artifact bytes itself is refused by the package analysis.
+   A step that parses artifact bytes itself is refused by the package analysis. A **server step** that reads an artifact (a sink) follows the same
+   rule with its own declared input types and the assemblies of the server release.
 3. A binding in a workflow is valid only if the producer's output types are a subset of the consumer's input types; the
    server checks this when the workflow is submitted.
 
@@ -226,6 +247,24 @@ separate library or serializer version: the package hash covers the step's closu
 - The **workflow result** is its final step's outputs: downloadable from the job details, shown by the page through a
   result renderer per type (a table for `EnergyPlusResult` comparisons), and readable by the Assistant.
 
+### 5.6 Routes
+User-facing, with the rules of [04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-some-read-routes-also-accept-a-token) (the caller's own things only, 404 otherwise; **R** = a `node.read` token may call it):
+
+| Route | Purpose |
+|---|---|
+| `GET node/user/workflows/definitions` (R) | The system workflows the caller can start, with their parameter schema |
+| `POST node/user/workflows` | `{ name, version, parameters, target, nodeId?, requestId }`. Starts one; repeatable by `requestId`, like a job |
+| `GET node/user/workflows?state=&take=`, `GET node/user/workflows/{id}` (R) | The list, and one workflow with its steps, the counts per step and the result |
+| `POST node/user/workflows/{id}/cancel` | Cancels it (§5.5) |
+| `POST node/user/artifacts/uploads` | `{ kind, sha256, mediaType?, fileName? }` → `{ uploadId }`. The upload behind `server.upload` |
+| `PUT node/user/artifacts/uploads/{uploadId}/parts/{n}`, `POST node/user/artifacts/uploads/{uploadId}/commit` | One part (`application/octet-stream`), then the commit |
+| `GET node/user/artifacts/{sha256}` | Download, through the caller's own reference |
+| `POST node/user/artifacts/{sha256}/pin` | `{ pinned }` |
+
+Node-facing, with the **job token**: `GET node/jobs/{id}/artifacts/{sha256}` (an input of the job) and `POST node/jobs/{id}/artifacts/uploads` with the same
+part and commit routes below it (a declared output, by its name). The upload routes accept a **delivery token** too
+([04 §4.2](04%20-%20Node%20Protocol.md#42-the-job-token)); the download does not.
+
 ## 6. Tool packages
 A tool package is a signed set of native files that steps declare by name and version.
 
@@ -242,15 +281,16 @@ A tool package is a signed set of native files that steps declare by name and ve
 
 ## 7. Server steps
 Built-in steps run inside `DiGi.Node.WebAPI`, with the server's own access to DiGi data. They are code in a server
-release, not packages, because that is where validation and permissions belong.
+release, not packages, because that is where validation and permissions belong. **Each declares its input and output types in code**, as a package does in
+its manifest, and the same checks use them (§4.4, the binding check of rule 3 included):
 
-| Step | Kind | Does |
-|---|---|---|
-| `server.upload` | source | Turns a file or a DiGi object the user uploads into an artifact |
-| `server.gis.buildingtiles` | source | Reads the receiver buildings of a county part with their context radius, by `id` ([Coding - GIS Administrative Data.md](../../DiGi.Maintenance/documentation/AI%20Guidelines/Coding%20-%20GIS%20Administrative%20Data.md)), and writes one artifact per tile |
-| `server.gis.epw` | source | The EPW file for a location, as an artifact (one per location, shared by every tile) |
-| `server.gis.storesolarradiation` | sink | Validates each result (types, building references that belong to the tile, value ranges, solver version), re-solves a random 2 % on the server and compares, then upserts only for an account in `SharedDataWriterUserIds`; any other account's results become a private output (D38, [07 §6](07%20-%20Security.md#6-result-integrity)) |
-| `server.result` | sink | Marks outputs as the workflow result (no write to shared data) |
+| Step | Kind | Input types | Output types | Does |
+|---|---|---|---|---|
+| `server.upload` | source | — (bytes from the user) | A fixed list in the server release: `BuildingModel`, `EPWFile`; or a file of the media types `text/csv`, `text/plain`, `application/json` | Turns a file or a DiGi object the user uploads into an artifact. Anything outside the list is refused with 400 |
+| `server.gis.buildingtiles` | source | — | The tile type of the pilot (issue 2.1) | Reads the receiver buildings of a county part with their context radius, by `id` ([Coding - GIS Administrative Data.md](../../DiGi.Maintenance/documentation/AI%20Guidelines/Coding%20-%20GIS%20Administrative%20Data.md)), and writes one artifact per tile |
+| `server.gis.epw` | source | — | `EPWFile` | The EPW file for a location, as an artifact (one per location, shared by every tile) |
+| `server.gis.storesolarradiation` | sink | The result type of the solar step (issue 2.4) | The same, as a private output | Validates each result (types, building references that belong to the tile, value ranges, solver version), re-solves a random 2 % per machine on the server and compares, then upserts only for an account in `SharedDataWriterUserIds`; any other account's results become a private output (D38, [07 §6](07%20-%20Security.md#6-result-integrity)) |
+| `server.result` | sink | Any | The same | Marks outputs as the workflow result (no write to shared data) |
 
 - A sink is the only way anything writes shared data, and it validates every element, spot-checks a 2 % sample on the
   server and writes only for trusted writers (D38). Nodes never hold a write capability on shared tables, the escape
@@ -322,9 +362,10 @@ New tables in schema `node` ([05](05%20-%20Database.md)); every enum starts with
 
 | Table | Key columns |
 |---|---|
-| `node.artifact` | `sha256` (PK), `kind` (`Object`/`File`), `type_names text[]`, `element_count`, `media_type`, `size_bytes`, `created_at` (the blob; no owner) |
-| `node.artifact_ref` | `owner_user_id` (no FK; the reconciliation sweep expires a deleted account's references, [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)) + `sha256` (PK together), `workflow_id NULL`, `role` (`Input`/`Intermediate`/`Output`), `expires_at`, `pinned` |
-| `node.workflow` | `id`, `owner_email`, `definition_hash`, `definition jsonb`, `status` (`NodeWorkflowStatus`), `created_by` (as `node.job`), `created_at`, `finished_at` |
+| `node.artifact` | `sha256` (PK, the id of §4.1), `kind` (`Undefined = 0`, `Object = 1`, `File = 2`), `type_names text[]`, `element_count`, `stored_sha256`, `stored_bytes`, `content_bytes`, `created_at` (the blob; no owner) |
+| `node.artifact_upload` | `id uuid` (PK), `user_id`, `job_id NULL`, `claim_id NULL`, `output_name NULL`, `kind`, `sha256` (as promised), `parts jsonb` (number, size, unpacked size, hash), `updated_at` (an unfinished upload, §4.2); indexes `(user_id)` and `(updated_at)` |
+| `node.artifact_ref` | `owner_user_id` (no FK; the reconciliation sweep expires a deleted account's references, [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)) + `sha256` (PK together), `media_type NULL`, `file_name NULL`, `workflow_id NULL`, `role` (`Input`/`Intermediate`/`Output`), `expires_at`, `pinned` |
+| `node.workflow` | `id`, `owner_user_id` (with the e-mail copy), `request_id NULL` (unique per owner), `definition_hash`, `definition jsonb`, `status` (`NodeWorkflowStatus`), `reserved_bytes`, `created_by` (as `node.job`), `created_at`, `finished_at` |
 | `node.workflow_step` | `workflow_id`, `step_id`, `package_hash`, `status`, `memo_key`, `failed_count`, `total_count` |
 | `node.job` (changed) | adds `workflow_id NULL`, `step_id NULL`, `memo_key NULL`, `input_artifacts text[]`, `output_artifacts text[]` |
 
@@ -425,19 +466,22 @@ production); the Office application itself cannot be driven from the sandbox, an
 ## 13. Phasing
 | Phase | Scope |
 |---|---|
-| 1 — foundations | Artifacts (store, routes, cache, type allowlist), `INodeStep` in the worker, the workflow engine with `map` and reduce, memoisation, server steps for upload and the pilot, system workflows only ([12](12%20-%20Roadmap.md) issues 1.14, 1.15) |
-| 2 — pilot | The solar workflow (§9) |
+| 1 — foundations | Artifacts (store, routes, cache, type allowlist), `INodeStep` in the worker, the workflow engine with `map` and reduce, memoisation, the server steps `server.upload` and `server.result`, system workflows only ([12](12%20-%20Roadmap.md) issues 1.14, 1.15) |
+| 2 — pilot | The pilot's server steps `server.gis.*` (issue 2.1), the solar workflow (§9) and its run form and progress on the Nodes tab (issue 2.8) |
 | 3 — stage 1 complete | Tool packages and the EnergyPlus workflow (§8); workflow views on the Nodes tab; further system workflows |
 | 4 — stage 2 | User-composed workflows from the page; user steps (server-compiled, D3); dynamic map if a workflow needs it |
 | 5 — stage 3 | The Assistant composes workflows from allowlisted steps: the "call plans" of [13 §3](13%20-%20Decisions%20and%20Open%20Questions.md#3-suggestions-beyond-the-brief) item 4 |
 
 ## 14. Facts and gate checks
 - **Artifacts:** an upload whose hash, size or declared output name does not match is refused; an element type outside
-  the producer's outputs, or a nested `_type` outside its closure, is refused; a gzip bomb is refused by the
-  decompressed-size cap; a load in the worker refuses a type outside the consumer's inputs (T9); a workflow binding
+  the producer's outputs, or a nested `_type` outside its closure, is refused; `server.upload` refuses a type outside its list; checking an upload
+  constructs no object (a type with a side effect in its constructor proves it); a gzip bomb is refused in one part and when it is spread over
+  several; parts of an unfinished upload are gone after 24 hours; the same content compressed at two levels has one id, and a file and an object with
+  the same bytes have two; a hostile file name is refused, and an accepted one never appears in a path; a load in the worker refuses a type outside the consumer's inputs (T9); a workflow binding
   another account's hash gets 404, and uploading bytes another account holds reveals nothing.
 - **Quota and retention:** a workflow whose reservation does not fit is refused; a cancelled workflow's intermediates
   expire after 7 days; a memo hit renews its outputs in the same transaction.
+- **Outputs:** a step that leaves out a declared output, or adds two under a `count: "one"` name, ends `Failed`; one over `outputMiB` ends `OutputLimitExceeded`.
 - **Workflow validation:** a cycle, an unknown package, a binding whose types do not match, or a map over a non-collection
   is refused at submission with the step id.
 - **Memoisation:** the same inputs and package reuse the outputs for the same account and never for another account; a

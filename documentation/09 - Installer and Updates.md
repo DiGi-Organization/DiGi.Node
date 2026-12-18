@@ -36,7 +36,7 @@ unsigned.
 
 What that means:
 - **First install:** `Setup.exe` triggers SmartScreen "Windows protected your PC". The install instructions and the
-  Web UI's download page say so and show **More info → Run anyway**. Some managed machines (Smart App Control,
+  Web UI's download page ([10 §7](10%20-%20Web%20UI.md#7-download-page)) say so and show **More info → Run anyway**. Some managed machines (Smart App Control,
   AppLocker or a company policy) refuse unsigned programs outright; those cannot run a node until signing exists.
 - **Updates stay protected.** Integrity does not depend on Authenticode: the tray checks the release-key signature
   over the release index ([07 §5](07%20-%20Security.md#5-signing-and-key-management)) and each package's SHA-256 from
@@ -76,42 +76,55 @@ sequenceDiagram
     participant U as User
     T->>F: CheckForUpdatesAsync (at start, then every 4 h; heartbeat latestVersion triggers it early)
     F-->>T: 0.1.4 available (delta from 0.1.3)
+    T->>T: verify the release-key signature of the index
+    T->>T: refuse a version that is not higher than the installed one
     T->>F: DownloadUpdatesAsync (background, delta first, full on failure)
-    T->>T: verify the release-key signature of the index entry
+    T->>T: compare the package's SHA-256 with the signed index
     T->>U: banner "Update 0.1.4 is available" + menu item
     U->>T: clicks "Update and restart"
     alt a job is running
         T->>U: "Cancel the running job and update?" (or "Update when the job finishes")
     end
     T->>T: stop claims, cancel or finish the job, post state Updating
+    T->>T: check signature, version and SHA-256 once more
     T->>T: ApplyUpdatesAndRestart: exit, apply, relaunch
     T->>T: on start: re-grant sandbox ACLs, run the canary, heartbeat with the new version
 ```
 
-- **"Update when idle"** option: apply automatically after the current job, if the user ticked it.
+- **What the tray refuses, whatever the server says** ([07 §5](07%20-%20Security.md#5-signing-and-key-management), T1). Each has a fact that shows the refusal:
+  1. an index without a valid release-key signature, or a package whose SHA-256 is not the one in it;
+  2. **a version equal to or lower than the installed one.** Velopack can be told to downgrade; DiGi Node never allows it, so a compromised server
+     cannot bring back an old release with a known hole, though it carries a genuine signature;
+  3. a **server key list** with a serial lower than the stored one. The highest list is kept in `DiGi.Node.Data\keylist.json`, outside the install folder, so
+     neither a restart, an update nor a repair brings an old list back.
+- **There is one channel, `stable`.** A beta channel is not built: it would need releases of its own and someone to test them. The folder name keeps the channel, so one can be added later.
+- **Update when idle** (`UpdateWhenIdle`, off by default, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)): the tray applies a downloaded and checked update by itself
+  when no job runs, no result waits in the outbox and its window is closed.
 - **Forced minimum:** if the server answers 426 or `minimumVersion > current`, the banner becomes "Update required"
   and the node claims nothing until it updates.
 - **Rollback:** Velopack restores the previous version only when applying the update itself fails; after a successful
   update it deletes it. If the canary fails after an update, the tray reports
   `sandboxOk: false` and offers "Report problem". Automatic rollback is not built in. A faulty
-  release is fixed by a newer release, which the tray still finds while its sandbox check fails, or by running a working `Setup.exe` again, which keeps the
+  release is fixed by a newer release, which the tray still finds while its sandbox check fails, or by the user running an earlier working `Setup.exe` again (a person's decision at the machine, not the server's), which keeps the
   data folder ([08 §1](08%20-%20Tray%20Application.md#1-shape)).
 - Velopack hooks (`VelopackApp.Build().Run()` first in `Main`) handle install, update and uninstall events: the
   `Run` key, the Start-menu shortcut, and the cleanup of `DiGi.Node.Data\` on uninstall (§7).
 
 ## 6. Installation experience
-1. The user downloads `DiGi.Node-win-Setup.exe` from a **Download** link in Settings → Nodes ([10 §2.1](10%20-%20Web%20UI.md#21-machines-brief-f2)).
+1. **Download DiGi Node** in Settings → Nodes opens the download page ([10 §7](10%20-%20Web%20UI.md#7-download-page)), which explains the SmartScreen warning and shows the
+   version and SHA-256. The user downloads `DiGi.Node-win-Setup.exe` there.
 2. Setup installs per-user with the .NET runtime inside the app folder (no prerequisite, D47), creates a
    Start-menu entry, launches the tray and opens the main window in the "Not paired" state.
 3. The user clicks **Connect**; the browser opens the approval page with the code pre-filled; the user confirms. The
    machine appears in Settings → Nodes as green.
 
-That is three clicks after download, no keys to copy and no admin prompt.
+That is three clicks after the download and Windows' own warning, no keys to copy and no admin prompt.
 
 ## 7. Uninstall
-Uninstalling from Windows "Installed apps" calls the Velopack uninstall hook. It removes the `Run` key and tries
-`DELETE node/nodes/self` (best effort) so the machine leaves the list at once. Otherwise it shows as unavailable until
-the user deletes it.
+Uninstalling from Windows "Installed apps" calls the Velopack uninstall hook. It removes the `Run` key and then tries
+`POST node/nodes/self/remove` (best effort, 10 s), so the machine leaves the list at once. The tray has ended by then and its session token with it, so the request is **signed by
+the node key** instead ([04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-need-the-node-key)). It therefore runs **before** the key is deleted. If it fails, the
+machine shows as unavailable until the user deletes it, and its key is useless because it no longer exists.
 
 The hook then deletes the node keys, the identity, the settings and the job folders in `%LOCALAPPDATA%\DiGi.Node.Data\`,
 and asks whether to keep the downloaded scripts and tools for a later install. Velopack kills the hook after 60 s, so the required

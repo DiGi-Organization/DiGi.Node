@@ -19,7 +19,7 @@ flowchart LR
         PG[("PostgreSQL<br/>node.* tables")]
     end
     subgraph Machine["User machine (Windows, no admin)"]
-        TRAY["DiGi.Node.UI tray<br/>(broker, package cache, updater)"]
+        TRAY["DiGi.Node.UI tray<br/>(package cache, updater; broker later)"]
         W1["DiGi.Node.Worker<br/>(one process per job, sandboxed)"]
     end
     SA --> GUI
@@ -28,7 +28,7 @@ flowchart LR
     AI --> GUI
     GUI -- "Bearer session JWT" --> NAPI
     TRAY -- "HTTPS 443, node session token (TPM key)" --> NAPI
-    TRAY -- "HTTPS 443, job token, allowlisted routes" --> GAPI
+    TRAY -. "later (D5): job token, allowlisted routes" .-> GAPI
     NAPI --> PG
     UAPI --> PG
     TRAY -- "stdin/stdout pipe (JSON lines)" --> W1
@@ -49,10 +49,10 @@ their siblings (Q19, D35, D49).
 | Repository | Project | Kind / target | Responsibility |
 |---|---|---|---|
 | **DiGi.Node** | `DiGi.Node` | library, `netstandard2.0` | Anemic contracts (`Classes/`), `Enums/` (`NodeStatus`, `NodeState`, `NodeJobStatus`, `NodeJobReason`, `NodeJobTarget`, `NodeAccessRole`, `PackageTrust`, `ScriptLanguage`; each starts with `Undefined`), and static `Query`/`Create`/`Modify`/`Convert`: status derivation (`Query.NodeStatus`, `Query.NodeJobStatus`), manifest validation, hash helpers |
-| | `DiGi.Node.Runtime` | library, `netstandard2.0`, **BCL only** | `INodeJobContext` and `INodeTask`, the stable API that packages compile against. Versioned by interface, never broken ([06 §5](06%20-%20Script%20Execution%20and%20Packages.md#5-versions-and-library-reuse)) |
+| | `DiGi.Node.Runtime` | library, `netstandard2.0`, **BCL only** | `INodeStep`/`INodeStepContext` and `INodeTask`/`INodeJobContext`, the stable API that packages compile against. Versioned by interface, never broken ([06 §5](06%20-%20Script%20Execution%20and%20Packages.md#5-versions-and-library-reuse)) |
 | | `DiGi.Node.Runtime.Testing` | library, `net10.0` | Test helpers for package repositories: a fake `INodeStepContext` and artifact fixtures (D49) |
 | | `DiGi.Node.PostgreSQL` | library, `net10.0` | `Create/TableAsync_*`, the converter, the claim/acknowledge queue with access rows, the lease and resume-window sweep ([05](05%20-%20Database.md)) |
-| | `DiGi.Node.WebAPI` | library, `net10.0`, Web API extension | Controllers `node/...` (node-facing) and `node/user/...` (user-facing, session only); the package store; server-side compilation of user scripts (stage 2) |
+| | `DiGi.Node.WebAPI` | library, `net10.0`, Web API extension | Controllers `node/...` (node-facing), `node/user/...` (user-facing, session only, or a token where the route opts in) and `node/admin/packages` (`key` header); the entry point `Modify.InitializeAsync(this IServiceCollection serviceCollection)` that the host finds by reflection, with every dependency registered as a singleton; each controller has exactly one public constructor and a `ControllerActivation` fact; answers are `Content(Core.Convert.ToSystem_String(x), "application/json")`, never `Ok(x)`; the workflow engine and server steps; the package store; server-side compilation of user scripts (stage 2) |
 | **DiGi.Node.UI** (later) | `DiGi.Node.UI` | `WinExe`, `net10.0-windows` | The tray: pairing, heartbeat, broker, package cache, worker supervisor, update UI. Built on `DiGi.UI.Windows.TrayApplicationContext<TWindow>` |
 | | `DiGi.Node.Worker` | `Exe`, `net10.0` | Loads one package into a fresh process, runs its entry point, and speaks JSON lines on stdin/stdout. **References only `DiGi.Node.Runtime`**, plus Roslyn only if the fallback in [06 §4](06%20-%20Script%20Execution%20and%20Packages.md#4-scripts-become-packages) is chosen |
 | | `installer/` | Velopack `vpk` scripts | `Setup.exe`, full and delta packages, release feed ([09](09%20-%20Installer%20and%20Updates.md)) |
@@ -69,6 +69,8 @@ the version conflict that N2 forbids. With only BCL references, a package can br
 against.
 
 ## 3. Data flow of one job
+The job is one step of a workflow, the normal case (D27, D30). A single package run has the same flow without the server steps. A later `kind: task` package adds requests through the
+broker ([06 §3.1](06%20-%20Script%20Execution%20and%20Packages.md#31-the-broker)), which no phase-1 or phase-2 package needs (D5).
 ```mermaid
 sequenceDiagram
     autonumber
@@ -78,29 +80,28 @@ sequenceDiagram
     participant DB as PostgreSQL
     participant T as Tray (node)
     participant W as Worker
-    participant G as GIS Web API
-    U->>R: POST user/nodes/jobs {packageId, input, target, nodeId, requestId}
-    R->>N: POST node/user/jobs (Bearer session)
-    N->>DB: INSERT node_job (status queued)
+    U->>R: POST user/nodes/workflows {name, version, parameters, target, nodeId, requestId}
+    R->>N: POST node/user/workflows (Bearer session)
+    N->>N: server source step reads DiGi data, stores input artifacts
+    N->>DB: INSERT node.job (one per step instance, status queued)
     T->>N: POST node/heartbeat?wait=10 (held open while idle)
     N-->>T: {jobAvailable: true} (at once, woken by the insert)
     T->>N: POST node/jobs/claim
     N->>DB: sweep leases, then claim through node_access ... FOR UPDATE SKIP LOCKED
-    N-->>T: job + package hashes + input + job token
+    N-->>T: job + package hashes + input + artifact ids + job token
     T->>N: GET node/packages/{sha256} (only if not cached)
-    T->>W: start sandboxed process, send {input, capabilities}
-    W->>T: http.request(GET gis/buildingmodel/...)
-    T->>G: allowlisted GET + job token
-    G-->>T: data
-    T-->>W: data
+    T->>N: GET node/jobs/{id}/artifacts/{sha256} (job token)
+    T->>W: start sandboxed process without network, pass the input files
     W->>T: progress(processed, total)
     T->>N: POST node/jobs/{id}/progress (throttled)
     N-->>T: {cancel: false}
     U->>R: GET user/nodes/jobs (poll 3 s while running)
-    W->>T: result
-    T->>T: write the result to the outbox (atomic)
+    W->>T: result and output files
+    T->>T: write them to the outbox (atomic)
+    T->>N: upload the output artifacts in parts (job token)
     T->>N: POST node/jobs/{id}/complete {claimId, result}
     N->>DB: status succeeded, result, finished_at
+    N->>N: server sink step validates, spot-checks and stores (D38)
 ```
 
 ## 4. Key architectural choices (summary; details in [13](13%20-%20Decisions%20and%20Open%20Questions.md))

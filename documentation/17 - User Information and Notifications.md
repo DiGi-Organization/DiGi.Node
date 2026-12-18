@@ -55,7 +55,8 @@ and cannot be muted.
 | A machine was disconnected after 90 days unused | O | Notice | Connect again |
 | A machine's key moved from TPM to software storage at a rotation ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules) rule 5) | O | **Security** | This wasn't me (removes the machine) |
 | Repeated failed session signatures for a machine ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)) | O | **Security** | Remove the machine |
-| A machine's results were **disputed**: a server spot check disagreed, the batch was rejected (D38, [07 §6](07%20-%20Security.md#6-result-integrity)) | O, C | Warning | Clear the mark (owner); Run again elsewhere |
+| A machine's key was **renewed** by the 30-day rotation ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules) rule 6) | O | Info; **Security** from a new country | This wasn't me (removes the machine) |
+| A machine's results were **disputed**: a server spot check disagreed, the batch was rejected; with the buildings, both values and the tolerance (D38, [07 §6](07%20-%20Security.md#6-result-integrity)) | O, C | Warning | Clear the mark (owner, fresh session); Run again elsewhere |
 | An update is available / **required** (the machine takes no jobs) | O; tray at the machine | Notice / **Decision** | Update on the machine |
 | A machine was updated to a new version | O | Info | — |
 | The **sandbox check failed** on a machine (it takes no jobs) | O; tray | **Decision** | Show diagnostics · Report problem |
@@ -76,7 +77,7 @@ and cannot be muted.
 | You were removed from a machine, or a member left | M / O | Notice | — |
 | An owner was added, removed or demoted, or an owner left (D53) | O, the account concerned | **Security** | Open machine |
 | A machine was deleted by another owner | O | **Security** | — |
-| Your job on a shared machine was cancelled by its owner | C | Warning | Run again elsewhere |
+| Your job on a shared machine was cancelled by its owner, or **at the machine** (the tray cannot tell who sits there) | C | Warning | Run again elsewhere |
 | A member's grant options changed (writes, user scripts, longest job) | M | Notice | Leave |
 
 ### 3.3 Jobs
@@ -90,8 +91,8 @@ and cannot be muted.
 | A job **resumed** on the same machine, or **moved** to another machine from its checkpoint | C | Notice | Open job |
 | A job **finished**, with the summary from its result (for example "12,000 buildings, 3 failed") and what it wrote (§4.2) | C | Notice | Result · Log |
 | A job **failed**, with the reason in plain words and what to try | C | Warning | Log · Run again |
-| A job was **cancelled**: by you, by the machine's owner, because access was revoked, or because the machine was removed | C | Notice; Warning if not by you | Run again |
-| A job was **handed back** to the queue by the machine's owner (D54, [15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) | C | Notice | Open job · Cancel |
+| A job was **cancelled**: by you, by the machine's owner, at the machine, because access was revoked, because its machine was removed, or because its script was withdrawn (`PackageDisabled`) | C | Notice; Warning if not by you | Run again |
+| A job was **handed back** to the queue by the machine's owner or at the machine (D54, [15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) | C | Notice | Open job · Cancel |
 | A job **expired** (its machine did not come back in time, or came back without the running job) | C | Warning | Run again (from its last checkpoint) |
 | An expired job **finished late**: its result arrived within 7 days and was kept (D20) | C | Notice | Result · Log |
 | A result arrived after the job was cancelled or had finished elsewhere, and was not used | C | Notice | Log |
@@ -103,6 +104,7 @@ and cannot be muted.
 |---|---|---|---|
 | A personal access token with a `node.*` scope was created | owner of the token | **Security** | Revoke |
 | An AI model **asks to run a job** (its name, the script, the machine; [19 §5](19%20-%20AI%20Permissions.md#5-asking)) | C | **Decision** | Run once · Always allow · Deny |
+| A token **wanted to cancel** a job it may not cancel without asking ([19 §5](19%20-%20AI%20Permissions.md#5-asking)) | C | Notice | Cancel the job |
 | An AI model's permissions were **loosened**, or a rule "Always allow" was added | the account | **Security** | Open permissions · Pause all AI models |
 | A token was first used from a new country | owner of the token | **Security** | Revoke |
 | A token is about to expire (7 days) | owner of the token | Notice | Create a new one |
@@ -139,7 +141,7 @@ A panel in Settings → Nodes, plus "About this machine's data" in the tray. It 
 | Specification (processor, memory, graphics, free disk, battery, speed) | The tray, [04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification) | You; members, without OS and country, and the AI models you or they use | While paired |
 | Country of the machine's IP address (never the address itself) | The server | You only | While paired |
 | Job inputs, results and logs | Your jobs | You. On a shared machine its owner *could* read them at the machine ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) | 90 days |
-| What each job read and wrote through DiGi (§4.2) | The tray's broker | You | With the job |
+| What each job read, produced and stored (§4.2) | The server; the tray's broker once it exists | You | With the job |
 | The activity feed | The server | You | 90 days |
 | Your e-mail address, name and the text of a message, once mail is on ([21 §10](21%20-%20E-mail%20System.md#10-privacy)) | Your account | You; the e-mail provider | The record of a message 90 days, without its text |
 | Never collected | — | Serial numbers, MAC addresses, disk ids, user names, installed software, files outside the job folder | — |
@@ -150,13 +152,11 @@ Every job's details show, beyond status and result:
   (picked by you, picked by the Assistant with its stated reason, or picked by the server for "Any of my machines").
 - **Where it ran:** the claim history, with each machine, start, interruption, resume and end
   ([05 `node.job_claim`](05%20-%20Database.md#nodejob_claim)).
-- **What it was allowed to do:** its capabilities in plain words ("Read GIS data as you"; "Write solar radiation
-  results as you").
-- **What it actually did:** the broker's summary of the job's requests: reads (requests and MB per route group) and
-  **writes, per route, with counts and refusals** ("set solar radiations: 120 requests, 11,997 buildings; 0 refused").
-  The broker already logs every write ([07](07%20-%20Security.md) T15); the summary is posted with `complete`, `fail`
-  or `canceled` and stored on the job. Until the broker exists (D5), jobs make no requests, and this part lists the
-  artifacts the step read and produced.
+- **What it was allowed to do:** its capabilities in plain words. For a step: "No network. Works only on the data the server gave it."
+- **What it actually did:** for a step, the artifacts it read and produced, with their size and number of elements. For a workflow also what its
+  server steps did: what a source read, and what a sink **stored as you** or kept private ("stored 11,997 buildings; 3 refused"), because only sinks
+  write shared data (D38). Once the broker exists (D5), a `kind: task` job also shows the broker's summary of its requests, per route group with
+  counts, MB and refusals, posted with `complete`, `fail` or `canceled` ([07](07%20-%20Security.md) T15).
 - The package name, version and hash, and whether it is a system script, your script, or a script the Assistant wrote.
 
 ### 4.3 What you can do in each state
@@ -170,7 +170,7 @@ Each of these shows, before the user confirms, what will happen and what it allo
 | Point | Where | What the user is told before confirming |
 |---|---|---|
 | Pairing approval | Web | The machine's name, OS and country; "Is this your machine?" ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules)) |
-| Running a script | Web, chat card | Script, input, machine with its fit, capabilities in plain words, **shared machine** owner, the expected writes ("writes solar radiation results for county 1201 as you") |
+| Running a script | Web, chat card | Script, input, machine with its fit, capabilities in plain words, **shared machine** owner, and what the workflow's server steps will do with the results ("stores solar radiation for county 1201 as you", or "your results stay private to you") |
 | First run of a user script | Tray | Script, author (you, a member, the Assistant), capabilities ([07](07%20-%20Security.md) T2) |
 | Sharing a machine | Web (owner) | What members can and cannot do, that each person must be approved at the machine, and that a member's AI model, and the company behind it, can see the machine's details (D24) ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)) |
 | Accepting an invitation | Web (member) | The trust disclosure and the write option ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) |
@@ -202,7 +202,7 @@ Each of these shows, before the user confirms, what will happen and what it allo
 
 ## 7. Implementation
 ### 7.1 The event record
-Table `node.event` ([05 §2](05%20-%20Database.md#2-tables)): `id`, `recipient_email`, `type` (`NodeEventType`, starting
+Table `node.event` ([05 §2](05%20-%20Database.md#2-tables)): `id`, `recipient_user_id` (with the e-mail copy), `type` (`NodeEventType`, starting
 with `Undefined = 0`; values are added, never renumbered), `severity` (`NodeEventSeverity`: `Undefined = 0`, `Info = 1`,
 `Notice = 2`, `Warning = 3`, `Decision = 4`, `Security = 5`), `actor` (`NodeEventActor`: `Undefined = 0`, `User = 1`,
 `Assistant = 2`, `AccessToken = 3`, `NodeOwner = 4`, `Member = 5`, `Node = 6`, `System = 7`), `node_id`, `job_id`,
@@ -222,13 +222,14 @@ with `Undefined = 0`; values are added, never renumbered), `severity` (`NodeEven
 The status and lease sweeps were lazy: they ran on claims and on page reads ([05 §4](05%20-%20Database.md#4-claim-sql-shape)).
 That is enough to *show* the right state, but not to *tell* a user who is not looking that their machine died. So
 `DiGi.Node.WebAPI` runs a small hosted timer (`NodeSweepService`, every 60 s, one statement batch) that:
-1. runs the lease and resume-window sweeps of [05 §4](05%20-%20Database.md#4-claim-sql-shape) for all users, writing
-   the Interrupted, Queued and Expired events. This and point 2 are skipped for 180 s after a server start, so an
+1. runs the four sweeps of [05 §4](05%20-%20Database.md#4-claim-sql-shape) for all users, writing
+   the Interrupted, Queued, Expired and Cancelled events. The lease and window sweeps and point 2 are skipped for 180 s after a server start, so an
    outage of the server never warns every user about their machine ([16 §7.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#71-after-a-server-restart));
 2. detects machines that went offline holding a job, or crossed the 24-hour, 83-day and 90-day marks, and writes their
-   events;
+   events: one per machine, not one per job it held. A machine that held only workflow jobs warns its owners, and not the
+   workflow's creator, who gets the "stuck" event if it comes to that (§3.5);
 3. writes the "job cannot start" events for jobs queued more than 2 minutes with no available machine that fits, at
-   most once an hour per job, and the "stuck" events of workflows (§3.5);
+   most once an hour per job and **never for a job of a workflow**, and the "stuck" events of workflows (§3.5);
 4. passes pending e-mails to `INodeMailSender`, which puts them into the shared mail queue ([21 §4.1](21%20-%20E-mail%20System.md#41-queue)); combining,
    limits and retries happen there. **Until that service runs, a sender that sends nothing is registered** (D40), so `emailed_at`
    stays `NULL`. Turning mail on skips events older than 24 hours, so nobody gets a pile of old messages.
@@ -245,7 +246,7 @@ minute are one event with a count; one job's events coalesce in the bell ("Solar
 ### 7.3 Delivery
 | Channel | Mechanism |
 |---|---|
-| Web feed, bell, tab count | `GET node/user/events?after=&take=` and `POST node/user/events/read`, polled with the machine list (10 s on the Nodes tab, paused when the tab is hidden). The bell polls only `GET node/user/events/summary`, every 60 s, and not at all for an account with nothing to report (D62). `node.read` tokens may read events ([04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-some-read-routes-also-accept-a-token)) |
+| Web feed, bell, tab count | `GET node/user/events?after=&take=&category=` (the categories of §6) and `POST node/user/events/read`, polled with the machine list (10 s on the Nodes tab, paused when the tab is hidden). The bell polls only `GET node/user/events/summary`, every 60 s, and not at all for an account with nothing to report (D62). `node.read` tokens may read events ([04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-some-read-routes-also-accept-a-token)) |
 | Tray | The heartbeat answers `eventSerial`; when it is higher, the tray fetches `GET node/events?after=` for events about **its** machine (no other machine's events, no job inputs) |
 | E-mail | Out of scope now (D68); off until issue E8 of the later mail track ([21](21%20-%20E-mail%20System.md)). Then the timer hands pending rows to the shared queue by the recipient's preferences. A summary and a link, no data. A "This wasn't me" link opens the signed-in page; it never acts from the e-mail itself |
 | Assistant | `list_node_events` (read, recent events about the user's machines and jobs) and `get_node_job` (with its events). Event text is data from machines and other users, so it is treated as possibly injected ([07](07%20-%20Security.md) T28) |
@@ -255,7 +256,8 @@ minute are one event with a count; one job's events coalesce in the bell ("Solar
   one event per recipient, in the same transaction (a fact per transition on `Node_PostgreSQL_Test.conf`).
 - A member's event never contains the owner's private fields, and the owner's never contains a member's input or
   result.
-- A workflow with 50 mapped jobs writes one started and one finished event, and one `stuck` event while no machine is available.
+- A workflow with 50 mapped jobs writes one started and one finished event, and one `stuck` event while no machine is available; when the machine
+  that holds 10 of them goes offline, its owners get one event and the creator none.
 - Security events ignore every mute preference, and an unread one survives the 90-day clean-up.
 - The timer writes "interrupted" within 2 minutes of a machine going silent, with no page open, and writes none when only the server was down.
 - Browser check ([`Coding - Browser Testing.md`](../../DiGi.Maintenance/documentation/AI%20Guidelines/Coding%20-%20Browser%20Testing.md)):

@@ -42,23 +42,24 @@ code exists yet.
    talks HTTPS to a `DiGi.Node.WebAPI` extension on `api.digiproject.uk`, and that extension owns the SQL
    ([03](03%20-%20Architecture.md), [04](04%20-%20Node%20Protocol.md)).
 2. **A machine joins by pairing, not by pasting a key:** the tray shows a short code, and the signed-in user confirms it
-   on the web. The machine keeps a key that cannot be copied off it (TPM where present) and signs a challenge for each
-   15-minute session; the server stores only the public key. Deleting the machine from the list revokes it ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)). Pairing is the only way to connect a machine ([04 §2.4](04%20-%20Node%20Protocol.md#24-pairing-is-the-only-way-to-connect-a-machine)).
+   on the web. The machine keeps a private key and signs a challenge with it for each 15-minute session; the server stores only
+   the public key. In a TPM the key cannot leave the machine. Without one, Windows refuses to export it, but an administrator of that PC
+   could still recover it. Deleting the machine from the list revokes it ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)). Pairing is the only way to connect a machine ([04 §2.4](04%20-%20Node%20Protocol.md#24-pairing-is-the-only-way-to-connect-a-machine)).
 3. **Everything that runs is a signed, content-addressed package.** A stage-1 "predefined script" is a package built
    and signed by the release pipeline. A stage-2/3 user script is C# source that the **server** compiles into a package
    and signs. The node caches packages by SHA-256. A job sends only hashes and JSON input, never DLLs, and the node
    downloads a package once ([06](06%20-%20Script%20Execution%20and%20Packages.md)).
 4. **Each job runs in its own worker process:** a fresh process per job, never in the tray process. Version conflicts
    disappear, Cancel can always kill, and the worker can be sandboxed: an AppContainer with no network, plus a Job
-   Object with CPU, memory and time caps. The worker reaches the DiGi Web API only through the tray, which acts as a
-   broker and enforces the job's route allowlist ([06 §3](06%20-%20Script%20Execution%20and%20Packages.md#3-the-worker-process), [07](07%20-%20Security.md)).
+   Object with CPU, memory and time caps. A step gets its data as files from the tray and needs no connection at all. A **broker**
+   in the tray that passes on allowlisted requests is designed, and built only when a package needs it (D5; none of phases 1 to 3 does) ([06 §3](06%20-%20Script%20Execution%20and%20Packages.md#3-the-worker-process), [07](07%20-%20Security.md)).
 5. **Installer and updates: Velopack.** One `Setup.exe`, per-user install, no administrator rights. The tray shows
    "Update available"; one click downloads the delta, closes, applies and restarts ([09](09%20-%20Installer%20and%20Updates.md)).
-6. **One machine, many users.** The owner can share a node with invited DiGi accounts. Each job runs as the account
+6. **One machine, many users (phase 3, after the pilot, D52).** The owner can share a node with invited DiGi accounts. Each job runs as the account
    that created it; each person is approved at the machine, jobs run in fair order within the machine's budget, and each
    job gets its own AppContainer profile ([15](15%20-%20Shared%20Nodes.md)).
 7. **A switched-off machine or a bad network does not lose a job.** A silent node's job becomes `Interrupted` and
-   waits 10 minutes for that node, which resumes it with the same worker or from a server-side checkpoint; after that
+   waits 10 minutes for that node, which resumes it with the same worker or from a server-side checkpoint (the pilot's step saves none: its jobs are short and start again); after that
    another machine may take it only if its package is idempotent, and its own machine can still take it back for up to
    24 hours while nobody else has (D59). Results go through a durable outbox, every transition is
    idempotent, and a slow transfer never delays a lease renewal ([16](16%20-%20Interruptions%20and%20Slow%20Networks.md)).
@@ -71,7 +72,7 @@ code exists yet.
    run in the same sandbox (measured: [18](18%20-%20Workflows%20and%20Artifacts.md)).
 10. **Pilot: building solar radiation.** The existing solar compute, separated from its HTTP calls, runs as a mapped
     step between a server source (building tiles) and a server sink (validated results)
-    ([11](11%20-%20Pilot%20-%20Solar%20Radiation.md), [18 §9](18%20-%20Workflows%20and%20Artifacts.md#9-example-the-solar-pilot-as-a-workflow)).
+    ([11](11%20-%20Pilot%20-%20Solar%20Radiation.md), phase 2; [18 §9](18%20-%20Workflows%20and%20Artifacts.md#9-example-the-solar-pilot-as-a-workflow)).
 11. **Ready for a phone app, which is not built now.** Everything a user can do is a plain web API route, so an Android app can
     be added later without changing the design ([20](20%20-%20Android%20App%20%28Future%29.md)).
 

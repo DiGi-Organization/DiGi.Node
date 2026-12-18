@@ -35,6 +35,9 @@ Each tab is its own server route and its own view; the tab bar is a row of links
   their own path.
 - **Only what is visible runs:** each page calls only its own `digiUser.setup*` functions, so the Nodes polling
   (§2) never runs on the Account tab.
+- **`returnUrl` is a path on this site, nothing else.** `UserController.Login` already accepts it only when `Url.IsLocalUrl` does (one leading `/`, not `//` or `/\`,
+  no scheme or host) and otherwise goes to the start page. The new actions pass their path through the same action and never redirect by themselves, so a link like
+  `/login?returnUrl=https://…` cannot send a user who has just signed in to somebody else's page. A fact covers each refused form.
 - Refresh, back button and middle-click behave as users expect, with no JavaScript tab state.
 
 ### 1.3 Routes (DiGi.User.WebAPI.UI)
@@ -45,6 +48,7 @@ Each tab is its own server route and its own view; the tab bar is a row of links
 | `GET /settings/integrations` | sign-in check → view | `Views/User/SettingsIntegrations.cshtml` |
 | `GET /settings/nodes` | sign-in check → view | `Views/User/SettingsNodes.cshtml` |
 | `GET /settings/nodes/pair?code=` | sign-in check → the Nodes view in pairing mode | `Views/User/SettingsNodes.cshtml` (model flag) |
+| `GET /settings/nodes/download` | sign-in check → the download page (§7) | `Views/User/SettingsNodesDownload.cshtml` |
 
 - One public action per route, each with a unique route name (`UserController_SettingsAccount`, …), as
   `Coding - WebAPI Contracts.md` requires.
@@ -116,14 +120,17 @@ id>')` stay as they are.
   benchmark, the connection, and **Can run**: every script the user can run, with its fit on this machine.
 - Delete asks "Remove 'Laptop'? It will stop running jobs immediately and must be connected again to come back.", then
   `POST user/nodes/remove` → upstream `DELETE node/user/nodes?id=`. The relay uses POST for removal, as it does for
-  `user/accesstokens/revoke`, so every state change keeps the JSON-only CSRF defence.
+  `user/accesstokens/revoke`, so every state change keeps the JSON-only CSRF defence (§6).
 - **Pairing approval:** `/settings/nodes/pair?code=XXXX-XXXX` (opened by the tray) or the "Connect a machine…" field.
   It shows the requesting machine name, OS and country, plus "Is this your machine?" [Connect] [Cancel]
-  ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules)).
+  ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules)). **The code in the address** lives 10 minutes, works once, and does nothing without the
+  signed-in user's click. The page still takes it out of the address bar and the browser history at once (`history.replaceState`), sends
+  `Referrer-Policy: no-referrer` and `Cache-Control: no-store`, and loads nothing from other hosts; the server logs the path without the query.
 - Empty state: "No machines yet. Download DiGi Node, install it, and click Connect." with the Download button.
 - Under each own machine: "Shared with N people" and **Share…** (§2.4). Below the own machines, **Shared with me**
   lists machines other accounts shared with the caller (display name, owner's name, status, version, the specification line,
-  **Leave**), and pending invitations with **Accept** and **Decline**. A shared machine where the caller is not yet
+  **Leave**), and pending invitations with **Accept** and **Decline**. Leave uses the caller's own `accessId`, which the machine list returns for a shared machine ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)).
+  It asks first, because coming back needs a new invitation and a new approval at the machine. A shared machine where the caller is not yet
   approved in the tray shows "Waiting for approval at the machine" ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)).
 - Status texts include the two connection states of [16 §9](16%20-%20Interruptions%20and%20Slow%20Networks.md#9-node-status-with-an-unreliable-connection):
   "Busy · connection delayed" and "Unavailable · job waiting (8 min)".
@@ -201,22 +208,24 @@ id>')` stay as they are.
 - **Interrupted jobs:** "Waiting for <machine> to reconnect (8 min)", then "Queued (resumes from 35 %)" or "Expired
   (machine went offline)" with **Run again**, which starts from the last checkpoint ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)).
   Details list the claim history: which machine ran the job, when it went offline, and how it resumed.
-- A member's job cancelled by the machine's owner shows "Cancelled by the machine's owner". One that was handed back
-  shows "Handed back by the machine's owner. Queued again" (D54).
+- A member's job cancelled by an owner on the web shows "Cancelled by the machine's owner", one cancelled in the tray "Cancelled at the machine". One that was handed back
+  shows "Handed back. Queued again" (D54).
 - **Details** (expanding row, or `/settings/nodes?job=<id>`): result JSON (in a collapsed tree, using the existing
   `json-tree.js` from the shared web assets), the last 200 log lines (rendered with `textContent` only), timings, the
   machine, and the package name, version and hash. **What this job did** ([17 §4.2](17%20-%20User%20Information%20and%20Notifications.md#42-what-this-job-did-job-details)):
-  who started it and why this machine, where it ran (claim history), its capabilities in plain words, and the
-  broker's summary of its reads and writes with counts and refusals.
+  who started it and why this machine, where it ran (claim history), its capabilities in plain words, the artifacts it read and
+  produced, and what the workflow's server steps stored with counts and refusals.
 - The list shows the newest 20 jobs, with "Show more" (`take`), because a jobs list inside Settings must stay short.
 
 ### 2.4 Sharing a machine
 Owner side, the **Share…** dialog of an own machine ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)):
-- An e-mail field and the grant options: "Allow their own scripts (stage 2)" (`allowUserPackages`, off) and "Longest
+- An e-mail field, the **role** and the grant options. **Member** (chosen at first) or **Co-owner** (`role`, D53); Co-owner shows the owner disclosure of
+  [15 §2](15%20-%20Shared%20Nodes.md#2-roles) ("can share this machine, cancel any job, remove you and delete the machine") and hides the options, which apply to members only. For a member: "Allow their own scripts (stage 2)" (`allowUserPackages`, off) and "Longest
   job" (`maxJobMinutes`, empty = the script's limit). **Invite** always answers "Invitation sent. If this address has a
   DiGi account, they will see it in Settings → Nodes", whether or not it does.
-- The member list: each member's e-mail, options and last served time, pending invitations with their expiry, and
-  **Remove** on each.
+- The member list: each person's e-mail, role, options and last served time, pending invitations with their role and expiry, and
+  **Remove** on each. **Make co-owner** and **Make member** change the role. Removing an owner and every role change ask for a fresh session. The last
+  owner's row has neither button and says why; "5 of 5 owners" explains a disabled Make co-owner.
 - "Jobs on this machine": every job on the machine, the members' included, with package, account, status, progress and
   times; **Hand back** and **Cancel** on each. Hand back asks first ("It may have to start again from the beginning") and
   is disabled for a script that cannot be restarted ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)). No input, result or log of a member's job ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)).
@@ -250,7 +259,7 @@ The user is told about every action of [17](17%20-%20User%20Information%20and%20
 - **Banners** at the top of the Nodes tab for open decisions: an invitation, an approval waiting at a machine, an update
   required, a sandbox failure. Each has its action buttons and stays until resolved.
 - **Activity** section in the Nodes tab (`digiUser.setupNodeActivity(sectionId)`): every event of the last 90 days,
-  newest first, filterable by machine, job and category, each with who did it and its actions ("Run again",
+  newest first, filterable by machine, job and category (the categories of [17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences), filtered by the server), each with who did it and its actions ("Run again",
   "This wasn't me", "Open job").
 - **Notifications** preferences (a dialog from the Activity section): where each category also goes, with Security
   fixed on ([17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)).
@@ -381,7 +390,13 @@ session cookie, `Coding - WebAPI Access Tokens.md` §3–§5).
 
 ## 6. Relay routes (DiGi.User.WebAPI.UI)
 The relay adds the `Bearer` header and renames the path, nothing else: no check, text or calculation lives only here or in the
-page (D63).
+page (D63). The one thing it must do itself is **protect its own cookie**. A `Bearer` header is never sent by a browser on its own, so the API has no such risk; the cookie is:
+- The session cookie is `HttpOnly`, `Secure` and `SameSite=Lax`.
+- Every `POST` accepts only `application/json`: `HasJsonContentType()`, otherwise **415** (`Coding - AI Assistant.md` §3), as `UserController` does today. A form on another site cannot send that type, and a script there needs a
+  CORS permission, which the relay never gives.
+- No `GET` changes anything.
+
+This is the defence of an existing transport, not a rule about nodes, so another client (D63) needs no copy of it. Facts: each relay `POST` answers 415 to a form and to `text/plain`.
 
 | Relay (browser → host) | Upstream (`api.digiproject.uk`) |
 |---|---|
@@ -396,10 +411,11 @@ page (D63).
 | `GET user/nodes/jobs/item?id=` | `GET node/user/jobs/{id}` |
 | `POST user/nodes/jobs/cancel` `{ id }` | `POST node/user/jobs/{id}/cancel` |
 | `POST user/nodes/scripts/validate`, `POST user/nodes/scripts` (stage 2) | `POST node/user/scripts/validate`, `POST node/user/scripts` |
+| `GET user/nodes/release` | `GET node/releases/current` (version, date, size, SHA-256 of `Setup.exe`; anonymous) |
 | `GET user/nodes/download` | 302 to `https://api.digiproject.uk/node/releases/DiGi.Node-win-Setup.exe` |
 | `GET user/nodes/access?nodeId=` | `GET node/user/nodes/{id}/access` |
-| `POST user/nodes/access` `{ nodeId, email, allowUserPackages, maxJobMinutes }` | `POST node/user/nodes/{id}/access` |
-| `POST user/nodes/access/update` `{ nodeId, accessId, … }` | `POST node/user/nodes/{id}/access/{accessId}/update` |
+| `POST user/nodes/access` `{ nodeId, email, role, allowUserPackages, maxJobMinutes }` | `POST node/user/nodes/{id}/access` |
+| `POST user/nodes/access/update` `{ nodeId, accessId, role?, allowUserPackages?, maxJobMinutes? }` | `POST node/user/nodes/{id}/access/{accessId}/update` |
 | `POST user/nodes/access/revoke` `{ nodeId, accessId }` | `POST node/user/nodes/{id}/access/{accessId}/revoke` |
 | `GET user/nodes/invitations` | `GET node/user/access/invitations` |
 | `POST user/nodes/invitations/accept` `{ accessId, allowWrite }` | `POST node/user/access/{accessId}/accept` |
@@ -412,9 +428,41 @@ page (D63).
 | `GET user/nodes/ai/permissions`, `POST user/nodes/ai/permissions`, `POST user/nodes/ai/pause` | `GET node/user/ai/permissions`, `POST node/user/ai/permissions`, `POST node/user/ai/pause` |
 | `GET user/nodes/fit?nodeId=` | `GET node/user/nodes/{id}/fit` |
 | `GET user/nodes/events/summary` | `GET node/user/events/summary` |
-| `GET user/nodes/events?after=&take=` | `GET node/user/events` |
+| `GET user/nodes/events?after=&take=&nodeId=&jobId=&category=` | `GET node/user/events` |
 | `POST user/nodes/events/read` | `POST node/user/events/read` |
 | `GET user/nodes/notifications`, `POST user/nodes/notifications` | `GET`/`POST node/user/notifications/preferences` |
 | `GET user/nodes/packages/fit?packageId=` | `GET node/user/packages/{id}/fit` |
+| `GET user/nodes/workflows/definitions`, `GET user/nodes/workflows?state=&take=`, `GET user/nodes/workflows/item?id=` (phase 2) | `GET node/user/workflows/definitions`, `GET node/user/workflows`, `GET node/user/workflows/{id}` |
+| `POST user/nodes/workflows`, `POST user/nodes/workflows/cancel` `{ id }` (phase 2) | `POST node/user/workflows`, `POST node/user/workflows/{id}/cancel` |
 
-The relay passes a 200 body through and mirrors other statuses without a body, as its existing private `Relay()` does.
+The relay passes a 200 body through and mirrors other statuses without a body, as its existing private `Relay()` does. It builds the upstream request itself: it
+forwards no header of the browser, `X-DiGi-Subject` included ([19 §7](19%20-%20AI%20Permissions.md)).
+
+## 7. Download page
+`/settings/nodes/download`, opened by every **Download DiGi Node** button. Releases are not code-signed (D34), so Windows warns at the first start. The page says so
+**before** the user sees it, instead of leaving them with "Windows protected your PC".
+
+```
+┌ Download DiGi Node ───────────────────────────────────────────────────┐
+│ Version 0.1.3 · 17 December 2026 · 57 MB · Windows 10 or 11, 64-bit    │
+│ [Download DiGi.Node-win-Setup.exe]                                     │
+│                                                                        │
+│ 1. Open the downloaded file. No administrator rights are needed.       │
+│ 2. Windows may say "Windows protected your PC", because DiGi Node is   │
+│    not signed with a publisher certificate yet. Choose More info, then │
+│    Run anyway, only if you downloaded the file from this page.         │
+│ 3. DiGi Node opens. Click Connect and confirm the code in the browser. │
+│                                                                        │
+│ ▸ Check the file (SHA-256)                                             │
+│   3f9a…c41d                                              [Copy]        │
+│   PowerShell: Get-FileHash .\DiGi.Node-win-Setup.exe                   │
+│ ▸ Your company's computer may block unsigned programs. Then DiGi Node  │
+│   cannot run on it yet.                                                │
+│ ▸ What DiGi Node collects                                              │
+└────────────────────────────────────────────────────────────────────────┘
+```
+- Version, size and SHA-256 come from `GET node/releases/current`, which reads them from the published, release-key-signed index. They are never typed into the view. If the route does not
+  answer, the page shows the button and "The checksum could not be loaded", not an old one.
+- **What the checksum is good for:** it shows that a file from another place, or a damaged one, is not our release. It does not protect against a compromised DiGi server, which could
+  change both. Later updates do not depend on it, because the tray checks the release key itself ([09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)).
+- On a phone or a Mac the button is replaced by "Open this page on the Windows computer you want to connect".

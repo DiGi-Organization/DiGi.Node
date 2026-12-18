@@ -126,11 +126,9 @@ average model, a 250 m tile and a 100 m maximum radius:
 - Deleting the machine stops a running job within 5 s and the machine disappears from the list.
 - An update published during the pilot is offered in the tray, applied with one click, and the machine reappears with
   the new version.
-- **Power off:** the machine is switched off mid-run (a VM turned off). Back within 5 minutes, the job resumes on it;
+- **Power off:** the gate checks of phase 1 repeated with the real job: the machine is switched off mid-run (a VM turned off). Back within 5 minutes, the job resumes on it;
   back after 15 minutes, the job continues on a second machine. The stored results match a clean run
   ([16 §10](16%20-%20Interruptions%20and%20Slow%20Networks.md#10-facts-and-gate-checks)).
 - **Slow network:** the job completes over a 1 Mbit/s link with 500 ms round trip and 5 % loss, and over a 1-minute
   and a 15-minute cable pull, without a lost lease while renewals were only delayed.
-- **Shared machine:** a second account, invited and accepted, with shared jobs allowed in the tray, runs the pilot on
-  the owner's machine; the results carry the member's `user_email`; the owner sees the job without its input or result;
-  removing the member stops its running job.
+- **Not part of the pilot:** running it on a shared machine. Shared nodes ship in phase 3 (D52), and that check is in the phase-3 gate ([12](12%20-%20Roadmap.md#shared-nodes-15)).

@@ -11,7 +11,7 @@ ignores them, or that was tricked by text it read, gets a refusal.
 ## 1. Who the rules apply to
 | Subject | Rules | Identified by |
 |---|---|---|
-| **The AI Assistant** on the site | One set per account | The tool code sends the subject; the model cannot set it |
+| **The AI Assistant** on the site | One set per account | The host's tool code adds the header `X-DiGi-Subject: Assistant` to every node call; the model cannot set or remove it (§7) |
 | **Each access token** with the scope `node.run` (an external model or a script) | One set per token | The token itself (§7) |
 
 The user's own clicks on the page are not limited by these rules. A token with the scope `node.read` can only read,
@@ -37,8 +37,14 @@ whatever the rules say: **the scope is the outer limit, the rules work inside it
 
 **Never possible for a model, with any rule:** pair, rename, share or delete a machine, change the default machine,
 create or use access tokens, change these permissions, approve its own requests, or change tray settings. Those routes
-accept only the user's session, and the Assistant's general endpoint tool must not list them, `node/user/jobs` or
-`node/user/ai/...` in its POST allowlist.
+accept only the user's session. The Assistant acts **with** that session, so the session alone does not keep it out. Two checks in code do, and
+neither asks the model:
+1. **In the host:** the general endpoint tool (`CallEndpointTool`) may POST only to the path templates in `files/Harness_GIS.json`, compared by the host before
+   a request is sent (`Coding - AI Assistant.md` §4). No `node/...` template is listed there, `node/user/jobs` and `node/user/ai/...` included; only the node
+   tools of [10 §4.1](10%20-%20Web%20UI.md#41-the-ai-assistant-stage-1-tools-and-stage-3-scripts) call node routes, each a fixed one.
+2. **In the API:** every node call of the host carries the subject header, and a route that is closed to models answers **403 `NotForModels`** when it sees it.
+
+Facts: the allowlist has no `node/` entry; each closed route refuses a session with the header and accepts the same one without it.
 
 ## 3. Modes
 A mode sets all defaults at once, so most users never open the table:
@@ -51,8 +57,10 @@ A mode sets all defaults at once, so most users never open the table:
 | **Custom** | The user's own choice per action |
 
 **Pause all AI models** is one switch above the modes. While it is on, every subject is limited to nothing, waiting
-requests of every subject end `Canceled` (`AiPaused`), a new request answers 403 `AiPaused`, and queued and running jobs go on until
-the user cancels them.
+requests of every subject end `Canceled` (`AiPaused`), and a new request answers 403 `AiPaused`. **Jobs that already exist go on**, because the user may
+have wanted them: the switch says how many there are ("2 queued and 1 running job were started by AI models") and offers **Also cancel them**
+(`cancelJobs`). The same holds when the rules become stricter: they apply to new requests and to answers still open, and the page offers to cancel the
+subject's queued and running jobs.
 
 ## 4. Rules
 A rule narrows an action to a script, a machine, or both:
@@ -106,6 +114,9 @@ own; each counts toward the subject's and the account's hourly limit when it is 
 4. No answer within **24 hours** → `Canceled` with the reason `ApprovalExpired`, by the 60-second sweep
    ([05 §4](05%20-%20Database.md#4-claim-sql-shape)). The caller is never left waiting.
 
+- **Asking about a cancel** works in the Assistant's chat only, with a card; nothing is stored. A token that may not cancel a job without asking gets
+  **403 `AskUser`**, and the user gets a Notice with the button "Cancel the job". It has no waiting state, because a cancel that is answered a day later
+  helps nobody.
 - The Assistant's card goes through the same check on **Run**; pressing it never overrides a Deny.
 - The answer covers exactly the stored request: script version, input and target. The user may change the machine in the
   card; the model cannot change anything afterwards.
@@ -132,7 +143,9 @@ question, 18 Dec") and has a delete button. Creating a `node.run` token asks for
 ## 7. Protocol, storage and code
 | Part | Design |
 |---|---|
-| Routes (session only) | `GET node/user/ai/permissions`, `POST node/user/ai/permissions` (one subject's mode, actions, rules and limits), `POST node/user/ai/pause` `{ paused }`, `POST node/user/jobs/{id}/approve` `{ nodeId?, always }`, `POST node/user/jobs/{id}/deny` |
+| Routes (session only) | `GET node/user/ai/permissions`, `POST node/user/ai/permissions` (one subject's mode, actions, rules and limits), `POST node/user/ai/pause` `{ paused, cancelJobs }`, `POST node/user/jobs/{id}/approve` `{ nodeId?, always }`, `POST node/user/jobs/{id}/deny` |
+| Who is asking | Derived by the server from the credential, stored as `node.job.created_by`, and never read from the body: a personal access token → `AccessToken` with its id; a session with `X-DiGi-Subject: Assistant` → `Assistant`; a session without it → `User`. The header can only lower what a request may do, so forging it gains nothing. An unknown value is refused with 400. The browser relay neither sends nor forwards it |
+| Budget | A run by the Assistant also counts against the per-user turn and token budget that `Coding - AI Assistant.md` §8 requires before a host is opened beyond an allowlist. That budget does not exist yet; it is a condition of phase 5 ([12](12%20-%20Roadmap.md)) |
 | Routes a `node.run` token may call | `POST node/user/jobs`, `POST node/user/jobs/{id}/cancel`, and every `node.read` route. Each checks the rules of §4 |
 | Table `node.ai_permission` | One row per subject: `id uuid` PK, `user_id` + e-mail copy ([05 §1.1](05%20-%20Database.md#11-the-account-key-and-the-user-directory)), `subject smallint` (`NodePermissionSubject`: `Undefined = 0`, `Assistant = 1`, `AccessToken = 2`), `access_token_id uuid NULL`, `mode smallint` (`NodePermissionMode`: `Undefined = 0`, `ReadOnly = 1`, `AskMe = 2`, `AutomaticOwnMachines = 3`, `Custom = 4`), `settings jsonb` (actions, rules, limits; ≤ 32 KiB), `updated_at`. `UNIQUE NULLS NOT DISTINCT (user_id, subject, access_token_id)` |
 | Pause | `node.ai_pause`: `user_id` PK, `paused_at`. Checked before the rules |
@@ -154,7 +167,8 @@ question, 18 Dec") and has a delete button. Creating a `node.run` token asks for
 deny, a target with one denied machine); a `node.read` token cannot create a job with any rules; every session-only route
 refuses a token; `AwaitingApproval` is never claimed; a rule for a signed script does not match an unsigned one with the same name; a machine
 paired after the answer does not get the job; an approval after the rules became stricter is refused; a
-24-hour-old request is cancelled; pause stops new runs of every subject; loosening without a fresh session → 403;
+24-hour-old request is cancelled; pause stops new runs of every subject, and cancels existing jobs only with `cancelJobs`; a token's cancel under "Ask"
+→ 403 and one event; loosening without a fresh session → 403;
 settings that allow shared data or unsigned scripts are refused with 400. Browser check of the card on desktop and phone.
 
 ## 9. Alternatives considered

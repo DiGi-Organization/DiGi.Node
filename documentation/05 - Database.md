@@ -19,11 +19,10 @@ in place.
 account is deleted, and no transaction spans both databases. Five rules replace the cascade:
 
 ### 1.1 The account key and the user directory
-- **Every account column is `user_id integer`**: `users.id`, a `SERIAL` that is never reused. An `email` column beside
-  it is a copy for display and mail, refreshed by the reconciliation sweep, never a key. The tables in §2 name the
-  account columns `email`, `owner_email`, `recipient_email` for readability; each is stored as the `user_id` pair
-  (`user_id`, `owner_user_id`, `recipient_user_id`) plus the e-mail copy, and every filter, join and unique key in the
-  SQL below uses the id.
+- **Every account column is `user_id integer`** (`user_id`, `owner_user_id`, `recipient_user_id`): `users.id`, a `SERIAL`
+  that is never reused. **Every filter, join, index and unique key uses the id.** An `email` column beside it is a copy for
+  display and mail, refreshed by the reconciliation sweep; no statement compares it. A fact changes a user's
+  e-mail address, runs the sweep, and checks that the user's queued job is still claimed and listed.
 - **`IUserDirectory`** (in `DiGi.Node`, implemented by the User extension) is DiGi.Node's only way to read accounts:
   `TryGetUserAsync(email)`, `TryGetUserAsync(userId)`, `ExistingUserIdsAsync(userIds)`. DiGi.Node never holds the
   User connection file. Both extensions run in one WindowsService process, so the boundary is the code structure and
@@ -33,12 +32,15 @@ account is deleted, and no transaction spans both databases. Five rules replace 
   cross-database transaction is attempted.
 
 ### 1.2 Deleted accounts: the reconciliation sweep
-- **Daily, in `NodeSweepService`:** collect every distinct `user_id` in `node.*`, ask `IUserDirectory.ExistingUserIdsAsync`
+- **Daily, in `NodeSweepService`:** collect every distinct account id in `node.*`, ask `IUserDirectory.ExistingUserIdsAsync`
   in batches of 1,000, and mark each missing id with `orphaned_at` (table `node.orphaned_account`).
 - **After 7 days of grace** (an account restored within a week keeps its machines), the sweep deletes that id's data
   in one `node_main` transaction: revoke the nodes where it is the last active owner (keys and sessions), end its queued and running jobs `Canceled` with reason
   `AccountDeleted`, revoke its grants (as owner and as member), expire its artifact references, delete its
-  notification preferences. Events addressed to it are deleted; events it caused for others stay, without the e-mail.
+  notification preferences and AI permissions. Events addressed to it are deleted; events it caused for others stay, without the e-mail.
+- **Its jobs and packages go in the next daily run**, so that a machine still working for it receives the cancel first: the
+  account's job rows (with input, result, checkpoint, log lines and claim history), its workflows, and its user packages with
+  their C# source and stored ZIP (`content` and the file at `content_path`). A fact checks that no row in `node.*` carries the id afterwards.
 - **A missing id that reappears** (a restore of the user database) is unmarked.
 - **Claim-time and session check:** a claim, a new session and a key rotation check the job's creator and the node's
   owner through `IUserDirectory`, cached for 5 minutes. A deleted owner's node is refused (`401`, `NodeOwnerDeleted`), and
@@ -50,17 +52,30 @@ Both databases are backed up on the same schedule. After restoring either one, r
 the grace period) before the API accepts traffic again: a restore can leave node data for accounts the user database
 no longer has, or accounts that seem to have no machines.
 
+### 1.4 Rules for every statement
+From `Coding - PostgreSQL.md` and `Coding - PostgreSQL Distributed Queue Processing.md`; they hold for every method of
+`DiGi.Node.PostgreSQL`:
+- `int commandTimeout = 30` and then `CancellationToken cancellationToken = default` are the last parameters, and both reach
+  every `NpgsqlCommand` and `ReadAsync`. The claim, the heartbeat and the lease renewal pass 10 s, because their caller gives
+  up after 15 s ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)).
+- `await using` for every command, reader and transaction; one open reader per connection.
+- Values are parameters, lists are `= ANY(@array)` in batches of 1,000.
+- The idempotent DDL runs before every method that creates, claims or finishes a job. A **read** of a table that does not exist yet
+  (`42P01`) answers `null` or an empty list, not an error.
+- **Lock order:** a transaction that needs both locks the `node.node` row first and `node.job` rows after it. Sweeps take job
+  rows with `SKIP LOCKED` and never a node row, so a sweep cannot wait for a claim or deadlock with one.
+
 ## 2. Tables
 ### `node.node`
 | Column | Type | Notes |
 |---|---|---|
 | `id` | `uuid` PK | Generated at pairing |
-| `email` | `text NOT NULL` | The account that paired the node ("Paired by"), stored as `user_id` + e-mail copy (§1.1); no FK. It grants nothing: owners are the active `Owner` rows of `node.node_access` (D53); index |
+| `user_id`, `email` | `integer NOT NULL`, `text NOT NULL` | The account that paired the node ("Paired by") and its display copy (§1.1); no FK. It grants nothing: owners are the active `Owner` rows of `node.node_access` (D53). Index on `user_id` |
 | `public_key` | `text NOT NULL UNIQUE` | The node key's public part, SPKI Base64 (P-256). The private key never leaves the machine ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules) rule 5, D37) |
 | `key_kind` | `smallint NOT NULL` | `NodeKeyKind`: `Undefined = 0`, `Software = 1`, `Tpm = 2`. Shown in the Nodes tab. The tray's own report, not verified without TPM attestation, so it never grants anything ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules) rule 5) |
 | `key_created_at` | `timestamptz NOT NULL` | Age of the current key. Sessions of a key older than 30 days are accepted only on the rotate routes. Set to the confirm time when a rotation is confirmed |
 | `pending_public_key`, `pending_key_kind` | `text NULL UNIQUE`, `smallint NULL` | A rotation's new key, until confirmed |
-| `pending_since` | `timestamptz NULL` | The old key stays valid until the new one is confirmed, at most 7 days ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)) |
+| `pending_since` | `timestamptz NULL` | A later rotation signed by the old key replaces the pending one. The old key stays valid until the new one is confirmed, at most 7 days ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)) |
 | `machine_name` | `text NOT NULL` | `Environment.MachineName`, as reported |
 | `display_name` | `text NULL` | The tray's override. `NULL` means "use `machine_name`". 1–100 characters, no control characters |
 | `app_version`, `worker_version`, `runtime_api` | `text` | From the heartbeat |
@@ -68,9 +83,12 @@ no longer has, or accounts that seem to have no machines.
 | `specification_hash`, `specification_at` | `text NULL`, `timestamptz NULL` | `specification_at` gives "as of 3 days ago" for an unavailable machine |
 | `logical_processors`, `memory_mib`, `free_disk_gib`, `gpu_memory_mib`, `benchmark_multi_thread` | `int NULL` | Copied from `specification` for the claim's requirement filter. `gpu_memory_mib` is the largest `dedicatedMemoryMiB` among GPUs with `direct3D12`, `NULL` without one |
 | `max_cpu_percent`, `on_battery` | `smallint NULL`, `boolean NULL` | From the heartbeat (settings and live power state) |
+| `budget_threads`, `budget_memory_mib`, `budget_disk_gib`, `max_concurrent_jobs` | `int NULL` | The machine budget from the heartbeat's `budget` ([04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status)). `NULL` (never reported) claims nothing. `max_concurrent_jobs = 0` means as many as fit |
+| `owner_jobs_first` | `boolean NOT NULL DEFAULT true` | From the heartbeat: the tray's setting `OwnerJobsFirst` (D54) |
+| `sandbox_ok` | `boolean NULL` | From the heartbeat: the result of the last canary ([07 §4.1](07%20-%20Security.md#41-layers)). Anything but `true` claims nothing, and the web shows it on the machine row |
 | `state` | `smallint NOT NULL DEFAULT 0` | The node's own state, `NodeState`: `Undefined = 0` (never reported), `Idle = 1`, `Busy = 2`, `Paused = 3`, `Updating = 4` |
 | `busy_reason` | `smallint NOT NULL DEFAULT 0` | Why a `Busy` node claims nothing, as the tray reports it: `Undefined = 0`, `BudgetFull = 1`, `OtherWindowsUser = 2`, `LowMemory = 3`, `UserActive = 4` ([04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status)) |
-| `accept_shared_jobs` | `boolean NOT NULL DEFAULT false` | From the heartbeat: the tray's local consent ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Shown to members, never set by the server |
+| `accept_shared_jobs` | `boolean NOT NULL DEFAULT false` | The tray's local consent ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). **Set to `true` only by a consent signed with the node key** ([04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-need-the-node-key)); the heartbeat can only set it to `false`. Shown to members, never set by the server on its own |
 | `down_kbps`, `rtt_ms` | `int NULL` | Measured by the tray, from the heartbeat ([16 §8.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#83-the-broker-on-a-slow-or-broken-link)) |
 | `last_seen_at` | `timestamptz NULL` | |
 | `disputed_at`, `disputed_job_id` | `timestamptz NULL`, `uuid NULL` | Set when a server spot check disagreed with this machine's results (D38); the machine is left out of "any of my machines" and "any machine I can use" until the owner clears it |
@@ -84,23 +102,23 @@ One row per account that may run jobs on a node, the owner included ([15 §2](15
 |---|---|---|
 | `id` | `uuid` PK | |
 | `node_id` | `uuid NOT NULL` | FK `node.node(id) ON DELETE CASCADE` |
-| `email` | `text NOT NULL` | The account, stored as `user_id` + e-mail copy (§1.1). `UNIQUE (node_id, user_id)` |
+| `user_id`, `email` | `integer NOT NULL`, `text NOT NULL` | The account and its display copy (§1.1). `UNIQUE (node_id, user_id)` |
 | `role` | `smallint NOT NULL` | `NodeAccessRole`: `Undefined = 0`, `Owner = 1`, `Member = 2`. **1 to 5 active `Owner` rows per node** (co-owners, D53): every statement that revokes or demotes an owner checks, in the same transaction and under `SELECT … FOR UPDATE` on the node row, that another active owner remains; accepting an `Owner` invitation and promoting a member check the cap of 5 under the same lock |
 | `allow_user_packages` | `boolean NOT NULL DEFAULT false` | Set by the owner ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)) |
 | `allow_write` | `boolean NOT NULL DEFAULT false` | Set by the member at acceptance. `true` for the owner row |
-| `approved_at_node` | `timestamptz NULL` | When the person at the machine approved this account ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Written only by the node's `PUT node/access/approved`, cleared on revocation and on a new acceptance. Not needed for the pairing account |
+| `approved_at_node` | `timestamptz NULL` | When the person at the machine approved this account ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Written only by the node's `PUT node/access/approved`, whose body is signed with the node key ([04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-need-the-node-key)); cleared on revocation and on a new acceptance. Not needed for the pairing account |
 | `is_default` | `boolean NOT NULL DEFAULT false` | This account's default machine (D58), set by the account itself. Cleared when the grant is revoked |
 | `max_job_minutes` | `int NULL` | Per-member wall-clock cap; `NULL` = the package limit |
-| `invited_by_email` | `text NULL` | |
-| `invited_at`, `invitation_expires_at`, `accepted_at`, `revoked_at` | `timestamptz` | Active = `accepted_at IS NOT NULL AND revoked_at IS NULL` |
+| `invited_by_user_id`, `invited_by_email` | `integer NULL`, `text NULL` | Who invited, and the display copy |
+| `invited_at`, `invitation_expires_at`, `accepted_at`, `revoked_at` | `timestamptz` | Active = `accepted_at IS NOT NULL AND revoked_at IS NULL`. `accepted_at` is also the age of the grant: "any machine" jobs need 24 hours (§4). The pairing account's row is accepted at pairing |
 | `last_served_at` | `timestamptz NULL` | Set at every claim of this account's job on this node; the fairness order of §4 |
 
-Indexes: `(email) WHERE revoked_at IS NULL` for "machines shared with me"; `(node_id) WHERE revoked_at IS NULL`;
+Indexes: `(user_id) WHERE revoked_at IS NULL` for "machines shared with me"; `(node_id) WHERE revoked_at IS NULL`;
 `UNIQUE (user_id) WHERE is_default AND revoked_at IS NULL`, so an account has at most one default machine.
 
 ### `node.pairing`
 `device_code_hash text PK`, `user_code text UNIQUE`, `machine_name`, `os_version`, `app_version`, `request_ip_country`,
-`public_key`, `key_kind`, `expires_at`, `approved_email NULL`, `approved_name NULL`, `node_id NULL`,
+`public_key`, `key_kind`, `expires_at`, `approved_user_id NULL`, `approved_email NULL`, `approved_name NULL`, `node_id NULL`,
 `token_issued_at NULL`. A row is deleted at the node's first session, 2 minutes after `token_issued_at`, or on expiry,
 so a lost token answer can be repeated
 ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)).
@@ -116,13 +134,15 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 |---|---|---|
 | `id` | `uuid` PK | |
 | `sha256` | `text NOT NULL UNIQUE` | Hash of the ZIP; the content address |
-| `name`, `version` | `text NOT NULL` | `UNIQUE (name, version, owner_email) NULLS NOT DISTINCT` (`Coding - PostgreSQL.md` §2) |
-| `owner_email` | `text NULL` | `NULL` for a system package; stored as `owner_user_id` + e-mail copy (§1.1) |
+| `name`, `version` | `text NOT NULL` | `UNIQUE (name, version, owner_user_id) NULLS NOT DISTINCT` (`Coding - PostgreSQL.md` §2) |
+| `owner_user_id`, `owner_email` | `integer NULL`, `text NULL` | The account and its display copy (§1.1); `NULL` for a system package |
 | `trust` | `smallint NOT NULL` | `PackageTrust`: `Undefined = 0`, `System = 1`, `User = 2` |
 | `manifest` | `jsonb NOT NULL` | Entry point, capabilities, parameter schema, `runtimeApi`, `execution`, dependency hashes |
 | `runtime_api` | `int NOT NULL` | Copied from the manifest, so the claim filters on a column, not on a `jsonb` cast |
 | `requires_write` | `boolean NOT NULL` | Any `gis.write.*` capability; the claim checks it against `node_access.allow_write`. Always `false` today: no write capability on a shared table exists (D38) |
 | `min_logical_processors`, `min_memory_mib`, `min_free_disk_gib`, `min_gpu_memory_mib`, `min_benchmark_multi_thread` | `int NULL` | `requirements.minimum` from the manifest; `NULL` = no minimum ([06 §2.1](06%20-%20Script%20Execution%20and%20Packages.md#21-requirements)) |
+| `min_threads`, `preferred_threads`, `processes` | `int NOT NULL` | `resources` from the manifest, the defaults applied: `1`, `0` (as many as are free) and `1` ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)) |
+| `memory_limit_mib` | `int NOT NULL` | `limits.memoryMiB`, required in the manifest. It is the job's memory reservation and its hard limit |
 | `requires_gpu`, `allow_on_battery` | `boolean NOT NULL` | Defaults `false` and `true` |
 | `idempotent`, `max_attempts` | `boolean NOT NULL`, `int NOT NULL` | From `execution`, after the server's ceilings ([16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again)) |
 | `signature` | `bytea NOT NULL` | ECDSA P-256 + SHA-256 over the canonical manifest bytes, IEEE P1363 encoding (64 bytes) ([06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package), D43) |
@@ -131,18 +151,18 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 | `content_path` | `text NULL` | A file in the package store folder on the API server |
 | `source` | `text NULL` | C# source of a user package (stage 2/3), kept for audit and re-compilation |
 | `created_by` | `smallint` | `Pipeline`, `User`, `Assistant` (stage 3) |
-| `created_at`, `disabled_at` | `timestamptz` | A disabled package can no longer be queued. Running jobs finish |
+| `created_at`, `disabled_at` | `timestamptz` | A disabled package can no longer be queued. Running jobs finish, queued ones are cancelled by the sweep (§4) |
 
 ### `node.job`
 | Column | Type | Notes |
 |---|---|---|
 | `id` | `uuid` PK | |
-| `email` | `text NOT NULL` | Owner, stored as `user_id` + e-mail copy (§1.1). **Every user-facing query filters on the id** |
+| `user_id`, `email` | `integer NOT NULL`, `text NOT NULL` | The creator and its display copy (§1.1). **Every user-facing query filters on `user_id`** |
 | `package_id` | `uuid NOT NULL` | FK `node.package` |
-| `target` | `smallint NOT NULL` | `NodeJobTarget`: `Node = 1`, `OwnNodes = 2`, `AnyAccessibleNode = 3` ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)) |
+| `target` | `smallint NOT NULL` | `NodeJobTarget`: `Undefined = 0` (refused), `Node = 1`, `OwnNodes = 2`, `AnyAccessibleNode = 3` ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)) |
 | `node_id` | `uuid NULL` | The named node when `target = Node`, otherwise `NULL` |
 | `preferred_node_id`, `preferred_until` | `uuid NULL`, `timestamptz NULL` | The best-ranked free machine and the end of its 3 s head start ([04 §3.4](04%20-%20Node%20Protocol.md#34-head-start-for-the-best-ranked-machine-d57)). Set once, when the job is created; `NULL` = no head start. `CHECK ((preferred_node_id IS NULL) = (preferred_until IS NULL))`, because a head start without an end would hide the job from every other machine for good |
-| `request_id` | `uuid NULL` | Client-generated; `UNIQUE (email, request_id)`, so a repeated create returns the same job ([16 §8.6](16%20-%20Interruptions%20and%20Slow%20Networks.md#86-the-web-page-on-a-slow-link)) |
+| `request_id` | `uuid NULL` | Client-generated; unique per account for as long as the job row exists, so a repeated create returns the same job ([16 §8.6](16%20-%20Interruptions%20and%20Slow%20Networks.md#86-the-web-page-on-a-slow-link)) |
 | `created_by` | `smallint NOT NULL` | `NodeJobCreator`: `Undefined = 0`, `User = 1` (the page), `Assistant = 2` (confirmed in the chat card), `AccessToken = 3` (a `node.run` token, D61) |
 | `allowed_node_ids` | `uuid[] NULL` | For a model's job with an "any" target: the machines the rules or the answer covered (D61). `NULL` = no restriction |
 | `permission` | `jsonb NULL` | For a job a model asked for: the answer (allowed or approved) and the rule behind it ([19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code)) |
@@ -152,39 +172,52 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 | `claim_id` | `uuid NULL` | The current claim. Every node transition is checked against it ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)) |
 | `input` | `jsonb NOT NULL` | ≤ 256 KiB |
 | `status` | `smallint NOT NULL` | §3 |
-| `reason` | `smallint NOT NULL DEFAULT 0` | `NodeJobReason` of the last interruption or the end: `Undefined = 0`, `User = 1`, `NodeOwner = 2`, `AccessRevoked = 3`, `NodeDeleted = 4`, `LeaseExpired = 5`, `Shutdown = 6`, `Sleep = 7`, `NodeExit = 8`, `Update = 9`, `CompletedElsewhere = 10`, `Timeout = 11`, `Crash = 12`, `PackageRejected = 13`, `LowMemory = 14` (the tray freed memory for the user's own work), `UserActive = 15` (a `gpu` job interrupted by `OnlyWhenIdle`, D46), `HandedBack = 16` (returned to the queue by a machine owner or at the machine, D54), `ApprovalDenied = 17`, `ApprovalExpired = 18`, `AiPaused = 19` (a model's request that never ran, D61) |
+| `reason` | `smallint NOT NULL DEFAULT 0` | `NodeJobReason` of the last interruption or the end: `Undefined = 0`, `User = 1`, `NodeOwner = 2`, `AccessRevoked = 3`, `NodeDeleted = 4`, `LeaseExpired = 5`, `Shutdown = 6`, `Sleep = 7`, `NodeExit = 8`, `Update = 9`, `CompletedElsewhere = 10`, `Timeout = 11`, `Crash = 12`, `PackageRejected = 13`, `LowMemory = 14` (the tray freed memory for the user's own work), `UserActive = 15` (a `gpu` job interrupted by `OnlyWhenIdle`, D46), `HandedBack = 16` (returned to the queue by a machine owner or at the machine, D54), `ApprovalDenied = 17`, `ApprovalExpired = 18`, `AiPaused = 19` (a model's request that never ran, D61), `AccountDeleted = 20` (§1.2), `PackageDisabled = 21` (queued when its package was disabled), `AtMachine = 22` (cancelled in the tray by the person at the machine), `GpuUnavailable = 23` (D32), `OutputMismatch = 24`, `OutputLimitExceeded = 25` ([18 §3.2](18%20-%20Workflows%20and%20Artifacts.md#32-manifest-additions)), `QuotaExceeded = 26` (the account's artifact quota, [18 §4.3](18%20-%20Workflows%20and%20Artifacts.md#43-ownership-access-and-retention)) |
 | `progress_current`, `progress_total` | `bigint NULL` | |
 | `progress_message` | `text NULL` | ≤ 500 characters |
 | `progress_seq` | `int NOT NULL DEFAULT 0` | A late, older progress post is ignored |
 | `claimed_at` | `timestamptz NULL` | Lease start/renewal (queue guideline naming) |
 | `interrupted_at` | `timestamptz NULL` | The moment of the interruption. Kept when the job returns to `Queued`, so its node can still take it back (D59); cleared by a claim |
 | `handed_back_at`, `handed_back_node_id` | `timestamptz NULL`, `uuid NULL` | Last hand-back and the machine it came from (D54). That machine does not claim the job again for 15 minutes ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) |
+| `reserved_threads`, `reserved_memory_mib`, `reserved_disk_gib` | `int NOT NULL DEFAULT 0` | The grant, written by the claim (§4). Counted against the node's budget while the status is `Claimed`, `Running` or `CancelRequested` |
 | `attempts` | `int NOT NULL DEFAULT 0` | Claims, including restart-resumes; a hand-back takes its claim off again ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
 | `checkpoint` | `jsonb NULL` | ≤ 256 KiB ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
 | `checkpoint_seq`, `checkpoint_at` | `int NOT NULL DEFAULT 0`, `timestamptz NULL` | |
 | `job_token_hash` | `text NULL` | Cleared when the job ends or is interrupted |
-| `delivery_token_hash`, `delivery_token_expires_at` | `text NULL`, `timestamptz NULL` | For uploading the outputs of a job that finished offline ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)). Cleared when the job succeeds or is cancelled |
+| `delivery_token_hash`, `delivery_token_claim_id`, `delivery_token_expires_at` | `text NULL`, `uuid NULL`, `timestamptz NULL` | For uploading the outputs of a job that finished offline, bound to the claim that asked ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)). Cleared when the job succeeds or is cancelled |
 | `result` | `jsonb NULL` | ≤ 1 MiB |
 | `activity_summary` | `jsonb NULL` | What the job read and wrote through the broker, per route group: requests, bytes, write counts, refusals ([17 §4.2](17%20-%20User%20Information%20and%20Notifications.md#42-what-this-job-did-job-details)) |
 | `error_type`, `error_message` | `text NULL` | |
 | `created_at`, `started_at`, `finished_at` | `timestamptz` | |
 | `finished_late` | `boolean NOT NULL DEFAULT false` | The result arrived after the job had expired ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
 
-Indexes: `(email, created_at DESC)` for the user's list; `(claimed_at ASC NULLS FIRST, created_at ASC) WHERE status = 1`
-for the claim; `(interrupted_at) WHERE status = 5` for the window sweep; `idx_job_attempts` (queue guideline §2).
+Indexes:
+
+| Index | Serves |
+|---|---|
+| `(user_id, created_at DESC)` | The user's list |
+| `UNIQUE (user_id, request_id) WHERE request_id IS NOT NULL` | A repeated create |
+| `(claimed_at ASC NULLS FIRST, created_at ASC) WHERE status = 1` | The claim |
+| `(claimed_at) WHERE status IN (2, 3, 4)` | Sweep 1, expired leases |
+| `(claimed_node_id) WHERE status IN (2, 3, 4)` | The reservations a node holds |
+| `(interrupted_at) WHERE status = 5` | Sweep 2, the resume window |
+| `(created_at) WHERE status = 6` | Sweep 3, unanswered requests |
+| `(package_id)` | Sweep 4 and the retention of packages |
+| `UNIQUE (job_token_hash) WHERE job_token_hash IS NOT NULL`, the same for `delivery_token_hash` | Token checks |
+| `idx_job_attempts (attempts)` | Queue guideline §2 |
 
 ### `node.job_claim`
 One row per claim or restart-resume: `id uuid` PK (the `claimId`), `job_id` FK cascade, `node_id`, `claimed_at`,
 `ended_at`, `end_status smallint`, `reason smallint`, `resumed_from_claim_id uuid NULL` (a restart-resume: the claim before it). It answers "which machine went offline, and when" on the job's
 details, and lets a late `complete` from an earlier claim of the same job be recognised
-([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)).
+([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)). Indexes: `(job_id, claimed_at)`, also for the cascade, and `(node_id, claimed_at DESC)`.
 
 ### `node.event`
-The activity record of [17 §7.1](17%20-%20User%20Information%20and%20Notifications.md#71-the-event-record): `id uuid` PK, `recipient_email` (stored as
-`recipient_user_id` + e-mail copy, §1.1), `type smallint` (`NodeEventType`), `severity smallint`, `actor smallint`, `node_id`, `job_id`, `workflow_id`, `access_id`
+The activity record of [17 §7.1](17%20-%20User%20Information%20and%20Notifications.md#71-the-event-record): `id uuid` PK, `recipient_user_id` and its
+display copy `recipient_email` (§1.1), `type smallint` (`NodeEventType`), `severity smallint`, `actor smallint`, `node_id`, `job_id`, `workflow_id`, `access_id`
 (`uuid NULL`, no FK, so an event outlives what it describes), `data jsonb` (message parameters only, ≤ 4 KiB),
 `created_at`, `read_at`, `resolved_at`, `emailed_at`. Written by the same transaction as the change it records. Indexes:
-`(recipient_email, created_at DESC)`; `(recipient_email) WHERE read_at IS NULL AND severity >= 3` for the bell;
+`(recipient_user_id, created_at DESC)`; `(recipient_user_id) WHERE read_at IS NULL AND severity >= 3` for the bell;
 `(created_at) WHERE emailed_at IS NULL AND severity >= 2` for the mail sender. `emailed_at` means "handed to the shared
 mail queue" ([21 §4.1](21%20-%20E-mail%20System.md#41-queue)) or "no mail wanted by the preferences"; that queue knows whether it was delivered.
 
@@ -209,6 +242,11 @@ stateDiagram-v2
     [*] --> Queued
     [*] --> AwaitingApproval: a model's request the user must answer
     AwaitingApproval --> Queued: approved
+    Queued --> Canceled: package disabled, machine removed, or account deleted
+    Queued --> Succeeded: late complete of an earlier claim
+    Claimed --> Succeeded: late complete of an earlier claim
+    CancelRequested --> Succeeded: complete arrived before the cancel took effect
+    CancelRequested --> Failed: fail arrived before the cancel took effect
     AwaitingApproval --> Canceled: denied, 24 h without an answer, or AI paused
     Queued --> Claimed: node claims (lease)
     Queued --> Canceled: user cancels
@@ -245,52 +283,75 @@ states are ≥ 10, so "active" is the sargable `status < 10`. The rules for `Int
 
 ## 4. Claim SQL (shape)
 The claim goes through `node.node_access`, so the owners and the members of a node are claimed the same way, in the
-fairness order of [15 §5](15%20-%20Shared%20Nodes.md#5-scheduling):
+fairness order of [15 §5](15%20-%20Shared%20Nodes.md#5-scheduling). One transaction, three statements:
 
 ```sql
+-- 1. One claim per node at a time. Every @node value below comes from this row.
+SELECT * FROM node.node WHERE id = @node_id AND revoked_at IS NULL FOR UPDATE;
+
+-- 2. What the node already holds.
+SELECT count(*) AS held_jobs,
+       COALESCE(sum(reserved_threads), 0) AS threads,
+       COALESCE(sum(reserved_memory_mib), 0) AS memory_mib,
+       COALESCE(sum(reserved_disk_gib), 0) AS disk_gib
+FROM node.job
+WHERE claimed_node_id = @node_id AND status IN (2, 3, 4);
+```
+
+**The lock must be its own statement, before the other two.** In `READ COMMITTED` a statement reads the rows as they were when
+it started. A claim that waited for the lock inside one big statement would still add up the reservations from before the
+other claim, and book the same threads twice.
+
+The conditions that decide whether a job may run on this node are **one C# constant**, used by both places that need them, so
+they cannot differ. It is written `{fit(threads, memory, disk)}` below and stands for:
+
+```sql
+    (j.allowed_node_ids IS NULL OR @node_id = ANY (j.allowed_node_ids))  -- D61
+AND (j.handed_back_at IS NULL OR j.handed_back_node_id IS DISTINCT FROM @node_id
+     OR j.handed_back_at < now() - (@hand_back_hold_seconds * interval '1 second'))
+AND p.runtime_api <= @runtime_api
+AND (p.trust = 1 OR a.role = 1 OR a.allow_user_packages)
+AND (NOT p.requires_write OR a.allow_write)
+AND (p.min_logical_processors IS NULL OR p.min_logical_processors <= @usable_processors)
+AND (p.min_memory_mib IS NULL OR p.min_memory_mib <= @memory_mib)
+AND (p.min_free_disk_gib IS NULL OR p.min_free_disk_gib <= @free_disk_gib)
+AND (NOT p.requires_gpu OR @gpu_memory_mib >= COALESCE(p.min_gpu_memory_mib, 0))
+AND (p.min_benchmark_multi_thread IS NULL OR p.min_benchmark_multi_thread <= @benchmark_multi_thread)
+AND (p.allow_on_battery OR NOT @on_battery)
+AND p.min_threads <= {threads}
+AND p.memory_limit_mib <= {memory}
+AND COALESCE(p.min_free_disk_gib, 0) <= {disk}
+```
+
+```sql
+-- 3. The claim.
 WITH access AS (
-    SELECT a.email, a.role, a.allow_user_packages, a.allow_write, a.last_served_at
+    SELECT a.user_id, a.role, a.allow_user_packages, a.allow_write, a.last_served_at,
+           @node_older_than_24h AND a.accepted_at < now() - interval '24 hours' AS any_machine
     FROM node.node_access a
     WHERE a.node_id = @node_id
       AND a.accepted_at IS NOT NULL AND a.revoked_at IS NULL
       AND (a.user_id = @paired_by_user_id OR (@accept_shared_jobs AND a.approved_at_node IS NOT NULL))),  -- only the pairing account skips the local consent (D18, D53)
-owner_waiting AS (  -- an owner's job for this node that fits the whole budget: no new member job meanwhile (D54)
+owner_waiting AS (  -- an owner's job for this node that could run on it when it is empty: no new member job meanwhile (D54)
     SELECT 1
     FROM node.job j
-    JOIN access a ON a.email = j.email AND a.role = 1
+    JOIN access a ON a.user_id = j.user_id AND a.role = 1
     JOIN node.package p ON p.id = j.package_id AND p.disabled_at IS NULL
     WHERE @owner_jobs_first AND j.status = 1 AND j.node_id = @node_id
-      -- plus next's conditions from the hand-back hold to allow_on_battery, shared as one SQL fragment
-      AND COALESCE(p.min_threads, 1) <= @budget_threads
-      AND COALESCE(p.memory_limit_mib, 0) <= @budget_memory_mib
-      AND COALESCE(p.min_free_disk_gib, 0) <= @budget_disk_gib
+      AND {fit(@budget_threads, @budget_memory_mib, @budget_disk_gib)}
     LIMIT 1),
 next AS (
-    SELECT j.id, j.email
+    SELECT j.id, p.min_threads, p.preferred_threads, p.memory_limit_mib, p.min_free_disk_gib
     FROM node.job j
-    JOIN access a ON a.email = j.email
+    JOIN access a ON a.user_id = j.user_id
     JOIN node.package p ON p.id = j.package_id AND p.disabled_at IS NULL
     WHERE j.status = 1
       AND (j.node_id = @node_id
-           OR (j.target = 2 AND a.role = 1 AND @node_older_than_24h AND NOT @node_disputed)
-           OR (j.target = 3 AND (a.role = 2 OR @node_older_than_24h) AND NOT @node_disputed))
+           OR (j.target = 2 AND a.role = 1 AND a.any_machine AND NOT @node_disputed)
+           OR (j.target = 3 AND a.any_machine AND NOT @node_disputed))
       AND (a.role = 1 OR NOT EXISTS (SELECT 1 FROM owner_waiting))
-      AND (j.allowed_node_ids IS NULL OR @node_id = ANY (j.allowed_node_ids))  -- D61
       AND (j.preferred_node_id IS NULL OR j.preferred_node_id = @node_id OR j.preferred_until <= now())
-      AND (j.handed_back_at IS NULL OR j.handed_back_node_id IS DISTINCT FROM @node_id
-           OR j.handed_back_at < now() - (@hand_back_hold_seconds * interval '1 second'))
-      AND p.runtime_api <= @runtime_api
-      AND (p.trust = 1 OR a.role = 1 OR a.allow_user_packages)
-      AND (NOT p.requires_write OR a.allow_write)
-      AND (p.min_logical_processors IS NULL OR p.min_logical_processors <= @usable_processors)
-      AND (p.min_memory_mib IS NULL OR p.min_memory_mib <= @memory_mib)
-      AND (p.min_free_disk_gib IS NULL OR p.min_free_disk_gib <= @free_disk_gib)
-      AND (NOT p.requires_gpu OR @gpu_memory_mib >= COALESCE(p.min_gpu_memory_mib, 0))
-      AND (p.min_benchmark_multi_thread IS NULL OR p.min_benchmark_multi_thread <= @benchmark_multi_thread)
-      AND (p.allow_on_battery OR NOT @on_battery)
-      AND COALESCE(p.min_threads, 1) <= @free_threads
-      AND COALESCE(p.memory_limit_mib, 0) <= @free_memory_mib
-      AND COALESCE(p.min_free_disk_gib, 0) <= @free_disk_budget_gib
+      AND {fit(@free_threads, @free_memory_mib, @free_disk_budget_gib)}
       AND (@max_concurrent_jobs = 0 OR @held_jobs < @max_concurrent_jobs)
     ORDER BY (a.role = 1 AND @owner_jobs_first) DESC, a.last_served_at ASC NULLS FIRST,
              j.claimed_at ASC NULLS FIRST, j.created_at ASC
@@ -299,20 +360,30 @@ next AS (
 claimed AS (
     UPDATE node.job j
     SET status = 2, claimed_node_id = @node_id, claim_id = @claim_id, claimed_at = now(),
-        attempts = j.attempts + 1, job_token_hash = @job_token_hash, reason = 0, interrupted_at = NULL
+        attempts = j.attempts + 1, job_token_hash = @job_token_hash, reason = 0, interrupted_at = NULL,
+        reserved_threads = GREATEST(next.min_threads,
+            LEAST(@free_threads, COALESCE(NULLIF(next.preferred_threads, 0), @free_threads))),
+        reserved_memory_mib = next.memory_limit_mib,
+        reserved_disk_gib = COALESCE(next.min_free_disk_gib, 0)
     FROM next WHERE j.id = next.id
     RETURNING j.*),
 history AS (
     INSERT INTO node.job_claim (id, job_id, node_id, claimed_at)
-    SELECT c.claim_id, c.id, @node_id, c.claimed_at FROM claimed c)
-UPDATE node.node_access a
-SET last_served_at = now()
-FROM claimed c
-WHERE a.node_id = @node_id AND a.email = c.email
-RETURNING c.*;
+    SELECT c.claim_id, c.id, @node_id, c.claimed_at FROM claimed c),
+served AS (
+    UPDATE node.node_access a
+    SET last_served_at = now()
+    FROM claimed c
+    WHERE a.node_id = @node_id AND a.user_id = c.user_id)
+SELECT * FROM claimed;
 ```
 
-- `@node_older_than_24h` is computed from `node.created_at` by the server, not sent by the node ([07](07%20-%20Security.md) T3).
+The last line reads `claimed` itself, not the fairness update, so a claim that was made is always returned.
+
+- **24-hour rule for "any machine" ([07](07%20-%20Security.md) T3):** a job that does not name its machine (`OwnNodes`, `AnyAccessibleNode`) is
+  claimed only by a node paired more than 24 hours ago, for an account whose grant on it is more than 24 hours old. It holds
+  for owners and members alike, so neither a newly paired nor a newly shared machine can draw jobs at once. `@node_older_than_24h` is computed from `node.created_at` by the server, not sent by the
+  node. A rotated key does not restart the 24 hours: the rotation is signed by the old key, so it is still the same machine.
   `@node_disputed` is `disputed_at IS NOT NULL` (D38): such a machine gets only jobs that name it.
 - The requirement parameters come from the claiming node's row: `@usable_processors` = `logical_processors ×
   max_cpu_percent / 100` (rounded down). A `NULL` parameter (a value the machine could not report) makes its
@@ -320,12 +391,16 @@ RETURNING c.*;
   `COALESCE(on_battery, false)`, because a desktop reports no battery. The same rules live in `Query.NodeFitResult`
   for the web's fit routes; a fact runs one table of cases through both ([06 §2.1](06%20-%20Script%20Execution%20and%20Packages.md#21-requirements)).
 - The **free budget** ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)) is the node's reported `budget` minus the sums of `reserved_threads`,
-  `reserved_memory_mib` and `reserved_disk_gib` over the jobs it holds (`Claimed`, `Running`, `CancelRequested`), read in
-  the same transaction with the node row locked (`FOR UPDATE` on `node.node`), so two concurrent claims of one node
-  cannot both take the last threads. `@held_jobs` is the count of those jobs. The claim then writes the grant:
-  `reserved_threads` = `LEAST(@free_threads, COALESCE(NULLIF(p.preferred_threads, 0), @free_threads))`, never below
-  `min_threads`, plus the memory and disk reservations. The package row carries `min_threads`, `preferred_threads`,
-  `memory_limit_mib` and `processes` from the manifest's `resources` and `limits`.
+  `reserved_memory_mib` and `reserved_disk_gib` over the jobs it holds (`Claimed`, `Running`, `CancelRequested`), read by statement 2
+  under the node row's lock, so two concurrent claims of one node cannot both take the last threads. `@held_jobs` is the count
+  of those jobs. The claim writes the grant: the preferred threads capped by the free ones, never below `min_threads`, which the
+  condition has already checked against the free budget.
+- **`resume` takes the same node lock first** and keeps the reservation of the claim. The tray resumes or gives up its journalled jobs before it
+  claims ([16 §6.2](16%20-%20Interruptions%20and%20Slow%20Networks.md#62-start-after-an-unclean-stop-e1-e2-e4)), so nothing else has taken their place. Should the sum exceed the
+  budget all the same (the user lowered it), the free budget is negative and the node claims nothing until a job ends.
+- Facts: two concurrent claims never over-book one node; a grant is never below `min_threads`; an owner's job that this node can never
+  run (GPU, hand-back hold, minimum) does not stop member jobs; every package in the fit table gives the same verdict in both
+  uses of `{fit}`; a grant or a node younger than 24 hours gets no "any machine" job.
 - **Waiting rule and hand-back (D54, [15 §5](15%20-%20Shared%20Nodes.md#5-scheduling)):** `@budget_*` is the node's whole reported budget, not the free
   part. An owner's waiting job that already fits the free budget is first in the order anyway, so the rule only matters
   for one that does not fit yet. `@hand_back_hold_seconds` is 900. Facts: a member's small job is not claimed while an
@@ -336,18 +411,22 @@ RETURNING c.*;
   target `Node`, and a job created while no machine is free have no head start; an own node is preferred to an equal shared one; an
   available default machine is preferred to every other, and a busy, offline or too small one is passed over (D58).
 - **One transition per hand-back:** the acknowledgement, the tray's `abandon` and the sweep each move the job to `Queued`
-  only from its current state and `claim_id`, so only one of them succeeds and the attempt is taken off once. A cancel
+  only from its current state and `claim_id`, so only one of them succeeds. Whichever it is takes the attempt off
+  (`attempts = GREATEST(attempts - 1, 0)`) and sets `handed_back_at` and `handed_back_node_id` in the same statement, so a hand-back never counts as an attempt and is never taken off twice. A cancel
   that arrives while a hand-back is in progress overwrites `reason`, so the job ends `Canceled`.
 - `@accept_shared_jobs` and `@owner_jobs_first` come from the node's last heartbeat (its local settings, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)).
 - A job that came back to `Queued` after an interruption has a `claimed_at`, so it sorts after never-claimed jobs of
   the same account (the queue guideline's fairness rule, §3 there).
 
-**Sweep**, run in three places: before every claim; before every user read of jobs, for the caller's `email` only, so
+**Sweep**, run in three places: before every claim; before every user read of jobs, for the caller's `user_id` only, so
 a job never shows "Running" after its node died ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles));
 and every 60 s from `NodeSweepService`, for everyone, so that the events telling users about interruptions are written
 while nobody is looking ([17 §7.2](17%20-%20User%20Information%20and%20Notifications.md#72-timely-events-need-a-timer)).
 Statements 1 and 2 are **skipped for the first 180 s after the service starts**, so a server outage never interrupts
-every running job ([16 §7.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#71-after-a-server-restart)):
+every running job ([16 §7.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#71-after-a-server-restart)).
+
+Each statement takes **at most 1,000 rows** and skips rows another transaction holds; the timer repeats it until it finds fewer, and
+the other two places run it once. Before a claim the sweep is limited to the jobs of the accounts with access to that node:
 
 ```sql
 -- 1. Lease expired: Claimed/Running become Interrupted, CancelRequested becomes Canceled, or Queued when handed back (16).
@@ -360,9 +439,15 @@ SET status = CASE WHEN status <> 4 THEN 5 WHEN reason = 16 THEN 1 ELSE 12 END,
     handed_back_node_id = CASE WHEN status = 4 AND reason = 16 THEN claimed_node_id ELSE handed_back_node_id END,
     attempts = CASE WHEN status = 4 AND reason = 16 THEN GREATEST(attempts - 1, 0) ELSE attempts END,
     job_token_hash = NULL
-WHERE status IN (2, 3, 4)
-  AND claimed_at < now() - (@lease_seconds * interval '1 second')
-RETURNING id, email, claimed_node_id, status;
+WHERE id IN (SELECT id FROM node.job
+             WHERE status IN (2, 3, 4)
+               AND claimed_at < now() - (@lease_seconds * interval '1 second')
+               AND (@user_ids IS NULL OR user_id = ANY (@user_ids))
+             ORDER BY claimed_at LIMIT @batch_size
+             FOR UPDATE SKIP LOCKED)
+RETURNING id, user_id, claimed_node_id, status;
+
+-- Statements 2 to 4 pick their rows through the same sub-select (batch, account filter, SKIP LOCKED); it is left out here.
 
 -- 2. May run again: back to Queued after the 10-minute window. Otherwise: Expired after the 24-hour limit (D59).
 UPDATE node.job j
@@ -373,15 +458,32 @@ WHERE p.id = j.package_id
   AND j.status = 5
   AND j.interrupted_at < now() - (interval '1 second'
       * CASE WHEN p.idempotent AND j.attempts < p.max_attempts THEN @resume_window_seconds ELSE @resume_limit_seconds END)
-RETURNING j.id, j.email, j.claimed_node_id, j.status;
+RETURNING j.id, j.user_id, j.claimed_node_id, j.status;
 
 -- 3. A model's request nobody answered within 24 hours (D61). Pause and a revoked token cancel theirs at once.
 UPDATE node.job
 SET status = 12, reason = 18, finished_at = now()
 WHERE status = 6
   AND created_at < now() - interval '24 hours'
-RETURNING id, email;
+RETURNING id, user_id;
+
+-- 4. Waiting for something that will not come: the package was disabled, or the named machine is gone.
+--    A job its own machine may still take back (D59) waits for that first.
+UPDATE node.job j
+SET status = 12, finished_at = now(),
+    reason = CASE WHEN p.disabled_at IS NOT NULL THEN 21 ELSE 4 END
+FROM node.package p
+WHERE p.id = j.package_id
+  AND j.status IN (1, 6)
+  AND (j.interrupted_at IS NULL OR j.interrupted_at < now() - (@resume_limit_seconds * interval '1 second'))
+  AND (p.disabled_at IS NOT NULL
+       OR (j.target = 1 AND NOT EXISTS (SELECT 1 FROM node.node n WHERE n.id = j.node_id AND n.revoked_at IS NULL)))
+RETURNING j.id, j.user_id, j.node_id, j.reason;
 ```
+
+Statement 4 writes the event "job cancelled" with its reason to the creator
+([17 §3.3](17%20-%20User%20Information%20and%20Notifications.md#33-jobs)). Facts: a queued job of a disabled package and one for a removed machine end `Canceled` with their reason
+and one event; a running job of a disabled package finishes; 2,500 expired leases are handled in three batches.
 
 Each job that ends `Expired` is logged at **Error** with its id, node and attempts (queue guideline §4: a retired row is
 a defect worth a look, and the log is on the API server). A failed sweep is logged at Error and does not void the
@@ -407,10 +509,10 @@ lose precision.
 | Finished jobs and their logs | 90 days (the result is the deliverable; the log is diagnostics). The creator is told 7 days before ([17 §3.3](17%20-%20User%20Information%20and%20Notifications.md#33-jobs)) |
 | Events | 90 days; unresolved decisions are kept until resolved, and **Security events until read** (D25) |
 | Revoked nodes | 30 days after `revoked_at`, then deleted (job rows keep `claimed_node_id`, without a FK) |
-| Data of a deleted account | 7 days after the reconciliation sweep first misses the account, then deleted (§1.2) |
-| User packages | While referenced by a job inside retention, or while not disabled |
+| Data of a deleted account, its jobs and user packages included | 7 days after the reconciliation sweep first misses the account, then deleted; jobs and packages one day later (§1.2) |
+| User packages | While referenced by a job inside retention, or while not disabled, and the account exists |
 | System packages | For good. A disabled package stays, for audit |
-| Pairings | Deleted at the node's first heartbeat, 2 minutes after the token was issued, or on expiry |
+| Pairings | Deleted at the node's first session, 2 minutes after the token was issued, or on expiry |
 | Access grants | Revoked and expired ones: 30 days, then deleted. Active ones: while the node exists |
 | Claim history (`node.job_claim`) | With its job |
 

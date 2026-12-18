@@ -15,7 +15,7 @@ Case A is the request. Case B already works, apart from CPU contention.
 ## 2. Roles
 | Role | Who | Can |
 |---|---|---|
-| **Owner** | The account that paired the node, and every account an owner added as a **co-owner** (D53), up to 5 per node. All owners have equal rights | Everything in the single-user design; grant and revoke access; set per-member limits; see every job on the machine as metadata (§7); cancel any job on the machine or hand it back (§5.1); pause the machine for everyone |
+| **Owner** | The account that paired the node, and every account an owner added as a **co-owner** (D53), up to 5 per node. All owners have equal rights | Everything in the single-user design; grant and revoke access; set per-member limits; see every job on the machine as metadata (§7); cancel any job on the machine or hand it back (§5.1). Pausing a machine is done at the machine, in the tray |
 | **Member** | An account an owner invited, after it accepted | Run its own jobs on the node; see the node's name, status and capacity; cancel its own jobs; leave |
 
 - **Co-owners (Q27, D53).** An owner adds a co-owner by inviting an account with role `Owner`, or by promoting an
@@ -44,7 +44,7 @@ sequenceDiagram
     participant N as DiGi.Node.WebAPI
     actor M as Member (browser)
     participant T as Tray (owner's machine)
-    O->>N: POST node/user/nodes/{id}/access {email, allowUserPackages, maxJobMinutes}
+    O->>N: POST node/user/nodes/{id}/access {email, role, allowUserPackages, maxJobMinutes}
     N-->>O: 202 (the same answer whether or not the address has an account)
     M->>N: GET node/user/access/invitations
     N-->>M: "Jakub Z. shares 'Render box' with you" + the disclosure (§8)
@@ -53,7 +53,7 @@ sequenceDiagram
     N-->>T: {accessSerial: 4}
     T->>N: GET node/access
     T->>T: for each new account: ask the person at the machine (§3.1)
-    T->>N: PUT node/access/approved
+    T->>N: PUT node/access/approved (signed with the node key)
 ```
 
 1. **Invitation:** an owner enters an e-mail address and a role (member, or co-owner) in the machine's **Share** dialog (Settings → Nodes,
@@ -78,6 +78,9 @@ the web shows that member "Waiting for approval at the machine".
 - **The list is local** (`ApprovedAccess` in `settings.json`: the grant's `accessId` and `acceptedAt`). The tray reports it with
   `PUT node/access/approved`, so the claim skips jobs of other accounts. It also checks every claimed job against its own
   list before it starts a worker, and hands back unstarted, with an Error in the log, a job whose account is not on it.
+- **What proves the consent:** the request carries a signature by the node key over the whole list and the setting
+  ([04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-need-the-node-key)). The server stores `accept_shared_jobs = true` and `approved_at_node` only from such a request. A stolen owner
+  session cannot produce it, and neither can a copied node session token: that one can only switch sharing off.
 - **An approval belongs to one acceptance.** It ends when the grant is revoked. A new invitation of the same account
   is asked about again, and so is everybody after "Replace an existing machine". Promoting a member to co-owner or the reverse
   keeps it.
@@ -98,10 +101,10 @@ the owners and members it serves.
 |---|---|
 | `Undefined = 0` | Never stored; the server refuses it |
 | `Node = 1` | One named node (the member's own or one shared with them) |
-| `OwnNodes = 2` | Any of the caller's **own** nodes paired more than 24 h ago ([07](07%20-%20Security.md) T3). The default |
-| `AnyAccessibleNode = 3` | Own nodes as above, plus nodes shared with the caller. Chosen explicitly in the run form |
+| `OwnNodes = 2` | Any of the caller's **own** nodes paired more than 24 h ago, with an owner grant older than 24 h ([07](07%20-%20Security.md) T3). The default |
+| `AnyAccessibleNode = 3` | Own nodes as above, plus nodes shared with the caller, under the same two 24-hour rules. Chosen explicitly in the run form. A newly shared machine can be used at once by naming it |
 
-- **Identity:** the job belongs to its creator (`node.job.email`), wherever it runs. The job token resolves to the job
+- **Identity:** the job belongs to its creator (`node.job.user_id`), wherever it runs. The job token resolves to the job
   owner, so a member's job reads and writes as the **member**, with the member's permissions, and its results land in
   the member's rows. The node owner gains no data permission from running it.
 - **Capabilities:** the claim refuses a member's job when the package needs a `gis.write.*` capability and the member
@@ -112,6 +115,8 @@ the owners and members it serves.
   grant (`allowUserPackages`, default off) **and** the person at the machine approved that package hash in the tray.
   `AutoApproveOwnScripts` never covers a member's package ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)).
   System packages run without a prompt, as they do for the owner.
+- **Local files:** a member's job never gets `files.read.user-picked`. The files belong to the person at the machine, so the capability exists only
+  for jobs of the machine's owners, who pick the file in the tray themselves ([07 §3](07%20-%20Security.md#3-trust-levels-and-capabilities)).
 - **Wall clock:** the effective limit is the smallest of the package limit, the member's `maxJobMinutes` on the grant
   and the trust-level limit.
 
@@ -151,7 +156,7 @@ cancelling it. It works for any job on the machine.
 
 A job with the target `AnyAccessibleNode` or `OwnNodes` may start on another machine at once. A job that targets this
 machine waits for it; the member can cancel it and choose another. The confirmation says so: "Give this job back to
-the queue? It may have to start again from the beginning." The member sees "Handed back by the machine's owner. Queued
+the queue? It may have to start again from the beginning." The member sees "Handed back by the machine's owner or at the machine. Queued
 again".
 
 ## 6. Isolation between users on one machine
@@ -162,14 +167,19 @@ read another running job's data, and nothing a job leaves behind may reach the n
 |---|---|
 | Job folder | Random name per job, created with an explicit security descriptor, deleted after the job ([07 §4.2](07%20-%20Security.md#42-known-gaps-be-explicit)) |
 | AppContainer profile | **One profile per job**, `DiGi.Node.Worker.<jobId>`, created before the worker starts and deleted (`DeleteAppContainerProfile`) after it ends. A shared profile would keep its own writable `AC` folder between jobs, which is a channel from one user's job to the next. The tray deletes leftover `DiGi.Node.Worker.*` profiles at start |
-| Package cache | Shared by every account, because it is content-addressed and signed. The container gets read-only access through one custom capability SID, so per-job profiles need no new grants ([07 §4.1](07%20-%20Security.md#41-layers)); hashes are rechecked when a file is loaded ([07](07%20-%20Security.md) T20). A member cannot place a file in the cache: only the tray writes it, after the signature and hash checks |
+| Package cache (system and library files) | Shared by every account, because these files are the same for everyone, content-addressed and signed with the release key. The container gets read-only access through one custom capability SID, so per-job profiles need no new grants ([07 §4.1](07%20-%20Security.md#41-layers)); hashes are rechecked when a file is loaded ([07](07%20-%20Security.md) T20). A member cannot place a file in the cache: only the tray writes it, after the signature and hash checks |
+| Files of user packages | **Not in the shared cache.** They are compiled from one person's script, so they are stored per account (`DiGi.Node.Data\user-files\<userId>\<sha256>`) and granted read-only to the container of that account's job alone. Deleted when the account's access ends |
+| Artifacts | The tray keeps downloaded inputs in its own cache, which no container can open, and puts a job's inputs into its job folder |
 | Tray process | Never loads package code ([07](07%20-%20Security.md) T21). The broker keeps one job token in memory, dropped when the job ends |
 | Local job log copy | In the job folder, deleted with it |
 
-The canary gains one probe: a job cannot read a file that the previous job wrote to its own folder or to its container
-profile ([07 §4.3](07%20-%20Security.md#43-the-canary-every-tray-start-and-after-every-update)).
+The canary gains two probes: a job cannot read a file that the previous job wrote to its own folder or to its container
+profile, and cannot read a file of another account's user package ([07 §4.3](07%20-%20Security.md#43-the-canary-every-tray-start-and-after-every-update)).
 
 ## 7. Who sees what
+Every row a member sees also carries the member's **own** `accessId` and role, so that **Leave** and the grant's options work without the
+owners-only access list.
+
 | Data | Owners (web and tray) | Member (web) | Other members |
 |---|---|---|---|
 | Node display name, status, tray version | ✅ | ✅ | ✅ |
@@ -185,8 +195,9 @@ profile ([07 §4.3](07%20-%20Security.md#43-the-canary-every-tray-start-and-afte
 A member's AI model (the Assistant, or an external one with a `node.read` token) sees exactly the member column, and so does its
 provider. The Share dialog says so before the owner invites anyone (D24, [10 §2.4](10%20-%20Web%20UI.md#24-sharing-a-machine)).
 
-Any owner can cancel any job on the machine from the web or the tray. The job ends `Canceled` with reason
-`NodeOwner`, and the member sees "Cancelled by the machine's owner". **Hand back** (§5.1) returns the job to the queue
+Any owner can cancel any job on the machine from the web: the job ends `Canceled` with reason
+`NodeOwner`, and the member sees "Cancelled by the machine's owner". A cancel in the tray has the reason `AtMachine` and reads "Cancelled at the machine",
+because whoever sits there need not be an owner. **Hand back** (§5.1) returns the job to the queue
 instead.
 
 ## 8. Trust: what a member accepts
