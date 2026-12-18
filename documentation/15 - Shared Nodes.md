@@ -162,6 +162,7 @@ profile ([07 §4.3](07%20-%20Security.md#43-the-canary-every-tray-start-and-afte
 |---|---|---|---|
 | Node display name, status, tray version | ✅ | ✅ | ✅ |
 | Specification: CPU model and cores, memory, GPUs and their memory, free disk, battery, benchmark, connection speed, the owner's Max CPU ([10 §2.1.1](10%20-%20Web%20UI.md#211-machine-details-panel)) | ✅ | ✅ (to choose a machine) | ✅ |
+| Whether the machine is an account's default (D58) | Only their own choice | Only their own choice | — |
 | Fit of each script on the machine ("Can run") | ✅ | ✅ for the scripts the member can run | — |
 | Windows machine name, OS version, last country, pairing date, sandbox check | ✅ | — | — |
 | Owners and members of the node | ✅ (e-mail, role, grant options, last served) | Only the owners' names, e-mails masked (`j…@…uk`) | — |

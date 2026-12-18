@@ -157,7 +157,7 @@ Response:
 ```json
 { "jobAvailable": true, "cancelJobIds": [], "minimumVersion": "0.1.0", "latestVersion": "0.1.4",
   "nextHeartbeatSeconds": 15, "maxWaitSeconds": 10, "displayName": "Studio workstation", "keyListSerial": 7, "accessSerial": 4, "eventSerial": 112,
-  "leaseSeconds": 120, "resumeWindowSeconds": 600, "specificationRequested": false }
+  "leaseSeconds": 120, "resumeWindowSeconds": 600, "resumeLimitSeconds": 86400, "specificationRequested": false }
 ```
 
 - `state` is the node's own view, `NodeState`: `Undefined = 0` (never sent), `Idle = 1`, `Busy = 2`, `Paused = 3` (the
@@ -186,7 +186,7 @@ Response:
 | Removed | — (hidden) | `revoked_at IS NOT NULL` |
 | Pending | grey ring | Paired, never seen |
 | Update required | amber | `app_version < minimumVersion` (the node gets no jobs) |
-| Unavailable · job waiting | **red** | Unavailable (next row) and it holds an `Interrupted` job; shows the time left in the resume window |
+| Unavailable · job waiting | **red** | Unavailable (next row) and it holds an `Interrupted` job; shows the time left in the resume window, or until the 24-hour limit for a job no other machine may run |
 | Unavailable | **red** | No heartbeat held open now, and `now - last_seen_at > maxWaitSeconds + 3 × nextHeartbeatSeconds` (55 s with the defaults; 45 s with long-poll off) |
 | Paused | grey | `state = Paused` |
 | Busy · connection delayed | blue (not pulsing) | It holds a job with a live lease, but `now - last_seen_at > 2 × nextHeartbeatSeconds` ([16 §9](16%20-%20Interruptions%20and%20Slow%20Networks.md#9-node-status-with-an-unreliable-connection)) |
@@ -278,7 +278,8 @@ or a colleague's shared PC while a faster own machine is idle.
 2. **Who:** the server takes the machines that could claim the job **right now** (status Available, every condition of the
    claim including the free budget, from the same SQL fragment, in the
    transaction that inserts the job) and orders them by the server's ranking, own before shared ([10 §4.1](10%20-%20Web%20UI.md#41-the-ai-assistant-stage-1-tools-and-stage-3-scripts)).
-   The first one is stored on the job as `preferred_node_id`, with `preferred_until` = now + **3 s** (a server constant).
+   The creator's **default machine** (D58) comes before all others if it is among them, even when it is slower or below the
+   script's recommendations. The first one is stored on the job as `preferred_node_id`, with `preferred_until` = now + **3 s** (a server constant).
    With no such machine both stay `NULL`, and the first machine to become free takes the job.
 3. **Effect:** the server wakes the preferred machine at once and the others when the head start ends. Until then the
    claim, and `jobAvailable`, skip the job for every other machine ([05 §4](05%20-%20Database.md#4-claim-sql-shape)).
@@ -296,7 +297,7 @@ or a colleague's shared PC while a faster own machine is idle.
 | `POST node/jobs/{id}/fail` | `{ claimId, errorType, message, details, activity }` | Message ≤ 4 KB. No stack traces from user packages, to avoid echoing secrets from a script |
 | `POST node/jobs/{id}/canceled` | `{ claimId, activity }`: acknowledge a cancellation. `activity` (also on `complete` and `fail`) is the broker's summary of what the job read and wrote, per route group, with counts, bytes and refusals ([17 §4.2](17%20-%20User%20Information%20and%20Notifications.md#42-what-this-job-did-job-details)) | `CancelRequested → Canceled`, or `→ Queued` when the reason is `HandedBack` (D54) |
 | `POST node/jobs/{id}/abandon` | `{ claimId, reason, workerAlive }` | The node hands the job back (shutdown, sleep, exit, update): `→ Interrupted` at once, so nobody waits for the lease ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)). With reason `HandedBack`: `→ Queued`, or 409 when the package is not idempotent ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) |
-| `POST node/jobs/{id}/resume` | `{ claimId, workerAlive }` | Only the node that held the job, within the resume window. Answers a new lease and job token; with `workerAlive: false` also a new `claimId` and the checkpoint, and counts an attempt. 409 when the job went elsewhere, was cancelled, or the window passed ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
+| `POST node/jobs/{id}/resume` | `{ claimId, workerAlive }` | Only the node that held the job, while no other node has claimed it, up to `resumeLimitSeconds` (24 h) after the interruption (D59). Answers a new lease and job token; with `workerAlive: false` also a new `claimId` and the checkpoint, and counts an attempt. 409 when the job went elsewhere, was cancelled, or the limit passed ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
 | `GET node/events?after=` | Events about this machine, as the tray may show them | No other machine's events, no job input or result ([17 §7.3](17%20-%20User%20Information%20and%20Notifications.md#73-delivery)) |
 | `GET node/access` | The node's members (masked e-mails) and grant options | For the tray's window and its consent prompt ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)) |
 | `GET node/packages/{sha256}` | Download a package ZIP | Only packages referenced by a job this node holds a lease on (404 otherwise). Immutable: `Cache-Control: immutable`, `ETag` = the hash, `Accept-Ranges: bytes`, so an interrupted download continues ([16 §8.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#84-packages-on-a-slow-link)) |
@@ -304,7 +305,7 @@ or a colleague's shared PC while a faster own machine is idle.
 
 ### 4.1 Claim response
 ```json
-{ "jobId": "5b0c…", "claimId": "e91d…", "leaseSeconds": 120, "resumeWindowSeconds": 600,
+{ "jobId": "5b0c…", "claimId": "e91d…", "leaseSeconds": 120, "resumeWindowSeconds": 600, "resumeLimitSeconds": 86400,
   "jobOwner": { "isNodeOwner": false, "maskedEmail": "a…@…pl" },
   "checkpointJson": null, "checkpointSeq": 0, "attempt": 1,
   "package": { "sha256": "9f2e…", "manifestSha256": "41aa…", "trust": 1, "entryPoint": "DiGi.Node.Packages.Solar.SolveTask" },
@@ -334,8 +335,9 @@ Claim follows `Coding - PostgreSQL Distributed Queue Processing.md`: `FOR UPDATE
 ([05 §4](05%20-%20Database.md#4-claim-sql-shape)). The lease (120 s) is renewed every 20 s and by every progress post.
 A node that goes silent loses the lease, and the job becomes **`Interrupted`**, not `Expired`: for the resume window
 (10 minutes) only the same node can take it back, with its live worker or from the last checkpoint. After the window
-the job returns to `Queued` if its package is idempotent and attempts are left (default `maxAttempts` 1 for a package
-that is not idempotent: **a user job is still never re-run silently**), otherwise it ends `Expired`. The full rules,
+the job returns to `Queued` if its package is idempotent and attempts are left, and its own node can still take it back
+until another one claims it. Otherwise (default `maxAttempts` 1 for a package that is not idempotent: **a user job is
+still never re-run silently**) it waits for its node alone, and ends `Expired` after 24 hours (D59). The full rules,
 the outbox and the node side are in [16](16%20-%20Interruptions%20and%20Slow%20Networks.md). Owner check: node
 transitions are accepted only with the job's current `claimId` from the node that holds it, 409 otherwise; `resume` and
 `complete` have the wider rules of [16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions).
@@ -367,6 +369,7 @@ job with a token is a separate scope, `node.run`, and is not opted in until Q34 
 |---|---|
 | `GET node/user/nodes` | **`node.read`**. The caller's machines, with derived status, and the machines shared with the caller (fields limited by [15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
 | `DELETE node/user/nodes?id=` | Remove a machine (§2.3). Any owner, fresh session |
+| `POST node/user/nodes/{id}/default` | `{ isDefault }`: make this the caller's default machine, or stop (D58). Any account with active access to the machine, for itself only; setting one clears the previous one in the same transaction |
 | `GET node/user/nodes/{id}/access` | Owners, members and invitations of a machine. Owners only |
 | `POST node/user/nodes/{id}/access` | `{ email, role, allowUserPackages, maxJobMinutes }`: invite a member or a co-owner (`role`: `Member` or `Owner`, D53). Owners only. Always 202, whether or not the address has an account ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)) |
 | `POST node/user/nodes/{id}/access/{accessId}/update` | Change a member's options, or its `role` (promote to co-owner, demote an owner; a fresh session; never the last owner). Owners only |
@@ -416,5 +419,5 @@ job with a token is a separate scope, `node.run`, and is not opted in until Q34 
 | Invitations per owner per day | 20 |
 | Nodes shared with one account | 50 |
 | Checkpoint JSON | 256 KiB, at most 1 accepted per 30 s |
-| Lease / renewal / resume window | 120 s / 20 s / 600 s (server constants, sent in the heartbeat and claim) |
+| Lease / renewal / resume window / resume limit | 120 s / 20 s / 600 s / 86,400 s (server constants, sent in the heartbeat and claim) |
 | `maxAttempts` | 1 when not idempotent; at most 5 (system) or 3 (user) |

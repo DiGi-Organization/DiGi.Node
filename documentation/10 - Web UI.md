@@ -109,6 +109,8 @@ id>')` stay as they are.
   memory, GPUs with their memory, free disk, and 🔋 for a laptop (amber "on battery" while it runs on battery). The
   values come from the tray ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)); "—" marks one the
   machine could not read, and "Specification not reported yet" a machine that never sent one.
+- **Set as default** in the row's menu, for own and shared machines; the default one carries a **Default** badge, and
+  choosing another moves it (D58). Hint: "Jobs for 'any machine' run here when it is available."
 - **Expand a row (▾)** for the details panel (§2.1.1): the full specification, what DiGi Node may use of it, the
   benchmark, the connection, and **Can run**: every script the user can run, with its fit on this machine.
 - Delete asks "Remove 'Laptop'? It will stop running jobs immediately and must be connected again to come back.", then
@@ -170,10 +172,12 @@ id>')` stay as they are.
   array-of-integer; a county picker when the schema says `"format": "digi-county-id"`). It is validated in the browser,
   on the server and in the package.
 - **Machine:** "Any of my machines" (target `OwnNodes`: the caller's machines paired more than
-  24 h ago; the best-ranked free one gets the job first, D57), "Any machine I can use" (`AnyAccessibleNode`: also machines shared with the caller), or one named machine,
+  24 h ago; the best-ranked free one gets the job first, D57, and the default machine before all others, D58: "Any of my machines (Studio workstation first)"), "Any machine I can use" (`AnyAccessibleNode`: also machines shared with the caller), or one named machine,
   grouped under **My machines** and **Shared with me**. Unavailable machines are greyed out. A shared machine is greyed
   out for a script that writes data when the caller did not allow writes on that grant, with the reason on hover
   ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)).
+- The form starts with "Any of my machines", or with "Any machine I can use" when the default machine is a shared one,
+  because "Any of my machines" never uses a shared machine.
 - **Fit per machine:** when a script is selected, the page loads `GET user/nodes/packages/fit?packageId=` and marks
   each machine in the picker ✓, ⚠ (below recommended, with the reason, still selectable) or ✗ (below a minimum, greyed
   out, with the reason). Under the script's description: "Needs at least 2 threads, 4 GB memory, 2 GB disk;
@@ -279,7 +283,7 @@ cap of `Coding - AI Assistant.md` §8):
 ```json
 { "package": "Solar radiation - buildings 1.0.0",
   "machines": [
-    { "rank": 1, "nodeId": "7f3a…", "name": "Studio workstation", "owner": "own", "status": "Available", "queued": 0,
+    { "rank": 1, "nodeId": "7f3a…", "name": "Studio workstation", "owner": "own", "default": true, "status": "Available", "queued": 0,
       "fit": "Fits", "threads": 24, "memoryGB": 64, "gpu": "RTX 5090 32 GB (not usable by jobs yet)", "freeDiskGB": 812,
       "speed": 31200, "speedPercent": 100, "downMbps": 48, "onBattery": false },
     { "rank": 3, "nodeId": "0b12…", "name": "Laptop", "owner": "own", "status": "Busy", "queued": 1,
@@ -291,7 +295,8 @@ cap of `Coding - AI Assistant.md` §8):
 
 - `threads` is what a job may really use (logical processors × the machine's Max CPU), the number requirements are
   checked against. `speedPercent` is relative to the fastest machine in the list.
-- **Rank** is the server's suggestion for that script: machines that fit before machines below recommended; available
+- **Rank** is the server's suggestion for that script: the user's default machine if it is available and meets the minimum
+  (D58); then machines that fit before machines below recommended; available
   before busy, busy before unavailable; own before shared; fewer queued jobs; higher speed. `DoesNotFit` has no rank.
   The same ranking gives the best free machine its head start for "any machine" jobs ([04 §3.4](04%20-%20Node%20Protocol.md#34-head-start-for-the-best-ranked-machine-d57), D57).
   The model may choose another machine (the user asked for the laptop, say), and states why in `reason`.
@@ -361,6 +366,7 @@ session cookie, `Coding - WebAPI Access Tokens.md` §3–§5).
 |---|---|
 | `GET user/nodes` | `GET node/user/nodes` |
 | `POST user/nodes/remove` `{ id }` | `DELETE node/user/nodes?id=` |
+| `POST user/nodes/default` `{ id, isDefault }` | `POST node/user/nodes/{id}/default` |
 | `GET user/nodes/pairing?code=` | `GET node/user/pairings?userCode=` (shows the machine details before approval) |
 | `POST user/nodes/pairing/approve` `{ userCode }` | `POST node/user/pairings/approve` |
 | `GET user/nodes/packages` | `GET node/user/packages` |

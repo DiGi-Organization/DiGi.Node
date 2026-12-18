@@ -135,14 +135,14 @@ All loops take the tray's root `CancellationToken`, rethrow only a requested can
 ## 8. What happens on exit, sleep, shutdown and power loss
 The full rules are in [16](16%20-%20Interruptions%20and%20Slow%20Networks.md). In short:
 - **Exit during a job** asks "A job is running. Hand it back and exit, or cancel it?". Hand back posts `abandon`
-  (reason `NodeExit`): the job becomes `Interrupted` and resumes when the tray starts again within 10 minutes, or runs
-  elsewhere if its package allows. Cancel ends it `Canceled`.
+  (reason `NodeExit`): the job becomes `Interrupted` and resumes when the tray starts again, unless
+  another machine took it after 10 minutes, which only an idempotent package allows (D59). Cancel ends it `Canceled`.
 - **Sleep:** `abandon` with `workerAlive: true` before the machine sleeps; on resume, `resume` with the same frozen
   worker, which simply continues. Idle sleep is prevented while a job runs (`KeepAwakeWhileRunning`).
 - **Windows shutdown** (`SessionEnding`): `ShutdownBlockReasonCreate` names the running job on Windows' shutdown screen
   without blocking; `abandon` (reason `Shutdown`), then the worker is killed with the Job Object.
 - **Power loss, crash, kill:** nothing is posted. The lease expires on the server and the job becomes `Interrupted`.
   At the next start the tray delivers its outbox, then resumes the job named in `journal.json` from the last
-  checkpoint, if it is still within the window ([16 §6.2](16%20-%20Interruptions%20and%20Slow%20Networks.md#62-start-after-an-unclean-stop-e1-e2-e4)).
+  checkpoint, if no other machine has taken it ([16 §6.2](16%20-%20Interruptions%20and%20Slow%20Networks.md#62-start-after-an-unclean-stop-e1-e2-e4)).
 - **Lost network:** the job keeps running; the broker holds its requests; on reconnect the tray renews or resumes and
   the job continues. If the job meanwhile went to another node, the tray gets 409 and stops the worker.

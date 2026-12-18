@@ -52,8 +52,9 @@ stateDiagram-v2
     Running --> Interrupted: lease expired, or the node abandoned it (shutdown, sleep, exit)
     Claimed --> Interrupted: lease expired
     Interrupted --> Running: same node resumes within the window
-    Interrupted --> Queued: window passed, package re-runnable, attempts left
-    Interrupted --> Expired: window passed, not re-runnable or no attempts left
+    Interrupted --> Queued: 10 min window passed, package re-runnable, attempts left
+    Queued --> Running: the same node takes it back (up to 24 h)
+    Interrupted --> Expired: not re-runnable or no attempts left, after 24 h or when its worker is known to be gone
     Interrupted --> Succeeded: the node delivers its result from the outbox
     Interrupted --> Canceled: user cancels
     Claimed --> Queued: handed back (no window)
@@ -64,23 +65,38 @@ stateDiagram-v2
   the job `Interrupted`. During the window only the node that held the job can take it back. That covers a reboot, a
   Wi-Fi reconnect, a short sleep and a server restart, without moving a job to a machine that has to download the
   package and start from the last checkpoint.
+- **After the window the node can still take its job back** (Q32, D59), for up to `resumeLimitSeconds` = **86,400 s**
+  (24 hours) after the interruption, as long as no other node has claimed it. A laptop closed for an hour then
+  continues with its frozen worker. The window only decides **when others may take the job**:
+  - **Re-runnable** (§5, attempts left): the job is `Queued` after 10 minutes. The first node to take it wins, its own
+    included.
+  - **Not re-runnable:** no other node may take it, so it stays `Interrupted` for its own node until the 24 hours end,
+    and only then ends `Expired`. It ends `Expired` at once when the node reports that the worker is gone (`abandon` or
+    `resume` with `workerAlive: false`), because only a live worker could continue it. The creator can cancel it and
+    run it again at any time.
+  - After a reconnect or a resume from sleep the tray sends `resume` **before** it claims anything, so it never claims
+    its own job a second time next to the frozen worker.
 - **Two ways to resume** (`POST node/jobs/{id}/resume { claimId, workerAlive }`, [04 §4](04%20-%20Node%20Protocol.md#4-jobs-node-facing)):
 
 | `workerAlive` | When | Server | `attempts` |
 |---|---|---|---|
-| `true` | E3, E6, E7 within the window: the worker never stopped (it was frozen, or only the network was gone) | New lease, new job token, same `claimId`. The worker continues as if nothing happened | Unchanged |
+| `true` | E3, E6, E7 within the 24 hours, if no other node has the job: the worker never stopped (it was frozen, or only the network was gone) | New lease, new job token, same `claimId`. The worker continues as if nothing happened | Unchanged |
 | `false` | E1, E2, E4, E5: the process is gone | Allowed only if the package is re-runnable (§5) and `attempts < maxAttempts`. New `claimId`; the claim response carries the last checkpoint | `+ 1` |
 
 - **Handed back by the machine's owner or at the machine** (D54): no window. The job returns to `Queued` at once, keeps
   its checkpoint, and the attempt is not counted ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)).
-- A resume is refused with 409 when the window has passed, another node claimed the job, the job was cancelled, the
+- **A repeated resume is safe** (E10): with `workerAlive: false` the server mints a new `claimId`, and that answer can get
+  lost. A repeat with the previous `claimId` from the same node, before the new claim has posted anything, answers the
+  same new claim with a fresh job token and counts no second attempt (`node.job_claim` links the two).
+- A resume is refused with 409 when the 24 hours have passed, another node claimed the job, the job was cancelled, the
   node lost access ([15 §9](15%20-%20Shared%20Nodes.md#9-revocation-leaving-and-deletion)) or the node was deleted. The
   tray then stops the worker, keeps any finished result in the outbox (§6) and goes idle.
 - A restart-resume that counts as an attempt keeps a job that crashes its machine every time (out of memory, a driver
   fault) from looping forever: after `maxAttempts` it ends `Expired` and is logged at Error, as the queue guideline
   requires for poison rows (`Coding - PostgreSQL Distributed Queue Processing.md` §4).
 
-The web shows `Interrupted` as **"Waiting for Laptop to reconnect (8 min)"**, then "Queued (resumes from 35 %)" or
+The web shows `Interrupted` as **"Waiting for Laptop to reconnect (8 min)"** (for a job that is not re-runnable: "Only
+Laptop can continue this job. Waiting up to 24 h", with Cancel), then "Queued (resumes from 35 %)" or
 "Machine went offline" for `Expired`. An expired job has **Run again**, which creates a new job with the same input and
 `resumeFromJobId`, so that it starts from the old job's last checkpoint (§4).
 
@@ -141,7 +157,8 @@ The manifest gains an `execution` block, signed with the rest of the manifest:
 | `checkpoints` | The package calls `SaveCheckpointAsync` | — |
 
 - **Not idempotent:** the job is never re-run silently, as the single-user design required. It can still resume with
-  its **live worker** within the window (nothing is repeated). After a power cut it ends `Expired`, and the user decides
+  its **live worker** within 24 hours (nothing is repeated). After a power cut it ends `Expired` when the machine is back
+  and reports the worker gone, or after 24 hours, and the user decides
   whether to run it again.
 - **Idempotent:** after the window it returns to `Queued`. Any eligible node (own or shared, by the job's target) may
   take it, and continues from the last checkpoint.
@@ -163,8 +180,8 @@ The server accepts a `complete` from any claim of the job while the job is **not
 or held by another node. In the last case the other node's next renewal answers `cancel: true` with reason
 `CompletedElsewhere`. A repeated `complete` for a job that is already `Succeeded` through the same claim answers 200
 (E10). After a terminal state the late result is refused with 409. That case is rare by construction: the tray stops a
-worker it cannot report for before the server's window can end (§7), so a result normally arrives while the job is
-still `Interrupted`.
+worker it cannot report for before the server's 24-hour limit can end (§7), so a result normally arrives while the job
+is still `Interrupted`, `Queued` or held by another node.
 
 ### 6.2 Start after an unclean stop (E1, E2, E4)
 On every start, before the first claim and after the canary:
@@ -177,8 +194,9 @@ On every start, before the first claim and after the canary:
 
 **Limit (unattended machines):** the tray starts at Windows sign-in (`HKCU\...\Run`). After a power cut, a machine that
 nobody signs in to does not come back (D56). After the resume window a re-runnable job returns to `Queued`: another
-machine takes it, or, if it targets this machine only, it waits and its creator is told that it cannot start
-([17 §3.3](17%20-%20User%20Information%20and%20Notifications.md#33-jobs)). A job that is not re-runnable ends `Expired`. A task
+machine takes it, or, if it targets this machine only, it waits (for longer than the 24 hours too: the machine then
+claims it as an ordinary queued job) and its creator is told that it cannot start
+([17 §3.3](17%20-%20User%20Information%20and%20Notifications.md#33-jobs)). A job that is not re-runnable ends `Expired` after 24 hours. A task
 that starts without sign-in needs the user's password or an S4U logon. A software node key is protected by the user's
 DPAPI keys, which S4U cannot open; whether a TPM key opens under S4U is untested. So this is not offered (Q30).
 - **Planned restarts** (Windows Update): Windows can sign the user back in and lock the screen by itself, where the
@@ -195,7 +213,7 @@ DPAPI keys, which S4U cannot open; whether a TPM key opens under S4U is untested
 | The user returns with `OnlyWhenIdle` on | CPU jobs continue under a 10 % cap; a `gpu` job is handed back with `abandon { reason: UserActive, workerAlive: false }` and resumes or runs again by §5 (D46) |
 | Resume from sleep | `POST .../resume { workerAlive: true }` at once. On 200 the frozen worker continues. On 409 the tray kills it |
 | Keeping the machine awake | While a job runs, `SetThreadExecutionState(ES_CONTINUOUS \| ES_SYSTEM_REQUIRED)` stops **idle** sleep. A closed lid or the Sleep button still sleeps. Setting `KeepAwakeWhileRunning`, default on ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)) |
-| Exit during a job | "A job is running. Hand it back and exit, or cancel it?" **Hand back** posts `abandon { reason: NodeExit }`: the job becomes `Interrupted`, and is resumed when the tray starts again within the window, or re-run elsewhere. **Cancel** ends it `Canceled` |
+| Exit during a job | "A job is running. Hand it back and exit, or cancel it?" **Hand back** posts `abandon { reason: NodeExit }`: the job becomes `Interrupted`, and is resumed when the tray starts again, unless another node took it after the window (§3). **Cancel** ends it `Canceled` |
 | Update during a job | The update waits for the job by default ("Update when the job finishes", [09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)). Updating now hands the job back (`reason: Update`) and resumes after the restart |
 
 `abandon` is a hint that saves the lease wait: the job becomes `Interrupted` at once and its window starts. If the post
@@ -223,7 +241,7 @@ refused with 401 while `pendingKeyName` is set makes the tray try the pending ke
 | Renewal | Every 20 s while a job runs, a dedicated control request (progress posts renew as well) | Six chances per lease: five renewals in a row can be lost before the lease ends |
 | Request timeout, control | 15 s; a long-poll heartbeat gets its `wait` on top (25 s by default) | A renewal that takes longer is retried, not waited on |
 | Lease considered lost by the node | `leaseSeconds` after the **send time** of the last successful renewal, on the `Stopwatch` | Conservative: the server's lease can only end later |
-| Worker kept alive without contact | Until the earlier of: the send time of the last successful renewal + `leaseSeconds + resumeWindowSeconds` (12 min), and the send time of an `abandon` + `resumeWindowSeconds` | Long enough to resume with the live worker. Both bounds fall before the server's window can end (the server's lease ends after the renewal was sent, and its window starts after the `abandon` arrived), so the node never computes for a job that can no longer come back to it |
+| Worker kept alive without contact | Until the earlier of: the send time of the last successful renewal + `leaseSeconds + resumeLimitSeconds` (about 24 h), and the send time of an `abandon` + `resumeLimitSeconds` | Long enough to resume with the live worker. Both bounds fall before the server's limit can end (the server's lease ends after the renewal was sent, and the limit counts from when the `abandon` arrived), so the node never computes past the limit. Offline it cannot know that another node took the job, so it may compute in vain for a while; it cannot write, and the first finished result wins (§6.1) |
 
 While the network is down the worker keeps computing. Its data requests go through the broker (§8.3), which **holds**
 them instead of failing them. When the network returns, the tray renews; if the lease has ended in the meantime it
@@ -328,7 +346,7 @@ Two nginx settings decide whether large requests reach the backend, checked in P
 | Status | Rule |
 |---|---|
 | Busy · **connection delayed** (blue, not pulsing) | The node holds a job whose lease is still alive, but its last request is older than 2 × `nextHeartbeatSeconds` |
-| Unavailable · **job waiting** (red) | The node is unavailable and holds an `Interrupted` job; the row shows the time left in the window |
+| Unavailable · **job waiting** (red) | The node is unavailable and holds an `Interrupted` job; the row shows the time left in the window, or until the 24-hour limit for a job that only this node can continue |
 
 ## 10. Facts and gate checks
 Facts follow `Coding - Automatic Tests.md`: database facts on `Node_PostgreSQL_Test.conf` as `[MediumSkippableFact]`,
@@ -336,8 +354,8 @@ anything that starts a process or waits as `[MediumFact]`.
 
 | Project | Fact |
 |---|---|
-| `DiGi.Node.xUnit` | `Query.NodeJobStatus` derives `Interrupted` from a `Running` job whose lease has ended, and `Queued`/`Expired` after the window, by `idempotent` and `attempts`. Stored enum values are pinned (`(int)NodeJobStatus.Interrupted == 5`) |
-| `DiGi.Node.PostgreSQL.xUnit` | Sweep → `Interrupted`; live resume keeps `attempts`; restart resume adds one and returns the checkpoint; another node's resume → 409; window end → `Queued` or `Expired`; a late `complete` while `Interrupted` → `Succeeded`; a `complete` from the old claim while a new claim runs → `Succeeded` and `CompletedElsewhere` for the new claim; repeated `complete` → 200; older `checkpointSeq` ignored |
+| `DiGi.Node.xUnit` | `Query.NodeJobStatus` derives `Interrupted` from a `Running` job whose lease has ended, and `Queued` after the window or `Expired` after the limit, by `idempotent` and `attempts`. Stored enum values are pinned (`(int)NodeJobStatus.Interrupted == 5`) |
+| `DiGi.Node.PostgreSQL.xUnit` | Sweep → `Interrupted`; live resume keeps `attempts`; restart resume adds one and returns the checkpoint; a repeated restart resume returns the same claim and adds none; another node's resume → 409; window end → `Queued`, or still `Interrupted` when not re-runnable; the node takes its job back from `Queued`, and gets 409 once another node claimed it; a claim and a resume at the same moment: exactly one wins; not re-runnable → `Expired` after 24 h, or at once with `workerAlive: false`; a late `complete` while `Interrupted` → `Succeeded`; a `complete` from the old claim while a new claim runs → `Succeeded` and `CompletedElsewhere` for the new claim; repeated `complete` → 200; older `checkpointSeq` ignored |
 | `DiGi.Node.WebAPI.xUnit` | Status codes of `resume`, `abandon`, `rotate/confirm` and the repeated pairing token, through `ControllerActivation` |
 | `DiGi.Node.UI.xUnit` | A `FaultInjectingHttpMessageHandler` (latency, bandwidth cap, dropped requests, 503, **response lost after the server committed**) drives the tray against a fake server: five lost renewals keep the lease; the broker holds requests during an outage; no transition is applied twice. Atomic writes: a child process killed during `journal.json`/outbox writes leaves the old file or the new one, never a broken one |
 
@@ -345,7 +363,8 @@ Gate checks before stage 1 ends, recorded in the P3 acceptance ([11 §6](11%20-%
 1. **Hard power-off:** a Hyper-V VM running a solar job is turned off (`Stop-VM -TurnOff`), started again within
    5 minutes: the job resumes on it. Started after 15 minutes: the job continues on another machine from its
    checkpoint, and the results match a clean run.
-2. Shutdown, sleep and resume on a laptop: the job continues after resume with the same worker.
+2. Shutdown, sleep and resume on a laptop: the job continues after resume with the same worker, after 5 minutes and after
+   one hour of sleep with no other machine available (D59).
 3. Network cable out for 1 minute and for 15 minutes during a job.
 4. A slow link, 1 Mbit/s with 500 ms round trip and 5 % loss, from a network emulator in front of the VM: the job
    completes, and no lease is lost while renewals are delayed.

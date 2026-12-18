@@ -55,7 +55,8 @@ code exists yet.
    job gets its own AppContainer profile ([15](15%20-%20Shared%20Nodes.md)).
 7. **A switched-off machine or a bad network does not lose a job.** A silent node's job becomes `Interrupted` and
    waits 10 minutes for that node, which resumes it with the same worker or from a server-side checkpoint; after that
-   it runs elsewhere only if its package is idempotent. Results go through a durable outbox, every transition is
+   another machine may take it only if its package is idempotent, and its own machine can still take it back for up to
+   24 hours while nobody else has (D59). Results go through a durable outbox, every transition is
    idempotent, and a slow transfer never delays a lease renewal ([16](16%20-%20Interruptions%20and%20Slow%20Networks.md)).
 8. **Nothing happens silently.** Every action is an event, written with the change it records, shown in the activity
    feed, the bell, the tray and, once turned on (D40), e-mail for security and chosen categories, with who did it and what the user can do

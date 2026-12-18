@@ -86,7 +86,7 @@ Python follows C# in stage 2 at the earliest ([06 §8](06%20-%20Script%20Executi
 | **Member** | An account the owner invited to a node, after it accepted. Runs its own jobs there ([15](15%20-%20Shared%20Nodes.md)) |
 | **Access grant** | A row in `node.node_access` that lets an account (the owner or a member) have its jobs claimed by a node |
 | **Interrupted** | A job whose node stopped reporting (power cut, sleep, shutdown, network). It waits for that node for the resume window ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
-| **Resume window** | 10 minutes after an interruption during which only the job's node can take it back |
+| **Resume window** | 10 minutes after an interruption during which only the job's node can take it back. Afterwards that node can still take it back, for up to 24 hours, while no other machine has it (D59) |
 | **Checkpoint** | A small JSON document, stored on the server, that tells a resumed job how far it got ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
 | **Outbox** | The tray's durable folder of final results the server has not confirmed yet |
 | **Pairing** | The one-time flow that turns an anonymous install into a node owned by an account ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)) |

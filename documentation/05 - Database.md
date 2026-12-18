@@ -88,12 +88,14 @@ One row per account that may run jobs on a node, the owner included ([15 §2](15
 | `role` | `smallint NOT NULL` | `NodeAccessRole`: `Undefined = 0`, `Owner = 1`, `Member = 2`. **1 to 5 active `Owner` rows per node** (co-owners, D53): every statement that revokes or demotes an owner checks, in the same transaction and under `SELECT … FOR UPDATE` on the node row, that another active owner remains; accepting an `Owner` invitation and promoting a member check the cap of 5 under the same lock |
 | `allow_user_packages` | `boolean NOT NULL DEFAULT false` | Set by the owner ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)) |
 | `allow_write` | `boolean NOT NULL DEFAULT false` | Set by the member at acceptance. `true` for the owner row |
+| `is_default` | `boolean NOT NULL DEFAULT false` | This account's default machine (D58), set by the account itself. Cleared when the grant is revoked |
 | `max_job_minutes` | `int NULL` | Per-member wall-clock cap; `NULL` = the package limit |
 | `invited_by_email` | `text NULL` | |
 | `invited_at`, `invitation_expires_at`, `accepted_at`, `revoked_at` | `timestamptz` | Active = `accepted_at IS NOT NULL AND revoked_at IS NULL` |
 | `last_served_at` | `timestamptz NULL` | Set at every claim of this account's job on this node; the fairness order of §4 |
 
-Indexes: `(email) WHERE revoked_at IS NULL` for "machines shared with me"; `(node_id) WHERE revoked_at IS NULL`.
+Indexes: `(email) WHERE revoked_at IS NULL` for "machines shared with me"; `(node_id) WHERE revoked_at IS NULL`;
+`UNIQUE (user_id) WHERE is_default AND revoked_at IS NULL`, so an account has at most one default machine.
 
 ### `node.pairing`
 `device_code_hash text PK`, `user_code text UNIQUE`, `machine_name`, `os_version`, `app_version`, `request_ip_country`,
@@ -152,7 +154,7 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 | `progress_message` | `text NULL` | ≤ 500 characters |
 | `progress_seq` | `int NOT NULL DEFAULT 0` | A late, older progress post is ignored |
 | `claimed_at` | `timestamptz NULL` | Lease start/renewal (queue guideline naming) |
-| `interrupted_at` | `timestamptz NULL` | Start of the resume window |
+| `interrupted_at` | `timestamptz NULL` | The moment of the interruption. Kept when the job returns to `Queued`, so its node can still take it back (D59); cleared by a claim |
 | `handed_back_at`, `handed_back_node_id` | `timestamptz NULL`, `uuid NULL` | Last hand-back and the machine it came from (D54). That machine does not claim the job again for 15 minutes ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) |
 | `attempts` | `int NOT NULL DEFAULT 0` | Claims, including restart-resumes; a hand-back takes its claim off again ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
 | `checkpoint` | `jsonb NULL` | ≤ 256 KiB ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
@@ -168,7 +170,7 @@ for the claim; `(interrupted_at) WHERE status = 5` for the window sweep; `idx_jo
 
 ### `node.job_claim`
 One row per claim or restart-resume: `id uuid` PK (the `claimId`), `job_id` FK cascade, `node_id`, `claimed_at`,
-`ended_at`, `end_status smallint`, `reason smallint`. It answers "which machine went offline, and when" on the job's
+`ended_at`, `end_status smallint`, `reason smallint`, `resumed_from_claim_id uuid NULL` (a restart-resume: the claim before it). It answers "which machine went offline, and when" on the job's
 details, and lets a late `complete` from an earlier claim of the same job be recognised
 ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)).
 
@@ -210,8 +212,9 @@ stateDiagram-v2
     CancelRequested --> Queued: handed back (node acknowledges, or lease expires)
     CancelRequested --> Canceled: node acknowledges, or lease expires
     Interrupted --> Running: same node resumes within the window
-    Interrupted --> Queued: window passed, idempotent, attempts < max
-    Interrupted --> Expired: window passed, not idempotent or attempts >= max
+    Interrupted --> Queued: 10 min window passed, idempotent, attempts < max
+    Queued --> Running: the interrupted node takes it back, up to 24 h
+    Interrupted --> Expired: not idempotent or attempts >= max, after 24 h or when the worker is known to be gone
     Interrupted --> Succeeded: late complete from the outbox
     Interrupted --> Canceled: user cancels
     Succeeded --> [*]
@@ -316,7 +319,8 @@ RETURNING c.*;
   `OwnerJobsFirst` is off; a handed-back job is claimed by another node at once and by the same node after the hold.
 - **Head start (D57):** `now()` is the database's clock in both places, so no machine clock matters. Facts: during the head
   start only the preferred node claims the job; after it any eligible node does; a `map` step with several jobs, a
-  target `Node`, and a job created while no machine is free have no head start; an own node is preferred to an equal shared one.
+  target `Node`, and a job created while no machine is free have no head start; an own node is preferred to an equal shared one; an
+  available default machine is preferred to every other, and a busy, offline or too small one is passed over (D58).
 - **One transition per hand-back:** the acknowledgement, the tray's `abandon` and the sweep each move the job to `Queued`
   only from its current state and `claim_id`, so only one of them succeeds and the attempt is taken off once. A cancel
   that arrives while a hand-back is in progress overwrites `reason`, so the job ends `Canceled`.
@@ -344,15 +348,15 @@ WHERE status IN (2, 3, 4)
   AND claimed_at < now() - (@lease_seconds * interval '1 second')
 RETURNING id, email, claimed_node_id, status;
 
--- 2. Resume window passed: back to Queued when the package may run again, otherwise Expired.
+-- 2. May run again: back to Queued after the 10-minute window. Otherwise: Expired after the 24-hour limit (D59).
 UPDATE node.job j
 SET status = CASE WHEN p.idempotent AND j.attempts < p.max_attempts THEN 1 ELSE 13 END,
-    finished_at = CASE WHEN p.idempotent AND j.attempts < p.max_attempts THEN NULL ELSE now() END,
-    interrupted_at = NULL
+    finished_at = CASE WHEN p.idempotent AND j.attempts < p.max_attempts THEN NULL ELSE now() END
 FROM node.package p
 WHERE p.id = j.package_id
   AND j.status = 5
-  AND j.interrupted_at < now() - (@resume_window_seconds * interval '1 second')
+  AND j.interrupted_at < now() - (interval '1 second'
+      * CASE WHEN p.idempotent AND j.attempts < p.max_attempts THEN @resume_window_seconds ELSE @resume_limit_seconds END)
 RETURNING j.id, j.email, j.claimed_node_id, j.status;
 ```
 
@@ -360,6 +364,12 @@ Each job that ends `Expired` is logged at **Error** with its id, node and attemp
 a defect worth a look, and the log is on the API server). A failed sweep is logged at Error and does not void the
 claim, which still runs. The `job_claim` row of each interrupted or ended claim gets `ended_at`, `end_status` and
 `reason` in the same transaction.
+
+**Taking a job back** (`resume`, D59) updates the row only when `claimed_node_id` and `claim_id` are the caller's,
+`interrupted_at >= now() - @resume_limit_seconds`, `status` is `Interrupted` or `Queued` (never a terminal one), and the
+job's account still has an active access row for the node. A claim by another node
+changes `claim_id` and clears `interrupted_at`, and both statements lock the job row, so exactly one of them wins. A
+handed-back job has no `interrupted_at`, so it cannot be taken back this way (D54).
 
 **Owner check of node transitions:** progress, checkpoint, abandon, fail and canceled are accepted only with the job's
 current `claim_id` from the node that holds it (409 otherwise). `resume` and `complete` follow the wider rules of
