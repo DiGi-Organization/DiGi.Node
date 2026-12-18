@@ -30,6 +30,7 @@ code exists yet.
 | 16 | [Interruptions and Slow Networks](16%20-%20Interruptions%20and%20Slow%20Networks.md) | A machine switched off mid-job, sleep, shutdown, lost and slow networks: resume, checkpoints, outbox, timeouts |
 | 17 | [User Information and Notifications](17%20-%20User%20Information%20and%20Notifications.md) | Every action and decision reaches the user: event catalogue, channels, consent points, "What this job did", what is collected |
 | 18 | [Workflows and Artifacts](18%20-%20Workflows%20and%20Artifacts.md) | Steps as pure functions, artifacts, map/reduce workflows, tool packages (EnergyPlus), server source and sink steps, the sandbox test |
+| 19 | [AI Permissions](19%20-%20AI%20Permissions.md) | What an AI model may do with the user's machines: allow, ask or deny, modes, rules, approvals (D61) |
 
 ## The design in one page
 1. **One source of control:** every node, job, script and package is a row in PostgreSQL, owned by DiGi.Node.PostgreSQL.

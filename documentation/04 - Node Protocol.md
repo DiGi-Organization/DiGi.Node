@@ -209,7 +209,7 @@ and so that the claim never gives a machine a job it cannot run (§4, [06 §2.1]
   "memoryMiB": 65536,
   "gpus": [ { "name": "NVIDIA GeForce RTX 5090", "vendor": "NVIDIA", "dedicatedMemoryMiB": 32768, "direct3D12": true } ],
   "freeDiskGiB": 812, "osVersion": "Windows 11 Pro 24H2 (26100)", "dotNetRuntime": "10.0.1", "hasBattery": false,
-  "benchmark": { "singleThread": 1480, "multiThread": 31200, "measuredAt": "2026-12-17T08:12:00+01:00" } }
+  "benchmark": { "singleThread": 1480, "multiThread": 31200, "threads": 24, "version": 1, "measuredAt": "2026-12-17T08:12:00+01:00" } }
 ```
 
 | Field | Source (no administrator rights, no WMI) | Shown as |
@@ -237,11 +237,23 @@ and so that the claim never gives a machine a job it cannot run (§4, [06 §2.1]
 ### 3.2 Benchmark
 Core counts do not say how fast a machine is: a 2019 laptop with 8 threads and a current desktop with 8 threads can
 differ threefold. The canary package already runs at every start ([07 §4.3](07%20-%20Security.md#43-the-canary-every-tray-start-and-after-every-update));
-**after every update and once a week** it also times a fixed, deterministic CPU workload in the sandbox (a solar
-shading kernel on a bundled building, single-threaded and on every logical processor, best of three, about 5 s in
-all, skipped while a job runs or on battery). The score is relative work per second, comparable across machines
-because the workload and its package hash are fixed. A new benchmark package version starts a new scale, and the page
-then compares only scores of the same version (Q33).
+at the times below it also times a fixed, deterministic CPU workload in the sandbox (a solar shading kernel on a
+bundled building, single-threaded and on as many threads as jobs may use, best of three, about 5 s in all). The score
+is relative work per second, comparable across machines because the workload and its package hash are fixed. A new
+benchmark package version starts a new scale (`version`), and the page and the ranking compare only scores of the same
+version.
+
+**When (Q33, D60):** at the first start; when the processor, the memory or `MaxCpuPercent` changes; when the benchmark
+version changes; otherwise every 30 days, which also corrects a bad measurement; and when the user clicks **Measure
+again** in the tray. A DiGi Node update alone does not trigger it, because it does not make the machine faster.
+
+**Within the user's limit:** the benchmark runs in the budget Job Object like a job ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)), on the budget's threads
+(`threads`, 24 of 32 with the default 75 %). The score is what jobs can really get from the machine, and the user's limit
+is never broken.
+
+**It waits** while a job runs, on battery, while `OnlyWhenIdle` keeps the node from claiming, while another Windows profile has the turn (D55), and while other programs
+use more than 20 % of the CPU (`GetSystemTimes` over 10 s); **Measure again** skips only the last check. A claimable job always goes first. Until a
+machine has a score it ranks after otherwise equal machines that have one, and it fails a `benchmarkMultiThread` minimum.
 
 ### 3.3 Long-poll (D39)
 A plain 15 s poll makes a job wait 7.5 s on average (15 s at worst) before it starts, and every node stage of a
@@ -363,7 +375,8 @@ user's own session ([10 §4](10%20-%20Web%20UI.md#4-ai-models-choosing-and-using
 job token is refused on all of them. A personal access token is refused too, **except** on the read routes marked
 **`node.read`** below, which opt in for that one scope, so that an external AI model can see the user's machines, their
 specifications and fit (`Coding - WebAPI Access Tokens.md` §3: opt in per route, read routes by default). Running a
-job with a token is a separate scope, `node.run`, and is not opted in until Q34 is answered.
+job with a token is a separate scope, `node.run`, which includes `node.read` and follows the user's AI permissions
+([19](19%20-%20AI%20Permissions.md), D61); it is not opted in before phase 3.
 
 | Route | Purpose |
 |---|---|
@@ -391,7 +404,9 @@ job with a token is a separate scope, `node.run`, and is not opted in until Q34 
 | `POST node/user/jobs/{id}/rerun` | "Run again" for an `Expired` or `Failed` job: a new job with the same input and `resumeFromJobId` |
 | `GET node/user/jobs?state=&take=` | **`node.read`**. Jobs with progress |
 | `GET node/user/jobs/{id}` | **`node.read`**. One job, with its last log lines and result |
-| `POST node/user/jobs/{id}/cancel` | Cancel |
+| `POST node/user/jobs/{id}/cancel` | **`node.run`** (phase 3). Cancel |
+| `POST node/user/jobs/{id}/approve`, `POST node/user/jobs/{id}/deny` | Answer a model's request that waits in `AwaitingApproval` ([19 §5](19%20-%20AI%20Permissions.md#5-asking)). Session only |
+| `GET node/user/ai/permissions`, `POST node/user/ai/permissions`, `POST node/user/ai/pause` | The user's AI permissions ([19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code)). Session only; loosening needs a fresh session |
 | `POST node/user/scripts` (stage 2) | Save C# source. The server compiles, analyses and signs it, and answers with diagnostics or a package id |
 
 ## 7. Versioning and compatibility
@@ -408,6 +423,7 @@ job with a token is a separate scope, `node.run`, and is not opted in until Q34 
 | Nodes per user | 10 |
 | Queued + running jobs per user | 20 |
 | Jobs created per user per hour | 60 |
+| Per AI subject (the Assistant, or one `node.run` token) | 5 active and 20 per hour by default, changeable by the user up to the two limits above; 20 waiting requests (D61) |
 | Input JSON | 256 KiB (larger data is fetched by the job through data routes) |
 | Result JSON | 1 MiB |
 | Log lines kept per job | 2,000 (oldest dropped) |

@@ -142,14 +142,16 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 | `node_id` | `uuid NULL` | The named node when `target = Node`, otherwise `NULL` |
 | `preferred_node_id`, `preferred_until` | `uuid NULL`, `timestamptz NULL` | The best-ranked free machine and the end of its 3 s head start ([04 §3.4](04%20-%20Node%20Protocol.md#34-head-start-for-the-best-ranked-machine-d57)). Set once, when the job is created; `NULL` = no head start. `CHECK ((preferred_node_id IS NULL) = (preferred_until IS NULL))`, because a head start without an end would hide the job from every other machine for good |
 | `request_id` | `uuid NULL` | Client-generated; `UNIQUE (email, request_id)`, so a repeated create returns the same job ([16 §8.6](16%20-%20Interruptions%20and%20Slow%20Networks.md#86-the-web-page-on-a-slow-link)) |
-| `created_by` | `smallint NOT NULL` | `NodeJobCreator`: `Undefined = 0`, `User = 1` (the page), `Assistant = 2` (confirmed in the chat card), `AccessToken = 3` (only if Q34 opts `node.run` in) |
+| `created_by` | `smallint NOT NULL` | `NodeJobCreator`: `Undefined = 0`, `User = 1` (the page), `Assistant = 2` (confirmed in the chat card), `AccessToken = 3` (a `node.run` token, D61) |
+| `allowed_node_ids` | `uuid[] NULL` | For a model's job with an "any" target: the machines the rules or the answer covered (D61). `NULL` = no restriction |
+| `permission` | `jsonb NULL` | For a job a model asked for: the answer (allowed or approved) and the rule behind it ([19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code)) |
 | `access_token_id` | `uuid NULL` | The token that created the job, for the "Created by token" badge; never the secret |
 | `resume_from_job_id` | `uuid NULL` | "Run again" of an expired job: its checkpoint is the starting point |
 | `claimed_node_id` | `uuid NULL` | Who holds, or last held, the lease |
 | `claim_id` | `uuid NULL` | The current claim. Every node transition is checked against it ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)) |
 | `input` | `jsonb NOT NULL` | ≤ 256 KiB |
 | `status` | `smallint NOT NULL` | §3 |
-| `reason` | `smallint NOT NULL DEFAULT 0` | `NodeJobReason` of the last interruption or the end: `Undefined = 0`, `User = 1`, `NodeOwner = 2`, `AccessRevoked = 3`, `NodeDeleted = 4`, `LeaseExpired = 5`, `Shutdown = 6`, `Sleep = 7`, `NodeExit = 8`, `Update = 9`, `CompletedElsewhere = 10`, `Timeout = 11`, `Crash = 12`, `PackageRejected = 13`, `LowMemory = 14` (the tray freed memory for the user's own work), `UserActive = 15` (a `gpu` job interrupted by `OnlyWhenIdle`, D46), `HandedBack = 16` (returned to the queue by a machine owner or at the machine, D54) |
+| `reason` | `smallint NOT NULL DEFAULT 0` | `NodeJobReason` of the last interruption or the end: `Undefined = 0`, `User = 1`, `NodeOwner = 2`, `AccessRevoked = 3`, `NodeDeleted = 4`, `LeaseExpired = 5`, `Shutdown = 6`, `Sleep = 7`, `NodeExit = 8`, `Update = 9`, `CompletedElsewhere = 10`, `Timeout = 11`, `Crash = 12`, `PackageRejected = 13`, `LowMemory = 14` (the tray freed memory for the user's own work), `UserActive = 15` (a `gpu` job interrupted by `OnlyWhenIdle`, D46), `HandedBack = 16` (returned to the queue by a machine owner or at the machine, D54), `ApprovalDenied = 17`, `ApprovalExpired = 18`, `AiPaused = 19` (a model's request that never ran, D61) |
 | `progress_current`, `progress_total` | `bigint NULL` | |
 | `progress_message` | `text NULL` | ≤ 500 characters |
 | `progress_seq` | `int NOT NULL DEFAULT 0` | A late, older progress post is ignored |
@@ -186,6 +188,9 @@ The activity record of [17 §7.1](17%20-%20User%20Information%20and%20Notificati
 `user_id` PK (§1.1), `preferences jsonb` (per category and channel, [17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)), `updated_at`. No row
 = the defaults.
 
+### `node.ai_permission` and `node.ai_pause`
+The user's AI permissions, one row per subject, and the pause switch: [19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code).
+
 ### Workflow and artifact tables
 `node.artifact`, `node.artifact_ref`, `node.workflow`, `node.workflow_step`, and the workflow columns of `node.job` (`workflow_id`,
 `step_id`, `memo_key`, `input_artifacts`, `output_artifacts`): [18 §10](18%20-%20Workflows%20and%20Artifacts.md#10-database).
@@ -198,6 +203,9 @@ At most 2,000 lines per job: insert, then delete everything older than the last 
 ```mermaid
 stateDiagram-v2
     [*] --> Queued
+    [*] --> AwaitingApproval: a model's request the user must answer
+    AwaitingApproval --> Queued: approved
+    AwaitingApproval --> Canceled: denied, 24 h without an answer, or AI paused
     Queued --> Claimed: node claims (lease)
     Queued --> Canceled: user cancels
     Claimed --> Running: worker started
@@ -224,7 +232,7 @@ stateDiagram-v2
 ```
 
 `NodeJobStatus` values (stored as `smallint`, added and never renumbered once deployed): `Undefined = 0` (never
-stored), `Queued = 1`, `Claimed = 2`, `Running = 3`, `CancelRequested = 4`, `Interrupted = 5`, `Succeeded = 10`,
+stored), `Queued = 1`, `Claimed = 2`, `Running = 3`, `CancelRequested = 4`, `Interrupted = 5`, `AwaitingApproval = 6` (D61, never claimable), `Succeeded = 10`,
 `Failed = 11`, `Canceled = 12`, `Expired = 13`. `Undefined` comes first, as `Coding - General.md` §2 (Enums) requires;
 nothing is deployed yet, so the stage-0 numbering that started at `Queued = 0` is replaced, not migrated. Terminal
 states are ≥ 10, so "active" is the sargable `status < 10`. The rules for `Interrupted` are in
@@ -262,6 +270,7 @@ next AS (
            OR (j.target = 2 AND a.role = 1 AND @node_older_than_24h AND NOT @node_disputed)
            OR (j.target = 3 AND (a.role = 2 OR @node_older_than_24h) AND NOT @node_disputed))
       AND (a.role = 1 OR NOT EXISTS (SELECT 1 FROM owner_waiting))
+      AND (j.allowed_node_ids IS NULL OR @node_id = ANY (j.allowed_node_ids))  -- D61
       AND (j.preferred_node_id IS NULL OR j.preferred_node_id = @node_id OR j.preferred_until <= now())
       AND (j.handed_back_at IS NULL OR j.handed_back_node_id IS DISTINCT FROM @node_id
            OR j.handed_back_at < now() - (@hand_back_hold_seconds * interval '1 second'))
@@ -358,6 +367,13 @@ WHERE p.id = j.package_id
   AND j.interrupted_at < now() - (interval '1 second'
       * CASE WHEN p.idempotent AND j.attempts < p.max_attempts THEN @resume_window_seconds ELSE @resume_limit_seconds END)
 RETURNING j.id, j.email, j.claimed_node_id, j.status;
+
+-- 3. A model's request nobody answered within 24 hours (D61). Pause and a revoked token cancel theirs at once.
+UPDATE node.job
+SET status = 12, reason = 18, finished_at = now()
+WHERE status = 6
+  AND created_at < now() - interval '24 hours'
+RETURNING id, email;
 ```
 
 Each job that ends `Expired` is logged at **Error** with its id, node and attempts (queue guideline §4: a retired row is

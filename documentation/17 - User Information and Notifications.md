@@ -100,6 +100,8 @@ and cannot be muted.
 | Event | Who is told | Severity | Actions offered |
 |---|---|---|---|
 | A personal access token with a `node.*` scope was created | owner of the token | **Security** | Revoke |
+| An AI model **asks to run a job** (its name, the script, the machine; [19 §5](19%20-%20AI%20Permissions.md#5-asking)) | C | **Decision** | Run once · Always allow · Deny |
+| An AI model's permissions were **loosened**, or a rule "Always allow" was added | the account | **Security** | Open permissions · Pause all AI models |
 | A token was first used from a new country | owner of the token | **Security** | Revoke |
 | A token is about to expire (7 days) | owner of the token | Notice | Create a new one |
 | A job limit was reached (queued, per hour, members per node) | C / O | Warning | — |
