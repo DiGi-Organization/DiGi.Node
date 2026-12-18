@@ -36,6 +36,8 @@ code exists yet.
 | 22 | [Organizations and Permissions](22%20-%20Organizations%20and%20Permissions.md) | Out of scope now (D76): organizations with seats, Superuser and Org Admin, which functions an account may use, registration, the Settings pages |
 | 23 | [Own AI Models](23%20-%20Own%20AI%20Models.md) | The user connects their own cloud model (own key) or the model on their own computer to the assistants: settings, safe keys, the way to the computer, limits (D109–D114, D116, D117, D119, D120) |
 | 24 | [Settings](24%20-%20Settings.md) | Which agreed values can be changed without a release, by the Superuser, an Org Admin (later), the user or the person at the machine, with default and range (D121–D125) |
+| 25 | [Runs and Results](25%20-%20Runs%20and%20Results.md) | What a job records, estimate and trial run, only what changed, results on the map, saved setups, "Explain this failure", the design explorer (D126–D132) |
+| 26 | [Future Ideas](26%20-%20Future%20Ideas.md) | Ideas that are not designed or planned: schedules, comparing runs, Grasshopper and Revit, result passport, workflow builder, contribution page |
 
 ## The design in one page
 1. **One source of control:** every node, job, script and package is a row in PostgreSQL, owned by DiGi.Node.PostgreSQL.
@@ -79,6 +81,8 @@ code exists yet.
     be added later without changing the design ([20](20%20-%20Android%20App%20%28Future%29.md)).
 12. **Bring your own AI model.** The assistants can answer with the user's own cloud model (their key, stored encrypted) or with a model on their own
     computer, reached through DiGi Node. Tools and permission rules stay the same ([23](23%20-%20Own%20AI%20Models.md)).
+13. **Know before, understand after.** An estimate and a small trial before a large run, an update of only what changed, results on the map, saved setups, an
+    explanation when something fails, and a search for the best variant ([25](25%20-%20Runs%20and%20Results.md)).
 
 ## Research method
 - Source surveys of DiGi.Scripting, DiGi.UI.Windows, DiGi.GIS.PostgreSQL.UI (with the Solar task chain),

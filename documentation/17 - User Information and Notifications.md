@@ -95,6 +95,7 @@ Built later, together with sharing (D103, [12](12%20-%20Roadmap.md#later-shared-
 | A job **resumed** on the same machine, or **moved** to another machine from its checkpoint | C | Notice | Open job |
 | A job **finished**, with the summary from its result (for example "12,000 buildings, 3 failed") and what it wrote (§4.2) | C | Notice | Result · Log |
 | A job **failed**, with the reason in plain words and what to try | C | Warning | Log · Run again |
+| A job of a workflow **needed more memory** and is run again once with its upper limit ([25 §2](25%20-%20Runs%20and%20Results.md#2-run-again-with-more-memory-d126), D126) | C, in the workflow's details only | Info | — |
 | A job was **cancelled**: by you, by the machine's owner, at the machine, because access was revoked, because its machine was removed, because its script was withdrawn (`PackageDisabled`), or because the operator stopped it (`StoppedByOperator`, D93) | C | Notice; Warning if not by you | Run again |
 | A job was **handed back** to the queue by the machine's owner or at the machine (D54, [15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) | C | Notice | Open job · Cancel |
 | A job **expired** (its machine did not come back in time, came back without the running job, or no machine took it within 7 days, D95) | C | Warning | Run again (from its last checkpoint, if it has one) |
@@ -128,6 +129,8 @@ messages and none that says it is done.
 | A workflow **finished**, with the summary of its final step and the elements that failed within its limit ("48 of 50 variants, 2 failed"; D101) | C | Notice; Warning when elements failed | Result · Open workflow · Run the missing ones again |
 | A workflow **failed**, with the step, the reason in plain words, what to try, and the results kept as outputs when too many elements failed (D101) | C | Warning | Open workflow · Run again |
 | A workflow is **stuck**: for 10 minutes none of its jobs has been running and none could start (no machine that fits is available, or every one left waits for its machine). Once, until it moves again | C | Warning | Choose another machine · Cancel |
+| A **trial** finished, with the estimate for the whole run ([25 §3](25%20-%20Runs%20and%20Results.md#3-estimate-and-trial-run-d127), D127) | C | Notice; Warning when an element failed | Run everything · Open workflow |
+| An **exploration** finished, with the number of variants and the best one ([25 §8](25%20-%20Runs%20and%20Results.md#8-design-explorer-d132), D132) | C | Notice | Open the variants |
 | A workflow was **cancelled**, not by you | C | Notice | Run again |
 | A member's workflow first used your machine | O (tray at the machine; web feed) | Info | Open "Jobs on this machine" |
 
@@ -169,6 +172,8 @@ set at the moment; the numbers here are the defaults ([24 §2.3](24%20-%20Settin
 | Current processor use and free memory | The tray, [04 §3.5](04%20-%20Node%20Protocol.md#35-live-load-d108) | You, and the AI models you use | Only the last value |
 | Country of the machine's IP address (never the address itself) | The server | You only | While paired |
 | Job inputs, results and logs | Your jobs | You. On a shared machine its owner *could* read them at the machine ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) | 90 days |
+| What each job used: memory, processor time, running time, data sent and received ([25 §1](25%20-%20Runs%20and%20Results.md#1-what-every-job-records-d126)) | The tray | You; the operator only as a percentile per script, without names | With the job |
+| Your saved setups: name, script, parameters, machine ([25 §6](25%20-%20Runs%20and%20Results.md#6-saved-setups-d130)) | You | You, and the AI models you use | Until you delete them |
 | What each job read, produced and stored (§4.2) | The server; the tray's broker once it exists | You | With the job |
 | The activity feed | The server | You | 90 days |
 | Your own AI models: service, model name, the encrypted key and its last four characters, the time of adding, the last use and the last test (track M, [23 §10](23%20-%20Own%20AI%20Models.md#10-privacy)) | You | You, without the key | Until you remove the model or the account |

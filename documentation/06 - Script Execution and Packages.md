@@ -69,6 +69,8 @@ package.zip
   `Lpac`: the compile service sets it and the user cannot choose.
 - **Limits and resources:** `limits.memoryMiB` and `limits.wallClockMinutes` are required; a step also needs `limits.outputMiB`, the most its outputs may
   take together, compressed ([18 §3.2](18%20-%20Workflows%20and%20Artifacts.md#32-manifest-additions)). Missing `resources` mean one thread minimum, as many as are free, and one process.
+- **More memory (optional):** `limits.memoryMaxMiB` in a system package is how far one job may be raised above `memoryMiB` when it ran out. The tray checks it against the signed manifest; a user's package has no such value ([25 §2](25%20-%20Runs%20and%20Results.md#2-run-again-with-more-memory-d126), D126).
+- **Map (optional):** `map` names an output file with values per building and their label, unit and colour scale ([25 §5](25%20-%20Runs%20and%20Results.md#5-results-on-the-map-d129), D129).
 - **Requirements:** what the machine must have (`minimum`) and what makes the job run well (`recommended`), §2.1.
 - **Parameters:** a JSON Schema subset (types, ranges, enums, required). The web page renders the run form from it
   ([10](10%20-%20Web%20UI.md)). The server validates `inputJson` against it before queueing, and the package validates again.

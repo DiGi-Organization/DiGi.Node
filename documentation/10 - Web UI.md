@@ -206,6 +206,7 @@ id>')` stay as they are.
 - **Run** sends a client-generated `requestId` and stays disabled until the answer arrives, so a slow connection never
   creates the job twice ([16 §8.6](16%20-%20Interruptions%20and%20Slow%20Networks.md#86-the-web-page-on-a-slow-link)).
 - The section is hidden while the user has no machine, with a one-line pointer to Machines above.
+- **Later (phase 3):** the estimate and **Try 3 tiles first** above the Run button ([25 §3](25%20-%20Runs%20and%20Results.md#3-estimate-and-trial-run-d127)), "Up to date / Changed / Missing" with **Update** ([25 §4](25%20-%20Runs%20and%20Results.md#4-only-what-changed-d128)), and the list **Saved setups** above the form ([25 §6](25%20-%20Runs%20and%20Results.md#6-saved-setups-d130)).
 
 ### 2.3 Jobs
 - Polls `GET user/nodes/jobs` every **3 s while a job is starting, running or stopping** (`Claimed`, `Running`,
@@ -228,6 +229,7 @@ id>')` stay as they are.
   who started it and why this machine, where it ran (claim history), its capabilities in plain words, the artifacts it read and
   produced, and what the workflow's server steps stored with counts and refusals.
 - The list shows the newest 20 jobs, with "Show more" (`take`), because a jobs list inside Settings must stay short.
+- **Later (phase 3):** what the job used in its details ([25 §1](25%20-%20Runs%20and%20Results.md#1-what-every-job-records-d126)), **Run again with more memory** ([25 §2](25%20-%20Runs%20and%20Results.md#2-run-again-with-more-memory-d126)), **Show on map** ([25 §5](25%20-%20Runs%20and%20Results.md#5-results-on-the-map-d129)), **Save as setup**, and with the assistant **Explain** ([25 §7](25%20-%20Runs%20and%20Results.md#7-explain-this-failure-d131)).
 
 ### 2.4 Sharing a machine
 Owner side, the **Share…** dialog of an own machine ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)):
@@ -315,6 +317,8 @@ shared system prompt.
 | `get_node_job` | read | `jobId` | Status, progress, machine, its recent events, what it wrote, and a short summary of the result | 1 |
 | `list_node_events` | read | `since?`, `nodeId?`, `jobId?` | The user's recent events as short lines (who, what, where), at most 30. Event text includes names from machines and other users, so it is treated as possibly injected (T28) | 1 |
 | `create_node_script` | effect | source, header | Diagnostics or a package id. Only for an account with both switches, "Assistant may use machines" and "May write own scripts" (D106, D107, [19 §1.1](19%20-%20AI%20Permissions.md#11-who-may-let-the-assistant-use-machines-d107)), plus the user's switch in **Integrations** (§1.1) | 3 |
+| `get_node_failure` | read | `jobId` or `workflowId` | Why it failed: reason, message, last log lines, parameters, limits and what the job used. Treated as possibly injected (T40) ([25 §7](25%20-%20Runs%20and%20Results.md#7-explain-this-failure-d131)) | 3 |
+| `list_node_setups` | read | — | The user's saved setups: name, script, parameters, machine ([25 §6](25%20-%20Runs%20and%20Results.md#6-saved-setups-d130)) | 1 |
 
 The machine tools need only stage 1 (system packages), so they can ship before model-written scripts. They are offered only to an account with the switch "Assistant may use machines" (D107, [19 §1.1](19%20-%20AI%20Permissions.md#11-who-may-let-the-assistant-use-machines-d107)).
 
@@ -455,6 +459,9 @@ This is the defence of an existing transport, not a rule about nodes, so another
 | `GET user/nodes/settings`, `POST user/nodes/settings` `{ key, value }` | `GET node/user/settings`, `POST node/user/settings` |
 | `GET user/assistant/settings`, `POST user/assistant/settings` `{ key, value }` (track M) | `GET user/assistant/settings`, `POST user/assistant/settings` |
 | `GET user/nodes/packages/fit?packageId=` | `GET node/user/packages/{id}/fit` |
+| `POST user/nodes/estimates`, `GET user/nodes/results/overview?workflow=&countyId=&parameters=` (phase 3) | `POST node/user/estimates`, `GET node/user/results/overview` |
+| `GET user/nodes/setups`, `POST user/nodes/setups`, `POST user/nodes/setups/update` `{ id, … }`, `POST user/nodes/setups/remove` `{ id }` (phase 3) | `GET`/`POST node/user/setups`, `POST node/user/setups/{id}/update`, `DELETE node/user/setups?id=` |
+| `GET user/nodes/workflows/map?id=&value=&after=` (phase 3), `POST user/nodes/workflows/stop` `{ id }` (track X) | `GET node/user/workflows/{id}/map`, `POST node/user/workflows/{id}/stop` |
 | `GET user/nodes/workflows/definitions`, `GET user/nodes/workflows?state=&take=`, `GET user/nodes/workflows/item?id=` (phase 2) | `GET node/user/workflows/definitions`, `GET node/user/workflows`, `GET node/user/workflows/{id}` |
 | `POST user/nodes/workflows`, `POST user/nodes/workflows/cancel` `{ id }` (phase 2) | `POST node/user/workflows`, `POST node/user/workflows/{id}/cancel` |
 | `POST user/nodes/workflows/approve` `{ id, nodeId?, always }`, `POST user/nodes/workflows/deny` `{ id }` (phase 3) | `POST node/user/workflows/{id}/approve`, `POST node/user/workflows/{id}/deny` |

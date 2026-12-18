@@ -380,8 +380,8 @@ The machine list shows how busy each machine is right now, as a bar from 0 to 10
 | `POST node/jobs/claim` | Claim the next job for this node | Returns 204 when there is none or none fits the node's free budget. Several jobs per node, as the budget allows ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)); the tray claims again while it has room |
 | `POST node/jobs/{id}/start` | Worker started (after the package was verified) | `claimed → running` |
 | `POST node/jobs/{id}/progress` | `{ claimId, seq, current, total, message, logLines[], checkpointJson?, checkpointSeq?, cpuPercent?, availableMemoryMiB? }` | At most 1 per 2 s, and `logLines` ≤ 20 lines × 500 characters. **Response `{ cancel: bool, reason, leaseSeconds, jobToken? }`.** Renews the lease. The tray also sends one every 20 s with no new data, as the renewal. An older `seq` or `checkpointSeq` is ignored ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
-| `POST node/jobs/{id}/complete` | `{ claimId, resultJson, activity }` | ≤ 1 MiB (413 above). Larger outputs are artifacts (a step's declared outputs), uploaded before the `complete`. Accepted from **any** claim of the job while it is not terminal, and for 7 days after it `Expired` ("finished late"); a repeat answers 200 ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
-| `POST node/jobs/{id}/fail` | `{ claimId, errorType, message, details, activity }` | Message ≤ 4 KB. No stack traces from user packages, to avoid echoing secrets from a script |
+| `POST node/jobs/{id}/complete` | `{ claimId, resultJson, activity, measures }` | ≤ 1 MiB (413 above). Larger outputs are artifacts (a step's declared outputs), uploaded before the `complete`. Accepted from **any** claim of the job while it is not terminal, and for 7 days after it `Expired` ("finished late"); a repeat answers 200 ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
+| `POST node/jobs/{id}/fail` | `{ claimId, errorType, message, details, activity, measures }` | Message ≤ 4 KB. No stack traces from user packages, to avoid echoing secrets from a script |
 | `POST node/jobs/{id}/canceled` | `{ claimId, reason?, activity }`: acknowledge a cancellation, or report one made in the tray (`reason: AtMachine`). `activity` (also on `complete` and `fail`) is the broker's summary of what the job read and wrote, per route group, with counts, bytes and refusals ([17 §4.2](17%20-%20User%20Information%20and%20Notifications.md#42-what-this-job-did-job-details)) | `CancelRequested → Canceled`, or `→ Queued` when the reason is `HandedBack` (D54) |
 | `POST node/jobs/{id}/deliver` | `{ claimId }` | Only the node that made that claim, with its session token. Answers `{ deliveryToken, expiresIn: 900 }`, which uploads the declared outputs of a step that finished after its lease had ended (§4.2, [16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
 | `POST node/jobs/{id}/abandon` | `{ claimId, reason, workerAlive }` | The node hands the job back (shutdown, sleep, exit, update): `→ Interrupted` at once, so nobody waits for the lease ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)). With `workerAlive: false` a job that may not run again ends `Expired` at once ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)). With reason `HandedBack`: `→ Queued`, or 409 when the package is not idempotent ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) |
@@ -392,6 +392,8 @@ The machine list shows how busy each machine is right now, as a bar from 0 to 10
 | `PUT node/access/approved` | `{ consent, challenge, signature }`; `consent` is a JSON string `{ acceptSharedJobs, approved: [ { accessId, acceptedAt } ] }` with the whole local list | Signed with the node key (§2.6). Sent when the list, the setting or the grants change, and when a heartbeat answers `consentRequested`. An entry whose `acceptedAt` is not the grant's current one is ignored |
 | `GET node/packages/{sha256}` | Download a package ZIP | Only packages referenced by a job this node holds a lease on (404 otherwise). Immutable: `Cache-Control: immutable`, `ETag` = the hash, `Accept-Ranges: bytes`, so an interrupted download continues ([16 §8.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#84-packages-on-a-slow-link)) |
 | `GET node/packages/{sha256}/manifest` | Signed manifest | Verified before the ZIP is used ([06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package)) |
+
+`complete`, `fail`, `canceled` and `abandon` also carry `measures`: what the job really used ([25 §1](25%20-%20Runs%20and%20Results.md#1-what-every-job-records-d126), D126). A missing or unreadable value is stored as `NULL` and never refuses the call.
 
 ### 4.1 Claim response
 ```json
@@ -546,6 +548,7 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `GET node/user/ai/permissions`, `POST node/user/ai/permissions`, `POST node/user/ai/pause` | The user's AI permissions ([19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code)). Session only; loosening needs a fresh session |
 | `GET node/releases/current` | Anonymous: version, date, size and SHA-256 of the current `Setup.exe`, from the signed release index, for the download page ([10 §7](10%20-%20Web%20UI.md#7-download-page)) |
 | `node/user/workflows…`, `node/user/artifacts…` | Workflows and artifacts: [18 §5.6](18%20-%20Workflows%20and%20Artifacts.md#56-routes), with the routes a step's job token uses for its inputs and outputs. Which of them a token may call: §6.1 |
+| `node/user/estimates`, `node/user/results/overview`, `node/user/setups…`, `node/user/workflows/{id}/map`, `node/user/workflows/{id}/stop` (phase 3 and later, D127–D130, D132) | Estimate, overview of what is out of date, saved setups, map values, "Stop and keep the best": [25 §9.2](25%20-%20Runs%20and%20Results.md#92-routes) |
 | `POST node/user/scripts/validate` (stage 2) | Compiles and analyses C# source and answers with the diagnostics, with line and column. Stores and signs nothing |
 | `POST node/user/scripts` (stage 2) | Save C# source. The server compiles, analyses and signs it, and answers with diagnostics or a package id. Shares the limit of §8 with `validate` |
 
@@ -557,12 +560,15 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | **`node.read`** | `GET node/user/nodes`, `GET node/user/nodes/{id}/fit`, `GET node/user/packages`, `GET node/user/packages/{id}/fit`, `GET node/user/jobs`, `GET node/user/jobs/{id}`, `GET node/user/events` | Phase 1 (1.3, 1.4) |
 | **`node.read`** | `GET node/user/workflows/definitions`, `GET node/user/workflows`, `GET node/user/workflows/{id}` | With the workflow routes (1.14) |
 | **`node.run`** | Every `node.read` route, and `POST node/user/jobs`, `POST node/user/jobs/{id}/cancel`, `POST node/user/workflows`, `POST node/user/workflows/{id}/cancel` | Phase 3 (3.5, 3.6) |
+| **`node.read`** | `GET node/user/setups` (D130) | Phase 3 (3.10) |
+| **`node.run`** | `POST node/user/estimates` (D127), `POST node/user/workflows/{id}/stop` (D132), and the field `trial` of `POST node/user/workflows` | Phase 3 (3.8), track X |
 
 - **Every `node.run` write goes through the rules and limits of [19 §4](19%20-%20AI%20Permissions.md#4-rules),** a workflow like a job. A workflow is one request with one
   answer, and a subject has a limit of its own for running workflows (§8), because one `map` can become thousands of jobs (D115).
 - **A token never gets an event of severity `Security`** (D115): the feed, and the events inside a job or a workflow, leave them out. They tell about new countries, keys and
   tokens, which helps a thief and no calculation. They need the user's session.
 - **Artifacts stay session only,** their download included. A token sees a job's result JSON, not its files.
+- **Session only, too:** the map values, the overview of changed results, and every change of a setup (D128–D130). Changing a setup is also closed to the Assistant.
 
 Facts: one fact calls every `node/user/...` route with a token of each scope and compares the outcome with this table, so a new route cannot open unnoticed; a token's feed
 holds no Security event, and the same request with a session does.
@@ -604,6 +610,10 @@ Which ones stay fixed, and why, is in [24 §5](24%20-%20Settings.md#5-what-is-no
 | Queued + running jobs per user | 20; an unfinished workflow counts as one, its own jobs do not count (D87, [18 §5.3](18%20-%20Workflows%20and%20Artifacts.md#53-expansion-and-scheduling)) |
 | Jobs created per user per hour | 60; a workflow counts as one when it is submitted (D87) |
 | Workflows running per user | 5 |
+| Saved setups per user | 50 (D130) |
+| Estimates per user per hour | 60 (D127). One creates nothing, but counts elements in the database |
+| Corrected runs in a row without the user's click | 2 ([25 §7](25%20-%20Runs%20and%20Results.md#7-explain-this-failure-d131), D131) |
+| Variants of one exploration | 200 ([25 §8](25%20-%20Runs%20and%20Results.md#8-design-explorer-d132), D132) |
 | Artifacts of all accounts together; free space kept on that disk | 100 GB; 50 GB or 10 %, whichever is larger (D88, [18 §4.6](18%20-%20Workflows%20and%20Artifacts.md#46-limits-for-the-whole-server-d88)) |
 | Server steps running | 1 on the whole server, on at most 25 % of its processors (D88, [18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)) |
 | Jobs of one mapped workflow step | 2,000 (provisional, set again from the P0 figures; D87) |

@@ -4,6 +4,7 @@ Other documents fix many numbers: limits, periods, percentages. This one says **
 is always the default, so a new installation behaves exactly as the other documents describe (D121–D125).
 
 The **defaults** are the values agreed earlier. The owner accepted the **ranges** with D121–D125 (2026-12-18); those marked *agreed* come from earlier decisions.
+The four keys `trial.elements`, `setups.maxPerAccount`, `estimates.maxPerHour` and `explorer.maxVariants` belong to [25](25%20-%20Runs%20and%20Results.md) and were accepted with it (D127, D130, D132).
 
 ## 1. Three levels
 | Who | Changes | Where | Stored |
@@ -44,6 +45,10 @@ effective        = the stricter of allowed(account) and the user's own value, if
 | `workflows.maxJobsPerStep` | Jobs of one mapped step | 2,000 (until P0) | 10–10,000 | — | D87 |
 | `workflows.deadlineDays` | A workflow ends at the latest after | 7 days | 1–30 | — | [18 §5.5](18%20-%20Workflows%20and%20Artifacts.md#55-failure-cancellation-and-results) |
 | `packages.oldVersionDays` | An old version of a system package stays usable | 30 days | 0–180 | — | D102 |
+| `trial.elements` (phase 3) | Elements of a trial run | 3 | 1–10 | — | [25 §3](25%20-%20Runs%20and%20Results.md#3-estimate-and-trial-run-d127), D127 |
+| `setups.maxPerAccount` (phase 3) | Saved setups per account | 50 | 1–500 | A | [25 §6](25%20-%20Runs%20and%20Results.md#6-saved-setups-d130), D130 |
+| `estimates.maxPerHour` (phase 3) | Estimates per account and hour | 60 | 10–600 | — | [25 §3](25%20-%20Runs%20and%20Results.md#3-estimate-and-trial-run-d127), D127 |
+| `explorer.maxVariants` (track X) | Variants of one exploration | 200 | 10–2,000 | A | [25 §8](25%20-%20Runs%20and%20Results.md#8-design-explorer-d132), D132 |
 | `scripts.maxCompilesPerHour` (stage 2) | Validating and saving own scripts | 30 | 1–60 | A | 04 §8 |
 
 ### 2.2 Storage and server load
@@ -137,6 +142,7 @@ The complete list is [08 §5](08%20-%20Tray%20Application.md#5-local-settings). 
 | Capabilities, sandbox mode, what a model may never do, actions that can never be "Allow" | Rules, not numbers |
 | Package size, wall clock, memory and attempts of a user's script; signatures per hour and day | The **signer** checks them by itself, because it must not trust the API or its database ([07 §5](07%20-%20Security.md#5-signing-and-key-management)). A system package carries its limits in its signed manifest |
 | `maxFailedPercent`, `batchSize` and parameters of a script | They belong to the signed workflow or to the form of each run |
+| The 2 corrected runs in a row before a model must ask (D131) | A guard against a loop nobody watches |
 | Request and part sizes, checkpoint and JSON sizes, tool calls per step, size of an answer | Bound to Cloudflare, nginx and memory. Another value needs a test, so it comes with a release |
 | Lease 120 s, renewal 20 s, start grace 180 s, the 5 s rhythm of a full machine, backoff, request timeouts | They depend on each other ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)). A wrong combination would interrupt healthy jobs |
 | Tolerances of the solar results (D100) | Approved per solver version from a measurement |

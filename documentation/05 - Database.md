@@ -158,6 +158,7 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 | `min_logical_processors`, `min_memory_mib`, `min_free_disk_gib`, `min_gpu_memory_mib`, `min_benchmark_multi_thread` | `int NULL` | `requirements.minimum` from the manifest; `NULL` = no minimum ([06 §2.1](06%20-%20Script%20Execution%20and%20Packages.md#21-requirements)) |
 | `min_threads`, `preferred_threads`, `processes` | `int NOT NULL` | `resources` from the manifest, the defaults applied: `1`, `0` (as many as are free) and `1` ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)) |
 | `memory_limit_mib` | `int NOT NULL` | `limits.memoryMiB`, required in the manifest. It is the job's memory reservation and its hard limit |
+| `memory_max_mib` | `int NULL` | `limits.memoryMaxMiB` from the manifest: how far one job may be raised. `NULL` = not at all ([25 §2](25%20-%20Runs%20and%20Results.md#2-run-again-with-more-memory-d126), D126) |
 | `requires_gpu`, `allow_on_battery` | `boolean NOT NULL` | Defaults `false` and `true` |
 | `idempotent`, `max_attempts` | `boolean NOT NULL`, `int NOT NULL` | From `execution`, after the server's ceilings ([16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again)) |
 | `signature` | `bytea NOT NULL` | ECDSA P-256 + SHA-256 over the canonical manifest bytes, IEEE P1363 encoding (64 bytes) ([06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package), D43) |
@@ -188,7 +189,9 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 | `claim_id` | `uuid NULL` | The current claim. Every node transition is checked against it ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)) |
 | `input` | `jsonb NOT NULL` | ≤ 256 KiB |
 | `status` | `smallint NOT NULL` | §3 |
-| `reason` | `smallint NOT NULL DEFAULT 0` | `NodeJobReason` of the last interruption or the end: `Undefined = 0`, `User = 1`, `NodeOwner = 2`, `AccessRevoked = 3`, `NodeDeleted = 4`, `LeaseExpired = 5`, `Shutdown = 6`, `Sleep = 7`, `NodeExit = 8`, `Update = 9`, `CompletedElsewhere = 10`, `Timeout = 11`, `Crash = 12`, `PackageRejected = 13`, `LowMemory = 14` (the tray freed memory for the user's own work), `UserActive = 15` (a `gpu` job interrupted by `OnlyWhenIdle`, D46), `HandedBack = 16` (returned to the queue by a machine owner or at the machine, D54), `ApprovalDenied = 17`, `ApprovalExpired = 18`, `AiPaused = 19` (a model's request that never ran, D61), `AccountDeleted = 20` (§1.2), `PackageDisabled = 21` (queued when its package was disabled), `AtMachine = 22` (cancelled in the tray by the person at the machine), `GpuUnavailable = 23` (D32), `OutputMismatch = 24`, `OutputLimitExceeded = 25` ([18 §3.2](18%20-%20Workflows%20and%20Artifacts.md#32-manifest-additions)), `QuotaExceeded = 26` (the account's artifact quota, [18 §4.3](18%20-%20Workflows%20and%20Artifacts.md#43-ownership-access-and-retention)), `StoppedByOperator = 27` ([04 §5.1](04%20-%20Node%20Protocol.md#51-stop-now-d93)), `OnBattery = 28` (D94), `NeverStarted = 29` (waited 7 days for a machine, D95) |
+| `reason` | `smallint NOT NULL DEFAULT 0` | `NodeJobReason` of the last interruption or the end: `Undefined = 0`, `User = 1`, `NodeOwner = 2`, `AccessRevoked = 3`, `NodeDeleted = 4`, `LeaseExpired = 5`, `Shutdown = 6`, `Sleep = 7`, `NodeExit = 8`, `Update = 9`, `CompletedElsewhere = 10`, `Timeout = 11`, `Crash = 12`, `PackageRejected = 13`, `LowMemory = 14` (the tray freed memory for the user's own work), `UserActive = 15` (a `gpu` job interrupted by `OnlyWhenIdle`, D46), `HandedBack = 16` (returned to the queue by a machine owner or at the machine, D54), `ApprovalDenied = 17`, `ApprovalExpired = 18`, `AiPaused = 19` (a model's request that never ran, D61), `AccountDeleted = 20` (§1.2), `PackageDisabled = 21` (queued when its package was disabled), `AtMachine = 22` (cancelled in the tray by the person at the machine), `GpuUnavailable = 23` (D32), `OutputMismatch = 24`, `OutputLimitExceeded = 25` ([18 §3.2](18%20-%20Workflows%20and%20Artifacts.md#32-manifest-additions)), `QuotaExceeded = 26` (the account's artifact quota, [18 §4.3](18%20-%20Workflows%20and%20Artifacts.md#43-ownership-access-and-retention)), `StoppedByOperator = 27` ([04 §5.1](04%20-%20Node%20Protocol.md#51-stop-now-d93)), `OnBattery = 28` (D94), `NeverStarted = 29` (waited 7 days for a machine, D95), `MemoryLimit = 30` (needed more than its own memory limit, [25 §2](25%20-%20Runs%20and%20Results.md#2-run-again-with-more-memory-d126), D126) |
+| `memory_limit_mib` | `int NULL` | A raised limit for this job, at most the package's `memory_max_mib`; `NULL` = the package's limit. The fit and the reservation use `COALESCE(job, package)` ([25 §2](25%20-%20Runs%20and%20Results.md#2-run-again-with-more-memory-d126), D126) |
+| `estimate`, `corrected_from_job_id` | `jsonb NULL`, `uuid NULL` | What was estimated before the start (D127), and the job this one corrects (D131) |
 | `progress_current`, `progress_total` | `bigint NULL` | |
 | `progress_message` | `text NULL` | ≤ 500 characters |
 | `progress_seq` | `int NOT NULL DEFAULT 0` | A late, older progress post is ignored |
@@ -227,6 +230,7 @@ One row per claim or restart-resume: `id uuid` PK (the `claimId`), `job_id` FK c
 `ended_at`, `end_status smallint`, `reason smallint`, `resumed_from_claim_id uuid NULL` (a restart-resume: the claim before it). It answers "which machine went offline, and when" on the job's
 details, and lets a late `complete` from an earlier claim of the same job be recognised
 ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)). Indexes: `(job_id, claimed_at)`, also for the cascade, and `(node_id, claimed_at DESC)`.
+It also holds what the claim really used, all `NULL` when unknown: `peak_memory_mib`, `cpu_seconds`, `run_seconds`, `input_bytes`, `output_bytes`, `granted_threads`, `speed_single`, `units` ([25 §1](25%20-%20Runs%20and%20Results.md#1-what-every-job-records-d126), D126).
 
 ### `node.event`
 The activity record of [17 §7.1](17%20-%20User%20Information%20and%20Notifications.md#71-the-event-record): `id uuid` PK, `recipient_user_id` and its
@@ -243,6 +247,9 @@ mail queue" ([21 §4.1](21%20-%20E-mail%20System.md#41-queue)) or "no mail wante
 
 ### `node.setting`
 Changed values for everybody, for one account and by the user: [24 §6](24%20-%20Settings.md#6-storage-and-code). No row = the default.
+
+### `node.run_setup`
+Saved setups: [25 §9.1](25%20-%20Runs%20and%20Results.md#91-tables) (D130). Removed with the account by the reconciliation sweep; a setup of a deleted script goes with the script.
 
 ### `node.ai_permission` and `node.ai_pause`
 The user's AI permissions, one row per subject, and the pause switch: [19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code).
@@ -584,6 +591,7 @@ read deletes nothing ([24 §7](24%20-%20Settings.md#7-rules-for-a-change)).
 | Pairings | Deleted at the node's first session, 2 minutes after the token was issued, or on expiry |
 | Access grants | Revoked and expired ones: 30 days, then deleted. Active ones: while the node exists |
 | Claim history (`node.job_claim`) | With its job |
+| Saved setups (`node.run_setup`) | Until the user deletes them, or with the account (D130) |
 | Audit record of own scripts (`node.script_record`, stage 2) | 1 year, or until the account is deleted or a fresh start (§5.1) (D106, [06 §4.3](06%20-%20Script%20Execution%20and%20Packages.md#43-who-may-write-scripts-and-the-record-d106)) |
 
 **Deleting sooner (phase 3, D95).** A user may delete a finished job or workflow of their own: the record, the log, the result and the output references go at
@@ -596,8 +604,8 @@ owner asks for it**. No page, route or scheduled task can start it.
 | Cleared | Kept |
 |---|---|
 | Jobs, workflows, logs, checkpoints, claim history | Accounts, their switches and all settings |
-| Artifacts of every kind with their files, pinned ones too | Paired machines, access rows and preferences |
-| Users' own scripts, with source and all versions | Signed system, library and tool packages |
+| Artifacts of every kind with their files, pinned ones too | Paired machines, access rows, preferences, and saved setups of system scripts |
+| Users' own scripts, with source and all versions, and the setups that use them | Signed system, library and tool packages |
 | Events and the audit record of §5 | Releases of the tray, the configuration, the server log files |
 
 - **Not touched: the shared tables** such as the stored solar results. They are in the GIS database, and clearing them is a separate decision.

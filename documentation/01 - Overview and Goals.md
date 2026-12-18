@@ -40,6 +40,7 @@ them, controlled from one place: the account's web pages. The same work is visib
 | F16 | The machine list shows each machine's **specification** (processor, cores, memory, graphics, free disk, a measured speed) and, per machine, which scripts it can run; the run form shows which machines fit the chosen script ([10 §2.1](10%20-%20Web%20UI.md#21-machines-brief-f2)). The same specifications and fit are available to **AI models** (the AI Assistant's tools, and external models through a `node.read` token), so a model can assign a script to a suitable machine, with the user confirming ([10 §4](10%20-%20Web%20UI.md#4-ai-models-choosing-and-using-machines)) | owner request (2026-12-17) |
 | F17 | **Own AI models:** a user connects their own model in Settings, a cloud model with their own key or a model on their own computer, and uses the assistants with it, scripts included ([23](23%20-%20Own%20AI%20Models.md)) | owner request (2026-12-18) |
 | F18 | **Adjustable values:** the Superuser, later an Org Admin, and the user can change agreed limits and periods within a range, without a release. The agreed values are the defaults ([24](24%20-%20Settings.md)) | owner request (2026-12-18) |
+| F19 | **Runs and results:** an estimate and a trial run, an update of only what changed, results on the map, saved setups, an explanation of a failure, and a search for the best design variant ([25](25%20-%20Runs%20and%20Results.md)) | owner request (2026-12-18) |
 
 ### Non-functional
 | Id | Requirement |
@@ -99,6 +100,9 @@ Python follows C# in stage 2 at the earliest ([06 §8](06%20-%20Script%20Executi
 | **Step** | A package entry point that is a pure function: typed input artifacts in, typed output artifacts out, no network (`INodeStep`, [18 §3](18%20-%20Workflows%20and%20Artifacts.md)) |
 | **Server step** | A step built into `DiGi.Node.WebAPI`. A **source** reads DiGi data into artifacts; a **sink** checks results and stores them. Only server steps touch DiGi data (D30) |
 | **Workflow** | A graph of steps that the server runs: it creates the jobs, passes artifacts between them, fans out with `map` and collects with a reduce step ([18 §5](18%20-%20Workflows%20and%20Artifacts.md)) |
+| **Trial** | A run of a workflow with a few elements only, to see whether it works and how long everything would take ([25 §3](25%20-%20Runs%20and%20Results.md#3-estimate-and-trial-run-d127)) |
+| **Setup** | A script with its parameters and machine choice, saved under a name ([25 §6](25%20-%20Runs%20and%20Results.md#6-saved-setups-d130)) |
+| **Input hash** | One SHA-256 over everything a stored result was calculated from. It shows later whether the result is out of date ([25 §4](25%20-%20Runs%20and%20Results.md#4-only-what-changed-d128)) |
 | **Artifact** | An immutable piece of data between steps: DiGi objects as JSON, or a file. Named by the SHA-256 of its kind and content, stored on the server, cached on nodes ([18 §4](18%20-%20Workflows%20and%20Artifacts.md)) |
 | **Package** | An immutable, content-addressed (SHA-256), signed ZIP: assemblies, a manifest and an entry point |
 | **System package** | A package built and signed by the DiGi release pipeline with the offline release key. Stage-1 "predefined scripts" are these |

@@ -61,6 +61,7 @@ list tell the user where a large one belongs. P0 replaces these figures with mea
 LPAC. **Capabilities:** none on the node. The server source reads the tiles, and the server sink spot-checks 2 % of each batch and
 writes the results only for an account that may write shared data (D38, D99, [07 §6.1](07%20-%20Security.md#61-who-may-write-shared-data-d99)); other accounts get them as a private output ([18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)).
 `skipExisting` is applied by the source, which leaves solved buildings out of the tiles.
+It asks only whether a result exists, not whether the building or its neighbours changed since. Finding that needs an input hash stored with each result from the first pilot result on ([25 §4](25%20-%20Runs%20and%20Results.md#4-only-what-changed-d128), D128, issue 2.10).
 
 **Progress:** the engine reports a running building count (`ProcessedBuildingCount`). The total is the number of
 references to solve, known after the references read. The message is `Tile t/T, batch b/B`.

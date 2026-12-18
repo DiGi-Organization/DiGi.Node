@@ -145,6 +145,8 @@ own; each counts toward the subject's and the account's hourly limit when it is 
   card; the model cannot change anything afterwards.
 - Every value in the card comes from the server's data. The model's `reason` is shown as quoted text, marked as the
   model's own words, rendered with `textContent` and cut at 300 characters.
+- **The card carries the estimate** when there is one ([25 §3](25%20-%20Runs%20and%20Results.md#3-estimate-and-trial-run-d127), D127). A trial is a run like any other, and an answer for it is no answer for the full run.
+- **A corrected run** after a failure shows only what differs, computed by the server. After 2 in a row without the user's click the next one always asks, whatever the rules and the mode say ([25 §7](25%20-%20Runs%20and%20Results.md#7-explain-this-failure-d131), D131).
 - **"Always allow"** creates the narrowest rule: this script on this machine (with the target "any of my machines": this
   script on own machines). It is not offered for an action that cannot be allowed (§2), and the
   server refuses such a rule with 400.

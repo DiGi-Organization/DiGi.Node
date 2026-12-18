@@ -235,6 +235,7 @@ the Nodes tab; users choose one and fill in its parameters. User-composed workfl
   state. Its context carries `ExpectedCount` and `ActualCount`, and the results page shows both, so a reduce over fewer
   elements is never silent.
 - **Stage 1 has no loops and no conditions.** The graph is static and acyclic, checked at submission (§9).
+- **Later (D132):** `repeat`, a block that the server unrolls at most a fixed number of times, for a search in rounds ([25 §8](25%20-%20Runs%20and%20Results.md#8-design-explorer-d132)). The graph stays without circles.
 
 ### 5.3 Expansion and scheduling
 - The server stores the workflow in `node.workflow` and one row per step in `node.workflow_step`. A step becomes ready
@@ -266,7 +267,7 @@ separate library or serializer version: the package hash covers the step's closu
 
 ### 5.5 Failure, cancellation and results
 - **Failure policy** per mapped step: `maxFailed`, a whole number of elements (default 0), or `maxFailedPercent` (D101), a share of them, rounded down but
-  at least one; a step sets one of the two. A failed job is retried by the normal `maxAttempts` rule first.
+  at least one; a step sets one of the two. A failed job is retried by the normal `maxAttempts` rule first, except one that hit its own memory limit: that one runs once more with the signed upper limit, if there is one ([25 §2](25%20-%20Runs%20and%20Results.md#2-run-again-with-more-memory-d126), D126).
   - **Within the limit** the next step gets the good elements, and the workflow ends as finished with a warning that counts the failed ones.
   - **Beyond it** the cause is probably general, so the workflow fails at once, its waiting jobs are cancelled and no sink runs. The results that are
     already there become final outputs of the workflow (90 days), so finished work is not lost.
@@ -421,7 +422,7 @@ A reference's `expires_at` is set when its workflow reaches a terminal state; th
 6. **Purity is declared, not enforced.** Memoisation trusts `deterministic: true`; a wrong declaration reuses a stale
    result for the same account only.
 7. **Static graphs only.** An iterative search (an optimiser, a convergence loop) needs a dynamic map (a step's output
-   list drives the next map) or a controller server step: stage 2 at the earliest.
+   list drives the next map) or a controller server step: stage 2 at the earliest. A search with a fixed maximum of rounds is designed as `repeat` ([25 §8](25%20-%20Runs%20and%20Results.md#8-design-explorer-d132), D132).
 8. **Per-job overhead** (claim, downloads, worker start, upload) is seconds. Map items must be batched for short work.
 9. **New data sources need a server release** (server steps are not packages).
 10. **Concurrent jobs share what the budget does not cap:** memory bandwidth, caches, disk I/O and the network
