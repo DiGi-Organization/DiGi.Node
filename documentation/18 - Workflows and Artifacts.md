@@ -503,7 +503,7 @@ CPU work. Office documents are data a step reads and writes (with a library pack
 production); the Office application itself cannot be driven from the sandbox, and should not be ([07 §4.4](07%20-%20Security.md#44-outside-the-sandbox-a-recorded-future-option-not-implemented)).
 
 ### 12.1 Sandbox spike (2026-12-18, D86)
-**Outcome: every check passes under LPAC**, except that following an existing symlink could not be tested. Phase 1 goes on as designed ([12](12%20-%20Roadmap.md#start-order-and-stop-limits-d86)).
+**Outcome: every check passes under LPAC.** Phase 1 goes on as designed ([12](12%20-%20Roadmap.md#start-order-and-stop-limits-d86)).
 The outcome holds only with the job's UI limits and process limit in place: the container alone does not protect the clipboard.
 
 One machine: Windows 11 Pro build 26300, Ryzen 9 9950X (32 threads), 64 GB, no administrator rights. The harness was again
@@ -548,6 +548,8 @@ budget job and then to its own (4 GB, kill-on-close, UI limits, process limit 1 
 | Create a junction to the job's own folder / a hard link to its own file | allowed | allowed | denied, 5 / allowed |
 | Read and write through a junction the tray prepared | allowed | **denied**, 5 | **denied**, 5 |
 | Create a symlink | denied, 1314 | denied, 1314 | denied, 5 |
+| Read and write through a symlink an administrator prepared | allowed | **denied**, 5 | **denied**, 5 |
+| The same link, read, once its target is granted to the container (control) | — | allowed | allowed |
 | Event, mutex, section (`Local\`) and mutex (`Global\`), by name and by full object path | allowed | **denied**, 5 / `0xC0000022` | **denied**, 5 / `0xC0000022` |
 | Read what the previous job left in its job folder and its profile, before cleanup | allowed | **denied**, 5 | **denied**, 5 |
 | The same after cleanup | gone | gone | gone |
@@ -596,10 +598,10 @@ is only a backstop, and core affinity is what confines a job. `DOTNET_PROCESSOR_
    `Directory.Delete(path, true)` fails with error 5 without administrator rights, so the folder stays (T26). Remove links as
    links first, without following them; done that way, the folder went and the junction's target survived.
 
-**Not measured:** following a symlink that already exists, the one open probe of 07 §4.3. Creating a symlink needs a privilege
-the test account lacks, so its denial in the plain AppContainer says nothing about the sandbox; the same access through a
-prepared junction is denied. Also not measured: other Windows 11 builds, and the items listed as
-not measured above.
+Creating a symlink needs a privilege the test account lacks, so that denial in the plain AppContainer says nothing about the
+sandbox; the denied access through the prepared link does.
+
+**Not measured:** other Windows 11 builds, and the items listed as not measured above.
 
 ## 13. Phasing
 | Phase | Scope |

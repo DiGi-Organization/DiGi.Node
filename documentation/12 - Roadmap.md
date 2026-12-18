@@ -42,7 +42,7 @@ Issues that do not depend on nodes may start in the meantime: 1.6, 1.13, 1.16, 1
 
 | Result of the spike | What follows |
 |---|---|
-| **Every check passes under LPAC** — the result of 2026-12-18, one symlink probe still open ([18 §12.1](18%20-%20Workflows%20and%20Artifacts.md#121-sandbox-spike-2026-12-18-d86)) | Go on as designed |
+| **Every check passes under LPAC** — the result of 2026-12-18 ([18 §12.1](18%20-%20Workflows%20and%20Artifacts.md#121-sandbox-spike-2026-12-18-d86)) | Go on as designed |
 | The checks pass only in a plain AppContainer | Stage 1 goes on. Stage 2, whose user packages are always `Lpac` (D42), is asked again |
 | A leak that cannot be closed | Only system packages, on the owner's own machines. Sharing (D52, D103) is asked again |
 
