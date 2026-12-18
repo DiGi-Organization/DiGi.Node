@@ -176,10 +176,16 @@ On every start, before the first claim and after the canary:
    `DiGi.Node.Worker.*` AppContainer profiles ([15 §6](15%20-%20Shared%20Nodes.md#6-isolation-between-users-on-one-machine)).
 
 **Limit (unattended machines):** the tray starts at Windows sign-in (`HKCU\...\Run`). After a power cut, a machine that
-nobody signs in to does not come back. Its job is resumed elsewhere if it is re-runnable, or ends `Expired`. A task
+nobody signs in to does not come back (D56). After the resume window a re-runnable job returns to `Queued`: another
+machine takes it, or, if it targets this machine only, it waits and its creator is told that it cannot start
+([17 §3.3](17%20-%20User%20Information%20and%20Notifications.md#33-jobs)). A job that is not re-runnable ends `Expired`. A task
 that starts without sign-in needs the user's password or an S4U logon. A software node key is protected by the user's
 DPAPI keys, which S4U cannot open; whether a TPM key opens under S4U is untested. So this is not offered (Q30).
-Users who want unattended recovery turn on Windows automatic sign-in themselves.
+- **Planned restarts** (Windows Update): Windows can sign the user back in and lock the screen by itself, where the
+  user's sign-in options allow it ("Use my sign-in info to automatically finish setting up after an update"). The tray
+  should then start as usual. Untested: gate check 6 (§10). It does not help after a power cut.
+- **Windows automatic sign-in** is the user's own choice for unattended recovery, and DiGi Node never turns it on.
+  **Risk:** anyone who can reach the PC gets into that Windows account, so it suits only a machine in a locked room.
 
 ### 6.3 Shutdown, sleep and exit (E2, E3, E5)
 | Event | Tray |
@@ -343,6 +349,8 @@ Gate checks before stage 1 ends, recorded in the P3 acceptance ([11 §6](11%20-%
 4. A slow link, 1 Mbit/s with 500 ms round trip and 5 % loss, from a network emulator in front of the VM: the job
    completes, and no lease is lost while renewals are delayed.
 5. The API service is restarted during a job: every node continues without losing a job.
+6. A Windows Update restart with nobody at the PC: whether Windows signs the user back in, the tray starts behind the
+   lock screen, and the job resumes. The result is recorded either way (D56).
 
 ## Sources
 - Microsoft Learn: *SetThreadExecutionState*, *ShutdownBlockReasonCreate*, *WM_QUERYENDSESSION*,
