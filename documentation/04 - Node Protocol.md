@@ -101,12 +101,10 @@ Jobs with a wider target (`OwnNodes`, `AnyAccessibleNode`) stay queued for other
 The node's next request gets 401, and so does its next session request. The tray then stops its worker, deletes the
 node key and shows "This machine was removed from your account".
 
-### 2.4 Fallback: a personal access token
-For headless or scripted installs (CI, a machine nobody signs in to interactively), the tray also accepts a PAT with a new scope
-`AccessTokenScope.NodeRegister = "node.register"`. It is used **once**, to call
-`POST node/nodes/register {publicKey, keyKind, …}`, which registers the node key exactly as pairing does and returns
-the `nodeId`. The PAT is never stored by the tray. This keeps the rule that a PAT opens only routes that opt in for its
-scope (`Coding - WebAPI Access Tokens.md` §3) and keeps day-to-day node traffic on per-node keys and session tokens.
+### 2.4 Pairing is the only way to connect a machine
+There is no registration with a personal access token (D2, 2026-12-18). An earlier draft had one, with a scope of its
+own, for machines nobody signs in to. DiGi Node runs only after a Windows sign-in (D56), so someone is always there to
+open the pairing page, and one scope and one route fewer need protecting.
 
 ### 2.5 Session tokens (proof of possession)
 The node key never leaves the machine; what travels is a short-lived bearer token obtained by signing a challenge.

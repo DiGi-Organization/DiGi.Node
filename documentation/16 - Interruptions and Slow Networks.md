@@ -279,9 +279,9 @@ lose the lease of a perfectly healthy job.
 - Requests are held, not failed, while the control channel reports the server unreachable, for as long as the worker
   is kept alive (§7). The package's `HttpClient` timeout does not apply on the tray side; the package sees a slow
   response.
-- `Accept-Encoding: br, gzip` on every request, and decompression in the tray. Compression on `api.digiproject.uk` is a
-  pilot prerequisite ([06 §6.2](06%20-%20Script%20Execution%20and%20Packages.md#62-payload-data-real-fixtures-from-digitestfiles), Q8): it
-  divides the pilot's data volume by about 10.
+- `Accept-Encoding: br, gzip` on every request, and decompression in the tray. Cloudflare already
+  compresses JSON for clients, about 10 times (Q8, §8.7), so compression at the origin is an improvement for the
+  server's uplink and not a pilot prerequisite.
 - The tray measures throughput and round-trip time per job and reports `downKbps` and `rttMs` in the heartbeat. The
   machine row shows them. A package that moves much data states a recommended `downKbps`; a machine measured below it
   ranks lower, for the user's choice and for the head start of "any machine" jobs (D57).

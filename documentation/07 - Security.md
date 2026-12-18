@@ -169,7 +169,7 @@ Nothing in the current design depends on this option: no tray setting, route or 
 ## 5. Signing and key management
 | Key | Algorithm | Where | Used for | Rotation |
 |---|---|---|---|---|
-| Release key | ECDSA P-256 | Offline: a hardware key or an encrypted file on the build machine, never on the API server | System and library packages; the update index | Two public keys compiled into the tray (current + next). A rotation ships in a release before it is used |
+| Release key | ECDSA P-256 | Offline: a hardware key, or an encrypted USB drive connected only to sign. Never a file on the build machine or the API server. The next key is kept in a different place | System and library packages; the update index | Two public keys compiled into the tray (current + next). A rotation ships in a release before it is used |
 | Server key | ECDSA P-256 | A **separate signer process** on the API server, running under its own Windows identity. The key is a DPAPI-protected (machine scope + ACL) file in that identity's `user files/`, and the Web API worker identity cannot read it. The API sends the signer a manifest and gets back a signature for `trust 2` only | User packages | Yearly, or at once after an incident (below) |
 | Node key | ECDSA P-256, export disabled | On each node: the TPM (`Microsoft Platform Crypto Provider`) where present, else the software key storage, under the Windows user that runs the tray. The server keeps only the public key | Signing one server challenge per 15-minute session, the pairing token call and key rotation ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)) | Every 30 days, two-phase, enforced by the server |
 | Authenticode | — (out of scope for now, Q18; Azure Artifact Signing if it returns, [09 §3](09%20-%20Installer%20and%20Updates.md#3-code-signing)) | — | Nothing signed: first install shows SmartScreen | — |
@@ -183,12 +183,20 @@ can be added later as a new id.
 The release key is the crown jewel. With it, the T1 mitigation is gone. It is never put in `user files/` on a server,
 never in CI secrets of a public repository, and never pasted into chat.
 
+**Custody (D7, 2026-12-18).** Two key pairs exist from the first release: the current one and the next one, whose
+public halves are both compiled into the tray. Each private key lives on its own hardware key or encrypted USB drive, and the two are
+stored in **different places**, so a lost, broken or stolen medium does not stop updates: the next release is signed
+with the next key, drops the old public key and adds a new next one. If both are lost, no installed tray accepts an
+update any more, and every user has to install DiGi Node again.
+
 **Revoking the server key without a tray release.** The trusted server keys come from a **key list** signed by the
 release key: `{ serial, issuedAt, validUntil, serverKeys[] }`. The tray fetches it at start and whenever the heartbeat
 reports a higher `keyListSerial`. It keeps the highest serial it has seen (no rollback to a lower serial) and stops
-claiming user packages once `validUntil` passes (TTL 30 days, re-issued monthly). To revoke, sign a new list without
+claiming user packages once `validUntil` passes (90 days after issue, re-issued monthly, so two missed renewals do no harm). To revoke, sign a new list without
 the compromised key: every online node drops it within one heartbeat. A node that cannot fetch a valid list stops
-running **user** packages within the TTL. System packages are unaffected.
+running **user** packages when its list expires, at most 90 days later. That is the cost of the longer validity (30 days
+before the review of 2026-12-18): a node kept from fetching the new list could trust a stolen server key for that long,
+though only for sandboxed user packages. System packages are unaffected.
 
 ## 6. Result integrity
 A node runs code on hardware that the server does not control, so **a node's output is a claim, not a fact**. For the

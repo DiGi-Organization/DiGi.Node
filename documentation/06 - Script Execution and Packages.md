@@ -47,9 +47,9 @@ package.zip
   `DSASignatureFormat.IeeeP1363FixedFieldConcatenation`). An unknown or `Undefined` id, or a signature that is not
   64 bytes (DER included), fails as `PackageRejected`. A later algorithm (ML-DSA) is a new id, not a format change.
 - **Two keys, two trust levels:**
-  - **Release key** (offline, kept outside the server): signs system packages. Its public half is compiled into
-    DiGi.Node.UI.
-  - **Server key** (online, in `user files/` on the API server): signs user packages, and only with `trust = 2`.
+  - **Release key** (offline, on a hardware key or an encrypted USB drive, [07 §5](07%20-%20Security.md#5-signing-and-key-management)): signs system packages.
+    Its public half is compiled into DiGi.Node.UI.
+  - **Server key** (online, held by a separate signer process on the API server): signs user packages, and only with `trust = 2`.
   - The node checks: signature valid for the stated trust level → file hashes match → `runtimeApi` supported →
     capabilities allowed for that trust level ([07 §3](07%20-%20Security.md#3-trust-levels-and-capabilities)).
     Any failure means the job fails as `PackageRejected` and nothing is loaded.
@@ -325,7 +325,7 @@ DiGi projects reference each other through `HintPath`, which **drops transitive 
    (§5) are made from a library's own build without a project.
 2. A publish-time check loads the closure in a fresh `AssemblyLoadContext`, resolves every reference of every assembly,
    and fails on anything unresolved or on a forbidden framework (§5.5).
-3. The pipeline hashes the files, writes `manifest.json`, signs it with the release key on the signing machine, and
+3. The pipeline hashes the files, writes `manifest.json`, signs it with the release key (connected only for the signing), and
    uploads with `POST node/admin/packages` (`key` header, `Coding - WebAPI Simple Authorization.md`).
 
 > [!NOTE]
