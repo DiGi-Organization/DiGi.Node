@@ -45,7 +45,7 @@
 │ Recent jobs                                                        │
 │   ✓ Solar radiation   12,000   2 h 03 m   today 09:14              │
 │   ✗ Verification      failed   0 m 12 s   yesterday  [Details]     │
-│ Shared with: a…@…pl, m…@…com          [x] Allow shared jobs        │
+│ Shared with: a…@…pl, m…@…com [Allow]  [x] Allow shared jobs        │
 │ Settings: [x] Start with Windows  [ ] Only when idle               │
 │           Max CPU [75 %]  [Pause]  [Logs folder]  [Copy diagnostics]│
 └────────────────────────────────────────────────────────────────────┘
@@ -97,7 +97,7 @@ queue instead, after a confirmation; it is disabled for a script that cannot be 
 | `OnlyWhenIdle` | `false` | Claim only after 5 minutes without input (`GetLastInputInfo`). When the user returns, running jobs continue under a 10 % CPU cap until 5 minutes without input, and a `gpu` job is handed back (D46). The tooltip says "Running slowly while you use this PC" |
 | `Paused` | `false` | No claims. A running job finishes unless it is cancelled |
 | `AutoApproveOwnScripts` | `false` | Skips the first-run confirmation for **user** packages written by the owner. Never for packages written by the assistant, never for a member's packages ([07](07%20-%20Security.md) T2, T14, T25) |
-| `AcceptSharedJobs` | `false` | Claim jobs of other accounts (co-owners and members), not only those of the account that paired the machine (D53). The local consent that a web grant alone cannot give ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Sent in the heartbeat |
+| `AcceptSharedJobs` | `false` | Claim jobs of other accounts (co-owners and members), not only those of the account that paired the machine (D53), and only of the accounts approved one by one in `ApprovedAccess` (D18). The local consent that a web grant alone cannot give ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Sent in the heartbeat |
 | `OwnerJobsFirst` | `true` | The owners' queued jobs (co-owners included, D53) are claimed before members', and no new member job starts while an owner's job for this machine waits for room (D54, [15 §5](15%20-%20Shared%20Nodes.md#5-scheduling)). Sent in the heartbeat |
 | `KeepAwakeWhileRunning` | `true` | `SetThreadExecutionState` stops idle sleep while a job runs ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
 | `UpdateChannel` | `stable` | `stable` / `beta` ([09](09%20-%20Installer%20and%20Updates.md)) |

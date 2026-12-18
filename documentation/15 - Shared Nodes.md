@@ -7,7 +7,7 @@ the tables in [05](05%20-%20Database.md), the threats in [07](07%20-%20Security.
 ## 1. Two meanings of "many users"
 | Case | Example | Design |
 |---|---|---|
-| **A. One node, several DiGi accounts** | A studio workstation paired by its owner; three colleagues run their own calculations on it | **Access grants** (this document, §2–§9). The node keeps one owner; other accounts become members |
+| **A. One node, several DiGi accounts** | A studio workstation paired by its owner; three colleagues run their own calculations on it | **Access grants** (this document, §2–§9). The node has 1 to 5 owners (D53); other accounts become members |
 | **B. One PC, several Windows accounts** | A shared office PC; two people each sign in to Windows with their own account | Each Windows profile installs its own tray and pairs its own node (per-user install, [09](09%20-%20Installer%20and%20Updates.md)). The only new rule is that one profile runs jobs at a time per PC, in fair turns (§10) |
 
 Case A is the request. Case B already works, apart from CPU contention.
@@ -52,7 +52,8 @@ sequenceDiagram
     T->>N: POST node/heartbeat
     N-->>T: {accessSerial: 4}
     T->>N: GET node/access
-    T->>T: first member on this machine: ask the person at the machine (§3.1)
+    T->>T: for each new account: ask the person at the machine (§3.1)
+    T->>N: PUT node/access/approved
 ```
 
 1. **Invitation:** an owner enters an e-mail address and a role (member, or co-owner) in the machine's **Share** dialog (Settings → Nodes,
@@ -68,14 +69,25 @@ sequenceDiagram
 
 ### 3.1 Consent at the machine
 A grant made on the web is not enough to run other people's jobs. The tray has a local setting `AcceptSharedJobs`,
-**off by default** ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)). When the first member appears, the tray
-asks the person at the machine: "Allow DiGi jobs from other accounts on this computer? Members: anna@…". Until it is
-on, the node claims only the jobs of the account that paired it and the web shows members "Waiting for the owner to allow shared jobs on this
-machine".
+**off by default** ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)), and its own list of **approved accounts** (D18,
+2026-12-18). When an accepted grant of another account appears, the tray asks the person at the machine **for that
+account**: "Allow DiGi jobs from anna@example.com (member) on this computer?" with the full address, because a masked one cannot be
+recognised. The first "Allow" also turns the setting on. Until an account is approved the node claims none of its jobs, and
+the web shows that member "Waiting for approval at the machine".
+
+- **The list is local** (`ApprovedAccess` in `settings.json`: the grant's `accessId` and `acceptedAt`). The tray reports it with
+  `PUT node/access/approved`, so the claim skips jobs of other accounts. It also checks every claimed job against its own
+  list before it starts a worker, and hands back unstarted, with an Error in the log, a job whose account is not on it.
+- **An approval belongs to one acceptance.** It ends when the grant is revoked. A new invitation of the same account
+  is asked about again, and so is everybody after "Replace an existing machine". Promoting a member to co-owner or the reverse
+  keeps it.
+- The person at the machine can withdraw one approval at any time, or turn everything off with `AcceptSharedJobs`, which keeps the list.
+- **Cost:** a new member of an unattended machine waits until somebody is at it.
 
 **Why a local switch:** the design rule is that controls live in the node, not on the server ([07](07%20-%20Security.md)).
 Without it, a stolen owner session could share every machine of the owner with the attacker's own account in one click.
-With it, sharing needs the person who controls the machine. The switch covers **co-owners** too: a co-owner is an
+A single switch for everybody would close that only until the first member was allowed: after that a stolen session could
+add accounts unseen. With an approval per account, every new person needs somebody at the machine. It covers **co-owners** too: a co-owner is an
 account other than the one at the machine, and a stolen session could add one as easily as a member. The tray shows
 the owners and members it serves.
 
@@ -143,8 +155,8 @@ the queue? It may have to start again from the beginning." The member sees "Hand
 again".
 
 ## 6. Isolation between users on one machine
-Jobs of different accounts run one after another on the same machine. Nothing a job leaves behind may reach the next
-job, whoever owns it:
+Jobs of different accounts run after one another and, within the machine budget, at the same time (D31). No job may
+read another running job's data, and nothing a job leaves behind may reach the next one, whoever owns it:
 
 | Path | Rule |
 |---|---|
@@ -169,6 +181,9 @@ profile ([07 §4.3](07%20-%20Security.md#43-the-canary-every-tray-start-and-afte
 | A member's job: package name, status, progress, start and end time, the member's masked e-mail | ✅ (the tray shows the running one; the web lists them under the machine) | ✅ own jobs, in full | — |
 | A member's job input, result and log | — on the web. The tray does not show them either, but see §8 | ✅ own jobs | — |
 | "Busy" | ✅ with the job | ✅ "Busy", without whose job | ✅ "Busy" |
+
+A member's AI model (the Assistant, or an external one with a `node.read` token) sees exactly the member column, and so does its
+provider. The Share dialog says so before the owner invites anyone (D24, [10 §2.4](10%20-%20Web%20UI.md#24-sharing-a-machine)).
 
 Any owner can cancel any job on the machine from the web or the tray. The job ends `Canceled` with reason
 `NodeOwner`, and the member sees "Cancelled by the machine's owner". **Hand back** (§5.1) returns the job to the queue
@@ -202,7 +217,7 @@ signed package in the sandbox, and a member's user package needs the owner's app
 | An owner's account is deleted | The sweep revokes its owner row after 7 days' grace; the node is removed only if no owner remains |
 | An owner deletes the node | Every grant ends with the node, every owner's included; every other owner gets a Security event ([04 §2.3](04%20-%20Node%20Protocol.md#23-deleting-a-machine)) |
 | A member's account is deleted | The reconciliation sweep revokes its grants and cancels its jobs after 7 days' grace ([05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)); until then a claim skips its jobs |
-| The person at the machine turns `AcceptSharedJobs` off in the tray | No new member jobs are claimed. A running member job finishes, unless the person at the machine cancels it |
+| The person at the machine withdraws an account's approval, or turns `AcceptSharedJobs` off in the tray | No new jobs of that account, or of any other account, are claimed. A running member job finishes, unless the person at the machine cancels it |
 
 ## 10. Case B: several Windows accounts on one PC
 Each Windows profile runs its own tray, owns its own node and sees nothing of the other. Two nodes on one PC would each

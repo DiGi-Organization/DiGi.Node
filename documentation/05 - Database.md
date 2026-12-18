@@ -88,6 +88,7 @@ One row per account that may run jobs on a node, the owner included ([15 §2](15
 | `role` | `smallint NOT NULL` | `NodeAccessRole`: `Undefined = 0`, `Owner = 1`, `Member = 2`. **1 to 5 active `Owner` rows per node** (co-owners, D53): every statement that revokes or demotes an owner checks, in the same transaction and under `SELECT … FOR UPDATE` on the node row, that another active owner remains; accepting an `Owner` invitation and promoting a member check the cap of 5 under the same lock |
 | `allow_user_packages` | `boolean NOT NULL DEFAULT false` | Set by the owner ([15 §4](15%20-%20Shared%20Nodes.md#4-running-a-job-on-a-shared-node)) |
 | `allow_write` | `boolean NOT NULL DEFAULT false` | Set by the member at acceptance. `true` for the owner row |
+| `approved_at_node` | `timestamptz NULL` | When the person at the machine approved this account ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). Written only by the node's `PUT node/access/approved`, cleared on revocation and on a new acceptance. Not needed for the pairing account |
 | `is_default` | `boolean NOT NULL DEFAULT false` | This account's default machine (D58), set by the account itself. Cleared when the grant is revoked |
 | `max_job_minutes` | `int NULL` | Per-member wall-clock cap; `NULL` = the package limit |
 | `invited_by_email` | `text NULL` | |
@@ -180,7 +181,7 @@ details, and lets a late `complete` from an earlier claim of the same job be rec
 
 ### `node.event`
 The activity record of [17 §7.1](17%20-%20User%20Information%20and%20Notifications.md#71-the-event-record): `id uuid` PK, `recipient_email` (stored as
-`recipient_user_id` + e-mail copy, §1.1), `type smallint` (`NodeEventType`), `severity smallint`, `actor smallint`, `node_id`, `job_id`, `access_id`
+`recipient_user_id` + e-mail copy, §1.1), `type smallint` (`NodeEventType`), `severity smallint`, `actor smallint`, `node_id`, `job_id`, `workflow_id`, `access_id`
 (`uuid NULL`, no FK, so an event outlives what it describes), `data jsonb` (message parameters only, ≤ 4 KiB),
 `created_at`, `read_at`, `resolved_at`, `emailed_at`. Written by the same transaction as the change it records. Indexes:
 `(recipient_email, created_at DESC)`; `(recipient_email) WHERE read_at IS NULL AND severity >= 3` for the bell;
@@ -251,7 +252,7 @@ WITH access AS (
     FROM node.node_access a
     WHERE a.node_id = @node_id
       AND a.accepted_at IS NOT NULL AND a.revoked_at IS NULL
-      AND (a.user_id = @paired_by_user_id OR @accept_shared_jobs)),  -- only the pairing account skips the local consent (D53)
+      AND (a.user_id = @paired_by_user_id OR (@accept_shared_jobs AND a.approved_at_node IS NOT NULL))),  -- only the pairing account skips the local consent (D18, D53)
 owner_waiting AS (  -- an owner's job for this node that fits the whole budget: no new member job meanwhile (D54)
     SELECT 1
     FROM node.job j
@@ -403,7 +404,7 @@ lose precision.
 | Data | Kept |
 |---|---|
 | Finished jobs and their logs | 90 days (the result is the deliverable; the log is diagnostics). The creator is told 7 days before ([17 §3.3](17%20-%20User%20Information%20and%20Notifications.md#33-jobs)) |
-| Events | 90 days; unresolved decisions are kept until resolved |
+| Events | 90 days; unresolved decisions are kept until resolved, and **Security events until read** (D25) |
 | Revoked nodes | 30 days after `revoked_at`, then deleted (job rows keep `claimed_node_id`, without a FK) |
 | Data of a deleted account | 7 days after the reconciliation sweep first misses the account, then deleted (§1.2) |
 | User packages | While referenced by a job inside retention, or while not disabled |

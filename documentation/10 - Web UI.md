@@ -122,8 +122,8 @@ id>')` stay as they are.
 - Empty state: "No machines yet. Download DiGi Node, install it, and click Connect." with the Download button.
 - Under each own machine: "Shared with N people" and **Share…** (§2.4). Below the own machines, **Shared with me**
   lists machines other accounts shared with the caller (display name, owner's name, status, version, the specification line,
-  **Leave**), and pending invitations with **Accept** and **Decline**. A shared machine whose owner has not allowed
-  shared jobs in the tray shows "Waiting for the owner to allow shared jobs" ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)).
+  **Leave**), and pending invitations with **Accept** and **Decline**. A shared machine where the caller is not yet
+  approved in the tray shows "Waiting for approval at the machine" ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)).
 - Status texts include the two connection states of [16 §9](16%20-%20Interruptions%20and%20Slow%20Networks.md#9-node-status-with-an-unreliable-connection):
   "Busy · connection delayed" and "Unavailable · job waiting (8 min)".
 - A machine running jobs with room left stays **Available** with its job count ("Available · 2 jobs"); **Busy** means
@@ -143,7 +143,7 @@ id>')` stay as they are.
 │             ███████████████████░  fastest of your machines               │
 │ Connection  48 Mbit/s down · 31 ms                                       │
 │ DiGi Node   Max CPU 75 % (24 of 32 threads) · Only when idle: off         │
-│             Sandbox OK · GPU jobs: not yet available (sandbox, Q12)      │
+│             Sandbox OK · GPU jobs OK                                     │
 │ Paired      2026-12-16 · last country PL                                 │
 ├ Can run ─────────────────────────────────────────────────────────────────┤
 │ ✓ Solar radiation — buildings 1.0.0                                      │
@@ -219,8 +219,10 @@ Owner side, the **Share…** dialog of an own machine ([15 §3](15%20-%20Shared%
 - "Jobs on this machine": every job on the machine, the members' included, with package, account, status, progress and
   times; **Hand back** and **Cancel** on each. Hand back asks first ("It may have to start again from the beginning") and
   is disabled for a script that cannot be restarted ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)). No input, result or log of a member's job ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)).
-- A note when the tray has not allowed shared jobs yet: "Members' jobs will run once you allow shared jobs in DiGi Node
-  on this machine."
+- A note on each account not yet approved at the machine: "Waiting for approval. Open DiGi Node on this machine and
+  allow anna@example.com."
+- **What members see**, above the Invite button (D24): "People you invite can see this machine's name, processor, memory,
+  graphics, free disk, speed and status. If they use an AI model, the company behind it receives these details too."
 
 Member side, **Accept** opens the disclosure of [15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts) with
 the "Allow jobs on this machine to change data as me" checkbox (off). Accepting needs a fresh session, like pairing
@@ -299,7 +301,7 @@ cap of `Coding - AI Assistant.md` §8):
 { "package": "Solar radiation - buildings 1.0.0",
   "machines": [
     { "rank": 1, "nodeId": "7f3a…", "name": "Studio workstation", "owner": "own", "default": true, "status": "Available", "queued": 0,
-      "fit": "Fits", "threads": 24, "memoryGB": 64, "gpu": "RTX 5090 32 GB (not usable by jobs yet)", "freeDiskGB": 812,
+      "fit": "Fits", "threads": 24, "memoryGB": 64, "gpu": "RTX 5090 32 GB", "freeDiskGB": 812,
       "speed": 31200, "speedPercent": 100, "downMbps": 48, "onBattery": false },
     { "rank": 3, "nodeId": "0b12…", "name": "Laptop", "owner": "own", "status": "Busy", "queued": 1,
       "fit": "BelowRecommended", "reasons": ["12 of 16 recommended threads"], "threads": 12, "memoryGB": 16,
@@ -355,7 +357,7 @@ session cookie, `Coding - WebAPI Access Tokens.md` §3–§5).
 
 | Scope | Routes | Status |
 |---|---|---|
-| **`node.read`** (`AccessTokenScope.NodeRead`) | `GET node/user/nodes`, `GET node/user/nodes/{id}/fit`, `GET node/user/packages`, `GET node/user/packages/{id}/fit`, `GET node/user/jobs`, `GET node/user/jobs/{id}`, `GET node/user/events` | Proposed for stage 1. Read only: the model sees machines, specifications, fit, rank and the user's jobs, and can recommend a machine |
+| **`node.read`** (`AccessTokenScope.NodeRead`) | `GET node/user/nodes`, `GET node/user/nodes/{id}/fit`, `GET node/user/packages`, `GET node/user/packages/{id}/fit`, `GET node/user/jobs`, `GET node/user/jobs/{id}`, `GET node/user/events` | **Phase 1** (issue 1.4). Read only: the model sees machines, specifications, fit, rank and the user's jobs, and can recommend a machine |
 | **`node.run`** (`AccessTokenScope.NodeRun`) | `POST node/user/jobs`, `POST node/user/jobs/{id}/cancel`, and every `node.read` route | **Phase 3, after the pilot (D61).** What it may do is the user's choice: allow, ask or deny ([19](19%20-%20AI%20Permissions.md)) |
 
 - The responses are the same JSON the page and the Assistant read, so an external model gets the same specification,

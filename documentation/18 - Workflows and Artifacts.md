@@ -198,7 +198,7 @@ the Nodes tab; users choose one and fill in its parameters. User-composed workfl
 ### 5.3 Expansion and scheduling
 - The server stores the workflow in `node.workflow` and one row per step in `node.workflow_step`. A step becomes ready
   when all its input artifacts exist (a reduce: when every mapped job is terminal, §5.2); the server then creates its jobs in `node.job` (with `workflow_id` and `step_id`)
-  in the same transaction that records the input, together with the events ([17](17%20-%20User%20Information%20and%20Notifications.md), D25).
+  in the same transaction that records the input, together with the events. The user is told about the workflow as a whole, not about each of its jobs ([17 §3.5](17%20-%20User%20Information%20and%20Notifications.md#35-workflows), D25).
 - From then on a job is an ordinary job: claim, lease, renewal, `Interrupted`, resume, checkpoints and the outbox all
   apply unchanged ([04](04%20-%20Node%20Protocol.md), [16](16%20-%20Interruptions%20and%20Slow%20Networks.md)). Its
   `inputJson` carries the artifact hashes and the parameters; completion carries the output hashes.

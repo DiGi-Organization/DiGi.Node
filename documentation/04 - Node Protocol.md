@@ -172,7 +172,7 @@ Response:
 - `eventSerial`: when it is higher than the tray's, the tray fetches `GET node/events?after=`, the events about this
   machine for its toasts and Activity list ([17 §7.3](17%20-%20User%20Information%20and%20Notifications.md#73-delivery)).
 - `accessSerial`: when it is higher than the tray's, the tray fetches `GET node/access` (the node's members, for its
-  window and the first-member consent prompt).
+  window and the approval prompt for each new account).
 - `downKbps` and `rttMs` are the tray's measurements ([16 §8.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#83-the-broker-on-a-slow-or-broken-link)).
 - `specificationHash`, `specification` and `onBattery`: the machine specification (§3.1). The full `specification` is
   sent only when its hash changed or the server asks for it (`specificationRequested: true`); `onBattery` is live.
@@ -311,14 +311,15 @@ or a colleague's shared PC while a faster own machine is idle.
 | `POST node/jobs/{id}/abandon` | `{ claimId, reason, workerAlive }` | The node hands the job back (shutdown, sleep, exit, update): `→ Interrupted` at once, so nobody waits for the lease ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)). With reason `HandedBack`: `→ Queued`, or 409 when the package is not idempotent ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) |
 | `POST node/jobs/{id}/resume` | `{ claimId, workerAlive }` | Only the node that held the job, while no other node has claimed it, up to `resumeLimitSeconds` (24 h) after the interruption (D59). Answers a new lease and job token; with `workerAlive: false` also a new `claimId` and the checkpoint, and counts an attempt. 409 when the job went elsewhere, was cancelled, or the limit passed ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
 | `GET node/events?after=` | Events about this machine, as the tray may show them | No other machine's events, no job input or result ([17 §7.3](17%20-%20User%20Information%20and%20Notifications.md#73-delivery)) |
-| `GET node/access` | The node's members (masked e-mails) and grant options | For the tray's window and its consent prompt ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)) |
+| `GET node/access` | The node's owners and members (`accessId`, `acceptedAt`, role, masked e-mail) and grant options | For the tray's window and its approval prompt ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). An account that waits for approval comes with its full address |
+| `PUT node/access/approved` | `[ { accessId, acceptedAt } ]`, the whole local list | Sent when the list or the grants change. An entry whose `acceptedAt` is not the grant's current one is ignored |
 | `GET node/packages/{sha256}` | Download a package ZIP | Only packages referenced by a job this node holds a lease on (404 otherwise). Immutable: `Cache-Control: immutable`, `ETag` = the hash, `Accept-Ranges: bytes`, so an interrupted download continues ([16 §8.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#84-packages-on-a-slow-link)) |
 | `GET node/packages/{sha256}/manifest` | Signed manifest | Verified before the ZIP is used ([06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package)) |
 
 ### 4.1 Claim response
 ```json
 { "jobId": "5b0c…", "claimId": "e91d…", "leaseSeconds": 120, "resumeWindowSeconds": 600, "resumeLimitSeconds": 86400,
-  "jobOwner": { "isNodeOwner": false, "maskedEmail": "a…@…pl" },
+  "jobOwner": { "isNodeOwner": false, "maskedEmail": "a…@…pl", "accessId": "c210…", "acceptedAt": "2026-12-16T09:12:00Z" },
   "checkpointJson": null, "checkpointSeq": 0, "attempt": 1,
   "package": { "sha256": "9f2e…", "manifestSha256": "41aa…", "trust": 1, "entryPoint": "DiGi.Node.Packages.Solar.SolveTask" },
   "inputJson": "{ \"countyIds\": [1201], \"radii\": [0,50,100] }",

@@ -69,7 +69,8 @@ and cannot be muted.
 | You invited someone to a machine | O | Info | Withdraw |
 | You were invited to a machine | I | **Decision** | Accept (with the disclosure of [15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) · Decline |
 | An invitation was accepted, declined or expired | O | Notice | Remove member |
-| Shared jobs were allowed or disallowed at the machine (`AcceptSharedJobs`) | O, every member | Notice | — |
+| An account that accepted an invitation **waits for approval at the machine** (D18) | O; tray at the machine; M | **Decision** (M: Info) | Allow or refuse in the tray |
+| An account was approved or its approval withdrawn at the machine, or shared jobs were turned on or off (`AcceptSharedJobs`) | O, the members concerned | Notice | — |
 | A member's job started or ended on your machine | O (tray at the machine; web feed) | Info | Cancel it |
 | A member's own script **waits for approval** at your machine | O; tray at the machine | **Decision** | Approve or refuse in the tray |
 | You were removed from a machine, or a member left | M / O | Notice | — |
@@ -108,6 +109,24 @@ and cannot be muted.
 | A job limit was reached (queued, per hour, members per node) | C / O | Warning | — |
 | A pairing code was locked after repeated failures ([07](07%20-%20Security.md) T4) | the account | **Security** | This wasn't me |
 
+### 3.5 Workflows
+A workflow is told about **as a whole** (D25, 2026-12-18). One that compares 50 variants would otherwise send 50 "finished"
+messages and none that says it is done.
+
+| Event | Who is told | Severity | Actions offered |
+|---|---|---|---|
+| A workflow was started, by you, by the **AI Assistant** after your confirmation, or by a **token** (its name) | C | Info; **Notice** when started by a token | Open workflow · Cancel |
+| A workflow **finished**, with the summary of its final step and the elements that failed within its `maxFailed` ("48 of 50 variants, 2 failed") | C | Notice; Warning when elements failed | Result · Open workflow |
+| A workflow **failed**, with the step, the reason in plain words and what to try | C | Warning | Open workflow · Run again |
+| A workflow is **stuck**: for 10 minutes none of its jobs has been running and none could start (no machine that fits is available, or every one left waits for its machine). Once, until it moves again | C | Warning | Choose another machine · Cancel |
+| A workflow was **cancelled**, not by you | C | Notice | Run again |
+| A member's workflow first used your machine | O (tray at the machine; web feed) | Info | Open "Jobs on this machine" |
+
+**Its jobs write no events of their own**, neither from §3.3 nor the started and ended rows of §3.2. Their starts, interruptions, moves and ends are
+in the claim history (`node.job_claim`) and shown in the workflow's details. Three things are still told per job, because
+somebody has to act on them or know about them: an approval that is waiting (at a machine, or for an AI model), a security event, and a disputed
+result. A run of a single script that the server executes as a one-step workflow counts as a job and follows §3.3.
+
 The catalogue is the contract: a new action in DiGi.Node adds its event row here in the same change.
 
 ## 4. What the user can always look up
@@ -117,7 +136,7 @@ A panel in Settings → Nodes, plus "About this machine's data" in the tray. It 
 | Information | Collected from | Who can see it | Kept |
 |---|---|---|---|
 | Machine name and display name | The tray | You; members see the display name | While paired, then 30 days |
-| Specification (processor, memory, graphics, free disk, battery, speed) | The tray, [04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification) | You; members, without OS and country | While paired |
+| Specification (processor, memory, graphics, free disk, battery, speed) | The tray, [04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification) | You; members, without OS and country, and the AI models you or they use | While paired |
 | Country of the machine's IP address (never the address itself) | The server | You only | While paired |
 | Job inputs, results and logs | Your jobs | You. On a shared machine its owner *could* read them at the machine ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) | 90 days |
 | What each job read and wrote through DiGi (§4.2) | The tray's broker | You | With the job |
@@ -152,7 +171,7 @@ Each of these shows, before the user confirms, what will happen and what it allo
 | Pairing approval | Web | The machine's name, OS and country; "Is this your machine?" ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules)) |
 | Running a script | Web, chat card | Script, input, machine with its fit, capabilities in plain words, **shared machine** owner, the expected writes ("writes solar radiation results for county 1201 as you") |
 | First run of a user script | Tray | Script, author (you, a member, the Assistant), capabilities ([07](07%20-%20Security.md) T2) |
-| Sharing a machine | Web (owner) | What members can and cannot do, and that shared jobs need the switch at the machine ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)) |
+| Sharing a machine | Web (owner) | What members can and cannot do, that each person must be approved at the machine, and that a member's AI model, and the company behind it, can see the machine's details (D24) ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)) |
 | Accepting an invitation | Web (member) | The trust disclosure and the write option ([15 §8](15%20-%20Shared%20Nodes.md#8-trust-what-a-member-accepts)) |
 | Allowing shared jobs | Tray | Who the members are and what their jobs can do on this computer ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)) |
 | Creating a `node.*` token | Web, Integrations | What a model with this token can read, or run ([10 §4.2](10%20-%20Web%20UI.md#42-external-ai-models-with-a-personal-access-token)) |
@@ -167,8 +186,8 @@ Each of these shows, before the user confirms, what will happen and what it allo
 |---|---|---|---|---|
 | Security | always | always | always | **always** |
 | Decisions | always | always | always | on |
-| Job finished / failed / expired | always | on | on | **only for jobs longer than 30 min** |
-| Job interrupted / resumed / moved | always | on | on | off |
+| Job or workflow finished / failed / expired / stuck | always | on | on | **only for jobs longer than 30 min** |
+| Job interrupted / resumed / moved (not for a workflow's jobs) | always | on | on | off |
 | Machine offline, updates | always | on | on | off |
 | Sharing | always | on | on | on |
 | Info | always | — | off | — |
@@ -184,13 +203,14 @@ Table `node.event` ([05 §2](05%20-%20Database.md#2-tables)): `id`, `recipient_e
 with `Undefined = 0`; values are added, never renumbered), `severity` (`NodeEventSeverity`: `Undefined = 0`, `Info = 1`,
 `Notice = 2`, `Warning = 3`, `Decision = 4`, `Security = 5`), `actor` (`NodeEventActor`: `Undefined = 0`, `User = 1`,
 `Assistant = 2`, `AccessToken = 3`, `NodeOwner = 4`, `Member = 5`, `Node = 6`, `System = 7`), `node_id`, `job_id`,
-`access_id`, `data jsonb` (the message parameters: names, counts, reasons; never a secret, an input or a result),
+`workflow_id`, `access_id`, `data jsonb` (the message parameters: names, counts, reasons; never a secret, an input or a result),
 `created_at`, `read_at`, `resolved_at` (for decisions), `emailed_at`.
 
 - **One row per recipient**, so a shared machine's event for its owner and for a member can carry different fields
   (masked e-mails for members, [15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)).
 - **Written in the same transaction as the change** by the `Modify` method that makes it (claim, sweep, transition,
-  grant). A change without its event is a defect, and a fact per transition checks it.
+  grant). A change without its event is a defect, and a fact per transition checks it. A transition of a workflow's
+  job writes its claim history instead (§3.5).
 - The text is rendered from `type` + `data` by `Query.NodeEventText` (English, `InvariantCulture` numbers), in one
   place for the feed, the tray, e-mail and the Assistant. Data fields are rendered with `textContent`
   ([10 §5](10%20-%20Web%20UI.md#5-rendering-and-security-rules-for-the-pages)).
@@ -205,7 +225,7 @@ That is enough to *show* the right state, but not to *tell* a user who is not lo
 2. detects machines that went offline holding a job, or crossed the 24-hour, 83-day and 90-day marks, and writes their
    events;
 3. writes the "job cannot start" events for jobs queued more than 2 minutes with no available machine that fits, at
-   most once an hour per job;
+   most once an hour per job, and the "stuck" events of workflows (§3.5);
 4. passes pending e-mails, batched per recipient per minute, to `INodeMailSender`. **Phase 1 registers a sender that
    sends nothing** (D40), so `emailed_at` stays `NULL`; turning mail on later is configuration and one implementation.
 
@@ -227,11 +247,12 @@ minute are one event with a count; one job's events coalesce in the bell ("Solar
 | Assistant | `list_node_events` (read, recent events about the user's machines and jobs) and `get_node_job` (with its events). Event text is data from machines and other users, so it is treated as possibly injected ([07](07%20-%20Security.md) T28) |
 
 ## 8. Facts and checks
-- Every state change in [05 §3](05%20-%20Database.md#3-job-states), every grant change and every pairing writes exactly
+- Every state change of a job outside a workflow ([05 §3](05%20-%20Database.md#3-job-states)), every workflow event of §3.5, every grant change and every pairing writes exactly
   one event per recipient, in the same transaction (a fact per transition on `Node_PostgreSQL_Test.conf`).
 - A member's event never contains the owner's private fields, and the owner's never contains a member's input or
   result.
-- Security events ignore every mute preference.
+- A workflow with 50 mapped jobs writes one started and one finished event, and one `stuck` event while no machine is available.
+- Security events ignore every mute preference, and an unread one survives the 90-day clean-up.
 - The timer writes "interrupted" within 2 minutes of a machine going silent, with no page open, and writes none when only the server was down.
 - Browser check ([`Coding - Browser Testing.md`](../../DiGi.Maintenance/documentation/AI%20Guidelines/Coding%20-%20Browser%20Testing.md)):
   the bell, feed, banners and preferences on desktop and phone, including a hostile machine name rendered as text.
