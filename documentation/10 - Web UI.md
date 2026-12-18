@@ -379,6 +379,9 @@ session cookie, `Coding - WebAPI Access Tokens.md` §3–§5).
   sizes (`Coding - Browser Testing.md`).
 
 ## 6. Relay routes (DiGi.User.WebAPI.UI)
+The relay adds the `Bearer` header and renames the path, nothing else: no check, text or calculation lives only here or in the
+page (D63).
+
 | Relay (browser → host) | Upstream (`api.digiproject.uk`) |
 |---|---|
 | `GET user/nodes` | `GET node/user/nodes` |

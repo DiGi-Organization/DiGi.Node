@@ -195,6 +195,8 @@ Each of these shows, before the user confirms, what will happen and what it allo
 - The **feed always keeps everything**: preferences choose where an event *also* goes, never whether it is recorded.
 - The **E-mail** column is greyed out with "E-mail is not available yet" until e-mail is turned on (D40); the chosen
   defaults are stored already, so turning it on needs no user action.
+- A channel can be added later, for example a phone app (D63): a stored preference for a channel the server does not know is
+  kept, not dropped.
 - The tray has its own local toggle for toasts ("Quiet while I work"); its window's Activity list is not affected.
 
 ## 7. Implementation

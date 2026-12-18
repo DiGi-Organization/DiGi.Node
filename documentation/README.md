@@ -31,6 +31,7 @@ code exists yet.
 | 17 | [User Information and Notifications](17%20-%20User%20Information%20and%20Notifications.md) | Every action and decision reaches the user: event catalogue, channels, consent points, "What this job did", what is collected |
 | 18 | [Workflows and Artifacts](18%20-%20Workflows%20and%20Artifacts.md) | Steps as pure functions, artifacts, map/reduce workflows, tool packages (EnergyPlus), server source and sink steps, the sandbox test |
 | 19 | [AI Permissions](19%20-%20AI%20Permissions.md) | What an AI model may do with the user's machines: allow, ask or deny, modes, rules, approvals (D61) |
+| 20 | [Android App (Future)](20%20-%20Android%20App%20%28Future%29.md) | Out of scope now: what a phone app would do, and the rules that keep the design ready for it (D63) |
 
 ## The design in one page
 1. **One source of control:** every node, job, script and package is a row in PostgreSQL, owned by DiGi.Node.PostgreSQL.
@@ -40,7 +41,7 @@ code exists yet.
    ([03](03%20-%20Architecture.md), [04](04%20-%20Node%20Protocol.md)).
 2. **A machine joins by pairing, not by pasting a key:** the tray shows a short code, and the signed-in user confirms it
    on the web. The machine keeps a key that cannot be copied off it (TPM where present) and signs a challenge for each
-   15-minute session; the server stores only the public key. Deleting the machine from the list revokes it ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)). A personal access token stays possible as a fallback.
+   15-minute session; the server stores only the public key. Deleting the machine from the list revokes it ([04 §2](04%20-%20Node%20Protocol.md#2-pairing)). Pairing is the only way to connect a machine ([04 §2.4](04%20-%20Node%20Protocol.md#24-pairing-is-the-only-way-to-connect-a-machine)).
 3. **Everything that runs is a signed, content-addressed package.** A stage-1 "predefined script" is a package built
    and signed by the release pipeline. A stage-2/3 user script is C# source that the **server** compiles into a package
    and signs. The node caches packages by SHA-256. A job sends only hashes and JSON input, never DLLs, and the node
@@ -52,7 +53,7 @@ code exists yet.
 5. **Installer and updates: Velopack.** One `Setup.exe`, per-user install, no administrator rights. The tray shows
    "Update available"; one click downloads the delta, closes, applies and restarts ([09](09%20-%20Installer%20and%20Updates.md)).
 6. **One machine, many users.** The owner can share a node with invited DiGi accounts. Each job runs as the account
-   that created it; members' jobs need the owner's consent at the machine, run one at a time in fair order, and each
+   that created it; each person is approved at the machine, jobs run in fair order within the machine's budget, and each
    job gets its own AppContainer profile ([15](15%20-%20Shared%20Nodes.md)).
 7. **A switched-off machine or a bad network does not lose a job.** A silent node's job becomes `Interrupted` and
    waits 10 minutes for that node, which resumes it with the same worker or from a server-side checkpoint; after that
@@ -69,6 +70,8 @@ code exists yet.
 10. **Pilot: building solar radiation.** The existing solar compute, separated from its HTTP calls, runs as a mapped
     step between a server source (building tiles) and a server sink (validated results)
     ([11](11%20-%20Pilot%20-%20Solar%20Radiation.md), [18 §9](18%20-%20Workflows%20and%20Artifacts.md#9-example-the-solar-pilot-as-a-workflow)).
+11. **Ready for a phone app, which is not built now.** Everything a user can do is a plain web API route, so an Android app can
+    be added later without changing the design ([20](20%20-%20Android%20App%20%28Future%29.md)).
 
 ## Research method
 - Source surveys of DiGi.Scripting, DiGi.UI.Windows, DiGi.GIS.PostgreSQL.UI (with the Solar task chain),

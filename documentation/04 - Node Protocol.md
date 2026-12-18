@@ -53,7 +53,9 @@ sequenceDiagram
 2. The approval page shows the **machine name, OS and the requesting IP's country** from the pairing request, and asks
    "Is this your machine?". It defends against a phishing link that carries an attacker's code ("approve to get
    access"): the user sees a machine they do not recognise.
-3. Approval needs a fresh session (signed in within the last hour, which matches the existing 1-hour JWT). It is a
+3. Approval needs a **fresh session**: the user signed in with their password within the last hour. The server reads that from the
+   token's `auth_time` claim, set at login and copied unchanged by `user/session/refresh`. The age of the token proves nothing:
+   today a refresh issues a new 1-hour token without a password. A token without `auth_time` is not fresh (issue 1.16). It is a
    POST through the relay, so it inherits the JSON-only CSRF defence.
 4. The token endpoint answers `authorization_pending` (400, as RFC 8628 does) while waiting, `slow_down` if polled
    faster than `interval`, and `expired_token` after 10 minutes. The token call must carry a valid signature of the
@@ -380,6 +382,9 @@ specifications and fit (`Coding - WebAPI Access Tokens.md` §3: opt in per route
 job with a token is a separate scope, `node.run`, which includes `node.read` and follows the user's AI permissions
 ([19](19%20-%20AI%20Permissions.md), D61); it is not opted in before phase 3.
 
+These routes are complete without the relay: everything a user can do is possible with a `Bearer` session alone, so another
+client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20App%20%28Future%29.md#2-rules-the-current-work-follows), D63).
+
 | Route | Purpose |
 |---|---|
 | `GET node/user/nodes` | **`node.read`**. The caller's machines, with derived status, and the machines shared with the caller (fields limited by [15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
@@ -416,7 +421,7 @@ job with a token is a separate scope, `node.run`, which includes `node.read` and
 - The tray sends `X-DiGi-Node-Version`. The server answers **426** with `minimumVersion` when the node is too old. The
   tray shows "Update required" and keeps heartbeating, so the web still sees it.
 - New response fields are additive, and the tray ignores unknown fields. A breaking change gets a new route
-  (`node/v2/...`), never a silent rename.
+  (`node/v2/...`), never a silent rename. The same holds for `node/user/...` (D63).
 - A package's manifest declares `runtimeApi` (the `DiGi.Node.Runtime` interface version, [06 §5](06%20-%20Script%20Execution%20and%20Packages.md#5-versions-and-library-reuse)). A node
   never claims a job whose package needs a newer runtime API than it has: the claim filters on it.
 

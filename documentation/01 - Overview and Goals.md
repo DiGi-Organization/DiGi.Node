@@ -61,7 +61,8 @@ by invitation ([15](15%20-%20Shared%20Nodes.md)); each job runs as the account t
 - A **public** compute pool, where any account's jobs run on strangers' machines. This is BOINC-like volunteer
   computing; [07 §6](07%20-%20Security.md#6-result-integrity) explains why it changes the trust model. Sharing with
   invited accounts (F13) is in scope; a pool is not.
-- Co-owners and ownership transfer of a node (Q27).
+- **An Android app** for users to watch and control their machines from a phone. Planned for later, not designed or built now; the
+  routes and tables are kept ready for it ([20](20%20-%20Android%20App%20%28Future%29.md), D63).
 - Linux or macOS nodes.
 - Nodes that hold server roles (PostgreSQL credentials).
 - Replacing the server-side tasks that must stay next to the database (DDL, imports, bulk refreshes): they stay in
@@ -82,7 +83,7 @@ Python follows C# in stage 2 at the earliest ([06 §8](06%20-%20Script%20Executi
 | Term | Meaning |
 |---|---|
 | **Node** | One installed DiGi.Node.UI on one Windows user profile, paired to one DiGi account (its owner) |
-| **Owner** | The account that paired a node. Manages it and decides who else may use it |
+| **Owner** | The account that paired a node, or a co-owner it added (1 to 5 equal owners, D53). Manages it and decides who else may use it |
 | **Member** | An account the owner invited to a node, after it accepted. Runs its own jobs there ([15](15%20-%20Shared%20Nodes.md)) |
 | **Access grant** | A row in `node.node_access` that lets an account (the owner or a member) have its jobs claimed by a node |
 | **Interrupted** | A job whose node stopped reporting (power cut, sleep, shutdown, network). It waits for that node for the resume window ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
