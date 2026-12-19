@@ -79,41 +79,77 @@ The survey found that the client engine cannot ship as it is ([06 §7](06%20-%20
 | R2 | Separate the solar compute of `WebAPIBuildingSolarRadiationSolveTask` (tile models, context and EPW in; radiation results out) from its HTTP calls, in a UI-free library with no ASP.NET. The GIS tray's task keeps its HTTP calls and calls the compute | DiGi.GIS.PostgreSQL (or a new DiGi.GIS.Solar) | The WPF library needs `Microsoft.WindowsDesktop.App` and the ASP.NET framework; the step needs neither and no network |
 | R3 | Optional: split the engine base `BuildingSolarRadiationSolveTask` from `DiGi.GIS.PostgreSQL.Solar`'s Npgsql dependency | DiGi.GIS.PostgreSQL | Removes about 3.8 MB (`DiGi.GIS.PostgreSQL` 2.35 MB + Npgsql 1.4 MB) from the closure. Not required: unused types still load lazily |
 | R4 | **Dropped (Q3).** A step has no HTTP client, so there is no token to renew | — | — |
-| R5 | Optional: report "tile done" after a tile's writes have been stored, and accept a set of completed tiles to skip | wherever R2 lands | A checkpoint that saves the references re-read on resume. Only if P0 shows the need |
+| R5 | **Not needed (P0).** Optional: report "tile done" after a tile's writes have been stored, and accept a set of completed tiles to skip | wherever R2 lands | A checkpoint that saves the references re-read on resume — which P0 measured at **39 KB in 0.06–0.15 s** for a whole part (§4), so the checkpoint would save nothing |
 
 The GIS tray keeps working: `UIWebAPIBuildingSolarRadiationSolveTask` keeps its HTTP calls and calls the separated compute.
 
 ## 4. Data volumes
-Measured inputs: a typical building model is 16 KB of JSON (a larger one 67 KB), compressing 7.5–15×. The EPW file is
-1.6 MB (226 KB gzip) and is read once per location. Estimate for **1,000 receiver buildings**, assuming a 25 KB
-average model, a 250 m tile and a 100 m maximum radius:
 
-- The context area per tile is (250 + 2 × 100)² / 250² ≈ **3.2×** the tile, so ≈ 3,200 models are read per 1,000 receivers.
-- Raw: 3,200 × 25 KB ≈ **80 MB**. With gzip or Brotli (≈ 10×): **≈ 8 MB**.
-- Results (per-surface radiation and shading factors): not yet measured. Assumed ≤ 5 KB per building and radius, so
-  ≈ 15 MB raw for three radii, about 2 MB compressed.
+**The estimate P0 replaced** (kept for comparison): a typical building model is 16 KB of JSON (a larger one 67 KB),
+compressing 7.5–15×. The EPW file is 1.6 MB (226 KB gzip) and is read once per location. For **1,000 receiver
+buildings**, assuming a 25 KB average model, a 250 m tile and a 100 m maximum radius, the context area per tile is
+(250 + 2 × 100)² / 250² ≈ **3.2×** the tile, so ≈ 3,200 models are read per 1,000 receivers: **80 MB raw, ≈ 8 MB**
+with gzip or Brotli (≈ 10×). Results were not measured: assumed **≤ 5 KB** per building and radius, so ≈ 15 MB raw for
+three radii, about 2 MB compressed.
+
+**Measured — P0, 2026-12-19:** county part **78249**, radii **0 / 50 / 100 m**, `buildingCountMax` 1,000, tile 250 m,
+batch 100, solver v1, `skipExisting` on; `UIWebAPIBuildingSolarRadiationSolveTask` from the workstation
+(**AMD Ryzen 9 9950X**, 16C/32T) against `api.digiproject.uk` (server **AMD Ryzen 7 5825U**, 8C/16T). **1,000
+buildings, 2,998 results** (2 failed on a geometry defect, logged per building), **wall 42.1 min**
+(10:39:38–11:22:13 UTC), solve 30,426 s summed / 20,762 s process CPU, server **17.31 CPU s** for the reads and the
+storing.
 
 | Scale | Raw down | Compressed down | Download at 100 Mbit/s (compressed) |
 |---|---:|---:|---:|
-| 1,000 buildings | 80 MB | 8 MB | < 1 s |
-| 100,000 buildings (a large county) | 8 GB | 0.8 GB | ≈ 1 min |
-| 1,000,000 buildings | 80 GB | 8 GB | ≈ 11 min |
+| 1,000 buildings (**measured**) | **140.5 MB** | **16–32 MB** | 1.3–2.6 s |
+| 100,000 buildings (a large county, extrapolated ×100) | ≈ 14 GB | ≈ 1.6–3.2 GB | ≈ 2–4 min |
+| 1,000,000 buildings (extrapolated ×1,000) | ≈ 140 GB | ≈ 16–32 GB | ≈ 21–43 min |
+
+- "Raw down" is the run's response bodies as logged by the nginx api vhost (342 requests, all 200); the rows below
+  scale it per receiver — the 8.4 MB EPW read is once per location and does not scale.
+- "Compressed down" is what a client sending `Accept-Encoding` gets: nginx gzip at the origin (configured 2026-12-19:
+  `gzip_proxied any; gzip_types application/json;` beside the deployed `gzip on`) measures **4.4–6.9×**, Cloudflare's
+  edge **5.4–8.9×**. **The tray client sends no `Accept-Encoding` anywhere in `DiGi.WebAPI`, so for the pilot
+  compressed = raw: 140.5 MB, 11.2 s at 100 Mbit/s.** The gzip before/after on the same route is byte-identical for
+  such a client (measured: 8,319 B either way) and compressed for a header-sending one (8,319 → 1,781 B).
+
+**Where the bytes go** (nginx `api_access.log`, run window):
+
+| Read | Requests | Bytes |
+|---|---:|---:|
+| `buildingmodel/itemsbycircle` — neighbour context | 67 (one per batch) | 103.6 MB |
+| `buildingmodel/itemsbyreferences` — receivers | 69 | 27.9 MB |
+| `epwfile/itembyid` — once per location | 1 | 8.4 MB (the estimate said 1.6 MB) |
+| centroids, county path lookups, write responses | 205 | 0.55 MB |
+| **total down** | **342** | **140.5 MB** |
+
+- The context is fetched **per batch**, not once per tile: ≈ 4,800 model fetches (67 × ~57 + 69 × ~15 at the measured
+  ≈ 27 KB a model) against the estimated 3,200, with the same neighbourhood models re-fetched across batches. The
+  context re-read, not the model size, is what carried the run from the estimated 80 MB to 140.5 MB.
+- **Up ≈ 403 MB per 1,000 buildings** (derived: 543.3 MB interface net after removing a measured 4.1–4.2 MB/min
+  background, minus the 140.5 MB down) — **2.9× the down side**, and the side the estimate got wrong: the hourly
+  shading factors (8,760 B per surface, base64 in DiGi JSON) put **≈ 134 KB per building and radius** on the wire, so
+  2,998 results ≈ 403 MB rather than the assumed ≤ 5 KB → 15 MB (**~27× low**). The bare result reads at **6.7 KB**
+  mean (45 GETs over 15 buildings × 3 radii: min 3.3, max 20.1 KB; the radius adds ~1.7 %), and the stored row is
+  **9.5 KB** (partition 28,524,544 B ÷ 2,998, shading factors packed into their own column).
+- Re-reading the part's references — the input that decides R5 — is **39 KB in 0.06–0.15 s** (998 / 1,000 / 1,000
+  refs at radius 0 / 50 / 100; `[]` before the run).
 
 **Conclusions:**
-1. Without response compression, the 100k case moves 8 GB through the Raspberry Pi proxy and the server's uplink.
-   **Q8 (2026-12-17):** Cloudflare compresses JSON for clients, and the pilot's tiles travel as gzip artifacts, so this
-   is no longer a pilot prerequisite. Whether the uplink carries compressed bytes depends on gzip in nginx; P0 measures
-   it ([16 §8.7](16%20-%20Interruptions%20and%20Slow%20Networks.md#87-the-proxies-cloudflare-free-plan-and-nginx)).
-2. The server still serialises every model. The pilot shifts the **solve** off the server, not the reads. Measure
-   server CPU per building read against per building solved (phase P0 below). If reads dominate, a later
-   optimisation is a cached, compressed tile bundle (`gis/buildingmodel/tile?…`), shaped to the solver's access
-   pattern.
+1. **Q8 (2026-12-17), measured:** the uplink carries **raw** bytes for the pilot client — it never sends
+   `Accept-Encoding`, so neither nginx gzip nor Cloudflare can fire; both work for clients that do (origin gzip added
+   2026-12-19, 4.4–6.9×; Cloudflare 5.4–8.9× measured). Compression for the pilot needs a client header, which is out
+   of P0's scope ([16 §8.7](16%20-%20Interruptions%20and%20Slow%20Networks.md#87-the-proxies-cloudflare-free-plan-and-nginx)).
+2. The server still serialises every model, but it is **cheap**: 17.31 CPU s for the whole run's reads and storing —
+   **17.3 ms per building solved** (upper bound, background included) and **0.083 %** of the solve (§5.1). Reads do not
+   dominate, so the cached, compressed tile bundle (`gis/buildingmodel/tile?…`) is a **bandwidth** optimisation for the
+   140.5 MB down and the 403 MB up, not a CPU prerequisite; §5.1's first row says go on as designed.
 3. The package itself (≈ 3 MB compressed, once per machine) is irrelevant next to the data.
 
 ## 5. Phases
 | Phase | Work | Exit criterion |
 |---|---|---|
-| **P0 — measure today, no new code** | Run the existing client task `UIWebAPIBuildingSolarRadiationSolveTask` from a workstation against `api.digiproject.uk` for one mid-size county part. Record bytes in and out (a proxy log or `HttpClient` handler counters), wall time, workstation CPU, server CPU during the run, whether responses are compressed, the proxy's `client_max_body_size` and `proxy_read_timeout`, and the time to re-read the references of the county part (decides R5) | A table of real figures replacing the §4 estimate, and the row of §5.1 that applies |
+| **P0 — measure today, no new code** | Run the existing client task `UIWebAPIBuildingSolarRadiationSolveTask` from a workstation against `api.digiproject.uk` for one mid-size county part. Record bytes in and out (a proxy log or `HttpClient` handler counters), wall time, workstation CPU, server CPU during the run, whether responses are compressed, the proxy's `client_max_body_size` and `proxy_read_timeout`, and the time to re-read the references of the county part (decides R5) | A table of real figures replacing the §4 estimate, and the row of §5.1 that applies — **both delivered 2026-12-19** |
 | P1 — refactors | R2 (and R3 if cheap), with the types of a tile and of its result | GIS tray unchanged in behaviour; facts green |
 | P2 — package, server steps and workflow | `DiGi.Node.Packages.Solar` (a step), publish, closure check, sign, upload; then the server steps `server.gis.buildingtiles`, `server.gis.epw` and `server.gis.storesolarradiation`, whose spot check uses the compute of R2; the signed system workflow definition | The package passes the closure check, and the canary node runs it on a tile artifact; the sink refuses a result for a building outside its tile |
 | P3 — end to end | Run from Settings → Nodes on one machine, cancel mid-run, re-run with `skipExisting`, compare results with a server run on the same county | Results match within the limits of [07 §6.2](07%20-%20Security.md#62-how-much-a-solar-result-may-differ-d100) (D100). Cancellation ≤ 15 s. A job queued for an idle machine starts within 2 s (long-poll, D39). Progress visible in both UIs |
@@ -129,6 +165,13 @@ report names both processors, because the two times come from different machines
 | Up to 25 % | Go on as designed |
 | Over 25 %, up to 50 % | The cached, compressed tile bundle (§4, conclusion 2) is built before the pilot |
 | Over 50 % | Phase 2 does not start with this task; the owner chooses another pilot task |
+
+**P0 (2026-12-19): the row that applies is "Up to 25 % — Go on as designed."** Measured: server CPU for the reads and
+the storing **17.31 s** (Ryzen 7 5825U; an upper bound, it includes unrelated background load) against the solve's
+**20,762 s** of process CPU (Ryzen 9 9950X; the solver's summed job time, 30,426 s, would give 0.057 %) = **0.083 %**.
+The 2 % spot check, calculated from the solve because P0 has none (0.02 × the solve: 415 s at equal speed, ≈ 830 s
+allowing for the slower server CPU), lifts the share to **≈ 4 %** at the outside — still far inside the first row. The
+pilot proceeds as designed; the tile bundle of §4 conclusion 2 is a bandwidth optimisation, not a prerequisite.
 
 ## 6. Acceptance criteria (pilot done)
 - A user installs DiGi Node from Settings → Nodes, pairs it, and sees it green within 15 s.
