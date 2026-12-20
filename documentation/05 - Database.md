@@ -276,6 +276,7 @@ by SQL, only through `IUserDirectory` (§1.1).
 | `users.script_author` `boolean NOT NULL DEFAULT false` | "May write own scripts" | [06 §4.3](06%20-%20Script%20Execution%20and%20Packages.md#43-who-may-write-scripts-and-the-record-d106) (D106) | Phase 4 |
 | `users.assistant_machines` `boolean NOT NULL DEFAULT false` | "Assistant may use machines" | [19 §1.1](19%20-%20AI%20Permissions.md#11-who-may-let-the-assistant-use-machines-d107) (D107) | Phase 5 |
 | `users.assistant_access` `smallint NOT NULL DEFAULT 0` | `AssistantAccess`: who may chat, and with which models. `0` = never set, counts as Off | [23 §8](23%20-%20Own%20AI%20Models.md#8-who-may-use-an-own-model-d112) (D112) | M2 |
+| `users.sessions_valid_from` `timestamptz NULL` | When the account's sessions became valid: a token issued before it is refused. `NULL` = no session ended, so a database that gains the column keeps the sessions it has. Moved by a password change, in the same transaction as the password | [21 §7](21%20-%20E-mail%20System.md#7-changes-in-existing-flows) | 1.18 |
 | `user_model` | The account's own AI models, with the encrypted key | [23 §11](23%20-%20Own%20AI%20Models.md#11-data-routes-and-code) (D109) | M2 |
 | `assistant_usage` | Messages and tokens per account and day | [23 §11](23%20-%20Own%20AI%20Models.md#11-data-routes-and-code) (D116) | M2 |
 | `assistant_setting` | The limits of the assistants, for everybody and per account | [24 §6](24%20-%20Settings.md#6-storage-and-code) (D124) | M2 |
