@@ -1,0 +1,796 @@
+#### [DiGi\.Node](DiGi.Node.Overview.md 'DiGi\.Node\.Overview')
+
+## DiGi\.Node Namespace
+### Classes
+
+<a name='DiGi.Node.Convert'></a>
+
+## Convert Class
+
+Provides the conversions of DiGi Node\.
+
+```csharp
+public static class Convert
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Convert
+### Methods
+
+<a name='DiGi.Node.Convert.ToSystem_Bytes(thisDiGi.Node.Classes.PackageManifest)'></a>
+
+## Convert\.ToSystem\_Bytes\(this PackageManifest\) Method
+
+Converts a manifest to its canonical bytes, which are the file manifest\.json and what is signed: canonical JSON as UTF\-8 without a byte order mark\.
+
+```csharp
+public static byte[]? ToSystem_Bytes(this DiGi.Node.Classes.PackageManifest? packageManifest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Convert.ToSystem_Bytes(thisDiGi.Node.Classes.PackageManifest).packageManifest'></a>
+
+`packageManifest` [PackageManifest](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageManifest 'DiGi\.Node\.Classes\.PackageManifest')
+
+The manifest\.
+
+#### Returns
+[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
+The bytes, or null when there is no manifest or it has no canonical form\.
+
+<a name='DiGi.Node.Convert.ToSystem_ECParameters(thisDiGi.Node.Classes.PackageKey)'></a>
+
+## Convert\.ToSystem\_ECParameters\(this PackageKey\) Method
+
+Converts a public key to the parameters of an ECDSA P\-256 key\. Only the 91\-byte SubjectPublicKeyInfo of an uncompressed P\-256 point is accepted; whether the point lies on the curve is checked when the key is used\.
+
+```csharp
+public static System.Nullable<System.Security.Cryptography.ECParameters> ToSystem_ECParameters(this DiGi.Node.Classes.PackageKey? packageKey);
+```
+#### Parameters
+
+<a name='DiGi.Node.Convert.ToSystem_ECParameters(thisDiGi.Node.Classes.PackageKey).packageKey'></a>
+
+`packageKey` [PackageKey](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageKey 'DiGi\.Node\.Classes\.PackageKey')
+
+The public key\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Security\.Cryptography\.ECParameters](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.ecparameters 'System\.Security\.Cryptography\.ECParameters')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+The parameters, or null when the text is not such a key\.
+
+<a name='DiGi.Node.Create'></a>
+
+## Create Class
+
+Provides static factory methods for the objects of DiGi Node\.
+
+```csharp
+public static class Create
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Create
+### Methods
+
+<a name='DiGi.Node.Create.CapabilityRoutes()'></a>
+
+## Create\.CapabilityRoutes\(\) Method
+
+Creates the table of the API routes each capability opens\. It is compiled into the tray, so a new route needs a tray release\.
+
+The routes are exact, without wildcards, and each names its query parameters: the API ignores an unknown one silently. A capability that opens no route is not in the table. Every call returns a fresh list.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.Node.Classes.CapabilityRoute> CapabilityRoutes();
+```
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[CapabilityRoute](DiGi.Node.Classes.md#DiGi.Node.Classes.CapabilityRoute 'DiGi\.Node\.Classes\.CapabilityRoute')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The routes\.
+
+<a name='DiGi.Node.Create.NodeSettingDefinitions()'></a>
+
+## Create\.NodeSettingDefinitions\(\) Method
+
+Creates the list of all settings with their defaults and ranges\. The list is code, not data: without any stored value every limit has its agreed value\. Keys are added, never renamed\.
+
+Every call returns a fresh list.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.Node.Classes.NodeSettingDefinition> NodeSettingDefinitions();
+```
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeSettingDefinition](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingDefinition 'DiGi\.Node\.Classes\.NodeSettingDefinition')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The settings of the operator, the free choices of a user and the settings at the machine, in the order the documents list them\.
+
+<a name='DiGi.Node.Create.PackageResources(DiGi.Node.Classes.PackageResources)'></a>
+
+## Create\.PackageResources\(PackageResources\) Method
+
+Creates the reservation of one job with the defaults filled in: one thread at least, as many as are free preferred, and one process\.
+
+```csharp
+public static DiGi.Node.Classes.PackageResources PackageResources(DiGi.Node.Classes.PackageResources? packageResources);
+```
+#### Parameters
+
+<a name='DiGi.Node.Create.PackageResources(DiGi.Node.Classes.PackageResources).packageResources'></a>
+
+`packageResources` [PackageResources](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageResources 'DiGi\.Node\.Classes\.PackageResources')
+
+The declared resources, or null when the package declares none\.
+
+#### Returns
+[PackageResources](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageResources 'DiGi\.Node\.Classes\.PackageResources')  
+The complete resources; no value is null\.
+
+<a name='DiGi.Node.Modify'></a>
+
+## Modify Class
+
+Provides the methods that change an object of DiGi Node\.
+
+```csharp
+public static class Modify
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Modify
+### Methods
+
+<a name='DiGi.Node.Modify.AppendCanonicalJson(thisSystem.Text.StringBuilder,System.Text.Json.Nodes.JsonNode)'></a>
+
+## Modify\.AppendCanonicalJson\(this StringBuilder, JsonNode\) Method
+
+Appends the canonical form of a JSON node: keys in ordinal order at every level, no whitespace outside strings, object members without a value left out, whole numbers only\.
+
+Strings are escaped here and not by the serializer, whose escaping may change with its version. Only the quotation mark, the backslash and control characters are escaped.
+
+```csharp
+public static bool AppendCanonicalJson(this System.Text.StringBuilder? stringBuilder, System.Text.Json.Nodes.JsonNode? jsonNode);
+```
+#### Parameters
+
+<a name='DiGi.Node.Modify.AppendCanonicalJson(thisSystem.Text.StringBuilder,System.Text.Json.Nodes.JsonNode).stringBuilder'></a>
+
+`stringBuilder` [System\.Text\.StringBuilder](https://learn.microsoft.com/en-us/dotnet/api/system.text.stringbuilder 'System\.Text\.StringBuilder')
+
+The text to append to\.
+
+<a name='DiGi.Node.Modify.AppendCanonicalJson(thisSystem.Text.StringBuilder,System.Text.Json.Nodes.JsonNode).jsonNode'></a>
+
+`jsonNode` [System\.Text\.Json\.Nodes\.JsonNode](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonnode 'System\.Text\.Json\.Nodes\.JsonNode')
+
+The node; null is written as a JSON null\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the node was appended; false when it has no canonical form, and the text is then not usable\.
+
+<a name='DiGi.Node.Query'></a>
+
+## Query Class
+
+Provides the read\-only rules of DiGi Node\.
+
+```csharp
+public static class Query
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Query
+### Methods
+
+<a name='DiGi.Node.Query.CpuPercent(System.Nullable_int_)'></a>
+
+## Query\.CpuPercent\(Nullable\<int\>\) Method
+
+Gets the processor load to store for a reported one\.
+
+```csharp
+public static System.Nullable<int> CpuPercent(System.Nullable<int> cpuPercent);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.CpuPercent(System.Nullable_int_).cpuPercent'></a>
+
+`cpuPercent` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The reported load in percent\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+The load, or null when it is missing or outside 0\-100\.
+
+<a name='DiGi.Node.Query.CpuPercent(thisDiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus)'></a>
+
+## Query\.CpuPercent\(this Node, NodeStatus\) Method
+
+Gets the processor load of a machine to show beside its status\.
+
+```csharp
+public static System.Nullable<int> CpuPercent(this DiGi.Node.Classes.Node? node, DiGi.Node.Enums.NodeStatus nodeStatus);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.CpuPercent(thisDiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus).node'></a>
+
+`node` [Node](DiGi.Node.Classes.md#DiGi.Node.Classes.Node 'DiGi\.Node\.Classes\.Node')
+
+The machine\.
+
+<a name='DiGi.Node.Query.CpuPercent(thisDiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus).nodeStatus'></a>
+
+`nodeStatus` [NodeStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus 'DiGi\.Node\.Enums\.NodeStatus')
+
+The derived status of the machine\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+The load, or null when it is unknown or the status means that the last value is old\.
+
+<a name='DiGi.Node.Query.IsCapabilityAllowed(string,DiGi.Node.Enums.PackageTrust)'></a>
+
+## Query\.IsCapabilityAllowed\(string, PackageTrust\) Method
+
+Determines whether a package of a trust level may have a capability\. This is the ceiling compiled into the tray: a server can ask for less, never for more\.
+
+Everything not named here is refused, so an unknown name, every `gis.write.*` and [NetworkAny](DiGi.Node.Constants.md#DiGi.Node.Constants.Capability.NetworkAny 'DiGi\.Node\.Constants\.Capability\.NetworkAny') are.
+
+```csharp
+public static bool IsCapabilityAllowed(string? capability, DiGi.Node.Enums.PackageTrust packageTrust);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsCapabilityAllowed(string,DiGi.Node.Enums.PackageTrust).capability'></a>
+
+`capability` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The capability, compared exactly\.
+
+<a name='DiGi.Node.Query.IsCapabilityAllowed(string,DiGi.Node.Enums.PackageTrust).packageTrust'></a>
+
+`packageTrust` [PackageTrust](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageTrust 'DiGi\.Node\.Enums\.PackageTrust')
+
+The trust level of the package\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the capability is allowed; otherwise, false\.
+
+<a name='DiGi.Node.Query.IsPackagePathValid(string)'></a>
+
+## Query\.IsPackagePathValid\(string\) Method
+
+Determines whether the path of a package file is safe to extract on Windows: relative, with forward slashes, inside one of the package folders, and without a segment Windows would read as something else\.
+
+```csharp
+public static bool IsPackagePathValid(string? path);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsPackagePathValid(string).path'></a>
+
+`path` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The path from the manifest\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the path is safe; otherwise, false\.
+
+<a name='DiGi.Node.Query.IsSignatureValid(thisDiGi.Node.Classes.PackageKey,byte[],DiGi.Node.Classes.PackageSignature)'></a>
+
+## Query\.IsSignatureValid\(this PackageKey, byte\[\], PackageSignature\) Method
+
+Determines whether a signature over some bytes was made with a key\. The signature must be ECDSA P\-256 with SHA\-256 in IEEE P1363 encoding \(64 bytes\) and name the key\.
+
+```csharp
+public static bool IsSignatureValid(this DiGi.Node.Classes.PackageKey? packageKey, byte[]? bytes, DiGi.Node.Classes.PackageSignature? packageSignature);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsSignatureValid(thisDiGi.Node.Classes.PackageKey,byte[],DiGi.Node.Classes.PackageSignature).packageKey'></a>
+
+`packageKey` [PackageKey](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageKey 'DiGi\.Node\.Classes\.PackageKey')
+
+The public key\.
+
+<a name='DiGi.Node.Query.IsSignatureValid(thisDiGi.Node.Classes.PackageKey,byte[],DiGi.Node.Classes.PackageSignature).bytes'></a>
+
+`bytes` [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The signed bytes\.
+
+<a name='DiGi.Node.Query.IsSignatureValid(thisDiGi.Node.Classes.PackageKey,byte[],DiGi.Node.Classes.PackageSignature).packageSignature'></a>
+
+`packageSignature` [PackageSignature](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageSignature 'DiGi\.Node\.Classes\.PackageSignature')
+
+The signature\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the signature is valid; false otherwise, also for a missing value or an unusable key\.
+
+<a name='DiGi.Node.Query.IsValid(thisDiGi.Node.Classes.PackageKeyList,System.DateTimeOffset)'></a>
+
+## Query\.IsValid\(this PackageKeyList, DateTimeOffset\) Method
+
+Determines whether a key list still counts\. This checks the time only: the caller has already checked the signature of the list and its serial\.
+
+```csharp
+public static bool IsValid(this DiGi.Node.Classes.PackageKeyList? packageKeyList, System.DateTimeOffset now);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsValid(thisDiGi.Node.Classes.PackageKeyList,System.DateTimeOffset).packageKeyList'></a>
+
+`packageKeyList` [PackageKeyList](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageKeyList 'DiGi\.Node\.Classes\.PackageKeyList')
+
+The key list\.
+
+<a name='DiGi.Node.Query.IsValid(thisDiGi.Node.Classes.PackageKeyList,System.DateTimeOffset).now'></a>
+
+`now` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The current time\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True until the end of its validity; false without a list or without an end\.
+
+<a name='DiGi.Node.Query.IsVersionSupported(string,string)'></a>
+
+## Query\.IsVersionSupported\(string, string\) Method
+
+Determines whether an application version is at least the minimum version\. Versions are compared as numbers, and a missing part counts as 0, so "1\.0" equals "1\.0\.0"\.
+
+```csharp
+public static bool IsVersionSupported(string? version, string? minimumVersion);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsVersionSupported(string,string).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the application\. One that cannot be read is not supported\.
+
+<a name='DiGi.Node.Query.IsVersionSupported(string,string).minimumVersion'></a>
+
+`minimumVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The minimum version, or null when there is none\. One that cannot be read supports nothing\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the version is supported; otherwise, false\.
+
+<a name='DiGi.Node.Query.MaxAttempts(thisDiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.PackageTrust)'></a>
+
+## Query\.MaxAttempts\(this PackageExecution, PackageTrust\) Method
+
+Gets the number of claims a job may take, after the cap of the trust level: 1 when the package is not idempotent, at most 5 for a system package and 3 for a user package\.
+
+The server sets [Idempotent](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageExecution.Idempotent 'DiGi\.Node\.Classes\.PackageExecution\.Idempotent') for every step before it calls this, because a step is idempotent by construction.
+
+```csharp
+public static int MaxAttempts(this DiGi.Node.Classes.PackageExecution? packageExecution, DiGi.Node.Enums.PackageTrust packageTrust);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.MaxAttempts(thisDiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.PackageTrust).packageExecution'></a>
+
+`packageExecution` [PackageExecution](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageExecution 'DiGi\.Node\.Classes\.PackageExecution')
+
+The execution rules of the package, or null for a package that is not idempotent\.
+
+<a name='DiGi.Node.Query.MaxAttempts(thisDiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.PackageTrust).packageTrust'></a>
+
+`packageTrust` [PackageTrust](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageTrust 'DiGi\.Node\.Enums\.PackageTrust')
+
+The trust level of the package\.
+
+#### Returns
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')  
+The number of claims; 0 for an unknown trust level\.
+
+<a name='DiGi.Node.Query.NodeFitItems(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.MachineRequirement,bool,int,System.Nullable_int_)'></a>
+
+## Query\.NodeFitItems\(this NodeSpecification, MachineRequirement, bool, int, Nullable\<int\>\) Method
+
+Gets every value of one requirement a machine does not meet\. An unknown value of the machine never meets a requirement, except the download speed, which is not compared until it is measured\.
+
+The battery is not part of this, because it is a live value: see [NodeFitResult\(this NodeSpecification, PackageRequirements, int, Nullable&lt;bool&gt;, Nullable&lt;bool&gt;, Nullable&lt;int&gt;\)](DiGi.Node.md#DiGi.Node.Query.NodeFitResult(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.PackageRequirements,int,System.Nullable_bool_,System.Nullable_bool_,System.Nullable_int_) 'DiGi\.Node\.Query\.NodeFitResult\(this DiGi\.Node\.Classes\.NodeSpecification, DiGi\.Node\.Classes\.PackageRequirements, int, System\.Nullable\<bool\>, System\.Nullable\<bool\>, System\.Nullable\<int\>\)').
+
+```csharp
+public static System.Collections.Generic.List<DiGi.Node.Classes.NodeFitItem> NodeFitItems(this DiGi.Node.Classes.NodeSpecification? nodeSpecification, DiGi.Node.Classes.MachineRequirement? machineRequirement, bool isMinimum, int maxCpuPercent, System.Nullable<int> downKbps=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeFitItems(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.MachineRequirement,bool,int,System.Nullable_int_).nodeSpecification'></a>
+
+`nodeSpecification` [NodeSpecification](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSpecification 'DiGi\.Node\.Classes\.NodeSpecification')
+
+The specification of the machine\.
+
+<a name='DiGi.Node.Query.NodeFitItems(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.MachineRequirement,bool,int,System.Nullable_int_).machineRequirement'></a>
+
+`machineRequirement` [MachineRequirement](DiGi.Node.Classes.md#DiGi.Node.Classes.MachineRequirement 'DiGi\.Node\.Classes\.MachineRequirement')
+
+The requirement, or null when there is none\.
+
+<a name='DiGi.Node.Query.NodeFitItems(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.MachineRequirement,bool,int,System.Nullable_int_).isMinimum'></a>
+
+`isMinimum` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the requirement is a minimum\. The download speed is compared only in a recommendation\.
+
+<a name='DiGi.Node.Query.NodeFitItems(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.MachineRequirement,bool,int,System.Nullable_int_).maxCpuPercent'></a>
+
+`maxCpuPercent` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The processor share for jobs in percent, set at the machine\.
+
+<a name='DiGi.Node.Query.NodeFitItems(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.MachineRequirement,bool,int,System.Nullable_int_).downKbps'></a>
+
+`downKbps` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The measured download speed in kbit/s, or null when it is not measured\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeFitItem](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeFitItem 'DiGi\.Node\.Classes\.NodeFitItem')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The unmet values; empty when there are none\.
+
+<a name='DiGi.Node.Query.NodeFitResult(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.PackageRequirements,int,System.Nullable_bool_,System.Nullable_bool_,System.Nullable_int_)'></a>
+
+## Query\.NodeFitResult\(this NodeSpecification, PackageRequirements, int, Nullable\<bool\>, Nullable\<bool\>, Nullable\<int\>\) Method
+
+Gets the verdict whether a machine can run a package\. The claim of the server applies the minimums in SQL, so a change here needs the same change there\.
+
+```csharp
+public static DiGi.Node.Classes.NodeFitResult NodeFitResult(this DiGi.Node.Classes.NodeSpecification? nodeSpecification, DiGi.Node.Classes.PackageRequirements? packageRequirements, int maxCpuPercent, System.Nullable<bool> onBattery=null, System.Nullable<bool> runOnBattery=null, System.Nullable<int> downKbps=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeFitResult(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.PackageRequirements,int,System.Nullable_bool_,System.Nullable_bool_,System.Nullable_int_).nodeSpecification'></a>
+
+`nodeSpecification` [NodeSpecification](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSpecification 'DiGi\.Node\.Classes\.NodeSpecification')
+
+The specification of the machine\. Without one nothing fits\.
+
+<a name='DiGi.Node.Query.NodeFitResult(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.PackageRequirements,int,System.Nullable_bool_,System.Nullable_bool_,System.Nullable_int_).packageRequirements'></a>
+
+`packageRequirements` [PackageRequirements](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageRequirements 'DiGi\.Node\.Classes\.PackageRequirements')
+
+The requirements of the package, or null when it has none\.
+
+<a name='DiGi.Node.Query.NodeFitResult(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.PackageRequirements,int,System.Nullable_bool_,System.Nullable_bool_,System.Nullable_int_).maxCpuPercent'></a>
+
+`maxCpuPercent` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The processor share for jobs in percent, set at the machine\.
+
+<a name='DiGi.Node.Query.NodeFitResult(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.PackageRequirements,int,System.Nullable_bool_,System.Nullable_bool_,System.Nullable_int_).onBattery'></a>
+
+`onBattery` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The live answer whether the machine is on battery; null counts as no, because a desktop reports none\.
+
+<a name='DiGi.Node.Query.NodeFitResult(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.PackageRequirements,int,System.Nullable_bool_,System.Nullable_bool_,System.Nullable_int_).runOnBattery'></a>
+
+`runOnBattery` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The setting at the machine whether jobs run on battery; null counts as no\.
+
+<a name='DiGi.Node.Query.NodeFitResult(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.PackageRequirements,int,System.Nullable_bool_,System.Nullable_bool_,System.Nullable_int_).downKbps'></a>
+
+`downKbps` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The measured download speed in kbit/s, or null when it is not measured\.
+
+#### Returns
+[NodeFitResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeFitResult 'DiGi\.Node\.Classes\.NodeFitResult')  
+The verdict with every unmet value, minimums first\.
+
+<a name='DiGi.Node.Query.NodeJobStatus(thisDiGi.Node.Classes.NodeJob,System.DateTimeOffset,int,System.Nullable_System.DateTimeOffset_)'></a>
+
+## Query\.NodeJobStatus\(this NodeJob, DateTimeOffset, int, Nullable\<DateTimeOffset\>\) Method
+
+Derives the status of a job that counts now, as the sweep of the server will store it: a job whose lease ran out is interrupted, and one that was being cancelled is cancelled, or queued again when it was handed back\.
+
+```csharp
+public static DiGi.Node.Enums.NodeJobStatus NodeJobStatus(this DiGi.Node.Classes.NodeJob? nodeJob, System.DateTimeOffset now, int leaseSeconds, System.Nullable<System.DateTimeOffset> graceEndsAt=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeJobStatus(thisDiGi.Node.Classes.NodeJob,System.DateTimeOffset,int,System.Nullable_System.DateTimeOffset_).nodeJob'></a>
+
+`nodeJob` [NodeJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJob 'DiGi\.Node\.Classes\.NodeJob')
+
+The job\.
+
+<a name='DiGi.Node.Query.NodeJobStatus(thisDiGi.Node.Classes.NodeJob,System.DateTimeOffset,int,System.Nullable_System.DateTimeOffset_).now'></a>
+
+`now` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The current time\.
+
+<a name='DiGi.Node.Query.NodeJobStatus(thisDiGi.Node.Classes.NodeJob,System.DateTimeOffset,int,System.Nullable_System.DateTimeOffset_).leaseSeconds'></a>
+
+`leaseSeconds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of seconds a lease lasts without a renewal\.
+
+<a name='DiGi.Node.Query.NodeJobStatus(thisDiGi.Node.Classes.NodeJob,System.DateTimeOffset,int,System.Nullable_System.DateTimeOffset_).graceEndsAt'></a>
+
+`graceEndsAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The end of the time after a server start in which no lease runs out, or null when there is none\.
+
+#### Returns
+[NodeJobStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobStatus 'DiGi\.Node\.Enums\.NodeJobStatus')  
+The status, or [Undefined](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobStatus.Undefined 'DiGi\.Node\.Enums\.NodeJobStatus\.Undefined') when there is no job\.
+
+<a name='DiGi.Node.Query.NodeLoadLevel(System.Nullable_int_)'></a>
+
+## Query\.NodeLoadLevel\(Nullable\<int\>\) Method
+
+Gets the level of a processor load\.
+
+```csharp
+public static DiGi.Node.Enums.NodeLoadLevel NodeLoadLevel(System.Nullable<int> cpuPercent);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeLoadLevel(System.Nullable_int_).cpuPercent'></a>
+
+`cpuPercent` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The load in percent\.
+
+#### Returns
+[NodeLoadLevel](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeLoadLevel 'DiGi\.Node\.Enums\.NodeLoadLevel')  
+Low below 60 %, elevated below 85 %, otherwise high; [Undefined](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeLoadLevel.Undefined 'DiGi\.Node\.Enums\.NodeLoadLevel\.Undefined') when the load is missing or outside 0\-100\.
+
+<a name='DiGi.Node.Query.NodeSettingResult(string,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_)'></a>
+
+## Query\.NodeSettingResult\(string, Nullable\<long\>, Nullable\<long\>, Nullable\<long\>\) Method
+
+Gets the value of a setting that counts for an account, and the level it comes from\.
+
+```csharp
+public static DiGi.Node.Classes.NodeSettingResult? NodeSettingResult(string? key, System.Nullable<long> platformValue, System.Nullable<long> accountValue, System.Nullable<long> userValue);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeSettingResult(string,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The key of the setting\.
+
+<a name='DiGi.Node.Query.NodeSettingResult(string,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_).platformValue'></a>
+
+`platformValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The stored value for everybody, or null when there is none\.
+
+<a name='DiGi.Node.Query.NodeSettingResult(string,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_).accountValue'></a>
+
+`accountValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The stored value of the operator for the account, or null when there is none\.
+
+<a name='DiGi.Node.Query.NodeSettingResult(string,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_).userValue'></a>
+
+`userValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The stored own value of the account, or null when there is none\.
+
+#### Returns
+[NodeSettingResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingResult 'DiGi\.Node\.Classes\.NodeSettingResult')  
+The result, or null when no setting has the key\.
+
+<a name='DiGi.Node.Query.NodeSettingResult(thisDiGi.Node.Classes.NodeSettingDefinition,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_)'></a>
+
+## Query\.NodeSettingResult\(this NodeSettingDefinition, Nullable\<long\>, Nullable\<long\>, Nullable\<long\>\) Method
+
+Gets the value of a setting that counts for an account, and the level it comes from\.
+
+The allowed value is the one of the operator for the account, else the one for everybody, else the default. The own value of the user can only tighten it, so the smaller one counts; a free choice replaces it. A value at a level the setting does not have is ignored, and one outside its range counts as the nearest end.
+
+```csharp
+public static DiGi.Node.Classes.NodeSettingResult? NodeSettingResult(this DiGi.Node.Classes.NodeSettingDefinition? nodeSettingDefinition, System.Nullable<long> platformValue, System.Nullable<long> accountValue, System.Nullable<long> userValue);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeSettingResult(thisDiGi.Node.Classes.NodeSettingDefinition,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_).nodeSettingDefinition'></a>
+
+`nodeSettingDefinition` [NodeSettingDefinition](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingDefinition 'DiGi\.Node\.Classes\.NodeSettingDefinition')
+
+The setting\.
+
+<a name='DiGi.Node.Query.NodeSettingResult(thisDiGi.Node.Classes.NodeSettingDefinition,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_).platformValue'></a>
+
+`platformValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The stored value for everybody, or null when there is none\.
+
+<a name='DiGi.Node.Query.NodeSettingResult(thisDiGi.Node.Classes.NodeSettingDefinition,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_).accountValue'></a>
+
+`accountValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The stored value of the operator for the account, or null when there is none\.
+
+<a name='DiGi.Node.Query.NodeSettingResult(thisDiGi.Node.Classes.NodeSettingDefinition,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_).userValue'></a>
+
+`userValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The stored own value of the account, or null when there is none\.
+
+#### Returns
+[NodeSettingResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingResult 'DiGi\.Node\.Classes\.NodeSettingResult')  
+The result, or null when there is no setting\.
+
+<a name='DiGi.Node.Query.NodeStatus(thisDiGi.Node.Classes.Node,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJob_,DiGi.Node.Classes.NodeStatusOptions,bool,System.DateTimeOffset)'></a>
+
+## Query\.NodeStatus\(this Node, IEnumerable\<NodeJob\>, NodeStatusOptions, bool, DateTimeOffset\) Method
+
+Derives the status of a machine\. The first rule that matches wins, in the order of the values of [NodeStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus 'DiGi\.Node\.Enums\.NodeStatus')\. The result is never stored, so a dead node cannot stay "green"\.
+
+A sandbox check without a result counts as failed, because such a machine gets no jobs. A machine that installs an update counts as busy, because it claims nothing.
+
+```csharp
+public static DiGi.Node.Enums.NodeStatus NodeStatus(this DiGi.Node.Classes.Node? node, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeJob>? nodeJobs, DiGi.Node.Classes.NodeStatusOptions? nodeStatusOptions, bool heartbeatHeld, System.DateTimeOffset now);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeStatus(thisDiGi.Node.Classes.Node,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJob_,DiGi.Node.Classes.NodeStatusOptions,bool,System.DateTimeOffset).node'></a>
+
+`node` [Node](DiGi.Node.Classes.md#DiGi.Node.Classes.Node 'DiGi\.Node\.Classes\.Node')
+
+The machine\.
+
+<a name='DiGi.Node.Query.NodeStatus(thisDiGi.Node.Classes.Node,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJob_,DiGi.Node.Classes.NodeStatusOptions,bool,System.DateTimeOffset).nodeJobs'></a>
+
+`nodeJobs` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJob 'DiGi\.Node\.Classes\.NodeJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The jobs of the machine; jobs of other machines are ignored\.
+
+<a name='DiGi.Node.Query.NodeStatus(thisDiGi.Node.Classes.Node,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJob_,DiGi.Node.Classes.NodeStatusOptions,bool,System.DateTimeOffset).nodeStatusOptions'></a>
+
+`nodeStatusOptions` [NodeStatusOptions](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeStatusOptions 'DiGi\.Node\.Classes\.NodeStatusOptions')
+
+The server values, or null for the defaults\.
+
+<a name='DiGi.Node.Query.NodeStatus(thisDiGi.Node.Classes.Node,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJob_,DiGi.Node.Classes.NodeStatusOptions,bool,System.DateTimeOffset).heartbeatHeld'></a>
+
+`heartbeatHeld` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the server holds a heartbeat of the machine open now, which counts as hearing from it now\.
+
+<a name='DiGi.Node.Query.NodeStatus(thisDiGi.Node.Classes.Node,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJob_,DiGi.Node.Classes.NodeStatusOptions,bool,System.DateTimeOffset).now'></a>
+
+`now` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The current time\.
+
+#### Returns
+[NodeStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus 'DiGi\.Node\.Enums\.NodeStatus')  
+The status, or [Undefined](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus.Undefined 'DiGi\.Node\.Enums\.NodeStatus\.Undefined') when there is no machine\.
+
+<a name='DiGi.Node.Query.PackageVerificationResult(byte[],DiGi.Node.Classes.PackageSignature,System.IO.Stream,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,DiGi.Node.Classes.PackageKeyList,int,System.DateTimeOffset)'></a>
+
+## Query\.PackageVerificationResult\(byte\[\], PackageSignature, Stream, IEnumerable\<PackageKey\>, PackageKeyList, int, DateTimeOffset\) Method
+
+Gets the answer whether a package may be loaded\. The checks run in this order: the signature, the manifest, the files, the runtime API, the capabilities\. A missing value is a refusal, never a skipped check\.
+
+The key decides the trust level: a release key signs system packages only, and a server key user packages only. Nothing of the manifest is read before its signature is valid.
+
+The manifest must be its own canonical form, so a field this version does not know is refused and not ignored.
+
+```csharp
+public static DiGi.Node.Classes.PackageVerificationResult PackageVerificationResult(byte[]? bytes, DiGi.Node.Classes.PackageSignature? packageSignature, System.IO.Stream? stream, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackageKey>? packageKeys, DiGi.Node.Classes.PackageKeyList? packageKeyList, int runtimeApi, System.DateTimeOffset now);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.PackageVerificationResult(byte[],DiGi.Node.Classes.PackageSignature,System.IO.Stream,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,DiGi.Node.Classes.PackageKeyList,int,System.DateTimeOffset).bytes'></a>
+
+`bytes` [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The bytes of manifest\.json as received\.
+
+<a name='DiGi.Node.Query.PackageVerificationResult(byte[],DiGi.Node.Classes.PackageSignature,System.IO.Stream,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,DiGi.Node.Classes.PackageKeyList,int,System.DateTimeOffset).packageSignature'></a>
+
+`packageSignature` [PackageSignature](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageSignature 'DiGi\.Node\.Classes\.PackageSignature')
+
+The signature of these bytes\.
+
+<a name='DiGi.Node.Query.PackageVerificationResult(byte[],DiGi.Node.Classes.PackageSignature,System.IO.Stream,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,DiGi.Node.Classes.PackageKeyList,int,System.DateTimeOffset).stream'></a>
+
+`stream` [System\.IO\.Stream](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream 'System\.IO\.Stream')
+
+The package as a readable and seekable stream, which is left open\. The caller extracts from this same stream, so the files cannot change after the check\.
+
+<a name='DiGi.Node.Query.PackageVerificationResult(byte[],DiGi.Node.Classes.PackageSignature,System.IO.Stream,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,DiGi.Node.Classes.PackageKeyList,int,System.DateTimeOffset).packageKeys'></a>
+
+`packageKeys` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[PackageKey](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageKey 'DiGi\.Node\.Classes\.PackageKey')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The release keys compiled into the application\.
+
+<a name='DiGi.Node.Query.PackageVerificationResult(byte[],DiGi.Node.Classes.PackageSignature,System.IO.Stream,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,DiGi.Node.Classes.PackageKeyList,int,System.DateTimeOffset).packageKeyList'></a>
+
+`packageKeyList` [PackageKeyList](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageKeyList 'DiGi\.Node\.Classes\.PackageKeyList')
+
+The list of server keys, whose own signature and serial the caller has checked\.
+
+<a name='DiGi.Node.Query.PackageVerificationResult(byte[],DiGi.Node.Classes.PackageSignature,System.IO.Stream,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,DiGi.Node.Classes.PackageKeyList,int,System.DateTimeOffset).runtimeApi'></a>
+
+`runtimeApi` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The highest runtime API version the worker supports\.
+
+<a name='DiGi.Node.Query.PackageVerificationResult(byte[],DiGi.Node.Classes.PackageSignature,System.IO.Stream,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,DiGi.Node.Classes.PackageKeyList,int,System.DateTimeOffset).now'></a>
+
+`now` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The current time\.
+
+#### Returns
+[PackageVerificationResult](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageVerificationResult 'DiGi\.Node\.Classes\.PackageVerificationResult')  
+The result; [Verified](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageVerificationResult.Verified 'DiGi\.Node\.Classes\.PackageVerificationResult\.Verified') is true only when every check passed\.
+
+<a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.PackageManifest)'></a>
+
+## Query\.RejectionMessage\(this PackageManifest\) Method
+
+Gets the first rule a manifest breaks\. The publishing route and the tray both use it\. It checks neither the signature nor the runtime API nor the capabilities, see [PackageVerificationResult\(byte\[\], PackageSignature, Stream, IEnumerable&lt;PackageKey&gt;, PackageKeyList, int, DateTimeOffset\)](DiGi.Node.md#DiGi.Node.Query.PackageVerificationResult(byte[],DiGi.Node.Classes.PackageSignature,System.IO.Stream,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,DiGi.Node.Classes.PackageKeyList,int,System.DateTimeOffset) 'DiGi\.Node\.Query\.PackageVerificationResult\(byte\[\], DiGi\.Node\.Classes\.PackageSignature, System\.IO\.Stream, System\.Collections\.Generic\.IEnumerable\<DiGi\.Node\.Classes\.PackageKey\>, DiGi\.Node\.Classes\.PackageKeyList, int, System\.DateTimeOffset\)')\.
+
+```csharp
+public static string? RejectionMessage(this DiGi.Node.Classes.PackageManifest? packageManifest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.PackageManifest).packageManifest'></a>
+
+`packageManifest` [PackageManifest](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageManifest 'DiGi\.Node\.Classes\.PackageManifest')
+
+The manifest\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The broken rule, or null when the manifest keeps them all\.
+
+<a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.PackageManifest,byte[],System.IO.Stream)'></a>
+
+## Query\.RejectionMessage\(this PackageManifest, byte\[\], Stream\) Method
+
+Gets the first difference between a package file and its manifest: every listed file must be there once with its size and SHA\-256, and nothing else but the manifest itself\.
+
+No more bytes of a file are read than the manifest states, so a compressed file cannot fill the memory or the disk.
+
+```csharp
+public static string? RejectionMessage(this DiGi.Node.Classes.PackageManifest? packageManifest, byte[]? bytes, System.IO.Stream? stream);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.PackageManifest,byte[],System.IO.Stream).packageManifest'></a>
+
+`packageManifest` [PackageManifest](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageManifest 'DiGi\.Node\.Classes\.PackageManifest')
+
+The manifest, already checked by the other overload\.
+
+<a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.PackageManifest,byte[],System.IO.Stream).bytes'></a>
+
+`bytes` [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The signed bytes of the manifest\.
+
+<a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.PackageManifest,byte[],System.IO.Stream).stream'></a>
+
+`stream` [System\.IO\.Stream](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream 'System\.IO\.Stream')
+
+The package as a readable and seekable stream, which is left open\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The difference, or null when there is none\.

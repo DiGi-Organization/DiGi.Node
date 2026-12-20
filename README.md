@@ -7,17 +7,17 @@ plus its input. It runs them in an isolated worker process and reports progress 
 cancelled from the tray or from the web page, and it survives its machine being switched off or a slow, unreliable network.
 Later the owner can share a machine with other DiGi accounts.
 
-This repository will hold the shared, UI-free parts:
+This repository holds the shared, UI-free parts:
 
-| Project (planned) | Target | Role |
+| Project | Target | Role |
 |---|---|---|
-| `DiGi.Node` | `netstandard2.0` | Contracts: node, job, package manifest, statuses, progress; `Query`/`Create`/`Modify`/`Convert` |
-| `DiGi.Node.Runtime` | `netstandard2.0` | The only API a script or package sees: `INodeStep` with typed inputs and outputs, progress, checkpoints and cancellation |
-| `DiGi.Node.PostgreSQL` | `net10.0` | Tables and the claim/acknowledge job queue |
-| `DiGi.Node.WebAPI` | `net10.0` | Web API extension on `api.digiproject.uk`: pairing, heartbeat, jobs, packages; the user's machine list |
+| `DiGi.Node` | `netstandard2.0` | Contracts: node, job, package manifest, statuses, progress; `Query`/`Create`/`Modify`/`Convert` (exists) |
+| `DiGi.Node.Runtime` | `netstandard2.0` | The only API a script or package sees: `INodeJobContext` exists; `INodeStep` with typed inputs and outputs is planned |
+| `DiGi.Node.PostgreSQL` | `net10.0` | Tables and the claim/acknowledge job queue (planned) |
+| `DiGi.Node.WebAPI` | `net10.0` | Web API extension on `api.digiproject.uk`: pairing, heartbeat, jobs, packages; the user's machine list (planned) |
 
 > [!IMPORTANT]
-> **Status: design phase (stage 0).** There is no code yet. The design, its research and the open questions are in
+> **Status: phase 1 has started.** The contracts and their rules exist; nothing runs yet. The design, its research and the open questions are in
 > [documentation/](documentation/README.md). Read [Decisions and Open Questions](documentation/13%20-%20Decisions%20and%20Open%20Questions.md)
 > before starting any implementation issue.
 

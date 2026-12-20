@@ -219,7 +219,7 @@ Response:
 - `downKbps` and `rttMs` are the tray's measurements ([16 §8.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#83-the-broker-on-a-slow-or-broken-link)).
 - `specificationHash`, `specification` and `onBattery`: the machine specification (§3.1). The full `specification` is
   sent only when its hash changed or the server asks for it (`specificationRequested: true`); `onBattery` is live.
-- The **status shown on the web is derived** by the server in `Query.NodeStatus(node, now)`. It is not stored, so a dead
+- The **status shown on the web is derived** by the server in `Query.NodeStatus(node, nodeJobs, nodeStatusOptions, heartbeatHeld, now)`. It is not stored, so a dead
   node can never stay "green":
 
 | Status | Dot | Rule (first match wins) |
@@ -228,15 +228,16 @@ Response:
 | Pending | grey ring | Paired, never seen |
 | Update required | amber | `app_version < minimumVersion` (the node gets no jobs) |
 | Windows too old | amber | `os_build` is below `minimumWindowsBuild` or unknown (the node gets no jobs, [09 §6.1](09%20-%20Installer%20and%20Updates.md#61-supported-windows-d90)) |
-| Sandbox check failed | amber | `sandbox_ok = false`. The details say "This machine failed its security check and runs no jobs. Restart DiGi Node, or reinstall it" |
+| Sandbox check failed | amber | `sandbox_ok` is anything but `true`, `NULL` included, because such a machine gets no jobs. The details say "This machine failed its security check and runs no jobs. Restart DiGi Node, or reinstall it" |
 | Checking connection | grey | The server started less than 180 s ago and has not heard from the node since ([16 §7.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#71-after-a-server-restart)) |
 | Unavailable · job waiting | **red** | Unavailable (next row) and it holds an `Interrupted` job; shows the time left in the resume window, or until the 24-hour limit for a job no other machine may run |
 | Unavailable | **red** | No heartbeat held open now, and `now - last_seen_at > maxWaitSeconds + 3 × nextHeartbeatSeconds` (55 s with the defaults; 45 s with long-poll off) |
 | Paused | grey | `state = Paused` |
 | Busy · connection delayed | blue (not pulsing) | It holds a job with a live lease, but `now - last_seen_at > 2 × nextHeartbeatSeconds` ([16 §9](16%20-%20Interruptions%20and%20Slow%20Networks.md#9-node-status-with-an-unreliable-connection)) |
-| Busy | blue (pulsing) | `state = Busy` or it holds a claimed job. A member sees "Busy" without whose job ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
+| Busy | blue (pulsing) | `state = Busy` or `Updating`, or it holds a claimed job. A member sees "Busy" without whose job ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
 | Available | **green** | otherwise |
 
+- A heartbeat held open now counts as hearing from the node now, for "connection delayed" as well.
 - `nextHeartbeatSeconds` lets the server slow every node down under load without a release.
 - `keyListSerial`: when it is higher than the tray's, the tray fetches the release-key-signed server key list
   ([07 §5](07%20-%20Security.md#5-signing-and-key-management)).

@@ -1,0 +1,798 @@
+#### [DiGi\.Node](DiGi.Node.Overview.md 'DiGi\.Node\.Overview')
+
+## DiGi\.Node\.Enums Namespace
+### Enums
+
+<a name='DiGi.Node.Enums.NodeAccessRole'></a>
+
+## NodeAccessRole Enum
+
+The role of an account on a machine\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeAccessRole
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeAccessRole.Undefined'></a>
+
+`Undefined` 0
+
+No role; grants nothing\.
+
+<a name='DiGi.Node.Enums.NodeAccessRole.Owner'></a>
+
+`Owner` 1
+
+One of the equal owners of the machine\.
+
+<a name='DiGi.Node.Enums.NodeAccessRole.Member'></a>
+
+`Member` 2
+
+An invited account that may run its own jobs on the machine\.
+
+<a name='DiGi.Node.Enums.NodeBusyReason'></a>
+
+## NodeBusyReason Enum
+
+Why a node in the state [Busy](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeState.Busy 'DiGi\.Node\.Enums\.NodeState\.Busy') claims nothing\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeBusyReason
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeBusyReason.Undefined'></a>
+
+`Undefined` 0
+
+The node is not busy, or gave no reason\.
+
+<a name='DiGi.Node.Enums.NodeBusyReason.BudgetFull'></a>
+
+`BudgetFull` 1
+
+The reservations or the job limit leave no room for any job\.
+
+<a name='DiGi.Node.Enums.NodeBusyReason.OtherWindowsUser'></a>
+
+`OtherWindowsUser` 2
+
+Another Windows profile on the same PC runs jobs or is due its turn\.
+
+<a name='DiGi.Node.Enums.NodeBusyReason.LowMemory'></a>
+
+`LowMemory` 3
+
+The available memory is below the limit set in the tray\.
+
+<a name='DiGi.Node.Enums.NodeBusyReason.UserActive'></a>
+
+`UserActive` 4
+
+The node works only when idle, and somebody uses the PC\.
+
+<a name='DiGi.Node.Enums.NodeBusyReason.OnBattery'></a>
+
+`OnBattery` 5
+
+The PC is on battery, and running on battery is switched off\.
+
+<a name='DiGi.Node.Enums.NodeFit'></a>
+
+## NodeFit Enum
+
+The verdict whether a machine can run a package\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeFit
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeFit.Undefined'></a>
+
+`Undefined` 0
+
+No verdict\.
+
+<a name='DiGi.Node.Enums.NodeFit.Fits'></a>
+
+`Fits` 1
+
+The machine meets the minimum and the recommendation\.
+
+<a name='DiGi.Node.Enums.NodeFit.BelowRecommended'></a>
+
+`BelowRecommended` 2
+
+The machine meets the minimum, not the recommendation; the job may run\.
+
+<a name='DiGi.Node.Enums.NodeFit.DoesNotFit'></a>
+
+`DoesNotFit` 3
+
+The machine is below a minimum; the claim never gives it the job\.
+
+<a name='DiGi.Node.Enums.NodeJobReason'></a>
+
+## NodeJobReason Enum
+
+Why a job was last interrupted, or why it ended\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeJobReason
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeJobReason.Undefined'></a>
+
+`Undefined` 0
+
+No reason recorded\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.User'></a>
+
+`User` 1
+
+The user cancelled the job\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.NodeOwner'></a>
+
+`NodeOwner` 2
+
+An owner of the machine cancelled the job\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.AccessRevoked'></a>
+
+`AccessRevoked` 3
+
+The creator lost access to the machine\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.NodeDeleted'></a>
+
+`NodeDeleted` 4
+
+The machine was removed\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.LeaseExpired'></a>
+
+`LeaseExpired` 5
+
+The machine went silent until its lease ended\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.Shutdown'></a>
+
+`Shutdown` 6
+
+Windows was shut down\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.Sleep'></a>
+
+`Sleep` 7
+
+The PC went to sleep\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.NodeExit'></a>
+
+`NodeExit` 8
+
+The tray application was closed\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.Update'></a>
+
+`Update` 9
+
+The tray application was updated\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.CompletedElsewhere'></a>
+
+`CompletedElsewhere` 10
+
+Another machine finished the job\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.Timeout'></a>
+
+`Timeout` 11
+
+The job exceeded its wall\-clock limit\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.Crash'></a>
+
+`Crash` 12
+
+The worker process ended unexpectedly\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.PackageRejected'></a>
+
+`PackageRejected` 13
+
+The package failed a check, and nothing of it was loaded\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.LowMemory'></a>
+
+`LowMemory` 14
+
+The tray freed memory for the user's own work\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.UserActive'></a>
+
+`UserActive` 15
+
+A GPU job was interrupted because somebody uses the PC\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.HandedBack'></a>
+
+`HandedBack` 16
+
+The job was returned to the queue\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.ApprovalDenied'></a>
+
+`ApprovalDenied` 17
+
+The user denied the request of a model\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.ApprovalExpired'></a>
+
+`ApprovalExpired` 18
+
+Nobody answered the request of a model in time\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.AiPaused'></a>
+
+`AiPaused` 19
+
+The user paused AI requests\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.AccountDeleted'></a>
+
+`AccountDeleted` 20
+
+The account of the creator was deleted\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.PackageDisabled'></a>
+
+`PackageDisabled` 21
+
+The package was disabled while the job was queued\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.AtMachine'></a>
+
+`AtMachine` 22
+
+The person at the machine cancelled the job\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.GpuUnavailable'></a>
+
+`GpuUnavailable` 23
+
+The required GPU could not be used\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.OutputMismatch'></a>
+
+`OutputMismatch` 24
+
+The outputs do not match the manifest\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.OutputLimitExceeded'></a>
+
+`OutputLimitExceeded` 25
+
+The outputs exceed the limit of the manifest\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.QuotaExceeded'></a>
+
+`QuotaExceeded` 26
+
+The storage quota of the account is used up\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.StoppedByOperator'></a>
+
+`StoppedByOperator` 27
+
+The operator stopped the job\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.OnBattery'></a>
+
+`OnBattery` 28
+
+The battery fell to the limit set in the tray\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.NeverStarted'></a>
+
+`NeverStarted` 29
+
+The job waited too long for a machine\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.MemoryLimit'></a>
+
+`MemoryLimit` 30
+
+The job needed more than its own memory limit\.
+
+<a name='DiGi.Node.Enums.NodeJobStatus'></a>
+
+## NodeJobStatus Enum
+
+The status of a job\. Terminal values are 10 and above, so "active" is a comparison with 10\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeJobStatus
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeJobStatus.Undefined'></a>
+
+`Undefined` 0
+
+Never stored\.
+
+<a name='DiGi.Node.Enums.NodeJobStatus.Queued'></a>
+
+`Queued` 1
+
+Waiting for a machine\.
+
+<a name='DiGi.Node.Enums.NodeJobStatus.Claimed'></a>
+
+`Claimed` 2
+
+A machine holds the lease; the worker has not started\.
+
+<a name='DiGi.Node.Enums.NodeJobStatus.Running'></a>
+
+`Running` 3
+
+The worker runs\.
+
+<a name='DiGi.Node.Enums.NodeJobStatus.CancelRequested'></a>
+
+`CancelRequested` 4
+
+A cancellation or a hand\-back waits for the acknowledgement of the machine\.
+
+<a name='DiGi.Node.Enums.NodeJobStatus.Interrupted'></a>
+
+`Interrupted` 5
+
+The machine went silent or gave the job up; it may take it back\.
+
+<a name='DiGi.Node.Enums.NodeJobStatus.AwaitingApproval'></a>
+
+`AwaitingApproval` 6
+
+The request of an AI model waits for the answer of the user; never claimable\.
+
+<a name='DiGi.Node.Enums.NodeJobStatus.Succeeded'></a>
+
+`Succeeded` 10
+
+Finished with a result\.
+
+<a name='DiGi.Node.Enums.NodeJobStatus.Failed'></a>
+
+`Failed` 11
+
+Finished with an error\.
+
+<a name='DiGi.Node.Enums.NodeJobStatus.Canceled'></a>
+
+`Canceled` 12
+
+Ended by a requested cancellation\.
+
+<a name='DiGi.Node.Enums.NodeJobStatus.Expired'></a>
+
+`Expired` 13
+
+No machine finished the job in time\.
+
+<a name='DiGi.Node.Enums.NodeJobTarget'></a>
+
+## NodeJobTarget Enum
+
+Which machines a job may go to\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeJobTarget
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeJobTarget.Undefined'></a>
+
+`Undefined` 0
+
+Never stored; the server refuses it\.
+
+<a name='DiGi.Node.Enums.NodeJobTarget.Node'></a>
+
+`Node` 1
+
+One named machine\.
+
+<a name='DiGi.Node.Enums.NodeJobTarget.OwnNodes'></a>
+
+`OwnNodes` 2
+
+Any of the creator's own machines\.
+
+<a name='DiGi.Node.Enums.NodeJobTarget.AnyAccessibleNode'></a>
+
+`AnyAccessibleNode` 3
+
+Own machines and those shared with the creator\.
+
+<a name='DiGi.Node.Enums.NodeKeyKind'></a>
+
+## NodeKeyKind Enum
+
+Where a machine keeps its node key\. The report of the tray itself, not verified, so it never grants anything\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeKeyKind
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeKeyKind.Undefined'></a>
+
+`Undefined` 0
+
+Not reported\.
+
+<a name='DiGi.Node.Enums.NodeKeyKind.Software'></a>
+
+`Software` 1
+
+The software key storage of Windows\.
+
+<a name='DiGi.Node.Enums.NodeKeyKind.Tpm'></a>
+
+`Tpm` 2
+
+The TPM of the machine\.
+
+<a name='DiGi.Node.Enums.NodeLoadLevel'></a>
+
+## NodeLoadLevel Enum
+
+The level of the live processor load of a machine\. Display only: it decides neither a claim nor the ranking\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeLoadLevel
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeLoadLevel.Undefined'></a>
+
+`Undefined` 0
+
+No current value\.
+
+<a name='DiGi.Node.Enums.NodeLoadLevel.Low'></a>
+
+`Low` 1
+
+Below 60 %\.
+
+<a name='DiGi.Node.Enums.NodeLoadLevel.Elevated'></a>
+
+`Elevated` 2
+
+From 60 % to below 85 %\.
+
+<a name='DiGi.Node.Enums.NodeLoadLevel.High'></a>
+
+`High` 3
+
+85 % and more\.
+
+<a name='DiGi.Node.Enums.NodeSandboxMode'></a>
+
+## NodeSandboxMode Enum
+
+The sandbox a package runs in\. Part of the signed manifest, so no server value can lower it\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeSandboxMode
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeSandboxMode.Undefined'></a>
+
+`Undefined` 0
+
+Not declared; the package is rejected\.
+
+<a name='DiGi.Node.Enums.NodeSandboxMode.AppContainer'></a>
+
+`AppContainer` 1
+
+A plain AppContainer\.
+
+<a name='DiGi.Node.Enums.NodeSandboxMode.Lpac'></a>
+
+`Lpac` 2
+
+A less privileged AppContainer, the default for a new package\.
+
+<a name='DiGi.Node.Enums.NodeSettingSource'></a>
+
+## NodeSettingSource Enum
+
+The level a setting value is stored at\. `Organization = 4` arrives with the organizations track\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeSettingSource
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeSettingSource.Undefined'></a>
+
+`Undefined` 0
+
+No stored value counts; the default applies\.
+
+<a name='DiGi.Node.Enums.NodeSettingSource.Platform'></a>
+
+`Platform` 1
+
+The value for everybody, set by the operator\.
+
+<a name='DiGi.Node.Enums.NodeSettingSource.Account'></a>
+
+`Account` 2
+
+The value of the operator for one account; it stands in place of the value for everybody\.
+
+<a name='DiGi.Node.Enums.NodeSettingSource.User'></a>
+
+`User` 3
+
+The own value of the account\.
+
+<a name='DiGi.Node.Enums.NodeSignatureAlgorithm'></a>
+
+## NodeSignatureAlgorithm Enum
+
+The algorithm of a signature\. An unknown value is rejected, so a later algorithm is a new value and not a format change\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeSignatureAlgorithm
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeSignatureAlgorithm.Undefined'></a>
+
+`Undefined` 0
+
+Not declared; the signature is rejected\.
+
+<a name='DiGi.Node.Enums.NodeSignatureAlgorithm.EcdsaP256Sha256'></a>
+
+`EcdsaP256Sha256` 1
+
+ECDSA P\-256 with SHA\-256, 64 bytes in IEEE P1363 encoding\.
+
+<a name='DiGi.Node.Enums.NodeState'></a>
+
+## NodeState Enum
+
+The view a node has of itself, as it reports it in the heartbeat\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeState
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeState.Undefined'></a>
+
+`Undefined` 0
+
+Never reported, never sent\.
+
+<a name='DiGi.Node.Enums.NodeState.Idle'></a>
+
+`Idle` 1
+
+The node has room for another job\.
+
+<a name='DiGi.Node.Enums.NodeState.Busy'></a>
+
+`Busy` 2
+
+The node claims nothing more right now; [NodeBusyReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeBusyReason 'DiGi\.Node\.Enums\.NodeBusyReason') says why\.
+
+<a name='DiGi.Node.Enums.NodeState.Paused'></a>
+
+`Paused` 3
+
+The user paused the node in the tray\.
+
+<a name='DiGi.Node.Enums.NodeState.Updating'></a>
+
+`Updating` 4
+
+The node is installing an update\.
+
+<a name='DiGi.Node.Enums.NodeStatus'></a>
+
+## NodeStatus Enum
+
+The status of a machine as the web shows it\. Derived by [NodeStatus\(this Node, IEnumerable&lt;NodeJob&gt;, NodeStatusOptions, bool, DateTimeOffset\)](DiGi.Node.md#DiGi.Node.Query.NodeStatus(thisDiGi.Node.Classes.Node,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJob_,DiGi.Node.Classes.NodeStatusOptions,bool,System.DateTimeOffset) 'DiGi\.Node\.Query\.NodeStatus\(this DiGi\.Node\.Classes\.Node, System\.Collections\.Generic\.IEnumerable\<DiGi\.Node\.Classes\.NodeJob\>, DiGi\.Node\.Classes\.NodeStatusOptions, bool, System\.DateTimeOffset\)'), never stored, so a dead node cannot stay "green"\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeStatus
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeStatus.Undefined'></a>
+
+`Undefined` 0
+
+No node to derive a status from\.
+
+<a name='DiGi.Node.Enums.NodeStatus.Removed'></a>
+
+`Removed` 1
+
+The machine was removed from its account\.
+
+<a name='DiGi.Node.Enums.NodeStatus.Pending'></a>
+
+`Pending` 2
+
+Paired, never seen\.
+
+<a name='DiGi.Node.Enums.NodeStatus.UpdateRequired'></a>
+
+`UpdateRequired` 3
+
+The application is older than the minimum version, or its version cannot be read\.
+
+<a name='DiGi.Node.Enums.NodeStatus.WindowsTooOld'></a>
+
+`WindowsTooOld` 4
+
+The Windows build is below the minimum or unknown\.
+
+<a name='DiGi.Node.Enums.NodeStatus.SandboxCheckFailed'></a>
+
+`SandboxCheckFailed` 5
+
+The machine did not report a passed sandbox check, so it gets no jobs\.
+
+<a name='DiGi.Node.Enums.NodeStatus.CheckingConnection'></a>
+
+`CheckingConnection` 6
+
+The server started a short time ago and has not heard from the machine since\.
+
+<a name='DiGi.Node.Enums.NodeStatus.UnavailableJobWaiting'></a>
+
+`UnavailableJobWaiting` 7
+
+Unavailable, and the machine holds an interrupted job\.
+
+<a name='DiGi.Node.Enums.NodeStatus.Unavailable'></a>
+
+`Unavailable` 8
+
+The machine has been silent for longer than a heartbeat allows\.
+
+<a name='DiGi.Node.Enums.NodeStatus.Paused'></a>
+
+`Paused` 9
+
+The user paused the machine in the tray\.
+
+<a name='DiGi.Node.Enums.NodeStatus.BusyConnectionDelayed'></a>
+
+`BusyConnectionDelayed` 10
+
+The machine holds a job with a live lease, but its last request is late\.
+
+<a name='DiGi.Node.Enums.NodeStatus.Busy'></a>
+
+`Busy` 11
+
+The machine claims nothing more right now, or it holds a claimed job\.
+
+<a name='DiGi.Node.Enums.NodeStatus.Available'></a>
+
+`Available` 12
+
+The machine can take a job\.
+
+<a name='DiGi.Node.Enums.PackageKind'></a>
+
+## PackageKind Enum
+
+What a package contains\. Values are added, never renumbered\.
+
+```csharp
+public enum PackageKind
+```
+### Fields
+
+<a name='DiGi.Node.Enums.PackageKind.Undefined'></a>
+
+`Undefined` 0
+
+Not declared; the package is rejected\.
+
+<a name='DiGi.Node.Enums.PackageKind.Step'></a>
+
+`Step` 1
+
+A step of a workflow: typed inputs and outputs, no network\.
+
+<a name='DiGi.Node.Enums.PackageKind.Task'></a>
+
+`Task` 2
+
+A task that sends its requests through the broker\.
+
+<a name='DiGi.Node.Enums.PackageKind.Library'></a>
+
+`Library` 3
+
+Files other packages depend on; it has no entry point\.
+
+<a name='DiGi.Node.Enums.PackageKind.Tool'></a>
+
+`Tool` 4
+
+Native files a step declares; it has no entry point\.
+
+<a name='DiGi.Node.Enums.PackageTrust'></a>
+
+## PackageTrust Enum
+
+Who signed a package, which decides what it may ask for\. Values are added, never renumbered\.
+
+```csharp
+public enum PackageTrust
+```
+### Fields
+
+<a name='DiGi.Node.Enums.PackageTrust.Undefined'></a>
+
+`Undefined` 0
+
+Not declared; the package is rejected\.
+
+<a name='DiGi.Node.Enums.PackageTrust.System'></a>
+
+`System` 1
+
+Signed with the release key\.
+
+<a name='DiGi.Node.Enums.PackageTrust.User'></a>
+
+`User` 2
+
+Signed with the server key on behalf of an account\.
+
+<a name='DiGi.Node.Enums.ScriptLanguage'></a>
+
+## ScriptLanguage Enum
+
+The language of a user script\. Values are added, never renumbered\.
+
+```csharp
+public enum ScriptLanguage
+```
+### Fields
+
+<a name='DiGi.Node.Enums.ScriptLanguage.Undefined'></a>
+
+`Undefined` 0
+
+Not declared\.
+
+<a name='DiGi.Node.Enums.ScriptLanguage.CSharp'></a>
+
+`CSharp` 1
+
+C\#, compiled on the server\.

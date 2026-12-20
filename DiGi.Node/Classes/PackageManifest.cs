@@ -1,0 +1,253 @@
+using DiGi.Core.Classes;
+using DiGi.Node.Enums;
+using DiGi.Node.Interfaces;
+using System.Collections.Generic;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+
+namespace DiGi.Node.Classes
+{
+    /// <summary>
+    /// The signed description of a package. The file manifest.json is its canonical form.
+    /// <para>The canonical form leaves out null values. A member added later must therefore be nullable, or the packages signed before it no longer verify.</para>
+    /// </summary>
+    public class PackageManifest : SerializableObject, INodeSerializableObject
+    {
+        [JsonInclude, JsonPropertyName(nameof(Name))]
+        private readonly string? name;
+
+        [JsonInclude, JsonPropertyName(nameof(Version))]
+        private readonly string? version;
+
+        [JsonInclude, JsonPropertyName(nameof(Trust))]
+        private readonly PackageTrust trust;
+
+        [JsonInclude, JsonPropertyName(nameof(Kind))]
+        private readonly PackageKind kind;
+
+        [JsonInclude, JsonPropertyName(nameof(RuntimeApi))]
+        private readonly int runtimeApi;
+
+        [JsonInclude, JsonPropertyName(nameof(TargetFramework))]
+        private readonly string? targetFramework;
+
+        [JsonInclude, JsonPropertyName(nameof(Frameworks))]
+        private readonly List<string>? frameworks;
+
+        [JsonInclude, JsonPropertyName(nameof(EntryPoint))]
+        private readonly PackageEntryPoint? entryPoint;
+
+        [JsonInclude, JsonPropertyName(nameof(Capabilities))]
+        private readonly List<string>? capabilities;
+
+        [JsonInclude, JsonPropertyName(nameof(Sandbox))]
+        private readonly NodeSandboxMode sandbox;
+
+        [JsonInclude, JsonPropertyName(nameof(ParametersJson))]
+        private readonly string? parametersJson;
+
+        [JsonInclude, JsonPropertyName(nameof(Files))]
+        private readonly List<PackageFile>? files;
+
+        [JsonInclude, JsonPropertyName(nameof(Execution))]
+        private readonly PackageExecution? execution;
+
+        [JsonInclude, JsonPropertyName(nameof(Requirements))]
+        private readonly PackageRequirements? requirements;
+
+        [JsonInclude, JsonPropertyName(nameof(Resources))]
+        private readonly PackageResources? resources;
+
+        [JsonInclude, JsonPropertyName(nameof(Limits))]
+        private readonly PackageLimits? limits;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PackageManifest"/> class.
+        /// </summary>
+        /// <param name="name">The name of the package.</param>
+        /// <param name="version">The version of the package.</param>
+        /// <param name="packageTrust">The trust level, which decides the key that must have signed the package.</param>
+        /// <param name="packageKind">The kind of the package.</param>
+        /// <param name="runtimeApi">The runtime API version the package needs.</param>
+        /// <param name="targetFramework">The target framework.</param>
+        /// <param name="frameworks">The shared frameworks the package uses.</param>
+        /// <param name="packageEntryPoint">The entry point; required for a step and a task.</param>
+        /// <param name="capabilities">The capabilities the package asks for.</param>
+        /// <param name="nodeSandboxMode">The sandbox the package runs in.</param>
+        /// <param name="parametersJson">The JSON Schema of the parameters as text. It is text because a JSON object member is lost in a round trip.</param>
+        /// <param name="packageFiles">The files of the package.</param>
+        /// <param name="packageExecution">The execution rules.</param>
+        /// <param name="packageRequirements">The machine requirements.</param>
+        /// <param name="packageResources">The reserved resources.</param>
+        /// <param name="packageLimits">The limits.</param>
+        public PackageManifest(
+            string? name,
+            string? version,
+            PackageTrust packageTrust,
+            PackageKind packageKind,
+            int runtimeApi,
+            string? targetFramework,
+            IEnumerable<string>? frameworks,
+            PackageEntryPoint? packageEntryPoint,
+            IEnumerable<string>? capabilities,
+            NodeSandboxMode nodeSandboxMode,
+            string? parametersJson,
+            IEnumerable<PackageFile>? packageFiles,
+            PackageExecution? packageExecution,
+            PackageRequirements? packageRequirements,
+            PackageResources? packageResources,
+            PackageLimits? packageLimits)
+            : base()
+        {
+            this.name = name;
+            this.version = version;
+            trust = packageTrust;
+            kind = packageKind;
+            this.runtimeApi = runtimeApi;
+            this.targetFramework = targetFramework;
+            this.frameworks = frameworks is null ? null : [.. frameworks];
+            entryPoint = Core.Query.Clone(packageEntryPoint);
+            this.capabilities = capabilities is null ? null : [.. capabilities];
+            sandbox = nodeSandboxMode;
+            this.parametersJson = parametersJson;
+            files = Core.Query.CloneAndFilterNulls(packageFiles);
+            execution = Core.Query.Clone(packageExecution);
+            requirements = Core.Query.Clone(packageRequirements);
+            resources = Core.Query.Clone(packageResources);
+            limits = Core.Query.Clone(packageLimits);
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PackageManifest"/> class as a copy of another instance.
+        /// </summary>
+        /// <param name="packageManifest">The instance to copy, or null for an empty instance.</param>
+        public PackageManifest(PackageManifest? packageManifest)
+            : base(packageManifest)
+        {
+            if (packageManifest is not null)
+            {
+                name = packageManifest.name;
+                version = packageManifest.version;
+                trust = packageManifest.trust;
+                kind = packageManifest.kind;
+                runtimeApi = packageManifest.runtimeApi;
+                targetFramework = packageManifest.targetFramework;
+                frameworks = packageManifest.frameworks is null ? null : [.. packageManifest.frameworks];
+                entryPoint = Core.Query.Clone(packageManifest.entryPoint);
+                capabilities = packageManifest.capabilities is null ? null : [.. packageManifest.capabilities];
+                sandbox = packageManifest.sandbox;
+                parametersJson = packageManifest.parametersJson;
+                files = Core.Query.CloneAndFilterNulls(packageManifest.files);
+                execution = Core.Query.Clone(packageManifest.execution);
+                requirements = Core.Query.Clone(packageManifest.requirements);
+                resources = Core.Query.Clone(packageManifest.resources);
+                limits = Core.Query.Clone(packageManifest.limits);
+            }
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PackageManifest"/> class from its JSON representation.
+        /// </summary>
+        /// <param name="jsonObject">The JSON object to read.</param>
+        public PackageManifest(JsonObject? jsonObject)
+            : base(jsonObject)
+        {
+        }
+
+        /// <summary>
+        /// Gets the name of the package.
+        /// </summary>
+        [JsonIgnore]
+        public string? Name => name;
+
+        /// <summary>
+        /// Gets the version of the package.
+        /// </summary>
+        [JsonIgnore]
+        public string? Version => version;
+
+        /// <summary>
+        /// Gets the trust level, which decides the key that must have signed the package.
+        /// </summary>
+        [JsonIgnore]
+        public PackageTrust Trust => trust;
+
+        /// <summary>
+        /// Gets the kind of the package.
+        /// </summary>
+        [JsonIgnore]
+        public PackageKind Kind => kind;
+
+        /// <summary>
+        /// Gets the runtime API version the package needs.
+        /// </summary>
+        [JsonIgnore]
+        public int RuntimeApi => runtimeApi;
+
+        /// <summary>
+        /// Gets the target framework.
+        /// </summary>
+        [JsonIgnore]
+        public string? TargetFramework => targetFramework;
+
+        /// <summary>
+        /// Gets the shared frameworks the package uses.
+        /// </summary>
+        [JsonIgnore]
+        public List<string>? Frameworks => frameworks is null ? null : [.. frameworks];
+
+        /// <summary>
+        /// Gets the entry point; required for a step and a task.
+        /// </summary>
+        [JsonIgnore]
+        public PackageEntryPoint? EntryPoint => Core.Query.Clone(entryPoint);
+
+        /// <summary>
+        /// Gets the capabilities the package asks for.
+        /// </summary>
+        [JsonIgnore]
+        public List<string>? Capabilities => capabilities is null ? null : [.. capabilities];
+
+        /// <summary>
+        /// Gets the sandbox the package runs in.
+        /// </summary>
+        [JsonIgnore]
+        public NodeSandboxMode Sandbox => sandbox;
+
+        /// <summary>
+        /// Gets the JSON Schema of the parameters as text. It is text because a JSON object member is lost in a round trip.
+        /// </summary>
+        [JsonIgnore]
+        public string? ParametersJson => parametersJson;
+
+        /// <summary>
+        /// Gets the files of the package.
+        /// </summary>
+        [JsonIgnore]
+        public List<PackageFile>? Files => Core.Query.CloneAndFilterNulls(files);
+
+        /// <summary>
+        /// Gets the execution rules.
+        /// </summary>
+        [JsonIgnore]
+        public PackageExecution? Execution => Core.Query.Clone(execution);
+
+        /// <summary>
+        /// Gets the machine requirements.
+        /// </summary>
+        [JsonIgnore]
+        public PackageRequirements? Requirements => Core.Query.Clone(requirements);
+
+        /// <summary>
+        /// Gets the reserved resources.
+        /// </summary>
+        [JsonIgnore]
+        public PackageResources? Resources => Core.Query.Clone(resources);
+
+        /// <summary>
+        /// Gets the limits.
+        /// </summary>
+        [JsonIgnore]
+        public PackageLimits? Limits => Core.Query.Clone(limits);
+    }
+}

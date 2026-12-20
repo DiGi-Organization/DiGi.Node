@@ -15,7 +15,7 @@ A package is an immutable ZIP, addressed by its SHA-256:
 
 ```
 package.zip
-├── manifest.json          # canonical JSON (sorted keys, UTF-8 without BOM, LF)
+├── manifest.json          # canonical JSON: sorted keys, no whitespace, UTF-8 without BOM
 ├── lib/                   # managed assemblies, flat
 │   ├── DiGi.Node.Packages.Solar.dll
 │   ├── DiGi.Core.dll ...
@@ -24,27 +24,36 @@ package.zip
 
 ```json
 {
-  "name": "digi.solar.buildingradiation", "version": "1.0.0", "trust": 1,
-  "runtimeApi": 1, "targetFramework": "net10.0", "frameworks": ["Microsoft.NETCore.App"],
-  "entryPoint": { "assembly": "DiGi.Node.Packages.Solar.dll", "type": "DiGi.Node.Packages.Solar.Classes.SolveTask" },
-  "capabilities": ["gis.read"],
-  "sandbox": "Lpac",
-  "parameters": { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "countyIds": { "type": "array", "items": { "type": "integer" } } } },
-  "files": [ { "path": "lib/DiGi.Core.dll", "sha256": "…", "size": 252928 } ],
-  "execution": { "idempotent": true, "maxAttempts": 5, "checkpoints": false },
-  "requirements": {
-    "minimum": { "logicalProcessors": 2, "memoryMiB": 4096, "freeDiskGiB": 2 },
-    "recommended": { "logicalProcessors": 16, "memoryMiB": 16384, "downKbps": 20000 } },
-  "resources": { "threads": { "min": 2, "preferred": 0 }, "processes": 1 },
-  "limits": { "wallClockMinutes": 720, "memoryMiB": 16384 }
+  "_type": "DiGi.Node.Classes.PackageManifest,DiGi.Node",
+  "Name": "digi.solar.buildingradiation", "Version": "1.0.0", "Trust": 1, "Kind": 2,
+  "RuntimeApi": 1, "TargetFramework": "net10.0", "Frameworks": ["Microsoft.NETCore.App"],
+  "EntryPoint": { "Assembly": "DiGi.Node.Packages.Solar.dll", "Type": "DiGi.Node.Packages.Solar.Classes.SolveTask" },
+  "Capabilities": ["gis.read"],
+  "Sandbox": 2,
+  "ParametersJson": "{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"countyIds\":{\"type\":\"array\",\"items\":{\"type\":\"integer\"}}}}",
+  "Files": [ { "Path": "lib/DiGi.Node.Packages.Solar.dll", "Sha256": "…", "Size": 252928 } ],
+  "Execution": { "Idempotent": true, "Deterministic": false, "MaxAttempts": 5, "Checkpoints": false },
+  "Requirements": {
+    "Minimum": { "LogicalProcessors": 2, "MemoryMiB": 4096, "FreeDiskGiB": 2 },
+    "Recommended": { "LogicalProcessors": 16, "MemoryMiB": 16384, "DownKbps": 20000 } },
+  "Resources": { "MinThreads": 2, "PreferredThreads": 0, "Processes": 1 },
+  "Limits": { "WallClockMinutes": 720, "MemoryMiB": 16384 }
 }
 ```
+The sample is spaced and ordered for reading, and leaves out the `_type` every nested object carries too.
+
+- **Format (decided 2026-12-20, DiGi.Node#4):** the file is the canonical form of the class `PackageManifest`, written by `Convert.ToSystem_Bytes`: the house format with
+  PascalCase names, `_type` and enums as numbers. Other documents write the fields in camelCase (`limits.memoryMiB`); the names in the file are these. The schema of the
+  parameters is **text** (`ParametersJson`), because a JSON object member is lost when a DiGi object is read back.
+- **Canonical:** keys in ordinal order at every level, no whitespace outside strings, whole numbers only, members without a value left out. Only `"`, `\` and control
+  characters (`\u00xx`) are escaped. The verifier writes the manifest it read again and compares the bytes, so a field it does not know is **refused, not ignored**. A field
+  added later must therefore be nullable and needs a tray release before a package uses it.
 
 - **Signature (D43):** ECDSA P-256 with SHA-256 (`System.Security.Cryptography.ECDsa`, in the BCL, no native dependency) over the canonical `manifest.json` bytes. The manifest lists the SHA-256 of every file, so
   signing the manifest signs the whole package. The signature is stored next to the package
   (`node.package.signature`, `node.package.signature_algorithm`) and sent with the manifest as an algorithm id
-  (`EcdsaP256Sha256`) plus the signature in **IEEE P1363** encoding (`r‖s`, 64 bytes; signer and verifier both pass
-  `DSASignatureFormat.IeeeP1363FixedFieldConcatenation`). An unknown or `Undefined` id, or a signature that is not
+  (`EcdsaP256Sha256`) plus the signature in **IEEE P1363** encoding (`r‖s`, 64 bytes; this is what `SignData` and `VerifyData` of .NET use by default.
+  `DSASignatureFormat` does not exist in the `netstandard2.0` library that verifies, so it checks the length itself). An unknown or `Undefined` id, or a signature that is not
   64 bytes (DER included), fails as `PackageRejected`. A later algorithm (ML-DSA) is a new id, not a format change.
 - **Two keys, two trust levels:**
   - **Release key** (offline, on a hardware key or an encrypted USB drive, [07 §5](07%20-%20Security.md#5-signing-and-key-management)): signs system packages.
@@ -52,8 +61,8 @@ package.zip
   - **Server key** (online, held by a separate signer process on the API server): signs user packages, and only with `trust = 2`.
     Its public half is **not** compiled in: the tray takes it from the key list signed by the release key
     ([07 §5](07%20-%20Security.md#5-signing-and-key-management)). Each signature names its key id, and an id that is not in a valid list fails as `PackageRejected`.
-  - The node checks: signature valid for the stated trust level → file hashes match → `runtimeApi` supported →
-    capabilities allowed for that trust level ([07 §3](07%20-%20Security.md#3-trust-levels-and-capabilities)).
+  - The node checks, in `Query.PackageVerificationResult`: signature valid for the stated trust level → file hashes match → `runtimeApi` supported →
+    capabilities allowed for that trust level ([07 §3](07%20-%20Security.md#3-trust-levels-and-capabilities)). Nothing of the manifest is read before its signature is valid.
     Any failure means the job fails as `PackageRejected` and nothing is loaded.
 - **File paths:** every `files[].path` is relative, uses `/`, stays inside `lib/`, `runtimes/` or `tool/`, and has no `..`, `.`, empty segment, drive,
   colon, control character, trailing dot or space, or Windows device name (`con`, `nul`, `com1` …); two paths that differ only in case are refused.
@@ -92,11 +101,11 @@ package.zip
 - **`recommended` is advice:** the machine stays selectable with a warning ("Below recommended: 8 of 16 cores, the job
   will take longer").
 - The verdict comes from one function, `Query.NodeFitResult(NodeSpecification? nodeSpecification, PackageRequirements?
-  packageRequirements, int maxCpuPercent)`, returning a `NodeFitResult` (`IResult`, ends in `Result`) with the
+  packageRequirements, int maxCpuPercent, bool? onBattery, bool? runOnBattery, int? downKbps)` (the last three are live values and optional), returning a `NodeFitResult` (`IResult`, ends in `Result`) with the
   `NodeFit` value and the unmet items. Null-tolerant: a null specification yields `DoesNotFit` with "Machine has not
   reported its specification yet"; null requirements yield `Fits`. The server uses it for the fit routes and for the
-  400 on an explicit `nodeId`; the claim uses the equivalent SQL predicate, and a fact checks both agree on a table of
-  cases.
+  400 on an explicit `nodeId`; the claim uses the equivalent SQL predicate. Both run the same cases, `DiGi.Test/files/Node_FitCases.json`.
+  A `gpuMemoryMiB` minimum implies a GPU, so `requires_gpu` must be set for it too.
 - Stage-2 user scripts declare requirements in their header next to the capabilities
   ([§4.1](#41-what-a-user-script-looks-like-stage-2)); the server caps them at sensible ceilings (no `minimum` above
   256 GB memory or 128 processors).

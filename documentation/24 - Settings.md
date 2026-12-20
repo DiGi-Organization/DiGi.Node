@@ -166,7 +166,8 @@ The complete list is [08 §5](08%20-%20Tray%20Application.md#5-local-settings). 
 `UNIQUE NULLS NOT DISTINCT (key, source, user_id)`. **No row means no value at that level**, and "Reset to default" deletes the row. `assistant_setting` in the user database has the same columns; there `user_id` is a
 foreign key with `ON DELETE CASCADE`.
 
-**The list itself is code, not data:** `NodeSettingDefinition` (key, unit, default, minimum, maximum, who may set it) in `DiGi.Node`, created by `Create.NodeSettingDefinitions`. `Query.NodeSettingResult` gives the
+**The list itself is code, not data:** `NodeSettingDefinition` (key, unit, default, minimum, maximum, who may set it) in `DiGi.Node`, created by `Create.NodeSettingDefinitions`. A definition also carries the smallest own value of a user
+where it differs (`retention.jobDays`: 14), and whether the setting is a free choice. `Query.NodeSettingResult` gives the
 effective value for an account and where it comes from. Claim, limits, sweep and pages all use it, so there is one rule. The pages build their fields from the list they receive, so a new setting needs no new page.
 The assistants' list and query are twins of these in the User libraries, because the assistants must work without DiGi.Node.
 

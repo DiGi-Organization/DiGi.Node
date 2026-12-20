@@ -66,6 +66,9 @@ to the server.
 There is no `HttpClient` on `INodeStepContext`: a step has no network at all, not even through the broker.
 
 ### 3.2 Manifest additions
+The file uses the format of [06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package) (PascalCase, enums as numbers); the sample below shows the design names.
+`inputs`, `outputs` and `tools` are not in `PackageManifest` yet; they come with the steps.
+
 ```json
 {
   "name": "digi.energyplus.simulate", "version": "1.0.0", "trust": 1, "kind": "step",
