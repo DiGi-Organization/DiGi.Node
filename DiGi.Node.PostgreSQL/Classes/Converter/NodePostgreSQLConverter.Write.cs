@@ -159,5 +159,27 @@ namespace DiGi.Node.PostgreSQL.Classes
             await npgsqlConnection.OpenAsync(cancellationToken);
             return await npgsqlConnection.ResetNodeSettingAsync(key, nodeSettingSource, nodeUser, reason, commandTimeout, cancellationToken);
         }
+
+        /// <summary>
+        /// Gives one waiting job to a machine, in the fairness order of its accounts.
+        /// </summary>
+        /// <param name="nodeId">The machine.</param>
+        /// <param name="jobTokenHash">The SHA-256 of the job token the machine will use for this claim.</param>
+        /// <param name="userDirectory">The directory of the accounts.</param>
+        /// <param name="minimumWindowsBuild">The oldest Windows build that may run jobs.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>What became of the claim, and the job when one was given.</returns>
+        public async Task<NodeClaimResult> ClaimNodeJobAsync(Guid nodeId, string? jobTokenHash, DiGi.Node.Interfaces.IUserDirectory? userDirectory, int minimumWindowsBuild, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return new NodeClaimResult(Enums.NodeClaimOutcome.Undefined);
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.ClaimNodeJobAsync(nodeId, jobTokenHash, userDirectory, minimumWindowsBuild, commandTimeout, cancellationToken);
+        }
     }
 }

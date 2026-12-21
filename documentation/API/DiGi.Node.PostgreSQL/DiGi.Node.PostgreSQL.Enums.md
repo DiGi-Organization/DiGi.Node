@@ -3,6 +3,65 @@
 ## DiGi\.Node\.PostgreSQL\.Enums Namespace
 ### Enums
 
+<a name='DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome'></a>
+
+## NodeClaimOutcome Enum
+
+What became of a claim of a job by a machine\.
+
+```csharp
+public enum NodeClaimOutcome
+```
+### Fields
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome.Undefined'></a>
+
+`Undefined` 0
+
+Nothing was tried: there is no connection or the request is not complete\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome.Claimed'></a>
+
+`Claimed` 1
+
+A job was given to the machine\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome.NoJob'></a>
+
+`NoJob` 2
+
+No job waits that this machine may run now\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome.ServiceStopped'></a>
+
+`ServiceStopped` 3
+
+The operator has stopped the service\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome.NodeNotFound'></a>
+
+`NodeNotFound` 4
+
+The machine is unknown or revoked\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome.OwnerDeleted'></a>
+
+`OwnerDeleted` 5
+
+The machine has no owner whose account still exists\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome.NotReady'></a>
+
+`NotReady` 6
+
+The machine has not passed its sandbox check, has too old a Windows, or has not reported its specification, budget or runtime\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome.Unavailable'></a>
+
+`Unavailable` 7
+
+The accounts or the stop could not be read; try again later\.
+
 <a name='DiGi.Node.PostgreSQL.Enums.NodeInsertOutcome'></a>
 
 ## NodeInsertOutcome Enum

@@ -3,6 +3,69 @@
 ## DiGi\.Node\.PostgreSQL\.Classes Namespace
 ### Classes
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodeClaimResult'></a>
+
+## NodeClaimResult Class
+
+The answer to a claim of a job by a machine\.
+
+```csharp
+public class NodeClaimResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeClaimResult
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeClaimResult.NodeClaimResult(DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome,DiGi.Node.Classes.NodeJob)'></a>
+
+## NodeClaimResult\(NodeClaimOutcome, NodeJob\) Constructor
+
+Initializes a new instance of the [NodeClaimResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeClaimResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeClaimResult') class\.
+
+```csharp
+public NodeClaimResult(DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome outcome, DiGi.Node.Classes.NodeJob? nodeJob=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeClaimResult.NodeClaimResult(DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome,DiGi.Node.Classes.NodeJob).outcome'></a>
+
+`outcome` [NodeClaimOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeClaimOutcome')
+
+What became of the claim\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeClaimResult.NodeClaimResult(DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome,DiGi.Node.Classes.NodeJob).nodeJob'></a>
+
+`nodeJob` [DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob')
+
+The job given to the machine, or null\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeClaimResult.NodeJob'></a>
+
+## NodeClaimResult\.NodeJob Property
+
+Gets the job given to the machine, with its claim id, or null\.
+
+```csharp
+public DiGi.Node.Classes.NodeJob? NodeJob { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeClaimResult.Outcome'></a>
+
+## NodeClaimResult\.Outcome Property
+
+Gets what became of the claim\.
+
+```csharp
+public DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome Outcome { get; }
+```
+
+#### Property Value
+[NodeClaimOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeClaimOutcome')
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodeJobInsertResult'></a>
 
 ## NodeJobInsertResult Class
@@ -98,6 +161,57 @@ public NodePostgreSQLConverter(DiGi.PostgreSQL.Classes.ConnectionData? connectio
 
 The connection to `node_main`\.
 ### Methods
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.ClaimNodeJobAsync\(Guid, string, IUserDirectory, int, int, CancellationToken\) Method
+
+Gives one waiting job to a machine, in the fairness order of its accounts\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeClaimResult> ClaimNodeJobAsync(System.Guid nodeId, string? jobTokenHash, DiGi.Node.Interfaces.IUserDirectory? userDirectory, int minimumWindowsBuild, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).jobTokenHash'></a>
+
+`jobTokenHash` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the job token the machine will use for this claim\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The directory of the accounts\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).minimumWindowsBuild'></a>
+
+`minimumWindowsBuild` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The oldest Windows build that may run jobs\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeClaimResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeClaimResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeClaimResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the claim, and the job when one was given\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CreateTablesAsync(int,System.Threading.CancellationToken)'></a>
 
