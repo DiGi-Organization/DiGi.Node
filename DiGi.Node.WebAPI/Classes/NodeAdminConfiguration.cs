@@ -1,5 +1,7 @@
 using DiGi.Core.Classes;
+using DiGi.Node.Classes;
 using DiGi.Node.WebAPI.Interfaces;
+using System.Collections.Generic;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 
@@ -16,16 +18,21 @@ namespace DiGi.Node.WebAPI.Classes
         [JsonInclude, JsonPropertyName(nameof(Key))]
         private readonly string? key;
 
+        [JsonInclude, JsonPropertyName(nameof(ReleaseKeys))]
+        private readonly List<PackageKey>? releaseKeys;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeAdminConfiguration"/> class.
         /// </summary>
         /// <param name="enabled">The value indicating whether the operator routes are open; false denies every operator request.</param>
         /// <param name="key">The secret API key the operator routes expect, or null when no key is configured.</param>
-        public NodeAdminConfiguration(bool enabled, string? key)
+        /// <param name="releaseKeys">The public halves of the release keys that may sign a package published through the operator route (06 §7), or null for none, which refuses every package.</param>
+        public NodeAdminConfiguration(bool enabled, string? key, IEnumerable<PackageKey>? releaseKeys = null)
             : base()
         {
             this.enabled = enabled;
             this.key = key;
+            this.releaseKeys = Core.Query.CloneAndFilterNulls(releaseKeys);
         }
 
         /// <summary>
@@ -39,6 +46,7 @@ namespace DiGi.Node.WebAPI.Classes
             {
                 enabled = nodeAdminConfiguration.enabled;
                 key = nodeAdminConfiguration.key;
+                releaseKeys = Core.Query.CloneAndFilterNulls(nodeAdminConfiguration.releaseKeys);
             }
         }
 
@@ -62,5 +70,11 @@ namespace DiGi.Node.WebAPI.Classes
         /// </summary>
         [JsonIgnore]
         public string? Key => key;
+
+        /// <summary>
+        /// Gets the public halves of the release keys that may sign a package published through the operator route. They are public, so they sit in the committed file; a package signed by any other key is refused.
+        /// </summary>
+        [JsonIgnore]
+        public List<PackageKey>? ReleaseKeys => Core.Query.CloneAndFilterNulls(releaseKeys);
     }
 }

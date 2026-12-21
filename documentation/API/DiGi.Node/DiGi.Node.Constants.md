@@ -3,6 +3,45 @@
 ## DiGi\.Node\.Constants Namespace
 ### Classes
 
+<a name='DiGi.Node.Constants.AlarmKey'></a>
+
+## AlarmKey Class
+
+The keys of the operator alarms \(17 §3\.6, D92\)\. An alarm with a key is open until it is over, and the key names what it is about, never the data of a user\.
+
+```csharp
+public static class AlarmKey
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → AlarmKey
+### Fields
+
+<a name='DiGi.Node.Constants.AlarmKey.MinimumVersionIgnored'></a>
+
+## AlarmKey\.MinimumVersionIgnored Field
+
+A `minimumVersion` above the newest published release was ignored\. Severity Warning\.
+
+```csharp
+public const string MinimumVersionIgnored = "version.minimumIgnored";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.AlarmKey.PairingBudget'></a>
+
+## AlarmKey\.PairingBudget Field
+
+The pairing budget of all addresses together is used up\. Severity Security\.
+
+```csharp
+public const string PairingBudget = "pairing.budget";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.Capability'></a>
 
 ## Capability Class
@@ -210,6 +249,19 @@ public static class Duration
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Duration
 ### Fields
+
+<a name='DiGi.Node.Constants.Duration.AlarmHistory'></a>
+
+## Duration\.AlarmHistory Field
+
+How far back the operator's list of alarms reaches for the alarms that are over \(17 §3\.6\); an alarm that is still open is always listed\.
+
+```csharp
+public static readonly TimeSpan AlarmHistory;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
 <a name='DiGi.Node.Constants.Duration.AnyMachineAge'></a>
 

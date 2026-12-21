@@ -1,3 +1,4 @@
+using DiGi.Node.Interfaces;
 using DiGi.Node.PostgreSQL.Classes;
 using DiGi.Node.PostgreSQL.Interfaces;
 using DiGi.Node.WebAPI.Classes;
@@ -32,7 +33,9 @@ namespace DiGi.Node.WebAPI
             serviceCollection.TryAddSingleton(TimeProvider.System);
             serviceCollection.TryAddSingleton(DiGi.WebAPI.Create.ClientAddressOptions());
             serviceCollection.TryAddSingleton(new NodeStartupGrace());
-            serviceCollection.TryAddSingleton(serviceProvider => new NodeServiceState(directory_Extension, serviceProvider.GetRequiredService<NodeStartupGrace>(), serviceProvider.GetRequiredService<TimeProvider>()));
+            // The converter and the accounts are asked when the state is first needed, after every extension has registered its own, and
+            // the operator alarms (D92) are written through them.
+            serviceCollection.TryAddSingleton(serviceProvider => new NodeServiceState(directory_Extension, serviceProvider.GetRequiredService<NodeStartupGrace>(), serviceProvider.GetRequiredService<TimeProvider>(), serviceProvider.GetService<NodePostgreSQLConverter>(), serviceProvider.GetService<IUserDirectory>()));
             serviceCollection.TryAddSingleton(Create.NodeAdminConfiguration(directory_Extension));
 
             // The in-memory counters and challenges of the node protocol (D8): one host process, no persistence.

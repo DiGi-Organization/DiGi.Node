@@ -268,6 +268,41 @@ public static class Modify
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Modify
 ### Methods
 
+<a name='DiGi.Node.WebAPI.Modify.CloseNodeOperatorAlarmAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,string,System.Threading.CancellationToken)'></a>
+
+## Modify\.CloseNodeOperatorAlarmAsync\(this NodePostgreSQLConverter, string, CancellationToken\) Method
+
+Ends the open operator alarm of a key \(17 §3\.6, D92\), so that the condition may raise it again\.
+
+It never fails the caller: an alarm that could not be ended is logged and answers false.
+
+```csharp
+public static System.Threading.Tasks.Task<bool> CloseNodeOperatorAlarmAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter? nodePostgreSQLConverter, string? key, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Modify.CloseNodeOperatorAlarmAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,string,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Modify.CloseNodeOperatorAlarmAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,string,System.Threading.CancellationToken).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What the alarm is about, one of [DiGi\.Node\.Constants\.AlarmKey](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.alarmkey 'DiGi\.Node\.Constants\.AlarmKey')\.
+
+<a name='DiGi.Node.WebAPI.Modify.CloseNodeOperatorAlarmAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when an open alarm was ended; false when there was none or it could not be ended\.
+
 <a name='DiGi.Node.WebAPI.Modify.InitializeAsync(thisMicrosoft.Extensions.DependencyInjection.IServiceCollection)'></a>
 
 ## Modify\.InitializeAsync\(this IServiceCollection\) Method
@@ -290,6 +325,65 @@ The service collection of the host\.
 #### Returns
 [System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')  
 A task that completes when the services are registered\.
+
+<a name='DiGi.Node.WebAPI.Modify.RaiseNodeOperatorAlarmAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.Collections.Generic.IEnumerable_int_,string,DiGi.Node.Enums.NodeEventSeverity,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## Modify\.RaiseNodeOperatorAlarmAsync\(this NodePostgreSQLConverter, IUserDirectory, IEnumerable\<int\>, string, NodeEventSeverity, JsonObject, CancellationToken\) Method
+
+Raises an operator alarm \(17 §3\.6, D92\) and tells the accounts of `OperatorUserIds` in the bell\. It is raised once and again only after it was over; with no operator accounts the alarm is stored and only the server log tells it\.
+
+It never fails the caller: an alarm that could not be written, because the database or the accounts do not answer, is logged and answers false. A request that raises an alarm should not wait for it, so the callers start it in the background.
+
+```csharp
+public static System.Threading.Tasks.Task<bool> RaiseNodeOperatorAlarmAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter? nodePostgreSQLConverter, DiGi.Node.Interfaces.IUserDirectory? userDirectory, System.Collections.Generic.IEnumerable<int>? operatorUserIds, string? key, DiGi.Node.Enums.NodeEventSeverity nodeEventSeverity, System.Text.Json.Nodes.JsonObject? data, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Modify.RaiseNodeOperatorAlarmAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.Collections.Generic.IEnumerable_int_,string,DiGi.Node.Enums.NodeEventSeverity,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Modify.RaiseNodeOperatorAlarmAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.Collections.Generic.IEnumerable_int_,string,DiGi.Node.Enums.NodeEventSeverity,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The accounts of the platform, to copy the address of an operator into its event; null on a host without the user extension, and the event is then written without the copy\.
+
+<a name='DiGi.Node.WebAPI.Modify.RaiseNodeOperatorAlarmAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.Collections.Generic.IEnumerable_int_,string,DiGi.Node.Enums.NodeEventSeverity,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).operatorUserIds'></a>
+
+`operatorUserIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The accounts that are told, `OperatorUserIds` of `Node.json`; null or empty for nobody\.
+
+<a name='DiGi.Node.WebAPI.Modify.RaiseNodeOperatorAlarmAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.Collections.Generic.IEnumerable_int_,string,DiGi.Node.Enums.NodeEventSeverity,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What the alarm is about, one of [DiGi\.Node\.Constants\.AlarmKey](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.alarmkey 'DiGi\.Node\.Constants\.AlarmKey')\.
+
+<a name='DiGi.Node.WebAPI.Modify.RaiseNodeOperatorAlarmAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.Collections.Generic.IEnumerable_int_,string,DiGi.Node.Enums.NodeEventSeverity,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).nodeEventSeverity'></a>
+
+`nodeEventSeverity` [DiGi\.Node\.Enums\.NodeEventSeverity](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodeeventseverity 'DiGi\.Node\.Enums\.NodeEventSeverity')
+
+How important the alarm is\.
+
+<a name='DiGi.Node.WebAPI.Modify.RaiseNodeOperatorAlarmAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.Collections.Generic.IEnumerable_int_,string,DiGi.Node.Enums.NodeEventSeverity,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).data'></a>
+
+`data` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The data of the alarm: `alarm` \(its text\) and the name of the machine or step, never a job's input, result or log, and no secret\.
+
+<a name='DiGi.Node.WebAPI.Modify.RaiseNodeOperatorAlarmAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.Collections.Generic.IEnumerable_int_,string,DiGi.Node.Enums.NodeEventSeverity,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when the alarm was raised now; false when it is open already, when its data is not allowed, or when it could not be written\.
 
 <a name='DiGi.Node.WebAPI.Modify.WakeAfterAsync(thisDiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.Collections.Generic.IReadOnlyList_System.Guid_,System.TimeSpan,System.TimeProvider,System.Threading.CancellationToken)'></a>
 
@@ -622,6 +716,48 @@ The time to judge the announced date against\.
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The minimum version, or null when none applies\.
 
+<a name='DiGi.Node.WebAPI.Query.NodeAdminReason(string)'></a>
+
+## Query\.NodeAdminReason\(string\) Method
+
+Gets the reason an operator gives for an action, ready to be logged: trimmed, and neither blank nor longer than [ReasonMaximumLength](DiGi.Node.WebAPI.Constants.md#DiGi.Node.WebAPI.Constants.Default.ReasonMaximumLength 'DiGi\.Node\.WebAPI\.Constants\.Default\.ReasonMaximumLength') characters\.
+
+```csharp
+public static string? NodeAdminReason(string? reason);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeAdminReason(string).reason'></a>
+
+`reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The reason as sent\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The trimmed reason, or null when it is missing, blank or too long\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeAdminReasonOfRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## Query\.NodeAdminReasonOfRequest\(JsonObject\) Method
+
+Gets the reason of an operator action from its body, a [DiGi\.Node\.Classes\.NodeReasonRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodereasonrequest 'DiGi\.Node\.Classes\.NodeReasonRequest'), checked as [NodeAdminReason\(string\)](DiGi.Node.WebAPI.md#DiGi.Node.WebAPI.Query.NodeAdminReason(string) 'DiGi\.Node\.WebAPI\.Query\.NodeAdminReason\(string\)') does\.
+
+```csharp
+public static string? NodeAdminReasonOfRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeAdminReasonOfRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body as it arrived\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The trimmed reason, or null when the body does not hold a usable one: a member of another kind, a missing, blank or too long reason, or a reason with a control character\.
+
 <a name='DiGi.Node.WebAPI.Query.NodeFitResult(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult,DiGi.Node.Classes.PackageManifest)'></a>
 
 ## Query\.NodeFitResult\(this NodeUserMachineResult, PackageManifest\) Method
@@ -888,6 +1024,29 @@ The time the announced minimum version is judged against\.
 #### Returns
 [DiGi\.Node\.Classes\.NodeStatusOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodestatusoptions 'DiGi\.Node\.Classes\.NodeStatusOptions')  
 The values\.
+
+<a name='DiGi.Node.WebAPI.Query.PackageManifestBytes(System.IO.Stream)'></a>
+
+## Query\.PackageManifestBytes\(Stream\) Method
+
+Gets the bytes of `manifest.json` as they lie in a package, which are what the release key signed \(06 §2, D6\)\. They are read, never written again from the object\.
+
+At most [ManifestMaximumBytes](DiGi.Node.WebAPI.Constants.md#DiGi.Node.WebAPI.Constants.Default.ManifestMaximumBytes 'DiGi\.Node\.WebAPI\.Constants\.Default\.ManifestMaximumBytes') are read, so a package cannot make the route read an endless entry before its signature has been checked.
+
+```csharp
+public static byte[]? PackageManifestBytes(System.IO.Stream? stream);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.PackageManifestBytes(System.IO.Stream).stream'></a>
+
+`stream` [System\.IO\.Stream](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream 'System\.IO\.Stream')
+
+The package as a readable and seekable stream, which is left open\.
+
+#### Returns
+[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
+The bytes of the first entry named `manifest.json`, or null when there is none, it is larger than the limit, or the package cannot be read\.
 
 <a name='DiGi.Node.WebAPI.Query.RequestJsonObject(System.Text.Json.Nodes.JsonObject,System.Type,string)'></a>
 

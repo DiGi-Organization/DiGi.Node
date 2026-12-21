@@ -37,6 +37,7 @@ namespace DiGi.Node.PostgreSQL
                 Constants.TableName.Setting,
                 Constants.TableName.ServiceStop,
                 Constants.TableName.OrphanedAccount,
+                Constants.TableName.Alarm,
                 "node." + Constants.IndexName.NodeUser,
                 "node." + Constants.IndexName.NodeAccessUser,
                 "node." + Constants.IndexName.NodeAccessNode,
@@ -59,6 +60,8 @@ namespace DiGi.Node.PostgreSQL
                 "node." + Constants.IndexName.EventUnread,
                 "node." + Constants.IndexName.EventUnsent,
                 "node." + Constants.IndexName.ServiceStopOpen,
+                "node." + Constants.IndexName.AlarmOpen,
+                "node." + Constants.IndexName.AlarmRaised,
             ];
 
             bool isComplete;
@@ -156,6 +159,11 @@ namespace DiGi.Node.PostgreSQL
             }
 
             if (!await npgsqlConnection.TableAsync_OrphanedAccount(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_Alarm(commandTimeout, cancellationToken))
             {
                 return false;
             }

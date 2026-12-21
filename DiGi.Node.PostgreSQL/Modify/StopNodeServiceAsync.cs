@@ -80,7 +80,7 @@ namespace DiGi.Node.PostgreSQL
             string commandText_Claim = $@"
                 UPDATE {Constants.TableName.JobClaim} c SET ended_at = COALESCE(c.ended_at, now()), end_status = 12, reason = 27
                 FROM {Constants.TableName.Job} j
-                WHERE j.id = ANY (@ids) AND c.id = j.claim_id;";
+                WHERE j.id = ANY (@ids) AND c.id = j.claim_id AND c.ended_at IS NULL;";
 
             foreach (Guid[] ids_Batch in ids.Chunk(1000))
             {

@@ -40,6 +40,12 @@ namespace DiGi.Node.WebAPI.Classes
 
         private DateTimeOffset sweptAt;
 
+        // True while the budget of all addresses is used up and the refusal was not followed by an accepted start. A new process starts
+        // with a fresh budget, so what an earlier process told is over: the first accepted start ends it (D92).
+        private bool serverLimitActive;
+
+        private bool serverLimitEnded = true;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodePairingLimiter"/> class.
         /// </summary>
@@ -92,11 +98,37 @@ namespace DiGi.Node.WebAPI.Classes
                 if (starts_AllAddresses.Count >= DiGi.Node.Constants.Limit.PairingStartsAllAddressesPerHour)
                 {
                     serverLimitReached = true;
+                    serverLimitActive = true;
+                    serverLimitEnded = false;
                     return false;
+                }
+
+                if (serverLimitActive)
+                {
+                    serverLimitActive = false;
+                    serverLimitEnded = true;
                 }
 
                 starts_AllAddresses.Enqueue(dateTimeOffset);
                 QueueFor(starts_ByAddress, key).Enqueue(dateTimeOffset);
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Says once whether the budget of all addresses together is over, so that the operator alarm of it can end (D92): true after a start was accepted that followed a refusal by this budget, and also for the first start of a new process, which has a fresh budget. A second call answers false until the budget is used up and recovers again.
+        /// </summary>
+        /// <returns>True when the alarm of the budget should be ended now; false otherwise.</returns>
+        public bool TryEndServerLimit()
+        {
+            lock (sync)
+            {
+                if (!serverLimitEnded)
+                {
+                    return false;
+                }
+
+                serverLimitEnded = false;
                 return true;
             }
         }

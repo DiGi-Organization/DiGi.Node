@@ -305,6 +305,29 @@ The trust level of the package\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the capability is allowed; otherwise, false\.
 
+<a name='DiGi.Node.Query.IsNodeAlarmData(thisSystem.Text.Json.Nodes.JsonObject)'></a>
+
+## Query\.IsNodeAlarmData\(this JsonObject\) Method
+
+Says whether the data of an operator alarm is allowed to be stored and told \(17 §3\.6, D92\): it carries the text of the alarm and the name of the machine or step, never a job's input, result or log\.
+
+The rule is by form, so a value that is not a name cannot hide in it: the data is a flat object, every value is a string of at most 200 characters, a number or a boolean, and the object holds a non-blank string `alarm` and is at most 4 KiB when written as JSON (the limit of the data of an event).
+
+```csharp
+public static bool IsNodeAlarmData(this System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsNodeAlarmData(thisSystem.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The data of the alarm, or null\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the data may be stored and told; false for null, a missing or blank `alarm`, a nested value or one that is too long, and an object over 4 KiB\.
+
 <a name='DiGi.Node.Query.IsNodeSignatureValid(string,byte[],string)'></a>
 
 ## Query\.IsNodeSignatureValid\(string, byte\[\], string\) Method

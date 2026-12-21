@@ -114,5 +114,15 @@ namespace DiGi.Node.PostgreSQL.Constants
         /// The index <c>idx_service_stop_open</c>.
         /// </summary>
         public const string ServiceStopOpen = "idx_service_stop_open";
+
+        /// <summary>
+        /// The unique index <c>idx_alarm_open</c>: one open alarm for each key.
+        /// </summary>
+        public const string AlarmOpen = "idx_alarm_open";
+
+        /// <summary>
+        /// The index <c>idx_alarm_raised</c>.
+        /// </summary>
+        public const string AlarmRaised = "idx_alarm_raised";
     }
 }

@@ -69,5 +69,10 @@ namespace DiGi.Node.PostgreSQL.Constants
         /// The accounts that no longer exist and wait for their data to be deleted.
         /// </summary>
         public const string OrphanedAccount = "node.orphaned_account";
+
+        /// <summary>
+        /// The alarms of the service that are told to the operator (17 §3.6, D92).
+        /// </summary>
+        public const string Alarm = "node.alarm";
     }
 }

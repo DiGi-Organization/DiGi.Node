@@ -1,20 +1,29 @@
+using DiGi.Node.Enums;
+using DiGi.Node.Interfaces;
 using DiGi.Node.PostgreSQL.Classes;
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Text.Json.Nodes;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace DiGi.Node.WebAPI.Classes
 {
     /// <summary>
     /// The settings of the running service. <c>Node.json</c> is read again when the file or the <c>release.json</c> it points to changes, so the kill switch works without a restart.
     /// <para>Switching the service on again starts the startup grace once more (16 §7.1): the machines that were silent while it was off are not taken as gone.</para>
+    /// <para>It is also where the service raises its operator alarms (17 §3.6, D92): <see cref="RaiseAlarm"/> and <see cref="CloseAlarm"/> write them in the background, one after the other, so a request never waits for them and never fails because of them.</para>
     /// </summary>
     public class NodeServiceState
     {
         private readonly string? directory;
         private readonly Lock @lock = new();
         private readonly TimeProvider timeProvider;
+        private readonly NodePostgreSQLConverter? nodePostgreSQLConverter;
+        private readonly IUserDirectory? userDirectory;
 
+        private Task alarmTail = Task.CompletedTask;
         private NodeConfiguration? nodeConfiguration;
         private DateTimeOffset startedAt;
         private DateTime writeTime;
@@ -30,9 +39,13 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="directory">The folder of <c>Node.json</c>.</param>
         /// <param name="nodeStartupGrace">The grace the service started with, or null for a new one.</param>
         /// <param name="timeProvider">The clock, or null for the system clock.</param>
-        public NodeServiceState(string? directory, NodeStartupGrace? nodeStartupGrace = null, TimeProvider? timeProvider = null)
+        /// <param name="nodePostgreSQLConverter">The database the operator alarms are written to; null writes none, and the log tells them.</param>
+        /// <param name="userDirectory">The accounts of the platform, to copy the address of an operator into its event; null on a host without the user extension.</param>
+        public NodeServiceState(string? directory, NodeStartupGrace? nodeStartupGrace = null, TimeProvider? timeProvider = null, NodePostgreSQLConverter? nodePostgreSQLConverter = null, IUserDirectory? userDirectory = null)
         {
             this.directory = directory;
+            this.nodePostgreSQLConverter = nodePostgreSQLConverter;
+            this.userDirectory = userDirectory;
             this.timeProvider = timeProvider ?? TimeProvider.System;
             NodeStartupGrace = nodeStartupGrace ?? new NodeStartupGrace();
             startedAt = this.timeProvider.GetUtcNow();
@@ -77,18 +90,29 @@ namespace DiGi.Node.WebAPI.Classes
                     {
                         if (nodeRelease is not null && !DiGi.Node.Query.IsVersionSupported(nodeRelease.Version, minimumVersion_Temp))
                         {
-                            // TODO [OperatorAlarm] The D92 Warning alarm of phase 1 is written when the alarm
-                            // storage of stage 8 exists; until then the refusal is in the log.
                             Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Error, "{Type}: minimumVersion {Minimum} is above the newest release {Latest} and is ignored.", nameof(NodeServiceState), minimumVersion_Temp, nodeRelease.Version ?? string.Empty);
+
+                            // D92: the Warning alarm of the operator. The versions are the operator's own settings and the published release, no data of a user.
+                            JsonObject data_Alarm = new()
+                            {
+                                ["alarm"] = "minimumVersion is above the newest release and was ignored",
+                                ["step"] = "release check",
+                                ["minimumVersion"] = minimumVersion_Temp.Length > 50 ? minimumVersion_Temp.Substring(0, 50) : minimumVersion_Temp,
+                                ["newestRelease"] = nodeRelease.Version is string version_Alarm && version_Alarm.Length > 50 ? version_Alarm.Substring(0, 50) : nodeRelease.Version ?? string.Empty,
+                            };
+
+                            Raise(DiGi.Node.Constants.AlarmKey.MinimumVersionIgnored, NodeEventSeverity.Warning, data_Alarm, nodeConfiguration_Temp.OperatorUserIds);
                         }
                         else
                         {
                             minimumVersion_Valid = minimumVersion_Temp;
+                            CloseAlarm(DiGi.Node.Constants.AlarmKey.MinimumVersionIgnored);
                         }
                     }
                     else
                     {
                         minimumVersion_Valid = null;
+                        CloseAlarm(DiGi.Node.Constants.AlarmKey.MinimumVersionIgnored);
                     }
 
                     if (nodeConfiguration_Temp.NextMinimumVersion is string nextMinimumVersion_Temp)
@@ -148,6 +172,53 @@ namespace DiGi.Node.WebAPI.Classes
                 {
                     return startedAt;
                 }
+            }
+        }
+
+        /// <summary>
+        /// Raises an operator alarm in the background (17 §3.6, D92): the caller does not wait for the database, and an alarm that cannot be written is logged, never thrown. It is raised once and again only after it was over (<see cref="CloseAlarm"/>).
+        /// </summary>
+        /// <param name="key">What the alarm is about, one of <see cref="DiGi.Node.Constants.AlarmKey"/>.</param>
+        /// <param name="nodeEventSeverity">How important the alarm is.</param>
+        /// <param name="data">The data of the alarm: <c>alarm</c> (its text) and the name of the machine or step, never a job's input, result or log, and no secret.</param>
+        public void RaiseAlarm(string key, NodeEventSeverity nodeEventSeverity, JsonObject data)
+        {
+            Raise(key, nodeEventSeverity, data, NodeConfiguration.OperatorUserIds);
+        }
+
+        /// <summary>
+        /// Ends the open operator alarm of a key in the background, so that the condition may raise it again. The caller does not wait for the database and nothing is thrown.
+        /// </summary>
+        /// <param name="key">What the alarm is about, one of <see cref="DiGi.Node.Constants.AlarmKey"/>.</param>
+        public void CloseAlarm(string key)
+        {
+            if (nodePostgreSQLConverter is null)
+            {
+                return;
+            }
+
+            Enqueue(() => nodePostgreSQLConverter.CloseNodeOperatorAlarmAsync(key));
+        }
+
+        private void Raise(string key, NodeEventSeverity nodeEventSeverity, JsonObject data, IEnumerable<int>? operatorUserIds)
+        {
+            if (nodePostgreSQLConverter is null)
+            {
+                Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "{Type}: operator alarm {Key} ({Severity}) has no database to be written to.", nameof(NodeServiceState), key, nodeEventSeverity.ToString());
+                return;
+            }
+
+            // The accounts are read now: the file may change before the alarm is written.
+            int[]? operatorUserIds_Temp = operatorUserIds is null ? null : [.. operatorUserIds];
+            Enqueue(() => nodePostgreSQLConverter.RaiseNodeOperatorAlarmAsync(userDirectory, operatorUserIds_Temp, key, nodeEventSeverity, data));
+        }
+
+        // One after the other, so an alarm that is raised and then ended cannot be written in the other order. The work never throws.
+        private void Enqueue(Func<Task> func)
+        {
+            lock (@lock)
+            {
+                alarmTail = alarmTail.ContinueWith(_ => func(), TaskScheduler.Default).Unwrap();
             }
         }
 

@@ -1,3 +1,4 @@
+using DiGi.Node.Classes;
 using DiGi.Node.WebAPI.Classes;
 using System;
 using System.IO;
@@ -22,6 +23,18 @@ namespace DiGi.Node.WebAPI
             if (Query.ConfigurationJsonObject(path, typeof(NodeAdminConfiguration)) is not JsonObject jsonObject)
             {
                 return result;
+            }
+
+            // A hand-written key names no type: the file stays free of discriminators (the class of the elements is known).
+            if (jsonObject[nameof(DiGi.Node.WebAPI.Classes.NodeAdminConfiguration.ReleaseKeys)] is JsonArray jsonArray)
+            {
+                foreach (JsonNode? jsonNode in jsonArray)
+                {
+                    if (jsonNode is JsonObject jsonObject_Key && !jsonObject_Key.ContainsKey(Core.Constants.Serialization.PropertyName.Type))
+                    {
+                        jsonObject_Key[Core.Constants.Serialization.PropertyName.Type] = Core.Query.FullTypeName(typeof(PackageKey));
+                    }
+                }
             }
 
             try

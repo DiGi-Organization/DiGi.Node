@@ -94,6 +94,32 @@ public static class IndexName
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → IndexName
 ### Fields
 
+<a name='DiGi.Node.PostgreSQL.Constants.IndexName.AlarmOpen'></a>
+
+## IndexName\.AlarmOpen Field
+
+The unique index `idx_alarm_open`: one open alarm for each key\.
+
+```csharp
+public const string AlarmOpen = "idx_alarm_open";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.IndexName.AlarmRaised'></a>
+
+## IndexName\.AlarmRaised Field
+
+The index `idx_alarm_raised`\.
+
+```csharp
+public const string AlarmRaised = "idx_alarm_raised";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.PostgreSQL.Constants.IndexName.EventRecipient'></a>
 
 ## IndexName\.EventRecipient Field
@@ -392,6 +418,19 @@ public static class TableName
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → TableName
 ### Fields
+
+<a name='DiGi.Node.PostgreSQL.Constants.TableName.Alarm'></a>
+
+## TableName\.Alarm Field
+
+The alarms of the service that are told to the operator \(17 §3\.6, D92\)\.
+
+```csharp
+public const string Alarm = "node.alarm";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 <a name='DiGi.Node.PostgreSQL.Constants.TableName.Event'></a>
 

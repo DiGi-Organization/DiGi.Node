@@ -104,12 +104,22 @@ namespace DiGi.Node.WebAPI.Classes
             {
                 if (serverLimitReached)
                 {
-                    // TODO [OperatorAlarm] The D92 alarm for the pairing budget of all addresses is written when the
-                    // alarm storage of stage 8 exists; until then the refusal is in the log.
                     Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Error, "{Type}: the pairing budget of all addresses is used up.", nameof(NodePairingController));
+
+                    // D92: the Security alarm of the operator, written in the background so that the refusal is as quick as before and cannot fail.
+                    nodeServiceState.RaiseAlarm(
+                        DiGi.Node.Constants.AlarmKey.PairingBudget,
+                        DiGi.Node.Enums.NodeEventSeverity.Security,
+                        new JsonObject { ["alarm"] = "the pairing budget of all addresses is used up", ["step"] = "pairing" });
                 }
 
                 return Create.NodeErrorContentResult(StatusCodes.Status429TooManyRequests, DiGi.Node.Constants.NodeErrorCode.RateLimited, "Too many pairings were started. Try again later.", retryAfterSeconds: 3600);
+            }
+
+            // The budget is free again (or this is the first start of the process): the alarm of an earlier refusal is over. Once, in the background.
+            if (nodePairingLimiter.TryEndServerLimit())
+            {
+                nodeServiceState.CloseAlarm(DiGi.Node.Constants.AlarmKey.PairingBudget);
             }
 
             string? requestIpCountry = Query.IpCountry(Request);

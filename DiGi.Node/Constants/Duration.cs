@@ -116,5 +116,10 @@ namespace DiGi.Node.Constants
         /// How long the server keeps the settings for everybody in memory before it reads them again (24 §6).
         /// </summary>
         public static readonly TimeSpan SettingRenewal = TimeSpan.FromSeconds(60);
+
+        /// <summary>
+        /// How far back the operator's list of alarms reaches for the alarms that are over (17 §3.6); an alarm that is still open is always listed.
+        /// </summary>
+        public static readonly TimeSpan AlarmHistory = TimeSpan.FromDays(90);
     }
 }

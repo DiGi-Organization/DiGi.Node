@@ -124,6 +124,9 @@ namespace DiGi.Node.WebAPI.Classes
                 }
             }
 
+            // TODO [OperatorAlarm] 17 §3.6: "NodeSweepService has not finished a run for 15 minutes" (Warning) is checked here, because a
+            // sweep that hangs cannot report itself. Remove when NodeSweepService (stage 9) records the time of its last run: read that time
+            // here and raise the alarm through nodeServiceState.RaiseAlarm (a new key in DiGi.Node.Constants.AlarmKey), and end it with CloseAlarm.
             int count = Math.Clamp(take ?? DiGi.Node.Constants.Limit.DefaultTake, 1, DiGi.Node.Constants.Limit.MaxTake);
 
             // A token never gets a Security event: it tells about new countries, keys and tokens, which helps a thief and no calculation.

@@ -1,0 +1,18 @@
+namespace DiGi.Node.Constants
+{
+    /// <summary>
+    /// The keys of the operator alarms (17 §3.6, D92). An alarm with a key is open until it is over, and the key names what it is about, never the data of a user.
+    /// </summary>
+    public static class AlarmKey
+    {
+        /// <summary>
+        /// The pairing budget of all addresses together is used up. Severity Security.
+        /// </summary>
+        public const string PairingBudget = "pairing.budget";
+
+        /// <summary>
+        /// A <c>minimumVersion</c> above the newest published release was ignored. Severity Warning.
+        /// </summary>
+        public const string MinimumVersionIgnored = "version.minimumIgnored";
+    }
+}
