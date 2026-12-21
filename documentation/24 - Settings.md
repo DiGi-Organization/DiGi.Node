@@ -189,7 +189,8 @@ The assistants' list and query are twins of these in the User libraries, because
 2. **Shorter retention starts after 7 days,** because it deletes data. Until then the old period counts and the change can be taken back. The page first shows how many jobs, files and GB will go. When the Superuser shortens it, every
    account concerned gets a Notice with the date. When it starts, the sweep recalculates the dates of unpinned files. A longer period counts at once for everything that still exists.
 3. **Values that depend on each other are checked together,** and the refusal names both: `retention.outputDays` is not above `retention.jobDays`, so a file never outlives its origin (a pin keeps both, D95); `workflows.maxRunning` is
-   not above `jobs.maxActive`. If two levels together break such a rule, the stricter value counts for both.
+   not above `jobs.maxActive`. If two levels together break such a rule, the stricter value counts for both. A change is checked against the values as they will be once shorter
+   retention periods that still wait have started, so both periods can be shortened on the same day.
 4. **The limits of an AI model are cut to the account's** when they are read, so a lower account limit also holds for models.
 5. **The people concerned are told.** A change for one account gives that account a Notice with the old and the new value. Of the changes for everybody, only shorter retention sends a Notice; the card shows the others.
 6. **Every change is logged** through `Serilog.Modify.Log` with key, source, account id, old and new value, and the time, for the operator also the reason.

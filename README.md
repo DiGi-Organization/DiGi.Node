@@ -13,11 +13,11 @@ This repository holds the shared, UI-free parts:
 |---|---|---|
 | `DiGi.Node` | `netstandard2.0` | Contracts: node, job, package manifest, statuses, progress; `Query`/`Create`/`Modify`/`Convert` (exists) |
 | `DiGi.Node.Runtime` | `netstandard2.0` | The only API a script or package sees: `INodeJobContext` exists; `INodeStep` with typed inputs and outputs is planned |
-| `DiGi.Node.PostgreSQL` | `net10.0` | Tables and the claim/acknowledge job queue (planned) |
+| `DiGi.Node.PostgreSQL` | `net10.0` | Tables of `node_main`, the claim and transitions of jobs, the sweeps, stops and retention (exists) |
 | `DiGi.Node.WebAPI` | `net10.0` | Web API extension on `api.digiproject.uk`: pairing, heartbeat, jobs, packages; the user's machine list (planned) |
 
 > [!IMPORTANT]
-> **Status: phase 1 has started.** The contracts and their rules exist; nothing runs yet. The design, its research and the open questions are in
+> **Status: phase 1 has started.** The contracts, their rules and the database layer exist; no route or service calls them yet. The design, its research and the open questions are in
 > [documentation/](documentation/README.md). Read [Decisions and Open Questions](documentation/13%20-%20Decisions%20and%20Open%20Questions.md)
 > before starting any implementation issue.
 

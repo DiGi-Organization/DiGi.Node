@@ -483,6 +483,9 @@ a separate **Stop now**:
 Facts: a running canary job ends within 5 s without a grace period; its `complete` is refused; the jobs of other packages run on; a stop of everything survives a
 restart and is lifted only by its route; a machine that was offline stops the worker at its first contact.
 
+**Built (server side, DiGi.Node#5):** `StopNodeServiceAsync`, `StopNodePackageAsync` and `ResumeNodeServiceAsync`; a stopped job ends `Canceled` with `StoppedByOperator`, and a later `complete`
+of its claim is refused. The routes are DiGi.Node#6.
+
 ### 5.2 Stopping one account (D104)
 A new password ends the sessions and access tokens of an account (issue 1.18), but not its machines, which have keys of their own. **Disconnect all machines of this account** closes that gap:
 

@@ -78,6 +78,19 @@ From `Coding - PostgreSQL.md` and `Coding - PostgreSQL Distributed Queue Process
 - **Lock order:** a transaction that needs both locks the `node.node` row first and `node.job` rows after it. Sweeps take job
   rows with `SKIP LOCKED` and never a node row, so a sweep cannot wait for a claim or deadlock with one.
 
+### 1.5 As built in `DiGi.Node.PostgreSQL` ([DiGi.Node#5](https://github.com/DiGi-Organization/DiGi.Node/issues/5))
+Choices made while building where this document left room or two of its rules met:
+
+- **A machine without a specification claims nothing,** like one without a budget, a passed sandbox check or a supported Windows build.
+- **Claim against "Stop now":** a transaction advisory lock, shared in claim, resume and complete and exclusive in a stop, so a stop never misses a job that is being taken.
+- **A stopped job stays stopped:** the stop writes `StoppedByOperator` on its claim row, so a late `complete` of that claim is refused.
+- **A stop of one package** is `package.disabled_at` plus its cancelled jobs; `node.service_stop` holds "everything" only.
+- **`resume`** also accepts a job still `Claimed` or `Running` with the matching claim id: a machine can restart inside its lease.
+- **The DDL** checks the catalog before `CREATE INDEX` and `ADD COLUMN`, as both lock the table even when they change nothing.
+- **`node.job.workflow_id`** exists already (nullable), because the claim order and the sweep read it; the workflow tables come with #10.
+- **An unreadable user database is not "no accounts":** `IUserDirectory.ExistingUserIdsAsync` answers `null`, and nothing is marked or deleted.
+- **E-mail copies** are refreshed by the account id only, never compared.
+
 ## 2. Tables
 ### `node.node`
 | Column | Type | Notes |
@@ -91,7 +104,8 @@ From `Coding - PostgreSQL.md` and `Coding - PostgreSQL Distributed Queue Process
 | `pending_since` | `timestamptz NULL` | A later rotation signed by the old key replaces the pending one. The old key stays valid until the new one is confirmed, at most 7 days ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)) |
 | `machine_name` | `text NOT NULL` | `Environment.MachineName`, as reported |
 | `display_name` | `text NULL` | The tray's override. `NULL` means "use `machine_name`". 1–100 characters, no control characters |
-| `app_version`, `worker_version`, `runtime_api` | `text` | From the heartbeat |
+| `app_version`, `worker_version` | `text` | From the heartbeat |
+| `runtime_api` | `int` | From the heartbeat; the claim compares it with the package's |
 | `specification` | `jsonb NULL` | `NodeSpecification` from the heartbeat, replaced when its hash changes ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)). Shown in the machine list and details panel |
 | `specification_hash`, `specification_at` | `text NULL`, `timestamptz NULL` | `specification_at` gives "as of 3 days ago" for an unavailable machine |
 | `logical_processors`, `memory_mib`, `free_disk_gib`, `gpu_memory_mib`, `benchmark_multi_thread` | `int NULL` | Copied from `specification` for the claim's requirement filter. `gpu_memory_mib` is the largest `dedicatedMemoryMiB` among GPUs with `direct3D12`, `NULL` without one |
