@@ -179,3 +179,56 @@ The value would break a pair of settings that depend on each other\.
 `Unavailable` 7
 
 The stored values could not be read\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome'></a>
+
+## NodeTransitionOutcome Enum
+
+What became of a change of the state of a job\.
+
+```csharp
+public enum NodeTransitionOutcome
+```
+### Fields
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Undefined'></a>
+
+`Undefined` 0
+
+Nothing was tried: there is no connection\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Done'></a>
+
+`Done` 1
+
+The change was made\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Repeated'></a>
+
+`Repeated` 2
+
+The change was made before; nothing was changed now\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Conflict'></a>
+
+`Conflict` 3
+
+The job is in another state or held by another claim, or the change is not allowed\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.NotFound'></a>
+
+`NotFound` 4
+
+The job or the machine does not exist\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Invalid'></a>
+
+`Invalid` 5
+
+The request is not complete or a value is not allowed\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Unavailable'></a>
+
+`Unavailable` 6
+
+The service is stopped or its settings could not be read; try again later\.

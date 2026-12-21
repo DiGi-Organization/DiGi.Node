@@ -162,6 +162,175 @@ public NodePostgreSQLConverter(DiGi.PostgreSQL.Classes.ConnectionData? connectio
 The connection to `node_main`\.
 ### Methods
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AbandonNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,bool,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.AbandonNodeJobAsync\(Guid, Guid, Guid, NodeJobReason, bool, NodeJobMeasures, int, CancellationToken\) Method
+
+Records that a machine gives up a job for now or for good: at a shutdown, sleep, exit or update, or to hand it back\.
+
+The job becomes interrupted at once, so its resume window starts without waiting for the lease. A job that may not run again and whose worker is gone expires at once. A hand-back returns a job that may run again to the queue without counting the attempt; a cancel in progress wins.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeTransitionResult> AbandonNodeJobAsync(System.Guid nodeId, System.Guid jobId, System.Guid claimId, DiGi.Node.Enums.NodeJobReason nodeJobReason, bool workerAlive, DiGi.Node.Classes.NodeJobMeasures? nodeJobMeasures, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AbandonNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,bool,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine that holds the claim\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AbandonNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,bool,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AbandonNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,bool,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The claim of the machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AbandonNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,bool,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).nodeJobReason'></a>
+
+`nodeJobReason` [DiGi\.Node\.Enums\.NodeJobReason](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobreason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+Why the machine gives it up\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AbandonNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,bool,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).workerAlive'></a>
+
+`workerAlive` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True when the worker still exists and can go on\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AbandonNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,bool,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).nodeJobMeasures'></a>
+
+`nodeJobMeasures` [DiGi\.Node\.Classes\.NodeJobMeasures](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobmeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
+
+What the job used so far, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AbandonNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,bool,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AbandonNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,bool,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the change, and the job after it\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AcknowledgeNodeJobCancellationAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.AcknowledgeNodeJobCancellationAsync\(Guid, Guid, Guid, NodeJobReason, NodeJobMeasures, int, CancellationToken\) Method
+
+Records that a machine stopped the worker of a job: the confirmation of a cancel or a hand\-back, or a cancel made at the machine\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeTransitionResult> AcknowledgeNodeJobCancellationAsync(System.Guid nodeId, System.Guid jobId, System.Guid claimId, DiGi.Node.Enums.NodeJobReason nodeJobReason, DiGi.Node.Classes.NodeJobMeasures? nodeJobMeasures, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AcknowledgeNodeJobCancellationAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine that holds the claim\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AcknowledgeNodeJobCancellationAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AcknowledgeNodeJobCancellationAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The claim of the machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AcknowledgeNodeJobCancellationAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).nodeJobReason'></a>
+
+`nodeJobReason` [DiGi\.Node\.Enums\.NodeJobReason](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobreason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+Why the machine stopped it when nothing asked for it, such as at the machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AcknowledgeNodeJobCancellationAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).nodeJobMeasures'></a>
+
+`nodeJobMeasures` [DiGi\.Node\.Classes\.NodeJobMeasures](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobmeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
+
+What the job used, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AcknowledgeNodeJobCancellationAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.AcknowledgeNodeJobCancellationAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the change, and the job after it\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CancelNodeJobAsync(System.Guid,int,System.Nullable_System.Guid_,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.CancelNodeJobAsync\(Guid, int, Nullable\<Guid\>, int, CancellationToken\) Method
+
+Cancels a job from the web: by its creator, or by an owner of the machine that holds it or that it names\.
+
+A waiting or interrupted job ends at once. A job with a live claim is asked to stop, and ends when its machine confirms or its lease runs out; a cancel wins over a hand-back in progress.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeTransitionResult> CancelNodeJobAsync(System.Guid jobId, int userId, System.Nullable<System.Guid> nodeId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CancelNodeJobAsync(System.Guid,int,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CancelNodeJobAsync(System.Guid,int,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account that cancels\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CancelNodeJobAsync(System.Guid,int,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine, when an owner cancels a job on it; null when the creator cancels\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CancelNodeJobAsync(System.Guid,int,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CancelNodeJobAsync(System.Guid,int,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the change, and the job after it\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.ClaimNodeJobAsync\(Guid, string, IUserDirectory, int, int, CancellationToken\) Method
@@ -213,6 +382,71 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeClaimResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeClaimResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeClaimResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the claim, and the job when one was given\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.CompleteNodeJobAsync\(Guid, Guid, Guid, string, string, NodeJobMeasures, int, CancellationToken\) Method
+
+Stores the result of a job and marks it succeeded\.
+
+A result is accepted from any claim of the job while the job is not terminal, and for seven days after it expired, which is marked as finished late. A repeated call of the same claim changes nothing. A canceled or failed job, and one that another claim finished, refuses it; the creator is told once that a result was not used.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeTransitionResult> CompleteNodeJobAsync(System.Guid nodeId, System.Guid jobId, System.Guid claimId, string? resultJson, string? activityJson, DiGi.Node.Classes.NodeJobMeasures? nodeJobMeasures, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine that made the claim\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The claim of the machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).resultJson'></a>
+
+`resultJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The result, JSON of at most 1 MiB\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).activityJson'></a>
+
+`activityJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What the job read and wrote through the broker, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).nodeJobMeasures'></a>
+
+`nodeJobMeasures` [DiGi\.Node\.Classes\.NodeJobMeasures](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobmeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
+
+What the job used, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the change, and the job after it\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CreateTablesAsync(int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.CreateTablesAsync\(int, CancellationToken\) Method
@@ -239,6 +473,126 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the tables exist, false without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.FailNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.FailNodeJobAsync\(Guid, Guid, Guid, NodeJobReason, string, string, string, NodeJobMeasures, int, CancellationToken\) Method
+
+Marks a job as failed, with the type and message of its error\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeTransitionResult> FailNodeJobAsync(System.Guid nodeId, System.Guid jobId, System.Guid claimId, DiGi.Node.Enums.NodeJobReason nodeJobReason, string? errorType, string? errorMessage, string? activityJson, DiGi.Node.Classes.NodeJobMeasures? nodeJobMeasures, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.FailNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine that holds the claim\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.FailNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.FailNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The claim of the machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.FailNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).nodeJobReason'></a>
+
+`nodeJobReason` [DiGi\.Node\.Enums\.NodeJobReason](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobreason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+Why it failed, such as a crash or a time limit, or Undefined for an error of the script\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.FailNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).errorType'></a>
+
+`errorType` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The type of the error, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.FailNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).errorMessage'></a>
+
+`errorMessage` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The message, at most 4,000 characters are kept, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.FailNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).activityJson'></a>
+
+`activityJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What the job read and wrote through the broker, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.FailNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).nodeJobMeasures'></a>
+
+`nodeJobMeasures` [DiGi\.Node\.Classes\.NodeJobMeasures](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobmeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
+
+What the job used, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.FailNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.FailNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the change, and the job after it\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.HandBackNodeJobAsync(System.Nullable_System.Guid_,System.Guid,int,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.HandBackNodeJobAsync\(Nullable\<Guid\>, Guid, int, int, CancellationToken\) Method
+
+Asks a machine to give a job back to the queue, on the word of one of its owners on the web\. Only a job that may run again, and that holds a part of the machine, can be handed back\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeTransitionResult> HandBackNodeJobAsync(System.Nullable<System.Guid> nodeId, System.Guid jobId, int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.HandBackNodeJobAsync(System.Nullable_System.Guid_,System.Guid,int,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine that holds the job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.HandBackNodeJobAsync(System.Nullable_System.Guid_,System.Guid,int,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.HandBackNodeJobAsync(System.Nullable_System.Guid_,System.Guid,int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The owner who asks\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.HandBackNodeJobAsync(System.Nullable_System.Guid_,System.Guid,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.HandBackNodeJobAsync(System.Nullable_System.Guid_,System.Guid,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the change, and the job after it\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeAsync(DiGi.Node.Classes.Node,string,int,System.Threading.CancellationToken)'></a>
 
@@ -721,6 +1075,65 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeSettingChangeResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeSettingChangeResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeSettingChangeResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the change\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ResumeNodeJobAsync(System.Guid,System.Guid,System.Guid,bool,string,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.ResumeNodeJobAsync\(Guid, Guid, Guid, bool, string, int, CancellationToken\) Method
+
+Lets the machine that held a job take it back\.
+
+With a live worker the claim stays and only its lease and token are new. Without one the job gets a new claim, counts an attempt and starts from its last checkpoint; a job that may not run again, or has no attempt left, expires instead. A repeat of the restart with the old claim answers the same new claim as long as it has not started. Nothing is taken back while the service is stopped, after the resume limit, or when another machine holds the job.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeTransitionResult> ResumeNodeJobAsync(System.Guid nodeId, System.Guid jobId, System.Guid claimId, bool workerAlive, string? jobTokenHash, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ResumeNodeJobAsync(System.Guid,System.Guid,System.Guid,bool,string,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine that held the job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ResumeNodeJobAsync(System.Guid,System.Guid,System.Guid,bool,string,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ResumeNodeJobAsync(System.Guid,System.Guid,System.Guid,bool,string,int,System.Threading.CancellationToken).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The claim it held\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ResumeNodeJobAsync(System.Guid,System.Guid,System.Guid,bool,string,int,System.Threading.CancellationToken).workerAlive'></a>
+
+`workerAlive` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True when the worker still exists and can go on\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ResumeNodeJobAsync(System.Guid,System.Guid,System.Guid,bool,string,int,System.Threading.CancellationToken).jobTokenHash'></a>
+
+`jobTokenHash` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the new job token\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ResumeNodeJobAsync(System.Guid,System.Guid,System.Guid,bool,string,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ResumeNodeJobAsync(System.Guid,System.Guid,System.Guid,bool,string,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the change, and the job after it\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeSettingAsync(string,DiGi.Node.Enums.NodeSettingSource,DiGi.Node.Classes.NodeUser,System.Nullable_long_,string,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.SetNodeSettingAsync\(string, NodeSettingSource, NodeUser, Nullable\<long\>, string, int, CancellationToken\) Method
@@ -780,6 +1193,51 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeSettingChangeResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeSettingChangeResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeSettingChangeResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the change\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StartNodeJobAsync(System.Guid,System.Guid,System.Guid,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.StartNodeJobAsync\(Guid, Guid, Guid, int, CancellationToken\) Method
+
+Marks a claimed job as running, once its worker started, and renews its lease\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeTransitionResult> StartNodeJobAsync(System.Guid nodeId, System.Guid jobId, System.Guid claimId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StartNodeJobAsync(System.Guid,System.Guid,System.Guid,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine that holds the claim\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StartNodeJobAsync(System.Guid,System.Guid,System.Guid,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StartNodeJobAsync(System.Guid,System.Guid,System.Guid,int,System.Threading.CancellationToken).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The claim of the machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StartNodeJobAsync(System.Guid,System.Guid,System.Guid,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StartNodeJobAsync(System.Guid,System.Guid,System.Guid,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the change, and the job after it\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.UpdateNodeHeartbeatAsync(DiGi.Node.Classes.Node,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.UpdateNodeHeartbeatAsync\(Node, int, CancellationToken\) Method
@@ -814,6 +1272,95 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the machine was found and is not revoked\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.UpdateNodeJobProgressAsync(System.Guid,System.Guid,System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.UpdateNodeJobProgressAsync\(Guid, Guid, Guid, int, Nullable\<long\>, Nullable\<long\>, string, IEnumerable\<string\>, string, int, int, CancellationToken\) Method
+
+Stores what a machine reports about a running job and renews its lease\.
+
+A report that is not newer than the stored one changes neither the progress nor the log, and an older checkpoint is ignored. The answer says when the worker must stop: a cancel or a hand-back waits, the operator stopped the job, or another machine finished it first.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeTransitionResult> UpdateNodeJobProgressAsync(System.Guid nodeId, System.Guid jobId, System.Guid claimId, int seq, System.Nullable<long> progressCurrent, System.Nullable<long> progressTotal, string? progressMessage, System.Collections.Generic.IEnumerable<string>? logLines, string? checkpointJson, int checkpointSeq, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.UpdateNodeJobProgressAsync(System.Guid,System.Guid,System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine that holds the claim\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.UpdateNodeJobProgressAsync(System.Guid,System.Guid,System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.UpdateNodeJobProgressAsync(System.Guid,System.Guid,System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,int,System.Threading.CancellationToken).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The claim of the machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.UpdateNodeJobProgressAsync(System.Guid,System.Guid,System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,int,System.Threading.CancellationToken).seq'></a>
+
+`seq` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of this report within the claim, growing\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.UpdateNodeJobProgressAsync(System.Guid,System.Guid,System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,int,System.Threading.CancellationToken).progressCurrent'></a>
+
+`progressCurrent` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+How much is done, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.UpdateNodeJobProgressAsync(System.Guid,System.Guid,System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,int,System.Threading.CancellationToken).progressTotal'></a>
+
+`progressTotal` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+How much there is, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.UpdateNodeJobProgressAsync(System.Guid,System.Guid,System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,int,System.Threading.CancellationToken).progressMessage'></a>
+
+`progressMessage` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+A short text, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.UpdateNodeJobProgressAsync(System.Guid,System.Guid,System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,int,System.Threading.CancellationToken).logLines'></a>
+
+`logLines` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The new lines of the log, at most 20 of 500 characters are kept, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.UpdateNodeJobProgressAsync(System.Guid,System.Guid,System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,int,System.Threading.CancellationToken).checkpointJson'></a>
+
+`checkpointJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+A checkpoint of at most 256 KiB, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.UpdateNodeJobProgressAsync(System.Guid,System.Guid,System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,int,System.Threading.CancellationToken).checkpointSeq'></a>
+
+`checkpointSeq` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of the checkpoint, growing over the whole job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.UpdateNodeJobProgressAsync(System.Guid,System.Guid,System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.UpdateNodeJobProgressAsync(System.Guid,System.Guid,System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the change, and the job after it\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverterManager'></a>
 
@@ -908,3 +1455,104 @@ public DiGi.Node.PostgreSQL.Enums.NodeSettingChangeOutcome Outcome { get; }
 
 #### Property Value
 [NodeSettingChangeOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeSettingChangeOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeSettingChangeOutcome')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeTransitionResult'></a>
+
+## NodeTransitionResult Class
+
+The answer to a change of the state of a job\.
+
+```csharp
+public class NodeTransitionResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeTransitionResult
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeTransitionResult.NodeTransitionResult(DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome,DiGi.Node.Classes.NodeJob,bool,DiGi.Node.Enums.NodeJobReason)'></a>
+
+## NodeTransitionResult\(NodeTransitionOutcome, NodeJob, bool, NodeJobReason\) Constructor
+
+Initializes a new instance of the [NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult') class\.
+
+```csharp
+public NodeTransitionResult(DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome outcome, DiGi.Node.Classes.NodeJob? nodeJob=null, bool cancel=false, DiGi.Node.Enums.NodeJobReason nodeJobReason=DiGi.Node.Enums.NodeJobReason.Undefined);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeTransitionResult.NodeTransitionResult(DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome,DiGi.Node.Classes.NodeJob,bool,DiGi.Node.Enums.NodeJobReason).outcome'></a>
+
+`outcome` [NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')
+
+What became of the change\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeTransitionResult.NodeTransitionResult(DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome,DiGi.Node.Classes.NodeJob,bool,DiGi.Node.Enums.NodeJobReason).nodeJob'></a>
+
+`nodeJob` [DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob')
+
+The job after the change, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeTransitionResult.NodeTransitionResult(DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome,DiGi.Node.Classes.NodeJob,bool,DiGi.Node.Enums.NodeJobReason).cancel'></a>
+
+`cancel` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True when the machine must stop the worker of this claim\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeTransitionResult.NodeTransitionResult(DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome,DiGi.Node.Classes.NodeJob,bool,DiGi.Node.Enums.NodeJobReason).nodeJobReason'></a>
+
+`nodeJobReason` [DiGi\.Node\.Enums\.NodeJobReason](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobreason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+Why the machine must stop it\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeTransitionResult.Cancel'></a>
+
+## NodeTransitionResult\.Cancel Property
+
+Gets the answer whether the machine must stop the worker of this claim\.
+
+```csharp
+public bool Cancel { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeTransitionResult.NodeJob'></a>
+
+## NodeTransitionResult\.NodeJob Property
+
+Gets the job after the change, or null\.
+
+```csharp
+public DiGi.Node.Classes.NodeJob? NodeJob { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeTransitionResult.NodeJobReason'></a>
+
+## NodeTransitionResult\.NodeJobReason Property
+
+Gets why the machine must stop the worker\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobReason NodeJobReason { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Enums\.NodeJobReason](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobreason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeTransitionResult.Outcome'></a>
+
+## NodeTransitionResult\.Outcome Property
+
+Gets what became of the change\.
+
+```csharp
+public DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome Outcome { get; }
+```
+
+#### Property Value
+[NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')
