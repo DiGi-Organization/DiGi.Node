@@ -71,7 +71,13 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidSignature, "A key older than 30 days may only rotate.");
             }
 
-            NodeConsentRequest nodeConsentRequest = new(jsonObject);
+            JsonObject? jsonObject_Request = Query.RequestJsonObject(jsonObject, typeof(NodeConsentRequest), nameof(NodeConsentRequest.Consent));
+            if (jsonObject_Request is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body does not match the request.");
+            }
+
+            NodeConsentRequest nodeConsentRequest = new(jsonObject_Request);
             if (string.IsNullOrWhiteSpace(nodeConsentRequest.Consent))
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "consent is required.");
@@ -103,7 +109,18 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidSignature, "The signature does not prove the key of this machine.");
             }
 
-            if (JsonNode.Parse(nodeConsentRequest.Consent) is not JsonObject jsonObject_Consent)
+            JsonNode? jsonNode_Consent = null;
+            try
+            {
+                jsonNode_Consent = JsonNode.Parse(nodeConsentRequest.Consent);
+            }
+            catch (System.Text.Json.JsonException)
+            {
+                // Refused below, like any text that is not a consent.
+            }
+
+            // The signed text is input like the body around it, so it is rebuilt against its own contract.
+            if (jsonNode_Consent is not JsonObject jsonObject_ConsentText || Query.RequestJsonObject(jsonObject_ConsentText, typeof(NodeConsent)) is not JsonObject jsonObject_Consent)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "consent must be the JSON text of a NodeConsent.");
             }

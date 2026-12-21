@@ -12,7 +12,7 @@ namespace DiGi.Node.PostgreSQL
     {
         /// <summary>
         /// Stores what a heartbeat of a machine reports: the one UPDATE of 04 §3, which also carries <c>display_name</c> - the tray echoes the name the last answer held and clears it with null, where the machine name is used.
-        /// <para>The columns the claim filters on are taken from the specification; a heartbeat without one keeps the stored values, as it does for the budget and the versions. The consent to shared jobs can only be withdrawn here, never given.</para>
+        /// <para>The columns the claim filters on are taken from the specification; a heartbeat without one keeps the stored values, as it does for the budget and the versions. The consent to shared jobs can only be withdrawn here, never given. A processor load or a processor share outside 0-100 is stored as null (04 §3.5).</para>
         /// </summary>
         /// <param name="npgsqlConnection">The open connection.</param>
         /// <param name="node">The machine as it reports itself.</param>
@@ -84,10 +84,10 @@ namespace DiGi.Node.PostgreSQL
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("budget_memory_mib", NpgsqlDbType.Integer) { Value = (object?)nodeBudget?.MemoryMiB ?? DBNull.Value });
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("budget_disk_gib", NpgsqlDbType.Integer) { Value = (object?)nodeBudget?.DiskGiB ?? DBNull.Value });
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("max_concurrent_jobs", NpgsqlDbType.Integer) { Value = (object?)nodeBudget?.MaxConcurrentJobs ?? DBNull.Value });
-            npgsqlCommand.Parameters.Add(new NpgsqlParameter("max_cpu_percent", NpgsqlDbType.Smallint) { Value = node.MaxCpuPercent is int maxCpuPercent ? (short)maxCpuPercent : DBNull.Value });
+            npgsqlCommand.Parameters.Add(new NpgsqlParameter("max_cpu_percent", NpgsqlDbType.Smallint) { Value = DiGi.Node.Query.CpuPercent(node.MaxCpuPercent) is int maxCpuPercent ? (short)maxCpuPercent : DBNull.Value });
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("on_battery", NpgsqlDbType.Boolean) { Value = (object?)node.OnBattery ?? DBNull.Value });
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("run_on_battery", NpgsqlDbType.Boolean) { Value = (object?)node.RunOnBattery ?? DBNull.Value });
-            npgsqlCommand.Parameters.Add(new NpgsqlParameter("cpu_percent", NpgsqlDbType.Smallint) { Value = node.CpuPercent is int cpuPercent ? (short)Math.Clamp(cpuPercent, 0, 100) : DBNull.Value });
+            npgsqlCommand.Parameters.Add(new NpgsqlParameter("cpu_percent", NpgsqlDbType.Smallint) { Value = DiGi.Node.Query.CpuPercent(node.CpuPercent) is int cpuPercent ? (short)cpuPercent : DBNull.Value });
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("available_memory_mib", NpgsqlDbType.Integer) { Value = (object?)node.AvailableMemoryMiB ?? DBNull.Value });
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("down_kbps", NpgsqlDbType.Integer) { Value = (object?)node.DownKbps ?? DBNull.Value });
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("rtt_ms", NpgsqlDbType.Integer) { Value = (object?)node.RttMs ?? DBNull.Value });

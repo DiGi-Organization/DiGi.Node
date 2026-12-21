@@ -6,7 +6,7 @@ using System.Threading;
 namespace DiGi.Node.WebAPI.Classes
 {
     /// <summary>
-    /// The settings of the running service. <c>Node.json</c> is read again when the file changes, so the kill switch works without a restart.
+    /// The settings of the running service. <c>Node.json</c> is read again when the file or the <c>release.json</c> it points to changes, so the kill switch works without a restart.
     /// <para>Switching the service on again starts the startup grace once more (16 §7.1): the machines that were silent while it was off are not taken as gone.</para>
     /// </summary>
     public class NodeServiceState
@@ -18,6 +18,7 @@ namespace DiGi.Node.WebAPI.Classes
         private NodeConfiguration? nodeConfiguration;
         private DateTimeOffset startedAt;
         private DateTime writeTime;
+        private DateTime writeTime_Release;
 
         private string? minimumVersion_Valid;
         private string? nextMinimumVersion_Valid;
@@ -57,7 +58,9 @@ namespace DiGi.Node.WebAPI.Classes
                 lock (@lock)
                 {
                     DateTime writeTime_Current = string.IsNullOrWhiteSpace(directory) ? default : File.GetLastWriteTimeUtc(Path.Combine(directory, Constants.FileName.NodeConfiguration));
-                    if (nodeConfiguration is not null && writeTime_Current == writeTime)
+                    // release.json counts as well: a minimum that was ignored because no release reached it applies
+                    // once the release is published, without a touch of Node.json.
+                    if (nodeConfiguration is not null && writeTime_Current == writeTime && WriteTimeRelease(nodeConfiguration.ReleasesDirectory) == writeTime_Release)
                     {
                         return nodeConfiguration;
                     }
@@ -67,6 +70,8 @@ namespace DiGi.Node.WebAPI.Classes
                     // D91 (04 §7, 09 §5.1): a minimumVersion above the newest published release would refuse every
                     // tray alive. It is ignored and the last valid one is kept. Without release information no
                     // minimum is ignored (D10).
+                    // Taken before the file is read, so a release published meanwhile is read again by the next request.
+                    DateTime writeTime_Release_Current = WriteTimeRelease(nodeConfiguration_Temp.ReleasesDirectory);
                     DiGi.Node.Classes.NodeRelease? nodeRelease = Query.NodeRelease(directory, nodeConfiguration_Temp.ReleasesDirectory);
                     if (nodeConfiguration_Temp.MinimumVersion is string minimumVersion_Temp)
                     {
@@ -125,6 +130,7 @@ namespace DiGi.Node.WebAPI.Classes
 
                     nodeConfiguration = nodeConfiguration_Temp;
                     writeTime = writeTime_Current;
+                    writeTime_Release = writeTime_Release_Current;
 
                     return nodeConfiguration;
                 }
@@ -143,6 +149,18 @@ namespace DiGi.Node.WebAPI.Classes
                     return startedAt;
                 }
             }
+        }
+
+        private DateTime WriteTimeRelease(string? releasesDirectory)
+        {
+            if (string.IsNullOrWhiteSpace(releasesDirectory))
+            {
+                return default;
+            }
+
+            // The path Query.NodeRelease reads.
+            string directory_Base = string.IsNullOrWhiteSpace(directory) ? System.IO.Directory.GetCurrentDirectory() : Path.GetFullPath(directory);
+            return File.GetLastWriteTimeUtc(Path.Combine(Path.GetFullPath(releasesDirectory, directory_Base), Constants.FileName.NodeRelease));
         }
     }
 }

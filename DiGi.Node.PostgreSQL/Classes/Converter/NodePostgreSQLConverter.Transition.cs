@@ -49,6 +49,8 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="logLines">The new lines of the log, at most 20 of 500 characters are kept, or null.</param>
         /// <param name="checkpointJson">A checkpoint of at most 256 KiB, or null.</param>
         /// <param name="checkpointSeq">The number of the checkpoint, growing over the whole job.</param>
+        /// <param name="progressInterval">The shortest time between two reports of a claimed or running job, or null for no limit.</param>
+        /// <param name="checkpointInterval">The shortest time between two stored checkpoints of a claimed or running job, or null for no limit.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What became of the change, and the job after it.</returns>
@@ -63,6 +65,8 @@ namespace DiGi.Node.PostgreSQL.Classes
             IEnumerable<string>? logLines,
             string? checkpointJson,
             int checkpointSeq,
+            TimeSpan? progressInterval = null,
+            TimeSpan? checkpointInterval = null,
             int commandTimeout = 30,
             CancellationToken cancellationToken = default)
         {
@@ -73,7 +77,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await DiGi.Node.PostgreSQL.Modify.UpdateNodeJobProgressAsync(npgsqlConnection, nodeId, jobId, claimId, seq, progressCurrent, progressTotal, progressMessage, logLines, checkpointJson, checkpointSeq, commandTimeout, cancellationToken);
+            return await DiGi.Node.PostgreSQL.Modify.UpdateNodeJobProgressAsync(npgsqlConnection, nodeId, jobId, claimId, seq, progressCurrent, progressTotal, progressMessage, logLines, checkpointJson, checkpointSeq, progressInterval, checkpointInterval, commandTimeout, cancellationToken);
         }
 
         /// <summary>

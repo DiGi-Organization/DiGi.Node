@@ -35,7 +35,7 @@ namespace DiGi.Node.PostgreSQL
                        a.id AS access_id, a.role, a.email AS access_email, a.accepted_at
                 FROM {Constants.TableName.Job} j
                 LEFT JOIN {Constants.TableName.Package} p ON p.id = j.package_id
-                LEFT JOIN {Constants.TableName.NodeAccess} a ON a.node_id = @node_id AND a.user_id = j.user_id
+                LEFT JOIN {Constants.TableName.NodeAccess} a ON a.node_id = @node_id AND a.user_id = j.user_id AND a.accepted_at IS NOT NULL AND a.revoked_at IS NULL
                 WHERE j.id = @id;";
 
             await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);

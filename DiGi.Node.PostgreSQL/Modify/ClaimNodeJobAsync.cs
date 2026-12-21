@@ -195,7 +195,7 @@ namespace DiGi.Node.PostgreSQL
                 claimed AS (
                     UPDATE {Constants.TableName.Job} j
                     SET status = 2, claimed_node_id = @node_id, claim_id = @claim_id, claimed_at = now(),
-                        attempts = j.attempts + 1, job_token_hash = @job_token_hash, reason = 0, interrupted_at = NULL,
+                        attempts = j.attempts + 1, job_token_hash = @job_token_hash, reason = 0, interrupted_at = NULL, progress_seq = 0,
                         reserved_threads = GREATEST(next.min_threads, LEAST(@free_threads, COALESCE(NULLIF(next.preferred_threads, 0), @free_threads))),
                         reserved_memory_mib = next.memory_limit_mib,
                         reserved_disk_gib = COALESCE(next.min_free_disk_gib, 0)

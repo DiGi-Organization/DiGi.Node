@@ -47,7 +47,8 @@ namespace DiGi.Node.WebAPI.Classes
         public async Task<IActionResult> ContentAsync(string sha256, CancellationToken cancellationToken = default)
         {
             NodeSessionIdentity? nodeSessionIdentity = await nodePostgreSQLConverter.NodeSessionIdentityAsync(Request.Headers.Authorization, cancellationToken: cancellationToken);
-            if (nodeSessionIdentity is null)
+            // A pending key, or a key past its rotation, opens only the rotation routes (D2), as on the job routes.
+            if (nodeSessionIdentity is null || nodeSessionIdentity.IsPendingKey || Query.IsNodeKeyRotationDue(nodeSessionIdentity.Node))
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidSignature, "No session of a machine.");
             }
@@ -108,7 +109,8 @@ namespace DiGi.Node.WebAPI.Classes
         public async Task<IActionResult> ManifestAsync(string sha256, CancellationToken cancellationToken = default)
         {
             NodeSessionIdentity? nodeSessionIdentity = await nodePostgreSQLConverter.NodeSessionIdentityAsync(Request.Headers.Authorization, cancellationToken: cancellationToken);
-            if (nodeSessionIdentity is null)
+            // A pending key, or a key past its rotation, opens only the rotation routes (D2), as on the job routes.
+            if (nodeSessionIdentity is null || nodeSessionIdentity.IsPendingKey || Query.IsNodeKeyRotationDue(nodeSessionIdentity.Node))
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidSignature, "No session of a machine.");
             }

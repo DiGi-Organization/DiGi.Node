@@ -198,7 +198,7 @@ namespace DiGi.Node.PostgreSQL
                 await npgsqlConnection.UpdateNodeJobClaimEndAsync(claimId, NodeJobStatus.Interrupted, nodeJob.Reason, null, commandTimeout, cancellationToken);
 
                 string commandText = $@"
-                    UPDATE {Constants.TableName.Job} SET status = 2, claim_id = @claim_id, claimed_at = now(), attempts = attempts + 1, reason = 0, interrupted_at = NULL, job_token_hash = @job_token_hash WHERE id = @id;
+                    UPDATE {Constants.TableName.Job} SET status = 2, claim_id = @claim_id, claimed_at = now(), attempts = attempts + 1, reason = 0, interrupted_at = NULL, progress_seq = 0, job_token_hash = @job_token_hash WHERE id = @id;
 
                     INSERT INTO {Constants.TableName.JobClaim} (id, job_id, node_id, claimed_at, resumed_from_claim_id, granted_threads)
                     SELECT @claim_id, id, @node_id, claimed_at, @previous_claim_id, reserved_threads FROM {Constants.TableName.Job} WHERE id = @id;";

@@ -16,6 +16,8 @@ namespace DiGi.Node.WebAPI.Classes
 
         private static readonly TimeSpan StartWindow = TimeSpan.FromHours(1);
 
+        private static readonly TimeSpan SweepInterval = TimeSpan.FromMinutes(1);
+
         private readonly Dictionary<string, Queue<DateTimeOffset>> starts_ByAddress = new(StringComparer.Ordinal);
 
         private readonly Queue<DateTimeOffset> starts_AllAddresses = new();
@@ -23,6 +25,8 @@ namespace DiGi.Node.WebAPI.Classes
         private readonly Dictionary<int, Queue<DateTimeOffset>> failures_ByAccount = [];
 
         private readonly Dictionary<int, DateTimeOffset> lockouts_ByAccount = [];
+
+        private readonly Dictionary<int, int> attempts_ByAccount = [];
 
         private readonly Dictionary<string, Queue<DateTimeOffset>> failures_ByCode = new(StringComparer.Ordinal);
 
@@ -33,6 +37,8 @@ namespace DiGi.Node.WebAPI.Classes
         private readonly ClientAddressOptions? clientAddressOptions;
 
         private readonly TimeProvider timeProvider;
+
+        private DateTimeOffset sweptAt;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NodePairingLimiter"/> class.
@@ -66,22 +72,32 @@ namespace DiGi.Node.WebAPI.Classes
             lock (sync)
             {
                 DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
+                Sweep(dateTimeOffset);
+
+                serverLimitReached = false;
+
+                // The address is asked first and a refused start is counted nowhere, so one address cannot use up
+                // the budget of everybody else.
+                string key = address ?? string.Empty;
+                if (starts_ByAddress.TryGetValue(key, out Queue<DateTimeOffset>? queue_Address))
+                {
+                    Prune(queue_Address, dateTimeOffset, StartWindow);
+                    if (queue_Address.Count >= DiGi.Node.Constants.Limit.PairingStartsPerAddressPerHour)
+                    {
+                        return false;
+                    }
+                }
 
                 Prune(starts_AllAddresses, dateTimeOffset, StartWindow);
-                starts_AllAddresses.Enqueue(dateTimeOffset);
-                if (starts_AllAddresses.Count > DiGi.Node.Constants.Limit.PairingStartsAllAddressesPerHour)
+                if (starts_AllAddresses.Count >= DiGi.Node.Constants.Limit.PairingStartsAllAddressesPerHour)
                 {
-                    starts_AllAddresses.Dequeue();
                     serverLimitReached = true;
                     return false;
                 }
 
-                serverLimitReached = false;
-
-                Queue<DateTimeOffset> queue_Address = QueueFor(starts_ByAddress, address ?? string.Empty);
-                Prune(queue_Address, dateTimeOffset, StartWindow);
-                queue_Address.Enqueue(dateTimeOffset);
-                return queue_Address.Count <= DiGi.Node.Constants.Limit.PairingStartsPerAddressPerHour;
+                starts_AllAddresses.Enqueue(dateTimeOffset);
+                QueueFor(starts_ByAddress, key).Enqueue(dateTimeOffset);
+                return true;
             }
         }
 
@@ -105,7 +121,66 @@ namespace DiGi.Node.WebAPI.Classes
         }
 
         /// <summary>
-        /// Counts one failed pairing approval of an account. A caller locked out is never counted again inside its lockout, so the Security event is raised once at the start of the lockout: the route asks <see cref="ApprovalLockout"/> before an attempt and only an unlocked account reaches this method.
+        /// Takes one of the approval attempts an account has left, in one step, so that approvals sent at the same time cannot all pass before the first failure is counted. Every attempt taken is given back with <see cref="ReleaseApproval"/> once its outcome is recorded.
+        /// </summary>
+        /// <param name="userId">The account.</param>
+        /// <returns>Null when the attempt may go on; otherwise how long the account has to wait, and nothing is taken.</returns>
+        public TimeSpan? ReserveApproval(int userId)
+        {
+            lock (sync)
+            {
+                DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
+                Sweep(dateTimeOffset);
+
+                if (lockouts_ByAccount.TryGetValue(userId, out DateTimeOffset until) && until > dateTimeOffset)
+                {
+                    return until - dateTimeOffset;
+                }
+
+                int failures = 0;
+                if (failures_ByAccount.TryGetValue(userId, out Queue<DateTimeOffset>? queue))
+                {
+                    Prune(queue, dateTimeOffset, DiGi.Node.Constants.Duration.PairingApprovalLockout);
+                    failures = queue.Count;
+                }
+
+                attempts_ByAccount.TryGetValue(userId, out int attempts);
+                if (failures + attempts >= DiGi.Node.Constants.Limit.PairingApprovalsPerAccountPerHour)
+                {
+                    // The attempts in flight may still succeed, so this is a short wait and not a lockout.
+                    return TimeSpan.FromSeconds(1);
+                }
+
+                attempts_ByAccount[userId] = attempts + 1;
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Gives back an attempt taken with <see cref="ReserveApproval"/>. A failure stays counted through <see cref="RecordApprovalFailure"/>.
+        /// </summary>
+        /// <param name="userId">The account.</param>
+        public void ReleaseApproval(int userId)
+        {
+            lock (sync)
+            {
+                if (!attempts_ByAccount.TryGetValue(userId, out int attempts))
+                {
+                    return;
+                }
+
+                if (attempts <= 1)
+                {
+                    attempts_ByAccount.Remove(userId);
+                    return;
+                }
+
+                attempts_ByAccount[userId] = attempts - 1;
+            }
+        }
+
+        /// <summary>
+        /// Counts one failed pairing approval of an account. A failure inside a lockout is not counted, so the Security event is raised once at the start of the lockout.
         /// </summary>
         /// <param name="userId">The account that tried to approve.</param>
         /// <returns>True when this failure put the account into a fresh one-hour lockout, which calls for a Security event.</returns>
@@ -114,6 +189,12 @@ namespace DiGi.Node.WebAPI.Classes
             lock (sync)
             {
                 DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
+                Sweep(dateTimeOffset);
+
+                if (lockouts_ByAccount.TryGetValue(userId, out DateTimeOffset until) && until > dateTimeOffset)
+                {
+                    return false;
+                }
 
                 Queue<DateTimeOffset> queue = QueueFor(failures_ByAccount, userId);
                 Prune(queue, dateTimeOffset, DiGi.Node.Constants.Duration.PairingApprovalLockout);
@@ -143,7 +224,13 @@ namespace DiGi.Node.WebAPI.Classes
 
             lock (sync)
             {
-                return failures_ByCode.TryGetValue(codeKey, out Queue<DateTimeOffset>? queue) && queue.Count >= DiGi.Node.Constants.Limit.PairingCodeFailures;
+                if (!failures_ByCode.TryGetValue(codeKey, out Queue<DateTimeOffset>? queue))
+                {
+                    return false;
+                }
+
+                Prune(queue, timeProvider.GetUtcNow(), CodeWindow);
+                return queue.Count >= DiGi.Node.Constants.Limit.PairingCodeFailures;
             }
         }
 
@@ -162,10 +249,15 @@ namespace DiGi.Node.WebAPI.Classes
             lock (sync)
             {
                 DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
+                Sweep(dateTimeOffset);
 
                 Queue<DateTimeOffset> queue = QueueFor(failures_ByCode, codeKey);
                 Prune(queue, dateTimeOffset, CodeWindow);
-                queue.Enqueue(dateTimeOffset);
+                if (queue.Count < DiGi.Node.Constants.Limit.PairingCodeFailures)
+                {
+                    queue.Enqueue(dateTimeOffset);
+                }
+
                 return queue.Count >= DiGi.Node.Constants.Limit.PairingCodeFailures;
             }
         }
@@ -185,6 +277,8 @@ namespace DiGi.Node.WebAPI.Classes
             lock (sync)
             {
                 DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
+                Sweep(dateTimeOffset);
+
                 if (polls_ByCode.TryGetValue(deviceCodeHash, out DateTimeOffset last) && dateTimeOffset - last < DiGi.Node.Constants.Duration.PairingPoll)
                 {
                     return DiGi.Node.Constants.Duration.PairingPoll - (dateTimeOffset - last);
@@ -205,6 +299,68 @@ namespace DiGi.Node.WebAPI.Classes
             }
 
             return queue;
+        }
+
+        private static void Evict<T>(Dictionary<T, Queue<DateTimeOffset>> dictionary, DateTimeOffset dateTimeOffset, TimeSpan window)
+            where T : notnull
+        {
+            List<T> keys = [];
+            foreach (KeyValuePair<T, Queue<DateTimeOffset>> pair in dictionary)
+            {
+                Prune(pair.Value, dateTimeOffset, window);
+                if (pair.Value.Count == 0)
+                {
+                    keys.Add(pair.Key);
+                }
+            }
+
+            foreach (T key in keys)
+            {
+                dictionary.Remove(key);
+            }
+        }
+
+        private void Sweep(DateTimeOffset dateTimeOffset)
+        {
+            // Run under the lock of the caller. Without it every address, account and code ever seen keeps its entry.
+            if (dateTimeOffset - sweptAt < SweepInterval)
+            {
+                return;
+            }
+
+            sweptAt = dateTimeOffset;
+
+            Evict(starts_ByAddress, dateTimeOffset, StartWindow);
+            Evict(failures_ByAccount, dateTimeOffset, DiGi.Node.Constants.Duration.PairingApprovalLockout);
+            Evict(failures_ByCode, dateTimeOffset, CodeWindow);
+
+            List<int> userIds = [];
+            foreach (KeyValuePair<int, DateTimeOffset> pair in lockouts_ByAccount)
+            {
+                if (pair.Value <= dateTimeOffset)
+                {
+                    userIds.Add(pair.Key);
+                }
+            }
+
+            foreach (int userId in userIds)
+            {
+                lockouts_ByAccount.Remove(userId);
+            }
+
+            List<string> deviceCodeHashes = [];
+            foreach (KeyValuePair<string, DateTimeOffset> pair in polls_ByCode)
+            {
+                if (dateTimeOffset - pair.Value >= DiGi.Node.Constants.Duration.PairingPoll)
+                {
+                    deviceCodeHashes.Add(pair.Key);
+                }
+            }
+
+            foreach (string deviceCodeHash in deviceCodeHashes)
+            {
+                polls_ByCode.Remove(deviceCodeHash);
+            }
         }
 
         private static void Prune(Queue<DateTimeOffset> queue, DateTimeOffset dateTimeOffset, TimeSpan window)

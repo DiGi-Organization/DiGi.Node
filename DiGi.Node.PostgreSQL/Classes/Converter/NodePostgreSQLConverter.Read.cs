@@ -209,6 +209,26 @@ namespace DiGi.Node.PostgreSQL.Classes
         }
 
         /// <summary>
+        /// Says whether the account owned the machine until its removal, as <c>DiGi.Node.PostgreSQL.Query.IsNodeRemovedFromOwnerAsync</c> documents it.
+        /// </summary>
+        /// <param name="nodeId">The identifier of the machine.</param>
+        /// <param name="userId">The account.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the removal of the machine ended the owner grant of the account, false otherwise, or null when it could not be read.</returns>
+        public async Task<bool?> IsNodeRemovedFromOwnerAsync(Guid nodeId, int userId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.IsNodeRemovedFromOwnerAsync(npgsqlConnection, nodeId, userId, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
         /// Gets the key material of the machine with the given identifier: the key that signs its requests now, and the one that waits for its confirmation.
         /// <para>The contract <see cref="DiGi.Node.Classes.Node"/> deliberately carries no part of it.</para>
         /// </summary>
@@ -229,13 +249,14 @@ namespace DiGi.Node.PostgreSQL.Classes
         }
 
         /// <summary>
-        /// Gets the jobs the machine must stop (04 §3): every job it holds whose stored state is <see cref="DiGi.Node.Enums.NodeJobStatus.CancelRequested"/>, with the reason the server recorded.
+        /// Gets the jobs the machine must stop (04 §3, §5.1), as <c>DiGi.Node.PostgreSQL.Query.NodeJobCancellationsAsync</c> documents them.
         /// </summary>
         /// <param name="nodeId">The identifier of the machine.</param>
+        /// <param name="nodeHeldJobs">The jobs the machine says it holds, or null.</param>
         /// <param name="commandTimeout">The timeout of the command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>The jobs to stop with their reasons; an empty list when there is none, or null when the table is missing or without a connection.</returns>
-        public async Task<List<DiGi.Node.Classes.NodeJobCancellation>?> NodeJobCancellationsAsync(Guid nodeId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public async Task<List<DiGi.Node.Classes.NodeJobCancellation>?> NodeJobCancellationsAsync(Guid nodeId, IEnumerable<DiGi.Node.Classes.NodeHeldJob>? nodeHeldJobs = null, int commandTimeout = 30, CancellationToken cancellationToken = default)
         {
             await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
             if (npgsqlConnection is null)
@@ -244,7 +265,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await DiGi.Node.PostgreSQL.Query.NodeJobCancellationsAsync(npgsqlConnection, nodeId, commandTimeout, cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeJobCancellationsAsync(npgsqlConnection, nodeId, nodeHeldJobs, commandTimeout, cancellationToken);
         }
 
         /// <summary>
@@ -328,7 +349,7 @@ namespace DiGi.Node.PostgreSQL.Classes
 
         /// <summary>
         /// Gets the job a live delivery token belongs to (the token of D20, 04 §4.2).
-        /// <para>The rule is simple: the hash matches the row, the claim the token was issued under is still the job's current claim, and the token has not expired.</para>
+        /// <para>The hash matches the row, the result of the claim the token was issued under would still be taken, and the token has not expired.</para>
         /// </summary>
         /// <param name="deliveryTokenHash">The SHA-256 of the delivery token.</param>
         /// <param name="commandTimeout">The timeout of the command in seconds.</param>
@@ -364,6 +385,27 @@ namespace DiGi.Node.PostgreSQL.Classes
 
             await npgsqlConnection.OpenAsync(cancellationToken);
             return await DiGi.Node.PostgreSQL.Query.NodePackageForNodeBySha256Async(npgsqlConnection, sha256, nodeId, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Says whether a machine made the given claim of a job, so a lost lease is told from somebody else's job.
+        /// </summary>
+        /// <param name="jobId">The job.</param>
+        /// <param name="nodeId">The machine.</param>
+        /// <param name="claimId">The claim.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the history of the job holds that claim of that machine; false when not, or without a connection.</returns>
+        public async Task<bool> HasNodeJobClaimAsync(Guid jobId, Guid nodeId, Guid claimId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return false;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.HasNodeJobClaimAsync(npgsqlConnection, jobId, nodeId, claimId, commandTimeout, cancellationToken);
         }
 
         /// <summary>

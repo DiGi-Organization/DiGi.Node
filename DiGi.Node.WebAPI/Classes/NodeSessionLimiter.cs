@@ -26,6 +26,8 @@ namespace DiGi.Node.WebAPI.Classes
 
         private readonly TimeProvider timeProvider;
 
+        private DateTimeOffset sweptAt;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeSessionLimiter"/> class.
         /// </summary>
@@ -58,10 +60,18 @@ namespace DiGi.Node.WebAPI.Classes
             {
                 DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
 
+                Sweep(dateTimeOffset);
+
                 Queue<DateTimeOffset> queue = QueueFor(challenges_ByAddress, address ?? string.Empty);
                 Prune(queue, dateTimeOffset, TimeSpan.FromMinutes(1));
+                if (queue.Count >= DiGi.Node.Constants.Limit.SessionChallengesPerAddressPerMinute)
+                {
+                    // A refused request is not counted, so a flood does not grow the queue.
+                    return TimeSpan.FromMinutes(1) - (dateTimeOffset - queue.Peek());
+                }
+
                 queue.Enqueue(dateTimeOffset);
-                return queue.Count <= DiGi.Node.Constants.Limit.SessionChallengesPerAddressPerMinute ? null : TimeSpan.FromMinutes(1) - (dateTimeOffset - queue.Peek());
+                return null;
             }
         }
 
@@ -75,6 +85,7 @@ namespace DiGi.Node.WebAPI.Classes
             lock (sync)
             {
                 DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
+                Sweep(dateTimeOffset);
 
                 Queue<DateTimeOffset> queue_Hour = QueueFor(sessions_PerHour, nodeId);
                 Prune(queue_Hour, dateTimeOffset, TimeSpan.FromHours(1));
@@ -107,9 +118,18 @@ namespace DiGi.Node.WebAPI.Classes
             {
                 DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
 
+                Sweep(dateTimeOffset);
+
                 Queue<DateTimeOffset> queue = QueueFor(failures_ByNode, nodeId);
                 Prune(queue, dateTimeOffset, DiGi.Node.Constants.Duration.SessionFailureWindow);
                 queue.Enqueue(dateTimeOffset);
+
+                // One more than the threshold is enough to know that it was passed; anything older is dropped.
+                while (queue.Count > DiGi.Node.Constants.Limit.SessionSignatureFailuresBeforeEvent + 1)
+                {
+                    queue.Dequeue();
+                }
+
                 return queue.Count == DiGi.Node.Constants.Limit.SessionSignatureFailuresBeforeEvent;
             }
         }
@@ -124,6 +144,41 @@ namespace DiGi.Node.WebAPI.Classes
             }
 
             return queue;
+        }
+
+        private static void Evict<T>(Dictionary<T, Queue<DateTimeOffset>> dictionary, DateTimeOffset dateTimeOffset, TimeSpan window)
+            where T : notnull
+        {
+            List<T> keys = [];
+            foreach (KeyValuePair<T, Queue<DateTimeOffset>> pair in dictionary)
+            {
+                Prune(pair.Value, dateTimeOffset, window);
+                if (pair.Value.Count == 0)
+                {
+                    keys.Add(pair.Key);
+                }
+            }
+
+            foreach (T key in keys)
+            {
+                dictionary.Remove(key);
+            }
+        }
+
+        private void Sweep(DateTimeOffset dateTimeOffset)
+        {
+            // Run under the lock of the caller. Without it every address and machine ever seen keeps its entry.
+            if (dateTimeOffset - sweptAt < TimeSpan.FromMinutes(1))
+            {
+                return;
+            }
+
+            sweptAt = dateTimeOffset;
+
+            Evict(challenges_ByAddress, dateTimeOffset, TimeSpan.FromMinutes(1));
+            Evict(sessions_PerMinute, dateTimeOffset, TimeSpan.FromMinutes(1));
+            Evict(sessions_PerHour, dateTimeOffset, TimeSpan.FromHours(1));
+            Evict(failures_ByNode, dateTimeOffset, DiGi.Node.Constants.Duration.SessionFailureWindow);
         }
 
         private static void Prune(Queue<DateTimeOffset> queue, DateTimeOffset dateTimeOffset, TimeSpan window)

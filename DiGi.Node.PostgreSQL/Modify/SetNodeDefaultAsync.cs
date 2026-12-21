@@ -33,6 +33,15 @@ namespace DiGi.Node.PostgreSQL
 
             await using NpgsqlTransaction npgsqlTransaction = await npgsqlConnection.BeginTransactionAsync(cancellationToken);
 
+            // Two calls at once would both clear the old badge and then collide on the one-default index.
+            await using (NpgsqlCommand npgsqlCommand = new("SELECT pg_advisory_xact_lock(hashtext(@name), @user_id);", npgsqlConnection, npgsqlTransaction))
+            {
+                npgsqlCommand.CommandTimeout = commandTimeout;
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("name", NpgsqlDbType.Text) { Value = Constants.AdvisoryLockName.Account });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("user_id", NpgsqlDbType.Integer) { Value = userId });
+                await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
+            }
+
             string commandText_Grant = $@"
                 SELECT EXISTS (
                     SELECT 1

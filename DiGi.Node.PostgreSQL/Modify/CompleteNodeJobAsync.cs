@@ -6,7 +6,6 @@ using Npgsql;
 using NpgsqlTypes;
 using System;
 using System.Text;
-using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -49,12 +48,7 @@ namespace DiGi.Node.PostgreSQL
                 return new NodeTransitionResult(NodeTransitionOutcome.Invalid);
             }
 
-            try
-            {
-                using JsonDocument jsonDocument = JsonDocument.Parse(resultJson);
-                using JsonDocument? jsonDocument_Activity = activityJson is null ? null : JsonDocument.Parse(activityJson);
-            }
-            catch (JsonException)
+            if (!resultJson.IsPostgreSQLJson() || (activityJson is not null && !activityJson.IsPostgreSQLJson()))
             {
                 return new NodeTransitionResult(NodeTransitionOutcome.Invalid);
             }

@@ -77,7 +77,7 @@ namespace DiGi.Node.PostgreSQL
             bool isLeased = nodeJob.Status is NodeJobStatus.Claimed or NodeJobStatus.Running or NodeJobStatus.CancelRequested;
             if (!isLeased && !(nodeJob.Status == NodeJobStatus.Interrupted && isExpired))
             {
-                NodeTransitionOutcome nodeTransitionOutcome = nodeJob.Status is NodeJobStatus.Interrupted or NodeJobStatus.Expired || (nodeJob.Status == NodeJobStatus.Queued && nodeJob.Reason == NodeJobReason.HandedBack)
+                NodeTransitionOutcome nodeTransitionOutcome = nodeJob.Status is NodeJobStatus.Interrupted or NodeJobStatus.Expired or NodeJobStatus.Canceled || (nodeJob.Status == NodeJobStatus.Queued && nodeJob.Reason == NodeJobReason.HandedBack)
                     ? NodeTransitionOutcome.Repeated
                     : NodeTransitionOutcome.Conflict;
                 return new NodeTransitionResult(nodeTransitionOutcome, nodeJob);

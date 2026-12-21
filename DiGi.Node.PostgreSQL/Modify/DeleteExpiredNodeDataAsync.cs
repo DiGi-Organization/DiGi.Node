@@ -108,7 +108,9 @@ namespace DiGi.Node.PostgreSQL
             string commandText_Access = $"DELETE FROM {Constants.TableName.NodeAccess} WHERE revoked_at < now() - interval '30 days' OR (accepted_at IS NULL AND invitation_expires_at < now() - interval '30 days');";
             string commandText_Node = $"DELETE FROM {Constants.TableName.Node} WHERE revoked_at < now() - interval '30 days';";
             string commandText_Session = $"DELETE FROM {Constants.TableName.NodeSession} WHERE expires_at < now();";
-            string commandText_Pairing = $"DELETE FROM {Constants.TableName.Pairing} WHERE expires_at < now() OR token_issued_at < now() - interval '2 minutes';";
+            // The expiry ends a pairing nobody approved. An approved one waits for its tray to poll: it goes two minutes
+            // after the first answer, at the first session, or with its machine (04 §2.1 rule 4).
+            string commandText_Pairing = $"DELETE FROM {Constants.TableName.Pairing} p WHERE (p.node_id IS NULL AND p.expires_at < now()) OR p.token_issued_at < now() - interval '2 minutes' OR (p.node_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM {Constants.TableName.Node} n WHERE n.id = p.node_id AND n.revoked_at IS NULL));";
 
             int[] counts = new int[5];
             string[] commandTexts = [commandText_Event, commandText_Access, commandText_Node, commandText_Session, commandText_Pairing];

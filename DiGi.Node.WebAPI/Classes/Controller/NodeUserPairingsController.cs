@@ -28,6 +28,8 @@ namespace DiGi.Node.WebAPI.Classes
 
         private readonly NodePairingLimiter nodePairingLimiter;
 
+        private readonly NodeHeartbeatSignal nodeHeartbeatSignal;
+
         private readonly IUserDirectory? userDirectory;
 
         private readonly DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager;
@@ -42,15 +44,25 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="nodeServiceState">The settings of the running service.</param>
         /// <param name="nodePostgreSQLConverter">The database of the service.</param>
         /// <param name="nodePairingLimiter">The counters of the pairing limits.</param>
+        /// <param name="nodeHeartbeatSignal">The signal that wakes a held heartbeat.</param>
         /// <param name="userDirectory">The accounts of the platform; null on a host without the user extension.</param>
         /// <param name="securityKeyManager">The keys the user sessions are signed with; null on a host without the user extension.</param>
         /// <param name="tokenRevocationStore">The revoked user sessions; null on a host without the user extension.</param>
         /// <param name="timeProvider">The clock.</param>
-        public NodeUserPairingsController(NodeServiceState nodeServiceState, NodePostgreSQLConverter nodePostgreSQLConverter, NodePairingLimiter nodePairingLimiter, IUserDirectory? userDirectory = null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager = null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore = null, TimeProvider? timeProvider = null)
+        public NodeUserPairingsController(
+            NodeServiceState nodeServiceState,
+            NodePostgreSQLConverter nodePostgreSQLConverter,
+            NodePairingLimiter nodePairingLimiter,
+            NodeHeartbeatSignal nodeHeartbeatSignal,
+            IUserDirectory? userDirectory = null,
+            DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager = null,
+            DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore = null,
+            TimeProvider? timeProvider = null)
         {
             this.nodeServiceState = nodeServiceState;
             this.nodePostgreSQLConverter = nodePostgreSQLConverter;
             this.nodePairingLimiter = nodePairingLimiter;
+            this.nodeHeartbeatSignal = nodeHeartbeatSignal;
             this.userDirectory = userDirectory;
             this.securityKeyManager = securityKeyManager;
             this.tokenRevocationStore = tokenRevocationStore;
@@ -87,7 +99,7 @@ namespace DiGi.Node.WebAPI.Classes
             string? codeKey = Query.UserCodeKey(userCode);
             if (codeKey is null)
             {
-                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "userCode is required.");
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "userCode must hold the eight characters of a pairing code.");
             }
 
             if (nodePairingLimiter.IsCodeInvalid(codeKey))
@@ -146,13 +158,39 @@ namespace DiGi.Node.WebAPI.Classes
                 return nodeErrorContentResult;
             }
 
-            TimeSpan? lockout = nodePairingLimiter.ApprovalLockout(nodeUser.UserId);
+            // The attempt is taken before the work, so approvals sent at the same time cannot all pass the lockout.
+            TimeSpan? lockout = nodePairingLimiter.ReserveApproval(nodeUser.UserId);
             if (lockout is not null)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status429TooManyRequests, DiGi.Node.Constants.NodeErrorCode.RateLimited, "Too many failed approvals. Try again later.", retryAfterSeconds: Math.Max(1, (int)lockout.Value.TotalSeconds));
             }
 
-            NodePairingApproveRequest nodePairingApproveRequest = new(jsonObject);
+            try
+            {
+                return await ApproveReservedAsync(nodeUser, jsonObject, cancellationToken);
+            }
+            finally
+            {
+                nodePairingLimiter.ReleaseApproval(nodeUser.UserId);
+            }
+        }
+
+        /// <summary>
+        /// The approval itself, run while one attempt of the account is taken.
+        /// </summary>
+        /// <param name="nodeUser">The account that approves.</param>
+        /// <param name="jsonObject">The body of the request.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The answer of <see cref="ApproveAsync"/>.</returns>
+        private async Task<IActionResult> ApproveReservedAsync(NodeUser nodeUser, JsonObject? jsonObject, CancellationToken cancellationToken)
+        {
+            JsonObject? jsonObject_Request = Query.RequestJsonObject(jsonObject, typeof(NodePairingApproveRequest));
+            if (jsonObject_Request is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body does not match the request.");
+            }
+
+            NodePairingApproveRequest nodePairingApproveRequest = new(jsonObject_Request);
             if (nodePairingApproveRequest.Name is not null && (nodePairingApproveRequest.Name.Length == 0 || nodePairingApproveRequest.Name.Length > 100 || Query.HasControlCharacters(nodePairingApproveRequest.Name)))
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "name must hold 1 to 100 characters without control characters.");
@@ -161,7 +199,7 @@ namespace DiGi.Node.WebAPI.Classes
             string? codeKey = Query.UserCodeKey(nodePairingApproveRequest.UserCode);
             if (codeKey is null)
             {
-                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "userCode is required.");
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "userCode must hold the eight characters of a pairing code.");
             }
 
             if (nodePairingLimiter.IsCodeInvalid(codeKey))
@@ -179,6 +217,12 @@ namespace DiGi.Node.WebAPI.Classes
             switch (nodeApproveResult.Outcome)
             {
                 case NodeApproveOutcome.Approved:
+                    // A held heartbeat of the replaced machine gets its 401 now.
+                    if (nodePairingApproveRequest.ReplaceNodeId is Guid replaceNodeId)
+                    {
+                        nodeHeartbeatSignal.Wake(replaceNodeId);
+                    }
+
                     return Content(Core.Convert.ToSystem_String(new NodeIdResult(nodeApproveResult.NodeId!.Value))!, "application/json");
 
                 case NodeApproveOutcome.LimitReached:

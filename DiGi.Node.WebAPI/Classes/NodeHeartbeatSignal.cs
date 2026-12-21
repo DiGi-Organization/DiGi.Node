@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 namespace DiGi.Node.WebAPI.Classes
 {
     /// <summary>
-    /// The in-process signal that answers a held heartbeat at once (04 §3.3, D39): inserting a job, a cancel, a changed serial or a new minimum version wakes the machines it concerns, so a job waits about a second for its machine instead of a poll interval.
+    /// The in-process signal that answers a held heartbeat at once (04 §3.3, D39): inserting a job, a cancel, a changed serial or a removed machine wakes the machines it concerns, so a job waits about a second for its machine instead of a poll interval. A changed minimum version or kill switch of <c>Node.json</c> wakes nobody: the heartbeat reads it again when its hold ends.
     /// <para>One process hosts the extension today (D39); if it ever runs as several, this signal moves to PostgreSQL <c>LISTEN/NOTIFY</c>. A restart only makes the trays ask again.</para>
     /// </summary>
     public class NodeHeartbeatSignal
@@ -14,40 +14,67 @@ namespace DiGi.Node.WebAPI.Classes
         private readonly ConcurrentDictionary<Guid, TaskCompletionSource<bool>> waiters_ByNode = [];
 
         /// <summary>
-        /// Holds the caller until something wakes the machine or the wait runs out.
+        /// Registers the waiter of a heartbeat, before the heartbeat reads what there is to say: a wake that arrives between that read and the wait is then kept by the waiter instead of being lost.
+        /// <para>A machine has one waiter. A second heartbeat of the same machine takes its place, and the one it replaced is completed with false, so it answers instead of being held with nobody able to wake it.</para>
         /// </summary>
         /// <param name="nodeId">The machine whose heartbeat is held.</param>
+        /// <returns>The waiter, to give to <see cref="WaitAsync"/> and afterwards to <see cref="Unregister"/>.</returns>
+        public TaskCompletionSource<bool> Register(Guid nodeId)
+        {
+            TaskCompletionSource<bool> result = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            if (nodeId == Guid.Empty)
+            {
+                result.TrySetResult(false);
+                return result;
+            }
+
+            TaskCompletionSource<bool>? taskCompletionSource_Replaced = null;
+            waiters_ByNode.AddOrUpdate(nodeId, result, (_, x) =>
+            {
+                taskCompletionSource_Replaced = x;
+                return result;
+            });
+
+            taskCompletionSource_Replaced?.TrySetResult(false);
+
+            return result;
+        }
+
+        /// <summary>
+        /// Holds the caller until something wakes its waiter or the wait runs out.
+        /// </summary>
+        /// <param name="taskCompletionSource">The waiter <see cref="Register"/> gave.</param>
         /// <param name="maxWait">The longest time to hold it, <see cref="TimeSpan.Zero"/> to not hold at all.</param>
         /// <param name="cancellationToken">The token that cancels the request.</param>
-        /// <returns>True when the machine was woken; false when the wait ran out or was zero.</returns>
-        public async Task<bool> WaitAsync(Guid nodeId, TimeSpan maxWait, CancellationToken cancellationToken = default)
+        /// <returns>True when the machine was woken; false when the wait ran out or was zero, or a newer heartbeat took its place.</returns>
+        public static async Task<bool> WaitAsync(TaskCompletionSource<bool> taskCompletionSource, TimeSpan maxWait, CancellationToken cancellationToken = default)
         {
-            if (nodeId == Guid.Empty || maxWait <= TimeSpan.Zero)
+            if (taskCompletionSource is null || maxWait <= TimeSpan.Zero)
             {
                 return false;
             }
 
-            TaskCompletionSource<bool> taskCompletionSource = new(TaskCreationOptions.RunContinuationsAsynchronously);
-            waiters_ByNode[nodeId] = taskCompletionSource;
-
+            using CancellationTokenSource cancellationTokenSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            cancellationTokenSource.CancelAfter(maxWait);
             try
             {
-                using CancellationTokenSource cancellationTokenSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-                cancellationTokenSource.CancelAfter(maxWait);
-                try
-                {
-                    return await taskCompletionSource.Task.WaitAsync(cancellationTokenSource.Token);
-                }
-                catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
-                {
-                    // The wait ran out; the heartbeat answers as it would have at once.
-                    return false;
-                }
+                return await taskCompletionSource.Task.WaitAsync(cancellationTokenSource.Token);
             }
-            finally
+            catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
             {
-                waiters_ByNode.TryRemove(new KeyValuePair<Guid, TaskCompletionSource<bool>>(nodeId, taskCompletionSource));
+                // The wait ran out.
+                return false;
             }
+        }
+
+        /// <summary>
+        /// Removes the waiter of a heartbeat that is answered. A newer waiter of the same machine stays.
+        /// </summary>
+        /// <param name="nodeId">The machine.</param>
+        /// <param name="taskCompletionSource">The waiter <see cref="Register"/> gave.</param>
+        public void Unregister(Guid nodeId, TaskCompletionSource<bool> taskCompletionSource)
+        {
+            waiters_ByNode.TryRemove(new KeyValuePair<Guid, TaskCompletionSource<bool>>(nodeId, taskCompletionSource));
         }
 
         /// <summary>

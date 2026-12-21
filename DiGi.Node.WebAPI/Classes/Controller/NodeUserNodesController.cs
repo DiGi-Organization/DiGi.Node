@@ -26,6 +26,8 @@ namespace DiGi.Node.WebAPI.Classes
 
         private readonly NodePostgreSQLConverter nodePostgreSQLConverter;
 
+        private readonly NodeHeartbeatSignal nodeHeartbeatSignal;
+
         private readonly IUserDirectory? userDirectory;
 
         private readonly DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager;
@@ -37,13 +39,15 @@ namespace DiGi.Node.WebAPI.Classes
         /// </summary>
         /// <param name="nodeServiceState">The settings of the running service.</param>
         /// <param name="nodePostgreSQLConverter">The database of the service.</param>
+        /// <param name="nodeHeartbeatSignal">The signal that wakes a held heartbeat.</param>
         /// <param name="userDirectory">The accounts of the platform; null on a host without the user extension.</param>
         /// <param name="securityKeyManager">The keys the user sessions are signed with; null on a host without the user extension.</param>
         /// <param name="tokenRevocationStore">The revoked user sessions; null on a host without the user extension.</param>
-        public NodeUserNodesController(NodeServiceState nodeServiceState, NodePostgreSQLConverter nodePostgreSQLConverter, IUserDirectory? userDirectory = null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager = null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore = null)
+        public NodeUserNodesController(NodeServiceState nodeServiceState, NodePostgreSQLConverter nodePostgreSQLConverter, NodeHeartbeatSignal nodeHeartbeatSignal, IUserDirectory? userDirectory = null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager = null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore = null)
         {
             this.nodeServiceState = nodeServiceState;
             this.nodePostgreSQLConverter = nodePostgreSQLConverter;
+            this.nodeHeartbeatSignal = nodeHeartbeatSignal;
             this.userDirectory = userDirectory;
             this.securityKeyManager = securityKeyManager;
             this.tokenRevocationStore = tokenRevocationStore;
@@ -96,7 +100,17 @@ namespace DiGi.Node.WebAPI.Classes
 
             if (!ownerUserIds.Contains(nodeUser.UserId))
             {
-                return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such machine.");
+                // The removal ends the grant of its owner, so a repeat of it finds no active one and still answers 200.
+                bool? removed = await nodePostgreSQLConverter.IsNodeRemovedFromOwnerAsync(id, nodeUser.UserId, cancellationToken: cancellationToken);
+                if (removed is null)
+                {
+                    return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+                }
+
+                if (!removed.Value)
+                {
+                    return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such machine.");
+                }
             }
 
             bool? revoked = await nodePostgreSQLConverter.RevokeNodeAsync(id, NodeEventType.NodeRemoved, NodeEventSeverity.Security, NodeEventActor.User, NodeJobReason.NodeDeleted, cancellationToken: cancellationToken);
@@ -109,6 +123,9 @@ namespace DiGi.Node.WebAPI.Classes
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such machine.");
             }
+
+            // A held heartbeat of the removed machine gets its 401 now.
+            nodeHeartbeatSignal.Wake(id);
 
             return Content(Core.Convert.ToSystem_String(new NodeIdResult(id))!, "application/json");
         }
@@ -152,7 +169,13 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "id is required.");
             }
 
-            NodeDefaultRequest nodeDefaultRequest = new(jsonObject);
+            JsonObject? jsonObject_Request = Query.RequestJsonObject(jsonObject, typeof(NodeDefaultRequest));
+            if (jsonObject_Request is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body does not match the request.");
+            }
+
+            NodeDefaultRequest nodeDefaultRequest = new(jsonObject_Request);
 
             bool? changed = await nodePostgreSQLConverter.SetNodeDefaultAsync(id, nodeUser.UserId, nodeDefaultRequest.IsDefault, cancellationToken: cancellationToken);
             if (changed is null)

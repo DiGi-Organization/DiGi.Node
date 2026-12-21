@@ -39,5 +39,10 @@ namespace DiGi.Node.PostgreSQL.Enums
         /// The service is stopped or its settings could not be read; try again later.
         /// </summary>
         Unavailable = 6,
+
+        /// <summary>
+        /// The report came sooner than the shortest time between two; nothing was changed, and it may be sent again.
+        /// </summary>
+        TooEarly = 7,
     }
 }

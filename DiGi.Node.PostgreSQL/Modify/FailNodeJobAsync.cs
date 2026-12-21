@@ -5,7 +5,6 @@ using DiGi.Node.PostgreSQL.Enums;
 using Npgsql;
 using NpgsqlTypes;
 using System;
-using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -46,11 +45,7 @@ namespace DiGi.Node.PostgreSQL
                 return new NodeTransitionResult(NodeTransitionOutcome.Undefined);
             }
 
-            try
-            {
-                using JsonDocument? jsonDocument = activityJson is null ? null : JsonDocument.Parse(activityJson);
-            }
-            catch (JsonException)
+            if (activityJson is not null && !activityJson.IsPostgreSQLJson())
             {
                 return new NodeTransitionResult(NodeTransitionOutcome.Invalid);
             }
@@ -83,14 +78,14 @@ namespace DiGi.Node.PostgreSQL
                 return new NodeTransitionResult(NodeTransitionOutcome.Conflict, nodeJob);
             }
 
-            string? message = errorMessage is { Length: > 4000 } ? errorMessage.Substring(0, 4000) : errorMessage;
+            string? message = errorMessage.PostgreSQLText(4000);
 
             await using (NpgsqlCommand npgsqlCommand = new($"UPDATE {Constants.TableName.Job} SET status = 11, reason = @reason, error_type = @error_type, error_message = @error_message, activity_summary = COALESCE(@activity, activity_summary), finished_at = now(), interrupted_at = NULL, job_token_hash = NULL WHERE id = @id;", npgsqlConnection, npgsqlTransaction))
             {
                 npgsqlCommand.CommandTimeout = commandTimeout;
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("id", NpgsqlDbType.Uuid) { Value = jobId });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("reason", NpgsqlDbType.Smallint) { Value = (short)nodeJobReason });
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("error_type", NpgsqlDbType.Text) { Value = (object?)errorType ?? DBNull.Value });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("error_type", NpgsqlDbType.Text) { Value = (object?)errorType.PostgreSQLText() ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("error_message", NpgsqlDbType.Text) { Value = (object?)message ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("activity", NpgsqlDbType.Jsonb) { Value = (object?)activityJson ?? DBNull.Value });
                 await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);

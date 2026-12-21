@@ -330,15 +330,16 @@ namespace DiGi.Node.PostgreSQL.Classes
 
         /// <summary>
         /// Registers the new key of a machine as pending, ready for its confirmation (04 §2.1 rule 6).
-        /// <para>A repeat with the same key keeps its <c>pending_since</c>; a different key replaces the pending one. A key that is already another machine's is refused.</para>
+        /// <para>A repeat with the same key keeps its <c>pending_since</c> until it lapses, after which the waiting starts again; a different key replaces the pending one. A key that is already another machine's is refused.</para>
         /// </summary>
         /// <param name="nodeId">The machine that rotates its key.</param>
         /// <param name="newPublicKey">The public part of the new key, SPKI Base64.</param>
         /// <param name="newKeyKind">Where the new key is kept.</param>
+        /// <param name="publicKey">The current key the rotation was signed with; when it is no longer the machine's key nothing is stored. Null does not compare.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        /// <returns>True when the pending key was stored, false when the machine is missing or revoked or the key is taken, or null without a connection or tables, or on invalid input.</returns>
-        public async Task<bool?> SetNodePendingKeyAsync(Guid nodeId, string? newPublicKey, DiGi.Node.Enums.NodeKeyKind newKeyKind, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        /// <returns>True when the pending key was stored, false when the machine is missing or revoked, its current key has changed or the new key is taken, or null without a connection or tables, or on invalid input.</returns>
+        public async Task<bool?> SetNodePendingKeyAsync(Guid nodeId, string? newPublicKey, DiGi.Node.Enums.NodeKeyKind newKeyKind, string? publicKey = null, int commandTimeout = 30, CancellationToken cancellationToken = default)
         {
             await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
             if (npgsqlConnection is null)
@@ -347,7 +348,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await npgsqlConnection.SetNodePendingKeyAsync(nodeId, newPublicKey, newKeyKind, commandTimeout, cancellationToken);
+            return await npgsqlConnection.SetNodePendingKeyAsync(nodeId, newPublicKey, newKeyKind, publicKey, commandTimeout, cancellationToken);
         }
 
         /// <summary>
@@ -477,16 +478,17 @@ namespace DiGi.Node.PostgreSQL.Classes
 
         /// <summary>
         /// Stores the delivery token of one claim of a job (the token of D20, 04 §4.2) on the row of <c>node.job</c>, so the upload of the outputs of that claim can be authenticated after its lease is gone.
-        /// <para>The token is bound to the claim that asked: the row is changed only while the given claim is still the job's current claim, and a new token replaces the old one. The expiry of the token and the claim it was issued under are stored beside its hash.</para>
+        /// <para>The token is stored exactly when a <c>complete</c> of that claim by this machine would be taken and the creator has active access to the machine; a new token replaces the old one. The expiry of the token and the claim it was issued under are stored beside its hash.</para>
         /// </summary>
         /// <param name="jobId">The job.</param>
-        /// <param name="claimId">The claim that asked for the token; the job must still be on this claim.</param>
+        /// <param name="nodeId">The machine that asks; it must have made the claim.</param>
+        /// <param name="claimId">The claim that asked for the token.</param>
         /// <param name="deliveryTokenHash">The SHA-256 of the delivery token.</param>
         /// <param name="expiresAt">The time the token expires, or null when no expiry is stored.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        /// <returns>True when the token was stored; false when the claim is not the current claim of the job, or the job is gone; null when the input is invalid, without a connection, or when the tables are missing.</returns>
-        public async Task<bool?> SetNodeJobDeliveryTokenAsync(Guid jobId, Guid claimId, string? deliveryTokenHash, DateTimeOffset? expiresAt, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        /// <returns>True when the token was stored; false when a result of that claim would not be taken, the creator has no access, or the job is gone; null when the input is invalid, without a connection, or when the tables are missing.</returns>
+        public async Task<bool?> SetNodeJobDeliveryTokenAsync(Guid jobId, Guid nodeId, Guid claimId, string? deliveryTokenHash, DateTimeOffset? expiresAt, int commandTimeout = 30, CancellationToken cancellationToken = default)
         {
             await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
             if (npgsqlConnection is null)
@@ -495,7 +497,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await npgsqlConnection.SetNodeJobDeliveryTokenAsync(jobId, claimId, deliveryTokenHash, expiresAt, commandTimeout, cancellationToken);
+            return await npgsqlConnection.SetNodeJobDeliveryTokenAsync(jobId, nodeId, claimId, deliveryTokenHash, expiresAt, commandTimeout, cancellationToken);
         }
 
         /// <summary>

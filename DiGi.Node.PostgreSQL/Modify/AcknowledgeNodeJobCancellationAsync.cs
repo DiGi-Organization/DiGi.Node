@@ -13,7 +13,7 @@ namespace DiGi.Node.PostgreSQL
     public static partial class Modify
     {
         /// <summary>
-        /// Records that a machine stopped the worker of a job: the confirmation of a cancel or a hand-back, or a cancel made at the machine (04 §5).
+        /// Records that a machine stopped the worker of a job: the confirmation of a cancel or a hand-back, or a cancel made at the machine (04 §5). It is taken for the current claim also after its lease lapsed and the job reads interrupted.
         /// </summary>
         /// <param name="npgsqlConnection">The open connection, outside a transaction.</param>
         /// <param name="nodeId">The machine that holds the claim.</param>
@@ -62,7 +62,8 @@ namespace DiGi.Node.PostgreSQL
                 return new NodeTransitionResult(NodeTransitionOutcome.Repeated, nodeJob);
             }
 
-            if (nodeJob.Status is not (NodeJobStatus.Claimed or NodeJobStatus.Running or NodeJobStatus.CancelRequested))
+            // Interrupted as well: the stop may be reported after the lease lapsed, and the job must not run again.
+            if (nodeJob.Status is not (NodeJobStatus.Claimed or NodeJobStatus.Running or NodeJobStatus.CancelRequested or NodeJobStatus.Interrupted))
             {
                 return new NodeTransitionResult(NodeTransitionOutcome.Conflict, nodeJob);
             }
@@ -85,7 +86,7 @@ namespace DiGi.Node.PostgreSQL
             {
                 NodeJobReason nodeJobReason_Result = nodeJob.Status == NodeJobStatus.CancelRequested ? nodeJob.Reason : nodeJobReason == NodeJobReason.Undefined ? NodeJobReason.AtMachine : nodeJobReason;
 
-                await using (NpgsqlCommand npgsqlCommand = new($"UPDATE {Constants.TableName.Job} SET status = 12, reason = @reason, finished_at = now(), job_token_hash = NULL WHERE id = @id;", npgsqlConnection, npgsqlTransaction))
+                await using (NpgsqlCommand npgsqlCommand = new($"UPDATE {Constants.TableName.Job} SET status = 12, reason = @reason, finished_at = now(), interrupted_at = NULL, job_token_hash = NULL WHERE id = @id;", npgsqlConnection, npgsqlTransaction))
                 {
                     npgsqlCommand.CommandTimeout = commandTimeout;
                     npgsqlCommand.Parameters.Add(new NpgsqlParameter("id", NpgsqlDbType.Uuid) { Value = jobId });

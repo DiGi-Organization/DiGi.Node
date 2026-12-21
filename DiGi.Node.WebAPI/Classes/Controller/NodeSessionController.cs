@@ -70,7 +70,13 @@ namespace DiGi.Node.WebAPI.Classes
                 return Task.FromResult<IActionResult>(Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON."));
             }
 
-            NodeSessionChallengeRequest nodeSessionChallengeRequest = new(jsonObject);
+            JsonObject? jsonObject_Request = Query.RequestJsonObject(jsonObject, typeof(NodeSessionChallengeRequest));
+            if (jsonObject_Request is null)
+            {
+                return Task.FromResult<IActionResult>(Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body does not match the request."));
+            }
+
+            NodeSessionChallengeRequest nodeSessionChallengeRequest = new(jsonObject_Request);
             if (nodeSessionChallengeRequest.NodeId == Guid.Empty)
             {
                 return Task.FromResult<IActionResult>(Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "nodeId is required."));
@@ -107,7 +113,13 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
             }
 
-            NodeSessionRequest nodeSessionRequest = new(jsonObject);
+            JsonObject? jsonObject_Request = Query.RequestJsonObject(jsonObject, typeof(NodeSessionRequest));
+            if (jsonObject_Request is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body does not match the request.");
+            }
+
+            NodeSessionRequest nodeSessionRequest = new(jsonObject_Request);
             if (nodeSessionRequest.NodeId == Guid.Empty)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "nodeId is required.");

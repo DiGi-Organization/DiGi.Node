@@ -8,7 +8,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -31,6 +30,8 @@ namespace DiGi.Node.PostgreSQL
         /// <param name="logLines">The new lines of the log, at most 20 of 500 characters are kept, or null.</param>
         /// <param name="checkpointJson">A checkpoint of at most 256 KiB, or null.</param>
         /// <param name="checkpointSeq">The number of the checkpoint, growing over the whole job.</param>
+        /// <param name="progressInterval">The shortest time between two reports of a claimed or running job; a sooner one changes nothing and answers <see cref="NodeTransitionOutcome.TooEarly"/>. Null for no limit.</param>
+        /// <param name="checkpointInterval">The shortest time between two stored checkpoints of a claimed or running job; a sooner one is ignored. Null for no limit.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What became of the change, and the job after it.</returns>
@@ -46,6 +47,8 @@ namespace DiGi.Node.PostgreSQL
             IEnumerable<string>? logLines,
             string? checkpointJson,
             int checkpointSeq,
+            TimeSpan? progressInterval = null,
+            TimeSpan? checkpointInterval = null,
             int commandTimeout = 30,
             CancellationToken cancellationToken = default)
         {
@@ -92,21 +95,44 @@ namespace DiGi.Node.PostgreSQL
                 return new NodeTransitionResult(NodeTransitionOutcome.Conflict, nodeJob);
             }
 
-            string? checkpoint = null;
-            if (checkpointJson is not null && Encoding.UTF8.GetByteCount(checkpointJson) <= 256 * 1024)
+            // The shortest times of 04 §4 hold for a job at work. A job that waits for its worker to stop is never held
+            // back: its last report carries the newest checkpoint (15 §5.1).
+            bool isTooEarly_Progress = false;
+            bool isTooEarly_Checkpoint = false;
+            if (nodeJob.Status != NodeJobStatus.CancelRequested && (progressInterval is not null || checkpointInterval is not null))
             {
-                try
+                await using NpgsqlCommand npgsqlCommand = new($"SELECT COALESCE(progress_seq > 0 AND claimed_at > now() - @progress_interval, false), COALESCE(checkpoint_at > now() - @checkpoint_interval, false) FROM {Constants.TableName.Job} WHERE id = @id;", npgsqlConnection, npgsqlTransaction);
+                npgsqlCommand.CommandTimeout = commandTimeout;
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("id", NpgsqlDbType.Uuid) { Value = jobId });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("progress_interval", NpgsqlDbType.Interval) { Value = progressInterval ?? TimeSpan.Zero });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("checkpoint_interval", NpgsqlDbType.Interval) { Value = checkpointInterval ?? TimeSpan.Zero });
+
+                await using NpgsqlDataReader npgsqlDataReader = await npgsqlCommand.ExecuteReaderAsync(cancellationToken);
+                await npgsqlDataReader.ReadAsync(cancellationToken);
+                isTooEarly_Progress = progressInterval is not null && npgsqlDataReader.GetBoolean(0);
+                isTooEarly_Checkpoint = checkpointInterval is not null && npgsqlDataReader.GetBoolean(1);
+            }
+
+            // The lease was renewed within the interval, so nothing is lost by changing nothing.
+            if (isTooEarly_Progress)
+            {
+                return new NodeTransitionResult(NodeTransitionOutcome.TooEarly, nodeJob);
+            }
+
+            string? checkpoint = null;
+            if (!isTooEarly_Checkpoint && checkpointJson is not null && Encoding.UTF8.GetByteCount(checkpointJson) <= DiGi.Node.Constants.Limit.CheckpointJsonBytes)
+            {
+                if (checkpointJson.IsPostgreSQLJson())
                 {
-                    using JsonDocument jsonDocument = JsonDocument.Parse(checkpointJson);
                     checkpoint = checkpointJson;
                 }
-                catch (JsonException jsonException)
+                else
                 {
-                    Serilog.Modify.Log(jsonException, "{Method}: the checkpoint of job {JobId} is not JSON and is ignored", nameof(UpdateNodeJobProgressAsync), jobId);
+                    Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "{Method}: the checkpoint of job {JobId} is not JSON that can be stored and is ignored", nameof(UpdateNodeJobProgressAsync), jobId);
                 }
             }
 
-            string[] lines = logLines?.Where(x => x is not null).Take(20).Select(x => x.Length > 500 ? x.Substring(0, 500) : x).ToArray() ?? [];
+            string[] lines = logLines?.Where(x => x is not null).Take(DiGi.Node.Constants.Limit.ProgressLogLines).Select(x => x.PostgreSQLText(DiGi.Node.Constants.Limit.LogLineLength)!).ToArray() ?? [];
 
             // The lines are added only with a newer report, so a repeated post adds none. A job keeps its last 2,000 lines.
             string commandText = $@"
@@ -136,7 +162,7 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("lines", NpgsqlDbType.Array | NpgsqlDbType.Text) { Value = lines });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("progress_current", NpgsqlDbType.Bigint) { Value = (object?)progressCurrent ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("progress_total", NpgsqlDbType.Bigint) { Value = (object?)progressTotal ?? DBNull.Value });
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("progress_message", NpgsqlDbType.Text) { Value = (object?)progressMessage ?? DBNull.Value });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("progress_message", NpgsqlDbType.Text) { Value = (object?)progressMessage.PostgreSQLText(DiGi.Node.Constants.Limit.LogLineLength) ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("checkpoint", NpgsqlDbType.Jsonb) { Value = (object?)checkpoint ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("checkpoint_seq", NpgsqlDbType.Integer) { Value = checkpointSeq });
                 await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);

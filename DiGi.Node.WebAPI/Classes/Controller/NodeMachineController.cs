@@ -56,7 +56,13 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
             }
 
-            NodeSelfRemoveRequest nodeSelfRemoveRequest = new(jsonObject);
+            JsonObject? jsonObject_Request = Query.RequestJsonObject(jsonObject, typeof(NodeSelfRemoveRequest));
+            if (jsonObject_Request is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body does not match the request.");
+            }
+
+            NodeSelfRemoveRequest nodeSelfRemoveRequest = new(jsonObject_Request);
             if (nodeSelfRemoveRequest.NodeId == Guid.Empty)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "nodeId is required.");

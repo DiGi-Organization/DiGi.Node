@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
-using System.Linq;
+using System.Text;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
@@ -28,6 +28,8 @@ namespace DiGi.Node.WebAPI.Classes
 
         private readonly NodePostgreSQLConverter nodePostgreSQLConverter;
 
+        private readonly NodeHeartbeatSignal nodeHeartbeatSignal;
+
         private readonly IUserDirectory? userDirectory;
 
         private readonly TimeProvider timeProvider;
@@ -37,12 +39,14 @@ namespace DiGi.Node.WebAPI.Classes
         /// </summary>
         /// <param name="nodeServiceState">The settings of the running service.</param>
         /// <param name="nodePostgreSQLConverter">The database of the service.</param>
+        /// <param name="nodeHeartbeatSignal">The signal that wakes held heartbeats when a job returns to the queue.</param>
         /// <param name="userDirectory">The accounts of the platform; null on a host without the user extension, and the claim then gives out nothing.</param>
         /// <param name="timeProvider">The clock.</param>
-        public NodeJobsController(NodeServiceState nodeServiceState, NodePostgreSQLConverter nodePostgreSQLConverter, IUserDirectory? userDirectory = null, TimeProvider? timeProvider = null)
+        public NodeJobsController(NodeServiceState nodeServiceState, NodePostgreSQLConverter nodePostgreSQLConverter, NodeHeartbeatSignal nodeHeartbeatSignal, IUserDirectory? userDirectory = null, TimeProvider? timeProvider = null)
         {
             this.nodeServiceState = nodeServiceState;
             this.nodePostgreSQLConverter = nodePostgreSQLConverter;
+            this.nodeHeartbeatSignal = nodeHeartbeatSignal;
             this.userDirectory = userDirectory;
             this.timeProvider = timeProvider ?? TimeProvider.System;
         }
@@ -51,7 +55,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// Claims the next job this machine may run now (04 §4). Several jobs per machine, as its budget allows; the tray claims again while it has room.
         /// </summary>
         /// <param name="cancellationToken">The token that cancels the request.</param>
-        /// <returns>200 with a <see cref="NodeJobClaimResult"/>; 204 when there is none or none fits; 401 without a session; 426 below the minimum version; 503 without the user directory or the database.</returns>
+        /// <returns>200 with a <see cref="NodeJobClaimResult"/>; 204 when there is none or none fits, or the service is switched off; 401 without a session; 426 below the minimum version; 503 without the user directory or the database.</returns>
         [HttpPost("claim", Name = $"{nameof(NodeJobsController)}_{nameof(ClaimAsync)}")]
         [ApiExplorerSettings(IgnoreApi = false)]
         [RequestSizeLimit(DiGi.Node.Constants.Limit.InputJsonBytes)]
@@ -153,25 +157,33 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
             }
 
-            NodeJobRequest nodeJobRequest = new(jsonObject);
+            if (ReadRequest(jsonObject, x => new NodeJobRequest(x), out _) is not NodeJobRequest nodeJobRequest)
+            {
+                return UnreadableRequestResult();
+            }
+
             NodeTransitionResult nodeTransitionResult = await nodePostgreSQLConverter.StartNodeJobAsync(nodeSessionIdentity.Node.Id, id, nodeJobRequest.ClaimId, cancellationToken: cancellationToken);
-            return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, cancellationToken);
+            return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, nodeJobRequest.ClaimId, cancellationToken);
         }
 
         /// <summary>
         /// Reports progress of a running job and renews its lease (04 §4). An older <c>seq</c> or <c>checkpointSeq</c> is ignored; the answer says when the worker must stop.
+        /// <para>A report sooner than 2 s after the last one answers 429 and changes nothing - the lease is then younger than that - and a checkpoint sooner than 30 s after the stored one is ignored. Neither limit holds for a job that waits for its worker to stop.</para>
         /// </summary>
         /// <param name="id">The job.</param>
         /// <param name="jsonObject">The body, a <see cref="NodeJobProgressRequest"/> (D1).</param>
         /// <param name="cancellationToken">The token that cancels the request.</param>
-        /// <returns>200 with a <see cref="NodeJobProgressResult"/>; 401 without a session; 404 for another machine's job; 409 for a wrong claim.</returns>
+        /// <returns>200 with a <see cref="NodeJobProgressResult"/>; 400 for a body that cannot be read; 401 without a session; 404 for another machine's job; 409 for a wrong claim; 413 over 256 KiB of checkpoint; 429 for a report that came too soon.</returns>
         [HttpPost("{id:guid}/progress", Name = $"{nameof(NodeJobsController)}_{nameof(ProgressAsync)}")]
         [ApiExplorerSettings(IgnoreApi = false)]
-        [RequestSizeLimit(DiGi.Node.Constants.Limit.InputJsonBytes)]
+        [RequestSizeLimit((6 * DiGi.Node.Constants.Limit.CheckpointJsonBytes) + (128 * 1024))]
         [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status409Conflict)]
+        [ProducesResponseType(StatusCodes.Status413PayloadTooLarge)]
+        [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
         public async Task<IActionResult> ProgressAsync(Guid id, [FromBody] JsonObject? jsonObject, CancellationToken cancellationToken = default)
         {
             NodeSessionIdentity? nodeSessionIdentity = await AuthenticateAsync(cancellationToken);
@@ -185,18 +197,22 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
             }
 
-            NodeJobProgressRequest nodeJobProgressRequest = new(jsonObject);
-
-            // The limits of 04 §4: 20 log lines of 500 characters. Progress is telemetry, so an over-long line is
-            // cut rather than refused - losing the lease renewal to a verbose script would end its job.
-            List<string> logLines = nodeJobProgressRequest.LogLines is null
-                ? []
-                : [.. nodeJobProgressRequest.LogLines.Take(DiGi.Node.Constants.Limit.ProgressLogLines).Select(x => x is null ? string.Empty : (x.Length > DiGi.Node.Constants.Limit.LogLineLength ? x[..DiGi.Node.Constants.Limit.LogLineLength] : x))];
-
-            NodeTransitionResult nodeTransitionResult = await nodePostgreSQLConverter.UpdateNodeJobProgressAsync(nodeSessionIdentity.Node.Id, id, nodeJobProgressRequest.ClaimId, nodeJobProgressRequest.Seq, nodeJobProgressRequest.Current, nodeJobProgressRequest.Total, nodeJobProgressRequest.Message, logLines, nodeJobProgressRequest.CheckpointJson, nodeJobProgressRequest.CheckpointSeq, cancellationToken: cancellationToken);
-            if (nodeTransitionResult.Outcome is NodeTransitionOutcome.NotFound or NodeTransitionOutcome.Conflict or NodeTransitionOutcome.Undefined)
+            if (ReadRequest(jsonObject, x => new NodeJobProgressRequest(x), out _) is not NodeJobProgressRequest nodeJobProgressRequest)
             {
-                return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, cancellationToken);
+                return UnreadableRequestResult();
+            }
+
+            if (nodeJobProgressRequest.CheckpointJson is string checkpointJson && Encoding.UTF8.GetByteCount(checkpointJson) > DiGi.Node.Constants.Limit.CheckpointJsonBytes)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status413PayloadTooLarge, DiGi.Node.Constants.NodeErrorCode.PayloadTooLarge, "The checkpoint is over 256 KiB.");
+            }
+
+            // Progress is telemetry, so over-long lines are cut by the database layer rather than refused - losing the
+            // lease renewal to a verbose script would end its job.
+            NodeTransitionResult nodeTransitionResult = await nodePostgreSQLConverter.UpdateNodeJobProgressAsync(nodeSessionIdentity.Node.Id, id, nodeJobProgressRequest.ClaimId, nodeJobProgressRequest.Seq, nodeJobProgressRequest.Current, nodeJobProgressRequest.Total, nodeJobProgressRequest.Message, nodeJobProgressRequest.LogLines, nodeJobProgressRequest.CheckpointJson, nodeJobProgressRequest.CheckpointSeq, DiGi.Node.Constants.Duration.Progress, DiGi.Node.Constants.Duration.Checkpoint, cancellationToken: cancellationToken);
+            if (nodeTransitionResult.Outcome is not (NodeTransitionOutcome.Done or NodeTransitionOutcome.Repeated))
+            {
+                return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, nodeJobProgressRequest.ClaimId, cancellationToken);
             }
 
             // A progress post counts as a heartbeat and carries the live load (04 §3.5).
@@ -228,11 +244,12 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="id">The job.</param>
         /// <param name="jsonObject">The body, a <see cref="NodeJobCompleteRequest"/> (D1).</param>
         /// <param name="cancellationToken">The token that cancels the request.</param>
-        /// <returns>200 with a <see cref="NodeJobStateResult"/>; 401 without a session; 404 for another machine's job; 409 when the result is not used; 413 over 1 MiB of result.</returns>
+        /// <returns>200 with a <see cref="NodeJobStateResult"/>; 400 without a JSON result; 401 without a session; 404 for another machine's job; 409 when the result is not used; 413 over 1 MiB of result.</returns>
         [HttpPost("{id:guid}/complete", Name = $"{nameof(NodeJobsController)}_{nameof(CompleteAsync)}")]
         [ApiExplorerSettings(IgnoreApi = false)]
-        [RequestSizeLimit(DiGi.Node.Constants.Limit.ResultJsonBytes + 64 * 1024)]
+        [RequestSizeLimit((6 * DiGi.Node.Constants.Limit.ResultJsonBytes) + (512 * 1024))]
         [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status409Conflict)]
@@ -250,14 +267,18 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
             }
 
-            NodeJobCompleteRequest nodeJobCompleteRequest = new(jsonObject);
-            if (nodeJobCompleteRequest.ResultJson?.Length > DiGi.Node.Constants.Limit.ResultJsonBytes)
+            if (ReadRequest(jsonObject, x => new NodeJobCompleteRequest(x), out NodeJobMeasures? nodeJobMeasures) is not NodeJobCompleteRequest nodeJobCompleteRequest)
+            {
+                return UnreadableRequestResult();
+            }
+
+            if (nodeJobCompleteRequest.ResultJson is string resultJson && Encoding.UTF8.GetByteCount(resultJson) > DiGi.Node.Constants.Limit.ResultJsonBytes)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status413PayloadTooLarge, DiGi.Node.Constants.NodeErrorCode.PayloadTooLarge, "The result is over 1 MiB. Larger outputs are artifacts.");
             }
 
-            NodeTransitionResult nodeTransitionResult = await nodePostgreSQLConverter.CompleteNodeJobAsync(nodeSessionIdentity.Node.Id, id, nodeJobCompleteRequest.ClaimId, nodeJobCompleteRequest.ResultJson, nodeJobCompleteRequest.ActivityJson, nodeJobCompleteRequest.Measures, cancellationToken: cancellationToken);
-            return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, cancellationToken);
+            NodeTransitionResult nodeTransitionResult = await nodePostgreSQLConverter.CompleteNodeJobAsync(nodeSessionIdentity.Node.Id, id, nodeJobCompleteRequest.ClaimId, nodeJobCompleteRequest.ResultJson, nodeJobCompleteRequest.ActivityJson, nodeJobMeasures, cancellationToken: cancellationToken);
+            return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, nodeJobCompleteRequest.ClaimId, cancellationToken);
         }
 
         /// <summary>
@@ -266,7 +287,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="id">The job.</param>
         /// <param name="jsonObject">The body, a <see cref="NodeJobFailRequest"/> (D1).</param>
         /// <param name="cancellationToken">The token that cancels the request.</param>
-        /// <returns>200 with a <see cref="NodeJobStateResult"/>; 400 over 4 KB of message; 401 without a session; 404 for another machine's job; 409 for a wrong claim.</returns>
+        /// <returns>200 with a <see cref="NodeJobStateResult"/>; 400 for a body that cannot be read; 401 without a session; 404 for another machine's job; 409 for a wrong claim; 413 over 4 KB of message.</returns>
         [HttpPost("{id:guid}/fail", Name = $"{nameof(NodeJobsController)}_{nameof(FailAsync)}")]
         [ApiExplorerSettings(IgnoreApi = false)]
         [RequestSizeLimit(DiGi.Node.Constants.Limit.InputJsonBytes)]
@@ -275,6 +296,7 @@ namespace DiGi.Node.WebAPI.Classes
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status409Conflict)]
+        [ProducesResponseType(StatusCodes.Status413PayloadTooLarge)]
         public async Task<IActionResult> FailAsync(Guid id, [FromBody] JsonObject? jsonObject, CancellationToken cancellationToken = default)
         {
             NodeSessionIdentity? nodeSessionIdentity = await AuthenticateAsync(cancellationToken);
@@ -288,14 +310,19 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
             }
 
-            NodeJobFailRequest nodeJobFailRequest = new(jsonObject);
-            if (nodeJobFailRequest.Message?.Length > DiGi.Node.Constants.Limit.ErrorMessageBytes)
+            if (ReadRequest(jsonObject, x => new NodeJobFailRequest(x), out NodeJobMeasures? nodeJobMeasures) is not NodeJobFailRequest nodeJobFailRequest)
             {
-                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The message must not exceed 4 KB.");
+                return UnreadableRequestResult();
             }
 
-            NodeTransitionResult nodeTransitionResult = await nodePostgreSQLConverter.FailNodeJobAsync(nodeSessionIdentity.Node.Id, id, nodeJobFailRequest.ClaimId, nodeJobFailRequest.Reason, nodeJobFailRequest.ErrorType, nodeJobFailRequest.Message, nodeJobFailRequest.ActivityJson, nodeJobFailRequest.Measures, cancellationToken: cancellationToken);
-            return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, cancellationToken);
+            if (nodeJobFailRequest.Message is string message && Encoding.UTF8.GetByteCount(message) > DiGi.Node.Constants.Limit.ErrorMessageBytes)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status413PayloadTooLarge, DiGi.Node.Constants.NodeErrorCode.PayloadTooLarge, "The message must not exceed 4 KB.");
+            }
+
+            NodeTransitionResult nodeTransitionResult = await nodePostgreSQLConverter.FailNodeJobAsync(nodeSessionIdentity.Node.Id, id, nodeJobFailRequest.ClaimId, nodeJobFailRequest.Reason, nodeJobFailRequest.ErrorType, nodeJobFailRequest.Message, nodeJobFailRequest.ActivityJson, nodeJobMeasures, cancellationToken: cancellationToken);
+            WakeWhenQueued(nodeTransitionResult);
+            return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, nodeJobFailRequest.ClaimId, cancellationToken);
         }
 
         /// <summary>
@@ -325,9 +352,14 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
             }
 
-            NodeJobCanceledRequest nodeJobCanceledRequest = new(jsonObject);
-            NodeTransitionResult nodeTransitionResult = await nodePostgreSQLConverter.AcknowledgeNodeJobCancellationAsync(nodeSessionIdentity.Node.Id, id, nodeJobCanceledRequest.ClaimId, nodeJobCanceledRequest.Reason, nodeJobCanceledRequest.Measures, cancellationToken: cancellationToken);
-            return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, cancellationToken);
+            if (ReadRequest(jsonObject, x => new NodeJobCanceledRequest(x), out NodeJobMeasures? nodeJobMeasures) is not NodeJobCanceledRequest nodeJobCanceledRequest)
+            {
+                return UnreadableRequestResult();
+            }
+
+            NodeTransitionResult nodeTransitionResult = await nodePostgreSQLConverter.AcknowledgeNodeJobCancellationAsync(nodeSessionIdentity.Node.Id, id, nodeJobCanceledRequest.ClaimId, nodeJobCanceledRequest.Reason, nodeJobMeasures, cancellationToken: cancellationToken);
+            WakeWhenQueued(nodeTransitionResult);
+            return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, nodeJobCanceledRequest.ClaimId, cancellationToken);
         }
 
         /// <summary>
@@ -357,20 +389,17 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
             }
 
-            NodeJobRequest nodeJobRequest = new(jsonObject);
-
-            // The delivery token is refused when a complete of that claim would be refused, and when the creator
-            // has no active access to the machine any more (04 §4.2).
-            NodeJobClaimDetails? nodeJobClaimDetails = await nodePostgreSQLConverter.NodeJobClaimDetailsAsync(id, nodeSessionIdentity.Node.Id, cancellationToken: cancellationToken);
-            if (nodeJobClaimDetails?.JobOwner is null)
+            if (ReadRequest(jsonObject, x => new NodeJobRequest(x), out _) is not NodeJobRequest nodeJobRequest)
             {
-                return Create.NodeErrorContentResult(StatusCodes.Status409Conflict, DiGi.Node.Constants.NodeErrorCode.Conflict, "The creator has no access to this machine any more.");
+                return UnreadableRequestResult();
             }
 
+            // The delivery token is issued exactly when a complete of that claim by this machine would be taken and
+            // the creator still has active access to the machine (04 §4.2).
             string deliveryToken = Create.NodeJobToken();
-            if (await nodePostgreSQLConverter.SetNodeJobDeliveryTokenAsync(id, nodeJobRequest.ClaimId, Query.JobTokenHash(deliveryToken), timeProvider.GetUtcNow() + DiGi.Node.Constants.Duration.JobToken, cancellationToken: cancellationToken) != true)
+            if (await nodePostgreSQLConverter.SetNodeJobDeliveryTokenAsync(id, nodeSessionIdentity.Node.Id, nodeJobRequest.ClaimId, Query.JobTokenHash(deliveryToken), timeProvider.GetUtcNow() + DiGi.Node.Constants.Duration.JobToken, cancellationToken: cancellationToken) != true)
             {
-                return Create.NodeErrorContentResult(StatusCodes.Status409Conflict, DiGi.Node.Constants.NodeErrorCode.Conflict, "The claim is not the job's current one.");
+                return await TransitionAsync(new NodeTransitionResult(NodeTransitionOutcome.Conflict), nodeSessionIdentity.Node.Id, id, nodeJobRequest.ClaimId, cancellationToken);
             }
 
             return Content(Core.Convert.ToSystem_String(new NodeJobDeliveryResult(deliveryToken, (int)DiGi.Node.Constants.Duration.JobToken.TotalSeconds))!, "application/json");
@@ -403,9 +432,14 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
             }
 
-            NodeJobAbandonRequest nodeJobAbandonRequest = new(jsonObject);
-            NodeTransitionResult nodeTransitionResult = await nodePostgreSQLConverter.AbandonNodeJobAsync(nodeSessionIdentity.Node.Id, id, nodeJobAbandonRequest.ClaimId, nodeJobAbandonRequest.Reason, nodeJobAbandonRequest.WorkerAlive, nodeJobAbandonRequest.Measures, cancellationToken: cancellationToken);
-            return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, cancellationToken);
+            if (ReadRequest(jsonObject, x => new NodeJobAbandonRequest(x), out NodeJobMeasures? nodeJobMeasures) is not NodeJobAbandonRequest nodeJobAbandonRequest)
+            {
+                return UnreadableRequestResult();
+            }
+
+            NodeTransitionResult nodeTransitionResult = await nodePostgreSQLConverter.AbandonNodeJobAsync(nodeSessionIdentity.Node.Id, id, nodeJobAbandonRequest.ClaimId, nodeJobAbandonRequest.Reason, nodeJobAbandonRequest.WorkerAlive, nodeJobMeasures, cancellationToken: cancellationToken);
+            WakeWhenQueued(nodeTransitionResult);
+            return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, nodeJobAbandonRequest.ClaimId, cancellationToken);
         }
 
         /// <summary>
@@ -435,18 +469,23 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
             }
 
-            NodeJobResumeRequest nodeJobResumeRequest = new(jsonObject);
+            if (ReadRequest(jsonObject, x => new NodeJobResumeRequest(x), out _) is not NodeJobResumeRequest nodeJobResumeRequest)
+            {
+                return UnreadableRequestResult();
+            }
 
             string jobToken = Create.NodeJobToken();
             NodeTransitionResult nodeTransitionResult = await nodePostgreSQLConverter.ResumeNodeJobAsync(nodeSessionIdentity.Node.Id, id, nodeJobResumeRequest.ClaimId, nodeJobResumeRequest.WorkerAlive, Query.JobTokenHash(jobToken), cancellationToken: cancellationToken);
-            if (nodeTransitionResult.Outcome is NodeTransitionOutcome.NotFound or NodeTransitionOutcome.Conflict or NodeTransitionOutcome.Undefined)
+            if (nodeTransitionResult.Outcome is not (NodeTransitionOutcome.Done or NodeTransitionOutcome.Repeated) || nodeTransitionResult.NodeJob is not NodeJob nodeJob)
             {
-                return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, cancellationToken);
+                return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, nodeJobResumeRequest.ClaimId, cancellationToken);
             }
 
-            if (nodeTransitionResult.NodeJob is not NodeJob nodeJob)
+            // A job that expired on this call, or waits for its worker to stop, is not taken back: a 200 would make
+            // the tray run it again. The expiry itself stays committed.
+            if (nodeJob.Status is not (NodeJobStatus.Claimed or NodeJobStatus.Running))
             {
-                return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, cancellationToken);
+                return Create.NodeErrorContentResult(StatusCodes.Status409Conflict, DiGi.Node.Constants.NodeErrorCode.Conflict, "The job cannot be taken back: it has ended or is being stopped.");
             }
 
             NodeJobResumeResult nodeJobResumeResult = new(
@@ -492,15 +531,19 @@ namespace DiGi.Node.WebAPI.Classes
             }
 
             NodeConfiguration nodeConfiguration = nodeServiceState.NodeConfiguration;
-            string? minimumVersion = nodeConfiguration.NextMinimumVersion is string nextMinimumVersion && nodeConfiguration.NextMinimumVersionAt is DateTimeOffset nextMinimumVersionAt && nextMinimumVersionAt <= timeProvider.GetUtcNow()
-                ? nextMinimumVersion
-                : nodeConfiguration.MinimumVersion;
+            string? minimumVersion = Query.MinimumVersion(nodeConfiguration, timeProvider.GetUtcNow());
             if (minimumVersion is not null && !DiGi.Node.Query.IsVersionSupported(nodeSessionIdentity.Node.AppVersion, minimumVersion))
             {
                 return Create.NodeUpdateRequiredContentResult(minimumVersion);
             }
 
             string? code = await nodeServiceState.NodeServiceCodeAsync(nodePostgreSQLConverter, cancellationToken);
+            if (code == DiGi.Node.Constants.NodeErrorCode.NodeServiceDisabled)
+            {
+                // The kill switch or a stop of everything hands out nothing (04 §5).
+                return NoContent();
+            }
+
             if (code == DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
@@ -522,14 +565,15 @@ namespace DiGi.Node.WebAPI.Classes
         }
 
         /// <summary>
-        /// Maps the outcome of a job transition to its answer: a repeat answers 200 with the current state (04 §1). A job another machine holds answers 404 - someone else's resource, never 403 - while a wrong claim on one's own job answers 409, a lease lost.
+        /// Maps the outcome of a job transition to its answer: a repeat answers 200 with the current state (04 §1). A job another machine holds answers 404 - someone else's resource, never 403 - while a wrong claim on one's own job, or a claim the machine made and lost, answers 409, a lease lost.
         /// </summary>
         /// <param name="nodeTransitionResult">What became of the transition.</param>
         /// <param name="nodeId">The machine that asked.</param>
         /// <param name="jobId">The job.</param>
+        /// <param name="claimId">The claim the machine named.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>The answer.</returns>
-        private async Task<IActionResult> TransitionAsync(NodeTransitionResult nodeTransitionResult, Guid nodeId, Guid jobId, CancellationToken cancellationToken)
+        private async Task<IActionResult> TransitionAsync(NodeTransitionResult nodeTransitionResult, Guid nodeId, Guid jobId, Guid claimId, CancellationToken cancellationToken)
         {
             switch (nodeTransitionResult.Outcome)
             {
@@ -539,8 +583,14 @@ namespace DiGi.Node.WebAPI.Classes
                 case NodeTransitionOutcome.NotFound:
                     return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such job.");
 
+                case NodeTransitionOutcome.Invalid:
+                    return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The request is incomplete or a value is not allowed.");
+
+                case NodeTransitionOutcome.TooEarly:
+                    return Create.NodeErrorContentResult(StatusCodes.Status429TooManyRequests, DiGi.Node.Constants.NodeErrorCode.RateLimited, "The report came too soon after the last one.", retryAfterSeconds: (int)DiGi.Node.Constants.Duration.Progress.TotalSeconds);
+
                 case NodeTransitionOutcome.Conflict:
-                    if (await nodePostgreSQLConverter.NodeJobClaimNodeIdAsync(jobId, cancellationToken: cancellationToken) is Guid claimedNodeId && claimedNodeId != nodeId)
+                    if (await nodePostgreSQLConverter.NodeJobClaimNodeIdAsync(jobId, cancellationToken: cancellationToken) is Guid claimedNodeId && claimedNodeId != nodeId && !await nodePostgreSQLConverter.HasNodeJobClaimAsync(jobId, nodeId, claimId, cancellationToken: cancellationToken))
                     {
                         return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such job.");
                     }
@@ -554,6 +604,56 @@ namespace DiGi.Node.WebAPI.Classes
                     }
 
                     return Content(Core.Convert.ToSystem_String(new NodeJobStateResult(nodeJob.Id, nodeJob.Status, nodeJob.Reason))!, "application/json");
+            }
+        }
+
+        /// <summary>
+        /// Reads the body of a job route. The measures are read apart, so they never refuse a call and no type the sender names is bound.
+        /// </summary>
+        /// <typeparam name="TRequest">The request of the route.</typeparam>
+        /// <param name="jsonObject">The body, or null.</param>
+        /// <param name="func">Builds the request from the body.</param>
+        /// <param name="nodeJobMeasures">What the job used, or null.</param>
+        /// <returns>The request, or null when a field of the body cannot be read, such as a claim that is not an id.</returns>
+        private static TRequest? ReadRequest<TRequest>(JsonObject? jsonObject, Func<JsonObject?, TRequest> func, out NodeJobMeasures? nodeJobMeasures) where TRequest : class
+        {
+            nodeJobMeasures = null;
+
+            try
+            {
+                if (jsonObject is not null && jsonObject.TryGetPropertyValue(nameof(NodeJobCompleteRequest.Measures), out JsonNode? jsonNode))
+                {
+                    nodeJobMeasures = Create.NodeJobMeasures(jsonNode);
+                    jsonObject.Remove(nameof(NodeJobCompleteRequest.Measures));
+                }
+
+                return func(jsonObject);
+            }
+            catch (Exception exception) when (exception is InvalidOperationException or FormatException or ArgumentException or InvalidCastException or OverflowException)
+            {
+                Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "{Type}: a body of a job route cannot be read: {Message}", nameof(NodeJobsController), exception.Message);
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Answers a body that cannot be read.
+        /// </summary>
+        /// <returns>The 400 answer.</returns>
+        private static NodeErrorContentResult UnreadableRequestResult()
+        {
+            return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "A field of the body cannot be read.");
+        }
+
+        /// <summary>
+        /// Wakes the held heartbeats when a committed change put a job back into the queue (04 §3.3).
+        /// </summary>
+        /// <param name="nodeTransitionResult">What became of the transition.</param>
+        private void WakeWhenQueued(NodeTransitionResult nodeTransitionResult)
+        {
+            if (nodeTransitionResult.Outcome == NodeTransitionOutcome.Done && nodeTransitionResult.NodeJob?.Status == NodeJobStatus.Queued)
+            {
+                nodeHeartbeatSignal.WakeAll();
             }
         }
     }

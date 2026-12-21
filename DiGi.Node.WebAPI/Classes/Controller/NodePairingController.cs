@@ -70,7 +70,13 @@ namespace DiGi.Node.WebAPI.Classes
                 return nodeErrorContentResult;
             }
 
-            NodePairingRequest nodePairingRequest = new(jsonObject);
+            JsonObject? jsonObject_Request = Query.RequestJsonObject(jsonObject, typeof(NodePairingRequest));
+            if (jsonObject_Request is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body does not match the request.");
+            }
+
+            NodePairingRequest nodePairingRequest = new(jsonObject_Request);
 
             string? machineName = nodePairingRequest.MachineName;
             if (string.IsNullOrWhiteSpace(machineName) || machineName.Length > 100 || Query.HasControlCharacters(machineName))
@@ -107,6 +113,9 @@ namespace DiGi.Node.WebAPI.Classes
 
             string? requestIpCountry = Query.IpCountry(Request);
 
+            // Stored in one spelling: the same key written with spaces in it must still collide on the unique index.
+            string publicKey = System.Convert.ToBase64String(System.Convert.FromBase64String(nodePairingRequest.PublicKey));
+
             for (int attempt = 0; attempt < 3; attempt++)
             {
                 string deviceCode = Create.DeviceCode();
@@ -119,7 +128,7 @@ namespace DiGi.Node.WebAPI.Classes
                     nodePairingRequest.AppVersion,
                     nodePairingRequest.Hardware,
                     requestIpCountry,
-                    nodePairingRequest.PublicKey,
+                    publicKey,
                     nodePairingRequest.KeyKind,
                     timeProvider.GetUtcNow() + DiGi.Node.Constants.Duration.PairingCode,
                     null,
@@ -165,7 +174,13 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
             }
 
-            NodePairingTokenRequest nodePairingTokenRequest = new(jsonObject);
+            JsonObject? jsonObject_Request = Query.RequestJsonObject(jsonObject, typeof(NodePairingTokenRequest));
+            if (jsonObject_Request is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body does not match the request.");
+            }
+
+            NodePairingTokenRequest nodePairingTokenRequest = new(jsonObject_Request);
 
             string? deviceCodeHash = Query.DeviceCodeHash(nodePairingTokenRequest.DeviceCode);
             if (deviceCodeHash is null)
@@ -186,7 +201,9 @@ namespace DiGi.Node.WebAPI.Classes
             }
 
             DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
-            if (nodePairing.ExpiresAt is DateTimeOffset expiresAt && expiresAt <= dateTimeOffset)
+            // The ten minutes are the time to approve. An approved pairing has its machine already, so only the
+            // two minutes after the first answer and the first session end it (04 §2.1 rule 4).
+            if (nodePairing.NodeId is null && nodePairing.ExpiresAt is DateTimeOffset expiresAt && expiresAt <= dateTimeOffset)
             {
                 await nodePostgreSQLConverter.DeleteNodePairingAsync(deviceCodeHash, cancellationToken: cancellationToken);
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.ExpiredToken, "The pairing is no longer valid.");

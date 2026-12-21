@@ -69,7 +69,15 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("max_age", NpgsqlDbType.Interval) { Value = DiGi.Node.Constants.Duration.PendingKey });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("id", NpgsqlDbType.Uuid) { Value = nodeId });
 
-                count = await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
+                try
+                {
+                    count = await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
+                }
+                catch (PostgresException postgresException) when (postgresException.SqlState == PostgresErrorCodes.UniqueViolation)
+                {
+                    // Another machine took the pending key as its own since it was registered.
+                    return false;
+                }
             }
 
             if (count != 1)

@@ -13,6 +13,7 @@ namespace DiGi.Node.PostgreSQL
         /// <summary>
         /// Gets the key material of the machine with the given identifier: the key that signs its requests now, and the one that waits for its confirmation.
         /// <para>The contract <see cref="DiGi.Node.Classes.Node"/> deliberately carries no part of it.</para>
+        /// <para>A pending key that has waited longer than <see cref="DiGi.Node.Constants.Duration.PendingKey"/> is not answered, so it opens no session and signs nothing although its columns are still set (04 §2.1 rule 6).</para>
         /// </summary>
         /// <param name="npgsqlConnection">The open connection, or null.</param>
         /// <param name="nodeId">The identifier of the machine.</param>
@@ -26,11 +27,17 @@ namespace DiGi.Node.PostgreSQL
                 return null;
             }
 
-            string commandText = $@"SELECT public_key, key_kind, key_created_at, pending_public_key, pending_key_kind, pending_since FROM {Constants.TableName.Node} WHERE id = @id;";
+            string commandText = $@"
+                SELECT public_key, key_kind, key_created_at,
+                    CASE WHEN pending_since > now() - @max_age THEN pending_public_key END AS pending_public_key,
+                    CASE WHEN pending_since > now() - @max_age THEN pending_key_kind END AS pending_key_kind,
+                    CASE WHEN pending_since > now() - @max_age THEN pending_since END AS pending_since
+                FROM {Constants.TableName.Node} WHERE id = @id;";
 
             await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);
             npgsqlCommand.CommandTimeout = commandTimeout;
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("id", NpgsqlDbType.Uuid) { Value = nodeId });
+            npgsqlCommand.Parameters.Add(new NpgsqlParameter("max_age", NpgsqlDbType.Interval) { Value = DiGi.Node.Constants.Duration.PendingKey });
 
             try
             {

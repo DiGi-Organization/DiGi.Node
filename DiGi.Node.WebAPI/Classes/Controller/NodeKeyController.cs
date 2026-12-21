@@ -67,7 +67,13 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidSignature, "A pending key may only confirm its rotation.");
             }
 
-            NodeKeyRotateRequest nodeKeyRotateRequest = new(jsonObject);
+            JsonObject? jsonObject_Request = Query.RequestJsonObject(jsonObject, typeof(NodeKeyRotateRequest));
+            if (jsonObject_Request is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body does not match the request.");
+            }
+
+            NodeKeyRotateRequest nodeKeyRotateRequest = new(jsonObject_Request);
             if (string.IsNullOrWhiteSpace(nodeKeyRotateRequest.NewPublicKey) || !Query.IsNodePublicKeyValid(nodeKeyRotateRequest.NewPublicKey))
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "newPublicKey must be a Base64 SubjectPublicKeyInfo ECDSA P-256 key.");
@@ -98,13 +104,21 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
             }
 
+            // A "new" key that is the current one would only restart the 30-day clock of the rotation (D37). The keys are
+            // compared as bytes, so another spelling of the same key is still the same key.
+            byte[] bytes_NewPublicKey = System.Convert.FromBase64String(nodeKeyRotateRequest.NewPublicKey);
+            if (nodeKeyResult.PublicKey is not null && System.Convert.FromBase64String(nodeKeyResult.PublicKey).AsSpan().SequenceEqual(bytes_NewPublicKey))
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "newPublicKey must differ from the current key.");
+            }
+
             byte[]? bytes = DiGi.Node.Query.KeyRotationSignatureBytes(nodeId, nodeKeyRotateRequest.Challenge, nodeKeyRotateRequest.NewPublicKey);
             if (!DiGi.Node.Query.IsNodeSignatureValid(nodeKeyResult.PublicKey, bytes, nodeKeyRotateRequest.OldKeySignature) || !DiGi.Node.Query.IsNodeSignatureValid(nodeKeyRotateRequest.NewPublicKey, bytes, nodeKeyRotateRequest.NewKeySignature))
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidSignature, "The rotation must be signed by the old key and the new one.");
             }
 
-            bool? registered = await nodePostgreSQLConverter.SetNodePendingKeyAsync(nodeId, nodeKeyRotateRequest.NewPublicKey, nodeKeyRotateRequest.NewKeyKind, cancellationToken: cancellationToken);
+            bool? registered = await nodePostgreSQLConverter.SetNodePendingKeyAsync(nodeId, System.Convert.ToBase64String(bytes_NewPublicKey), nodeKeyRotateRequest.NewKeyKind, nodeKeyResult.PublicKey, cancellationToken: cancellationToken);
             if (registered is null)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
@@ -112,7 +126,7 @@ namespace DiGi.Node.WebAPI.Classes
 
             if (!registered.Value)
             {
-                return Create.NodeErrorContentResult(StatusCodes.Status409Conflict, DiGi.Node.Constants.NodeErrorCode.Conflict, "The key is another machine's, or this machine is gone.");
+                return Create.NodeErrorContentResult(StatusCodes.Status409Conflict, DiGi.Node.Constants.NodeErrorCode.Conflict, "The key is another machine's, the current key has changed, or this machine is gone.");
             }
 
             return Content(Core.Convert.ToSystem_String(new NodeIdResult(nodeId))!, "application/json");
@@ -150,7 +164,9 @@ namespace DiGi.Node.WebAPI.Classes
             }
 
             DiGi.Node.PostgreSQL.Classes.NodeKeyResult? nodeKeyResult = await nodePostgreSQLConverter.NodeKeyAsync(nodeSessionIdentity.Node.Id, cancellationToken: cancellationToken);
-            if (nodeKeyResult?.PendingPublicKey is null)
+            // Only the key that opened this session is promoted: a rotation registered after it replaced that key, and
+            // whoever holds this session has not proved the new one.
+            if (nodeKeyResult?.PendingPublicKey is null || DiGi.Node.Query.KeyPublicHash(nodeKeyResult.PendingPublicKey) != nodeSessionIdentity.KeyPublicHash)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status409Conflict, DiGi.Node.Constants.NodeErrorCode.Conflict, "The pending key lapsed or was replaced.");
             }

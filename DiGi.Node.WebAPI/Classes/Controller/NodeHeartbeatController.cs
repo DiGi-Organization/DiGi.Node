@@ -3,6 +3,7 @@ using DiGi.Node.PostgreSQL;
 using DiGi.Node.PostgreSQL.Classes;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Npgsql;
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Nodes;
@@ -13,7 +14,7 @@ namespace DiGi.Node.WebAPI.Classes
 {
     /// <summary>
     /// The heartbeat of a machine (<c>node/heartbeat</c>, 04 §3): the control channel a tray keeps open, which stores what it reports and answers what the machine must know - the jobs to stop, whether one is claimable, the serials that fetch changed data, and the version rules.
-    /// <para>A machine with room for another job long-polls (<c>?wait=</c>, D39): the answer is held up to <c>maxWaitSeconds</c> and comes at once when a job is inserted for it, something is cancelled or a serial changes. The server's hold is capped at 55 s (the proxies cut at 60 s, D33). With <c>maxWaitSeconds = 0</c> every machine falls back to plain polling.</para>
+    /// <para>A machine with room for another job long-polls (<c>?wait=</c>, D39): the answer is held up to <c>maxWaitSeconds</c> and comes at once when there is a job to claim or to stop, or something wakes the machine. A standing condition - the kill switch, a stored stop, an old version - is held like any other answer, so it never makes a machine ask in a loop. The server's hold is capped at 55 s (the proxies cut at 60 s, D33). With <c>maxWaitSeconds = 0</c> every machine falls back to plain polling.</para>
     /// <para>The kill switch does not 503 here: the heartbeat answers with its <c>Code</c> and the cancels, and nothing is claimed (D36). A machine below the minimum version is answered as usual - it keeps heartbeating, so the web still sees it (04 §7).</para>
     /// </summary>
     [ApiController]
@@ -67,6 +68,29 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
             }
 
+            try
+            {
+                return await AnswerAsync(wait, jsonObject, cancellationToken);
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception exception) when (exception is NpgsqlException or TimeoutException)
+            {
+                // A database that does not answer is not a lost session: the tray asks again (04 §1).
+                Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Error, "{Type}: the database did not answer ({Error}).", nameof(NodeHeartbeatController), exception.GetType().Name);
+                return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+            }
+        }
+
+        private static int Value(List<NodeSettingResult> nodeSettingResults, string key, int fallback)
+        {
+            return nodeSettingResults.Find(x => x.Key == key) is NodeSettingResult nodeSettingResult ? (int)Math.Clamp(nodeSettingResult.Value, int.MinValue, int.MaxValue) : fallback;
+        }
+
+        private async Task<IActionResult> AnswerAsync(int wait, JsonObject? jsonObject, CancellationToken cancellationToken)
+        {
             NodeSessionIdentity? nodeSessionIdentity = await nodePostgreSQLConverter.NodeSessionIdentityAsync(Request.Headers.Authorization, cancellationToken: cancellationToken);
             if (nodeSessionIdentity is null)
             {
@@ -96,6 +120,14 @@ namespace DiGi.Node.WebAPI.Classes
             int resumeWindowSeconds = checked(Value(nodeSettingResults, "jobs.resumeWindowMinutes", 10) * 60);
             int resumeLimitSeconds = checked(Value(nodeSettingResults, "jobs.resumeLimitHours", 24) * 3600);
 
+            // The same rule as for the machine name at pairing (04 §2.1 rule 2); an invalid name clears the stored one
+            // rather than failing the heartbeat.
+            string? displayName = nodeHeartbeatRequest.DisplayName;
+            if (string.IsNullOrWhiteSpace(displayName) || displayName.Length > 100 || Query.HasControlCharacters(displayName))
+            {
+                displayName = null;
+            }
+
             // The one UPDATE per request of 04 §3: what the machine reports is stored as it stands, and a consent
             // given at the machine is never created here - only withdrawn (15 §3.1).
             bool acceptSharedJobs = nodeHeartbeatRequest.Settings?.AcceptSharedJobs ?? true;
@@ -106,7 +138,7 @@ namespace DiGi.Node.WebAPI.Classes
                 nodeSessionIdentity.Node.KeyKind,
                 nodeSessionIdentity.Node.KeyCreatedAt,
                 nodeSessionIdentity.Node.MachineName,
-                nodeHeartbeatRequest.DisplayName,
+                displayName,
                 nodeHeartbeatRequest.AppVersion,
                 nodeHeartbeatRequest.WorkerVersion,
                 nodeHeartbeatRequest.RuntimeApi,
@@ -136,34 +168,10 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidSignature, "There is no such machine.");
             }
 
-            string? code = await nodeServiceState.NodeServiceCodeAsync(nodePostgreSQLConverter, cancellationToken);
-            if (code == DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable)
-            {
-                return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
-            }
+            Guid nodeId = nodeSessionIdentity.Node.Id;
+            string? appVersion = nodeHeartbeatRequest.AppVersion ?? nodeSessionIdentity.Node.AppVersion;
+            List<NodeHeldJob>? nodeHeldJobs = nodeHeartbeatRequest.NodeHeldJobs;
 
-            // The version rules of D91: the announced minimum applies by itself on its date. A machine below the
-            // minimum gets no new job but keeps heartbeating, so the web still sees it (04 §7).
-            NodeConfiguration nodeConfiguration = nodeServiceState.NodeConfiguration;
-            DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
-            string? minimumVersion = nodeConfiguration.NextMinimumVersion is string nextMinimumVersion && nodeConfiguration.NextMinimumVersionAt is DateTimeOffset nextMinimumVersionAt && nextMinimumVersionAt <= dateTimeOffset
-                ? nextMinimumVersion
-                : nodeConfiguration.MinimumVersion;
-            bool updateRequired = minimumVersion is not null && !DiGi.Node.Query.IsVersionSupported(nodeHeartbeatRequest.AppVersion ?? nodeSessionIdentity.Node.AppVersion, minimumVersion);
-            if (updateRequired)
-            {
-                code = DiGi.Node.Constants.NodeErrorCode.UpdateRequired;
-            }
-
-            bool jobAvailable = code is null && !updateRequired && await nodePostgreSQLConverter.HasClaimableNodeJobAsync(nodeSessionIdentity.Node.Id, nodeConfiguration.MinimumWindowsBuild, cancellationToken: cancellationToken) == true;
-            List<NodeJobCancellation>? nodeJobCancellations = await nodePostgreSQLConverter.NodeJobCancellationsAsync(nodeSessionIdentity.Node.Id, cancellationToken: cancellationToken);
-            if (nodeJobCancellations is null)
-            {
-                return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
-            }
-
-            // A long poll is held while there is nothing to say (04 §3.3). A wake - a job inserted for this
-            // machine, a cancel, a changed serial, a new minimum - releases it at once.
             int wait_Seconds = Math.Clamp(wait, 0, 60);
             TimeSpan hold = TimeSpan.FromSeconds(Math.Min(wait_Seconds, maxWaitSeconds));
             if (hold > ServerHoldCeiling)
@@ -171,18 +179,53 @@ namespace DiGi.Node.WebAPI.Classes
                 hold = ServerHoldCeiling;
             }
 
-            if (!jobAvailable && nodeJobCancellations.Count == 0 && code is null && !updateRequired && await nodeHeartbeatSignal.WaitAsync(nodeSessionIdentity.Node.Id, hold, cancellationToken))
+            // The waiter is registered before anything is read, so a wake that arrives between the read and the wait
+            // is not lost.
+            TaskCompletionSource<bool>? taskCompletionSource = hold > TimeSpan.Zero ? nodeHeartbeatSignal.Register(nodeId) : null;
+            (NodeConfiguration NodeConfiguration, string? Code, string? MinimumVersion, bool JobAvailable, List<NodeJobCancellation> NodeJobCancellations)? state;
+            try
             {
-                jobAvailable = await nodePostgreSQLConverter.HasClaimableNodeJobAsync(nodeSessionIdentity.Node.Id, nodeConfiguration.MinimumWindowsBuild, cancellationToken: cancellationToken) == true;
-                nodeJobCancellations = await nodePostgreSQLConverter.NodeJobCancellationsAsync(nodeSessionIdentity.Node.Id, cancellationToken: cancellationToken) ?? [];
+                state = await StateAsync(nodeId, appVersion, nodeHeldJobs, cancellationToken);
+
+                // A long poll is held while there is nothing to do (04 §3.3), also under a standing condition. A wake
+                // - a job inserted for this machine, a cancel, a changed serial, a removal - releases it at once.
+                if (taskCompletionSource is not null && state is not null && !state.Value.JobAvailable && state.Value.NodeJobCancellations.Count == 0)
+                {
+                    await NodeHeartbeatSignal.WaitAsync(taskCompletionSource, hold, cancellationToken);
+
+                    // Woken or not, everything is read again: the machine may be gone meanwhile, and Node.json may
+                    // have changed. No database connection was held during the wait.
+                    nodeSessionIdentity = await nodePostgreSQLConverter.NodeSessionIdentityAsync(Request.Headers.Authorization, cancellationToken: cancellationToken);
+                    if (nodeSessionIdentity is null)
+                    {
+                        return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidSignature, "No session of a machine.");
+                    }
+
+                    state = await StateAsync(nodeId, appVersion, nodeHeldJobs, cancellationToken);
+                }
             }
+            finally
+            {
+                if (taskCompletionSource is not null)
+                {
+                    nodeHeartbeatSignal.Unregister(nodeId, taskCompletionSource);
+                }
+            }
+
+            if (state is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+            }
+
+            (NodeConfiguration nodeConfiguration, string? code, string? minimumVersion, bool jobAvailable, List<NodeJobCancellation> nodeJobCancellations) = state.Value;
 
             long eventSerial = await nodePostgreSQLConverter.NodeEventSerialAsync(nodeSessionIdentity.Node.Id, cancellationToken: cancellationToken) ?? 0;
             long accessSerial = await nodePostgreSQLConverter.NodeAccessSerialAsync(nodeSessionIdentity.Node.Id, cancellationToken: cancellationToken) ?? 0;
 
             // The tray is asked for its specification again when the one the server holds is not the one it
             // reported (04 §3.1); and for its signed consent when it says yes while the server holds no (15 §3.1).
-            bool specificationRequested = !string.Equals(nodeHeartbeatRequest.SpecificationHash, DiGi.Node.Query.SpecificationHash(nodeSessionIdentity.Node.Specification), StringComparison.OrdinalIgnoreCase);
+            // A specification this request carries is stored by now, so it is the one to compare with.
+            bool specificationRequested = !string.Equals(nodeHeartbeatRequest.SpecificationHash, DiGi.Node.Query.SpecificationHash(nodeHeartbeatRequest.Specification ?? nodeSessionIdentity.Node.Specification), StringComparison.OrdinalIgnoreCase);
             bool consentRequested = nodeHeartbeatRequest.Settings?.AcceptSharedJobs == true && !nodeSessionIdentity.Node.AcceptSharedJobs;
 
             NodeHeartbeatResult nodeHeartbeatResult = new(
@@ -196,7 +239,7 @@ namespace DiGi.Node.WebAPI.Classes
                 nodeConfiguration.ProblemReportAddress,
                 nextHeartbeatSeconds,
                 maxWaitSeconds,
-                nodeHeartbeatRequest.DisplayName ?? nodeSessionIdentity.Node.MachineName,
+                displayName ?? nodeSessionIdentity.Node.MachineName,
                 0,
                 accessSerial,
                 eventSerial,
@@ -210,9 +253,33 @@ namespace DiGi.Node.WebAPI.Classes
             return Content(Core.Convert.ToSystem_String(nodeHeartbeatResult)!, "application/json");
         }
 
-        private static int Value(List<NodeSettingResult> nodeSettingResults, string key, int fallback)
+        // What there is to say to the machine now; null when the database does not answer.
+        private async Task<(NodeConfiguration NodeConfiguration, string? Code, string? MinimumVersion, bool JobAvailable, List<NodeJobCancellation> NodeJobCancellations)?> StateAsync(Guid nodeId, string? appVersion, List<NodeHeldJob>? nodeHeldJobs, CancellationToken cancellationToken)
         {
-            return nodeSettingResults.Find(x => x.Key == key) is NodeSettingResult nodeSettingResult ? (int)Math.Clamp(nodeSettingResult.Value, int.MinValue, int.MaxValue) : fallback;
+            string? code = await nodeServiceState.NodeServiceCodeAsync(nodePostgreSQLConverter, cancellationToken);
+            if (code == DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable)
+            {
+                return null;
+            }
+
+            // The version rules of D91: the announced minimum applies by itself on its date. A machine below the
+            // minimum gets no new job but keeps heartbeating, so the web still sees it (04 §7).
+            NodeConfiguration nodeConfiguration = nodeServiceState.NodeConfiguration;
+            string? minimumVersion = Query.MinimumVersion(nodeConfiguration, timeProvider.GetUtcNow());
+            if (minimumVersion is not null && !DiGi.Node.Query.IsVersionSupported(appVersion, minimumVersion))
+            {
+                code = DiGi.Node.Constants.NodeErrorCode.UpdateRequired;
+            }
+
+            bool jobAvailable = code is null && await nodePostgreSQLConverter.HasClaimableNodeJobAsync(nodeId, nodeConfiguration.MinimumWindowsBuild, cancellationToken: cancellationToken) == true;
+
+            List<NodeJobCancellation>? nodeJobCancellations = await nodePostgreSQLConverter.NodeJobCancellationsAsync(nodeId, nodeHeldJobs, cancellationToken: cancellationToken);
+            if (nodeJobCancellations is null)
+            {
+                return null;
+            }
+
+            return (nodeConfiguration, code, minimumVersion, jobAvailable, nodeJobCancellations);
         }
     }
 }
