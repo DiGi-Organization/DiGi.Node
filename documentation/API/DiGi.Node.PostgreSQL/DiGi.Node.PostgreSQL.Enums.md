@@ -3,6 +3,59 @@
 ## DiGi\.Node\.PostgreSQL\.Enums Namespace
 ### Enums
 
+<a name='DiGi.Node.PostgreSQL.Enums.NodeApproveOutcome'></a>
+
+## NodeApproveOutcome Enum
+
+What became of the approval of a pairing\.
+
+```csharp
+public enum NodeApproveOutcome
+```
+### Fields
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeApproveOutcome.Undefined'></a>
+
+`Undefined` 0
+
+No outcome\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeApproveOutcome.Invalid'></a>
+
+`Invalid` 1
+
+The request or the pairing row is not usable\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeApproveOutcome.NotFound'></a>
+
+`NotFound` 2
+
+There is no such pairing to approve, or the machine to replace is not one of the caller's\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeApproveOutcome.Unavailable'></a>
+
+`Unavailable` 3
+
+The database does not answer or is not configured\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeApproveOutcome.LimitReached'></a>
+
+`LimitReached` 4
+
+The account is at its machine limit and replaces nothing\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeApproveOutcome.KeyTaken'></a>
+
+`KeyTaken` 5
+
+The public key is already registered to a machine\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeApproveOutcome.Approved'></a>
+
+`Approved` 6
+
+The pairing was approved and the machine exists\.
+
 <a name='DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome'></a>
 
 ## NodeClaimOutcome Enum

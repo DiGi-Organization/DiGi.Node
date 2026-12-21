@@ -8,6 +8,7 @@ namespace DiGi.Node.PostgreSQL
     {
         /// <summary>
         /// Creates the table <c>node.pairing</c> and its indexes where they are missing. It runs inside the transaction <see cref="TablesAsync"/> holds.
+        /// <para>A database created before the column <c>hardware</c> gains it here.</para>
         /// </summary>
         /// <param name="npgsqlConnection">The open connection.</param>
         /// <param name="commandTimeout">The timeout of the command in seconds.</param>
@@ -27,6 +28,7 @@ namespace DiGi.Node.PostgreSQL
                     machine_name text NOT NULL,
                     os_version text,
                     app_version text,
+                    hardware jsonb,
                     request_ip_country text,
                     public_key text NOT NULL,
                     key_kind smallint NOT NULL,
@@ -36,7 +38,8 @@ namespace DiGi.Node.PostgreSQL
                     approved_name text,
                     node_id uuid,
                     token_issued_at timestamptz
-                );";
+                );
+                ALTER TABLE {Constants.TableName.Pairing} ADD COLUMN IF NOT EXISTS hardware jsonb;";
 
             await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);
             npgsqlCommand.CommandTimeout = commandTimeout;

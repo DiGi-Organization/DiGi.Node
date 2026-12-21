@@ -10001,6 +10001,352 @@ public System.Collections.Generic.List<DiGi.Node.Classes.NodePackage>? NodePacka
 #### Property Value
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodePackage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackage 'DiGi\.Node\.Classes\.NodePackage')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
+<a name='DiGi.Node.Classes.NodePairing'></a>
+
+## NodePairing Class
+
+One pairing in progress, the node\.pairing table row: the hash of the secret device code that identifies it, the codes traded with the user, and the machine created for it\.
+
+```csharp
+public class NodePairing : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodePairing
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(DiGi.Node.Classes.NodePairing)'></a>
+
+## NodePairing\(NodePairing\) Constructor
+
+Initializes a new instance of the [NodePairing](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairing 'DiGi\.Node\.Classes\.NodePairing') class as a copy of another instance\.
+
+```csharp
+public NodePairing(DiGi.Node.Classes.NodePairing? nodePairing);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(DiGi.Node.Classes.NodePairing).nodePairing'></a>
+
+`nodePairing` [NodePairing](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairing 'DiGi\.Node\.Classes\.NodePairing')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_)'></a>
+
+## NodePairing\(string, string, string, string, string, NodeSpecification, string, string, NodeKeyKind, Nullable\<DateTimeOffset\>, Nullable\<int\>, string, string, Nullable\<Guid\>, Nullable\<DateTimeOffset\>\) Constructor
+
+Initializes a new instance of the [NodePairing](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairing 'DiGi\.Node\.Classes\.NodePairing') class\.
+
+```csharp
+public NodePairing(string? deviceCodeHash, string? userCode, string? machineName, string? osVersion, string? appVersion, DiGi.Node.Classes.NodeSpecification? hardware, string? requestIpCountry, string? publicKey, DiGi.Node.Enums.NodeKeyKind keyKind, System.Nullable<System.DateTimeOffset> expiresAt, System.Nullable<int> approvedUserId, string? approvedEmail, string? approvedName, System.Nullable<System.Guid> nodeId, System.Nullable<System.DateTimeOffset> tokenIssuedAt);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).deviceCodeHash'></a>
+
+`deviceCodeHash` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 \(hexadecimal\) of the secret device code; the identifier of the pairing row\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).userCode'></a>
+
+`userCode` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The eight characters shown in the tray and typed by the user\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).machineName'></a>
+
+`machineName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the computer as the tray reported it\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).osVersion'></a>
+
+`osVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the operating system as reported, or null\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).appVersion'></a>
+
+`appVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the tray application as reported, or null\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).hardware'></a>
+
+`hardware` [NodeSpecification](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSpecification 'DiGi\.Node\.Classes\.NodeSpecification')
+
+The specification of the machine as reported, or null\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).requestIpCountry'></a>
+
+`requestIpCountry` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The country of the requesting address, or null\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).publicKey'></a>
+
+`publicKey` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The public key of the machine, Base64 SubjectPublicKeyInfo\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).keyKind'></a>
+
+`keyKind` [NodeKeyKind](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeKeyKind 'DiGi\.Node\.Enums\.NodeKeyKind')
+
+The place the key is kept, as reported\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).expiresAt'></a>
+
+`expiresAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+When the codes stop being valid\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).approvedUserId'></a>
+
+`approvedUserId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The account that approved the pairing, or null while it waits\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).approvedEmail'></a>
+
+`approvedEmail` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The display copy of that account's address, or null\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).approvedName'></a>
+
+`approvedName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name the user gave the machine, or null\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine created for this pairing, or null while it waits\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(string,string,string,string,string,DiGi.Node.Classes.NodeSpecification,string,string,DiGi.Node.Enums.NodeKeyKind,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,string,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).tokenIssuedAt'></a>
+
+`tokenIssuedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+When the tray first received its answer, or null\.
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePairing\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePairing](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairing 'DiGi\.Node\.Classes\.NodePairing') class from its JSON representation\.
+
+```csharp
+public NodePairing(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairing.NodePairing(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePairing.ApprovedEmail'></a>
+
+## NodePairing\.ApprovedEmail Property
+
+Gets the display copy of that account's address, or null\.
+
+```csharp
+public string? ApprovedEmail { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairing.ApprovedName'></a>
+
+## NodePairing\.ApprovedName Property
+
+Gets the name the user gave the machine, or null\.
+
+```csharp
+public string? ApprovedName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairing.ApprovedUserId'></a>
+
+## NodePairing\.ApprovedUserId Property
+
+Gets the account that approved the pairing, or null while it waits\.
+
+```csharp
+public System.Nullable<int> ApprovedUserId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodePairing.AppVersion'></a>
+
+## NodePairing\.AppVersion Property
+
+Gets the version of the tray application as reported, or null\.
+
+```csharp
+public string? AppVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairing.DeviceCodeHash'></a>
+
+## NodePairing\.DeviceCodeHash Property
+
+Gets the SHA\-256 \(hexadecimal\) of the secret device code; the identifier of the pairing row\.
+
+```csharp
+public string? DeviceCodeHash { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairing.ExpiresAt'></a>
+
+## NodePairing\.ExpiresAt Property
+
+Gets when the codes stop being valid\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> ExpiresAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodePairing.Hardware'></a>
+
+## NodePairing\.Hardware Property
+
+Gets the specification of the machine as reported, or null\.
+
+```csharp
+public DiGi.Node.Classes.NodeSpecification? Hardware { get; }
+```
+
+#### Property Value
+[NodeSpecification](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSpecification 'DiGi\.Node\.Classes\.NodeSpecification')
+
+<a name='DiGi.Node.Classes.NodePairing.KeyKind'></a>
+
+## NodePairing\.KeyKind Property
+
+Gets the place the key is kept, as reported\.
+
+```csharp
+public DiGi.Node.Enums.NodeKeyKind KeyKind { get; }
+```
+
+#### Property Value
+[NodeKeyKind](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeKeyKind 'DiGi\.Node\.Enums\.NodeKeyKind')
+
+<a name='DiGi.Node.Classes.NodePairing.MachineName'></a>
+
+## NodePairing\.MachineName Property
+
+Gets the name of the computer as the tray reported it\.
+
+```csharp
+public string? MachineName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairing.NodeId'></a>
+
+## NodePairing\.NodeId Property
+
+Gets the machine created for this pairing, or null while it waits\.
+
+```csharp
+public System.Nullable<System.Guid> NodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodePairing.OsVersion'></a>
+
+## NodePairing\.OsVersion Property
+
+Gets the version of the operating system as reported, or null\.
+
+```csharp
+public string? OsVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairing.PublicKey'></a>
+
+## NodePairing\.PublicKey Property
+
+Gets the public key of the machine, Base64 SubjectPublicKeyInfo\.
+
+```csharp
+public string? PublicKey { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairing.RequestIpCountry'></a>
+
+## NodePairing\.RequestIpCountry Property
+
+Gets the country of the requesting address, or null\.
+
+```csharp
+public string? RequestIpCountry { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairing.TokenIssuedAt'></a>
+
+## NodePairing\.TokenIssuedAt Property
+
+Gets when the tray first received its answer, or null\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> TokenIssuedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodePairing.UserCode'></a>
+
+## NodePairing\.UserCode Property
+
+Gets the eight characters shown in the tray and typed by the user\.
+
+```csharp
+public string? UserCode { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Classes.NodePairingApproveRequest'></a>
 
 ## NodePairingApproveRequest Class

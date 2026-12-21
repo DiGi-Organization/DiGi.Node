@@ -430,6 +430,29 @@ The minimum version, or null when there is none\. One that cannot be read suppor
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the version is supported; otherwise, false\.
 
+<a name='DiGi.Node.Query.KeyPublicHash(string)'></a>
+
+## Query\.KeyPublicHash\(string\) Method
+
+The identity of a public key in `node.node_session.key_public_hash`: the SHA\-256 \(hexadecimal\) of the key text exactly as it is stored, Base64 SubjectPublicKeyInfo\.
+
+Hashing the stored text, not the decoded key, keeps the value reproducible from the database row alone.
+
+```csharp
+public static string? KeyPublicHash(string? publicKey);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.KeyPublicHash(string).publicKey'></a>
+
+`publicKey` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The public key of a machine, Base64 SubjectPublicKeyInfo\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The hash, lowercase hexadecimal, or null when the key is missing\.
+
 <a name='DiGi.Node.Query.KeyRotationSignatureBytes(System.Guid,string,string)'></a>
 
 ## Query\.KeyRotationSignatureBytes\(Guid, string, string\) Method

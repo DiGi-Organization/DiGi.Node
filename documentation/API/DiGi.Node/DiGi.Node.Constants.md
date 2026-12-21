@@ -107,6 +107,19 @@ public const string NodeWebAPIUri = "https://api.digiproject.uk";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Constants.Default.PairingVerificationUri'></a>
+
+## Default\.PairingVerificationUri Field
+
+The page where the user approves a pairing\. The tray opens it with `?code=` and the user code\. The page itself comes with DiGi\-Organization/DiGi\.User\.WebAPI\.UI\#4; until then this is the site it will live on\.
+
+```csharp
+public const string PairingVerificationUri = "https://gis.digiproject.uk";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.Default.UserCodeAlphabet'></a>
 
 ## Default\.UserCodeAlphabet Field
@@ -315,6 +328,19 @@ public static readonly TimeSpan OrphanGrace;
 #### Field Value
 [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
+<a name='DiGi.Node.Constants.Duration.PairingApprovalLockout'></a>
+
+## Duration\.PairingApprovalLockout Field
+
+The time an account is locked out of pairing approvals after too many failures \(04 §8\)\.
+
+```csharp
+public static readonly TimeSpan PairingApprovalLockout;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
 <a name='DiGi.Node.Constants.Duration.PairingCode'></a>
 
 ## Duration\.PairingCode Field
@@ -419,6 +445,19 @@ public static readonly TimeSpan SessionChallenge;
 #### Field Value
 [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
+<a name='DiGi.Node.Constants.Duration.SessionFailureWindow'></a>
+
+## Duration\.SessionFailureWindow Field
+
+The window of [SessionSignatureFailuresBeforeEvent](DiGi.Node.Constants.md#DiGi.Node.Constants.Limit.SessionSignatureFailuresBeforeEvent 'DiGi\.Node\.Constants\.Limit\.SessionSignatureFailuresBeforeEvent') failed session signatures of one machine\.
+
+```csharp
+public static readonly TimeSpan SessionFailureWindow;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
 <a name='DiGi.Node.Constants.Duration.StartGrace'></a>
 
 ## Duration\.StartGrace Field
@@ -483,6 +522,19 @@ public static class HeaderName
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → HeaderName
 ### Fields
+
+<a name='DiGi.Node.Constants.HeaderName.IpCountry'></a>
+
+## HeaderName\.IpCountry Field
+
+The two\-letter country code Cloudflare attaches to a request from its edge, the only country a request is ever given \(04 §2\.1 rule 2\)\. Information for the owner, never a security control\.
+
+```csharp
+public const string IpCountry = "CF-IPCountry";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 <a name='DiGi.Node.Constants.HeaderName.Version'></a>
 
@@ -601,6 +653,58 @@ public const int MaxTake = 200;
 #### Field Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+<a name='DiGi.Node.Constants.Limit.PairingApprovalsPerAccountPerHour'></a>
+
+## Limit\.PairingApprovalsPerAccountPerHour Field
+
+The number of failed pairing approvals of one account in an hour, after which the account is locked out of approvals for an hour with a Security event \(04 §8\)\.
+
+```csharp
+public const int PairingApprovalsPerAccountPerHour = 10;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.PairingCodeFailures'></a>
+
+## Limit\.PairingCodeFailures Field
+
+The number of failed lookups or approvals of one pairing code, after which the code is invalid \(04 §8\)\.
+
+```csharp
+public const int PairingCodeFailures = 5;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.PairingStartsAllAddressesPerHour'></a>
+
+## Limit\.PairingStartsAllAddressesPerHour Field
+
+The number of pairings all addresses together may start in an hour\. Beyond it the answer is 429 and an operator alarm is raised \(04 §8\); set in DiGi\-Organization/DiGi\.Node\#6\.
+
+```csharp
+public const int PairingStartsAllAddressesPerHour = 100;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.PairingStartsPerAddressPerHour'></a>
+
+## Limit\.PairingStartsPerAddressPerHour Field
+
+The number of pairings one address may start in an hour, counted on `Query.ClientAddress` \(04 §8, D133\)\.
+
+```csharp
+public const int PairingStartsPerAddressPerHour = 10;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Node.Constants.Limit.ProgressLogLines'></a>
 
 ## Limit\.ProgressLogLines Field
@@ -622,6 +726,58 @@ The largest size of the result JSON of a job in bytes\.
 
 ```csharp
 public const int ResultJsonBytes = 1048576;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.SessionChallengesPerAddressPerMinute'></a>
+
+## Limit\.SessionChallengesPerAddressPerMinute Field
+
+The number of session challenges one address may ask for in a minute, counted on `Query.ClientAddress` \(04 §8, D133\)\.
+
+```csharp
+public const int SessionChallengesPerAddressPerMinute = 30;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.SessionSignatureFailuresBeforeEvent'></a>
+
+## Limit\.SessionSignatureFailuresBeforeEvent Field
+
+The number of failed session signatures of one machine within [SessionFailureWindow](DiGi.Node.Constants.md#DiGi.Node.Constants.Duration.SessionFailureWindow 'DiGi\.Node\.Constants\.Duration\.SessionFailureWindow'), after which an event is raised for its owners \(04 §2\.5\)\. The machine itself is never locked out\.
+
+```csharp
+public const int SessionSignatureFailuresBeforeEvent = 10;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.SessionTokensPerNodePerHour'></a>
+
+## Limit\.SessionTokensPerNodePerHour Field
+
+The number of sessions one machine may open in an hour \(04 §8\)\.
+
+```csharp
+public const int SessionTokensPerNodePerHour = 60;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.SessionTokensPerNodePerMinute'></a>
+
+## Limit\.SessionTokensPerNodePerMinute Field
+
+The number of sessions one machine may open in a minute \(04 §8\)\.
+
+```csharp
+public const int SessionTokensPerNodePerMinute = 10;
 ```
 
 #### Field Value
@@ -666,6 +822,19 @@ public const string AuthorizationPending = "authorization_pending";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Constants.NodeErrorCode.Conflict'></a>
+
+## NodeErrorCode\.Conflict Field
+
+The state of the resource refuses the change \(409\)\.
+
+```csharp
+public const string Conflict = "Conflict";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable'></a>
 
 ## NodeErrorCode\.DatabaseUnavailable Field
@@ -687,6 +856,32 @@ The pairing code is no longer valid \(400, the spelling of RFC 8628\)\.
 
 ```csharp
 public const string ExpiredToken = "expired_token";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.InvalidRequest'></a>
+
+## NodeErrorCode\.InvalidRequest Field
+
+The request body is structurally wrong: a missing or unreadable field \(400\)\.
+
+```csharp
+public const string InvalidRequest = "InvalidRequest";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.InvalidSignature'></a>
+
+## NodeErrorCode\.InvalidSignature Field
+
+A signature, a challenge or a credential did not prove what it had to \(401\)\.
+
+```csharp
+public const string InvalidSignature = "InvalidSignature";
 ```
 
 #### Field Value
@@ -731,6 +926,19 @@ public const string NotForModels = "NotForModels";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Constants.NodeErrorCode.NotFound'></a>
+
+## NodeErrorCode\.NotFound Field
+
+The resource does not exist or is not the caller's \(404\)\.
+
+```csharp
+public const string NotFound = "NotFound";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.NodeErrorCode.PackageDisabled'></a>
 
 ## NodeErrorCode\.PackageDisabled Field
@@ -739,6 +947,32 @@ The package version of the job is disabled \(409\)\.
 
 ```csharp
 public const string PackageDisabled = "PackageDisabled";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.PayloadTooLarge'></a>
+
+## NodeErrorCode\.PayloadTooLarge Field
+
+The body is over its limit \(413\)\.
+
+```csharp
+public const string PayloadTooLarge = "PayloadTooLarge";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.RateLimited'></a>
+
+## NodeErrorCode\.RateLimited Field
+
+A limit of 04 §8 was reached \(429\); the answer carries `Retry-After`\.
+
+```csharp
+public const string RateLimited = "RateLimited";
 ```
 
 #### Field Value

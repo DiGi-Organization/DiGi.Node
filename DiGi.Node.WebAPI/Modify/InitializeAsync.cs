@@ -35,6 +35,11 @@ namespace DiGi.Node.WebAPI
             serviceCollection.TryAddSingleton(serviceProvider => new NodeServiceState(directory_Extension, serviceProvider.GetRequiredService<NodeStartupGrace>(), serviceProvider.GetRequiredService<TimeProvider>()));
             serviceCollection.TryAddSingleton(Create.NodeAdminConfiguration(directory_Extension));
 
+            // The in-memory counters and challenges of the node protocol (D8): one host process, no persistence.
+            serviceCollection.TryAddSingleton(serviceProvider => new NodePairingLimiter(serviceProvider.GetRequiredService<DiGi.WebAPI.Classes.ClientAddressOptions>(), serviceProvider.GetRequiredService<TimeProvider>()));
+            serviceCollection.TryAddSingleton(serviceProvider => new NodeSessionLimiter(serviceProvider.GetRequiredService<DiGi.WebAPI.Classes.ClientAddressOptions>(), serviceProvider.GetRequiredService<TimeProvider>()));
+            serviceCollection.TryAddSingleton(serviceProvider => new NodeSessionChallengeStore(serviceProvider.GetRequiredService<TimeProvider>()));
+
             NodePostgreSQLConverter? nodePostgreSQLConverter = PostgreSQL.Create.NodePostgreSQLConverterManager()?.GetPostgreSQLConverters<INodePostgreSQLConverter>()?.OfType<NodePostgreSQLConverter>().FirstOrDefault();
             if (nodePostgreSQLConverter is null)
             {

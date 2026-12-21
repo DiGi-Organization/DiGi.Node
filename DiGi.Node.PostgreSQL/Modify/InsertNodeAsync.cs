@@ -17,7 +17,7 @@ namespace DiGi.Node.PostgreSQL
         /// Adds a paired machine with the accepted owner row of the account that paired it, and tells that account.
         /// </summary>
         /// <param name="npgsqlConnection">The open connection, outside a transaction.</param>
-        /// <param name="node">The machine: its id, account, kind of key and name.</param>
+        /// <param name="node">The machine: its id, account, kind of key, name and the hardware it reported at pairing.</param>
         /// <param name="publicKey">The public part of its key, SPKI Base64.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
@@ -72,30 +72,10 @@ namespace DiGi.Node.PostgreSQL
                 }
             }
 
-            string commandText = $@"
-                WITH inserted AS (
-                    INSERT INTO {Constants.TableName.Node} (id, user_id, email, public_key, key_kind, key_created_at, machine_name, display_name)
-                    VALUES (@id, @user_id, @email, @public_key, @key_kind, now(), @machine_name, @display_name)
-                    ON CONFLICT DO NOTHING
-                    RETURNING id)
-                INSERT INTO {Constants.TableName.NodeAccess} (id, node_id, user_id, email, role, allow_write, accepted_at)
-                SELECT gen_random_uuid(), id, @user_id, @email, 1, true, now() FROM inserted;";
-
-            await using (NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection, npgsqlTransaction))
+            // The insert carries the contract's own specification: the hardware reported at pairing becomes the machine's first one (decision D5).
+            if (!await npgsqlConnection.InsertNodeRowAsync(node, publicKey, commandTimeout, cancellationToken))
             {
-                npgsqlCommand.CommandTimeout = commandTimeout;
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("id", NpgsqlDbType.Uuid) { Value = node.Id });
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("user_id", NpgsqlDbType.Integer) { Value = node.UserId });
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("email", NpgsqlDbType.Text) { Value = node.Email });
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("public_key", NpgsqlDbType.Text) { Value = publicKey });
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("key_kind", NpgsqlDbType.Smallint) { Value = (short)node.KeyKind });
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("machine_name", NpgsqlDbType.Text) { Value = node.MachineName });
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("display_name", NpgsqlDbType.Text) { Value = (object?)node.DisplayName ?? DBNull.Value });
-
-                if (await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken) != 1)
-                {
-                    return NodeInsertOutcome.Conflict;
-                }
+                return NodeInsertOutcome.Conflict;
             }
 
             await npgsqlConnection.InsertNodeOwnerEventAsync(node.Id, NodeEventType.NodePaired, NodeEventSeverity.Security, NodeEventActor.User, commandTimeout, cancellationToken);

@@ -3,6 +3,72 @@
 ## DiGi\.Node\.WebAPI\.Classes Namespace
 ### Classes
 
+<a name='DiGi.Node.WebAPI.Classes.NodeAccessController'></a>
+
+## NodeAccessController Class
+
+The consent a machine gives for the jobs of other accounts \(`node/access`, 04 §2\.6, 15 §3\.1\): the machine replaces its own consent with a request its key signed over a fresh challenge\.
+
+Consent can be withdrawn without a signature - a heartbeat with `acceptSharedJobs: false` turns sharing off at once - but it can only be given signed. A stolen owner session or a copied session token cannot produce this signature.
+
+```csharp
+public class NodeAccessController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeAccessController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAccessController.NodeAccessController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore)'></a>
+
+## NodeAccessController\(NodePostgreSQLConverter, NodeSessionChallengeStore\) Constructor
+
+Initializes a new instance of the [NodeAccessController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeAccessController 'DiGi\.Node\.WebAPI\.Classes\.NodeAccessController') class\.
+
+```csharp
+public NodeAccessController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore nodeSessionChallengeStore);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAccessController.NodeAccessController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAccessController.NodeAccessController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore).nodeSessionChallengeStore'></a>
+
+`nodeSessionChallengeStore` [NodeSessionChallengeStore](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionChallengeStore')
+
+The challenges the server handed out\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAccessController.ApprovedAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeAccessController\.ApprovedAsync\(JsonObject, CancellationToken\) Method
+
+Replaces the consent of the machine: whether it takes other accounts' jobs and which accounts its person approved at it \(04 §2\.6\)\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ApprovedAsync(System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAccessController.ApprovedAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeConsentRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeconsentrequest 'DiGi\.Node\.Classes\.NodeConsentRequest') \(D1\); its `Consent` is the JSON text of a [DiGi\.Node\.Classes\.NodeConsent](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeconsent 'DiGi\.Node\.Classes\.NodeConsent') exactly as signed\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAccessController.ApprovedAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeIdResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeidresult 'DiGi\.Node\.Classes\.NodeIdResult'); 400 for an invalid body; 401 for a missing or wrong signature, challenge or session; 404 for a machine that is gone; 503 when the database does not answer\.
+
 <a name='DiGi.Node.WebAPI.Classes.NodeAdminConfiguration'></a>
 
 ## NodeAdminConfiguration Class
@@ -341,6 +407,458 @@ public System.Nullable<int> RetryAfterSeconds { get; set; }
 #### Property Value
 [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
+<a name='DiGi.Node.WebAPI.Classes.NodeKeyController'></a>
+
+## NodeKeyController Class
+
+The two\-phase rotation of a node key \(`node/key`, 04 §2\.1 rule 6, D37\): the old key and the new one together sign the registration of the new one as pending, and a session opened by the pending key confirms it and ends the old one\.
+
+These are the only routes a session of a key older than 30 days may call, and the only route a pending key's session may call is `rotate/confirm` (D2). Each request carries its own signature over a fresh challenge, so a copied session token cannot replace the key of a machine.
+
+```csharp
+public class NodeKeyController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeKeyController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeKeyController.NodeKeyController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore)'></a>
+
+## NodeKeyController\(NodePostgreSQLConverter, NodeSessionChallengeStore\) Constructor
+
+Initializes a new instance of the [NodeKeyController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeKeyController 'DiGi\.Node\.WebAPI\.Classes\.NodeKeyController') class\.
+
+```csharp
+public NodeKeyController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore nodeSessionChallengeStore);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeKeyController.NodeKeyController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeKeyController.NodeKeyController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore).nodeSessionChallengeStore'></a>
+
+`nodeSessionChallengeStore` [NodeSessionChallengeStore](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionChallengeStore')
+
+The challenges the server handed out\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeKeyController.ConfirmAsync(System.Threading.CancellationToken)'></a>
+
+## NodeKeyController\.ConfirmAsync\(CancellationToken\) Method
+
+Ends the rotation: a session opened by the pending key confirms it, the pending key becomes the key of the machine and the sessions of the old key go \(04 §2\.1 rule 6, D2\)\. The tray then deletes its old key\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ConfirmAsync(System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeKeyController.ConfirmAsync(System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeIdResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeidresult 'DiGi\.Node\.Classes\.NodeIdResult'); 401 when the session is not the pending key's; 409 when the pending key lapsed or was replaced; 503 when the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeKeyController.RotateAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeKeyController\.RotateAsync\(JsonObject, CancellationToken\) Method
+
+Registers a new key of a machine as pending, signed by the old key and the new one \(04 §2\.6\)\. A repeat with the same key answers 200 and a new call replaces the pending one, so a pending rotation never blocks the next; unconfirmed, the old key stays valid for seven days\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> RotateAsync(System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeKeyController.RotateAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeKeyRotateRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodekeyrotaterequest 'DiGi\.Node\.Classes\.NodeKeyRotateRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeKeyController.RotateAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeIdResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeidresult 'DiGi\.Node\.Classes\.NodeIdResult'); 400 for an invalid body; 401 for a missing or wrong signature, challenge or session; 409 when the key is another machine's; 503 when the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeMachineController'></a>
+
+## NodeMachineController Class
+
+A machine removing itself \(`node/nodes`, 04 §2\.6\): signed by its key over a fresh challenge, and needing no session, so the uninstaller can call it after the tray has ended\.
+
+The removal is the one of 04 §2.3: the machine is revoked, every grant on it ends and the jobs that name it are cancelled. Its next request gets 401.
+
+```csharp
+public class NodeMachineController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeMachineController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeMachineController.NodeMachineController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore)'></a>
+
+## NodeMachineController\(NodePostgreSQLConverter, NodeSessionChallengeStore\) Constructor
+
+Initializes a new instance of the [NodeMachineController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeMachineController 'DiGi\.Node\.WebAPI\.Classes\.NodeMachineController') class\.
+
+```csharp
+public NodeMachineController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore nodeSessionChallengeStore);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeMachineController.NodeMachineController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeMachineController.NodeMachineController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore).nodeSessionChallengeStore'></a>
+
+`nodeSessionChallengeStore` [NodeSessionChallengeStore](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionChallengeStore')
+
+The challenges the server handed out\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeMachineController.SelfRemoveAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeMachineController\.SelfRemoveAsync\(JsonObject, CancellationToken\) Method
+
+Removes the machine that sends the request \(04 §2\.6\)\. A repeat answers 200: the removal is idempotent\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> SelfRemoveAsync(System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeMachineController.SelfRemoveAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeSelfRemoveRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeselfremoverequest 'DiGi\.Node\.Classes\.NodeSelfRemoveRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeMachineController.SelfRemoveAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeIdResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeidresult 'DiGi\.Node\.Classes\.NodeIdResult'); 400 for an invalid body; 401 for a missing or wrong signature or challenge; 404 for a machine that is gone; 503 when the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingController'></a>
+
+## NodePairingController Class
+
+The start of a pairing and the poll for its result \(`node/pairings`\), modelled on the OAuth 2\.0 Device Authorization Grant \(04 §2\)\. Anonymous: an unpaired tray holds no credential yet\.
+
+The kill switch does not refuse the poll of a pairing already started - a machine keeps its identity while the service is off - but no new pairing starts (D36).
+
+```csharp
+public class NodePairingController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodePairingController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingController.NodePairingController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,System.TimeProvider)'></a>
+
+## NodePairingController\(NodeServiceState, NodePostgreSQLConverter, NodePairingLimiter, TimeProvider\) Constructor
+
+Initializes a new instance of the [NodePairingController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodePairingController 'DiGi\.Node\.WebAPI\.Classes\.NodePairingController') class\.
+
+```csharp
+public NodePairingController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodePairingLimiter nodePairingLimiter, System.TimeProvider timeProvider);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingController.NodePairingController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,System.TimeProvider).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingController.NodePairingController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,System.TimeProvider).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingController.NodePairingController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,System.TimeProvider).nodePairingLimiter'></a>
+
+`nodePairingLimiter` [NodePairingLimiter](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodePairingLimiter 'DiGi\.Node\.WebAPI\.Classes\.NodePairingLimiter')
+
+The counters of the pairing limits\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingController.NodePairingController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,System.TimeProvider).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingController.StartAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodePairingController\.StartAsync\(JsonObject, CancellationToken\) Method
+
+Starts a pairing: the tray reports its machine and public key and receives the two codes it trades with the user \(04 §2\)\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> StartAsync(System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingController.StartAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodePairingRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepairingrequest 'DiGi\.Node\.Classes\.NodePairingRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingController.StartAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodePairingResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepairingresult 'DiGi\.Node\.Classes\.NodePairingResult'); 400 for an invalid body; 409 when the key is another machine's; 413 over the body limit; 429 over a pairing limit; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingController.TokenAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodePairingController\.TokenAsync\(JsonObject, CancellationToken\) Method
+
+The tray's poll for the result of its pairing, signed by the key it registered \(04 §2\.1 rule 4\)\. No secret is issued: the answer is only the machine id, so a repeat within two minutes of the first answer answers the same\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> TokenAsync(System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingController.TokenAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodePairingTokenRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepairingtokenrequest 'DiGi\.Node\.Classes\.NodePairingTokenRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingController.TokenAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeIdResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeidresult 'DiGi\.Node\.Classes\.NodeIdResult'); 400 with `authorization_pending`, `slow_down` or `expired_token`; 401 for a wrong signature\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter'></a>
+
+## NodePairingLimiter Class
+
+Counts the pairing attempts that are limited in code \(04 §8\): ten pairing starts per address per hour, one hundred from all addresses together, ten failed approvals of one account per hour followed by a one\-hour lockout, five failed lookups or approvals of one pairing code, and one poll of a device code sooner than every five seconds\.
+
+The counters live in this process (D8) and age out with their windows, so a restart clears them; that costs nothing because every window is short. A pairing code's counter is keyed on the code as typed and keeps for a day, which is far longer than any code lives.
+
+Which address a request is counted against is decided by [DiGi\.WebAPI\.Query\.ClientAddress\(Microsoft\.AspNetCore\.Http\.HttpContext,DiGi\.WebAPI\.Classes\.ClientAddressOptions\)](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.query.clientaddress#digi-webapi-query-clientaddress(microsoft-aspnetcore-http-httpcontext-digi-webapi-classes-clientaddressoptions) 'DiGi\.WebAPI\.Query\.ClientAddress\(Microsoft\.AspNetCore\.Http\.HttpContext,DiGi\.WebAPI\.Classes\.ClientAddressOptions\)') with the options this limiter was created with - one rule shared by every limit that is per address (DiGi-Organization/DiGi.WebAPI#9).
+
+```csharp
+public class NodePairingLimiter
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodePairingLimiter
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.NodePairingLimiter(DiGi.WebAPI.Classes.ClientAddressOptions,System.TimeProvider)'></a>
+
+## NodePairingLimiter\(ClientAddressOptions, TimeProvider\) Constructor
+
+Initializes a new instance of the [NodePairingLimiter](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodePairingLimiter 'DiGi\.Node\.WebAPI\.Classes\.NodePairingLimiter') class\.
+
+```csharp
+public NodePairingLimiter(DiGi.WebAPI.Classes.ClientAddressOptions? clientAddressOptions=null, System.TimeProvider? timeProvider=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.NodePairingLimiter(DiGi.WebAPI.Classes.ClientAddressOptions,System.TimeProvider).clientAddressOptions'></a>
+
+`clientAddressOptions` [DiGi\.WebAPI\.Classes\.ClientAddressOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.clientaddressoptions 'DiGi\.WebAPI\.Classes\.ClientAddressOptions')
+
+The proxies and relays whose forwarded headers are accepted when an address is resolved; null trusts nobody\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.NodePairingLimiter(DiGi.WebAPI.Classes.ClientAddressOptions,System.TimeProvider).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock the windows are measured against; null uses [System\.TimeProvider\.System](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider.system 'System\.TimeProvider\.System')\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.ApprovalLockout(int)'></a>
+
+## NodePairingLimiter\.ApprovalLockout\(int\) Method
+
+Answers how long the account may not approve a pairing, or null while it may\.
+
+```csharp
+public System.Nullable<System.TimeSpan> ApprovalLockout(int userId);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.ApprovalLockout(int).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+The time left of the lockout, or null when there is none\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.ClientAddress(Microsoft.AspNetCore.Http.HttpContext)'></a>
+
+## NodePairingLimiter\.ClientAddress\(HttpContext\) Method
+
+The address a request is counted against, the shared rule of [DiGi\.WebAPI\.Query\.ClientAddress\(Microsoft\.AspNetCore\.Http\.HttpContext,DiGi\.WebAPI\.Classes\.ClientAddressOptions\)](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.query.clientaddress#digi-webapi-query-clientaddress(microsoft-aspnetcore-http-httpcontext-digi-webapi-classes-clientaddressoptions) 'DiGi\.WebAPI\.Query\.ClientAddress\(Microsoft\.AspNetCore\.Http\.HttpContext,DiGi\.WebAPI\.Classes\.ClientAddressOptions\)')\.
+
+```csharp
+public string? ClientAddress(Microsoft.AspNetCore.Http.HttpContext? httpContext);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.ClientAddress(Microsoft.AspNetCore.Http.HttpContext).httpContext'></a>
+
+`httpContext` [Microsoft\.AspNetCore\.Http\.HttpContext](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.httpcontext 'Microsoft\.AspNetCore\.Http\.HttpContext')
+
+The request\. This value can be null\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The address to count against, or null when the request names none\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.IsCodeInvalid(string)'></a>
+
+## NodePairingLimiter\.IsCodeInvalid\(string\) Method
+
+Answers whether the pairing code had its five failed lookups or approvals and is invalid now\.
+
+```csharp
+public bool IsCodeInvalid(string? codeKey);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.IsCodeInvalid(string).codeKey'></a>
+
+`codeKey` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The pairing code as the caller typed it, normalized by the route\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the code is invalid and every further use answers 404\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.RecordApprovalFailure(int)'></a>
+
+## NodePairingLimiter\.RecordApprovalFailure\(int\) Method
+
+Counts one failed pairing approval of an account\. A caller locked out is never counted again inside its lockout, so the Security event is raised once at the start of the lockout: the route asks [ApprovalLockout\(int\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodePairingLimiter.ApprovalLockout(int) 'DiGi\.Node\.WebAPI\.Classes\.NodePairingLimiter\.ApprovalLockout\(int\)') before an attempt and only an unlocked account reaches this method\.
+
+```csharp
+public bool RecordApprovalFailure(int userId);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.RecordApprovalFailure(int).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account that tried to approve\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when this failure put the account into a fresh one\-hour lockout, which calls for a Security event\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.RecordCodeFailure(string)'></a>
+
+## NodePairingLimiter\.RecordCodeFailure\(string\) Method
+
+Counts one failed lookup or approval of a pairing code\.
+
+```csharp
+public bool RecordCodeFailure(string? codeKey);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.RecordCodeFailure(string).codeKey'></a>
+
+`codeKey` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The pairing code as the caller typed it, normalized by the route\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when this failure made the code invalid\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.RecordPoll(string)'></a>
+
+## NodePairingLimiter\.RecordPoll\(string\) Method
+
+Records one poll of a device code and answers how long the tray must wait before polling again, or null when the poll was in time\.
+
+```csharp
+public System.Nullable<System.TimeSpan> RecordPoll(string? deviceCodeHash);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.RecordPoll(string).deviceCodeHash'></a>
+
+`deviceCodeHash` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The hash of the device code, the identifier of the pairing\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+The time still to wait, or null when the poll is allowed\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.TryStartPairing(string,bool)'></a>
+
+## NodePairingLimiter\.TryStartPairing\(string, bool\) Method
+
+Counts one pairing start and answers whether it is within both start limits\.
+
+```csharp
+public bool TryStartPairing(string? address, out bool serverLimitReached);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.TryStartPairing(string,bool).address'></a>
+
+`address` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The address the request came from, as [ClientAddress\(HttpContext\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodePairingLimiter.ClientAddress(Microsoft.AspNetCore.Http.HttpContext) 'DiGi\.Node\.WebAPI\.Classes\.NodePairingLimiter\.ClientAddress\(Microsoft\.AspNetCore\.Http\.HttpContext\)') answered it\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.TryStartPairing(string,bool).serverLimitReached'></a>
+
+`serverLimitReached` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True when the limit of all addresses together is the one that refused, which calls for an operator alarm \(D92\)\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the pairing may start; false when a limit is reached\.
+
 <a name='DiGi.Node.WebAPI.Classes.NodeReleaseController'></a>
 
 ## NodeReleaseController Class
@@ -491,3 +1009,711 @@ public System.DateTimeOffset StartedAt { get; }
 
 #### Property Value
 [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore'></a>
+
+## NodeSessionChallengeStore Class
+
+Holds the session challenges the server handed out and not yet received back: thirty\-two random bytes per challenge, held in memory for [DiGi\.Node\.Constants\.Duration\.SessionChallenge](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.duration.sessionchallenge 'DiGi\.Node\.Constants\.Duration\.SessionChallenge') \(04 §2\.5\)\.
+
+Each call of [Create\(Guid\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore.Create(System.Guid) 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionChallengeStore\.Create\(System\.Guid\)') makes a new challenge and several may be outstanding, so a stranger who asks for challenges with a known machine id takes nothing from its tray. A challenge is removed at its first use by [Take\(string\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore.Take(string) 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionChallengeStore\.Take\(string\)'), whether the signature that came with it is valid or not, so it can never be tried twice. A restart only makes the tray ask again.
+
+```csharp
+public class NodeSessionChallengeStore
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeSessionChallengeStore
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore.NodeSessionChallengeStore(System.TimeProvider)'></a>
+
+## NodeSessionChallengeStore\(TimeProvider\) Constructor
+
+Initializes a new instance of the [NodeSessionChallengeStore](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionChallengeStore') class\.
+
+```csharp
+public NodeSessionChallengeStore(System.TimeProvider? timeProvider=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore.NodeSessionChallengeStore(System.TimeProvider).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock the lifetime is measured against; null uses [System\.TimeProvider\.System](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider.system 'System\.TimeProvider\.System')\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore.Create(System.Guid)'></a>
+
+## NodeSessionChallengeStore\.Create\(Guid\) Method
+
+Makes a new challenge for a machine and holds it for [DiGi\.Node\.Constants\.Duration\.SessionChallenge](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.duration.sessionchallenge 'DiGi\.Node\.Constants\.Duration\.SessionChallenge')\.
+
+```csharp
+public string? Create(System.Guid nodeId);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore.Create(System.Guid).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine the challenge is for\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The challenge, unpadded Base64url of 32 random bytes, or null without a machine\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore.Take(string)'></a>
+
+## NodeSessionChallengeStore\.Take\(string\) Method
+
+Removes the challenge and answers the machine it was made for\. A challenge is gone after this call whatever the caller does with the answer \(04 §2\.5\)\.
+
+```csharp
+public System.Nullable<System.Guid> Take(string? challenge);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore.Take(string).challenge'></a>
+
+`challenge` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The challenge the request carries\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+The machine the challenge was made for, or null when there is no such live challenge\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionController'></a>
+
+## NodeSessionController Class
+
+The challenge a machine signs and the session token it receives for it \(`node/session`, 04 §2\.5\)\. Anonymous until the session exists: the proof is the signature of the node key, not a token\.
+
+The key never leaves the machine; what travels is a fifteen-minute bearer token of which only the SHA-256 is stored. These routes keep answering while the kill switch is off, so a machine keeps its identity; the jobs routes behind the token do not (D36).
+
+```csharp
+public class NodeSessionController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeSessionController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionController.NodeSessionController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore,DiGi.Node.WebAPI.Classes.NodeSessionLimiter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider)'></a>
+
+## NodeSessionController\(NodePostgreSQLConverter, NodeSessionChallengeStore, NodeSessionLimiter, IUserDirectory, TimeProvider\) Constructor
+
+Initializes a new instance of the [NodeSessionController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionController 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionController') class\.
+
+```csharp
+public NodeSessionController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore nodeSessionChallengeStore, DiGi.Node.WebAPI.Classes.NodeSessionLimiter nodeSessionLimiter, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, System.TimeProvider? timeProvider=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionController.NodeSessionController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore,DiGi.Node.WebAPI.Classes.NodeSessionLimiter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionController.NodeSessionController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore,DiGi.Node.WebAPI.Classes.NodeSessionLimiter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).nodeSessionChallengeStore'></a>
+
+`nodeSessionChallengeStore` [NodeSessionChallengeStore](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionChallengeStore')
+
+The challenges the server handed out\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionController.NodeSessionController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore,DiGi.Node.WebAPI.Classes.NodeSessionLimiter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).nodeSessionLimiter'></a>
+
+`nodeSessionLimiter` [NodeSessionLimiter](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionLimiter 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionLimiter')
+
+The counters of the session limits\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionController.NodeSessionController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore,DiGi.Node.WebAPI.Classes.NodeSessionLimiter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The accounts of the platform; null on a host without the user extension, and every session is then refused\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionController.NodeSessionController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSessionChallengeStore,DiGi.Node.WebAPI.Classes.NodeSessionLimiter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionController.ChallengeAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeSessionController\.ChallengeAsync\(JsonObject, CancellationToken\) Method
+
+Hands out a challenge a machine signs to open a session \(04 §2\.5\)\. Each call makes a new one and several may be outstanding, so a stranger asking with a known machine id takes nothing from its tray\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ChallengeAsync(System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionController.ChallengeAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeSessionChallengeRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesessionchallengerequest 'DiGi\.Node\.Classes\.NodeSessionChallengeRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionController.ChallengeAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeSessionChallengeResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesessionchallengeresult 'DiGi\.Node\.Classes\.NodeSessionChallengeResult'); 400 for an invalid body; 429 over the challenge limit\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionController.CreateAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeSessionController\.CreateAsync\(JsonObject, CancellationToken\) Method
+
+Opens a session for a machine that signed a challenge with its key \(04 §2\.5\): the signature covers the machine and the challenge, so it cannot be replayed on another route or machine\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> CreateAsync(System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionController.CreateAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeSessionRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesessionrequest 'DiGi\.Node\.Classes\.NodeSessionRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionController.CreateAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeSessionResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesessionresult 'DiGi\.Node\.Classes\.NodeSessionResult'); 400 for an invalid body; 401 for a wrong, reused or expired challenge, a wrong signature or a machine that is gone; 429 over the session limits; 503 without the user directory or the database\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionIdentity'></a>
+
+## NodeSessionIdentity Class
+
+The machine a request authenticated as, and which of its keys proved it: the current key, or the pending one while a rotation waits for its confirmation \(D2\)\.
+
+```csharp
+public class NodeSessionIdentity
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeSessionIdentity
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionIdentity.NodeSessionIdentity(DiGi.Node.Classes.Node,string,bool)'></a>
+
+## NodeSessionIdentity\(Node, string, bool\) Constructor
+
+Initializes a new instance of the [NodeSessionIdentity](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionIdentity 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionIdentity') class\.
+
+```csharp
+public NodeSessionIdentity(DiGi.Node.Classes.Node node, string? keyPublicHash, bool isPendingKey);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionIdentity.NodeSessionIdentity(DiGi.Node.Classes.Node,string,bool).node'></a>
+
+`node` [DiGi\.Node\.Classes\.Node](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.node 'DiGi\.Node\.Classes\.Node')
+
+The machine the session belongs to\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionIdentity.NodeSessionIdentity(DiGi.Node.Classes.Node,string,bool).keyPublicHash'></a>
+
+`keyPublicHash` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The hash of the public key that signed the session \([DiGi\.Node\.Query\.KeyPublicHash\(System\.String\)](https://learn.microsoft.com/en-us/dotnet/api/digi.node.query.keypublichash#digi-node-query-keypublichash(system-string) 'DiGi\.Node\.Query\.KeyPublicHash\(System\.String\)')\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionIdentity.NodeSessionIdentity(DiGi.Node.Classes.Node,string,bool).isPendingKey'></a>
+
+`isPendingKey` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True when the pending key of a rotation signed the session, which opens only `node/key/rotate/confirm` \(D2\)\.
+### Properties
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionIdentity.IsPendingKey'></a>
+
+## NodeSessionIdentity\.IsPendingKey Property
+
+Gets the answer whether the pending key of a rotation signed the session\.
+
+```csharp
+public bool IsPendingKey { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionIdentity.KeyPublicHash'></a>
+
+## NodeSessionIdentity\.KeyPublicHash Property
+
+Gets the hash of the public key that signed the session\.
+
+```csharp
+public string? KeyPublicHash { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionIdentity.Node'></a>
+
+## NodeSessionIdentity\.Node Property
+
+Gets the machine the session belongs to\.
+
+```csharp
+public DiGi.Node.Classes.Node Node { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Classes\.Node](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.node 'DiGi\.Node\.Classes\.Node')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionLimiter'></a>
+
+## NodeSessionLimiter Class
+
+Counts the session attempts that are limited in code \(04 §2\.5, 04 §8\): thirty challenges per address per minute, ten sessions of one machine per minute and sixty per hour, and the failed signatures of one machine whose owners are told after ten within an hour\.
+
+The counters live in this process (D8) and age out with their windows, so a restart clears them. Only a session that is actually created counts against the session limits: a failed signature never locks the machine, because that would let a stranger lock its owner out of it (04 §2.5).
+
+Which address a request is counted against is decided by [DiGi\.WebAPI\.Query\.ClientAddress\(Microsoft\.AspNetCore\.Http\.HttpContext,DiGi\.WebAPI\.Classes\.ClientAddressOptions\)](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.query.clientaddress#digi-webapi-query-clientaddress(microsoft-aspnetcore-http-httpcontext-digi-webapi-classes-clientaddressoptions) 'DiGi\.WebAPI\.Query\.ClientAddress\(Microsoft\.AspNetCore\.Http\.HttpContext,DiGi\.WebAPI\.Classes\.ClientAddressOptions\)') with the options this limiter was created with (DiGi-Organization/DiGi.WebAPI#9).
+
+```csharp
+public class NodeSessionLimiter
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeSessionLimiter
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionLimiter.NodeSessionLimiter(DiGi.WebAPI.Classes.ClientAddressOptions,System.TimeProvider)'></a>
+
+## NodeSessionLimiter\(ClientAddressOptions, TimeProvider\) Constructor
+
+Initializes a new instance of the [NodeSessionLimiter](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionLimiter 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionLimiter') class\.
+
+```csharp
+public NodeSessionLimiter(DiGi.WebAPI.Classes.ClientAddressOptions? clientAddressOptions=null, System.TimeProvider? timeProvider=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionLimiter.NodeSessionLimiter(DiGi.WebAPI.Classes.ClientAddressOptions,System.TimeProvider).clientAddressOptions'></a>
+
+`clientAddressOptions` [DiGi\.WebAPI\.Classes\.ClientAddressOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.clientaddressoptions 'DiGi\.WebAPI\.Classes\.ClientAddressOptions')
+
+The proxies and relays whose forwarded headers are accepted when an address is resolved; null trusts nobody\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionLimiter.NodeSessionLimiter(DiGi.WebAPI.Classes.ClientAddressOptions,System.TimeProvider).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock the windows are measured against; null uses [System\.TimeProvider\.System](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider.system 'System\.TimeProvider\.System')\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionLimiter.ClientAddress(Microsoft.AspNetCore.Http.HttpContext)'></a>
+
+## NodeSessionLimiter\.ClientAddress\(HttpContext\) Method
+
+The address a request is counted against, the shared rule of [DiGi\.WebAPI\.Query\.ClientAddress\(Microsoft\.AspNetCore\.Http\.HttpContext,DiGi\.WebAPI\.Classes\.ClientAddressOptions\)](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.query.clientaddress#digi-webapi-query-clientaddress(microsoft-aspnetcore-http-httpcontext-digi-webapi-classes-clientaddressoptions) 'DiGi\.WebAPI\.Query\.ClientAddress\(Microsoft\.AspNetCore\.Http\.HttpContext,DiGi\.WebAPI\.Classes\.ClientAddressOptions\)')\.
+
+```csharp
+public string? ClientAddress(Microsoft.AspNetCore.Http.HttpContext? httpContext);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionLimiter.ClientAddress(Microsoft.AspNetCore.Http.HttpContext).httpContext'></a>
+
+`httpContext` [Microsoft\.AspNetCore\.Http\.HttpContext](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.httpcontext 'Microsoft\.AspNetCore\.Http\.HttpContext')
+
+The request\. This value can be null\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The address to count against, or null when the request names none\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionLimiter.RecordChallenge(string)'></a>
+
+## NodeSessionLimiter\.RecordChallenge\(string\) Method
+
+Counts one challenge request and answers how long the address must wait when its minute is full\.
+
+```csharp
+public System.Nullable<System.TimeSpan> RecordChallenge(string? address);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionLimiter.RecordChallenge(string).address'></a>
+
+`address` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The address the request came from, as [ClientAddress\(HttpContext\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionLimiter.ClientAddress(Microsoft.AspNetCore.Http.HttpContext) 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionLimiter\.ClientAddress\(Microsoft\.AspNetCore\.Http\.HttpContext\)') answered it\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+Null when the challenge may be issued; otherwise the time left of the minute, for the `Retry-After` header of the 429\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionLimiter.RecordSession(System.Guid)'></a>
+
+## NodeSessionLimiter\.RecordSession\(Guid\) Method
+
+Counts one created session of a machine and answers how long the machine must wait when its minute or its hour is full\.
+
+```csharp
+public System.Nullable<System.TimeSpan> RecordSession(System.Guid nodeId);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionLimiter.RecordSession(System.Guid).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+Null when the session may be created; otherwise the time left of the window, for the `Retry-After` header of the 429\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionLimiter.RecordSignatureFailure(System.Guid)'></a>
+
+## NodeSessionLimiter\.RecordSignatureFailure\(Guid\) Method
+
+Counts one failed signature of a machine and answers whether its owners are to be told\. The machine itself is never locked out\.
+
+```csharp
+public bool RecordSignatureFailure(System.Guid nodeId);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSessionLimiter.RecordSignatureFailure(System.Guid).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when this failure crossed the threshold and a [DiGi\.Node\.Enums\.NodeEventType\.NodeSessionFailures](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodeeventtype.nodesessionfailures 'DiGi\.Node\.Enums\.NodeEventType\.NodeSessionFailures') event should be written\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController'></a>
+
+## NodeUserNodesController Class
+
+The machines of a signed\-in account \(`node/user/nodes`, 04 §2\.3, D53, D58\): removing one and choosing the account's default machine\.
+
+Session only - a personal access token is refused - and removing a machine needs a session its user signed in to with a password within the last hour (D53). A machine of another account answers 404, never 403 (04 §1).
+
+```csharp
+public class NodeUserNodesController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeUserNodesController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore)'></a>
+
+## NodeUserNodesController\(NodeServiceState, NodePostgreSQLConverter, IUserDirectory, SecurityKeyManager, TokenRevocationStore\) Constructor
+
+Initializes a new instance of the [NodeUserNodesController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeUserNodesController 'DiGi\.Node\.WebAPI\.Classes\.NodeUserNodesController') class\.
+
+```csharp
+public NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The accounts of the platform; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).securityKeyManager'></a>
+
+`securityKeyManager` [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager')
+
+The keys the user sessions are signed with; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).tokenRevocationStore'></a>
+
+`tokenRevocationStore` [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore')
+
+The revoked user sessions; null on a host without the user extension\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.DeleteAsync(System.Guid,System.Threading.CancellationToken)'></a>
+
+## NodeUserNodesController\.DeleteAsync\(Guid, CancellationToken\) Method
+
+Removes a machine of the caller \(04 §2\.3\): it is revoked, every grant on it ends, the queued and running jobs that name it are cancelled with reason `NodeDeleted`, and its next request gets 401\. Jobs with a wider target stay queued for other machines\. A repeat answers 200\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> DeleteAsync(System.Guid id, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.DeleteAsync(System.Guid,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.DeleteAsync(System.Guid,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeIdResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeidresult 'DiGi\.Node\.Classes\.NodeIdResult'); 400 without an id; 401 without a session; 403 for a session that is not fresh; 404 for a machine the caller does not own; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.SetDefaultAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeUserNodesController\.SetDefaultAsync\(Guid, JsonObject, CancellationToken\) Method
+
+Makes a machine the default machine of the caller, or stops \(D58\): the default machine comes first when a job that names no machine is given out\. Setting one clears the account's previous default in the same transaction\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> SetDefaultAsync(System.Guid id, System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.SetDefaultAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.SetDefaultAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeDefaultRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodedefaultrequest 'DiGi\.Node\.Classes\.NodeDefaultRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.SetDefaultAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeIdResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeidresult 'DiGi\.Node\.Classes\.NodeIdResult'); 400 for an invalid body; 401 without a session; 404 for a machine the caller has no grant on; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.UserAsync(System.Threading.CancellationToken)'></a>
+
+## NodeUserNodesController\.UserAsync\(CancellationToken\) Method
+
+Resolves the caller of a route of this controller from the user session, failing closed \(04 §6\)\.
+
+```csharp
+private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.UserAsync(System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The account, or null when there is no session for an existing account \- or no user extension to ask\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController'></a>
+
+## NodeUserPairingsController Class
+
+The approval page of a pairing \(`node/user/pairings`, 04 §2\): the signed\-in user looks a code up and approves it, which creates the machine\.
+
+Session only - a personal access token is refused - and the approval needs a session its user signed in to with a password within the last hour (a fresh session, D53). The relay posts it as JSON, so it inherits the JSON-only CSRF defence.
+
+```csharp
+public class NodeUserPairingsController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeUserPairingsController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider)'></a>
+
+## NodeUserPairingsController\(NodeServiceState, NodePostgreSQLConverter, NodePairingLimiter, IUserDirectory, SecurityKeyManager, TokenRevocationStore, TimeProvider\) Constructor
+
+Initializes a new instance of the [NodeUserPairingsController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeUserPairingsController 'DiGi\.Node\.WebAPI\.Classes\.NodeUserPairingsController') class\.
+
+```csharp
+public NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodePairingLimiter nodePairingLimiter, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null, System.TimeProvider? timeProvider=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).nodePairingLimiter'></a>
+
+`nodePairingLimiter` [NodePairingLimiter](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodePairingLimiter 'DiGi\.Node\.WebAPI\.Classes\.NodePairingLimiter')
+
+The counters of the pairing limits\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The accounts of the platform; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).securityKeyManager'></a>
+
+`securityKeyManager` [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager')
+
+The keys the user sessions are signed with; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).tokenRevocationStore'></a>
+
+`tokenRevocationStore` [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore')
+
+The revoked user sessions; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.ApproveAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeUserPairingsController\.ApproveAsync\(JsonObject, CancellationToken\) Method
+
+Approves a pairing for the signed\-in account and creates the machine \(04 §2\), optionally taking the place of one of the account's machines \(D118\)\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ApproveAsync(System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.ApproveAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodePairingApproveRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepairingapproverequest 'DiGi\.Node\.Classes\.NodePairingApproveRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.ApproveAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeIdResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeidresult 'DiGi\.Node\.Classes\.NodeIdResult'); 400 for an invalid body; 401 without a session; 403 for a session that is not fresh; 404 for an unknown code or a machine of another account; 409 at the machine limit or with a key that is taken; 429 in a lockout; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.LookupAsync(string,System.Threading.CancellationToken)'></a>
+
+## NodeUserPairingsController\.LookupAsync\(string, CancellationToken\) Method
+
+Shows the waiting pairing behind a user code: the machine name, the operating system and the country of the requesting address, so the user can answer "Is this your machine?" \(04 §2\.1 rule 2\)\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> LookupAsync(string? userCode, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.LookupAsync(string,System.Threading.CancellationToken).userCode'></a>
+
+`userCode` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The code shown in the tray, with or without its display hyphen\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.LookupAsync(string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodePairingLookupResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepairinglookupresult 'DiGi\.Node\.Classes\.NodePairingLookupResult'); 400 without a code; 401 without a session; 404 for an unknown, expired or already used code; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.RefuseApprovalAsync(DiGi.Node.Classes.NodeUser,string,System.Threading.CancellationToken)'></a>
+
+## NodeUserPairingsController\.RefuseApprovalAsync\(NodeUser, string, CancellationToken\) Method
+
+Answers a failed approval: the code and the account are counted, and a lockout reached now raises its Security event before the 429 \(04 §8\)\.
+
+```csharp
+private System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> RefuseApprovalAsync(DiGi.Node.Classes.NodeUser nodeUser, string codeKey, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.RefuseApprovalAsync(DiGi.Node.Classes.NodeUser,string,System.Threading.CancellationToken).nodeUser'></a>
+
+`nodeUser` [DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')
+
+The account that tried to approve\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.RefuseApprovalAsync(DiGi.Node.Classes.NodeUser,string,System.Threading.CancellationToken).codeKey'></a>
+
+`codeKey` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The pairing code as typed, normalized\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.RefuseApprovalAsync(DiGi.Node.Classes.NodeUser,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+404 while the account may still approve, 429 from the failure that locked it out\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.UserAsync(System.Threading.CancellationToken)'></a>
+
+## NodeUserPairingsController\.UserAsync\(CancellationToken\) Method
+
+Resolves the caller of a route of this controller from the user session, failing closed \(04 §6\)\.
+
+```csharp
+private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.UserAsync(System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The account, or null when there is no session for an existing account \- or no user extension to ask\.

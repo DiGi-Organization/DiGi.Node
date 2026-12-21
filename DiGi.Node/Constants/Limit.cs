@@ -54,5 +54,45 @@ namespace DiGi.Node.Constants
         /// The largest number of items a list answers.
         /// </summary>
         public const int MaxTake = 200;
+
+        /// <summary>
+        /// The number of pairings one address may start in an hour, counted on <c>Query.ClientAddress</c> (04 §8, D133).
+        /// </summary>
+        public const int PairingStartsPerAddressPerHour = 10;
+
+        /// <summary>
+        /// The number of pairings all addresses together may start in an hour. Beyond it the answer is 429 and an operator alarm is raised (04 §8); set in DiGi-Organization/DiGi.Node#6.
+        /// </summary>
+        public const int PairingStartsAllAddressesPerHour = 100;
+
+        /// <summary>
+        /// The number of failed pairing approvals of one account in an hour, after which the account is locked out of approvals for an hour with a Security event (04 §8).
+        /// </summary>
+        public const int PairingApprovalsPerAccountPerHour = 10;
+
+        /// <summary>
+        /// The number of failed lookups or approvals of one pairing code, after which the code is invalid (04 §8).
+        /// </summary>
+        public const int PairingCodeFailures = 5;
+
+        /// <summary>
+        /// The number of session challenges one address may ask for in a minute, counted on <c>Query.ClientAddress</c> (04 §8, D133).
+        /// </summary>
+        public const int SessionChallengesPerAddressPerMinute = 30;
+
+        /// <summary>
+        /// The number of sessions one machine may open in a minute (04 §8).
+        /// </summary>
+        public const int SessionTokensPerNodePerMinute = 10;
+
+        /// <summary>
+        /// The number of sessions one machine may open in an hour (04 §8).
+        /// </summary>
+        public const int SessionTokensPerNodePerHour = 60;
+
+        /// <summary>
+        /// The number of failed session signatures of one machine within <see cref="Duration.SessionFailureWindow"/>, after which an event is raised for its owners (04 §2.5). The machine itself is never locked out.
+        /// </summary>
+        public const int SessionSignatureFailuresBeforeEvent = 10;
     }
 }

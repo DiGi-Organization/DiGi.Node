@@ -25,7 +25,9 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <!-- DiGi.Node.PostgreSQL, DiGi.PostgreSQL and DiGi.Serilog are reached by HintPath, which carries none of their
-         NuGet packages onward, so the extension declares them itself. -->
+         NuGet packages onward, so the extension declares them itself. The JwtBearer package brings the identity
+         types the user session check reads (Query.UserEmail). -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.5" />
     <PackageReference Include="Npgsql" Version="10.0.2" />
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
   </ItemGroup>

@@ -149,5 +149,83 @@ namespace DiGi.Node.PostgreSQL.Classes
             await npgsqlConnection.OpenAsync(cancellationToken);
             return await DiGi.Node.PostgreSQL.Query.IsNodeServiceStoppedAsync(npgsqlConnection, commandTimeout, cancellationToken);
         }
+
+        /// <summary>
+        /// Gets the pairing request with the given user code from <c>SELECT * FROM node.pairing</c>: the eight characters the user typed identify it.
+        /// </summary>
+        /// <param name="userCode">The eight characters shown in the tray and typed by the user.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The pairing request, or null when there is none, when the code is blank, when the table is missing, or without a connection; a caller that cannot read it gives out nothing.</returns>
+        public async Task<DiGi.Node.Classes.NodePairing?> NodePairingByUserCodeAsync(string? userCode, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodePairingByUserCodeAsync(npgsqlConnection, userCode, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets the pairing request with the given device code from <c>SELECT * FROM node.pairing</c>: the SHA-256 (hexadecimal) of the secret device code identifies it.
+        /// </summary>
+        /// <param name="deviceCodeHash">The SHA-256 (hexadecimal) of the secret device code; the identifier of the pairing row.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The pairing request, or null when there is none, when the code is blank, when the table is missing, or without a connection; a caller that cannot read it gives out nothing.</returns>
+        public async Task<DiGi.Node.Classes.NodePairing?> NodePairingByDeviceCodeAsync(string? deviceCodeHash, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodePairingByDeviceCodeAsync(npgsqlConnection, deviceCodeHash, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets the machine of a live session and the hash of the public key that signed it.
+        /// <para>Deny by default: a session that has expired and a machine that is revoked both resolve to nothing, so the caller answers 401.</para>
+        /// </summary>
+        /// <param name="tokenHash">The hash of the session token the request carries.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The machine and the key hash, or null when the session is unknown or expired, the machine is revoked, the table is missing, or without a connection; a caller then refuses the request.</returns>
+        public async Task<NodeSessionLookupResult?> NodeSessionAsync(string? tokenHash, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeSessionAsync(npgsqlConnection, tokenHash, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets the key material of the machine with the given identifier: the key that signs its requests now, and the one that waits for its confirmation.
+        /// <para>The contract <see cref="DiGi.Node.Classes.Node"/> deliberately carries no part of it.</para>
+        /// </summary>
+        /// <param name="nodeId">The identifier of the machine.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The key material of the machine, or null when there is no such machine, when the table is missing, or without a connection; a caller that cannot read it gives out nothing.</returns>
+        public async Task<NodeKeyResult?> NodeKeyAsync(Guid nodeId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeKeyAsync(npgsqlConnection, nodeId, commandTimeout, cancellationToken);
+        }
     }
 }

@@ -59,5 +59,35 @@ namespace DiGi.Node.Constants
         /// The tray is below the minimum version (426).
         /// </summary>
         public const string UpdateRequired = "UpdateRequired";
+
+        /// <summary>
+        /// The request body is structurally wrong: a missing or unreadable field (400).
+        /// </summary>
+        public const string InvalidRequest = "InvalidRequest";
+
+        /// <summary>
+        /// A signature, a challenge or a credential did not prove what it had to (401).
+        /// </summary>
+        public const string InvalidSignature = "InvalidSignature";
+
+        /// <summary>
+        /// The resource does not exist or is not the caller's (404).
+        /// </summary>
+        public const string NotFound = "NotFound";
+
+        /// <summary>
+        /// The state of the resource refuses the change (409).
+        /// </summary>
+        public const string Conflict = "Conflict";
+
+        /// <summary>
+        /// The body is over its limit (413).
+        /// </summary>
+        public const string PayloadTooLarge = "PayloadTooLarge";
+
+        /// <summary>
+        /// A limit of 04 §8 was reached (429); the answer carries <c>Retry-After</c>.
+        /// </summary>
+        public const string RateLimited = "RateLimited";
     }
 }

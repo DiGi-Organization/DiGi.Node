@@ -68,6 +68,16 @@ namespace DiGi.Node.Constants
         public static readonly TimeSpan SessionChallenge = TimeSpan.FromSeconds(60);
 
         /// <summary>
+        /// The time an account is locked out of pairing approvals after too many failures (04 §8).
+        /// </summary>
+        public static readonly TimeSpan PairingApprovalLockout = TimeSpan.FromHours(1);
+
+        /// <summary>
+        /// The window of <see cref="Limit.SessionSignatureFailuresBeforeEvent"/> failed session signatures of one machine.
+        /// </summary>
+        public static readonly TimeSpan SessionFailureWindow = TimeSpan.FromHours(1);
+
+        /// <summary>
         /// The time a session token of a machine stays valid.
         /// </summary>
         public static readonly TimeSpan Session = TimeSpan.FromMinutes(15);

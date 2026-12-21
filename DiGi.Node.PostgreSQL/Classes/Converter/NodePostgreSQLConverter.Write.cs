@@ -182,5 +182,295 @@ namespace DiGi.Node.PostgreSQL.Classes
             await npgsqlConnection.OpenAsync(cancellationToken);
             return await npgsqlConnection.ClaimNodeJobAsync(nodeId, jobTokenHash, userDirectory, minimumWindowsBuild, nodeStartupGrace, commandTimeout, cancellationToken);
         }
+
+        /// <summary>
+        /// Adds a pairing request: the codes, the reported machine with its hardware, and its public key. No event is recorded here; the approval tells the account.
+        /// </summary>
+        /// <param name="nodePairing">The pairing request: codes, machine, hardware, public key and expiry.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the row was added, false when the input is invalid or the device code is already known, or null without a connection or when the tables are missing.</returns>
+        public async Task<bool?> InsertNodePairingAsync(DiGi.Node.Classes.NodePairing? nodePairing, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.InsertNodePairingAsync(nodePairing, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Marks a pairing as answered: the tray received its answer for the first time. Only the first answer counts.
+        /// </summary>
+        /// <param name="deviceCodeHash">The SHA-256 (hexadecimal) of the secret device code; the identifier of the pairing row.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the first answer was marked, false when the row is missing or was already marked, or null without a connection or when the tables are missing.</returns>
+        public async Task<bool?> SetNodePairingTokenIssuedAsync(string? deviceCodeHash, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.SetNodePairingTokenIssuedAsync(deviceCodeHash, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Removes one pairing request, once it is answered or no longer wanted.
+        /// </summary>
+        /// <param name="deviceCodeHash">The SHA-256 (hexadecimal) of the secret device code; the identifier of the pairing row.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the row was removed, false when there was none, or null without a connection or when the tables are missing.</returns>
+        public async Task<bool?> DeleteNodePairingAsync(string? deviceCodeHash, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.DeleteNodePairingAsync(deviceCodeHash, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Removes every pairing request that waits for a machine, once the machine has its first session. It runs at the first session of a machine.
+        /// </summary>
+        /// <param name="nodeId">The machine created for these pairings.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The number of rows removed, or -1 without a connection.</returns>
+        public async Task<int> DeleteNodePairingsAsync(Guid nodeId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return -1;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.DeleteNodePairingsAsync(nodeId, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Adds a session of a machine: the hash of the session token, the machine, and the hash of the public key that signs its requests.
+        /// </summary>
+        /// <param name="tokenHash">The hash of the session token the machine will carry.</param>
+        /// <param name="nodeId">The machine the session belongs to.</param>
+        /// <param name="keyPublicHash">The hash of the public key that signed the session.</param>
+        /// <param name="expiresAt">When the session stops being valid.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the session was added, false when the token is already known, or null when the input is invalid, without a connection, or when the tables are missing.</returns>
+        public async Task<bool?> InsertNodeSessionAsync(string? tokenHash, Guid nodeId, string? keyPublicHash, DateTimeOffset? expiresAt, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.InsertNodeSessionAsync(tokenHash, nodeId, keyPublicHash, expiresAt, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Records one event about a machine for each of its active owners, with the name of the machine. It is called outside a transaction, on its own connection.
+        /// </summary>
+        /// <param name="nodeId">The machine.</param>
+        /// <param name="nodeEventType">What happened.</param>
+        /// <param name="nodeEventSeverity">How loudly it is told.</param>
+        /// <param name="nodeEventActor">Who caused it.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The number of events written, or -1 without a connection.</returns>
+        public async Task<int> InsertNodeOwnerEventAsync(Guid nodeId, DiGi.Node.Enums.NodeEventType nodeEventType, DiGi.Node.Enums.NodeEventSeverity nodeEventSeverity, DiGi.Node.Enums.NodeEventActor nodeEventActor, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return -1;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.InsertNodeOwnerEventAsync(nodeId, nodeEventType, nodeEventSeverity, nodeEventActor, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Records one event for one account. It is called outside a transaction, on its own connection.
+        /// </summary>
+        /// <param name="nodeUser">The account that is told.</param>
+        /// <param name="nodeEventType">What happened.</param>
+        /// <param name="nodeEventSeverity">How loudly it is told.</param>
+        /// <param name="nodeEventActor">Who caused it.</param>
+        /// <param name="data">The values of the message: names, counts and reasons, never a secret, an input or a result; or null.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the event was written.</returns>
+        public async Task<bool> InsertNodeEventAsync(DiGi.Node.Classes.NodeUser? nodeUser, DiGi.Node.Enums.NodeEventType nodeEventType, DiGi.Node.Enums.NodeEventSeverity nodeEventSeverity, DiGi.Node.Enums.NodeEventActor nodeEventActor, System.Text.Json.Nodes.JsonObject? data, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return false;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.InsertNodeEventAsync(nodeUser, nodeEventType, nodeEventSeverity, nodeEventActor, data, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Registers the new key of a machine as pending, ready for its confirmation (04 §2.1 rule 6).
+        /// <para>A repeat with the same key keeps its <c>pending_since</c>; a different key replaces the pending one. A key that is already another machine's is refused.</para>
+        /// </summary>
+        /// <param name="nodeId">The machine that rotates its key.</param>
+        /// <param name="newPublicKey">The public part of the new key, SPKI Base64.</param>
+        /// <param name="newKeyKind">Where the new key is kept.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the pending key was stored, false when the machine is missing or revoked or the key is taken, or null without a connection or tables, or on invalid input.</returns>
+        public async Task<bool?> SetNodePendingKeyAsync(Guid nodeId, string? newPublicKey, DiGi.Node.Enums.NodeKeyKind newKeyKind, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.SetNodePendingKeyAsync(nodeId, newPublicKey, newKeyKind, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Confirms the pending key of a machine: the new key takes over, and the sessions of the old one end at once (05 §2).
+        /// <para>Only the pending key of this machine that has not lapsed confirms. A rotation down from a TPM to a software key is told to the owners.</para>
+        /// </summary>
+        /// <param name="nodeId">The machine that rotates its key.</param>
+        /// <param name="pendingPublicKey">The public part of the pending key, SPKI Base64; the one the machine signed its confirmation with.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the pending key was confirmed, false when nothing matched (the machine is gone, or the key is not its waiting one or its waiting has lapsed), or null without a connection or tables, or on invalid input.</returns>
+        public async Task<bool?> ConfirmNodeKeyAsync(Guid nodeId, string? pendingPublicKey, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.ConfirmNodeKeyAsync(nodeId, pendingPublicKey, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Clears the pending key of every machine whose waiting has lapsed (04 §2.1 rule 6). No event is recorded.
+        /// </summary>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The number of machines whose pending key was cleared, or -1 without a connection.</returns>
+        public async Task<int> LapseNodePendingKeysAsync(int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return -1;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.LapseNodePendingKeysAsync(commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Disconnects every machine that has been unseen for too long (04 §2.1 rule 6): its key is unused, so the machine goes.
+        /// <para>Each machine is removed with its own transaction, which tells its owners and ends its jobs.</para>
+        /// </summary>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The number of machines disconnected, or -1 without a connection.</returns>
+        public async Task<int> RevokeUnusedNodeKeysAsync(int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return -1;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.RevokeUnusedNodeKeysAsync(commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Removes a machine: it is revoked, its owners are told, every grant on it is revoked, its sessions end and its jobs are cancelled.
+        /// <para>The removal is idempotent and a repeat answers 200 (04 §1): an already revoked machine is answered as revoked. The event for the owners is written before their grants are revoked, so it reaches every one of them.</para>
+        /// </summary>
+        /// <param name="nodeId">The machine.</param>
+        /// <param name="nodeEventType">What happened, for the event of the owners.</param>
+        /// <param name="nodeEventSeverity">How loudly it is told.</param>
+        /// <param name="nodeEventActor">Who caused it.</param>
+        /// <param name="nodeJobReason">Why the jobs of the machine end.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the machine is revoked after this call, false when there is no such machine, or null without a connection or tables.</returns>
+        public async Task<bool?> RevokeNodeAsync(Guid nodeId, DiGi.Node.Enums.NodeEventType nodeEventType, DiGi.Node.Enums.NodeEventSeverity nodeEventSeverity, DiGi.Node.Enums.NodeEventActor nodeEventActor, DiGi.Node.Enums.NodeJobReason nodeJobReason, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.RevokeNodeAsync(nodeId, nodeEventType, nodeEventSeverity, nodeEventActor, nodeJobReason, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Makes one machine the default of an account, or takes that back.
+        /// <para>The account must hold an active grant on the machine. An account has at most one default machine, so giving one takes the badge from another.</para>
+        /// </summary>
+        /// <param name="nodeId">The machine.</param>
+        /// <param name="userId">The account that owns the grant.</param>
+        /// <param name="isDefault">True to make the machine the default of the account, false to take it back.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the change was stored, false when the account holds no active grant on the machine, or null without a connection or tables.</returns>
+        public async Task<bool?> SetNodeDefaultAsync(Guid nodeId, int userId, bool isDefault, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.SetNodeDefaultAsync(nodeId, userId, isDefault, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Stores the signed replacement of the consent of a machine to jobs of other accounts (04 §2.6, 15 §3.1).
+        /// <para>The whole approval list is replaced: an approval whose <c>acceptedAt</c> is missing or is not the grant's current one is ignored (05 §2).</para>
+        /// </summary>
+        /// <param name="nodeId">The machine that gives its consent.</param>
+        /// <param name="nodeConsent">The consent: the sharing setting and the accounts approved at the machine.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the consent was stored, false when the machine is missing or revoked, or null without a connection or tables, or on invalid input.</returns>
+        public async Task<bool?> SetNodeConsentAsync(Guid nodeId, DiGi.Node.Classes.NodeConsent? nodeConsent, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.SetNodeConsentAsync(nodeId, nodeConsent, commandTimeout, cancellationToken);
+        }
     }
 }

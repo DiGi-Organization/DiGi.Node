@@ -1,0 +1,187 @@
+using DiGi.Node.Classes;
+using DiGi.Node.Enums;
+using DiGi.Node.Interfaces;
+using DiGi.Node.PostgreSQL;
+using DiGi.Node.PostgreSQL.Classes;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Nodes;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace DiGi.Node.WebAPI.Classes
+{
+    /// <summary>
+    /// The machines of a signed-in account (<c>node/user/nodes</c>, 04 §2.3, D53, D58): removing one and choosing the account's default machine.
+    /// <para>Session only - a personal access token is refused - and removing a machine needs a session its user signed in to with a password within the last hour (D53). A machine of another account answers 404, never 403 (04 §1).</para>
+    /// </summary>
+    [ApiController]
+    [ApiExplorerSettings(IgnoreApi = false)]
+    [Route("node/user/nodes")]
+    public class NodeUserNodesController : DiGi.WebAPI.Classes.WebAPIController
+    {
+        private readonly NodeServiceState nodeServiceState;
+
+        private readonly NodePostgreSQLConverter nodePostgreSQLConverter;
+
+        private readonly IUserDirectory? userDirectory;
+
+        private readonly DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager;
+
+        private readonly DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NodeUserNodesController"/> class.
+        /// </summary>
+        /// <param name="nodeServiceState">The settings of the running service.</param>
+        /// <param name="nodePostgreSQLConverter">The database of the service.</param>
+        /// <param name="userDirectory">The accounts of the platform; null on a host without the user extension.</param>
+        /// <param name="securityKeyManager">The keys the user sessions are signed with; null on a host without the user extension.</param>
+        /// <param name="tokenRevocationStore">The revoked user sessions; null on a host without the user extension.</param>
+        public NodeUserNodesController(NodeServiceState nodeServiceState, NodePostgreSQLConverter nodePostgreSQLConverter, IUserDirectory? userDirectory = null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager = null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore = null)
+        {
+            this.nodeServiceState = nodeServiceState;
+            this.nodePostgreSQLConverter = nodePostgreSQLConverter;
+            this.userDirectory = userDirectory;
+            this.securityKeyManager = securityKeyManager;
+            this.tokenRevocationStore = tokenRevocationStore;
+        }
+
+        /// <summary>
+        /// Removes a machine of the caller (04 §2.3): it is revoked, every grant on it ends, the queued and running jobs that name it are cancelled with reason <c>NodeDeleted</c>, and its next request gets 401. Jobs with a wider target stay queued for other machines. A repeat answers 200.
+        /// </summary>
+        /// <param name="id">The machine.</param>
+        /// <param name="cancellationToken">The token that cancels the request.</param>
+        /// <returns>200 with a <see cref="NodeIdResult"/>; 400 without an id; 401 without a session; 403 for a session that is not fresh; 404 for a machine the caller does not own; 503 when the service is off or the database does not answer.</returns>
+        [HttpDelete("", Name = $"{nameof(NodeUserNodesController)}_{nameof(DeleteAsync)}")]
+        [ApiExplorerSettings(IgnoreApi = false)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+        public async Task<IActionResult> DeleteAsync([FromQuery] Guid id, CancellationToken cancellationToken = default)
+        {
+            NodeUser? nodeUser = await UserAsync(cancellationToken);
+            if (nodeUser is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to remove a machine.");
+            }
+
+            if (!DiGi.WebAPI.Query.IsSessionFresh(User))
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status403Forbidden, DiGi.Node.Constants.NodeErrorCode.SessionNotFresh, "Sign in with your password to remove a machine.");
+            }
+
+            NodeErrorContentResult? nodeErrorContentResult = await nodeServiceState.NodeServiceErrorAsync(nodePostgreSQLConverter, cancellationToken);
+            if (nodeErrorContentResult is not null)
+            {
+                return nodeErrorContentResult;
+            }
+
+            if (id == Guid.Empty)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "id is required.");
+            }
+
+            // Any owner of the machine may remove it (15 §2); to everybody else it is not there.
+            List<int>? ownerUserIds = await nodePostgreSQLConverter.NodeOwnerUserIdsAsync(id, cancellationToken: cancellationToken);
+            if (ownerUserIds is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+            }
+
+            if (!ownerUserIds.Contains(nodeUser.UserId))
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such machine.");
+            }
+
+            bool? revoked = await nodePostgreSQLConverter.RevokeNodeAsync(id, NodeEventType.NodeRemoved, NodeEventSeverity.Security, NodeEventActor.User, NodeJobReason.NodeDeleted, cancellationToken: cancellationToken);
+            if (revoked is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+            }
+
+            if (!revoked.Value)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such machine.");
+            }
+
+            return Content(Core.Convert.ToSystem_String(new NodeIdResult(id))!, "application/json");
+        }
+
+        /// <summary>
+        /// Makes a machine the default machine of the caller, or stops (D58): the default machine comes first when a job that names no machine is given out. Setting one clears the account's previous default in the same transaction.
+        /// </summary>
+        /// <param name="id">The machine.</param>
+        /// <param name="jsonObject">The body, a <see cref="NodeDefaultRequest"/> (D1).</param>
+        /// <param name="cancellationToken">The token that cancels the request.</param>
+        /// <returns>200 with a <see cref="NodeIdResult"/>; 400 for an invalid body; 401 without a session; 404 for a machine the caller has no grant on; 503 when the service is off or the database does not answer.</returns>
+        [HttpPost("{id:guid}/default", Name = $"{nameof(NodeUserNodesController)}_{nameof(SetDefaultAsync)}")]
+        [ApiExplorerSettings(IgnoreApi = false)]
+        [RequestSizeLimit(DiGi.Node.Constants.Limit.InputJsonBytes)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+        public async Task<IActionResult> SetDefaultAsync(Guid id, [FromBody] JsonObject? jsonObject, CancellationToken cancellationToken = default)
+        {
+            if (!Request.HasJsonContentType())
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
+            }
+
+            NodeUser? nodeUser = await UserAsync(cancellationToken);
+            if (nodeUser is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to change the default machine.");
+            }
+
+            NodeErrorContentResult? nodeErrorContentResult = await nodeServiceState.NodeServiceErrorAsync(nodePostgreSQLConverter, cancellationToken);
+            if (nodeErrorContentResult is not null)
+            {
+                return nodeErrorContentResult;
+            }
+
+            if (id == Guid.Empty)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "id is required.");
+            }
+
+            NodeDefaultRequest nodeDefaultRequest = new(jsonObject);
+
+            bool? changed = await nodePostgreSQLConverter.SetNodeDefaultAsync(id, nodeUser.UserId, nodeDefaultRequest.IsDefault, cancellationToken: cancellationToken);
+            if (changed is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+            }
+
+            if (!changed.Value)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such machine.");
+            }
+
+            return Content(Core.Convert.ToSystem_String(new NodeIdResult(id))!, "application/json");
+        }
+
+        /// <summary>
+        /// Resolves the caller of a route of this controller from the user session, failing closed (04 §6).
+        /// </summary>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The account, or null when there is no session for an existing account - or no user extension to ask.</returns>
+        private async Task<NodeUser?> UserAsync(CancellationToken cancellationToken)
+        {
+            string? email = Query.UserEmail(securityKeyManager, tokenRevocationStore, Request.Headers.Authorization);
+            if (email is null || userDirectory is null)
+            {
+                return null;
+            }
+
+            return await userDirectory.TryGetUserAsync(email, cancellationToken: cancellationToken);
+        }
+    }
+}
