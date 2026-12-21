@@ -89,7 +89,7 @@ namespace DiGi.Node.PostgreSQL
                 }
             }
 
-            List<NodeSettingResult>? nodeSettingResults = await npgsqlConnection.NodeSettingResultsAsync(nodeJob.UserId, commandTimeout, cancellationToken);
+            List<NodeSettingResult>? nodeSettingResults = await npgsqlConnection.NodeSettingResultsAsync(nodeJob.UserId, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
             if (nodeSettingResults is null || await npgsqlConnection.IsNodeServiceStoppedAsync(commandTimeout, cancellationToken) != false)
             {
                 return new NodeJobInsertResult(NodeInsertOutcome.Unavailable, null);

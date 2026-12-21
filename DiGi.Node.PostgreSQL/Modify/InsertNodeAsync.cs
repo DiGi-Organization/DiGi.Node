@@ -49,7 +49,7 @@ namespace DiGi.Node.PostgreSQL
                 await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
             }
 
-            List<NodeSettingResult>? nodeSettingResults = await npgsqlConnection.NodeSettingResultsAsync(node.UserId, commandTimeout, cancellationToken);
+            List<NodeSettingResult>? nodeSettingResults = await npgsqlConnection.NodeSettingResultsAsync(node.UserId, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
             if (nodeSettingResults is null)
             {
                 return NodeInsertOutcome.Unavailable;

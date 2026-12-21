@@ -1,0 +1,171 @@
+using DiGi.Node.Classes;
+using DiGi.Node.Enums;
+using DiGi.Node.PostgreSQL.Classes;
+using Npgsql;
+using NpgsqlTypes;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace DiGi.Node.PostgreSQL
+{
+    public static partial class Modify
+    {
+        /// <summary>
+        /// Deletes what is older than its retention period (05 §5). Run it once a day.
+        /// <para>Finished jobs go after the <c>retention.jobDays</c> of their account, and their creators are told seven days before. Events go after <c>retention.eventDays</c>, except unresolved decisions and unread security events. Revoked machines and grants go after 30 days; expired sessions, finished pairings and withdrawn scripts no job uses go at once. When the settings cannot be read, nothing is deleted, and a value outside its range deletes nothing of what it covers.</para>
+        /// </summary>
+        /// <param name="npgsqlConnection">The open connection.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>What was deleted, or null when the settings could not be read.</returns>
+        public static async Task<NodeRetentionResult?> DeleteExpiredNodeDataAsync(this NpgsqlConnection? npgsqlConnection, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            if (npgsqlConnection is null || !await npgsqlConnection.TablesAsync(commandTimeout, cancellationToken))
+            {
+                return null;
+            }
+
+            List<NodeSettingResult>? nodeSettingResults = await npgsqlConnection.NodeSettingResultsAsync(null, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
+            if (nodeSettingResults is null)
+            {
+                return null;
+            }
+
+            // Accounts with their own period; everybody else takes the platform's.
+            List<int> userIds = [];
+            await using (NpgsqlCommand npgsqlCommand = new($"SELECT DISTINCT user_id FROM {Constants.TableName.Setting} WHERE key = 'retention.jobDays' AND user_id IS NOT NULL;", npgsqlConnection))
+            {
+                npgsqlCommand.CommandTimeout = commandTimeout;
+
+                await using NpgsqlDataReader npgsqlDataReader = await npgsqlCommand.ExecuteReaderAsync(cancellationToken);
+                while (await npgsqlDataReader.ReadAsync(cancellationToken))
+                {
+                    userIds.Add(npgsqlDataReader.GetInt32(0));
+                }
+            }
+
+            List<(int? UserId, long Days)> periods = [];
+            NodeSettingResult nodeSettingResult_Platform = nodeSettingResults.First(x => x.Key == "retention.jobDays");
+            if (!nodeSettingResult_Platform.IsOutOfRange)
+            {
+                periods.Add((null, nodeSettingResult_Platform.Value));
+            }
+
+            foreach (int userId in userIds)
+            {
+                NodeSettingResult? nodeSettingResult = (await npgsqlConnection.NodeSettingResultsAsync(userId, commandTimeout: commandTimeout, cancellationToken: cancellationToken))?.First(x => x.Key == "retention.jobDays");
+                if (nodeSettingResult is not null && !nodeSettingResult.IsOutOfRange)
+                {
+                    periods.Add((userId, nodeSettingResult.Value));
+                }
+            }
+
+            int jobCount = 0;
+            int noticeCount = 0;
+            foreach ((int? userId, long days) in periods)
+            {
+                string condition = userId is null ? "NOT (j.user_id = ANY (@user_ids))" : "j.user_id = @user_id";
+
+                List<Guid> ids_Notice = [];
+                string commandText_Notice = $@"
+                    SELECT j.id FROM {Constants.TableName.Job} j
+                    WHERE j.status >= 10 AND j.workflow_id IS NULL AND {condition}
+                      AND j.finished_at < now() - @notice_age AND j.finished_at >= now() - @age
+                      AND NOT EXISTS (SELECT 1 FROM {Constants.TableName.Event} e WHERE e.job_id = j.id AND e.type = 15);";
+
+                await using (NpgsqlCommand npgsqlCommand = new(commandText_Notice, npgsqlConnection))
+                {
+                    npgsqlCommand.CommandTimeout = commandTimeout;
+                    npgsqlCommand.Parameters.Add(new NpgsqlParameter("user_ids", NpgsqlDbType.Array | NpgsqlDbType.Integer) { Value = userIds.ToArray() });
+                    npgsqlCommand.Parameters.Add(new NpgsqlParameter("user_id", NpgsqlDbType.Integer) { Value = userId ?? 0 });
+                    npgsqlCommand.Parameters.Add(new NpgsqlParameter("age", NpgsqlDbType.Interval) { Value = TimeSpan.FromDays(days) });
+                    npgsqlCommand.Parameters.Add(new NpgsqlParameter("notice_age", NpgsqlDbType.Interval) { Value = TimeSpan.FromDays(Math.Max(0, days - 7)) });
+
+                    await using NpgsqlDataReader npgsqlDataReader = await npgsqlCommand.ExecuteReaderAsync(cancellationToken);
+                    while (await npgsqlDataReader.ReadAsync(cancellationToken))
+                    {
+                        ids_Notice.Add(npgsqlDataReader.GetGuid(0));
+                    }
+                }
+
+                for (int i = 0; i < ids_Notice.Count; i += 1000)
+                {
+                    noticeCount += await npgsqlConnection.InsertNodeJobEventAsync(ids_Notice.Skip(i).Take(1000), NodeEventType.JobDeletionUpcoming, NodeEventSeverity.Info, NodeEventActor.System, commandTimeout, cancellationToken);
+                }
+
+                string commandText_Job = $"DELETE FROM {Constants.TableName.Job} j WHERE j.status >= 10 AND j.finished_at < now() - @age AND {condition};";
+                await using (NpgsqlCommand npgsqlCommand = new(commandText_Job, npgsqlConnection))
+                {
+                    npgsqlCommand.CommandTimeout = commandTimeout;
+                    npgsqlCommand.Parameters.Add(new NpgsqlParameter("user_ids", NpgsqlDbType.Array | NpgsqlDbType.Integer) { Value = userIds.ToArray() });
+                    npgsqlCommand.Parameters.Add(new NpgsqlParameter("user_id", NpgsqlDbType.Integer) { Value = userId ?? 0 });
+                    npgsqlCommand.Parameters.Add(new NpgsqlParameter("age", NpgsqlDbType.Interval) { Value = TimeSpan.FromDays(days) });
+                    jobCount += await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
+                }
+            }
+
+            NodeSettingResult nodeSettingResult_Event = nodeSettingResults.First(x => x.Key == "retention.eventDays");
+
+            string commandText_Event = $"DELETE FROM {Constants.TableName.Event} WHERE created_at < now() - @age AND NOT (severity = 4 AND resolved_at IS NULL) AND NOT (severity = 5 AND read_at IS NULL);";
+            string commandText_Access = $"DELETE FROM {Constants.TableName.NodeAccess} WHERE revoked_at < now() - interval '30 days' OR (accepted_at IS NULL AND invitation_expires_at < now() - interval '30 days');";
+            string commandText_Node = $"DELETE FROM {Constants.TableName.Node} WHERE revoked_at < now() - interval '30 days';";
+            string commandText_Session = $"DELETE FROM {Constants.TableName.NodeSession} WHERE expires_at < now();";
+            string commandText_Pairing = $"DELETE FROM {Constants.TableName.Pairing} WHERE expires_at < now() OR token_issued_at < now() - interval '2 minutes';";
+
+            int[] counts = new int[5];
+            string?[] commandTexts = [nodeSettingResult_Event.IsOutOfRange ? null : commandText_Event, commandText_Access, commandText_Node, commandText_Session, commandText_Pairing];
+            for (int i = 0; i < commandTexts.Length; i++)
+            {
+                if (commandTexts[i] is not string commandText)
+                {
+                    continue;
+                }
+
+                await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);
+                npgsqlCommand.CommandTimeout = commandTimeout;
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("age", NpgsqlDbType.Interval) { Value = TimeSpan.FromDays(nodeSettingResult_Event.Value) });
+                counts[i] = await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
+            }
+
+            List<string?> contentPaths = [];
+            string commandText_Package = $@"
+                DELETE FROM {Constants.TableName.Package} p
+                WHERE p.owner_user_id IS NOT NULL AND p.disabled_at IS NOT NULL AND NOT EXISTS (SELECT 1 FROM {Constants.TableName.Job} j WHERE j.package_id = p.id)
+                RETURNING content_path;";
+
+            await using (NpgsqlCommand npgsqlCommand = new(commandText_Package, npgsqlConnection))
+            {
+                npgsqlCommand.CommandTimeout = commandTimeout;
+
+                await using NpgsqlDataReader npgsqlDataReader = await npgsqlCommand.ExecuteReaderAsync(cancellationToken);
+                while (await npgsqlDataReader.ReadAsync(cancellationToken))
+                {
+                    contentPaths.Add(npgsqlDataReader.IsDBNull(0) ? null : npgsqlDataReader.GetString(0));
+                }
+            }
+
+            foreach (string? contentPath in contentPaths)
+            {
+                if (contentPath is null)
+                {
+                    continue;
+                }
+
+                try
+                {
+                    File.Delete(contentPath);
+                }
+                catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+                {
+                    Serilog.Modify.Log(exception, "{Method}: the package file {ContentPath} was not deleted", nameof(DeleteExpiredNodeDataAsync), contentPath);
+                }
+            }
+
+            return new NodeRetentionResult(jobCount, noticeCount, counts[0], counts[2], counts[1], contentPaths.Count, counts[3], counts[4]);
+        }
+    }
+}

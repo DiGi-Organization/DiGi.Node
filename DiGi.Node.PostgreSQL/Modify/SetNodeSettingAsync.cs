@@ -69,7 +69,7 @@ namespace DiGi.Node.PostgreSQL
                 await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
             }
 
-            List<NodeSettingResult>? nodeSettingResults = await npgsqlConnection.NodeSettingResultsAsync(nodeUser?.UserId, commandTimeout, cancellationToken);
+            List<NodeSettingResult>? nodeSettingResults = await npgsqlConnection.NodeSettingResultsAsync(nodeUser?.UserId, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
             NodeSettingResult? nodeSettingResult = nodeSettingResults?.FirstOrDefault(x => string.Equals(x.Key, key, StringComparison.Ordinal));
             if (nodeSettingResults is null || nodeSettingResult is null)
             {
@@ -94,7 +94,14 @@ namespace DiGi.Node.PostgreSQL
                 return new NodeSettingChangeResult(NodeSettingChangeOutcome.NotAllowed);
             }
 
-            Dictionary<string, long> values = nodeSettingResults.ToDictionary(x => x.Key!, x => x.Value, StringComparer.Ordinal);
+            // A shortening that still waits counts here, so both sides of a pair can be shortened at once; a read keeps the pair in order until both apply.
+            List<NodeSettingResult>? nodeSettingResults_Pending = await npgsqlConnection.NodeSettingResultsAsync(nodeUser?.UserId, DiGi.Node.Constants.Duration.RetentionDelay, commandTimeout, cancellationToken);
+            if (nodeSettingResults_Pending is null)
+            {
+                return new NodeSettingChangeResult(NodeSettingChangeOutcome.Unavailable);
+            }
+
+            Dictionary<string, long> values = nodeSettingResults_Pending.ToDictionary(x => x.Key!, x => x.Value, StringComparer.Ordinal);
             values[key!] = nodeSettingResult_Changed.Value;
             if (DiGi.Node.Query.NodeSettingConflict(values) is List<string> keys && keys.Contains(key!))
             {

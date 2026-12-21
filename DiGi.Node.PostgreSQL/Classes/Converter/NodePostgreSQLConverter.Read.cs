@@ -116,10 +116,11 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <para>Without a stored value a setting has its default. Where the values of two levels break a pair of settings that depend on each other, the stricter value counts for both (24 §7 rule 3). A stored value outside its range is logged as an error.</para>
         /// </summary>
         /// <param name="userId">The account, or null for the values for everybody.</param>
+        /// <param name="ahead">How far ahead to look, so that a change that still waits counts, or null for the values in effect now.</param>
         /// <param name="commandTimeout">The timeout of the command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>The settings, or null when the stored values could not be read or without a connection; a caller then deletes nothing and adds nothing.</returns>
-        public async Task<List<DiGi.Node.Classes.NodeSettingResult>?> NodeSettingResultsAsync(int? userId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public async Task<List<DiGi.Node.Classes.NodeSettingResult>?> NodeSettingResultsAsync(int? userId, TimeSpan? ahead = null, int commandTimeout = 30, CancellationToken cancellationToken = default)
         {
             await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
             if (npgsqlConnection is null)
@@ -128,7 +129,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await DiGi.Node.PostgreSQL.Query.NodeSettingResultsAsync(npgsqlConnection, userId, commandTimeout, cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeSettingResultsAsync(npgsqlConnection, userId, ahead, commandTimeout, cancellationToken);
         }
 
         /// <summary>

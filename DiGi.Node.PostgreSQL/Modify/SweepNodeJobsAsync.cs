@@ -34,7 +34,7 @@ namespace DiGi.Node.PostgreSQL
             int[]? ids = userIds?.ToArray();
             bool isGrace = nodeStartupGrace?.IsActive == true;
 
-            List<NodeSettingResult>? nodeSettingResults = await npgsqlConnection.NodeSettingResultsAsync(null, commandTimeout, cancellationToken);
+            List<NodeSettingResult>? nodeSettingResults = await npgsqlConnection.NodeSettingResultsAsync(null, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
             bool? isStopped = await npgsqlConnection.IsNodeServiceStoppedAsync(commandTimeout, cancellationToken);
 
             await using NpgsqlTransaction npgsqlTransaction = await npgsqlConnection.BeginTransactionAsync(cancellationToken);

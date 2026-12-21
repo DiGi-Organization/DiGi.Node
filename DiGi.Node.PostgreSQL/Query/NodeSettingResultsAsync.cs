@@ -17,10 +17,11 @@ namespace DiGi.Node.PostgreSQL
         /// </summary>
         /// <param name="npgsqlConnection">The open connection.</param>
         /// <param name="userId">The account, or null for the values for everybody.</param>
+        /// <param name="ahead">How far ahead to look, so that a change that still waits counts, or null for the values in effect now.</param>
         /// <param name="commandTimeout">The timeout of the command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>The settings, or null when the stored values could not be read; a caller then deletes nothing and adds nothing.</returns>
-        public static async Task<List<NodeSettingResult>?> NodeSettingResultsAsync(this NpgsqlConnection? npgsqlConnection, int? userId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public static async Task<List<NodeSettingResult>?> NodeSettingResultsAsync(this NpgsqlConnection? npgsqlConnection, int? userId, TimeSpan? ahead = null, int commandTimeout = 30, CancellationToken cancellationToken = default)
         {
             if (npgsqlConnection is null)
             {
@@ -28,7 +29,7 @@ namespace DiGi.Node.PostgreSQL
             }
 
             string commandText = $@"
-                SELECT key, source, value, previous_value, effective_at, now() AS now
+                SELECT key, source, value, previous_value, effective_at, now() + @ahead AS now
                 FROM {Constants.TableName.Setting}
                 WHERE user_id IS NULL OR user_id = @user_id;";
 
@@ -38,6 +39,8 @@ namespace DiGi.Node.PostgreSQL
             {
                 npgsqlCommand.CommandTimeout = commandTimeout;
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("user_id", NpgsqlDbType.Integer) { Value = (object?)userId ?? DBNull.Value });
+
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("ahead", NpgsqlDbType.Interval) { Value = ahead ?? TimeSpan.Zero });
 
                 try
                 {

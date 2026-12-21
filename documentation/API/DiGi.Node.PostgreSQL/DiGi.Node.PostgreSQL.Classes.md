@@ -480,6 +480,33 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the tables exist, false without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DeleteExpiredNodeDataAsync(int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.DeleteExpiredNodeDataAsync\(int, CancellationToken\) Method
+
+Deletes what is older than its retention period\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeRetentionResult?> DeleteExpiredNodeDataAsync(int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DeleteExpiredNodeDataAsync(int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DeleteExpiredNodeDataAsync(int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeRetentionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeRetentionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeRetentionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What was deleted, or null when the settings could not be read\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.FailNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.FailNodeJobAsync\(Guid, Guid, Guid, NodeJobReason, string, string, string, NodeJobMeasures, int, CancellationToken\) Method
@@ -995,32 +1022,38 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.Node](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.node 'DiGi\.Node\.Classes\.Node')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The usable machines ordered by creation and identifier, an empty list when there is none or the table is missing, or null without a connection\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeSettingResultsAsync(System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeSettingResultsAsync(System.Nullable_int_,System.Nullable_System.TimeSpan_,int,System.Threading.CancellationToken)'></a>
 
-## NodePostgreSQLConverter\.NodeSettingResultsAsync\(Nullable\<int\>, int, CancellationToken\) Method
+## NodePostgreSQLConverter\.NodeSettingResultsAsync\(Nullable\<int\>, Nullable\<TimeSpan\>, int, CancellationToken\) Method
 
 Gets every setting as it counts now, for an account or for everybody\.
 
 Without a stored value a setting has its default. Where the values of two levels break a pair of settings that depend on each other, the stricter value counts for both (24 §7 rule 3). A stored value outside its range is logged as an error.
 
 ```csharp
-public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.Classes.NodeSettingResult>?> NodeSettingResultsAsync(System.Nullable<int> userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.Classes.NodeSettingResult>?> NodeSettingResultsAsync(System.Nullable<int> userId, System.Nullable<System.TimeSpan> ahead=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeSettingResultsAsync(System.Nullable_int_,int,System.Threading.CancellationToken).userId'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeSettingResultsAsync(System.Nullable_int_,System.Nullable_System.TimeSpan_,int,System.Threading.CancellationToken).userId'></a>
 
 `userId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The account, or null for the values for everybody\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeSettingResultsAsync(System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeSettingResultsAsync(System.Nullable_int_,System.Nullable_System.TimeSpan_,int,System.Threading.CancellationToken).ahead'></a>
+
+`ahead` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+How far ahead to look, so that a change that still waits counts, or null for the values in effect now\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeSettingResultsAsync(System.Nullable_int_,System.Nullable_System.TimeSpan_,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The timeout of the command in seconds\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeSettingResultsAsync(System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeSettingResultsAsync(System.Nullable_int_,System.Nullable_System.TimeSpan_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -1029,6 +1062,39 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeSettingResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingresult 'DiGi\.Node\.Classes\.NodeSettingResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The settings, or null when the stored values could not be read or without a connection; a caller then deletes nothing and adds nothing\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ReconcileNodeAccountsAsync(DiGi.Node.Interfaces.IUserDirectory,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.ReconcileNodeAccountsAsync\(IUserDirectory, int, CancellationToken\) Method
+
+Brings node\_main in line with the accounts that exist\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeReconcileResult?> ReconcileNodeAccountsAsync(DiGi.Node.Interfaces.IUserDirectory? userDirectory, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ReconcileNodeAccountsAsync(DiGi.Node.Interfaces.IUserDirectory,int,System.Threading.CancellationToken).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The directory of the accounts\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ReconcileNodeAccountsAsync(DiGi.Node.Interfaces.IUserDirectory,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ReconcileNodeAccountsAsync(DiGi.Node.Interfaces.IUserDirectory,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeReconcileResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeReconcileResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeReconcileResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What changed, or null when nothing could be done\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ResetNodeSettingAsync(string,DiGi.Node.Enums.NodeSettingSource,DiGi.Node.Classes.NodeUser,string,int,System.Threading.CancellationToken)'></a>
 
@@ -1535,6 +1601,284 @@ public class NodePostgreSQLConverterManager : DiGi.PostgreSQL.Classes.PostgreSQL
 ```
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.PostgreSQL\.Classes\.PostgreSQLConverterManager&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.classes.postgresqlconvertermanager-1 'DiGi\.PostgreSQL\.Classes\.PostgreSQLConverterManager\`1')[INodePostgreSQLConverter](DiGi.Node.PostgreSQL.Interfaces.md#DiGi.Node.PostgreSQL.Interfaces.INodePostgreSQLConverter 'DiGi\.Node\.PostgreSQL\.Interfaces\.INodePostgreSQLConverter')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.classes.postgresqlconvertermanager-1 'DiGi\.PostgreSQL\.Classes\.PostgreSQLConverterManager\`1') → NodePostgreSQLConverterManager
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeReconcileResult'></a>
+
+## NodeReconcileResult Class
+
+What one reconciliation of the accounts changed\.
+
+```csharp
+public class NodeReconcileResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeReconcileResult
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeReconcileResult.NodeReconcileResult(int,int,int,int)'></a>
+
+## NodeReconcileResult\(int, int, int, int\) Constructor
+
+Initializes a new instance of the [NodeReconcileResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeReconcileResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeReconcileResult') class\.
+
+```csharp
+public NodeReconcileResult(int missingCount, int restoredCount, int releasedCount, int deletedCount);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeReconcileResult.NodeReconcileResult(int,int,int,int).missingCount'></a>
+
+`missingCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The accounts newly found missing\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeReconcileResult.NodeReconcileResult(int,int,int,int).restoredCount'></a>
+
+`restoredCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The missing accounts that are back\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeReconcileResult.NodeReconcileResult(int,int,int,int).releasedCount'></a>
+
+`releasedCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The accounts whose machines, grants and unfinished jobs were ended after the grace\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeReconcileResult.NodeReconcileResult(int,int,int,int).deletedCount'></a>
+
+`deletedCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The accounts whose remaining data was deleted\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeReconcileResult.DeletedCount'></a>
+
+## NodeReconcileResult\.DeletedCount Property
+
+Gets the accounts whose remaining data was deleted\.
+
+```csharp
+public int DeletedCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeReconcileResult.MissingCount'></a>
+
+## NodeReconcileResult\.MissingCount Property
+
+Gets the accounts newly found missing\.
+
+```csharp
+public int MissingCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeReconcileResult.ReleasedCount'></a>
+
+## NodeReconcileResult\.ReleasedCount Property
+
+Gets the accounts whose machines, grants and unfinished jobs were ended after the grace\.
+
+```csharp
+public int ReleasedCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeReconcileResult.RestoredCount'></a>
+
+## NodeReconcileResult\.RestoredCount Property
+
+Gets the missing accounts that are back\.
+
+```csharp
+public int RestoredCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult'></a>
+
+## NodeRetentionResult Class
+
+What one pass of the retention clean\-up deleted\.
+
+```csharp
+public class NodeRetentionResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeRetentionResult
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.NodeRetentionResult(int,int,int,int,int,int,int,int)'></a>
+
+## NodeRetentionResult\(int, int, int, int, int, int, int, int\) Constructor
+
+Initializes a new instance of the [NodeRetentionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeRetentionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeRetentionResult') class\.
+
+```csharp
+public NodeRetentionResult(int jobCount, int noticeCount, int eventCount, int nodeCount, int accessCount, int packageCount, int sessionCount, int pairingCount);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.NodeRetentionResult(int,int,int,int,int,int,int,int).jobCount'></a>
+
+`jobCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The finished jobs deleted, with their logs and claim history\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.NodeRetentionResult(int,int,int,int,int,int,int,int).noticeCount'></a>
+
+`noticeCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The jobs whose creators were told that they will be deleted\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.NodeRetentionResult(int,int,int,int,int,int,int,int).eventCount'></a>
+
+`eventCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The events deleted\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.NodeRetentionResult(int,int,int,int,int,int,int,int).nodeCount'></a>
+
+`nodeCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The revoked machines deleted\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.NodeRetentionResult(int,int,int,int,int,int,int,int).accessCount'></a>
+
+`accessCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The ended grants and invitations deleted\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.NodeRetentionResult(int,int,int,int,int,int,int,int).packageCount'></a>
+
+`packageCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The withdrawn scripts of users deleted\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.NodeRetentionResult(int,int,int,int,int,int,int,int).sessionCount'></a>
+
+`sessionCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The expired sessions deleted\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.NodeRetentionResult(int,int,int,int,int,int,int,int).pairingCount'></a>
+
+`pairingCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The finished pairings deleted\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.AccessCount'></a>
+
+## NodeRetentionResult\.AccessCount Property
+
+Gets the ended grants and invitations deleted\.
+
+```csharp
+public int AccessCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.EventCount'></a>
+
+## NodeRetentionResult\.EventCount Property
+
+Gets the events deleted\.
+
+```csharp
+public int EventCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.JobCount'></a>
+
+## NodeRetentionResult\.JobCount Property
+
+Gets the finished jobs deleted, with their logs and claim history\.
+
+```csharp
+public int JobCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.NodeCount'></a>
+
+## NodeRetentionResult\.NodeCount Property
+
+Gets the revoked machines deleted\.
+
+```csharp
+public int NodeCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.NoticeCount'></a>
+
+## NodeRetentionResult\.NoticeCount Property
+
+Gets the jobs whose creators were told that they will be deleted\.
+
+```csharp
+public int NoticeCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.PackageCount'></a>
+
+## NodeRetentionResult\.PackageCount Property
+
+Gets the withdrawn scripts of users deleted\.
+
+```csharp
+public int PackageCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.PairingCount'></a>
+
+## NodeRetentionResult\.PairingCount Property
+
+Gets the finished pairings deleted\.
+
+```csharp
+public int PairingCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeRetentionResult.SessionCount'></a>
+
+## NodeRetentionResult\.SessionCount Property
+
+Gets the expired sessions deleted\.
+
+```csharp
+public int SessionCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodeSettingChangeResult'></a>
 
