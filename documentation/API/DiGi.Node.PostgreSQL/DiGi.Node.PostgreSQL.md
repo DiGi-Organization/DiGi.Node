@@ -886,7 +886,7 @@ What became of the change, and the job after it\.
 
 Deletes what is older than its retention period \(05 §5\)\. Run it once a day\.
 
-Finished jobs go after the `retention.jobDays` of their account, and their creators are told seven days before. Events go after `retention.eventDays`, except unresolved decisions and unread security events. Revoked machines and grants go after 30 days; expired sessions, finished pairings and withdrawn scripts no job uses go at once. When the settings cannot be read, nothing is deleted, and a value outside its range deletes nothing of what it covers.
+Finished jobs go after the `retention.jobDays` of their account, and their creators are told seven days before. Events go after `retention.eventDays`, except unresolved decisions and unread security events. Revoked machines and grants go after 30 days; expired sessions, finished pairings and withdrawn scripts no job uses go at once. When the settings cannot be read, nothing is deleted, and a value outside its range counts as the nearest end of the range.
 
 ```csharp
 public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeRetentionResult?> DeleteExpiredNodeDataAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));

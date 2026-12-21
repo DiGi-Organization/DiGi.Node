@@ -58,6 +58,12 @@ namespace DiGi.Node.PostgreSQL
                 {
                     return null;
                 }
+                catch (PostgresException postgresException)
+                {
+                    // Unreadable: the caller deletes nothing and opens nothing (24 §7).
+                    Serilog.Modify.Log(postgresException, "{Method}: the settings could not be read", nameof(NodeSettingResultsAsync));
+                    return null;
+                }
             }
 
             List<NodeSettingResult> result = [];

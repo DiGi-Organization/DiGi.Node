@@ -77,7 +77,7 @@ namespace DiGi.Node.PostgreSQL
                     continue;
                 }
 
-                string commandText_Email = string.Join(" ", columns.Where(x => x.Email is not null).Select(x => $"UPDATE {x.Table} SET {x.Email} = @email WHERE {x.Column} = @user_id AND {x.Email} IS DISTINCT FROM @email;"));
+                string commandText_Email = string.Join(" ", columns.Where(x => x.Email is not null).Select(x => $"UPDATE {x.Table} SET {x.Email} = @email WHERE {x.Column} = @user_id;"));
 
                 await using NpgsqlCommand npgsqlCommand = new(commandText_Email, npgsqlConnection);
                 npgsqlCommand.CommandTimeout = commandTimeout;
@@ -92,11 +92,13 @@ namespace DiGi.Node.PostgreSQL
 
             // 1. Back again.
             int restoredCount;
-            await using (NpgsqlCommand npgsqlCommand = new($"DELETE FROM {Constants.TableName.OrphanedAccount} WHERE user_id = ANY (@user_ids);", npgsqlConnection, npgsqlTransaction))
+            restoredCount = 0;
+            foreach (int[] userIds_Batch in userIds_Existing.Chunk(1000))
             {
+                await using NpgsqlCommand npgsqlCommand = new($"DELETE FROM {Constants.TableName.OrphanedAccount} WHERE user_id = ANY (@user_ids);", npgsqlConnection, npgsqlTransaction);
                 npgsqlCommand.CommandTimeout = commandTimeout;
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("user_ids", NpgsqlDbType.Array | NpgsqlDbType.Integer) { Value = userIds_Existing.ToArray() });
-                restoredCount = await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("user_ids", NpgsqlDbType.Array | NpgsqlDbType.Integer) { Value = userIds_Batch });
+                restoredCount += await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
             }
 
             // 2. Released by an earlier run: delete what is left.

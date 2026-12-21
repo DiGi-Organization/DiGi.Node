@@ -16,7 +16,7 @@ namespace DiGi.Node.PostgreSQL
     {
         /// <summary>
         /// Deletes what is older than its retention period (05 §5). Run it once a day.
-        /// <para>Finished jobs go after the <c>retention.jobDays</c> of their account, and their creators are told seven days before. Events go after <c>retention.eventDays</c>, except unresolved decisions and unread security events. Revoked machines and grants go after 30 days; expired sessions, finished pairings and withdrawn scripts no job uses go at once. When the settings cannot be read, nothing is deleted, and a value outside its range deletes nothing of what it covers.</para>
+        /// <para>Finished jobs go after the <c>retention.jobDays</c> of their account, and their creators are told seven days before. Events go after <c>retention.eventDays</c>, except unresolved decisions and unread security events. Revoked machines and grants go after 30 days; expired sessions, finished pairings and withdrawn scripts no job uses go at once. When the settings cannot be read, nothing is deleted, and a value outside its range counts as the nearest end of the range.</para>
         /// </summary>
         /// <param name="npgsqlConnection">The open connection.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
@@ -50,15 +50,12 @@ namespace DiGi.Node.PostgreSQL
 
             List<(int? UserId, long Days)> periods = [];
             NodeSettingResult nodeSettingResult_Platform = nodeSettingResults.First(x => x.Key == "retention.jobDays");
-            if (!nodeSettingResult_Platform.IsOutOfRange)
-            {
-                periods.Add((null, nodeSettingResult_Platform.Value));
-            }
+            periods.Add((null, nodeSettingResult_Platform.Value));
 
             foreach (int userId in userIds)
             {
                 NodeSettingResult? nodeSettingResult = (await npgsqlConnection.NodeSettingResultsAsync(userId, commandTimeout: commandTimeout, cancellationToken: cancellationToken))?.First(x => x.Key == "retention.jobDays");
-                if (nodeSettingResult is not null && !nodeSettingResult.IsOutOfRange)
+                if (nodeSettingResult is not null)
                 {
                     periods.Add((userId, nodeSettingResult.Value));
                 }
@@ -92,10 +89,7 @@ namespace DiGi.Node.PostgreSQL
                     }
                 }
 
-                for (int i = 0; i < ids_Notice.Count; i += 1000)
-                {
-                    noticeCount += await npgsqlConnection.InsertNodeJobEventAsync(ids_Notice.Skip(i).Take(1000), NodeEventType.JobDeletionUpcoming, NodeEventSeverity.Info, NodeEventActor.System, commandTimeout, cancellationToken);
-                }
+                noticeCount += await npgsqlConnection.InsertNodeJobEventAsync(ids_Notice, NodeEventType.JobDeletionUpcoming, NodeEventSeverity.Info, NodeEventActor.System, commandTimeout, cancellationToken);
 
                 string commandText_Job = $"DELETE FROM {Constants.TableName.Job} j WHERE j.status >= 10 AND j.finished_at < now() - @age AND {condition};";
                 await using (NpgsqlCommand npgsqlCommand = new(commandText_Job, npgsqlConnection))
@@ -117,15 +111,10 @@ namespace DiGi.Node.PostgreSQL
             string commandText_Pairing = $"DELETE FROM {Constants.TableName.Pairing} WHERE expires_at < now() OR token_issued_at < now() - interval '2 minutes';";
 
             int[] counts = new int[5];
-            string?[] commandTexts = [nodeSettingResult_Event.IsOutOfRange ? null : commandText_Event, commandText_Access, commandText_Node, commandText_Session, commandText_Pairing];
+            string[] commandTexts = [commandText_Event, commandText_Access, commandText_Node, commandText_Session, commandText_Pairing];
             for (int i = 0; i < commandTexts.Length; i++)
             {
-                if (commandTexts[i] is not string commandText)
-                {
-                    continue;
-                }
-
-                await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);
+                await using NpgsqlCommand npgsqlCommand = new(commandTexts[i], npgsqlConnection);
                 npgsqlCommand.CommandTimeout = commandTimeout;
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("age", NpgsqlDbType.Interval) { Value = TimeSpan.FromDays(nodeSettingResult_Event.Value) });
                 counts[i] = await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);

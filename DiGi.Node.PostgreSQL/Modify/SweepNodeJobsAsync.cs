@@ -182,7 +182,7 @@ namespace DiGi.Node.PostgreSQL
 
             // The history row of each claim that ended here takes the job's new status and reason.
             Guid[] ids_Claim = rows_Lease.Concat(rows_Window).Select(x => x.Id).ToArray();
-            if (ids_Claim.Length != 0)
+            foreach (Guid[] ids_Batch in ids_Claim.Chunk(1000))
             {
                 string commandText = $@"
                     UPDATE {Constants.TableName.JobClaim} c SET ended_at = COALESCE(c.ended_at, now()), end_status = j.status, reason = j.reason
@@ -191,7 +191,7 @@ namespace DiGi.Node.PostgreSQL
 
                 await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection, npgsqlTransaction);
                 npgsqlCommand.CommandTimeout = commandTimeout;
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("ids", NpgsqlDbType.Array | NpgsqlDbType.Uuid) { Value = ids_Claim });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("ids", NpgsqlDbType.Array | NpgsqlDbType.Uuid) { Value = ids_Batch });
                 await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
             }
 

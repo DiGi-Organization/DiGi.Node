@@ -45,14 +45,19 @@ namespace DiGi.Node.PostgreSQL
                 LEFT JOIN {Constants.TableName.Node} n ON n.id = j.claimed_node_id
                 WHERE j.id = ANY(@ids) AND j.workflow_id IS NULL;";
 
-            await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);
-            npgsqlCommand.CommandTimeout = commandTimeout;
-            npgsqlCommand.Parameters.Add(new NpgsqlParameter("ids", NpgsqlDbType.Array | NpgsqlDbType.Uuid) { Value = ids });
-            npgsqlCommand.Parameters.Add(new NpgsqlParameter("type", NpgsqlDbType.Smallint) { Value = (short)nodeEventType });
-            npgsqlCommand.Parameters.Add(new NpgsqlParameter("severity", NpgsqlDbType.Smallint) { Value = (short)nodeEventSeverity });
-            npgsqlCommand.Parameters.Add(new NpgsqlParameter("actor", NpgsqlDbType.Smallint) { Value = (short)nodeEventActor });
+            int result = 0;
+            foreach (Guid[] ids_Batch in ids.Chunk(1000))
+            {
+                await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);
+                npgsqlCommand.CommandTimeout = commandTimeout;
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("ids", NpgsqlDbType.Array | NpgsqlDbType.Uuid) { Value = ids_Batch });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("type", NpgsqlDbType.Smallint) { Value = (short)nodeEventType });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("severity", NpgsqlDbType.Smallint) { Value = (short)nodeEventSeverity });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("actor", NpgsqlDbType.Smallint) { Value = (short)nodeEventActor });
+                result += await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
+            }
 
-            return await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
+            return result;
         }
     }
 }

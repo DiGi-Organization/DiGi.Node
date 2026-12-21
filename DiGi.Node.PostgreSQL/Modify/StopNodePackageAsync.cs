@@ -83,10 +83,11 @@ namespace DiGi.Node.PostgreSQL
                 FROM {Constants.TableName.Job} j
                 WHERE j.id = ANY (@ids) AND c.id = j.claim_id;";
 
-            await using (NpgsqlCommand npgsqlCommand = new(commandText_Claim, npgsqlConnection, npgsqlTransaction))
+            foreach (Guid[] ids_Batch in ids.Chunk(1000))
             {
+                await using NpgsqlCommand npgsqlCommand = new(commandText_Claim, npgsqlConnection, npgsqlTransaction);
                 npgsqlCommand.CommandTimeout = commandTimeout;
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("ids", NpgsqlDbType.Array | NpgsqlDbType.Uuid) { Value = ids.ToArray() });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("ids", NpgsqlDbType.Array | NpgsqlDbType.Uuid) { Value = ids_Batch });
                 await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
             }
 
