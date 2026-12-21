@@ -145,13 +145,14 @@ namespace DiGi.Node.PostgreSQL
                 ["effectiveAt"] = effectiveAt?.ToString("O", CultureInfo.InvariantCulture),
             };
 
-            if (nodeSettingSource == NodeSettingSource.Account && nodeSettingResult_Changed.Value != nodeSettingResult.Value && !isDelayed)
+            // The account is told of a change of its own values (24 §7 rule 5): the operator's value for it, and the user's own.
+            if (nodeSettingSource != NodeSettingSource.Platform && nodeSettingResult_Changed.Value != nodeSettingResult.Value && !isDelayed)
             {
-                await npgsqlConnection.InsertNodeEventAsync(nodeUser, NodeEventType.SettingChanged, NodeEventSeverity.Notice, NodeEventActor.System, data, commandTimeout, cancellationToken);
+                await npgsqlConnection.InsertNodeEventAsync(nodeUser, NodeEventType.SettingChanged, NodeEventSeverity.Notice, nodeSettingSource == NodeSettingSource.User ? NodeEventActor.User : NodeEventActor.System, data, commandTimeout, cancellationToken);
             }
-            else if (isDelayed && nodeSettingSource == NodeSettingSource.Account)
+            else if (isDelayed && nodeSettingSource != NodeSettingSource.Platform)
             {
-                await npgsqlConnection.InsertNodeEventAsync(nodeUser, NodeEventType.RetentionShortened, NodeEventSeverity.Notice, NodeEventActor.System, data, commandTimeout, cancellationToken);
+                await npgsqlConnection.InsertNodeEventAsync(nodeUser, NodeEventType.RetentionShortened, NodeEventSeverity.Notice, nodeSettingSource == NodeSettingSource.User ? NodeEventActor.User : NodeEventActor.System, data, commandTimeout, cancellationToken);
             }
             else if (isDelayed && isPlatform)
             {

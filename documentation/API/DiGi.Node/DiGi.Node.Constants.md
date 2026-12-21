@@ -458,6 +458,19 @@ public static readonly TimeSpan SessionFailureWindow;
 #### Field Value
 [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
+<a name='DiGi.Node.Constants.Duration.SettingRenewal'></a>
+
+## Duration\.SettingRenewal Field
+
+How long the server keeps the settings for everybody in memory before it reads them again \(24 §6\)\.
+
+```csharp
+public static readonly TimeSpan SettingRenewal;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
 <a name='DiGi.Node.Constants.Duration.StartGrace'></a>
 
 ## Duration\.StartGrace Field

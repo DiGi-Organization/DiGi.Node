@@ -35,6 +35,33 @@ The reader positioned on the row, or null\.
 [DiGi\.Node\.Classes\.Node](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.node 'DiGi\.Node\.Classes\.Node')  
 The contract of the current row, or null without a reader\.
 
+<a name='DiGi.Node.PostgreSQL.Create.NodeEvent(thisNpgsql.NpgsqlDataReader,bool)'></a>
+
+## Create\.NodeEvent\(this NpgsqlDataReader, bool\) Method
+
+Builds the contract [DiGi\.Node\.Classes\.NodeEvent](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeevent 'DiGi\.Node\.Classes\.NodeEvent') from the current row of a select of `node.event` with the columns `id`, `type`, `severity`, `actor`, `node_id`, `job_id`, `data_text` \(the data as text\), `created_at`, `read_at` and `resolved_at`\. The sentence is rendered from the type and the data by [DiGi\.Node\.Query\.NodeEventText\(DiGi\.Node\.Enums\.NodeEventType,System\.String,DiGi\.Node\.Enums\.NodeEventActor\)](https://learn.microsoft.com/en-us/dotnet/api/digi.node.query.nodeeventtext#digi-node-query-nodeeventtext(digi-node-enums-nodeeventtype-system-string-digi-node-enums-nodeeventactor) 'DiGi\.Node\.Query\.NodeEventText\(DiGi\.Node\.Enums\.NodeEventType,System\.String,DiGi\.Node\.Enums\.NodeEventActor\)')\.
+
+```csharp
+public static DiGi.Node.Classes.NodeEvent? NodeEvent(this Npgsql.NpgsqlDataReader? npgsqlDataReader, bool forMachine=false);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Create.NodeEvent(thisNpgsql.NpgsqlDataReader,bool).npgsqlDataReader'></a>
+
+`npgsqlDataReader` [Npgsql\.NpgsqlDataReader](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqldatareader 'Npgsql\.NpgsqlDataReader')
+
+The reader positioned on the row, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Create.NodeEvent(thisNpgsql.NpgsqlDataReader,bool).forMachine'></a>
+
+`forMachine` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True to build the event as the machine may see it: without its data, without the read and resolved times, which belong to the account that is told \(04 §3, 17 §7\.3\)\.
+
+#### Returns
+[DiGi\.Node\.Classes\.NodeEvent](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeevent 'DiGi\.Node\.Classes\.NodeEvent')  
+The new instance, or null without a reader\.
+
 <a name='DiGi.Node.PostgreSQL.Create.NodeJob(thisNpgsql.NpgsqlDataReader,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_)'></a>
 
 ## Create\.NodeJob\(this NpgsqlDataReader, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>\) Method
@@ -67,6 +94,29 @@ The end of the grace after a start of the server, before which no claim reads as
 #### Returns
 [DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob')  
 The new instance, or null without a reader\.
+
+<a name='DiGi.Node.PostgreSQL.Create.NodeNotificationPreferencesFromJson(string)'></a>
+
+## Create\.NodeNotificationPreferencesFromJson\(string\) Method
+
+Reads the preferences of `node.notification_preference.preferences`: an object whose names are the numbers of categories and whose values are arrays of the numbers of channels\.
+
+The numbers are kept as they are stored, also those this version of the server has no name for (D63): a stored channel is never dropped.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.Node.Classes.NodeNotificationPreference> NodeNotificationPreferencesFromJson(string? json);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Create.NodeNotificationPreferencesFromJson(string).json'></a>
+
+`json` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The stored text, or null\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeNotificationPreference](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodenotificationpreference 'DiGi\.Node\.Classes\.NodeNotificationPreference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The preferences, in the order they are stored; empty when the text is missing or does not have that shape\.
 
 <a name='DiGi.Node.PostgreSQL.Create.NodePackage(thisNpgsql.NpgsqlDataReader)'></a>
 
@@ -1894,6 +1944,59 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The number of machines whose pending key was cleared, or \-1 without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Modify.MarkNodeEventsReadAsync(thisNpgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.MarkNodeEventsReadAsync\(this NpgsqlConnection, int, IEnumerable\<Guid\>, Nullable\<DateTimeOffset\>, int, CancellationToken\) Method
+
+Marks events of one account as read \(04 §6\): the ones named by their ids, or every one written up to a time\.
+
+Only the account's own events are touched; an id that is not one of them is ignored, never reported. An event that is already read keeps the time it was read at. A decision is marked read like any event: it stays a banner until it is resolved, which is another change.
+
+```csharp
+public static System.Threading.Tasks.Task<int> MarkNodeEventsReadAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int userId, System.Collections.Generic.IEnumerable<System.Guid>? ids, System.Nullable<System.DateTimeOffset> upTo, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.MarkNodeEventsReadAsync(thisNpgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.MarkNodeEventsReadAsync(thisNpgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the account that reads\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.MarkNodeEventsReadAsync(thisNpgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).ids'></a>
+
+`ids` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The ids of the events to mark, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.MarkNodeEventsReadAsync(thisNpgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).upTo'></a>
+
+`upTo` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time up to which, inclusive, every event of the account is marked, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.MarkNodeEventsReadAsync(thisNpgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.MarkNodeEventsReadAsync(thisNpgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The number of events that were marked, 0 when neither ids nor a time are given or the table is missing; \-1 without a connection\.
+
 <a name='DiGi.Node.PostgreSQL.Modify.ReconcileNodeAccountsAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.Interfaces.IUserDirectory,int,System.Threading.CancellationToken)'></a>
 
 ## Modify\.ReconcileNodeAccountsAsync\(this NpgsqlConnection, IUserDirectory, int, CancellationToken\) Method
@@ -2419,6 +2522,53 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the token was stored; false when a result of that claim would not be taken, the creator has no access, or the job is gone; null when the input is invalid, without a connection, or when the tables are missing\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeNotificationPreferencesAsync(thisNpgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeNotificationPreference_,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.SetNodeNotificationPreferencesAsync\(this NpgsqlConnection, int, IEnumerable\<NodeNotificationPreference\>, int, CancellationToken\) Method
+
+Stores the notification preferences of an account for the categories given \(17 §6\); the categories not given keep what they had\.
+
+The channels that cannot be muted are stored on whatever was asked (Security always reaches the bell, the tray and e-mail). A channel stored earlier that this version has no name for stays in its category (D63): a client that does not know it cannot send it, and must not lose it. An undefined category or channel is not stored.
+
+```csharp
+public static System.Threading.Tasks.Task<bool> SetNodeNotificationPreferencesAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int userId, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeNotificationPreference>? nodeNotificationPreferences, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeNotificationPreferencesAsync(thisNpgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeNotificationPreference_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeNotificationPreferencesAsync(thisNpgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeNotificationPreference_,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the account\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeNotificationPreferencesAsync(thisNpgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeNotificationPreference_,int,System.Threading.CancellationToken).nodeNotificationPreferences'></a>
+
+`nodeNotificationPreferences` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Node\.Classes\.NodeNotificationPreference](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodenotificationpreference 'DiGi\.Node\.Classes\.NodeNotificationPreference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The preferences to store, one per category; the last one of a category counts\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeNotificationPreferencesAsync(thisNpgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeNotificationPreference_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeNotificationPreferencesAsync(thisNpgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeNotificationPreference_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when they were stored or there was nothing to store; false without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Modify.SetNodePairingTokenIssuedAsync(thisNpgsql.NpgsqlConnection,string,int,System.Threading.CancellationToken)'></a>
 
@@ -3097,6 +3247,59 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when a job could be claimed now, false when none could \(a machine that is gone or not ready included\); null when the answer is unknown: the table is missing or without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Query.HasNodeEventSubjectAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,int,System.Threading.CancellationToken)'></a>
+
+## Query\.HasNodeEventSubjectAsync\(this NpgsqlConnection, int, Nullable\<Guid\>, Nullable\<Guid\>, int, CancellationToken\) Method
+
+Says whether an account knows the machine and the job a feed is filtered by \(04 §6: an id that is not the caller's is answered as one that does not exist\)\.
+
+An account knows a machine through a grant on it, accepted or not, or through an event it was told about it - so the feed of a machine that was removed stays readable - and a job through one of its own jobs or an event about it.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Nullable<bool>> HasNodeEventSubjectAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int userId, System.Nullable<System.Guid> nodeId, System.Nullable<System.Guid> jobId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.HasNodeEventSubjectAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Query.HasNodeEventSubjectAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the account\.
+
+<a name='DiGi.Node.PostgreSQL.Query.HasNodeEventSubjectAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine, or null when the feed is not filtered by one\.
+
+<a name='DiGi.Node.PostgreSQL.Query.HasNodeEventSubjectAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The job, or null when the feed is not filtered by one\.
+
+<a name='DiGi.Node.PostgreSQL.Query.HasNodeEventSubjectAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.HasNodeEventSubjectAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when every id given is known to the account, also when none is given; false when one is not; null when it could not be read or without a connection\.
+
 <a name='DiGi.Node.PostgreSQL.Query.HasNodeJobClaimAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,System.Guid,int,System.Threading.CancellationToken)'></a>
 
 ## Query\.HasNodeJobClaimAsync\(this NpgsqlConnection, Guid, Guid, Guid, int, CancellationToken\) Method
@@ -3367,6 +3570,47 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The serial, 0 when no event was written yet; null when the table is missing or without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeEventSummaryAsync(thisNpgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeEventSummaryAsync\(this NpgsqlConnection, int, int, CancellationToken\) Method
+
+Gets what the bell of an account shows \(04 §6, D62\): how many events wait, whether one of them pins the bell, and whether the page should keep asking\.
+
+An event waits while it is unread and of severity Warning, Decision or Security; a decision that has been resolved no longer waits. It pins the bell when it is a decision or a security event. The page keeps polling when the account has anything to report: an unread event of any severity, a machine, an invitation or a job - an account with none of them asks once per page load.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.Classes.NodeEventSummaryResult?> NodeEventSummaryAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeEventSummaryAsync(thisNpgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeEventSummaryAsync(thisNpgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the account\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeEventSummaryAsync(thisNpgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeEventSummaryAsync(thisNpgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeEventSummaryResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeeventsummaryresult 'DiGi\.Node\.Classes\.NodeEventSummaryResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The summary; zero events, nothing pinned and no polling when the table is missing; null without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Query.NodeFitCondition(string,string,string)'></a>
 
@@ -3858,6 +4102,98 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeKeyResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeKeyResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeKeyResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The key material of the machine, or null when there is no such machine, when the table is missing, or without a connection; a caller that cannot read it gives out nothing\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeMachineEventsAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_long_,int,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeMachineEventsAsync\(this NpgsqlConnection, Guid, Nullable\<long\>, int, int, CancellationToken\) Method
+
+Gets the events about one machine as its tray may show them \(04 §3, 17 §7\.3\), oldest first, those after a cursor\.
+
+Only the events about that machine, told to its active owners (the owners of a machine sit at it); an event told to several owners at once is one event. The event carries its sentence, which is rendered from the data, but not the data itself, and not the read and resolved times, which belong to the account that is told. No other machine's event, no job input or result is in it. A page that is cut keeps every event of the serial it ends on, so the next page starts after it without losing one.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.Classes.NodeEventsResult?> NodeMachineEventsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid nodeId, System.Nullable<long> after=null, int take=50, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeMachineEventsAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_long_,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeMachineEventsAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_long_,int,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The identifier of the machine\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeMachineEventsAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_long_,int,int,System.Threading.CancellationToken).after'></a>
+
+`after` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The serial after which events are read, or null for all\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeMachineEventsAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_long_,int,int,System.Threading.CancellationToken).take'></a>
+
+`take` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+How many events at most, between 1 and the limit of [DiGi\.Node\.Constants\.Limit\.MaxTake](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.limit.maxtake 'DiGi\.Node\.Constants\.Limit\.MaxTake')\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeMachineEventsAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_long_,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeMachineEventsAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_long_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeEventsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeeventsresult 'DiGi\.Node\.Classes\.NodeEventsResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The events with the cursor to continue from: the serial of the last event of a full page, or else the newest serial of any event about the machine \- the number the heartbeat answers \- so a tray that has read the answer is not told again of events it may not see; an empty result when the table is missing; null without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeNotificationPreferencesAsync(thisNpgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeNotificationPreferencesAsync\(this NpgsqlConnection, int, int, CancellationToken\) Method
+
+Gets the notification preferences that count for an account \(17 §6\): the stored ones over the defaults, with the channels that cannot be muted on\.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.Classes.NodeNotificationPreference>?> NodeNotificationPreferencesAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeNotificationPreferencesAsync(thisNpgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeNotificationPreferencesAsync(thisNpgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the account\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeNotificationPreferencesAsync(thisNpgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeNotificationPreferencesAsync(thisNpgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeNotificationPreference](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodenotificationpreference 'DiGi\.Node\.Classes\.NodeNotificationPreference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+One preference per category, see [DiGi\.Node\.Query\.NodeNotificationPreferences\(System\.Collections\.Generic\.IEnumerable\{DiGi\.Node\.Classes\.NodeNotificationPreference\}\)](https://learn.microsoft.com/en-us/dotnet/api/digi.node.query.nodenotificationpreferences#digi-node-query-nodenotificationpreferences(system-collections-generic-ienumerable{digi-node-classes-nodenotificationpreference}) 'DiGi\.Node\.Query\.NodeNotificationPreferences\(System\.Collections\.Generic\.IEnumerable\{DiGi\.Node\.Classes\.NodeNotificationPreference\}\)'); the defaults when the account stored none or the table is missing; null without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Query.NodeOrphanedUserIdsAsync(thisNpgsql.NpgsqlConnection,bool,int,System.Threading.CancellationToken)'></a>
 
@@ -4405,6 +4741,124 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeSettingResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingresult 'DiGi\.Node\.Classes\.NodeSettingResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The settings, or null when the stored values could not be read; a caller then deletes nothing and adds nothing\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeSettingUsagesAsync(thisNpgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeSettingUsagesAsync\(this NpgsqlConnection, int, int, CancellationToken\) Method
+
+Gets what an account uses of the limits that are counted in the database, so nobody meets a limit by surprise \(24 §3\): the machines it owns, its queued and running jobs, and the jobs it created in the last hour\.
+
+The counts are those the limits are checked against when a machine is paired and a job is created.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.Classes.NodeSettingUsage>?> NodeSettingUsagesAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeSettingUsagesAsync(thisNpgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeSettingUsagesAsync(thisNpgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeSettingUsagesAsync(thisNpgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeSettingUsagesAsync(thisNpgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeSettingUsage](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingusage 'DiGi\.Node\.Classes\.NodeSettingUsage')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+One usage per counted limit, keyed by the key of the setting that limits it, or null without a connection or when the counts could not be read\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeUserEventsAsync\(this NpgsqlConnection, int, Nullable\<long\>, int, Nullable\<Guid\>, Nullable\<Guid\>, Nullable\<NodeEventCategory\>, bool, int, CancellationToken\) Method
+
+Gets the activity feed of one account \(17 §7\.3\): its own events, newest first, those newer than a cursor, narrowed by machine, job and category\.
+
+The cursor is the serial of an event, the microseconds since the epoch of its time, the same number the heartbeat answers as `eventSerial`. The feed is the account's own rows, so another account's events never appear whatever the filters say.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.Classes.NodeEventsResult?> NodeUserEventsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int userId, System.Nullable<long> after=null, int take=50, System.Nullable<System.Guid> nodeId=null, System.Nullable<System.Guid> jobId=null, System.Nullable<DiGi.Node.Enums.NodeEventCategory> nodeEventCategory=null, bool excludeSecurity=false, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the account that is told\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).after'></a>
+
+`after` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The serial after which events are read, or null for the newest ones\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).take'></a>
+
+`take` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+How many events at most, between 1 and the limit of [DiGi\.Node\.Constants\.Limit\.MaxTake](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.limit.maxtake 'DiGi\.Node\.Constants\.Limit\.MaxTake')\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine the events are about, or null for every one\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The job the events are about, or null for every one\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).nodeEventCategory'></a>
+
+`nodeEventCategory` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[DiGi\.Node\.Enums\.NodeEventCategory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodeeventcategory 'DiGi\.Node\.Enums\.NodeEventCategory')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The category of the events, or null for every one\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).excludeSecurity'></a>
+
+`excludeSecurity` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True to leave out the events of severity Security, which a personal access token never gets \(04 §6\.1, D115\)\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeEventsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeeventsresult 'DiGi\.Node\.Classes\.NodeEventsResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The events with the cursor to continue from: the serial of the newest event read, or the given serial, or 0, when there was none; an empty result when the table is missing; null without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Query.NodeUserMachineResultsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken)'></a>
 

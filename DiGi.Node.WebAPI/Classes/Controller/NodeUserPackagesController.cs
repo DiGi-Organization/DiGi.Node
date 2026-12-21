@@ -27,6 +27,8 @@ namespace DiGi.Node.WebAPI.Classes
 
         private readonly NodePostgreSQLConverter nodePostgreSQLConverter;
 
+        private readonly NodeSettingCache nodeSettingCache;
+
         private readonly NodeHeartbeatSignal nodeHeartbeatSignal;
 
         private readonly TimeProvider timeProvider;
@@ -44,6 +46,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// </summary>
         /// <param name="nodeServiceState">The settings of the running service.</param>
         /// <param name="nodePostgreSQLConverter">The database of the service.</param>
+        /// <param name="nodeSettingCache">The settings for everybody, kept in memory.</param>
         /// <param name="nodeHeartbeatSignal">The held heartbeats, which count as hearing from a machine.</param>
         /// <param name="timeProvider">The clock of the service.</param>
         /// <param name="userDirectory">The accounts of the platform; null on a host without the user extension.</param>
@@ -53,6 +56,7 @@ namespace DiGi.Node.WebAPI.Classes
         public NodeUserPackagesController(
             NodeServiceState nodeServiceState,
             NodePostgreSQLConverter nodePostgreSQLConverter,
+            NodeSettingCache nodeSettingCache,
             NodeHeartbeatSignal nodeHeartbeatSignal,
             TimeProvider timeProvider,
             IUserDirectory? userDirectory = null,
@@ -62,6 +66,7 @@ namespace DiGi.Node.WebAPI.Classes
         {
             this.nodeServiceState = nodeServiceState;
             this.nodePostgreSQLConverter = nodePostgreSQLConverter;
+            this.nodeSettingCache = nodeSettingCache;
             this.nodeHeartbeatSignal = nodeHeartbeatSignal;
             this.timeProvider = timeProvider;
             this.userDirectory = userDirectory;
@@ -135,7 +140,7 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such script.");
             }
 
-            List<NodeSettingResult>? nodeSettingResults = await nodePostgreSQLConverter.NodeSettingResultsAsync(null, cancellationToken: cancellationToken);
+            List<NodeSettingResult>? nodeSettingResults = await nodeSettingCache.NodeSettingResultsAsync(nodePostgreSQLConverter, cancellationToken);
             List<NodeUserMachineResult>? nodeUserMachineResults = await nodePostgreSQLConverter.NodeUserMachineResultsAsync(nodeUser.UserId, nodeServiceState.NodeStartupGrace.EndsAt, cancellationToken: cancellationToken);
             if (nodeSettingResults is null || nodeUserMachineResults is null)
             {

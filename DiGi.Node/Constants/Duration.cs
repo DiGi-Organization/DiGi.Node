@@ -111,5 +111,10 @@ namespace DiGi.Node.Constants
         /// The shortest time between two accepted checkpoints of a job.
         /// </summary>
         public static readonly TimeSpan Checkpoint = TimeSpan.FromSeconds(30);
+
+        /// <summary>
+        /// How long the server keeps the settings for everybody in memory before it reads them again (24 §6).
+        /// </summary>
+        public static readonly TimeSpan SettingRenewal = TimeSpan.FromSeconds(60);
     }
 }

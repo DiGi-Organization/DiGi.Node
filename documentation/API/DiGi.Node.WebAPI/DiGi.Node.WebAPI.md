@@ -189,6 +189,39 @@ public static string NodeSessionToken();
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The session token\.
 
+<a name='DiGi.Node.WebAPI.Create.NodeSettingErrorContentResult(DiGi.Node.Classes.NodeSettingDefinition,DiGi.Node.Enums.NodeSettingSource,DiGi.Node.PostgreSQL.Classes.NodeSettingChangeResult)'></a>
+
+## Create\.NodeSettingErrorContentResult\(NodeSettingDefinition, NodeSettingSource, NodeSettingChangeResult\) Method
+
+Creates the refusal for a change of a setting that was not stored, naming what is wrong: the range, the pair of settings that disagree, or the limit a user cannot loosen \(24 §6, §7\)\.
+
+```csharp
+public static DiGi.Node.WebAPI.Classes.NodeErrorContentResult? NodeSettingErrorContentResult(DiGi.Node.Classes.NodeSettingDefinition? nodeSettingDefinition, DiGi.Node.Enums.NodeSettingSource nodeSettingSource, DiGi.Node.PostgreSQL.Classes.NodeSettingChangeResult? nodeSettingChangeResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Create.NodeSettingErrorContentResult(DiGi.Node.Classes.NodeSettingDefinition,DiGi.Node.Enums.NodeSettingSource,DiGi.Node.PostgreSQL.Classes.NodeSettingChangeResult).nodeSettingDefinition'></a>
+
+`nodeSettingDefinition` [DiGi\.Node\.Classes\.NodeSettingDefinition](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingdefinition 'DiGi\.Node\.Classes\.NodeSettingDefinition')
+
+The setting that was changed\.
+
+<a name='DiGi.Node.WebAPI.Create.NodeSettingErrorContentResult(DiGi.Node.Classes.NodeSettingDefinition,DiGi.Node.Enums.NodeSettingSource,DiGi.Node.PostgreSQL.Classes.NodeSettingChangeResult).nodeSettingSource'></a>
+
+`nodeSettingSource` [DiGi\.Node\.Enums\.NodeSettingSource](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodesettingsource 'DiGi\.Node\.Enums\.NodeSettingSource')
+
+The level that was changed\.
+
+<a name='DiGi.Node.WebAPI.Create.NodeSettingErrorContentResult(DiGi.Node.Classes.NodeSettingDefinition,DiGi.Node.Enums.NodeSettingSource,DiGi.Node.PostgreSQL.Classes.NodeSettingChangeResult).nodeSettingChangeResult'></a>
+
+`nodeSettingChangeResult` [DiGi\.Node\.PostgreSQL\.Classes\.NodeSettingChangeResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodesettingchangeresult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeSettingChangeResult')
+
+What became of the change\.
+
+#### Returns
+[NodeErrorContentResult](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeErrorContentResult 'DiGi\.Node\.WebAPI\.Classes\.NodeErrorContentResult')  
+The refusal, or null when the change was stored, alone or after the delay\.
+
 <a name='DiGi.Node.WebAPI.Create.NodeUpdateRequiredContentResult(string)'></a>
 
 ## Create\.NodeUpdateRequiredContentResult\(string\) Method
@@ -434,6 +467,35 @@ The request\. This value can be null\.
 #### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The country code, uppercase, or null when the request carries none\.
+
+<a name='DiGi.Node.WebAPI.Query.IsAuthorized(thisDiGi.Node.WebAPI.Classes.NodeAdminConfiguration,string)'></a>
+
+## Query\.IsAuthorized\(this NodeAdminConfiguration, string\) Method
+
+Checks the `key` header of an operator route against the key of `NodeAdmin.json` \(`Coding - WebAPI Simple Authorization.md`\)\.
+
+Fails closed: a missing configuration, [Enabled](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeAdminConfiguration.Enabled 'DiGi\.Node\.WebAPI\.Classes\.NodeAdminConfiguration\.Enabled') off, a blank configured key and a blank or different supplied key all deny. `Enabled` off means "no key check configured", never "let everybody in". The comparison takes the same time whatever part of the key matches, and neither key is logged.
+
+```csharp
+public static bool IsAuthorized(this DiGi.Node.WebAPI.Classes.NodeAdminConfiguration? nodeAdminConfiguration, string? key);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.IsAuthorized(thisDiGi.Node.WebAPI.Classes.NodeAdminConfiguration,string).nodeAdminConfiguration'></a>
+
+`nodeAdminConfiguration` [NodeAdminConfiguration](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeAdminConfiguration 'DiGi\.Node\.WebAPI\.Classes\.NodeAdminConfiguration')
+
+The configuration of the operator routes\.
+
+<a name='DiGi.Node.WebAPI.Query.IsAuthorized(thisDiGi.Node.WebAPI.Classes.NodeAdminConfiguration,string).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The value of the `key` header, or null when the request has none\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True only for an enabled configuration and an exact match of the key\.
 
 <a name='DiGi.Node.WebAPI.Query.IsNodeKeyRotationDue(DiGi.Node.Classes.Node,System.Nullable_System.DateTimeOffset_)'></a>
 
@@ -772,6 +834,27 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeSessionIdentity](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionIdentity 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionIdentity')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The machine and the key that signed the session, or null on every denial path\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeSettingResultsSettable(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingResult_)'></a>
+
+## Query\.NodeSettingResultsSettable\(IEnumerable\<NodeSettingResult\>\) Method
+
+Keeps the settings a route can change or show: those with a level a value may be stored at\. The settings at the machine \(24 §4\) have none, because only the person at the PC changes them\.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.Node.Classes.NodeSettingResult>? NodeSettingResultsSettable(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeSettingResult>? nodeSettingResults);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeSettingResultsSettable(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingResult_).nodeSettingResults'></a>
+
+`nodeSettingResults` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Node\.Classes\.NodeSettingResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingresult 'DiGi\.Node\.Classes\.NodeSettingResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The settings as they count\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeSettingResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingresult 'DiGi\.Node\.Classes\.NodeSettingResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The settings with a stored level, in their order, or null for no settings\.
 
 <a name='DiGi.Node.WebAPI.Query.NodeStatusOptions(thisDiGi.Node.WebAPI.Classes.NodeServiceState,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingResult_,System.DateTimeOffset)'></a>
 

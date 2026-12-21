@@ -87,6 +87,22 @@ public static System.Collections.Generic.List<DiGi.Node.Classes.CapabilityRoute>
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[CapabilityRoute](DiGi.Node.Classes.md#DiGi.Node.Classes.CapabilityRoute 'DiGi\.Node\.Classes\.CapabilityRoute')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 The routes\.
 
+<a name='DiGi.Node.Create.NodeNotificationPreferences()'></a>
+
+## Create\.NodeNotificationPreferences\(\) Method
+
+Creates the preferences that count while an account stored none: the defaults of the table in 17 §6, one per category\.
+
+The e-mail column is stored already (D40), so turning e-mail on needs no action of the user; "only for jobs longer than 30 minutes" is a rule of the sender, and the channel is on for jobs. Every call returns a fresh list.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.Node.Classes.NodeNotificationPreference> NodeNotificationPreferences();
+```
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeNotificationPreference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeNotificationPreference 'DiGi\.Node\.Classes\.NodeNotificationPreference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The preferences, in the order of the categories\.
+
 <a name='DiGi.Node.Create.NodeSettingDefinitions()'></a>
 
 ## Create\.NodeSettingDefinitions\(\) Method
@@ -538,6 +554,120 @@ The machine as the server holds it\.
 [Node](DiGi.Node.Classes.md#DiGi.Node.Classes.Node 'DiGi\.Node\.Classes\.Node')  
 The reduced copy, or null for null\.
 
+<a name='DiGi.Node.Query.NodeEventCategory(DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity)'></a>
+
+## Query\.NodeEventCategory\(NodeEventType, NodeEventSeverity\) Method
+
+Gets the category of an event, the group it has in the feed and in the notification preferences \(17 §6\)\.
+
+The severity decides first: a Security event is always [Security](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventCategory.Security 'DiGi\.Node\.Enums\.NodeEventCategory\.Security'), so it cannot be put in a group that is muted, a Decision is [Decisions](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventCategory.Decisions 'DiGi\.Node\.Enums\.NodeEventCategory\.Decisions') and an Info event is [Info](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventCategory.Info 'DiGi\.Node\.Enums\.NodeEventCategory\.Info'). The alarm of the operator is [Operator](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventCategory.Operator 'DiGi\.Node\.Enums\.NodeEventCategory\.Operator') whatever its severity. For the rest the type decides.
+
+```csharp
+public static DiGi.Node.Enums.NodeEventCategory NodeEventCategory(DiGi.Node.Enums.NodeEventType nodeEventType, DiGi.Node.Enums.NodeEventSeverity nodeEventSeverity);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeEventCategory(DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity).nodeEventType'></a>
+
+`nodeEventType` [NodeEventType](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventType 'DiGi\.Node\.Enums\.NodeEventType')
+
+What happened\.
+
+<a name='DiGi.Node.Query.NodeEventCategory(DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity).nodeEventSeverity'></a>
+
+`nodeEventSeverity` [NodeEventSeverity](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventSeverity 'DiGi\.Node\.Enums\.NodeEventSeverity')
+
+How loudly it is told\.
+
+#### Returns
+[NodeEventCategory](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventCategory 'DiGi\.Node\.Enums\.NodeEventCategory')  
+The category, or [Undefined](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventCategory.Undefined 'DiGi\.Node\.Enums\.NodeEventCategory\.Undefined') for an event of no type or of a type this version does not know\.
+
+<a name='DiGi.Node.Query.NodeEventDataText(thisSystem.Text.Json.Nodes.JsonObject,string)'></a>
+
+## Query\.NodeEventDataText\(this JsonObject, string\) Method
+
+Reads one value of the data of an event as text that is safe to put into a sentence\.
+
+The data of an event carries names chosen by others (a machine, a script), so the text has no control characters and is at most 100 characters long. Numbers are written with the invariant culture. A value that is not a string, a number or a boolean reads as missing.
+
+```csharp
+public static string? NodeEventDataText(this System.Text.Json.Nodes.JsonObject? jsonObject, string? key);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeEventDataText(thisSystem.Text.Json.Nodes.JsonObject,string).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The data of the event, or null\.
+
+<a name='DiGi.Node.Query.NodeEventDataText(thisSystem.Text.Json.Nodes.JsonObject,string).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the value\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The text, or null when the data is null, the value is missing, empty or not a plain value\.
+
+<a name='DiGi.Node.Query.NodeEventSerial(thisSystem.Nullable_System.DateTimeOffset_)'></a>
+
+## Query\.NodeEventSerial\(this Nullable\<DateTimeOffset\>\) Method
+
+Gets the serial of an event \(04 §3\): the microseconds since 1970\-01\-01 of the time it was written\. The same number the heartbeat answers as `eventSerial` and the event routes take as `after`, so it only grows as events are written\.
+
+```csharp
+public static System.Nullable<long> NodeEventSerial(this System.Nullable<System.DateTimeOffset> createdAt);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeEventSerial(thisSystem.Nullable_System.DateTimeOffset_).createdAt'></a>
+
+`createdAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the event was written, or null\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+The serial, or null when the time is unknown\.
+
+<a name='DiGi.Node.Query.NodeEventText(DiGi.Node.Enums.NodeEventType,string,DiGi.Node.Enums.NodeEventActor)'></a>
+
+## Query\.NodeEventText\(NodeEventType, string, NodeEventActor\) Method
+
+Renders the sentence of an event in English from its type and its data \(17 §7\.1\)\. One place for the feed, the tray, e\-mail and the Assistant\.
+
+Only the fields a sentence names are read, each through [NodeEventDataText\(this JsonObject, string\)](DiGi.Node.md#DiGi.Node.Query.NodeEventDataText(thisSystem.Text.Json.Nodes.JsonObject,string) 'DiGi\.Node\.Query\.NodeEventDataText\(this System\.Text\.Json\.Nodes\.JsonObject, string\)'), so a value the data carries that nobody planned for - a secret, a job input - never reaches the text. A value that is missing leaves the sentence shorter, never broken, and an event of a type without text still reads as a sentence. The names in the data are chosen by others and are text, not markup.
+
+```csharp
+public static string NodeEventText(DiGi.Node.Enums.NodeEventType nodeEventType, string? dataJson, DiGi.Node.Enums.NodeEventActor nodeEventActor=DiGi.Node.Enums.NodeEventActor.Undefined);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeEventText(DiGi.Node.Enums.NodeEventType,string,DiGi.Node.Enums.NodeEventActor).nodeEventType'></a>
+
+`nodeEventType` [NodeEventType](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventType 'DiGi\.Node\.Enums\.NodeEventType')
+
+What happened\.
+
+<a name='DiGi.Node.Query.NodeEventText(DiGi.Node.Enums.NodeEventType,string,DiGi.Node.Enums.NodeEventActor).dataJson'></a>
+
+`dataJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The data of the event as JSON, or null; text that is not a JSON object reads as no data\.
+
+<a name='DiGi.Node.Query.NodeEventText(DiGi.Node.Enums.NodeEventType,string,DiGi.Node.Enums.NodeEventActor).nodeEventActor'></a>
+
+`nodeEventActor` [NodeEventActor](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventActor 'DiGi\.Node\.Enums\.NodeEventActor')
+
+Who caused the event; it adds "by you" and the like to the sentences that tell who started a job\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The sentence, never empty\.
+
 <a name='DiGi.Node.Query.NodeFitItems(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.MachineRequirement,bool,int,System.Nullable_int_)'></a>
 
 ## Query\.NodeFitItems\(this NodeSpecification, MachineRequirement, bool, int, Nullable\<int\>\) Method
@@ -696,6 +826,52 @@ The load in percent\.
 [NodeLoadLevel](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeLoadLevel 'DiGi\.Node\.Enums\.NodeLoadLevel')  
 Low below 60 %, elevated below 85 %, otherwise high; [Undefined](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeLoadLevel.Undefined 'DiGi\.Node\.Enums\.NodeLoadLevel\.Undefined') when the load is missing or outside 0\-100\.
 
+<a name='DiGi.Node.Query.NodeNotificationChannels(DiGi.Node.Enums.NodeEventCategory)'></a>
+
+## Query\.NodeNotificationChannels\(NodeEventCategory\) Method
+
+Gets the channels a category always reaches, which no preference can switch off \(17 §1 rule 4 and §6\)\.
+
+Security reaches the bell, the tray and e-mail; a decision the bell and the tray; the alarms of the operator the bell. The feed is not a channel: it keeps everything.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.Node.Enums.NodeNotificationChannel> NodeNotificationChannels(DiGi.Node.Enums.NodeEventCategory nodeEventCategory);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeNotificationChannels(DiGi.Node.Enums.NodeEventCategory).nodeEventCategory'></a>
+
+`nodeEventCategory` [NodeEventCategory](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventCategory 'DiGi\.Node\.Enums\.NodeEventCategory')
+
+The category\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeNotificationChannel](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeNotificationChannel 'DiGi\.Node\.Enums\.NodeNotificationChannel')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The channels in the order of their values; empty for a category that can be muted entirely\.
+
+<a name='DiGi.Node.Query.NodeNotificationPreferences(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeNotificationPreference_)'></a>
+
+## Query\.NodeNotificationPreferences\(IEnumerable\<NodeNotificationPreference\>\) Method
+
+Gets the preferences that count for an account: the stored ones over the defaults of 17 §6, with the channels that cannot be muted always on\.
+
+A category the account stored replaces its default; a category it did not store keeps the default. A channel the server does not know (D63) and a category the server does not know are kept as they were stored, never dropped. A channel listed twice counts once, and the channels are in the order of their values.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.Node.Classes.NodeNotificationPreference> NodeNotificationPreferences(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeNotificationPreference>? nodeNotificationPreferences);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeNotificationPreferences(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeNotificationPreference_).nodeNotificationPreferences'></a>
+
+`nodeNotificationPreferences` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeNotificationPreference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeNotificationPreference 'DiGi\.Node\.Classes\.NodeNotificationPreference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The stored preferences, or null for none\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeNotificationPreference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeNotificationPreference 'DiGi\.Node\.Classes\.NodeNotificationPreference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+One preference per default category, in the order of the defaults, then the stored ones of other categories in the order of their values\.
+
 <a name='DiGi.Node.Query.NodeRankKey(DiGi.Node.Enums.NodeFit,DiGi.Node.Enums.NodeStatus,bool,bool,int,System.Nullable_int_)'></a>
 
 ## Query\.NodeRankKey\(NodeFit, NodeStatus, bool, bool, int, Nullable\<int\>\) Method
@@ -771,6 +947,29 @@ The effective values, mapped by setting key; a key it does not hold takes the de
 #### Returns
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 The two keys of the first broken pair, the lower one first, or null when no pair is broken or [values](DiGi.Node.md#DiGi.Node.Query.NodeSettingConflict(System.Collections.Generic.IReadOnlyDictionary_string,long_).values 'DiGi\.Node\.Query\.NodeSettingConflict\(System\.Collections\.Generic\.IReadOnlyDictionary\<string,long\>\)\.values') is null\.
+
+<a name='DiGi.Node.Query.NodeSettingDefinition(string)'></a>
+
+## Query\.NodeSettingDefinition\(string\) Method
+
+Gets the definition of a setting by its key\.
+
+The key is compared as it is written: keys are added, never renamed, and a different case is another key.
+
+```csharp
+public static DiGi.Node.Classes.NodeSettingDefinition? NodeSettingDefinition(string? key);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeSettingDefinition(string).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The key of the setting\.
+
+#### Returns
+[NodeSettingDefinition](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingDefinition 'DiGi\.Node\.Classes\.NodeSettingDefinition')  
+The definition, or null for an unknown key\.
 
 <a name='DiGi.Node.Query.NodeSettingResult(string,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_)'></a>
 

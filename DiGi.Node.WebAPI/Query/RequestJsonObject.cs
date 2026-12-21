@@ -61,7 +61,40 @@ namespace DiGi.Node.WebAPI
                     if (type_Field.IsGenericType && type_Field.GetGenericTypeDefinition() == typeof(List<>))
                     {
                         Type type_Item = type_Field.GetGenericArguments()[0];
-                        if (jsonNode is not JsonArray jsonArray || !typeof(ISerializableObject).IsAssignableFrom(type_Item))
+                        if (jsonNode is not JsonArray jsonArray)
+                        {
+                            return null;
+                        }
+
+                        // A list of ids or of numbered values (an enum is sent as its number): every item must have that kind.
+                        if (type_Item == typeof(Guid) || type_Item == typeof(int) || type_Item.IsEnum)
+                        {
+                            JsonArray jsonArray_Values = [];
+                            foreach (JsonNode? jsonNode_Item in jsonArray)
+                            {
+                                if (jsonNode_Item is not JsonValue jsonValue_Item)
+                                {
+                                    return null;
+                                }
+
+                                JsonValueKind jsonValueKind_Item = jsonValue_Item.GetValueKind();
+                                bool valid_Item = type_Item == typeof(Guid)
+                                    ? jsonValueKind_Item == JsonValueKind.String && Guid.TryParse(jsonValue_Item.GetValue<string>(), out _)
+                                    : jsonValueKind_Item == JsonValueKind.Number && int.TryParse(jsonValue_Item.ToJsonString(), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out _);
+
+                                if (!valid_Item)
+                                {
+                                    return null;
+                                }
+
+                                jsonArray_Values.Add(jsonValue_Item.DeepClone());
+                            }
+
+                            result[name] = jsonArray_Values;
+                            continue;
+                        }
+
+                        if (!typeof(ISerializableObject).IsAssignableFrom(type_Item))
                         {
                             return null;
                         }

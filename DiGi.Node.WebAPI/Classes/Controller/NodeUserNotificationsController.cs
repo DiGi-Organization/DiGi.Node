@@ -1,0 +1,202 @@
+using DiGi.Node.Classes;
+using DiGi.Node.Enums;
+using DiGi.Node.Interfaces;
+using DiGi.Node.PostgreSQL;
+using DiGi.Node.PostgreSQL.Classes;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json.Nodes;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace DiGi.Node.WebAPI.Classes
+{
+    /// <summary>
+    /// The notification preferences of a signed-in account (<c>node/user/notifications/preferences</c>, 04 §6, 17 §6): where each category of events also goes, besides the feed, which keeps everything.
+    /// <para>Both routes accept the user session alone. Security cannot be muted: its channels are always on, whatever is stored or sent.</para>
+    /// </summary>
+    [ApiController]
+    [ApiExplorerSettings(IgnoreApi = false)]
+    [NodeDatabaseExceptionFilter]
+    [Route("node/user/notifications/preferences")]
+    public class NodeUserNotificationsController : DiGi.WebAPI.Classes.WebAPIController
+    {
+        private const int MaxCategories = 32;
+
+        private const int MaxChannels = 16;
+
+        private readonly NodeServiceState nodeServiceState;
+
+        private readonly NodePostgreSQLConverter nodePostgreSQLConverter;
+
+        private readonly IUserDirectory? userDirectory;
+
+        private readonly DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager;
+
+        private readonly DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NodeUserNotificationsController"/> class.
+        /// </summary>
+        /// <param name="nodeServiceState">The settings of the running service.</param>
+        /// <param name="nodePostgreSQLConverter">The database of the service.</param>
+        /// <param name="userDirectory">The accounts of the platform; null on a host without the user extension.</param>
+        /// <param name="securityKeyManager">The keys the user sessions are signed with; null on a host without the user extension.</param>
+        /// <param name="tokenRevocationStore">The revoked user sessions; null on a host without the user extension.</param>
+        public NodeUserNotificationsController(
+            NodeServiceState nodeServiceState,
+            NodePostgreSQLConverter nodePostgreSQLConverter,
+            IUserDirectory? userDirectory = null,
+            DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager = null,
+            DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore = null)
+        {
+            this.nodeServiceState = nodeServiceState;
+            this.nodePostgreSQLConverter = nodePostgreSQLConverter;
+            this.userDirectory = userDirectory;
+            this.securityKeyManager = securityKeyManager;
+            this.tokenRevocationStore = tokenRevocationStore;
+        }
+
+        /// <summary>
+        /// Gives where each category of events goes: the stored choices over the defaults of 17 §6, with the channels that cannot be muted on.
+        /// </summary>
+        /// <param name="cancellationToken">The token that cancels the request.</param>
+        /// <returns>200 with a <see cref="NodeNotificationPreferenceSet"/>, one preference per category; 401 without a session; 503 when the service is off or the database does not answer.</returns>
+        [HttpGet("", Name = $"{nameof(NodeUserNotificationsController)}_{nameof(GetAsync)}")]
+        [ApiExplorerSettings(IgnoreApi = false)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+        public async Task<IActionResult> GetAsync(CancellationToken cancellationToken = default)
+        {
+            NodeUser? nodeUser = await UserAsync(cancellationToken);
+            if (nodeUser is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to see your notification preferences.");
+            }
+
+            NodeErrorContentResult? nodeErrorContentResult = await nodeServiceState.NodeServiceErrorAsync(nodePostgreSQLConverter, cancellationToken);
+            if (nodeErrorContentResult is not null)
+            {
+                return nodeErrorContentResult;
+            }
+
+            List<NodeNotificationPreference>? nodeNotificationPreferences = await nodePostgreSQLConverter.NodeNotificationPreferencesAsync(nodeUser.UserId, cancellationToken: cancellationToken);
+            if (nodeNotificationPreferences is null)
+            {
+                return Unavailable();
+            }
+
+            return Answer(nodeNotificationPreferences);
+        }
+
+        /// <summary>
+        /// Stores where the categories given go; the categories not given keep what they had (04 §6).
+        /// <para>Security keeps its channels whatever is sent; a channel stored earlier that this version has no name for stays (D63).</para>
+        /// </summary>
+        /// <param name="jsonObject">A <see cref="NodeNotificationPreferenceSet"/>, at most 32 categories of at most 16 channels each; a channel is its number.</param>
+        /// <param name="cancellationToken">The token that cancels the request.</param>
+        /// <returns>200 with the <see cref="NodeNotificationPreferenceSet"/> after the change; 400 without a JSON content type, for a body that does not match, for an unknown category or channel, a category given twice or too many; 401 without a session; 503 when the service is off or the database does not answer.</returns>
+        [HttpPost("", Name = $"{nameof(NodeUserNotificationsController)}_{nameof(PostAsync)}")]
+        [ApiExplorerSettings(IgnoreApi = false)]
+        [RequestSizeLimit(DiGi.Node.Constants.Limit.InputJsonBytes)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+        public async Task<IActionResult> PostAsync([FromBody] JsonObject? jsonObject, CancellationToken cancellationToken = default)
+        {
+            NodeUser? nodeUser = await UserAsync(cancellationToken);
+            if (nodeUser is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to change your notification preferences.");
+            }
+
+            if (!Request.HasJsonContentType())
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
+            }
+
+            JsonObject? jsonObject_Request = Query.RequestJsonObject(jsonObject, typeof(NodeNotificationPreferenceSet));
+            if (jsonObject_Request is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body does not match the request.");
+            }
+
+            // The contract names a channel as an enum, which reads a number it has no name for as Undefined, so the numbers are checked before the contract is built.
+            JsonArray? jsonArray_Preferences = jsonObject_Request[nameof(NodeNotificationPreferenceSet.NodeNotificationPreferences)] as JsonArray;
+            HashSet<int> categories = [];
+            foreach (JsonNode? jsonNode in jsonArray_Preferences ?? [])
+            {
+                if (jsonNode is not JsonObject jsonObject_Preference || jsonObject_Preference[nameof(NodeNotificationPreference.Category)] is not JsonValue jsonValue_Category || !jsonValue_Category.TryGetValue(out int category) || !Enum.IsDefined((NodeEventCategory)category) || category == (int)NodeEventCategory.Undefined || !categories.Add(category))
+                {
+                    return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Every preference needs its own, known category.");
+                }
+
+                JsonArray jsonArray_Channels = jsonObject_Preference[nameof(NodeNotificationPreference.Channels)] as JsonArray ?? [];
+                if (jsonArray_Channels.Count > MaxChannels || jsonArray_Channels.Any(x => x is not JsonValue jsonValue_Channel || !jsonValue_Channel.TryGetValue(out int channel) || channel == (int)NodeNotificationChannel.Undefined || !Enum.IsDefined((NodeNotificationChannel)channel)))
+                {
+                    return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, $"A category has at most {MaxChannels} channels, each a known one.");
+                }
+            }
+
+            if (categories.Count > MaxCategories)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, $"At most {MaxCategories} categories at a time.");
+            }
+
+            NodeErrorContentResult? nodeErrorContentResult = await nodeServiceState.NodeServiceErrorAsync(nodePostgreSQLConverter, cancellationToken);
+            if (nodeErrorContentResult is not null)
+            {
+                return nodeErrorContentResult;
+            }
+
+            NodeNotificationPreferenceSet nodeNotificationPreferenceSet = new(jsonObject_Request);
+            List<NodeNotificationPreference>? nodeNotificationPreferences = await nodePostgreSQLConverter.SetNodeNotificationPreferencesAsync(nodeUser.UserId, nodeNotificationPreferenceSet.NodeNotificationPreferences, cancellationToken: cancellationToken);
+            if (nodeNotificationPreferences is null)
+            {
+                return Unavailable();
+            }
+
+            return Answer(nodeNotificationPreferences);
+        }
+
+        private static NodeErrorContentResult Unavailable()
+        {
+            return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+        }
+
+        /// <summary>
+        /// Answers the preferences as the contract can carry them: a category or a channel this version has no name for stays in the database but is not sent, because the contract would show it as Undefined.
+        /// </summary>
+        /// <param name="nodeNotificationPreferences">The preferences that count for the account.</param>
+        /// <returns>The answer, 200 with a <see cref="NodeNotificationPreferenceSet"/>.</returns>
+        private ContentResult Answer(List<NodeNotificationPreference> nodeNotificationPreferences)
+        {
+            List<NodeNotificationPreference> nodeNotificationPreferences_Known = [.. nodeNotificationPreferences
+                .Where(x => Enum.IsDefined(x.Category) && x.Category != NodeEventCategory.Undefined)
+                .Select(x => new NodeNotificationPreference(x.Category, (x.Channels ?? []).Where(y => Enum.IsDefined(y) && y != NodeNotificationChannel.Undefined)))];
+
+            return Content(Core.Convert.ToSystem_String(new NodeNotificationPreferenceSet(nodeNotificationPreferences_Known))!, "application/json");
+        }
+
+        /// <summary>
+        /// Resolves the caller from the user session alone, failing closed (04 §6).
+        /// </summary>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The account, or null when there is no session for an existing account - or no user extension to ask.</returns>
+        private async Task<NodeUser?> UserAsync(CancellationToken cancellationToken)
+        {
+            string? email = Query.UserEmail(securityKeyManager, tokenRevocationStore, Request.Headers.Authorization);
+            if (email is null || userDirectory is null)
+            {
+                return null;
+            }
+
+            return await userDirectory.TryGetUserAsync(email, cancellationToken: cancellationToken);
+        }
+    }
+}
