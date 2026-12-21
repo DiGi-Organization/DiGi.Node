@@ -744,56 +744,62 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the change, and the job after it\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken)'></a>
 
-## Modify\.ClaimNodeJobAsync\(this NpgsqlConnection, Guid, string, IUserDirectory, int, int, CancellationToken\) Method
+## Modify\.ClaimNodeJobAsync\(this NpgsqlConnection, Guid, string, IUserDirectory, int, NodeStartupGrace, int, CancellationToken\) Method
 
 Gives one waiting job to a machine, in the fairness order of its accounts \(05 §4\)\.
 
 The user directory is asked before the transaction: a job of an account that no longer exists is never claimed, and a machine without an existing owner claims nothing. Inside one transaction the claim takes the lock of the service and the row of the machine, so two claims of one machine cannot book the same threads, and no claim is made while the service is stopped.
 
 ```csharp
-public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeClaimResult> ClaimNodeJobAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid nodeId, string? jobTokenHash, DiGi.Node.Interfaces.IUserDirectory? userDirectory, int minimumWindowsBuild, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeClaimResult> ClaimNodeJobAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid nodeId, string? jobTokenHash, DiGi.Node.Interfaces.IUserDirectory? userDirectory, int minimumWindowsBuild, DiGi.Node.PostgreSQL.Classes.NodeStartupGrace? nodeStartupGrace=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).npgsqlConnection'></a>
 
 `npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
 
 The open connection, outside a transaction\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).nodeId'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).nodeId'></a>
 
 `nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The machine\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).jobTokenHash'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).jobTokenHash'></a>
 
 `jobTokenHash` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The SHA\-256 of the job token the machine will use for this claim\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).userDirectory'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).userDirectory'></a>
 
 `userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
 
 The directory of the accounts\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).minimumWindowsBuild'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).minimumWindowsBuild'></a>
 
 `minimumWindowsBuild` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The oldest Windows build that may run jobs\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).nodeStartupGrace'></a>
+
+`nodeStartupGrace` [NodeStartupGrace](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStartupGrace 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStartupGrace')
+
+The grace after a start of the server, or null for none\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The timeout of a command in seconds\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -1504,6 +1510,51 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the change, and the job after it\.
 
+<a name='DiGi.Node.PostgreSQL.Modify.ResumeNodeServiceAsync(thisNpgsql.NpgsqlConnection,string,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.ResumeNodeServiceAsync\(this NpgsqlConnection, string, NodeStartupGrace, int, CancellationToken\) Method
+
+Ends the stop of the whole service, so waiting jobs can be claimed again\. The caller starts the startup grace anew\.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeStopResult> ResumeNodeServiceAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, string? reason, DiGi.Node.PostgreSQL.Classes.NodeStartupGrace? nodeStartupGrace, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.ResumeNodeServiceAsync(thisNpgsql.NpgsqlConnection,string,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, outside a transaction\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.ResumeNodeServiceAsync(thisNpgsql.NpgsqlConnection,string,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).reason'></a>
+
+`reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Why the operator turns the service on\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.ResumeNodeServiceAsync(thisNpgsql.NpgsqlConnection,string,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).nodeStartupGrace'></a>
+
+`nodeStartupGrace` [NodeStartupGrace](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStartupGrace 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStartupGrace')
+
+The grace that starts anew, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.ResumeNodeServiceAsync(thisNpgsql.NpgsqlConnection,string,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.ResumeNodeServiceAsync(thisNpgsql.NpgsqlConnection,string,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeStopResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStopResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStopResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the request, and the number of jobs it ended\.
+
 <a name='DiGi.Node.PostgreSQL.Modify.SetNodeSettingAsync(thisNpgsql.NpgsqlConnection,string,DiGi.Node.Enums.NodeSettingSource,DiGi.Node.Classes.NodeUser,System.Nullable_long_,string,int,System.Threading.CancellationToken)'></a>
 
 ## Modify\.SetNodeSettingAsync\(this NpgsqlConnection, string, NodeSettingSource, NodeUser, Nullable\<long\>, string, int, CancellationToken\) Method
@@ -1619,6 +1670,145 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the change, and the job after it\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.StopNodePackageAsync\(this NpgsqlConnection, Guid, string, int, CancellationToken\) Method
+
+"Stop now" of one package \(04 §5\.1, D93\): withdraws it and ends each of its jobs that is not finished, waiting ones included, in one step\. A result of an ended job is refused\.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeStopResult> StopNodePackageAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid packageId, string? reason, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, outside a transaction\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,int,System.Threading.CancellationToken).packageId'></a>
+
+`packageId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The package\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,int,System.Threading.CancellationToken).reason'></a>
+
+`reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Why the operator stops it\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeStopResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStopResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStopResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the request, and the number of jobs it ended\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodeServiceAsync(thisNpgsql.NpgsqlConnection,string,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.StopNodeServiceAsync\(this NpgsqlConnection, string, int, CancellationToken\) Method
+
+"Stop now, everything" \(04 §5\.1, D93\): stores the stop, so it survives a restart, and ends every job a machine holds or may take back, in one step\.
+
+Waiting jobs stay queued until the stop is ended. A result of an ended job is refused. While the stop is open nothing is claimed, taken back or created.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeStopResult> StopNodeServiceAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, string? reason, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodeServiceAsync(thisNpgsql.NpgsqlConnection,string,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, outside a transaction\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodeServiceAsync(thisNpgsql.NpgsqlConnection,string,int,System.Threading.CancellationToken).reason'></a>
+
+`reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Why the operator stops the service\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodeServiceAsync(thisNpgsql.NpgsqlConnection,string,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodeServiceAsync(thisNpgsql.NpgsqlConnection,string,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeStopResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStopResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStopResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the request, and the number of jobs it ended\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SweepNodeJobsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.SweepNodeJobsAsync\(this NpgsqlConnection, IEnumerable\<int\>, NodeStartupGrace, int, int, CancellationToken\) Method
+
+Ends what time has ended \(05 §4\): claims whose lease ran out, resume windows, unanswered requests, jobs whose package or machine is gone, and jobs that waited too long\.
+
+Each step takes at most one batch of rows and skips rows another transaction holds, so call it again while [HasMore](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeSweepResult.HasMore 'DiGi\.Node\.PostgreSQL\.Classes\.NodeSweepResult\.HasMore'). Each change writes its claim history and event in the same transaction. In the startup grace no lease and no window ends. When the settings cannot be read, nothing that depends on a period is ended. Each job that expires is logged as an error.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeSweepResult?> SweepNodeJobsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Collections.Generic.IEnumerable<int>? userIds, DiGi.Node.PostgreSQL.Classes.NodeStartupGrace? nodeStartupGrace, int batchSize=1000, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.SweepNodeJobsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, outside a transaction\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SweepNodeJobsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,int,System.Threading.CancellationToken).userIds'></a>
+
+`userIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The accounts whose jobs are swept, or null for all\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SweepNodeJobsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,int,System.Threading.CancellationToken).nodeStartupGrace'></a>
+
+`nodeStartupGrace` [NodeStartupGrace](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStartupGrace 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStartupGrace')
+
+The grace after a start of the server, or null for none\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SweepNodeJobsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,int,System.Threading.CancellationToken).batchSize'></a>
+
+`batchSize` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The most rows one step takes\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SweepNodeJobsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SweepNodeJobsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeSweepResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeSweepResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeSweepResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the pass changed, or null without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Modify.UpdateNodeHeartbeatAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.Classes.Node,int,System.Threading.CancellationToken)'></a>
 

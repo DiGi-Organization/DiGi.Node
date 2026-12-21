@@ -66,6 +66,13 @@ namespace DiGi.Node.PostgreSQL
 
             await using NpgsqlTransaction npgsqlTransaction = await npgsqlConnection.BeginTransactionAsync(cancellationToken);
 
+            await using (NpgsqlCommand npgsqlCommand = new("SELECT pg_advisory_xact_lock_shared(hashtext(@name));", npgsqlConnection, npgsqlTransaction))
+            {
+                npgsqlCommand.CommandTimeout = commandTimeout;
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("name", NpgsqlDbType.Text) { Value = Constants.AdvisoryLockName.Service });
+                await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
+            }
+
             NodeJob? nodeJob = await npgsqlConnection.NodeJobForUpdateAsync(jobId, commandTimeout, cancellationToken);
             if (nodeJob is null)
             {

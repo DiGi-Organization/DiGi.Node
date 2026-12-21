@@ -331,48 +331,54 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the change, and the job after it\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken)'></a>
 
-## NodePostgreSQLConverter\.ClaimNodeJobAsync\(Guid, string, IUserDirectory, int, int, CancellationToken\) Method
+## NodePostgreSQLConverter\.ClaimNodeJobAsync\(Guid, string, IUserDirectory, int, NodeStartupGrace, int, CancellationToken\) Method
 
 Gives one waiting job to a machine, in the fairness order of its accounts\.
 
 ```csharp
-public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeClaimResult> ClaimNodeJobAsync(System.Guid nodeId, string? jobTokenHash, DiGi.Node.Interfaces.IUserDirectory? userDirectory, int minimumWindowsBuild, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeClaimResult> ClaimNodeJobAsync(System.Guid nodeId, string? jobTokenHash, DiGi.Node.Interfaces.IUserDirectory? userDirectory, int minimumWindowsBuild, DiGi.Node.PostgreSQL.Classes.NodeStartupGrace? nodeStartupGrace=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).nodeId'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).nodeId'></a>
 
 `nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The machine\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).jobTokenHash'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).jobTokenHash'></a>
 
 `jobTokenHash` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The SHA\-256 of the job token the machine will use for this claim\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).userDirectory'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).userDirectory'></a>
 
 `userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
 
 The directory of the accounts\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).minimumWindowsBuild'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).minimumWindowsBuild'></a>
 
 `minimumWindowsBuild` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The oldest Windows build that may run jobs\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).nodeStartupGrace'></a>
+
+`nodeStartupGrace` [NodeStartupGrace](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStartupGrace 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStartupGrace')
+
+The grace after a start of the server, or null for none\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The timeout of a command in seconds\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClaimNodeJobAsync(System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -1134,6 +1140,45 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the change, and the job after it\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ResumeNodeServiceAsync(string,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.ResumeNodeServiceAsync\(string, NodeStartupGrace, int, CancellationToken\) Method
+
+Ends the stop of the whole service\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeStopResult> ResumeNodeServiceAsync(string? reason, DiGi.Node.PostgreSQL.Classes.NodeStartupGrace? nodeStartupGrace, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ResumeNodeServiceAsync(string,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).reason'></a>
+
+`reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Why the operator turns the service on\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ResumeNodeServiceAsync(string,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).nodeStartupGrace'></a>
+
+`nodeStartupGrace` [NodeStartupGrace](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStartupGrace 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStartupGrace')
+
+The grace that starts anew, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ResumeNodeServiceAsync(string,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ResumeNodeServiceAsync(string,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeStopResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStopResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStopResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the request\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeSettingAsync(string,DiGi.Node.Enums.NodeSettingSource,DiGi.Node.Classes.NodeUser,System.Nullable_long_,string,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.SetNodeSettingAsync\(string, NodeSettingSource, NodeUser, Nullable\<long\>, string, int, CancellationToken\) Method
@@ -1237,6 +1282,123 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the change, and the job after it\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StopNodePackageAsync(System.Guid,string,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.StopNodePackageAsync\(Guid, string, int, CancellationToken\) Method
+
+"Stop now" of one package: withdraws it and ends each of its jobs that is not finished\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeStopResult> StopNodePackageAsync(System.Guid packageId, string? reason, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StopNodePackageAsync(System.Guid,string,int,System.Threading.CancellationToken).packageId'></a>
+
+`packageId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The package\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StopNodePackageAsync(System.Guid,string,int,System.Threading.CancellationToken).reason'></a>
+
+`reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Why the operator stops it\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StopNodePackageAsync(System.Guid,string,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StopNodePackageAsync(System.Guid,string,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeStopResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStopResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStopResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the request, and the number of jobs it ended\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StopNodeServiceAsync(string,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.StopNodeServiceAsync\(string, int, CancellationToken\) Method
+
+"Stop now, everything": stores the stop and ends every job a machine holds or may take back\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeStopResult> StopNodeServiceAsync(string? reason, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StopNodeServiceAsync(string,int,System.Threading.CancellationToken).reason'></a>
+
+`reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Why the operator stops the service\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StopNodeServiceAsync(string,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StopNodeServiceAsync(string,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeStopResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStopResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStopResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the request, and the number of jobs it ended\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SweepNodeJobsAsync(System.Collections.Generic.IEnumerable_int_,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.SweepNodeJobsAsync\(IEnumerable\<int\>, NodeStartupGrace, int, int, CancellationToken\) Method
+
+Ends what time has ended: claims whose lease ran out, resume windows, unanswered requests, jobs that cannot run and jobs that waited too long\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeSweepResult?> SweepNodeJobsAsync(System.Collections.Generic.IEnumerable<int>? userIds, DiGi.Node.PostgreSQL.Classes.NodeStartupGrace? nodeStartupGrace, int batchSize=1000, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SweepNodeJobsAsync(System.Collections.Generic.IEnumerable_int_,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,int,System.Threading.CancellationToken).userIds'></a>
+
+`userIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The accounts whose jobs are swept, or null for all\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SweepNodeJobsAsync(System.Collections.Generic.IEnumerable_int_,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,int,System.Threading.CancellationToken).nodeStartupGrace'></a>
+
+`nodeStartupGrace` [NodeStartupGrace](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStartupGrace 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStartupGrace')
+
+The grace after a start of the server, or null for none\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SweepNodeJobsAsync(System.Collections.Generic.IEnumerable_int_,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,int,System.Threading.CancellationToken).batchSize'></a>
+
+`batchSize` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The most rows one step takes\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SweepNodeJobsAsync(System.Collections.Generic.IEnumerable_int_,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SweepNodeJobsAsync(System.Collections.Generic.IEnumerable_int_,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeSweepResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeSweepResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeSweepResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the pass changed, or null without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.UpdateNodeHeartbeatAsync(DiGi.Node.Classes.Node,int,System.Threading.CancellationToken)'></a>
 
@@ -1456,6 +1618,278 @@ public DiGi.Node.PostgreSQL.Enums.NodeSettingChangeOutcome Outcome { get; }
 #### Property Value
 [NodeSettingChangeOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeSettingChangeOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeSettingChangeOutcome')
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodeStartupGrace'></a>
+
+## NodeStartupGrace Class
+
+The time after a start of the server, or after the service is turned on again, in which a silent machine is not yet taken as gone \(16 §7\.1\)\.
+
+It is measured on the process's stopwatch, so a change of the machine's clock does not move it.
+
+```csharp
+public class NodeStartupGrace
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeStartupGrace
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeStartupGrace.NodeStartupGrace(System.Nullable_System.TimeSpan_)'></a>
+
+## NodeStartupGrace\(Nullable\<TimeSpan\>\) Constructor
+
+Initializes a new instance of the [NodeStartupGrace](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStartupGrace 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStartupGrace') class\. The grace starts now\.
+
+```csharp
+public NodeStartupGrace(System.Nullable<System.TimeSpan> duration=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeStartupGrace.NodeStartupGrace(System.Nullable_System.TimeSpan_).duration'></a>
+
+`duration` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+How long it lasts, or null for [DiGi\.Node\.Constants\.Duration\.StartGrace](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.duration.startgrace 'DiGi\.Node\.Constants\.Duration\.StartGrace')\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeStartupGrace.EndsAt'></a>
+
+## NodeStartupGrace\.EndsAt Property
+
+Gets the time at which the grace ends, or null when it has ended\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> EndsAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeStartupGrace.IsActive'></a>
+
+## NodeStartupGrace\.IsActive Property
+
+Gets the answer whether the grace still runs\.
+
+```csharp
+public bool IsActive { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+### Methods
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeStartupGrace.Restart()'></a>
+
+## NodeStartupGrace\.Restart\(\) Method
+
+Starts the grace again, when the service is turned on again\.
+
+```csharp
+public void Restart();
+```
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeStopResult'></a>
+
+## NodeStopResult Class
+
+The answer to a stop of the service or of one package, or to the end of a stop\.
+
+```csharp
+public class NodeStopResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeStopResult
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeStopResult.NodeStopResult(DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome,int)'></a>
+
+## NodeStopResult\(NodeTransitionOutcome, int\) Constructor
+
+Initializes a new instance of the [NodeStopResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStopResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStopResult') class\.
+
+```csharp
+public NodeStopResult(DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome outcome, int jobCount=0);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeStopResult.NodeStopResult(DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome,int).outcome'></a>
+
+`outcome` [NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')
+
+What became of the request\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeStopResult.NodeStopResult(DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome,int).jobCount'></a>
+
+`jobCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of jobs it ended\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeStopResult.JobCount'></a>
+
+## NodeStopResult\.JobCount Property
+
+Gets the number of jobs the stop ended\.
+
+```csharp
+public int JobCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeStopResult.Outcome'></a>
+
+## NodeStopResult\.Outcome Property
+
+Gets what became of the request\.
+
+```csharp
+public DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome Outcome { get; }
+```
+
+#### Property Value
+[NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeSweepResult'></a>
+
+## NodeSweepResult Class
+
+What one pass of the sweep changed\.
+
+```csharp
+public class NodeSweepResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeSweepResult
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeSweepResult.NodeSweepResult(int,int,int,int,int,bool)'></a>
+
+## NodeSweepResult\(int, int, int, int, int, bool\) Constructor
+
+Initializes a new instance of the [NodeSweepResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeSweepResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeSweepResult') class\.
+
+```csharp
+public NodeSweepResult(int leaseCount, int windowCount, int approvalCount, int unrunnableCount, int waitingCount, bool hasMore);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeSweepResult.NodeSweepResult(int,int,int,int,int,bool).leaseCount'></a>
+
+`leaseCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The jobs whose lease ran out\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeSweepResult.NodeSweepResult(int,int,int,int,int,bool).windowCount'></a>
+
+`windowCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The interrupted jobs returned to the queue or expired after their window\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeSweepResult.NodeSweepResult(int,int,int,int,int,bool).approvalCount'></a>
+
+`approvalCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The requests nobody answered in time\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeSweepResult.NodeSweepResult(int,int,int,int,int,bool).unrunnableCount'></a>
+
+`unrunnableCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The waiting jobs whose package or machine is gone\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeSweepResult.NodeSweepResult(int,int,int,int,int,bool).waitingCount'></a>
+
+`waitingCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The jobs that waited too long for a machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeSweepResult.NodeSweepResult(int,int,int,int,int,bool).hasMore'></a>
+
+`hasMore` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True when a batch was full, so another pass may find more\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeSweepResult.ApprovalCount'></a>
+
+## NodeSweepResult\.ApprovalCount Property
+
+Gets the requests nobody answered in time\.
+
+```csharp
+public int ApprovalCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeSweepResult.HasMore'></a>
+
+## NodeSweepResult\.HasMore Property
+
+Gets the answer whether a batch was full, so another pass may find more\.
+
+```csharp
+public bool HasMore { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeSweepResult.LeaseCount'></a>
+
+## NodeSweepResult\.LeaseCount Property
+
+Gets the jobs whose lease ran out\.
+
+```csharp
+public int LeaseCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeSweepResult.UnrunnableCount'></a>
+
+## NodeSweepResult\.UnrunnableCount Property
+
+Gets the waiting jobs whose package or machine is gone\.
+
+```csharp
+public int UnrunnableCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeSweepResult.WaitingCount'></a>
+
+## NodeSweepResult\.WaitingCount Property
+
+Gets the jobs that waited too long for a machine\.
+
+```csharp
+public int WaitingCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeSweepResult.WindowCount'></a>
+
+## NodeSweepResult\.WindowCount Property
+
+Gets the interrupted jobs returned to the queue or expired after their window\.
+
+```csharp
+public int WindowCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodeTransitionResult'></a>
 
 ## NodeTransitionResult Class
@@ -1556,3 +1990,184 @@ public DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome Outcome { get; }
 
 #### Property Value
 [NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache'></a>
+
+## UserDirectoryCache Class
+
+A user directory that keeps the answers of another one for a short time, so a claim or a session does not read the user database every time \(05 §1\.2\)\.
+
+Only accounts that were found are kept: a missing or unreadable account is asked again. A deleted account can therefore still pass for up to the kept time.
+
+```csharp
+public class UserDirectoryCache : DiGi.Node.Interfaces.IUserDirectory
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → UserDirectoryCache
+
+Implements [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.UserDirectoryCache(DiGi.Node.Interfaces.IUserDirectory,System.Nullable_System.TimeSpan_)'></a>
+
+## UserDirectoryCache\(IUserDirectory, Nullable\<TimeSpan\>\) Constructor
+
+Initializes a new instance of the [UserDirectoryCache](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.UserDirectoryCache 'DiGi\.Node\.PostgreSQL\.Classes\.UserDirectoryCache') class\.
+
+```csharp
+public UserDirectoryCache(DiGi.Node.Interfaces.IUserDirectory userDirectory, System.Nullable<System.TimeSpan> duration=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.UserDirectoryCache(DiGi.Node.Interfaces.IUserDirectory,System.Nullable_System.TimeSpan_).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The directory that is asked\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.UserDirectoryCache(DiGi.Node.Interfaces.IUserDirectory,System.Nullable_System.TimeSpan_).duration'></a>
+
+`duration` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+How long an answer is kept, or null for five minutes\.
+### Methods
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.ExistingUserIdsAsync(System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken)'></a>
+
+## UserDirectoryCache\.ExistingUserIdsAsync\(IEnumerable\<int\>, int, CancellationToken\) Method
+
+Gets the ids of the accounts that exist\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<int>?> ExistingUserIdsAsync(System.Collections.Generic.IEnumerable<int>? userIds, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.ExistingUserIdsAsync(System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).userIds'></a>
+
+`userIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The ids to check\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.ExistingUserIdsAsync(System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.ExistingUserIdsAsync(System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+Implements [ExistingUserIdsAsync\(IEnumerable&lt;int&gt;, int, CancellationToken\)](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory.existinguseridsasync#digi-node-interfaces-iuserdirectory-existinguseridsasync(system-collections-generic-ienumerable{system-int32}-system-int32-system-threading-cancellationtoken) 'DiGi\.Node\.Interfaces\.IUserDirectory\.ExistingUserIdsAsync\(System\.Collections\.Generic\.IEnumerable\{System\.Int32\},System\.Int32,System\.Threading\.CancellationToken\)')
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The ids that exist, or null when they could not be read\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.IsSharedDataWriterAsync(int,int,System.Threading.CancellationToken)'></a>
+
+## UserDirectoryCache\.IsSharedDataWriterAsync\(int, int, CancellationToken\) Method
+
+Gets the answer whether an account may write shared data\.
+
+```csharp
+public System.Threading.Tasks.Task<bool> IsSharedDataWriterAsync(int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.IsSharedDataWriterAsync(int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.IsSharedDataWriterAsync(int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.IsSharedDataWriterAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+Implements [IsSharedDataWriterAsync\(int, int, CancellationToken\)](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory.isshareddatawriterasync#digi-node-interfaces-iuserdirectory-isshareddatawriterasync(system-int32-system-int32-system-threading-cancellationtoken) 'DiGi\.Node\.Interfaces\.IUserDirectory\.IsSharedDataWriterAsync\(System\.Int32,System\.Int32,System\.Threading\.CancellationToken\)')
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when it may\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.TryGetUserAsync(int,int,System.Threading.CancellationToken)'></a>
+
+## UserDirectoryCache\.TryGetUserAsync\(int, int, CancellationToken\) Method
+
+Gets an account by its id\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> TryGetUserAsync(int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.TryGetUserAsync(int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The id\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.TryGetUserAsync(int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.TryGetUserAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+Implements [TryGetUserAsync\(int, int, CancellationToken\)](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory.trygetuserasync#digi-node-interfaces-iuserdirectory-trygetuserasync(system-int32-system-int32-system-threading-cancellationtoken) 'DiGi\.Node\.Interfaces\.IUserDirectory\.TryGetUserAsync\(System\.Int32,System\.Int32,System\.Threading\.CancellationToken\)')
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The account, or null when there is none or it could not be read\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.TryGetUserAsync(string,int,System.Threading.CancellationToken)'></a>
+
+## UserDirectoryCache\.TryGetUserAsync\(string, int, CancellationToken\) Method
+
+Gets an account by its e\-mail address\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> TryGetUserAsync(string? email, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.TryGetUserAsync(string,int,System.Threading.CancellationToken).email'></a>
+
+`email` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The e\-mail address\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.TryGetUserAsync(string,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.UserDirectoryCache.TryGetUserAsync(string,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+Implements [TryGetUserAsync\(string, int, CancellationToken\)](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory.trygetuserasync#digi-node-interfaces-iuserdirectory-trygetuserasync(system-string-system-int32-system-threading-cancellationtoken) 'DiGi\.Node\.Interfaces\.IUserDirectory\.TryGetUserAsync\(System\.String,System\.Int32,System\.Threading\.CancellationToken\)')
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The account, or null when there is none or it could not be read\.

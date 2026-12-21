@@ -23,10 +23,19 @@ namespace DiGi.Node.PostgreSQL
         /// <param name="jobTokenHash">The SHA-256 of the job token the machine will use for this claim.</param>
         /// <param name="userDirectory">The directory of the accounts.</param>
         /// <param name="minimumWindowsBuild">The oldest Windows build that may run jobs.</param>
+        /// <param name="nodeStartupGrace">The grace after a start of the server, or null for none.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What became of the claim, and the job when one was given.</returns>
-        public static async Task<NodeClaimResult> ClaimNodeJobAsync(this NpgsqlConnection? npgsqlConnection, Guid nodeId, string? jobTokenHash, IUserDirectory? userDirectory, int minimumWindowsBuild, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public static async Task<NodeClaimResult> ClaimNodeJobAsync(
+            this NpgsqlConnection? npgsqlConnection,
+            Guid nodeId,
+            string? jobTokenHash,
+            IUserDirectory? userDirectory,
+            int minimumWindowsBuild,
+            NodeStartupGrace? nodeStartupGrace = null,
+            int commandTimeout = 30,
+            CancellationToken cancellationToken = default)
         {
             if (npgsqlConnection is null || userDirectory is null || string.IsNullOrWhiteSpace(jobTokenHash))
             {
@@ -57,6 +66,16 @@ namespace DiGi.Node.PostgreSQL
             if (userIds is null)
             {
                 return new NodeClaimResult(NodeClaimOutcome.Unavailable);
+            }
+
+            // A failed sweep does not void the claim (05 §4).
+            try
+            {
+                await npgsqlConnection.SweepNodeJobsAsync(userIds, nodeStartupGrace, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
+            }
+            catch (NpgsqlException npgsqlException)
+            {
+                Serilog.Modify.Log(npgsqlException, "{Method}: the sweep before the claim of node {NodeId} failed", nameof(ClaimNodeJobAsync), nodeId);
             }
 
             await using NpgsqlTransaction npgsqlTransaction = await npgsqlConnection.BeginTransactionAsync(cancellationToken);
