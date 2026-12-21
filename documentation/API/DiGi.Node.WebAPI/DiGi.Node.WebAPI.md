@@ -115,6 +115,22 @@ The number of seconds of the `Retry-After` header, or null for no header\.
 [NodeErrorContentResult](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeErrorContentResult 'DiGi\.Node\.WebAPI\.Classes\.NodeErrorContentResult')  
 The answer\.
 
+<a name='DiGi.Node.WebAPI.Create.NodeJobToken()'></a>
+
+## Create\.NodeJobToken\(\) Method
+
+Creates the token of one job or one delivery: [DiGi\.Node\.Constants\.TokenPrefix\.Job](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.tokenprefix.job 'DiGi\.Node\.Constants\.TokenPrefix\.Job') followed by 32 cryptographically random bytes as unpadded Base64url \(04 §4\.2, D20\)\.
+
+The token is held by the worker and never stored; only [JobTokenHash\(string\)](DiGi.Node.WebAPI.md#DiGi.Node.WebAPI.Query.JobTokenHash(string) 'DiGi\.Node\.WebAPI\.Query\.JobTokenHash\(string\)') of it is, on the job row.
+
+```csharp
+public static string NodeJobToken();
+```
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The job token\.
+
 <a name='DiGi.Node.WebAPI.Create.NodeRelease(string)'></a>
 
 ## Create\.NodeRelease\(string\) Method
@@ -303,6 +319,33 @@ The text, or null\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the text holds a control character\.
 
+<a name='DiGi.Node.WebAPI.Query.HttpRange(string,long)'></a>
+
+## Query\.HttpRange\(string, long\) Method
+
+Reads one byte range from a `Range` header, as an interrupted package download sends it \(16 §8\.4\)\. Only the form `bytes=start-end` of one range is answered; anything else is refused, and a missing header is the whole file\.
+
+```csharp
+public static System.Nullable<(long Offset,long Length)> HttpRange(string? rangeHeader, long length);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.HttpRange(string,long).rangeHeader'></a>
+
+`rangeHeader` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The value of the `Range` header, or null\.
+
+<a name='DiGi.Node.WebAPI.Query.HttpRange(string,long).length'></a>
+
+`length` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The length of the file\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+The offset and length of the part, \(0, length\) without a header, or null when the range cannot be satisfied\.
+
 <a name='DiGi.Node.WebAPI.Query.IpCountry(Microsoft.AspNetCore.Http.HttpRequest)'></a>
 
 ## Query\.IpCountry\(HttpRequest\) Method
@@ -371,6 +414,27 @@ The public key, Base64 SubjectPublicKeyInfo, or null\.
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the text is such a key\.
+
+<a name='DiGi.Node.WebAPI.Query.JobTokenHash(string)'></a>
+
+## Query\.JobTokenHash\(string\) Method
+
+The identity of a job or delivery token in `node.job`: the SHA\-256 \(hexadecimal\) of the token text exactly as it travels \(04 §4\.2\)\. Only this is ever stored\.
+
+```csharp
+public static string? JobTokenHash(string? jobToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.JobTokenHash(string).jobToken'></a>
+
+`jobToken` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The job or delivery token\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The hash, lowercase hexadecimal, or null when the token is missing\.
 
 <a name='DiGi.Node.WebAPI.Query.NodeRelease(string,string)'></a>
 

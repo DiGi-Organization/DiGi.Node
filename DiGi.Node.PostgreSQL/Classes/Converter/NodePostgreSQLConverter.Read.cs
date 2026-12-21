@@ -304,5 +304,105 @@ namespace DiGi.Node.PostgreSQL.Classes
             await npgsqlConnection.OpenAsync(cancellationToken);
             return await DiGi.Node.PostgreSQL.Query.NodeAccessSerialAsync(npgsqlConnection, nodeId, commandTimeout, cancellationToken);
         }
+
+        /// <summary>
+        /// Gets the pieces of the answer to a claim of a job (04 §4.1) that the row of <c>node.job</c> does not carry, for the machine that holds the claim.
+        /// <para>They are the package of the job, its execution rules, the limits and the reservation of the job, the job owner as the claiming machine sees it, and the capabilities of the manifest. A piece no row carries is null; the SHA-256 of the manifest and a per-job processor cap are never filled, because no row stores them.</para>
+        /// </summary>
+        /// <param name="jobId">The job the machine claimed.</param>
+        /// <param name="nodeId">The machine that holds the claim; its access row gives the owner.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The details of the claim answer, or null when there is no such job, when an identifier is empty, when the table is missing, or without a connection.</returns>
+        public async Task<NodeJobClaimDetails?> NodeJobClaimDetailsAsync(Guid jobId, Guid nodeId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeJobClaimDetailsAsync(npgsqlConnection, jobId, nodeId, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets the job a live delivery token belongs to (the token of D20, 04 §4.2).
+        /// <para>The rule is simple: the hash matches the row, the claim the token was issued under is still the job's current claim, and the token has not expired.</para>
+        /// </summary>
+        /// <param name="deliveryTokenHash">The SHA-256 of the delivery token.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The job the token belongs to, or null when the token is unknown, expired or no longer bound to the claim of the job, when the hash is blank, when the table is missing, or without a connection.</returns>
+        public async Task<DiGi.Node.Classes.NodeJob?> NodeJobByDeliveryTokenAsync(string? deliveryTokenHash, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeJobByDeliveryTokenAsync(npgsqlConnection, deliveryTokenHash, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets the package with the given SHA-256 that a job of this machine needs (04 §4): only a package a live lease of the machine references.
+        /// </summary>
+        /// <param name="sha256">The SHA-256 of the package ZIP.</param>
+        /// <param name="nodeId">The machine that must hold the lease.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The package, or null when no live lease of the machine references it, when the input is blank, when the table is missing, or without a connection.</returns>
+        public async Task<DiGi.Node.Classes.NodePackage?> NodePackageForNodeBySha256Async(string? sha256, Guid nodeId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodePackageForNodeBySha256Async(npgsqlConnection, sha256, nodeId, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets the machine whose live claim holds a job now (04 §4.3): null for a terminal or unclaimed job, which is a state conflict for the caller instead of someone else's resource.
+        /// </summary>
+        /// <param name="jobId">The job.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The machine that holds the live claim, or null when the job is terminal or has no claim.</returns>
+        public async Task<Guid?> NodeJobClaimNodeIdAsync(Guid jobId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeJobClaimNodeIdAsync(npgsqlConnection, jobId, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets the signed manifest of a package a machine holds a lease for (04 §4): the bytes exactly as they were received and the signature over them.
+        /// </summary>
+        /// <param name="sha256">The SHA-256 of the package ZIP.</param>
+        /// <param name="nodeId">The machine that asks.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The manifest and its signature, or null without a live lease.</returns>
+        public async Task<DiGi.Node.Classes.NodeSignedManifestResult?> NodePackageManifestAsync(string? sha256, Guid nodeId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodePackageManifestAsync(npgsqlConnection, sha256, nodeId, commandTimeout, cancellationToken);
+        }
     }
 }

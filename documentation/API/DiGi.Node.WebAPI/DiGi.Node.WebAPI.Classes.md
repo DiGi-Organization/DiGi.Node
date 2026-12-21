@@ -589,6 +589,468 @@ Wakes every held heartbeat: a new minimum version, a stop of everything or a ser
 public void WakeAll();
 ```
 
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController'></a>
+
+## NodeJobsController Class
+
+The jobs a machine runs \(`node/jobs`, 04 §4\): claim, start, progress, complete, fail, canceled, deliver, abandon and resume\.
+
+Every transition carries its `claimId`, is claim-checked and idempotent: a repeat answers 200 with the current state (04 §1). The routes of a job a machine already holds are never refused for an old tray - only the claim is (426, 04 §7). The kill switch hands out nothing (a claim answers 204) but a held job finishes.
+
+```csharp
+public class NodeJobsController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeJobsController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider)'></a>
+
+## NodeJobsController\(NodeServiceState, NodePostgreSQLConverter, IUserDirectory, TimeProvider\) Constructor
+
+Initializes a new instance of the [NodeJobsController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeJobsController 'DiGi\.Node\.WebAPI\.Classes\.NodeJobsController') class\.
+
+```csharp
+public NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, System.TimeProvider? timeProvider=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The accounts of the platform; null on a host without the user extension, and the claim then gives out nothing\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.AbandonAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeJobsController\.AbandonAsync\(Guid, JsonObject, CancellationToken\) Method
+
+Gives the job back for now or for good \(04 §4, 16 §6\.3\): shutdown, sleep, exit, update, or a hand\-back\. The job becomes `Interrupted` at once, so nobody waits for the lease\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> AbandonAsync(System.Guid id, System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.AbandonAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.AbandonAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeJobAbandonRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobabandonrequest 'DiGi\.Node\.Classes\.NodeJobAbandonRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.AbandonAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeJobStateResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobstateresult 'DiGi\.Node\.Classes\.NodeJobStateResult'); 401 without a session; 404 for another machine's job; 409 for a wrong claim or a hand\-back of a job that may not run again\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.AuthenticateAsync(System.Threading.CancellationToken)'></a>
+
+## NodeJobsController\.AuthenticateAsync\(CancellationToken\) Method
+
+Authenticates the request as a machine's session, refusing a pending key and a key past its rotation \(04 §2\.1 rule 6\)\.
+
+```csharp
+private System.Threading.Tasks.Task<DiGi.Node.WebAPI.Classes.NodeSessionIdentity?> AuthenticateAsync(System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.AuthenticateAsync(System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeSessionIdentity](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionIdentity 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionIdentity')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The machine, or null when the request is refused\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.CanceledAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeJobsController\.CanceledAsync\(Guid, JsonObject, CancellationToken\) Method
+
+Acknowledges a cancellation, or reports one made at the machine \(04 §4, 04 §5\): `CancelRequested → Canceled`, or `→ Queued` when the reason is `HandedBack`\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> CanceledAsync(System.Guid id, System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.CanceledAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.CanceledAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeJobCanceledRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobcanceledrequest 'DiGi\.Node\.Classes\.NodeJobCanceledRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.CanceledAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeJobStateResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobstateresult 'DiGi\.Node\.Classes\.NodeJobStateResult'); 401 without a session; 404 for another machine's job; 409 for a wrong claim\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ClaimAsync(System.Threading.CancellationToken)'></a>
+
+## NodeJobsController\.ClaimAsync\(CancellationToken\) Method
+
+Claims the next job this machine may run now \(04 §4\)\. Several jobs per machine, as its budget allows; the tray claims again while it has room\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ClaimAsync(System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ClaimAsync(System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeJobClaimResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobclaimresult 'DiGi\.Node\.Classes\.NodeJobClaimResult'); 204 when there is none or none fits; 401 without a session; 426 below the minimum version; 503 without the user directory or the database\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.CompleteAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeJobsController\.CompleteAsync\(Guid, JsonObject, CancellationToken\) Method
+
+Stores the result of a job and marks it succeeded \(04 §4\)\. Accepted from any claim while the job is not terminal, and for seven days after it expired; a repeat answers 200\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> CompleteAsync(System.Guid id, System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.CompleteAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.CompleteAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeJobCompleteRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobcompleterequest 'DiGi\.Node\.Classes\.NodeJobCompleteRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.CompleteAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeJobStateResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobstateresult 'DiGi\.Node\.Classes\.NodeJobStateResult'); 401 without a session; 404 for another machine's job; 409 when the result is not used; 413 over 1 MiB of result\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.DeliverAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeJobsController\.DeliverAsync\(Guid, JsonObject, CancellationToken\) Method
+
+Asks for the delivery token that uploads the outputs of a job that finished while its lease was gone \(04 §4\.2, D20\)\. Only the node that made the claim\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> DeliverAsync(System.Guid id, System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.DeliverAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.DeliverAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeJobRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobrequest 'DiGi\.Node\.Classes\.NodeJobRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.DeliverAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeJobDeliveryResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobdeliveryresult 'DiGi\.Node\.Classes\.NodeJobDeliveryResult'); 401 without a session; 404 for another machine's job; 409 when a complete of that claim would be refused or the creator has no access any more\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.FailAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeJobsController\.FailAsync\(Guid, JsonObject, CancellationToken\) Method
+
+Marks a job as failed, with the type and message of its error \(04 §4\)\. No stack traces from user packages\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> FailAsync(System.Guid id, System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.FailAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.FailAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeJobFailRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobfailrequest 'DiGi\.Node\.Classes\.NodeJobFailRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.FailAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeJobStateResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobstateresult 'DiGi\.Node\.Classes\.NodeJobStateResult'); 400 over 4 KB of message; 401 without a session; 404 for another machine's job; 409 for a wrong claim\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.GateAsync(DiGi.Node.WebAPI.Classes.NodeSessionIdentity,bool,System.Threading.CancellationToken)'></a>
+
+## NodeJobsController\.GateAsync\(NodeSessionIdentity, bool, CancellationToken\) Method
+
+The gates before the claim: the version rule of 04 §7 and the state of the service\. A held job's routes never see these\.
+
+```csharp
+private System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult?> GateAsync(DiGi.Node.WebAPI.Classes.NodeSessionIdentity nodeSessionIdentity, bool isClaim, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.GateAsync(DiGi.Node.WebAPI.Classes.NodeSessionIdentity,bool,System.Threading.CancellationToken).nodeSessionIdentity'></a>
+
+`nodeSessionIdentity` [NodeSessionIdentity](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionIdentity 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionIdentity')
+
+The machine\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.GateAsync(DiGi.Node.WebAPI.Classes.NodeSessionIdentity,bool,System.Threading.CancellationToken).isClaim'></a>
+
+`isClaim` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True on the claim, the only route these gates cover\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.GateAsync(DiGi.Node.WebAPI.Classes.NodeSessionIdentity,bool,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer to send instead, or null to go on\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ProgressAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeJobsController\.ProgressAsync\(Guid, JsonObject, CancellationToken\) Method
+
+Reports progress of a running job and renews its lease \(04 §4\)\. An older `seq` or `checkpointSeq` is ignored; the answer says when the worker must stop\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ProgressAsync(System.Guid id, System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ProgressAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ProgressAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeJobProgressRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobprogressrequest 'DiGi\.Node\.Classes\.NodeJobProgressRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ProgressAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeJobProgressResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobprogressresult 'DiGi\.Node\.Classes\.NodeJobProgressResult'); 401 without a session; 404 for another machine's job; 409 for a wrong claim\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ResumeAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeJobsController\.ResumeAsync\(Guid, JsonObject, CancellationToken\) Method
+
+Takes an interrupted job back \(04 §4, D59\): only the machine that held it, while no other has claimed it, up to the resume limit\. With a gone worker the job counts a new attempt and answers its checkpoint\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ResumeAsync(System.Guid id, System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ResumeAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ResumeAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeJobResumeRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobresumerequest 'DiGi\.Node\.Classes\.NodeJobResumeRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ResumeAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeJobResumeResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobresumeresult 'DiGi\.Node\.Classes\.NodeJobResumeResult'); 401 without a session; 404 for another machine's job; 409 when it went elsewhere, was cancelled or the limit passed\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.Setting(System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,string,int)'></a>
+
+## NodeJobsController\.Setting\(List\<NodeSettingResult\>, string, int\) Method
+
+Reads one setting of the list, with the agreed value when nothing is stored\.
+
+```csharp
+private static int Setting(System.Collections.Generic.List<DiGi.Node.Classes.NodeSettingResult> nodeSettingResults, string key, int fallback);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.Setting(System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,string,int).nodeSettingResults'></a>
+
+`nodeSettingResults` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeSettingResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingresult 'DiGi\.Node\.Classes\.NodeSettingResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The settings as they count now\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.Setting(System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,string,int).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The setting\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.Setting(System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,string,int).fallback'></a>
+
+`fallback` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The value when the key is not in the list\.
+
+#### Returns
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')  
+The value\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.StartAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeJobsController\.StartAsync\(Guid, JsonObject, CancellationToken\) Method
+
+Reports that the worker started, after the package was verified: `claimed → running` \(04 §4\)\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> StartAsync(System.Guid id, System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.StartAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.StartAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeJobRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobrequest 'DiGi\.Node\.Classes\.NodeJobRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.StartAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeJobStateResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobstateresult 'DiGi\.Node\.Classes\.NodeJobStateResult'); 401 without a session; 404 for another machine's job; 409 for a wrong claim or a job in another state\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Threading.CancellationToken)'></a>
+
+## NodeJobsController\.TransitionAsync\(NodeTransitionResult, Guid, Guid, CancellationToken\) Method
+
+Maps the outcome of a job transition to its answer: a repeat answers 200 with the current state \(04 §1\)\. A job another machine holds answers 404 \- someone else's resource, never 403 \- while a wrong claim on one's own job answers 409, a lease lost\.
+
+```csharp
+private System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult nodeTransitionResult, System.Guid nodeId, System.Guid jobId, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Threading.CancellationToken).nodeTransitionResult'></a>
+
+`nodeTransitionResult` [DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodetransitionresult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')
+
+What became of the transition\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine that asked\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer\.
+
 <a name='DiGi.Node.WebAPI.Classes.NodeKeyController'></a>
 
 ## NodeKeyController Class
@@ -741,6 +1203,93 @@ The token that cancels the request\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 200 with a [DiGi\.Node\.Classes\.NodeIdResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeidresult 'DiGi\.Node\.Classes\.NodeIdResult'); 400 for an invalid body; 401 for a missing or wrong signature or challenge; 404 for a machine that is gone; 503 when the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePackagesController'></a>
+
+## NodePackagesController Class
+
+The packages a machine downloads \(`node/packages`, 04 §4\): the ZIP and its signed manifest\.
+
+Only a package referenced by a job this machine holds a lease on is served - anything else answers 404. The bytes are immutable: `Cache-Control: private, immutable` (D13), `ETag` the package's SHA-256 and `Accept-Ranges: bytes`, so an interrupted download continues (16 §8.4).
+
+```csharp
+public class NodePackagesController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodePackagesController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodePackagesController.NodePackagesController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter)'></a>
+
+## NodePackagesController\(NodePostgreSQLConverter\) Constructor
+
+Initializes a new instance of the [NodePackagesController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodePackagesController 'DiGi\.Node\.WebAPI\.Classes\.NodePackagesController') class\.
+
+```csharp
+public NodePackagesController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePackagesController.NodePackagesController(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodePackagesController.ContentAsync(string,System.Threading.CancellationToken)'></a>
+
+## NodePackagesController\.ContentAsync\(string, CancellationToken\) Method
+
+Downloads the ZIP of a package \(04 §4\), resumable through `Range`\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ContentAsync(string sha256, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePackagesController.ContentAsync(string,System.Threading.CancellationToken).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the package ZIP, lowercase hexadecimal\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePackagesController.ContentAsync(string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 or 206 with the bytes; 304 when the caller's copy is current; 401 without a session; 404 without a live lease on a job that uses the package\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePackagesController.ManifestAsync(string,System.Threading.CancellationToken)'></a>
+
+## NodePackagesController\.ManifestAsync\(string, CancellationToken\) Method
+
+Downloads the signed manifest of a package \(04 §4\), verified before the ZIP is used \(06 §2\)\. The signed bytes are served as they were received \(D6\)\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ManifestAsync(string sha256, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePackagesController.ManifestAsync(string,System.Threading.CancellationToken).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the package ZIP, lowercase hexadecimal\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePackagesController.ManifestAsync(string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeSignedManifestResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesignedmanifestresult 'DiGi\.Node\.Classes\.NodeSignedManifestResult'); 401 without a session; 404 without a live lease on a job that uses the package\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodePairingController'></a>
 

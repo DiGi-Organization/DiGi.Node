@@ -44,6 +44,7 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="nodeUser">The account that owns a user package, or null for a system package.</param>
         /// <param name="nodePackageCreator">Who created the package.</param>
         /// <param name="source">The C# source of a user package, or null.</param>
+        /// <param name="manifestBytes">The manifest bytes exactly as received, which the manifest route serves (D6).</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What became of the request: added, the same content already stored, the name and version taken, or an incomplete request.</returns>
@@ -58,6 +59,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             DiGi.Node.Classes.NodeUser? nodeUser,
             DiGi.Node.Enums.NodePackageCreator nodePackageCreator,
             string? source,
+            byte[]? manifestBytes = null,
             int commandTimeout = 30,
             CancellationToken cancellationToken = default)
         {
@@ -68,7 +70,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await npgsqlConnection.InsertNodePackageAsync(id, packageManifest, sha256, signature, nodeSignatureAlgorithm, content, contentPath, nodeUser, nodePackageCreator, source, commandTimeout, cancellationToken);
+            return await npgsqlConnection.InsertNodePackageAsync(id, packageManifest, sha256, signature, nodeSignatureAlgorithm, content, contentPath, nodeUser, nodePackageCreator, source, manifestBytes, commandTimeout, cancellationToken);
         }
 
         /// <summary>
@@ -471,6 +473,71 @@ namespace DiGi.Node.PostgreSQL.Classes
 
             await npgsqlConnection.OpenAsync(cancellationToken);
             return await npgsqlConnection.SetNodeConsentAsync(nodeId, nodeConsent, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Stores the delivery token of one claim of a job (the token of D20, 04 §4.2) on the row of <c>node.job</c>, so the upload of the outputs of that claim can be authenticated after its lease is gone.
+        /// <para>The token is bound to the claim that asked: the row is changed only while the given claim is still the job's current claim, and a new token replaces the old one. The expiry of the token and the claim it was issued under are stored beside its hash.</para>
+        /// </summary>
+        /// <param name="jobId">The job.</param>
+        /// <param name="claimId">The claim that asked for the token; the job must still be on this claim.</param>
+        /// <param name="deliveryTokenHash">The SHA-256 of the delivery token.</param>
+        /// <param name="expiresAt">The time the token expires, or null when no expiry is stored.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the token was stored; false when the claim is not the current claim of the job, or the job is gone; null when the input is invalid, without a connection, or when the tables are missing.</returns>
+        public async Task<bool?> SetNodeJobDeliveryTokenAsync(Guid jobId, Guid claimId, string? deliveryTokenHash, DateTimeOffset? expiresAt, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.SetNodeJobDeliveryTokenAsync(jobId, claimId, deliveryTokenHash, expiresAt, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Renews the job token of a running job, for the claim that holds it now.
+        /// </summary>
+        /// <param name="jobId">The job.</param>
+        /// <param name="claimId">The claim that holds it.</param>
+        /// <param name="jobTokenHash">The SHA-256 of the new token.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when it was renewed, false when the claim is not the job's current one, or null without a connection.</returns>
+        public async Task<bool?> RenewNodeJobTokenAsync(Guid jobId, Guid claimId, string? jobTokenHash, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.RenewNodeJobTokenAsync(jobId, claimId, jobTokenHash, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Stores the live load a machine reports on its progress posts and marks it as seen again.
+        /// </summary>
+        /// <param name="nodeId">The machine.</param>
+        /// <param name="cpuPercent">The processor use in percent, or null.</param>
+        /// <param name="availableMemoryMiB">The free physical memory in MiB, or null.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the machine was found and is not revoked, or null without a connection.</returns>
+        public async Task<bool?> UpdateNodeLiveLoadAsync(Guid nodeId, int? cpuPercent, int? availableMemoryMiB, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.UpdateNodeLiveLoadAsync(nodeId, cpuPercent, availableMemoryMiB, commandTimeout, cancellationToken);
         }
     }
 }

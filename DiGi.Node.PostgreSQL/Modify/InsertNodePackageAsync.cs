@@ -26,6 +26,7 @@ namespace DiGi.Node.PostgreSQL
         /// <param name="nodeUser">The account that owns a user package, or null for a system package.</param>
         /// <param name="nodePackageCreator">Who created the package.</param>
         /// <param name="source">The C# source of a user package, or null.</param>
+        /// <param name="manifestBytes">The manifest bytes exactly as received, which the manifest route serves (D6); the jsonb copy is for the claim's filters and is never signed over.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What became of the request: added, the same content already stored, the name and version taken, or an incomplete request.</returns>
@@ -41,6 +42,7 @@ namespace DiGi.Node.PostgreSQL
             NodeUser? nodeUser,
             NodePackageCreator nodePackageCreator,
             string? source,
+            byte[]? manifestBytes = null,
             int commandTimeout = 30,
             CancellationToken cancellationToken = default)
         {
@@ -69,11 +71,11 @@ namespace DiGi.Node.PostgreSQL
             MachineRequirement? machineRequirement = packageManifest.Requirements?.Minimum;
 
             string commandText = $@"
-                INSERT INTO {Constants.TableName.Package} (id, sha256, name, version, owner_user_id, owner_email, trust, manifest, runtime_api, requires_write,
+                INSERT INTO {Constants.TableName.Package} (id, sha256, name, version, owner_user_id, owner_email, trust, manifest, manifest_bytes, runtime_api, requires_write,
                     min_logical_processors, min_memory_mib, min_free_disk_gib, min_gpu_memory_mib, min_benchmark_multi_thread,
                     min_threads, preferred_threads, processes, memory_limit_mib, memory_max_mib, requires_gpu, allow_on_battery,
                     idempotent, max_attempts, signature, signature_algorithm, content, content_path, source, created_by)
-                VALUES (@id, @sha256, @name, @version, @owner_user_id, @owner_email, @trust, @manifest, @runtime_api, @requires_write,
+                VALUES (@id, @sha256, @name, @version, @owner_user_id, @owner_email, @trust, @manifest, @manifest_bytes, @runtime_api, @requires_write,
                     @min_logical_processors, @min_memory_mib, @min_free_disk_gib, @min_gpu_memory_mib, @min_benchmark_multi_thread,
                     @min_threads, @preferred_threads, @processes, @memory_limit_mib, @memory_max_mib, @requires_gpu, @allow_on_battery,
                     @idempotent, @max_attempts, @signature, @signature_algorithm, @content, @content_path, @source, @created_by)
@@ -90,6 +92,7 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("owner_email", NpgsqlDbType.Text) { Value = (object?)nodeUser?.Email ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("trust", NpgsqlDbType.Smallint) { Value = (short)packageManifest.Trust });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("manifest", NpgsqlDbType.Jsonb) { Value = Core.Convert.ToSystem_String(packageManifest)! });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("manifest_bytes", NpgsqlDbType.Bytea) { Value = (object?)manifestBytes ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("runtime_api", NpgsqlDbType.Integer) { Value = packageManifest.RuntimeApi });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("requires_write", NpgsqlDbType.Boolean) { Value = packageManifest.Capabilities?.Any(x => x.StartsWith("gis.write.", StringComparison.Ordinal)) ?? false });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("min_logical_processors", NpgsqlDbType.Integer) { Value = (object?)machineRequirement?.LogicalProcessors ?? DBNull.Value });

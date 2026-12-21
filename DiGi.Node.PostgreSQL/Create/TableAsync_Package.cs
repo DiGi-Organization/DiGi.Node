@@ -30,6 +30,7 @@ namespace DiGi.Node.PostgreSQL
                     owner_email text,
                     trust smallint NOT NULL,
                     manifest jsonb NOT NULL,
+                    manifest_bytes bytea,
                     runtime_api integer NOT NULL,
                     requires_write boolean NOT NULL DEFAULT false,
                     min_logical_processors integer,
@@ -55,7 +56,8 @@ namespace DiGi.Node.PostgreSQL
                     created_at timestamptz NOT NULL DEFAULT now(),
                     disabled_at timestamptz,
                     UNIQUE NULLS NOT DISTINCT (name, version, owner_user_id)
-                );";
+                );
+                ALTER TABLE {Constants.TableName.Package} ADD COLUMN IF NOT EXISTS manifest_bytes bytea;";
 
             await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);
             npgsqlCommand.CommandTimeout = commandTimeout;

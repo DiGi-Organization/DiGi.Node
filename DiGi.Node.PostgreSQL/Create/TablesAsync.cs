@@ -61,15 +61,29 @@ namespace DiGi.Node.PostgreSQL
                 "node." + Constants.IndexName.ServiceStopOpen,
             ];
 
+            bool isComplete;
             await using (NpgsqlCommand npgsqlCommand = new("SELECT bool_and(to_regclass(name) IS NOT NULL) FROM unnest(@names) AS name;", npgsqlConnection))
             {
                 npgsqlCommand.CommandTimeout = commandTimeout;
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("names", NpgsqlDbType.Array | NpgsqlDbType.Text) { Value = names });
 
-                if (await npgsqlCommand.ExecuteScalarAsync(cancellationToken) is true)
+                isComplete = await npgsqlCommand.ExecuteScalarAsync(cancellationToken) is true;
+            }
+            // A column added to an existing CREATE TABLE is part of the schema too: without this read a
+            // complete schema would answer "complete" and the ADD COLUMN would never reach an existing
+            // database. Only when both reads say complete is nothing written.
+            if (isComplete)
+            {
+                await using (NpgsqlCommand npgsqlCommand = new("SELECT (SELECT count(*) FROM information_schema.columns WHERE (table_schema, table_name, column_name) IN (('node', 'pairing', 'hardware'), ('node', 'package', 'manifest_bytes'))) = 2;", npgsqlConnection))
                 {
-                    return true;
+                    npgsqlCommand.CommandTimeout = commandTimeout;
+                    isComplete = await npgsqlCommand.ExecuteScalarAsync(cancellationToken) is true;
                 }
+            }
+
+            if (isComplete)
+            {
+                return true;
             }
 
             await using NpgsqlTransaction npgsqlTransaction = await npgsqlConnection.BeginTransactionAsync(cancellationToken);

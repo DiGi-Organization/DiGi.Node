@@ -1584,90 +1584,96 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The number of events written, or \-1 without a connection\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,int,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,byte[],int,System.Threading.CancellationToken)'></a>
 
-## Modify\.InsertNodePackageAsync\(this NpgsqlConnection, Guid, PackageManifest, string, byte\[\], NodeSignatureAlgorithm, byte\[\], string, NodeUser, NodePackageCreator, string, int, CancellationToken\) Method
+## Modify\.InsertNodePackageAsync\(this NpgsqlConnection, Guid, PackageManifest, string, byte\[\], NodeSignatureAlgorithm, byte\[\], string, NodeUser, NodePackageCreator, string, byte\[\], int, CancellationToken\) Method
 
 Adds a package, with the columns the claim filters on taken from its manifest\. The signature is stored as given; checking it is the caller's duty\.
 
 ```csharp
-public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Enums.NodeInsertOutcome> InsertNodePackageAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid id, DiGi.Node.Classes.PackageManifest? packageManifest, string? sha256, byte[]? signature, DiGi.Node.Enums.NodeSignatureAlgorithm nodeSignatureAlgorithm, byte[]? content, string? contentPath, DiGi.Node.Classes.NodeUser? nodeUser, DiGi.Node.Enums.NodePackageCreator nodePackageCreator, string? source, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Enums.NodeInsertOutcome> InsertNodePackageAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid id, DiGi.Node.Classes.PackageManifest? packageManifest, string? sha256, byte[]? signature, DiGi.Node.Enums.NodeSignatureAlgorithm nodeSignatureAlgorithm, byte[]? content, string? contentPath, DiGi.Node.Classes.NodeUser? nodeUser, DiGi.Node.Enums.NodePackageCreator nodePackageCreator, string? source, byte[]? manifestBytes=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,byte[],int,System.Threading.CancellationToken).npgsqlConnection'></a>
 
 `npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
 
 The open connection\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,int,System.Threading.CancellationToken).id'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,byte[],int,System.Threading.CancellationToken).id'></a>
 
 `id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The id of the package\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,int,System.Threading.CancellationToken).packageManifest'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,byte[],int,System.Threading.CancellationToken).packageManifest'></a>
 
 `packageManifest` [DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')
 
 The manifest\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,int,System.Threading.CancellationToken).sha256'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,byte[],int,System.Threading.CancellationToken).sha256'></a>
 
 `sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The SHA\-256 of the ZIP, the content address\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,int,System.Threading.CancellationToken).signature'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,byte[],int,System.Threading.CancellationToken).signature'></a>
 
 `signature` [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
 
 The signature over the canonical manifest bytes\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,int,System.Threading.CancellationToken).nodeSignatureAlgorithm'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,byte[],int,System.Threading.CancellationToken).nodeSignatureAlgorithm'></a>
 
 `nodeSignatureAlgorithm` [DiGi\.Node\.Enums\.NodeSignatureAlgorithm](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodesignaturealgorithm 'DiGi\.Node\.Enums\.NodeSignatureAlgorithm')
 
 The algorithm of the signature\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,int,System.Threading.CancellationToken).content'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,byte[],int,System.Threading.CancellationToken).content'></a>
 
 `content` [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
 
 The ZIP, or null when it is stored as a file\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,int,System.Threading.CancellationToken).contentPath'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,byte[],int,System.Threading.CancellationToken).contentPath'></a>
 
 `contentPath` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The file of the ZIP in the package store, or null when the ZIP is stored here\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,int,System.Threading.CancellationToken).nodeUser'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,byte[],int,System.Threading.CancellationToken).nodeUser'></a>
 
 `nodeUser` [DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')
 
 The account that owns a user package, or null for a system package\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,int,System.Threading.CancellationToken).nodePackageCreator'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,byte[],int,System.Threading.CancellationToken).nodePackageCreator'></a>
 
 `nodePackageCreator` [DiGi\.Node\.Enums\.NodePackageCreator](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodepackagecreator 'DiGi\.Node\.Enums\.NodePackageCreator')
 
 Who created the package\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,int,System.Threading.CancellationToken).source'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,byte[],int,System.Threading.CancellationToken).source'></a>
 
 `source` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The C\# source of a user package, or null\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,int,System.Threading.CancellationToken).commandTimeout'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,byte[],int,System.Threading.CancellationToken).manifestBytes'></a>
+
+`manifestBytes` [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The manifest bytes exactly as received, which the manifest route serves \(D6\); the jsonb copy is for the claim's filters and is never signed over\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,byte[],int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The timeout of a command in seconds\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,int,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodePackageAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.Classes.PackageManifest,string,byte[],DiGi.Node.Enums.NodeSignatureAlgorithm,byte[],string,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePackageCreator,string,byte[],int,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -1893,6 +1899,59 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeReconcileResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeReconcileResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeReconcileResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What changed, or null when nothing could be done\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.RenewNodeJobTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.RenewNodeJobTokenAsync\(this NpgsqlConnection, Guid, Guid, string, int, CancellationToken\) Method
+
+Renews the job token of a running job: a new secret replaces the old one \(04 §4\.2\)\.
+
+Only for the claim that holds the job now, so a token of an interrupted or moved job never renews. The row has no job-token expiry column: the token is valid while the claim and its lease are, and its 15 minutes travel in the answer.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Nullable<bool>> RenewNodeJobTokenAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid jobId, System.Guid claimId, string? jobTokenHash, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.RenewNodeJobTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.RenewNodeJobTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.RenewNodeJobTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,int,System.Threading.CancellationToken).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The claim that holds it\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.RenewNodeJobTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,int,System.Threading.CancellationToken).jobTokenHash'></a>
+
+`jobTokenHash` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the new token\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.RenewNodeJobTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.RenewNodeJobTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when it was renewed, false when the claim is not the job's current one, or null without a connection or tables\.
 
 <a name='DiGi.Node.PostgreSQL.Modify.ResetNodeSettingAsync(thisNpgsql.NpgsqlConnection,string,DiGi.Node.Enums.NodeSettingSource,DiGi.Node.Classes.NodeUser,string,int,System.Threading.CancellationToken)'></a>
 
@@ -2260,6 +2319,65 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the change was stored, false when the account holds no active grant on the machine, or null without a connection or tables\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeJobDeliveryTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.SetNodeJobDeliveryTokenAsync\(this NpgsqlConnection, Guid, Guid, string, Nullable\<DateTimeOffset\>, int, CancellationToken\) Method
+
+Stores the delivery token of one claim of a job \(the token of D20, 04 §4\.2\) on the row of `node.job`, so the upload of the outputs of that claim can be authenticated after its lease is gone\.
+
+The token is bound to the claim that asked: the row is changed only while the given claim is still the job's current claim, and a new token replaces the old one with a plain UPDATE. The row carries the expiry of the token (`delivery_token_expires_at`) and the claim it was issued under (`delivery_token_claim_id`) beside its hash, and both are stored here; the current claim column of the row is `claim_id`.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Nullable<bool>> SetNodeJobDeliveryTokenAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid jobId, System.Guid claimId, string? deliveryTokenHash, System.Nullable<System.DateTimeOffset> expiresAt, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeJobDeliveryTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeJobDeliveryTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeJobDeliveryTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The claim that asked for the token; the job must still be on this claim\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeJobDeliveryTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).deliveryTokenHash'></a>
+
+`deliveryTokenHash` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the delivery token\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeJobDeliveryTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).expiresAt'></a>
+
+`expiresAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the token expires, or null when no expiry is stored\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeJobDeliveryTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeJobDeliveryTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when the token was stored; false when the claim is not the current claim of the job, or the job is gone; null when the input is invalid, without a connection, or when the tables are missing\.
 
 <a name='DiGi.Node.PostgreSQL.Modify.SetNodePairingTokenIssuedAsync(thisNpgsql.NpgsqlConnection,string,int,System.Threading.CancellationToken)'></a>
 
@@ -2801,6 +2919,59 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the change, and the job after it\.
 
+<a name='DiGi.Node.PostgreSQL.Modify.UpdateNodeLiveLoadAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_int_,System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.UpdateNodeLiveLoadAsync\(this NpgsqlConnection, Guid, Nullable\<int\>, Nullable\<int\>, int, CancellationToken\) Method
+
+Stores the live load a machine reports on its progress posts, which count as heartbeats \(04 §3, 04 §3\.5\): the processor use of the whole machine and its free memory replace the stored values, and the machine is seen again\.
+
+Each report replaces the stored value, also with null, and there is no history (D108).
+
+```csharp
+public static System.Threading.Tasks.Task<System.Nullable<bool>> UpdateNodeLiveLoadAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid nodeId, System.Nullable<int> cpuPercent, System.Nullable<int> availableMemoryMiB, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.UpdateNodeLiveLoadAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_int_,System.Nullable_int_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.UpdateNodeLiveLoadAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_int_,System.Nullable_int_,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.UpdateNodeLiveLoadAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_int_,System.Nullable_int_,int,System.Threading.CancellationToken).cpuPercent'></a>
+
+`cpuPercent` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The processor use in percent, or null when it could not be read\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.UpdateNodeLiveLoadAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_int_,System.Nullable_int_,int,System.Threading.CancellationToken).availableMemoryMiB'></a>
+
+`availableMemoryMiB` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The free physical memory in MiB, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.UpdateNodeLiveLoadAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_int_,System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.UpdateNodeLiveLoadAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_int_,System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when the machine was found and is not revoked, or null without a connection\.
+
 <a name='DiGi.Node.PostgreSQL.Query'></a>
 
 ## Query Class
@@ -3099,6 +3270,47 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The [DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob'), or null when there is none, when the account does not own it, or when the table is missing\.
 
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobByDeliveryTokenAsync(thisNpgsql.NpgsqlConnection,string,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeJobByDeliveryTokenAsync\(this NpgsqlConnection, string, int, CancellationToken\) Method
+
+Gets the job a live delivery token belongs to \(the token of D20, 04 §4\.2\), read from the row of `node.job` the hash matches\.
+
+The rule is deliberately simple: the hash matches the row, the claim the token was issued under is still the job's current claim, and the token has not expired. A claim that ends (a new claim, a resume) leaves `delivery_token_claim_id` behind, so the token dies with its claim, and a job without a claim matches no token. The expiry column exists on the row; a stored null expiry counts as no expiry.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.Classes.NodeJob?> NodeJobByDeliveryTokenAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, string? deliveryTokenHash, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobByDeliveryTokenAsync(thisNpgsql.NpgsqlConnection,string,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobByDeliveryTokenAsync(thisNpgsql.NpgsqlConnection,string,int,System.Threading.CancellationToken).deliveryTokenHash'></a>
+
+`deliveryTokenHash` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the delivery token\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobByDeliveryTokenAsync(thisNpgsql.NpgsqlConnection,string,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobByDeliveryTokenAsync(thisNpgsql.NpgsqlConnection,string,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The job the token belongs to, or null when the token is unknown, expired or no longer bound to the claim of the job, when the hash is blank, when the table is missing, or without a connection\.
+
 <a name='DiGi.Node.PostgreSQL.Query.NodeJobCancellationsAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken)'></a>
 
 ## Query\.NodeJobCancellationsAsync\(this NpgsqlConnection, Guid, int, CancellationToken\) Method
@@ -3137,6 +3349,92 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeJobCancellation](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobcancellation 'DiGi\.Node\.Classes\.NodeJobCancellation')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The jobs to stop with their reasons; an empty list when there is none, or null when the table is missing or without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobClaimDetailsAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeJobClaimDetailsAsync\(this NpgsqlConnection, Guid, Guid, int, CancellationToken\) Method
+
+Gets the pieces of the answer to a claim of a job \(04 §4\.1\) that the row of `node.job` does not carry, for the machine that holds the claim\.
+
+One read joins the job with its package and with the access row of the job owner to the claiming machine. It fills [Package](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeJobClaimDetails.Package 'DiGi\.Node\.PostgreSQL\.Classes\.NodeJobClaimDetails\.Package') (the SHA-256 of the ZIP, the trust level and the entry point of the manifest), [Execution](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeJobClaimDetails.Execution 'DiGi\.Node\.PostgreSQL\.Classes\.NodeJobClaimDetails\.Execution') (the stored idempotence and attempt columns of `node.package`, which are the manifest's asks after the caps of the server, with the promises of the manifest), [Limits](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeJobClaimDetails.Limits 'DiGi\.Node\.PostgreSQL\.Classes\.NodeJobClaimDetails\.Limits') (the wall clock and the output of the manifest, the raised memory limit of the job or the memory limit of the package), [Reservation](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeJobClaimDetails.Reservation 'DiGi\.Node\.PostgreSQL\.Classes\.NodeJobClaimDetails\.Reservation') (the booked columns of the job with the processes of the package), [JobOwner](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeJobClaimDetails.JobOwner 'DiGi\.Node\.PostgreSQL\.Classes\.NodeJobClaimDetails\.JobOwner') and [Capabilities](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeJobClaimDetails.Capabilities 'DiGi\.Node\.PostgreSQL\.Classes\.NodeJobClaimDetails\.Capabilities') (the capabilities of the manifest). Two pieces no row stores and this method therefore never fills: the SHA-256 of the manifest ([DiGi\.Node\.Classes\.NodePackageReference\.ManifestSha256](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepackagereference.manifestsha256 'DiGi\.Node\.Classes\.NodePackageReference\.ManifestSha256')) and a per-job processor cap ([DiGi\.Node\.Classes\.NodeJobLimits\.MaxCpuPercent](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejoblimits.maxcpupercent 'DiGi\.Node\.Classes\.NodeJobLimits\.MaxCpuPercent')) are always null.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeJobClaimDetails?> NodeJobClaimDetailsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid jobId, System.Guid nodeId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobClaimDetailsAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobClaimDetailsAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job the machine claimed\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobClaimDetailsAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine that holds the claim; its access row gives the owner\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobClaimDetailsAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobClaimDetailsAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeJobClaimDetails](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeJobClaimDetails 'DiGi\.Node\.PostgreSQL\.Classes\.NodeJobClaimDetails')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The details of the claim answer, or null when there is no such job, when an identifier is empty, when the table is missing, or without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobClaimNodeIdAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeJobClaimNodeIdAsync\(this NpgsqlConnection, Guid, int, CancellationToken\) Method
+
+Gets the machine whose live claim holds a job now \- one in `Claimed`, `Running` or `CancelRequested` \- so a route can tell a job another machine is running \(404, someone else's resource, 04 §1\) from a state conflict \(409: a wrong claim on one's own job, or a job that ended while the request travelled, 04 §4\.3\)\.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Nullable<System.Guid>> NodeJobClaimNodeIdAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid jobId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobClaimNodeIdAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobClaimNodeIdAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobClaimNodeIdAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobClaimNodeIdAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The machine that holds the live claim, or null when the job is terminal, unclaimed, unknown, the table is missing, or without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Query.NodeJobForUpdateAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken)'></a>
 
@@ -3385,6 +3683,100 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The content of the ZIP of the package, or null when it could not be read; a caller that cannot read it gives out nothing\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodePackageForNodeBySha256Async(thisNpgsql.NpgsqlConnection,string,System.Guid,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodePackageForNodeBySha256Async\(this NpgsqlConnection, string, Guid, int, CancellationToken\) Method
+
+Gets the package with the given SHA\-256 that a job of this machine needs \(04 §4\): only a package a live lease of the machine references, never one of a job it does not hold\.
+
+The route answers 404 for anything else. The lease of a job is live while the job is claimed, running, or waiting for its acknowledgement of a stop, and its lease has not run out (the same columns and period the sweep of 05 §4 ends a claim on).
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.Classes.NodePackage?> NodePackageForNodeBySha256Async(this Npgsql.NpgsqlConnection? npgsqlConnection, string? sha256, System.Guid nodeId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodePackageForNodeBySha256Async(thisNpgsql.NpgsqlConnection,string,System.Guid,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodePackageForNodeBySha256Async(thisNpgsql.NpgsqlConnection,string,System.Guid,int,System.Threading.CancellationToken).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the package ZIP\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodePackageForNodeBySha256Async(thisNpgsql.NpgsqlConnection,string,System.Guid,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine that must hold the lease\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodePackageForNodeBySha256Async(thisNpgsql.NpgsqlConnection,string,System.Guid,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodePackageForNodeBySha256Async(thisNpgsql.NpgsqlConnection,string,System.Guid,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodePackage](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepackage 'DiGi\.Node\.Classes\.NodePackage')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The package, or null when no live lease of the machine references it, when the input is blank, when the table is missing, or without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodePackageManifestAsync(thisNpgsql.NpgsqlConnection,string,System.Guid,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodePackageManifestAsync\(this NpgsqlConnection, string, Guid, int, CancellationToken\) Method
+
+Gets the signed manifest of a package a machine holds a lease for \(04 §4\): the bytes exactly as they were received \(D6 \- the jsonb copy is re\-serialised and never signed over\) and the signature over them\.
+
+The gate is the one of the package download: only a package referenced by a job this machine holds a live lease on answers.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.Classes.NodeSignedManifestResult?> NodePackageManifestAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, string? sha256, System.Guid nodeId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodePackageManifestAsync(thisNpgsql.NpgsqlConnection,string,System.Guid,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodePackageManifestAsync(thisNpgsql.NpgsqlConnection,string,System.Guid,int,System.Threading.CancellationToken).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the package ZIP, lowercase hexadecimal\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodePackageManifestAsync(thisNpgsql.NpgsqlConnection,string,System.Guid,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine that asks\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodePackageManifestAsync(thisNpgsql.NpgsqlConnection,string,System.Guid,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodePackageManifestAsync(thisNpgsql.NpgsqlConnection,string,System.Guid,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeSignedManifestResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesignedmanifestresult 'DiGi\.Node\.Classes\.NodeSignedManifestResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The manifest and its signature, or null without a live lease, without manifest bytes, when the table is missing, or without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Query.NodePairingByDeviceCodeAsync(thisNpgsql.NpgsqlConnection,string,int,System.Threading.CancellationToken)'></a>
 
