@@ -3,8 +3,6 @@ using Npgsql;
 using NpgsqlTypes;
 using System;
 using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -13,7 +11,7 @@ namespace DiGi.Node.PostgreSQL
     public static partial class Modify
     {
         /// <summary>
-        /// Stores what a heartbeat of a machine reports.
+        /// Stores what a heartbeat of a machine reports: the one UPDATE of 04 §3, which also carries <c>display_name</c> - the tray echoes the name the last answer held and clears it with null, where the machine name is used.
         /// <para>The columns the claim filters on are taken from the specification; a heartbeat without one keeps the stored values, as it does for the budget and the versions. The consent to shared jobs can only be withdrawn here, never given.</para>
         /// </summary>
         /// <param name="npgsqlConnection">The open connection.</param>
@@ -37,6 +35,7 @@ namespace DiGi.Node.PostgreSQL
                     app_version = COALESCE(@app_version, app_version),
                     worker_version = COALESCE(@worker_version, worker_version),
                     runtime_api = COALESCE(@runtime_api, runtime_api),
+                    display_name = @display_name,
                     specification_at = CASE WHEN @specification IS NULL OR specification_hash IS NOT DISTINCT FROM @specification_hash THEN specification_at ELSE now() END,
                     specification = COALESCE(@specification, specification),
                     specification_hash = COALESCE(@specification_hash, specification_hash),
@@ -70,9 +69,10 @@ namespace DiGi.Node.PostgreSQL
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("id", NpgsqlDbType.Uuid) { Value = node.Id });
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("app_version", NpgsqlDbType.Text) { Value = (object?)node.AppVersion ?? DBNull.Value });
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("worker_version", NpgsqlDbType.Text) { Value = (object?)node.WorkerVersion ?? DBNull.Value });
+            npgsqlCommand.Parameters.Add(new NpgsqlParameter("display_name", NpgsqlDbType.Text) { Value = (object?)node.DisplayName ?? DBNull.Value });
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("runtime_api", NpgsqlDbType.Integer) { Value = (object?)node.RuntimeApi ?? DBNull.Value });
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("specification", NpgsqlDbType.Jsonb) { Value = (object?)specification ?? DBNull.Value });
-            npgsqlCommand.Parameters.Add(new NpgsqlParameter("specification_hash", NpgsqlDbType.Text) { Value = specification is null ? DBNull.Value : System.Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(specification))) });
+            npgsqlCommand.Parameters.Add(new NpgsqlParameter("specification_hash", NpgsqlDbType.Text) { Value = (object?)DiGi.Node.Query.SpecificationHash(nodeSpecification) ?? DBNull.Value });
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("logical_processors", NpgsqlDbType.Integer) { Value = (object?)nodeSpecification?.Cpu?.LogicalProcessors ?? DBNull.Value });
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("memory_mib", NpgsqlDbType.Integer) { Value = (object?)nodeSpecification?.MemoryMiB ?? DBNull.Value });
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("free_disk_gib", NpgsqlDbType.Integer) { Value = (object?)nodeSpecification?.FreeDiskGiB ?? DBNull.Value });

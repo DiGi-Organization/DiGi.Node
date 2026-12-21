@@ -2612,7 +2612,7 @@ What the pass changed, or null without a connection\.
 
 ## Modify\.UpdateNodeHeartbeatAsync\(this NpgsqlConnection, Node, int, CancellationToken\) Method
 
-Stores what a heartbeat of a machine reports\.
+Stores what a heartbeat of a machine reports: the one UPDATE of 04 §3, which also carries `display_name` \- the tray echoes the name the last answer held and clears it with null, where the machine name is used\.
 
 The columns the claim filters on are taken from the specification; a heartbeat without one keeps the stored values, as it does for the budget and the versions. The consent to shared jobs can only be withdrawn here, never given.
 
@@ -2812,6 +2812,55 @@ public static class Query
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Query
 ### Methods
 
+<a name='DiGi.Node.PostgreSQL.Query.HasClaimableNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
+
+## Query\.HasClaimableNodeJobAsync\(this NpgsqlConnection, Guid, Nullable\<int\>, int, CancellationToken\) Method
+
+Gets the answer whether the machine could claim a job right now: the `jobAvailable` of the heartbeat \(04 §3\), an EXISTS form of the job selection of [ClaimNodeJobAsync\(this NpgsqlConnection, Guid, string, IUserDirectory, int, NodeStartupGrace, int, CancellationToken\)](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Modify.ClaimNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,DiGi.Node.Interfaces.IUserDirectory,int,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,System.Threading.CancellationToken) 'DiGi\.Node\.PostgreSQL\.Modify\.ClaimNodeJobAsync\(this Npgsql\.NpgsqlConnection, System\.Guid, string, DiGi\.Node\.Interfaces\.IUserDirectory, int, DiGi\.Node\.PostgreSQL\.Classes\.NodeStartupGrace, int, System\.Threading\.CancellationToken\)') \(05 §4\)\.
+
+Copied verbatim from the claim: the conditions of the access rows of the machine (accepted and not revoked, and the consent rule of the pairing account), the 24-hour rule behind a wider target (`any_machine` and `NOT @node_disputed`), the head start of another machine (`preferred_node_id` within `preferred_until`), an enabled package with `attempts` below `max_attempts`, the waiting owner's job that holds member jobs back (`owner_waiting`), the concurrency gate over the jobs the machine holds, and the fit of [NodeFitCondition\(string, string, string\)](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Query.NodeFitCondition(string,string,string) 'DiGi\.Node\.PostgreSQL\.Query\.NodeFitCondition\(string, string, string\)') with the free budget — the package's runtime API against `node.runtime_api` and the other requirements of the row of the machine — beside the gates the claim applies from that row: `sandbox_ok` is true, `os_build` is known and not below the given minimum, and the specification, runtime API and budgets the claim reads as not ready when they are unknown.
+
+Not reproduced here, so the answer may say yes where the claim would refuse: the user directory (the claim drops the jobs of an account that no longer exists and needs an owner that still exists), the "the service is stopped" gate, and the locks and the sweep around the claim. The answer is only the hint that decides whether the machine asks for a job (04 §3.3).
+
+```csharp
+public static System.Threading.Tasks.Task<System.Nullable<bool>> HasClaimableNodeJobAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid nodeId, System.Nullable<int> minimumWindowsBuild, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.HasClaimableNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_int_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Query.HasClaimableNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_int_,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The identifier of the machine\.
+
+<a name='DiGi.Node.PostgreSQL.Query.HasClaimableNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_int_,int,System.Threading.CancellationToken).minimumWindowsBuild'></a>
+
+`minimumWindowsBuild` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The oldest Windows build that may run jobs, or null for no minimum\.
+
+<a name='DiGi.Node.PostgreSQL.Query.HasClaimableNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.HasClaimableNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when a job could be claimed now, false when none could \(a machine that is gone or not ready included\); null when the answer is unknown: the table is missing or without a connection\.
+
 <a name='DiGi.Node.PostgreSQL.Query.IsNodeServiceStoppedAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken)'></a>
 
 ## Query\.IsNodeServiceStoppedAsync\(this NpgsqlConnection, int, CancellationToken\) Method
@@ -2846,6 +2895,45 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True or false, or null when it could not be read; a caller that cannot read it gives out nothing\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeAccessSerialAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeAccessSerialAsync\(this NpgsqlConnection, Guid, int, CancellationToken\) Method
+
+Gets the serial of the access grants of the machine \(04 §3\): the microseconds since the epoch of the newest change of any grant of the machine, revoked ones included, so a revocation counts\.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Nullable<long>> NodeAccessSerialAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid nodeId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeAccessSerialAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeAccessSerialAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The identifier of the machine\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeAccessSerialAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeAccessSerialAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The serial, 0 when no grant was written yet; null when the table is missing or without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Query.NodeAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken)'></a>
 
@@ -2885,6 +2973,45 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.Node](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.node 'DiGi\.Node\.Classes\.Node')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The contract of the machine, or null when there is no such machine, when the table is missing, or without a connection; a caller that cannot read it gives out nothing\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeEventSerialAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeEventSerialAsync\(this NpgsqlConnection, Guid, int, CancellationToken\) Method
+
+Gets the serial of the events about the machine \(04 §3\): the microseconds since the epoch of the newest event, a number that only grows as events are written, so the tray refetches them when the server's is higher\.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Nullable<long>> NodeEventSerialAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid nodeId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeEventSerialAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeEventSerialAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The identifier of the machine\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeEventSerialAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeEventSerialAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The serial, 0 when no event was written yet; null when the table is missing or without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Query.NodeFitCondition(string,string,string)'></a>
 
@@ -2971,6 +3098,45 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The [DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob'), or null when there is none, when the account does not own it, or when the table is missing\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobCancellationsAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeJobCancellationsAsync\(this NpgsqlConnection, Guid, int, CancellationToken\) Method
+
+Gets the jobs the machine must stop \(04 §3\): every job it holds whose stored state is [DiGi\.Node\.Enums\.NodeJobStatus\.CancelRequested](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobstatus.cancelrequested 'DiGi\.Node\.Enums\.NodeJobStatus\.CancelRequested'), with the reason the server recorded\.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.Classes.NodeJobCancellation>?> NodeJobCancellationsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid nodeId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobCancellationsAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobCancellationsAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The identifier of the machine\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobCancellationsAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobCancellationsAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeJobCancellation](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobcancellation 'DiGi\.Node\.Classes\.NodeJobCancellation')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The jobs to stop with their reasons; an empty list when there is none, or null when the table is missing or without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Query.NodeJobForUpdateAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken)'></a>
 

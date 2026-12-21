@@ -19,6 +19,10 @@ namespace DiGi.Node.WebAPI.Classes
         private DateTimeOffset startedAt;
         private DateTime writeTime;
 
+        private string? minimumVersion_Valid;
+        private string? nextMinimumVersion_Valid;
+        private DateTimeOffset? nextMinimumVersionAt_Valid;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeServiceState"/> class. The service starts now.
         /// </summary>
@@ -59,6 +63,59 @@ namespace DiGi.Node.WebAPI.Classes
                     }
 
                     NodeConfiguration nodeConfiguration_Temp = Create.NodeConfiguration(directory);
+
+                    // D91 (04 §7, 09 §5.1): a minimumVersion above the newest published release would refuse every
+                    // tray alive. It is ignored and the last valid one is kept. Without release information no
+                    // minimum is ignored (D10).
+                    DiGi.Node.Classes.NodeRelease? nodeRelease = Query.NodeRelease(directory, nodeConfiguration_Temp.ReleasesDirectory);
+                    if (nodeConfiguration_Temp.MinimumVersion is string minimumVersion_Temp)
+                    {
+                        if (nodeRelease is not null && !DiGi.Node.Query.IsVersionSupported(nodeRelease.Version, minimumVersion_Temp))
+                        {
+                            // TODO [OperatorAlarm] The D92 Warning alarm of phase 1 is written when the alarm
+                            // storage of stage 8 exists; until then the refusal is in the log.
+                            Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Error, "{Type}: minimumVersion {Minimum} is above the newest release {Latest} and is ignored.", nameof(NodeServiceState), minimumVersion_Temp, nodeRelease.Version ?? string.Empty);
+                        }
+                        else
+                        {
+                            minimumVersion_Valid = minimumVersion_Temp;
+                        }
+                    }
+                    else
+                    {
+                        minimumVersion_Valid = null;
+                    }
+
+                    if (nodeConfiguration_Temp.NextMinimumVersion is string nextMinimumVersion_Temp)
+                    {
+                        if (nodeRelease is not null && !DiGi.Node.Query.IsVersionSupported(nodeRelease.Version, nextMinimumVersion_Temp))
+                        {
+                            Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Error, "{Type}: nextMinimumVersion {Minimum} is above the newest release {Latest} and is ignored.", nameof(NodeServiceState), nextMinimumVersion_Temp, nodeRelease.Version ?? string.Empty);
+                            nextMinimumVersion_Valid = null;
+                            nextMinimumVersionAt_Valid = null;
+                        }
+                        else
+                        {
+                            nextMinimumVersion_Valid = nextMinimumVersion_Temp;
+                            nextMinimumVersionAt_Valid = nodeConfiguration_Temp.NextMinimumVersionAt;
+                        }
+                    }
+                    else
+                    {
+                        nextMinimumVersion_Valid = null;
+                        nextMinimumVersionAt_Valid = null;
+                    }
+
+                    nodeConfiguration_Temp = new NodeConfiguration(
+                        nodeConfiguration_Temp.Enabled,
+                        nodeConfiguration_Temp.OperatorUserIds,
+                        nodeConfiguration_Temp.ProblemReportAddress,
+                        nodeConfiguration_Temp.MinimumWindowsBuild,
+                        minimumVersion_Valid,
+                        nextMinimumVersion_Valid,
+                        nextMinimumVersionAt_Valid,
+                        nodeConfiguration_Temp.ReleasesDirectory);
+
                     if (nodeConfiguration is not null && !nodeConfiguration.Enabled && nodeConfiguration_Temp.Enabled)
                     {
                         NodeStartupGrace.Restart();

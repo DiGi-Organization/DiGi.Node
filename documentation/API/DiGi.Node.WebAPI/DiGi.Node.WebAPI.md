@@ -152,6 +152,27 @@ public static string NodeSessionToken();
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The session token\.
 
+<a name='DiGi.Node.WebAPI.Create.NodeUpdateRequiredContentResult(string)'></a>
+
+## Create\.NodeUpdateRequiredContentResult\(string\) Method
+
+Creates the 426 answer of a node below the minimum version \(04 §7, D91\): the tray shows "Update required" and keeps heartbeating, and the routes of the jobs it already holds stay open\.
+
+```csharp
+public static Microsoft.AspNetCore.Mvc.ContentResult NodeUpdateRequiredContentResult(string? minimumVersion);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Create.NodeUpdateRequiredContentResult(string).minimumVersion'></a>
+
+`minimumVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The lowest tray version that gets jobs\.
+
+#### Returns
+[Microsoft\.AspNetCore\.Mvc\.ContentResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.contentresult 'Microsoft\.AspNetCore\.Mvc\.ContentResult')  
+The answer\.
+
 <a name='DiGi.Node.WebAPI.Create.UserCode()'></a>
 
 ## Create\.UserCode\(\) Method
@@ -351,13 +372,75 @@ The public key, Base64 SubjectPublicKeyInfo, or null\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the text is such a key\.
 
+<a name='DiGi.Node.WebAPI.Query.NodeRelease(string,string)'></a>
+
+## Query\.NodeRelease\(string, string\) Method
+
+Reads the description of the current installer from the folder of the releases, resolved against the folder of the extension as the release route resolves it \(D10\)\.
+
+```csharp
+public static DiGi.Node.Classes.NodeRelease? NodeRelease(string? directory, string? releasesDirectory);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeRelease(string,string).directory'></a>
+
+`directory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the extension, the base of a relative releases folder\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRelease(string,string).releasesDirectory'></a>
+
+`releasesDirectory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the published releases, from `Node.json`, absolute or relative to [directory](DiGi.Node.WebAPI.md#DiGi.Node.WebAPI.Query.NodeRelease(string,string).directory 'DiGi\.Node\.WebAPI\.Query\.NodeRelease\(string, string\)\.directory')\.
+
+#### Returns
+[DiGi\.Node\.Classes\.NodeRelease](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderelease 'DiGi\.Node\.Classes\.NodeRelease')  
+The release, or null when it is not configured or cannot be read\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeServiceCodeAsync(thisDiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeServiceCodeAsync\(this NodeServiceState, NodePostgreSQLConverter, CancellationToken\) Method
+
+Answers why the node features cannot be used now, as a stable code: the kill switch of `Node.json` or a stored stop of everything \([DiGi\.Node\.Constants\.NodeErrorCode\.NodeServiceDisabled](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.nodeerrorcode.nodeservicedisabled 'DiGi\.Node\.Constants\.NodeErrorCode\.NodeServiceDisabled')\), or a database that does not answer \([DiGi\.Node\.Constants\.NodeErrorCode\.DatabaseUnavailable](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.nodeerrorcode.databaseunavailable 'DiGi\.Node\.Constants\.NodeErrorCode\.DatabaseUnavailable')\)\.
+
+Routes under `node/user/` answer 503 with this code (D36, D93); the heartbeat answers 200 with it as its `Code`, because a machine keeps heartbeating while the service is off.
+
+```csharp
+public static System.Threading.Tasks.Task<string?> NodeServiceCodeAsync(this DiGi.Node.WebAPI.Classes.NodeServiceState? nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter? nodePostgreSQLConverter, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeServiceCodeAsync(thisDiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,System.Threading.CancellationToken).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeServiceCodeAsync(thisDiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeServiceCodeAsync(thisDiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The code, or null when the node features are on\.
+
 <a name='DiGi.Node.WebAPI.Query.NodeServiceErrorAsync(thisDiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,System.Threading.CancellationToken)'></a>
 
 ## Query\.NodeServiceErrorAsync\(this NodeServiceState, NodePostgreSQLConverter, CancellationToken\) Method
 
 Answers why the node features cannot be used now: the kill switch of `Node.json`, a stored stop of everything, or a database that does not answer\.
 
-Every route under `node/user/` returns this answer when there is one (D36, D93).
+Every route under `node/user/` returns this answer when there is one (D36, D93). The heartbeat instead answers 200 with the code as its `Code` ([NodeServiceCodeAsync\(this NodeServiceState, NodePostgreSQLConverter, CancellationToken\)](DiGi.Node.WebAPI.md#DiGi.Node.WebAPI.Query.NodeServiceCodeAsync(thisDiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,System.Threading.CancellationToken) 'DiGi\.Node\.WebAPI\.Query\.NodeServiceCodeAsync\(this DiGi\.Node\.WebAPI\.Classes\.NodeServiceState, DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter, System\.Threading\.CancellationToken\)')).
 
 ```csharp
 public static System.Threading.Tasks.Task<DiGi.Node.WebAPI.Classes.NodeErrorContentResult?> NodeServiceErrorAsync(this DiGi.Node.WebAPI.Classes.NodeServiceState? nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter? nodePostgreSQLConverter, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));

@@ -39,6 +39,7 @@ namespace DiGi.Node.WebAPI
             serviceCollection.TryAddSingleton(serviceProvider => new NodePairingLimiter(serviceProvider.GetRequiredService<DiGi.WebAPI.Classes.ClientAddressOptions>(), serviceProvider.GetRequiredService<TimeProvider>()));
             serviceCollection.TryAddSingleton(serviceProvider => new NodeSessionLimiter(serviceProvider.GetRequiredService<DiGi.WebAPI.Classes.ClientAddressOptions>(), serviceProvider.GetRequiredService<TimeProvider>()));
             serviceCollection.TryAddSingleton(serviceProvider => new NodeSessionChallengeStore(serviceProvider.GetRequiredService<TimeProvider>()));
+            serviceCollection.TryAddSingleton(new NodeHeartbeatSignal());
 
             NodePostgreSQLConverter? nodePostgreSQLConverter = PostgreSQL.Create.NodePostgreSQLConverterManager()?.GetPostgreSQLConverters<INodePostgreSQLConverter>()?.OfType<NodePostgreSQLConverter>().FirstOrDefault();
             if (nodePostgreSQLConverter is null)

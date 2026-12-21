@@ -227,5 +227,82 @@ namespace DiGi.Node.PostgreSQL.Classes
             await npgsqlConnection.OpenAsync(cancellationToken);
             return await DiGi.Node.PostgreSQL.Query.NodeKeyAsync(npgsqlConnection, nodeId, commandTimeout, cancellationToken);
         }
+
+        /// <summary>
+        /// Gets the jobs the machine must stop (04 §3): every job it holds whose stored state is <see cref="DiGi.Node.Enums.NodeJobStatus.CancelRequested"/>, with the reason the server recorded.
+        /// </summary>
+        /// <param name="nodeId">The identifier of the machine.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The jobs to stop with their reasons; an empty list when there is none, or null when the table is missing or without a connection.</returns>
+        public async Task<List<DiGi.Node.Classes.NodeJobCancellation>?> NodeJobCancellationsAsync(Guid nodeId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeJobCancellationsAsync(npgsqlConnection, nodeId, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets the answer whether the machine could claim a job right now: the <c>jobAvailable</c> of the heartbeat (04 §3), an EXISTS form of the job selection of the claim (05 §4) in <c>DiGi.Node.PostgreSQL.Query.HasClaimableNodeJobAsync</c>, which documents the conditions it copies from the claim and those it cannot reproduce.
+        /// </summary>
+        /// <param name="nodeId">The identifier of the machine.</param>
+        /// <param name="minimumWindowsBuild">The oldest Windows build that may run jobs, or null for no minimum.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when a job could be claimed now, false when none could (a machine that is gone or not ready included); null when the answer is unknown: the table is missing or without a connection.</returns>
+        public async Task<bool?> HasClaimableNodeJobAsync(Guid nodeId, int? minimumWindowsBuild, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.HasClaimableNodeJobAsync(npgsqlConnection, nodeId, minimumWindowsBuild, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets the serial of the events about the machine (04 §3): the microseconds since the epoch of the newest event, a number that only grows as events are written, so the tray refetches them when the server's is higher.
+        /// </summary>
+        /// <param name="nodeId">The identifier of the machine.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The serial, 0 when no event was written yet; null when the table is missing or without a connection.</returns>
+        public async Task<long?> NodeEventSerialAsync(Guid nodeId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeEventSerialAsync(npgsqlConnection, nodeId, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets the serial of the access grants of the machine (04 §3): the microseconds since the epoch of the newest change of any grant of the machine, revoked ones included, so a revocation counts.
+        /// </summary>
+        /// <param name="nodeId">The identifier of the machine.</param>
+        /// <param name="commandTimeout">The timeout of the command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The serial, 0 when no grant was written yet; null when the table is missing or without a connection.</returns>
+        public async Task<long?> NodeAccessSerialAsync(Guid nodeId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeAccessSerialAsync(npgsqlConnection, nodeId, commandTimeout, cancellationToken);
+        }
     }
 }

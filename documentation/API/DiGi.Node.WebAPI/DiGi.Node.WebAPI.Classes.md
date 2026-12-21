@@ -407,6 +407,188 @@ public System.Nullable<int> RetryAfterSeconds { get; set; }
 #### Property Value
 [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatController'></a>
+
+## NodeHeartbeatController Class
+
+The heartbeat of a machine \(`node/heartbeat`, 04 §3\): the control channel a tray keeps open, which stores what it reports and answers what the machine must know \- the jobs to stop, whether one is claimable, the serials that fetch changed data, and the version rules\.
+
+A machine with room for another job long-polls (`?wait=`, D39): the answer is held up to `maxWaitSeconds` and comes at once when a job is inserted for it, something is cancelled or a serial changes. The server's hold is capped at 55 s (the proxies cut at 60 s, D33). With `maxWaitSeconds = 0` every machine falls back to plain polling.
+
+The kill switch does not 503 here: the heartbeat answers with its `Code` and the cancels, and nothing is claimed (D36). A machine below the minimum version is answered as usual - it keeps heartbeating, so the web still sees it (04 §7).
+
+```csharp
+public class NodeHeartbeatController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeHeartbeatController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatController.NodeHeartbeatController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider)'></a>
+
+## NodeHeartbeatController\(NodeServiceState, NodePostgreSQLConverter, NodeHeartbeatSignal, TimeProvider\) Constructor
+
+Initializes a new instance of the [NodeHeartbeatController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatController 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatController') class\.
+
+```csharp
+public NodeHeartbeatController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, System.TimeProvider timeProvider);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatController.NodeHeartbeatController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatController.NodeHeartbeatController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatController.NodeHeartbeatController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider).nodeHeartbeatSignal'></a>
+
+`nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
+
+The signal that wakes a held heartbeat\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatController.NodeHeartbeatController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatController.HeartbeatAsync(int,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeHeartbeatController\.HeartbeatAsync\(int, JsonObject, CancellationToken\) Method
+
+Reports the state of a machine and takes the answer back \(04 §3\)\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> HeartbeatAsync(int wait, System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatController.HeartbeatAsync(int,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).wait'></a>
+
+`wait` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The longest time the machine lets this request be held, in seconds; 0 polls\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatController.HeartbeatAsync(int,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeHeartbeatRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeheartbeatrequest 'DiGi\.Node\.Classes\.NodeHeartbeatRequest') \(D1\)\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatController.HeartbeatAsync(int,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeHeartbeatResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeheartbeatresult 'DiGi\.Node\.Classes\.NodeHeartbeatResult'); 400 for an invalid body; 401 for no session or a machine that is gone; 503 when the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal'></a>
+
+## NodeHeartbeatSignal Class
+
+The in\-process signal that answers a held heartbeat at once \(04 §3\.3, D39\): inserting a job, a cancel, a changed serial or a new minimum version wakes the machines it concerns, so a job waits about a second for its machine instead of a poll interval\.
+
+One process hosts the extension today (D39); if it ever runs as several, this signal moves to PostgreSQL `LISTEN/NOTIFY`. A restart only makes the trays ask again.
+
+```csharp
+public class NodeHeartbeatSignal
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeHeartbeatSignal
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.IsHeld(System.Guid)'></a>
+
+## NodeHeartbeatSignal\.IsHeld\(Guid\) Method
+
+Says whether a heartbeat of the machine is held open now, which counts as hearing from it \(04 §3, the derived status\)\.
+
+```csharp
+public bool IsHeld(System.Guid nodeId);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.IsHeld(System.Guid).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True while a heartbeat is held\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.WaitAsync(System.Guid,System.TimeSpan,System.Threading.CancellationToken)'></a>
+
+## NodeHeartbeatSignal\.WaitAsync\(Guid, TimeSpan, CancellationToken\) Method
+
+Holds the caller until something wakes the machine or the wait runs out\.
+
+```csharp
+public System.Threading.Tasks.Task<bool> WaitAsync(System.Guid nodeId, System.TimeSpan maxWait, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.WaitAsync(System.Guid,System.TimeSpan,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine whose heartbeat is held\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.WaitAsync(System.Guid,System.TimeSpan,System.Threading.CancellationToken).maxWait'></a>
+
+`maxWait` [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+The longest time to hold it, [System\.TimeSpan\.Zero](https://learn.microsoft.com/en-us/dotnet/api/system.timespan.zero 'System\.TimeSpan\.Zero') to not hold at all\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.WaitAsync(System.Guid,System.TimeSpan,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when the machine was woken; false when the wait ran out or was zero\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.Wake(System.Guid)'></a>
+
+## NodeHeartbeatSignal\.Wake\(Guid\) Method
+
+Wakes the held heartbeat of one machine, if there is one\. A wake that finds nobody is not kept: the next heartbeat of the machine finds the state itself\.
+
+```csharp
+public void Wake(System.Guid nodeId);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.Wake(System.Guid).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.WakeAll()'></a>
+
+## NodeHeartbeatSignal\.WakeAll\(\) Method
+
+Wakes every held heartbeat: a new minimum version, a stop of everything or a server\-wide change concerns every machine\.
+
+```csharp
+public void WakeAll();
+```
+
 <a name='DiGi.Node.WebAPI.Classes.NodeKeyController'></a>
 
 ## NodeKeyController Class

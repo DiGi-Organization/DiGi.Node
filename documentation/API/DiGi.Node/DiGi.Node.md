@@ -1055,3 +1055,24 @@ The challenge of the server\.
 #### Returns
 [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
 The UTF\-8 bytes of the text, or null when a part is missing or holds a line break\.
+
+<a name='DiGi.Node.Query.SpecificationHash(DiGi.Node.Classes.NodeSpecification)'></a>
+
+## Query\.SpecificationHash\(NodeSpecification\) Method
+
+The hash of a machine specification as the server stores and compares it \(04 §3\): the SHA\-256 \(uppercase hexadecimal\) of its canonical JSON text\. The tray computes the same value with this shared code, so its `specificationHash` can be compared with the stored one\.
+
+```csharp
+public static string? SpecificationHash(DiGi.Node.Classes.NodeSpecification? nodeSpecification);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.SpecificationHash(DiGi.Node.Classes.NodeSpecification).nodeSpecification'></a>
+
+`nodeSpecification` [NodeSpecification](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSpecification 'DiGi\.Node\.Classes\.NodeSpecification')
+
+The specification, or null\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The hash, uppercase hexadecimal, or null without a specification\.
