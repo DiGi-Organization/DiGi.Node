@@ -369,6 +369,7 @@ design. When a node or a client fails with one of the symptoms below, check this
 | Edge cache file size | 512 MB per file | Larger files are passed through uncached | A later option: cache immutable package and tool files (`Cache-Control: immutable`, addressed by hash) at the edge, under the plan's terms |
 | Compression to clients | gzip and Brotli for `application/json`, on by default | — | Measured: 882 KB of Swagger JSON arrives as 93 KB; `Accept-Encoding: br, gzip` gets Brotli |
 | Request rate, WAF, bot rules | the Free plan's defaults | **HTTP 429**, 403 or a challenge page instead of JSON | The tray's back-off honours `Retry-After`; a challenge page (HTML where JSON was expected) is logged as `ProxyRejected` with the `CF-Ray` id, never parsed |
+| Cloudflare's own headers | A request that already carries `CF-Connecting-IP` | **HTTP 403** from Cloudflare, body `error code: 1000`; the backend never sees the request (measured 2026-12-21, [DiGi.User.WebAPI.UI#18](https://github.com/DiGi-Organization/DiGi.User.WebAPI.UI/issues/18)) | **A server-to-server call never sends a `CF-*` header.** A caller's address travels in `X-DiGi-Client-IP` (D133). Behind Cloudflare, nginx and the backend see the request with Cloudflare's own `CF-Connecting-IP` |
 
 Values are Cloudflare's published Free-plan limits on 2026-12-17; re-check them on the plan page when a symptom
 appears. Moving to a paid plan changes only the body limit (Business 200 MB, Enterprise more) and, on Enterprise, the

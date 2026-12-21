@@ -75,7 +75,7 @@ offered to a model."* DiGi.Node follows the same rule for every script it did no
   today.
 - **DiGi.User.WebAPI.UI** (a class library referenced by each host). The `digi_user_token` cookie is HttpOnly, Secure,
   Lax and host-only. The relay `UserController` (`user/...`) reads the cookie and sends `Bearer` upstream; every POST
-  must be JSON (415 otherwise). `wwwroot/js/user.js` exposes `digiUser.setup*` functions that bind to host markup by
+  must be JSON (415 otherwise). On `user/login` it also names the browser's address in `X-DiGi-Client-IP` for the sign-in limit (D133). `wwwroot/js/user.js` exposes `digiUser.setup*` functions that bind to host markup by
   `data-role`, render with `textContent` only, and are copied into each host by `CopyUserAssets`.
 - **Settings page** (`DiGi.GIS.WebAPI.UI/Views/User/Settings.cshtml`): a profile card and an access-token card
   (`<section id="gis-access-tokens">` plus `digiUser.setupAccessTokens(...)`). A machine card follows the same pattern

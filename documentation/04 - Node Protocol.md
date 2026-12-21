@@ -605,6 +605,8 @@ The complete list for the routes of DiGi.Node. Another document that names one o
 the Superuser can change them for everybody or for one account within a range, and the number here is the default ([24 §2](24%20-%20Settings.md#2-for-the-superuser)).
 Which ones stay fixed, and why, is in [24 §5](24%20-%20Settings.md#5-what-is-not-a-setting-and-why).
 
+A limit **per IP** counts the address `Query.ClientAddress` resolves (issue 1.22, D133), never `Connection.RemoteIpAddress` directly. Every public caller reaches the API through nginx, so that address is the same for everybody ([07](07%20-%20Security.md) T42).
+
 | Limit | Default |
 |---|---|
 | Nodes per user | 10 |

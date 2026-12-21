@@ -301,7 +301,7 @@ control and still lets people register (D74, Q38):
    seats and first Org Admin, in one transaction.
 4. The Superuser sends the set-password link from their own mailbox **to the address in the request**. This also proves the address.
 
-Protection of a public form: 3 requests an hour for each IP address, at most 200 open requests, a hidden field against simple bots, requests expire after
+Protection of a public form: 3 requests an hour for each IP address (the browser's address, which the relay passes on, D133), at most 200 open requests, a hidden field against simple bots, requests expire after
 30 days, and names chosen by strangers are always shown as plain text. The page is behind a switch, **off by default**. Turning it on is the moment
 when people the operator does not know arrive, which is also when D68 says to take e-mail up again.
 

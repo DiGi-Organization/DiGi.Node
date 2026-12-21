@@ -34,7 +34,7 @@ Checked in the code and in DNS on 2026-12-18.
 | New accounts | The operator types the user's **password** in the GIS tray (`UIPostgreSQLUserCreateTask`) and has to pass it on | The operator knows every password |
 | Changing a password | There is no route or page for it, and no "Forgot password" | A forgotten password needs the operator |
 | Ending sessions | `TokenRevocationStore` ends one token at a time, in memory | A password change could not sign out other devices |
-| Sign-in attempts | `user/login` has no limit of its own in the code | The limiter built here (§6) covers sign-in as well |
+| Sign-in attempts | `user/login` has its own limiter since issue 1.17 (DiGi-Organization/DiGi.User.WebAPI#6), counted against the address of D133 | The limiter built here (§6) extends it to the link routes and reset requests |
 | Domain | Mailboxes at Zoho; SPF `include:zoho.com ~all`; a Zoho DKIM key; DMARC `p=none` with reports | Mail from any other server fails SPF until DNS is extended |
 
 ## 2. Shape

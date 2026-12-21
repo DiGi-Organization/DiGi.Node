@@ -476,7 +476,9 @@ Some upstream routes have no relay row on purpose, because only the assistant's 
 `POST user/assistant/usage` and `POST node/user/models/{nodeId}/complete` ([23 §11](23%20-%20Own%20AI%20Models.md#11-data-routes-and-code)).
 
 The relay passes a 200 body through and mirrors other statuses without a body, as its existing private `Relay()` does. It builds the upstream request itself: it
-forwards no header of the browser, `X-DiGi-Subject` included ([19 §7](19%20-%20AI%20Permissions.md)).
+forwards no header of the browser, `X-DiGi-Subject` and `X-DiGi-Client-IP` included ([19 §7](19%20-%20AI%20Permissions.md)).
+
+**The browser's address (D133).** A relay route whose upstream route has a limit per IP address (`user/login` today; the reset and link routes of E4 and the request form of O7 later) adds `X-DiGi-Client-IP` with the browser's address. The relay reads that address from the `CF-Connecting-IP` its host received, which Cloudflare sets, or from the connection without one; it never reads `X-Forwarded-For`. It never sends `CF-Connecting-IP` upstream: Cloudflare refuses such a request with 403, error 1000, which stopped every sign-in once ([DiGi.User.WebAPI.UI#18](https://github.com/DiGi-Organization/DiGi.User.WebAPI.UI/issues/18)). The header is transport, like the cookie: it carries no check, text or calculation, and a client with its own `Bearer` token is counted by its own address. A 403 from upstream on `user/login` reaches the page as 502, and the page reports a 5xx as "Sign-in is unavailable right now", never as a wrong password.
 
 ## 7. Download page
 `/settings/nodes/download`, opened by every **Download DiGi Node** button. Releases are not code-signed (D34), so Windows warns at the first start. The page says so
