@@ -3634,6 +3634,105 @@ public bool Succeeded { get; }
 #### Property Value
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
+<a name='DiGi.Node.Classes.NodeUser'></a>
+
+## NodeUser Class
+
+An account of the DiGi platform as DiGi\.Node sees it\. The email is a copy for display and mail only, never used to compare accounts\.
+
+```csharp
+public class NodeUser : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeUser
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeUser.NodeUser(DiGi.Node.Classes.NodeUser)'></a>
+
+## NodeUser\(NodeUser\) Constructor
+
+Initializes a new instance of the [NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser') class as a copy of another instance\.
+
+```csharp
+public NodeUser(DiGi.Node.Classes.NodeUser? nodeUser);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeUser.NodeUser(DiGi.Node.Classes.NodeUser).nodeUser'></a>
+
+`nodeUser` [NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeUser.NodeUser(int,string)'></a>
+
+## NodeUser\(int, string\) Constructor
+
+Initializes a new instance of the [NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser') class\.
+
+```csharp
+public NodeUser(int userId, string? email);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeUser.NodeUser(int,string).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The users\.id of the account\.
+
+<a name='DiGi.Node.Classes.NodeUser.NodeUser(int,string).email'></a>
+
+`email` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The email of the account, for display and mail only\.
+
+<a name='DiGi.Node.Classes.NodeUser.NodeUser(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeUser\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser') class from its JSON representation\.
+
+```csharp
+public NodeUser(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeUser.NodeUser(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeUser.Email'></a>
+
+## NodeUser\.Email Property
+
+Gets the email of the account, a copy for display and mail only\.
+
+```csharp
+public string? Email { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeUser.UserId'></a>
+
+## NodeUser\.UserId Property
+
+Gets the users\.id of the account\.
+
+```csharp
+public int UserId { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Node.Classes.PackageEntryPoint'></a>
 
 ## PackageEntryPoint Class

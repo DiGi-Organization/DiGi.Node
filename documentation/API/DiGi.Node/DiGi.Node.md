@@ -551,6 +551,29 @@ The load in percent\.
 [NodeLoadLevel](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeLoadLevel 'DiGi\.Node\.Enums\.NodeLoadLevel')  
 Low below 60 %, elevated below 85 %, otherwise high; [Undefined](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeLoadLevel.Undefined 'DiGi\.Node\.Enums\.NodeLoadLevel\.Undefined') when the load is missing or outside 0\-100\.
 
+<a name='DiGi.Node.Query.NodeSettingConflict(System.Collections.Generic.IReadOnlyDictionary_string,long_)'></a>
+
+## Query\.NodeSettingConflict\(IReadOnlyDictionary\<string,long\>\) Method
+
+Finds the first pair of settings that depend on each other and is broken by the given values\.
+
+Two pairs depend on each other, each written as (lower key, upper key): the value of the lower key must not be above the value of the upper key. The pairs are ('retention.outputDays', 'retention.jobDays') and ('workflows.maxRunning', 'jobs.maxActive'), checked in that order. A key that [values](DiGi.Node.md#DiGi.Node.Query.NodeSettingConflict(System.Collections.Generic.IReadOnlyDictionary_string,long_).values 'DiGi\.Node\.Query\.NodeSettingConflict\(System\.Collections\.Generic\.IReadOnlyDictionary\<string,long\>\)\.values') does not hold takes the DefaultValue of its definition from [NodeSettingDefinitions\(\)](DiGi.Node.md#DiGi.Node.Create.NodeSettingDefinitions() 'DiGi\.Node\.Create\.NodeSettingDefinitions\(\)'). Equal values are allowed.
+
+```csharp
+public static System.Collections.Generic.List<string>? NodeSettingConflict(System.Collections.Generic.IReadOnlyDictionary<string,long>? values);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeSettingConflict(System.Collections.Generic.IReadOnlyDictionary_string,long_).values'></a>
+
+`values` [System\.Collections\.Generic\.IReadOnlyDictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')
+
+The effective values, mapped by setting key; a key it does not hold takes the default of its definition\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The two keys of the first broken pair, the lower one first, or null when no pair is broken or [values](DiGi.Node.md#DiGi.Node.Query.NodeSettingConflict(System.Collections.Generic.IReadOnlyDictionary_string,long_).values 'DiGi\.Node\.Query\.NodeSettingConflict\(System\.Collections\.Generic\.IReadOnlyDictionary\<string,long\>\)\.values') is null\.
+
 <a name='DiGi.Node.Query.NodeSettingResult(string,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_)'></a>
 
 ## Query\.NodeSettingResult\(string, Nullable\<long\>, Nullable\<long\>, Nullable\<long\>\) Method
@@ -630,6 +653,47 @@ The stored own value of the account, or null when there is none\.
 #### Returns
 [NodeSettingResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingResult 'DiGi\.Node\.Classes\.NodeSettingResult')  
 The result, or null when there is no setting\.
+
+<a name='DiGi.Node.Query.NodeSettingValue(System.Nullable_long_,System.Nullable_long_,System.DateTimeOffset,System.DateTimeOffset)'></a>
+
+## Query\.NodeSettingValue\(Nullable\<long\>, Nullable\<long\>, DateTimeOffset, DateTimeOffset\) Method
+
+Gets the stored value of one level of a setting that counts at the time now\.
+
+A change can start later: from effectiveAt on (effectiveAt <= now) the value counts, before that the previousValue counts. Null means there is no value at this level, either a reset that has started or nothing before a change.
+
+```csharp
+public static System.Nullable<long> NodeSettingValue(System.Nullable<long> value, System.Nullable<long> previousValue, System.DateTimeOffset effectiveAt, System.DateTimeOffset now);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeSettingValue(System.Nullable_long_,System.Nullable_long_,System.DateTimeOffset,System.DateTimeOffset).value'></a>
+
+`value` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The stored value of the level, or null when there is none\.
+
+<a name='DiGi.Node.Query.NodeSettingValue(System.Nullable_long_,System.Nullable_long_,System.DateTimeOffset,System.DateTimeOffset).previousValue'></a>
+
+`previousValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The stored value of the level before the change, or null when there was none\.
+
+<a name='DiGi.Node.Query.NodeSettingValue(System.Nullable_long_,System.Nullable_long_,System.DateTimeOffset,System.DateTimeOffset).effectiveAt'></a>
+
+`effectiveAt` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The time on which the change starts to count\.
+
+<a name='DiGi.Node.Query.NodeSettingValue(System.Nullable_long_,System.Nullable_long_,System.DateTimeOffset,System.DateTimeOffset).now'></a>
+
+`now` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The time at which the setting is read\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+The value that counts at now, or null when the level has no value at that time\.
 
 <a name='DiGi.Node.Query.NodeStatus(thisDiGi.Node.Classes.Node,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJob_,DiGi.Node.Classes.NodeStatusOptions,bool,System.DateTimeOffset)'></a>
 

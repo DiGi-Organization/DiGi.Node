@@ -79,6 +79,231 @@ The node works only when idle, and somebody uses the PC\.
 
 The PC is on battery, and running on battery is switched off\.
 
+<a name='DiGi.Node.Enums.NodeEventActor'></a>
+
+## NodeEventActor Enum
+
+Who caused an event\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeEventActor
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeEventActor.Undefined'></a>
+
+`Undefined` 0
+
+Not known\.
+
+<a name='DiGi.Node.Enums.NodeEventActor.User'></a>
+
+`User` 1
+
+The user on a page\.
+
+<a name='DiGi.Node.Enums.NodeEventActor.Assistant'></a>
+
+`Assistant` 2
+
+The AI Assistant, after the user's confirmation\.
+
+<a name='DiGi.Node.Enums.NodeEventActor.AccessToken'></a>
+
+`AccessToken` 3
+
+A personal access token\.
+
+<a name='DiGi.Node.Enums.NodeEventActor.NodeOwner'></a>
+
+`NodeOwner` 4
+
+An owner of the machine\.
+
+<a name='DiGi.Node.Enums.NodeEventActor.Member'></a>
+
+`Member` 5
+
+An invited account\.
+
+<a name='DiGi.Node.Enums.NodeEventActor.Node'></a>
+
+`Node` 6
+
+The machine itself\.
+
+<a name='DiGi.Node.Enums.NodeEventActor.System'></a>
+
+`System` 7
+
+The server\.
+
+<a name='DiGi.Node.Enums.NodeEventSeverity'></a>
+
+## NodeEventSeverity Enum
+
+How loudly an event is told\. A higher value is louder\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeEventSeverity
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeEventSeverity.Undefined'></a>
+
+`Undefined` 0
+
+No severity\.
+
+<a name='DiGi.Node.Enums.NodeEventSeverity.Info'></a>
+
+`Info` 1
+
+Shown in the feed only\.
+
+<a name='DiGi.Node.Enums.NodeEventSeverity.Notice'></a>
+
+`Notice` 2
+
+Also sent to the tray and by e\-mail when chosen\.
+
+<a name='DiGi.Node.Enums.NodeEventSeverity.Warning'></a>
+
+`Warning` 3
+
+Raises the bell and the tray\.
+
+<a name='DiGi.Node.Enums.NodeEventSeverity.Decision'></a>
+
+`Decision` 4
+
+The user must act\.
+
+<a name='DiGi.Node.Enums.NodeEventSeverity.Security'></a>
+
+`Security` 5
+
+Stays in the bell until read and cannot be muted\.
+
+<a name='DiGi.Node.Enums.NodeEventType'></a>
+
+## NodeEventType Enum
+
+What happened, as recorded in `node.event` and told to a user\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeEventType
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeEventType.Undefined'></a>
+
+`Undefined` 0
+
+No type\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodePaired'></a>
+
+`NodePaired` 1
+
+A machine was added to an account\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeRemoved'></a>
+
+`NodeRemoved` 2
+
+A machine was removed\.
+
+<a name='DiGi.Node.Enums.NodeEventType.JobCreated'></a>
+
+`JobCreated` 3
+
+A job was created\.
+
+<a name='DiGi.Node.Enums.NodeEventType.JobStarted'></a>
+
+`JobStarted` 4
+
+A job started on a machine\.
+
+<a name='DiGi.Node.Enums.NodeEventType.JobInterrupted'></a>
+
+`JobInterrupted` 5
+
+A job waits for its machine to come back\.
+
+<a name='DiGi.Node.Enums.NodeEventType.JobResumed'></a>
+
+`JobResumed` 6
+
+A job resumed on the same machine\.
+
+<a name='DiGi.Node.Enums.NodeEventType.JobMoved'></a>
+
+`JobMoved` 7
+
+A job continued on another machine\.
+
+<a name='DiGi.Node.Enums.NodeEventType.JobHandedBack'></a>
+
+`JobHandedBack` 8
+
+A job was given back to the queue by its machine\.
+
+<a name='DiGi.Node.Enums.NodeEventType.JobSucceeded'></a>
+
+`JobSucceeded` 9
+
+A job finished\.
+
+<a name='DiGi.Node.Enums.NodeEventType.JobFailed'></a>
+
+`JobFailed` 10
+
+A job failed\.
+
+<a name='DiGi.Node.Enums.NodeEventType.JobCanceled'></a>
+
+`JobCanceled` 11
+
+A job was cancelled\.
+
+<a name='DiGi.Node.Enums.NodeEventType.JobExpired'></a>
+
+`JobExpired` 12
+
+A job ran out of time\.
+
+<a name='DiGi.Node.Enums.NodeEventType.JobFinishedLate'></a>
+
+`JobFinishedLate` 13
+
+The result of an expired job arrived in time to be kept\.
+
+<a name='DiGi.Node.Enums.NodeEventType.JobResultUnused'></a>
+
+`JobResultUnused` 14
+
+A result arrived after the job had ended another way\.
+
+<a name='DiGi.Node.Enums.NodeEventType.JobDeletionUpcoming'></a>
+
+`JobDeletionUpcoming` 15
+
+The results and log of a job are about to be deleted\.
+
+<a name='DiGi.Node.Enums.NodeEventType.SettingChanged'></a>
+
+`SettingChanged` 16
+
+The operator changed a limit of the account\.
+
+<a name='DiGi.Node.Enums.NodeEventType.RetentionShortened'></a>
+
+`RetentionShortened` 17
+
+Data is kept for a shorter time from a later date on\.
+
 <a name='DiGi.Node.Enums.NodeFit'></a>
 
 ## NodeFit Enum
@@ -113,6 +338,41 @@ The machine meets the minimum, not the recommendation; the job may run\.
 `DoesNotFit` 3
 
 The machine is below a minimum; the claim never gives it the job\.
+
+<a name='DiGi.Node.Enums.NodeJobCreator'></a>
+
+## NodeJobCreator Enum
+
+Who created a job\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeJobCreator
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeJobCreator.Undefined'></a>
+
+`Undefined` 0
+
+Not known\.
+
+<a name='DiGi.Node.Enums.NodeJobCreator.User'></a>
+
+`User` 1
+
+The user on a page\.
+
+<a name='DiGi.Node.Enums.NodeJobCreator.Assistant'></a>
+
+`Assistant` 2
+
+The AI Assistant, confirmed by the user in the chat\.
+
+<a name='DiGi.Node.Enums.NodeJobCreator.AccessToken'></a>
+
+`AccessToken` 3
+
+A personal access token of the scope `node.run`\.
 
 <a name='DiGi.Node.Enums.NodeJobReason'></a>
 
@@ -486,6 +746,41 @@ From 60 % to below 85 %\.
 `High` 3
 
 85 % and more\.
+
+<a name='DiGi.Node.Enums.NodePackageCreator'></a>
+
+## NodePackageCreator Enum
+
+Who created a package\. Values are added, never renumbered\.
+
+```csharp
+public enum NodePackageCreator
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodePackageCreator.Undefined'></a>
+
+`Undefined` 0
+
+Not known\.
+
+<a name='DiGi.Node.Enums.NodePackageCreator.Pipeline'></a>
+
+`Pipeline` 1
+
+The build pipeline of the operator\.
+
+<a name='DiGi.Node.Enums.NodePackageCreator.User'></a>
+
+`User` 2
+
+A user\.
+
+<a name='DiGi.Node.Enums.NodePackageCreator.Assistant'></a>
+
+`Assistant` 3
+
+The AI Assistant\.
 
 <a name='DiGi.Node.Enums.NodeSandboxMode'></a>
 

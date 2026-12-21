@@ -133,6 +133,110 @@ public const string Tool = "tool";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Constants.Duration'></a>
+
+## Duration Class
+
+The periods of a job that are fixed by the design\. A period that can be changed is a setting, not listed here\.
+
+```csharp
+public static class Duration
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Duration
+### Fields
+
+<a name='DiGi.Node.Constants.Duration.AnyMachineAge'></a>
+
+## Duration\.AnyMachineAge Field
+
+The age a machine and a grant on it must have before the machine claims a job that does not name it\.
+
+```csharp
+public static readonly TimeSpan AnyMachineAge;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.HandBackHold'></a>
+
+## Duration\.HandBackHold Field
+
+The time for which a machine does not claim a job it handed back\.
+
+```csharp
+public static readonly TimeSpan HandBackHold;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.HeadStart'></a>
+
+## Duration\.HeadStart Field
+
+The time for which only the best\-ranked free machine may claim a job that any machine may run\.
+
+```csharp
+public static readonly TimeSpan HeadStart;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.LateResult'></a>
+
+## Duration\.LateResult Field
+
+The time after its end during which the result of an expired job is still accepted\.
+
+```csharp
+public static readonly TimeSpan LateResult;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.Lease'></a>
+
+## Duration\.Lease Field
+
+The time a claim stays valid without a progress message\.
+
+```csharp
+public static readonly TimeSpan Lease;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.OrphanGrace'></a>
+
+## Duration\.OrphanGrace Field
+
+The time for which the data of an account that no longer exists is kept before it is deleted\.
+
+```csharp
+public static readonly TimeSpan OrphanGrace;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.StartGrace'></a>
+
+## Duration\.StartGrace Field
+
+The time after a start of the server during which no lease and no interrupted job is ended, so an outage of the server ends nobody's job\.
+
+```csharp
+public static readonly TimeSpan StartGrace;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
 <a name='DiGi.Node.Constants.FileName'></a>
 
 ## FileName Class
