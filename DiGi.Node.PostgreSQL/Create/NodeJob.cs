@@ -1,5 +1,6 @@
 using Npgsql;
 using System;
+using System.Text.Json.Nodes;
 
 namespace DiGi.Node.PostgreSQL
 {
@@ -9,15 +10,17 @@ namespace DiGi.Node.PostgreSQL
         /// Builds the contract <see cref="DiGi.Node.Classes.NodeJob"/> from the current row of <c>SELECT * FROM node.job</c>.
         /// </summary>
         /// <param name="npgsqlDataReader">The reader positioned on the row, or null.</param>
+        /// <param name="now">The time of the database, to give a claim whose lease ran out its derived status; or null to keep the stored status.</param>
+        /// <param name="graceEndsAt">The end of the grace after a start of the server, before which no claim reads as interrupted, or null.</param>
         /// <returns>The new instance, or null without a reader.</returns>
-        public static DiGi.Node.Classes.NodeJob? NodeJob(this NpgsqlDataReader? npgsqlDataReader)
+        public static DiGi.Node.Classes.NodeJob? NodeJob(this NpgsqlDataReader? npgsqlDataReader, DateTimeOffset? now = null, DateTimeOffset? graceEndsAt = null)
         {
             if (npgsqlDataReader is null)
             {
                 return null;
             }
 
-            return new DiGi.Node.Classes.NodeJob(
+            DiGi.Node.Classes.NodeJob result = new(
                 (Guid)npgsqlDataReader["id"],
                 (int)npgsqlDataReader["user_id"],
                 (string)npgsqlDataReader["email"],
@@ -47,6 +50,23 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlDataReader["started_at"] is DateTime startedAt ? new DateTimeOffset(startedAt) : null,
                 npgsqlDataReader["finished_at"] is DateTime finishedAt ? new DateTimeOffset(finishedAt) : null,
                 (bool)npgsqlDataReader["finished_late"]);
+
+            if (now is null)
+            {
+                return result;
+            }
+
+            // A claim whose lease ran out reads as its derived status before the sweep stores it (05 §3).
+            DiGi.Node.Enums.NodeJobStatus nodeJobStatus = DiGi.Node.Query.NodeJobStatus(result, now.Value, (int)DiGi.Node.Constants.Duration.Lease.TotalSeconds, graceEndsAt);
+            if (nodeJobStatus == result.Status)
+            {
+                return result;
+            }
+
+            JsonObject jsonObject = result.ToJsonObject()!;
+            jsonObject[nameof(DiGi.Node.Classes.NodeJob.Status)] = (int)nodeJobStatus;
+
+            return new DiGi.Node.Classes.NodeJob(jsonObject);
         }
     }
 }

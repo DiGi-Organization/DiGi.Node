@@ -35,22 +35,34 @@ The reader positioned on the row, or null\.
 [DiGi\.Node\.Classes\.Node](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.node 'DiGi\.Node\.Classes\.Node')  
 The contract of the current row, or null without a reader\.
 
-<a name='DiGi.Node.PostgreSQL.Create.NodeJob(thisNpgsql.NpgsqlDataReader)'></a>
+<a name='DiGi.Node.PostgreSQL.Create.NodeJob(thisNpgsql.NpgsqlDataReader,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_)'></a>
 
-## Create\.NodeJob\(this NpgsqlDataReader\) Method
+## Create\.NodeJob\(this NpgsqlDataReader, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>\) Method
 
 Builds the contract [DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob') from the current row of `SELECT * FROM node.job`\.
 
 ```csharp
-public static DiGi.Node.Classes.NodeJob? NodeJob(this Npgsql.NpgsqlDataReader? npgsqlDataReader);
+public static DiGi.Node.Classes.NodeJob? NodeJob(this Npgsql.NpgsqlDataReader? npgsqlDataReader, System.Nullable<System.DateTimeOffset> now=null, System.Nullable<System.DateTimeOffset> graceEndsAt=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.PostgreSQL.Create.NodeJob(thisNpgsql.NpgsqlDataReader).npgsqlDataReader'></a>
+<a name='DiGi.Node.PostgreSQL.Create.NodeJob(thisNpgsql.NpgsqlDataReader,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).npgsqlDataReader'></a>
 
 `npgsqlDataReader` [Npgsql\.NpgsqlDataReader](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqldatareader 'Npgsql\.NpgsqlDataReader')
 
 The reader positioned on the row, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Create.NodeJob(thisNpgsql.NpgsqlDataReader,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).now'></a>
+
+`now` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time of the database, to give a claim whose lease ran out its derived status; or null to keep the stored status\.
+
+<a name='DiGi.Node.PostgreSQL.Create.NodeJob(thisNpgsql.NpgsqlDataReader,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).graceEndsAt'></a>
+
+`graceEndsAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The end of the grace after a start of the server, before which no claim reads as interrupted, or null\.
 
 #### Returns
 [DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob')  
@@ -1167,42 +1179,48 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.Node](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.node 'DiGi\.Node\.Classes\.Node')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The contract of the machine, or null when there is no such machine, when the table is missing, or without a connection; a caller that cannot read it gives out nothing\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken)'></a>
 
-## Query\.NodeJobAsync\(this NpgsqlConnection, Guid, int, int, CancellationToken\) Method
+## Query\.NodeJobAsync\(this NpgsqlConnection, Guid, int, Nullable\<DateTimeOffset\>, int, CancellationToken\) Method
 
 Gets the job of the account from `node.job`; an account reads only its own jobs\.
 
 ```csharp
-public static System.Threading.Tasks.Task<DiGi.Node.Classes.NodeJob?> NodeJobAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid jobId, int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public static System.Threading.Tasks.Task<DiGi.Node.Classes.NodeJob?> NodeJobAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid jobId, int userId, System.Nullable<System.DateTimeOffset> graceEndsAt=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
 
 `npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
 
 The open connection\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).jobId'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).jobId'></a>
 
 `jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The identifier of the job\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).userId'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).userId'></a>
 
 `userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The identifier of the account that owns the job\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).graceEndsAt'></a>
+
+`graceEndsAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The end of the grace after a start of the server, before which no claim reads as interrupted, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The timeout of the command in seconds\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -1212,42 +1230,48 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The [DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob'), or null when there is none, when the account does not own it, or when the table is missing\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeJobsAsync(thisNpgsql.NpgsqlConnection,int,int,int,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobsAsync(thisNpgsql.NpgsqlConnection,int,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken)'></a>
 
-## Query\.NodeJobsAsync\(this NpgsqlConnection, int, int, int, CancellationToken\) Method
+## Query\.NodeJobsAsync\(this NpgsqlConnection, int, int, Nullable\<DateTimeOffset\>, int, CancellationToken\) Method
 
 Gets the jobs of one account, newest first\.
 
 ```csharp
-public static System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.Classes.NodeJob>?> NodeJobsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int userId, int count=100, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public static System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.Classes.NodeJob>?> NodeJobsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int userId, int count=100, System.Nullable<System.DateTimeOffset> graceEndsAt=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeJobsAsync(thisNpgsql.NpgsqlConnection,int,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobsAsync(thisNpgsql.NpgsqlConnection,int,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
 
 `npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
 
 The open connection\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeJobsAsync(thisNpgsql.NpgsqlConnection,int,int,int,System.Threading.CancellationToken).userId'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobsAsync(thisNpgsql.NpgsqlConnection,int,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).userId'></a>
 
 `userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The identifier of the account\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeJobsAsync(thisNpgsql.NpgsqlConnection,int,int,int,System.Threading.CancellationToken).count'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobsAsync(thisNpgsql.NpgsqlConnection,int,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).count'></a>
 
 `count` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The maximum number of jobs to read\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeJobsAsync(thisNpgsql.NpgsqlConnection,int,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobsAsync(thisNpgsql.NpgsqlConnection,int,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).graceEndsAt'></a>
+
+`graceEndsAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The end of the grace after a start of the server, before which no claim reads as interrupted, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobsAsync(thisNpgsql.NpgsqlConnection,int,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The timeout of the command in seconds\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeJobsAsync(thisNpgsql.NpgsqlConnection,int,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobsAsync(thisNpgsql.NpgsqlConnection,int,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
