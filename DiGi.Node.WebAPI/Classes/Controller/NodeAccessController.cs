@@ -15,6 +15,7 @@ namespace DiGi.Node.WebAPI.Classes
     /// <para>Consent can be withdrawn without a signature - a heartbeat with <c>acceptSharedJobs: false</c> turns sharing off at once - but it can only be given signed. A stolen owner session or a copied session token cannot produce this signature.</para>
     /// </summary>
     [ApiController]
+    [NodeDatabaseExceptionFilter]
     [ApiExplorerSettings(IgnoreApi = false)]
     [Route("node/access")]
     public class NodeAccessController : DiGi.WebAPI.Classes.WebAPIController

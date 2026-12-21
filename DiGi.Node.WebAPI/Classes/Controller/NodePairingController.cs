@@ -15,6 +15,7 @@ namespace DiGi.Node.WebAPI.Classes
     /// <para>The kill switch does not refuse the poll of a pairing already started - a machine keeps its identity while the service is off - but no new pairing starts (D36).</para>
     /// </summary>
     [ApiController]
+    [NodeDatabaseExceptionFilter]
     [ApiExplorerSettings(IgnoreApi = false)]
     [Route("node/pairings")]
     public class NodePairingController : DiGi.WebAPI.Classes.WebAPIController

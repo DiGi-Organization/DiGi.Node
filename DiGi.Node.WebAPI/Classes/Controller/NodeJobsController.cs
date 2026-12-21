@@ -20,6 +20,7 @@ namespace DiGi.Node.WebAPI.Classes
     /// <para>Every transition carries its <c>claimId</c>, is claim-checked and idempotent: a repeat answers 200 with the current state (04 §1). The routes of a job a machine already holds are never refused for an old tray - only the claim is (426, 04 §7). The kill switch hands out nothing (a claim answers 204) but a held job finishes.</para>
     /// </summary>
     [ApiController]
+    [NodeDatabaseExceptionFilter]
     [ApiExplorerSettings(IgnoreApi = false)]
     [Route("node/jobs")]
     public class NodeJobsController : DiGi.WebAPI.Classes.WebAPIController

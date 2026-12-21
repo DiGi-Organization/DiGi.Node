@@ -16,6 +16,7 @@ namespace DiGi.Node.WebAPI.Classes
     /// <para>The removal is the one of 04 §2.3: the machine is revoked, every grant on it ends and the jobs that name it are cancelled. Its next request gets 401.</para>
     /// </summary>
     [ApiController]
+    [NodeDatabaseExceptionFilter]
     [ApiExplorerSettings(IgnoreApi = false)]
     [Route("node/nodes")]
     public class NodeMachineController : DiGi.WebAPI.Classes.WebAPIController

@@ -18,6 +18,7 @@ namespace DiGi.Node.WebAPI.Classes
     /// <para>The kill switch does not 503 here: the heartbeat answers with its <c>Code</c> and the cancels, and nothing is claimed (D36). A machine below the minimum version is answered as usual - it keeps heartbeating, so the web still sees it (04 §7).</para>
     /// </summary>
     [ApiController]
+    [NodeDatabaseExceptionFilter]
     [ApiExplorerSettings(IgnoreApi = false)]
     [Route("node/heartbeat")]
     public class NodeHeartbeatController : DiGi.WebAPI.Classes.WebAPIController

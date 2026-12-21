@@ -15,6 +15,7 @@ namespace DiGi.Node.WebAPI.Classes
     /// <para>These are the only routes a session of a key older than 30 days may call, and the only route a pending key's session may call is <c>rotate/confirm</c> (D2). Each request carries its own signature over a fresh challenge, so a copied session token cannot replace the key of a machine.</para>
     /// </summary>
     [ApiController]
+    [NodeDatabaseExceptionFilter]
     [ApiExplorerSettings(IgnoreApi = false)]
     [Route("node/key")]
     public class NodeKeyController : DiGi.WebAPI.Classes.WebAPIController

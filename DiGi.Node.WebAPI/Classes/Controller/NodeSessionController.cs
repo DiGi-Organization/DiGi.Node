@@ -18,6 +18,7 @@ namespace DiGi.Node.WebAPI.Classes
     /// <para>The key never leaves the machine; what travels is a fifteen-minute bearer token of which only the SHA-256 is stored. These routes keep answering while the kill switch is off, so a machine keeps its identity; the jobs routes behind the token do not (D36).</para>
     /// </summary>
     [ApiController]
+    [NodeDatabaseExceptionFilter]
     [ApiExplorerSettings(IgnoreApi = false)]
     [Route("node/session")]
     public class NodeSessionController : DiGi.WebAPI.Classes.WebAPIController

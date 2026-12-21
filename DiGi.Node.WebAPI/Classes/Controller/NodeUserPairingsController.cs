@@ -18,6 +18,7 @@ namespace DiGi.Node.WebAPI.Classes
     /// <para>Session only - a personal access token is refused - and the approval needs a session its user signed in to with a password within the last hour (a fresh session, D53). The relay posts it as JSON, so it inherits the JSON-only CSRF defence.</para>
     /// </summary>
     [ApiController]
+    [NodeDatabaseExceptionFilter]
     [ApiExplorerSettings(IgnoreApi = false)]
     [Route("node/user/pairings")]
     public class NodeUserPairingsController : DiGi.WebAPI.Classes.WebAPIController

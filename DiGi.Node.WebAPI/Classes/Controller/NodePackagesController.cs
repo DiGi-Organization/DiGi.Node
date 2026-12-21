@@ -15,6 +15,7 @@ namespace DiGi.Node.WebAPI.Classes
     /// <para>Only a package referenced by a job this machine holds a lease on is served - anything else answers 404. The bytes are immutable: <c>Cache-Control: private, immutable</c> (D13), <c>ETag</c> the package's SHA-256 and <c>Accept-Ranges: bytes</c>, so an interrupted download continues (16 §8.4).</para>
     /// </summary>
     [ApiController]
+    [NodeDatabaseExceptionFilter]
     [ApiExplorerSettings(IgnoreApi = false)]
     [Route("node/packages")]
     public class NodePackagesController : DiGi.WebAPI.Classes.WebAPIController

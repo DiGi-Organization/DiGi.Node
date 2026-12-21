@@ -18,6 +18,7 @@ namespace DiGi.Node.WebAPI.Classes
     /// <para>Session only - a personal access token is refused - and removing a machine needs a session its user signed in to with a password within the last hour (D53). A machine of another account answers 404, never 403 (04 §1).</para>
     /// </summary>
     [ApiController]
+    [NodeDatabaseExceptionFilter]
     [ApiExplorerSettings(IgnoreApi = false)]
     [Route("node/user/nodes")]
     public class NodeUserNodesController : DiGi.WebAPI.Classes.WebAPIController

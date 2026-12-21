@@ -13,6 +13,7 @@ namespace DiGi.Node.WebAPI.Classes
     /// <para>Releases are not published through a route; the deployment copies the signed files to the releases folder. The kill switch does not apply here, because it guards the routes under <c>node/user/</c> and the machines.</para>
     /// </summary>
     [ApiController]
+    [NodeDatabaseExceptionFilter]
     [ApiExplorerSettings(IgnoreApi = false)]
     [Route("node/releases")]
     public class NodeReleaseController : DiGi.WebAPI.Classes.WebAPIController
