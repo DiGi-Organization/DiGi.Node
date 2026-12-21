@@ -1,0 +1,153 @@
+using Npgsql;
+using NpgsqlTypes;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace DiGi.Node.PostgreSQL
+{
+    public static partial class Create
+    {
+        /// <summary>
+        /// Creates the tables and indexes of the schema <c>node</c> where they are missing. The database and the schema are made by the setup script.
+        /// <para>A complete schema is found with one read and nothing is changed: <c>CREATE INDEX IF NOT EXISTS</c> locks its table even when the index exists, which would hold up every claim.</para>
+        /// </summary>
+        /// <param name="npgsqlConnection">The open connection, outside a transaction.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the tables exist, false without a connection.</returns>
+        public static async Task<bool> TablesAsync(this NpgsqlConnection? npgsqlConnection, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            if (npgsqlConnection is null)
+            {
+                return false;
+            }
+
+            string[] names =
+            [
+                Constants.TableName.Node,
+                Constants.TableName.NodeAccess,
+                Constants.TableName.Pairing,
+                Constants.TableName.NodeSession,
+                Constants.TableName.Package,
+                Constants.TableName.Job,
+                Constants.TableName.JobClaim,
+                Constants.TableName.JobLog,
+                Constants.TableName.Event,
+                Constants.TableName.NotificationPreference,
+                Constants.TableName.Setting,
+                Constants.TableName.ServiceStop,
+                Constants.TableName.OrphanedAccount,
+                "node." + Constants.IndexName.NodeUser,
+                "node." + Constants.IndexName.NodeAccessUser,
+                "node." + Constants.IndexName.NodeAccessNode,
+                "node." + Constants.IndexName.NodeAccessDefault,
+                "node." + Constants.IndexName.NodeSessionNode,
+                "node." + Constants.IndexName.JobUser,
+                "node." + Constants.IndexName.JobRequest,
+                "node." + Constants.IndexName.JobClaimOrder,
+                "node." + Constants.IndexName.JobLease,
+                "node." + Constants.IndexName.JobHeld,
+                "node." + Constants.IndexName.JobInterrupted,
+                "node." + Constants.IndexName.JobAwaitingApproval,
+                "node." + Constants.IndexName.JobPackage,
+                "node." + Constants.IndexName.JobToken,
+                "node." + Constants.IndexName.JobDeliveryToken,
+                "node." + Constants.IndexName.JobAttempts,
+                "node." + Constants.IndexName.JobClaimJob,
+                "node." + Constants.IndexName.JobClaimNode,
+                "node." + Constants.IndexName.EventRecipient,
+                "node." + Constants.IndexName.EventUnread,
+                "node." + Constants.IndexName.EventUnsent,
+                "node." + Constants.IndexName.ServiceStopOpen,
+            ];
+
+            await using (NpgsqlCommand npgsqlCommand = new("SELECT bool_and(to_regclass(name) IS NOT NULL) FROM unnest(@names) AS name;", npgsqlConnection))
+            {
+                npgsqlCommand.CommandTimeout = commandTimeout;
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("names", NpgsqlDbType.Array | NpgsqlDbType.Text) { Value = names });
+
+                if (await npgsqlCommand.ExecuteScalarAsync(cancellationToken) is true)
+                {
+                    return true;
+                }
+            }
+
+            await using NpgsqlTransaction npgsqlTransaction = await npgsqlConnection.BeginTransactionAsync(cancellationToken);
+
+            await using (NpgsqlCommand npgsqlCommand = new("SELECT pg_advisory_xact_lock(hashtext(@name));", npgsqlConnection, npgsqlTransaction))
+            {
+                npgsqlCommand.CommandTimeout = commandTimeout;
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("name", NpgsqlDbType.Text) { Value = Constants.AdvisoryLockName.Schema });
+                await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
+            }
+
+            if (!await npgsqlConnection.TableAsync_Node(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_NodeAccess(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_Pairing(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_NodeSession(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_Package(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_Job(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_JobClaim(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_JobLog(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_Event(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_NotificationPreference(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_Setting(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_ServiceStop(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_OrphanedAccount(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            await npgsqlTransaction.CommitAsync(cancellationToken);
+            return true;
+        }
+    }
+}

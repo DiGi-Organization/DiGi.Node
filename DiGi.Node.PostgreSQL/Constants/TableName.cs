@@ -1,0 +1,73 @@
+namespace DiGi.Node.PostgreSQL.Constants
+{
+    /// <summary>
+    /// The names of the tables, with their schema.
+    /// </summary>
+    public static class TableName
+    {
+        /// <summary>
+        /// The machines.
+        /// </summary>
+        public const string Node = "node.node";
+
+        /// <summary>
+        /// The accounts that may run jobs on a machine.
+        /// </summary>
+        public const string NodeAccess = "node.node_access";
+
+        /// <summary>
+        /// The pairings in progress.
+        /// </summary>
+        public const string Pairing = "node.pairing";
+
+        /// <summary>
+        /// The session tokens of the machines.
+        /// </summary>
+        public const string NodeSession = "node.node_session";
+
+        /// <summary>
+        /// The script packages.
+        /// </summary>
+        public const string Package = "node.package";
+
+        /// <summary>
+        /// The jobs.
+        /// </summary>
+        public const string Job = "node.job";
+
+        /// <summary>
+        /// The claim history of the jobs.
+        /// </summary>
+        public const string JobClaim = "node.job_claim";
+
+        /// <summary>
+        /// The log lines of the jobs.
+        /// </summary>
+        public const string JobLog = "node.job_log";
+
+        /// <summary>
+        /// The activity record.
+        /// </summary>
+        public const string Event = "node.event";
+
+        /// <summary>
+        /// The notification preferences of the accounts.
+        /// </summary>
+        public const string NotificationPreference = "node.notification_preference";
+
+        /// <summary>
+        /// The changed values of settings.
+        /// </summary>
+        public const string Setting = "node.setting";
+
+        /// <summary>
+        /// The stops of the whole service.
+        /// </summary>
+        public const string ServiceStop = "node.service_stop";
+
+        /// <summary>
+        /// The accounts that no longer exist and wait for their data to be deleted.
+        /// </summary>
+        public const string OrphanedAccount = "node.orphaned_account";
+    }
+}

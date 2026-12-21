@@ -6,6 +6,9 @@
     <File Path="Directory.Build.targets" />
     <File Path="SECURITY.md" />
   </Folder>
+  <Project Path="DiGi.Node.PostgreSQL/DiGi.Node.PostgreSQL.csproj">
+    <BuildDependency Project="DiGi.Node/DiGi.Node.csproj" />
+  </Project>
   <Project Path="DiGi.Node.Runtime/DiGi.Node.Runtime.csproj" />
   <Project Path="DiGi.Node/DiGi.Node.csproj" />
 </Solution>

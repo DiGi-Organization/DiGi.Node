@@ -1,0 +1,18 @@
+namespace DiGi.Node.PostgreSQL.Constants
+{
+    /// <summary>
+    /// The names of the advisory locks, hashed to their keys by the database.
+    /// </summary>
+    public static class AdvisoryLockName
+    {
+        /// <summary>
+        /// Held while the tables are created, so two first runs do not create them at once.
+        /// </summary>
+        public const string Schema = "digi_node.schema";
+
+        /// <summary>
+        /// Held shared by every transaction that gives a job to a machine or takes its result, and alone by a stop, so a stop misses none of them.
+        /// </summary>
+        public const string Service = "digi_node.service";
+    }
+}
