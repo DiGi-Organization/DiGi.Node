@@ -173,6 +173,48 @@ The 2 % spot check, calculated from the solve because P0 has none (0.02 × the s
 allowing for the slower server CPU), lifts the share to **≈ 4 %** at the outside — still far inside the first row. The
 pilot proceeds as designed; the tile bundle of §4 conclusion 2 is a bandwidth optimisation, not a prerequisite.
 
+### 5.2 The time a server step takes for a county part at 25% (D88)
+No server step exists before P2 (§5, P2), so the stand-in agreed with the owner
+([DiGi.Node#29](https://github.com/DiGi-Organization/DiGi.Node/issues/29)) is the tray's own solve **on the server**:
+`UIPostgreSQLBuildingSolarRadiationSolveTask` on ALIWAVA (AMD Ryzen 7 5825U, 8C/16T, Windows 11), twice over the
+same county part **78249** — radii 0/50/100 m, `buildingCountMax` **1,000**, tile 250 m, batch 100, `skipExisting`
+**off** (on, and the part would have skipped the 1,000 buildings P0 already stored and measured nothing). Both runs'
+start lines in the tray log read `skip existing false`, and the wall times below are the log's own timestamps, not
+the wrapper's (which spans the gap around a run).
+
+| | Throttled — 25 %, below normal | Unthrottled — all 16, normal |
+|---|---|---|
+| Wall time (2026-12-21) | **3 h 00 m 26 s** (08:35:02.828 → 11:35:28.714) | **2 h 01 m 01 s** (14:49:39.450 → 16:50:40.098) |
+| Process CPU | 36,640 s (the capture also spans ~25 idle minutes — an upper bound) | 37,780 s |
+| Effective cores (CPU ÷ wall) | **3.38**, inside the 4 allowed | 5.20 of 16 |
+| Throttle at the end; process | `0xF`, BelowNormal, held to the end, not restarted | `0xFFFF`, Normal |
+| Output | 1,000 buildings, 2,998 stored, 0 already stored, 2 failed, 67 batches | identical — the same two buildings failed at radius 0 (§4's defect) |
+
+**The throttle costs 1.49×, not 4×.** The solver runs 8 threads and saturates at ≈5.2 effective cores even with all 16
+available (it waits on reads and on its own queueing), so 4 processors at below-normal priority give up about a third
+of the throughput, not three quarters. The CPU seconds agree within 3 % — the same work was done both times. For the
+machine contrast: the same capped run took **42.1 min** unthrottled on the Ryzen 9 9950X workstation (§4), so the
+server laptop is ≈2.9× slower even unthrottled.
+
+The output match is at the count level — same totals, same two per-building failures, same 67 batches. A value-level
+diff needs the database and was not done (the stated limit of the check in [#29](https://github.com/DiGi-Organization/DiGi.Node/issues/29)).
+
+**Answer to D88:** a throttled step for a county part takes **3 h 00 m for the capped 1,000 buildings — 1.49× the
+unthrottled 2 h 01 m — and that is usable for the pilot**: one step at a time is an hour-scale wait for the next
+account, and the real P2 source and sink steps (read, validate, spot-check 2 %, write — §5.1) are a fraction of a
+full solve. The part holds 5,792 pending buildings, so uncapped this same stand-in would extrapolate to ≈17 h
+throttled (linear, unverified) — it is the cap, not the throttle, that keeps a step short.
+
+Caveats: the two runs ran different builds of the tray (a redeploy sat between them), but no source in the solve path
+changed — a rebuild, not a code change. .NET saw 16 logical processors in both runs (the environment's processor
+count ignores affinity) and sized itself for 8 threads; the operating system still enforced the cap, which the 3.38
+effective cores show. A sign-in attempt inside run 1's window failed while the solve ran — the API reported healthy
+and the solve's own read waits total ~2 s, so causation is not established, and it was not retested afterwards.
+D88's disk half, from P0's environment capture of 2026-12-19: C: 100.7 of 150.0 GB free, D: 705.4 of 779.5 GB,
+E: 5,849.5 of 9,314.0 GB — every volume above D88's floor of 50 GB or 10 % (the larger), which on C: binds before
+the 100 GB artifact cap. Evidence: `d88-throttled-20261221-115818` and `d88-unthrottled-20261221-165150`, each a JSON
+plus its tray-log tail, written by `Measure-D88ServerStep.ps1` into the synced data folder.
+
 ## 6. Acceptance criteria (pilot done)
 - A user installs DiGi Node from Settings → Nodes, pairs it, and sees it green within 15 s.
 - They run "Solar radiation" for a county part on that machine from Settings → Nodes, see live progress in the browser and the

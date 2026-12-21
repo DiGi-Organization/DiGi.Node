@@ -339,7 +339,10 @@ its manifest, and the same checks use them (§4.4, the binding check of rule 3 i
 - Server steps run on a bounded background queue in the extension: **one running step on the whole server** (D88), the accounts taking
   turns, at most 20 waiting per account (more is refused with 429), their own timeouts. A step uses at most 25 % (a setting) of the server's logical
   processors, on threads of below-normal priority, because the production database runs on the same machine. A long step therefore makes
-  the other account wait; P0 measures for how long. They stay in the extension: the database server does not become a node (Q11, D41).
+  the other account wait, and P0 has measured how long: the stand-in agreed for D88 held one capped county part busy for
+  **3 h 00 m** at 25 % against 2 h 01 m unthrottled — **1.49×, not 4×** — while a real source or sink step is a fraction
+  of a full solve ([11 §5.2](11%20-%20Pilot%20-%20Solar%20Radiation.md#52-the-time-a-server-step-takes-for-a-county-part-at-25-d88)).
+  They stay in the extension: the database server does not become a node (Q11, D41).
 
 ## 8. Example: EnergyPlus variants
 The `simulate` step, sketched (the real signatures of `ToEnergyPlus_String` take more inputs: climate, typology, the
