@@ -515,6 +515,29 @@ The trust level of the package\.
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')  
 The number of claims; 0 for an unknown trust level\.
 
+<a name='DiGi.Node.Query.MemberView(thisDiGi.Node.Classes.Node)'></a>
+
+## Query\.MemberView\(this Node\) Method
+
+Gives the copy of a machine a member of a shared machine may see \(15 §7\): the name it was given, its status input, its tray version and the hardware a member needs to choose it\.
+
+Removed: the Windows machine name and version, the accounts, the live load, the settings only the person at the machine decides about, and every date that tells when somebody uses it.
+
+```csharp
+public static DiGi.Node.Classes.Node? MemberView(this DiGi.Node.Classes.Node? node);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.MemberView(thisDiGi.Node.Classes.Node).node'></a>
+
+`node` [Node](DiGi.Node.Classes.md#DiGi.Node.Classes.Node 'DiGi\.Node\.Classes\.Node')
+
+The machine as the server holds it\.
+
+#### Returns
+[Node](DiGi.Node.Classes.md#DiGi.Node.Classes.Node 'DiGi\.Node\.Classes\.Node')  
+The reduced copy, or null for null\.
+
 <a name='DiGi.Node.Query.NodeFitItems(thisDiGi.Node.Classes.NodeSpecification,DiGi.Node.Classes.MachineRequirement,bool,int,System.Nullable_int_)'></a>
 
 ## Query\.NodeFitItems\(this NodeSpecification, MachineRequirement, bool, int, Nullable\<int\>\) Method
@@ -672,6 +695,59 @@ The load in percent\.
 #### Returns
 [NodeLoadLevel](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeLoadLevel 'DiGi\.Node\.Enums\.NodeLoadLevel')  
 Low below 60 %, elevated below 85 %, otherwise high; [Undefined](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeLoadLevel.Undefined 'DiGi\.Node\.Enums\.NodeLoadLevel\.Undefined') when the load is missing or outside 0\-100\.
+
+<a name='DiGi.Node.Query.NodeRankKey(DiGi.Node.Enums.NodeFit,DiGi.Node.Enums.NodeStatus,bool,bool,int,System.Nullable_int_)'></a>
+
+## Query\.NodeRankKey\(NodeFit, NodeStatus, bool, bool, int, Nullable\<int\>\) Method
+
+Builds the sort key of one machine for one script; machines are ordered ascending by this key, so the smaller key is the better machine\.
+
+The key ranks in this order: a machine without a rank (no fit or undefined fit) comes last, then the default machine, then the fit of the script, then the availability, then the ownership, then the queue length and finally the speed.
+
+```csharp
+public static (int NoRank,int Default,int Fit,int Availability,int Shared,int Queued,long Speed) NodeRankKey(DiGi.Node.Enums.NodeFit nodeFit, DiGi.Node.Enums.NodeStatus nodeStatus, bool isDefault, bool isOwn, int queuedJobs, System.Nullable<int> speed);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeRankKey(DiGi.Node.Enums.NodeFit,DiGi.Node.Enums.NodeStatus,bool,bool,int,System.Nullable_int_).nodeFit'></a>
+
+`nodeFit` [NodeFit](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeFit 'DiGi\.Node\.Enums\.NodeFit')
+
+The fit of the machine for the script; a machine that does not fit or has no fit gets no rank and comes last\.
+
+<a name='DiGi.Node.Query.NodeRankKey(DiGi.Node.Enums.NodeFit,DiGi.Node.Enums.NodeStatus,bool,bool,int,System.Nullable_int_).nodeStatus'></a>
+
+`nodeStatus` [NodeStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus 'DiGi\.Node\.Enums\.NodeStatus')
+
+The status of the machine; only an available machine can be the default one\.
+
+<a name='DiGi.Node.Query.NodeRankKey(DiGi.Node.Enums.NodeFit,DiGi.Node.Enums.NodeStatus,bool,bool,int,System.Nullable_int_).isDefault'></a>
+
+`isDefault` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the machine is the default machine of the script\.
+
+<a name='DiGi.Node.Query.NodeRankKey(DiGi.Node.Enums.NodeFit,DiGi.Node.Enums.NodeStatus,bool,bool,int,System.Nullable_int_).isOwn'></a>
+
+`isOwn` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the machine belongs to the current user; a foreign machine sorts later\.
+
+<a name='DiGi.Node.Query.NodeRankKey(DiGi.Node.Enums.NodeFit,DiGi.Node.Enums.NodeStatus,bool,bool,int,System.Nullable_int_).queuedJobs'></a>
+
+`queuedJobs` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of jobs queued on the machine; fewer jobs sort first\.
+
+<a name='DiGi.Node.Query.NodeRankKey(DiGi.Node.Enums.NodeFit,DiGi.Node.Enums.NodeStatus,bool,bool,int,System.Nullable_int_).speed'></a>
+
+`speed` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The speed score of the machine, or null when it has no score yet; a faster machine sorts first and a machine without a score sorts last among equals\.
+
+#### Returns
+[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')  
+The sort key \(NoRank, Default, Fit, Availability, Shared, Queued, Speed\), ordered ascending\.
 
 <a name='DiGi.Node.Query.NodeSettingConflict(System.Collections.Generic.IReadOnlyDictionary_string,long_)'></a>
 
@@ -945,6 +1021,33 @@ The device code of the pairing\.
 #### Returns
 [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
 The UTF\-8 bytes of the text, or null when a part is missing or holds a line break\.
+
+<a name='DiGi.Node.Query.ParameterErrors(string,string)'></a>
+
+## Query\.ParameterErrors\(string, string\) Method
+
+Validates the input of a job against the parameter schema of a script package \(a JSON Schema subset\) and returns the problems as short English sentences\.
+
+```csharp
+public static System.Collections.Generic.List<string> ParameterErrors(string? inputJson, string? parametersJson);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.ParameterErrors(string,string).inputJson'></a>
+
+`inputJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The input of the job as JSON text\.
+
+<a name='DiGi.Node.Query.ParameterErrors(string,string).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The parameter schema of the package as JSON text\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The problems with the input; an empty list means the input is valid\.
 
 <a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.PackageManifest)'></a>
 

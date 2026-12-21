@@ -285,3 +285,9 @@ The request is not complete or a value is not allowed\.
 `Unavailable` 6
 
 The service is stopped or its settings could not be read; try again later\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.TooEarly'></a>
+
+`TooEarly` 7
+
+The report came sooner than the shortest time between two; nothing was changed, and it may be sent again\.

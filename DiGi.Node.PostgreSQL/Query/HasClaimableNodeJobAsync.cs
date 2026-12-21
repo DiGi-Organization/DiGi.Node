@@ -19,10 +19,11 @@ namespace DiGi.Node.PostgreSQL
         /// <param name="npgsqlConnection">The open connection, or null.</param>
         /// <param name="nodeId">The identifier of the machine.</param>
         /// <param name="minimumWindowsBuild">The oldest Windows build that may run jobs, or null for no minimum.</param>
+        /// <param name="jobId">The one job to ask about, for the head start of D57 (04 §3.4); null asks about every queued job.</param>
         /// <param name="commandTimeout">The timeout of the command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>True when a job could be claimed now, false when none could (a machine that is gone or not ready included); null when the answer is unknown: the table is missing or without a connection.</returns>
-        public static async Task<bool?> HasClaimableNodeJobAsync(this NpgsqlConnection? npgsqlConnection, Guid nodeId, int? minimumWindowsBuild, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public static async Task<bool?> HasClaimableNodeJobAsync(this NpgsqlConnection? npgsqlConnection, Guid nodeId, int? minimumWindowsBuild, Guid? jobId = null, int commandTimeout = 30, CancellationToken cancellationToken = default)
         {
             if (npgsqlConnection is null)
             {
@@ -125,6 +126,7 @@ namespace DiGi.Node.PostgreSQL
                         JOIN access a ON a.user_id = j.user_id
                         JOIN {Constants.TableName.Package} p ON p.id = j.package_id AND p.disabled_at IS NULL
                         WHERE j.status = {status_Queued}
+                          AND (@job_id IS NULL OR j.id = @job_id)
                           AND j.attempts < p.max_attempts
                           AND (j.node_id = @node_id
                                OR (j.target = {target_OwnNodes} AND a.role = {role_Owner} AND a.any_machine AND NOT @node_disputed)
@@ -161,6 +163,7 @@ namespace DiGi.Node.PostgreSQL
                     npgsqlCommand.Parameters.Add(new NpgsqlParameter("free_disk_budget_gib", NpgsqlDbType.Integer) { Value = (int)Math.Clamp(budgetDiskGiB - heldDiskGiB, int.MinValue, int.MaxValue) });
                     npgsqlCommand.Parameters.Add(new NpgsqlParameter("max_concurrent_jobs", NpgsqlDbType.Integer) { Value = node["max_concurrent_jobs"] as int? ?? 0 });
                     npgsqlCommand.Parameters.Add(new NpgsqlParameter("held_jobs", NpgsqlDbType.Bigint) { Value = heldJobs });
+                    npgsqlCommand.Parameters.Add(new NpgsqlParameter("job_id", NpgsqlDbType.Uuid) { Value = (object?)jobId ?? DBNull.Value });
 
                     return await npgsqlCommand.ExecuteScalarAsync(cancellationToken) as bool?;
                 }

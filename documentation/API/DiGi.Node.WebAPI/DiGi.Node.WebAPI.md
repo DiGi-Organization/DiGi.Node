@@ -115,6 +115,27 @@ The number of seconds of the `Retry-After` header, or null for no header\.
 [NodeErrorContentResult](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeErrorContentResult 'DiGi\.Node\.WebAPI\.Classes\.NodeErrorContentResult')  
 The answer\.
 
+<a name='DiGi.Node.WebAPI.Create.NodeJobMeasures(System.Text.Json.Nodes.JsonNode)'></a>
+
+## Create\.NodeJobMeasures\(JsonNode\) Method
+
+Reads what a job really used from the body a machine sent \(04 §4, D126\)\. A measure never refuses a call: a value that is missing or unreadable is null, and the type named in the body is never used\.
+
+```csharp
+public static DiGi.Node.Classes.NodeJobMeasures? NodeJobMeasures(System.Text.Json.Nodes.JsonNode? jsonNode);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Create.NodeJobMeasures(System.Text.Json.Nodes.JsonNode).jsonNode'></a>
+
+`jsonNode` [System\.Text\.Json\.Nodes\.JsonNode](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonnode 'System\.Text\.Json\.Nodes\.JsonNode')
+
+The `Measures` part of the body, or null\.
+
+#### Returns
+[DiGi\.Node\.Classes\.NodeJobMeasures](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobmeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')  
+The measures, or null when the part is not an object\.
+
 <a name='DiGi.Node.WebAPI.Create.NodeJobToken()'></a>
 
 ## Create\.NodeJobToken\(\) Method
@@ -236,6 +257,53 @@ The service collection of the host\.
 #### Returns
 [System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')  
 A task that completes when the services are registered\.
+
+<a name='DiGi.Node.WebAPI.Modify.WakeAfterAsync(thisDiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.Collections.Generic.IReadOnlyList_System.Guid_,System.TimeSpan,System.TimeProvider,System.Threading.CancellationToken)'></a>
+
+## Modify\.WakeAfterAsync\(this NodeHeartbeatSignal, IReadOnlyList\<Guid\>, TimeSpan, TimeProvider, CancellationToken\) Method
+
+Wakes the held heartbeats of several machines after a delay: the machines a head start kept out of a job are woken when it ends \(04 §3\.4\)\.
+
+Kept in memory only: a restart that loses the wake costs one poll, as the next heartbeat finds the job.
+
+```csharp
+public static System.Threading.Tasks.Task WakeAfterAsync(this DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal? nodeHeartbeatSignal, System.Collections.Generic.IReadOnlyList<System.Guid>? nodeIds, System.TimeSpan delay, System.TimeProvider? timeProvider=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Modify.WakeAfterAsync(thisDiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.Collections.Generic.IReadOnlyList_System.Guid_,System.TimeSpan,System.TimeProvider,System.Threading.CancellationToken).nodeHeartbeatSignal'></a>
+
+`nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
+
+The signal of the held heartbeats\.
+
+<a name='DiGi.Node.WebAPI.Modify.WakeAfterAsync(thisDiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.Collections.Generic.IReadOnlyList_System.Guid_,System.TimeSpan,System.TimeProvider,System.Threading.CancellationToken).nodeIds'></a>
+
+`nodeIds` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+The machines to wake\.
+
+<a name='DiGi.Node.WebAPI.Modify.WakeAfterAsync(thisDiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.Collections.Generic.IReadOnlyList_System.Guid_,System.TimeSpan,System.TimeProvider,System.Threading.CancellationToken).delay'></a>
+
+`delay` [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+How long to wait first\.
+
+<a name='DiGi.Node.WebAPI.Modify.WakeAfterAsync(thisDiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.Collections.Generic.IReadOnlyList_System.Guid_,System.TimeSpan,System.TimeProvider,System.Threading.CancellationToken).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock the delay is measured by\.
+
+<a name='DiGi.Node.WebAPI.Modify.WakeAfterAsync(thisDiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.Collections.Generic.IReadOnlyList_System.Guid_,System.TimeSpan,System.TimeProvider,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that drops the wake\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')  
+A task that completes when the machines are woken\.
 
 <a name='DiGi.Node.WebAPI.Query'></a>
 
@@ -394,6 +462,33 @@ The present time; null reads the clock\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the key must be rotated first\.
 
+<a name='DiGi.Node.WebAPI.Query.IsNodePackageAllowed(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult,DiGi.Node.Classes.PackageManifest)'></a>
+
+## Query\.IsNodePackageAllowed\(this NodeUserMachineResult, PackageManifest\) Method
+
+Says whether a script may run on a machine for the account that holds this grant \(07 §3, 15 §4\): an owner may run anything; a member may not use the files of the person at the machine, needs the owner's consent for own scripts and its own consent for a writing script\.
+
+```csharp
+public static bool IsNodePackageAllowed(this DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult? nodeUserMachineResult, DiGi.Node.Classes.PackageManifest? packageManifest);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.IsNodePackageAllowed(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult,DiGi.Node.Classes.PackageManifest).nodeUserMachineResult'></a>
+
+`nodeUserMachineResult` [DiGi\.Node\.PostgreSQL\.Classes\.NodeUserMachineResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeusermachineresult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeUserMachineResult')
+
+The machine with the account's grant\.
+
+<a name='DiGi.Node.WebAPI.Query.IsNodePackageAllowed(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult,DiGi.Node.Classes.PackageManifest).packageManifest'></a>
+
+`packageManifest` [DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')
+
+The script\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the claim could give such a job to the machine as far as the grant is concerned\.
+
 <a name='DiGi.Node.WebAPI.Query.IsNodePublicKeyValid(string)'></a>
 
 ## Query\.IsNodePublicKeyValid\(string\) Method
@@ -435,6 +530,110 @@ The job or delivery token\.
 #### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The hash, lowercase hexadecimal, or null when the token is missing\.
+
+<a name='DiGi.Node.WebAPI.Query.MinimumVersion(thisDiGi.Node.WebAPI.Classes.NodeConfiguration,System.DateTimeOffset)'></a>
+
+## Query\.MinimumVersion\(this NodeConfiguration, DateTimeOffset\) Method
+
+Gives the minimum tray version that applies now \(D91, 09 §5\.1\): the current one, or the announced one once its date has come \- whichever is the higher\.
+
+An announcement left over from an earlier release therefore never lowers a minimum that was raised afterwards.
+
+```csharp
+public static string? MinimumVersion(this DiGi.Node.WebAPI.Classes.NodeConfiguration? nodeConfiguration, System.DateTimeOffset now);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.MinimumVersion(thisDiGi.Node.WebAPI.Classes.NodeConfiguration,System.DateTimeOffset).nodeConfiguration'></a>
+
+`nodeConfiguration` [NodeConfiguration](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeConfiguration 'DiGi\.Node\.WebAPI\.Classes\.NodeConfiguration')
+
+The settings of the running service; null means there is no minimum\.
+
+<a name='DiGi.Node.WebAPI.Query.MinimumVersion(thisDiGi.Node.WebAPI.Classes.NodeConfiguration,System.DateTimeOffset).now'></a>
+
+`now` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The time to judge the announced date against\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The minimum version, or null when none applies\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeFitResult(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult,DiGi.Node.Classes.PackageManifest)'></a>
+
+## Query\.NodeFitResult\(this NodeUserMachineResult, PackageManifest\) Method
+
+Gives the verdict of a script on a machine with the live values the claim also reads: the machine's budget, whether it runs on battery and its measured connection \(06 §2\.1\)\.
+
+```csharp
+public static DiGi.Node.Classes.NodeFitResult NodeFitResult(this DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult nodeUserMachineResult, DiGi.Node.Classes.PackageManifest? packageManifest);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeFitResult(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult,DiGi.Node.Classes.PackageManifest).nodeUserMachineResult'></a>
+
+`nodeUserMachineResult` [DiGi\.Node\.PostgreSQL\.Classes\.NodeUserMachineResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeusermachineresult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeUserMachineResult')
+
+The machine\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeFitResult(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult,DiGi.Node.Classes.PackageManifest).packageManifest'></a>
+
+`packageManifest` [DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')
+
+The script\.
+
+#### Returns
+[DiGi\.Node\.Classes\.NodeFitResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodefitresult 'DiGi\.Node\.Classes\.NodeFitResult')  
+The verdict and what the machine lacks\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeMachineName(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult)'></a>
+
+## Query\.NodeMachineName\(this NodeUserMachineResult\) Method
+
+Gives the name a machine is shown under: the name it was given, and for an owner the Windows machine name when it has none\. A member never learns the Windows name \(15 §7\)\.
+
+```csharp
+public static string? NodeMachineName(this DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult nodeUserMachineResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeMachineName(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult).nodeUserMachineResult'></a>
+
+`nodeUserMachineResult` [DiGi\.Node\.PostgreSQL\.Classes\.NodeUserMachineResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeusermachineresult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeUserMachineResult')
+
+The machine with the account's grant\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The name, or null when the account may see none\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeOverview(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult,DiGi.Node.Enums.NodeStatus)'></a>
+
+## Query\.NodeOverview\(this NodeUserMachineResult, NodeStatus\) Method
+
+Gives the row of the machine list for one machine \(04 §6\): an owner gets the machine with its load only while that is current \(§3\.5\), a member only what 15 §7 allows\.
+
+```csharp
+public static DiGi.Node.Classes.NodeOverview NodeOverview(this DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult nodeUserMachineResult, DiGi.Node.Enums.NodeStatus nodeStatus);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeOverview(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult,DiGi.Node.Enums.NodeStatus).nodeUserMachineResult'></a>
+
+`nodeUserMachineResult` [DiGi\.Node\.PostgreSQL\.Classes\.NodeUserMachineResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeusermachineresult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeUserMachineResult')
+
+The machine with the account's grant\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeOverview(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult,DiGi.Node.Enums.NodeStatus).nodeStatus'></a>
+
+`nodeStatus` [DiGi\.Node\.Enums\.NodeStatus](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodestatus 'DiGi\.Node\.Enums\.NodeStatus')
+
+The status of the machine now\.
+
+#### Returns
+[DiGi\.Node\.Classes\.NodeOverview](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeoverview 'DiGi\.Node\.Classes\.NodeOverview')  
+The row\.
 
 <a name='DiGi.Node.WebAPI.Query.NodeRelease(string,string)'></a>
 
@@ -574,6 +773,72 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeSessionIdentity](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSessionIdentity 'DiGi\.Node\.WebAPI\.Classes\.NodeSessionIdentity')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The machine and the key that signed the session, or null on every denial path\.
 
+<a name='DiGi.Node.WebAPI.Query.NodeStatusOptions(thisDiGi.Node.WebAPI.Classes.NodeServiceState,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingResult_,System.DateTimeOffset)'></a>
+
+## Query\.NodeStatusOptions\(this NodeServiceState, IEnumerable\<NodeSettingResult\>, DateTimeOffset\) Method
+
+Gives the values the derived status of a machine is read with now \(04 §3\): the version and build minimums of `Node.json`, the heartbeat settings and the start of the grace after a restart\.
+
+```csharp
+public static DiGi.Node.Classes.NodeStatusOptions NodeStatusOptions(this DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeSettingResult>? nodeSettingResults, System.DateTimeOffset now);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeStatusOptions(thisDiGi.Node.WebAPI.Classes.NodeServiceState,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingResult_,System.DateTimeOffset).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeStatusOptions(thisDiGi.Node.WebAPI.Classes.NodeServiceState,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingResult_,System.DateTimeOffset).nodeSettingResults'></a>
+
+`nodeSettingResults` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Node\.Classes\.NodeSettingResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingresult 'DiGi\.Node\.Classes\.NodeSettingResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The effective settings for everybody\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeStatusOptions(thisDiGi.Node.WebAPI.Classes.NodeServiceState,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingResult_,System.DateTimeOffset).now'></a>
+
+`now` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The time the announced minimum version is judged against\.
+
+#### Returns
+[DiGi\.Node\.Classes\.NodeStatusOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodestatusoptions 'DiGi\.Node\.Classes\.NodeStatusOptions')  
+The values\.
+
+<a name='DiGi.Node.WebAPI.Query.RequestJsonObject(System.Text.Json.Nodes.JsonObject,System.Type,string)'></a>
+
+## Query\.RequestJsonObject\(JsonObject, Type, string\) Method
+
+Rebuilds the body of a request against the contract it is read into, before anything is constructed from it \(D1, 07 T9\): only the members of the contract are kept, every nested object gets the type the contract declares \- never one the sender names \- every value must have the kind of its member, and no text may hold a control character\.
+
+```csharp
+public static System.Text.Json.Nodes.JsonObject? RequestJsonObject(System.Text.Json.Nodes.JsonObject? jsonObject, System.Type? type, string? jsonTextName=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.RequestJsonObject(System.Text.Json.Nodes.JsonObject,System.Type,string).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body as it arrived, or null\.
+
+<a name='DiGi.Node.WebAPI.Query.RequestJsonObject(System.Text.Json.Nodes.JsonObject,System.Type,string).type'></a>
+
+`type` [System\.Type](https://learn.microsoft.com/en-us/dotnet/api/system.type 'System\.Type')
+
+The contract the body is read into\.
+
+<a name='DiGi.Node.WebAPI.Query.RequestJsonObject(System.Text.Json.Nodes.JsonObject,System.Type,string).jsonTextName'></a>
+
+`jsonTextName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The member that holds JSON text of its own, where line breaks and tabs are part of the text that was signed, or null\.
+
+#### Returns
+[System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')  
+The rebuilt body, empty for a null body; null when the body does not fit the contract\.
+
 <a name='DiGi.Node.WebAPI.Query.SessionTokenHash(string)'></a>
 
 ## Query\.SessionTokenHash\(string\) Method
@@ -614,7 +879,7 @@ The code as the caller typed it, or null\.
 
 #### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
-The lookup key, or null when the code holds no characters of the alphabet\.
+The lookup key, or null when the code does not hold exactly [DiGi\.Node\.Constants\.Default\.UserCodeLength](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.default.usercodelength 'DiGi\.Node\.Constants\.Default\.UserCodeLength') characters of the alphabet\.
 
 <a name='DiGi.Node.WebAPI.Query.UserCodeText(string)'></a>
 
@@ -671,6 +936,59 @@ The value of the request's `Authorization` header, or null\.
 #### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The [System\.Security\.Claims\.ClaimTypes\.Email](https://learn.microsoft.com/en-us/dotnet/api/system.security.claims.claimtypes.email 'System\.Security\.Claims\.ClaimTypes\.Email') the token carries, or null on every denial path\.
+
+<a name='DiGi.Node.WebAPI.Query.UserEmailAsync(DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,string,string,System.Threading.CancellationToken)'></a>
+
+## Query\.UserEmailAsync\(SecurityKeyManager, TokenRevocationStore, IAccessTokenValidator, string, string, CancellationToken\) Method
+
+Resolves the caller of a route that accepts both credentials of a user: the session token \([UserEmail\(SecurityKeyManager, TokenRevocationStore, string\)](DiGi.Node.WebAPI.md#DiGi.Node.WebAPI.Query.UserEmail(DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,string) 'DiGi\.Node\.WebAPI\.Query\.UserEmail\(DiGi\.WebAPI\.Classes\.SecurityKeyManager, DiGi\.WebAPI\.Classes\.TokenRevocationStore, string\)')\) and, when the session does not resolve, a personal access token issued for [scope](DiGi.Node.WebAPI.md#DiGi.Node.WebAPI.Query.UserEmailAsync(DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,string,string,System.Threading.CancellationToken).scope 'DiGi\.Node\.WebAPI\.Query\.UserEmailAsync\(DiGi\.WebAPI\.Classes\.SecurityKeyManager, DiGi\.WebAPI\.Classes\.TokenRevocationStore, DiGi\.WebAPI\.Interfaces\.IAccessTokenValidator, string, string, System\.Threading\.CancellationToken\)\.scope')\.
+
+Only a route that calls this method accepts a token; the table of 04 §6.1 is the only list of those. Denies by default: a host without the user extension passes a null validator, and an unknown, revoked, expired or other-scope token resolves to null.
+
+```csharp
+public static System.Threading.Tasks.Task<string?> UserEmailAsync(DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore, DiGi.WebAPI.Interfaces.IAccessTokenValidator? accessTokenValidator, string? authorizationHeader, string scope, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.UserEmailAsync(DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,string,string,System.Threading.CancellationToken).securityKeyManager'></a>
+
+`securityKeyManager` [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager')
+
+The user extension's security key manager; null on a host without it\.
+
+<a name='DiGi.Node.WebAPI.Query.UserEmailAsync(DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,string,string,System.Threading.CancellationToken).tokenRevocationStore'></a>
+
+`tokenRevocationStore` [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore')
+
+The user extension's token revocation store; null on a host without it\.
+
+<a name='DiGi.Node.WebAPI.Query.UserEmailAsync(DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,string,string,System.Threading.CancellationToken).accessTokenValidator'></a>
+
+`accessTokenValidator` [DiGi\.WebAPI\.Interfaces\.IAccessTokenValidator](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.interfaces.iaccesstokenvalidator 'DiGi\.WebAPI\.Interfaces\.IAccessTokenValidator')
+
+The user extension's personal access token validator; null on a host without it\.
+
+<a name='DiGi.Node.WebAPI.Query.UserEmailAsync(DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,string,string,System.Threading.CancellationToken).authorizationHeader'></a>
+
+`authorizationHeader` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The value of the request's `Authorization` header, or null\.
+
+<a name='DiGi.Node.WebAPI.Query.UserEmailAsync(DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,string,string,System.Threading.CancellationToken).scope'></a>
+
+`scope` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The scope the route requires of a token, one of [DiGi\.WebAPI\.Constants\.AccessTokenScope](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.constants.accesstokenscope 'DiGi\.WebAPI\.Constants\.AccessTokenScope')\.
+
+<a name='DiGi.Node.WebAPI.Query.UserEmailAsync(DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,string,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the lookup\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The caller's email, or null on every denial path\.
 
 <a name='DiGi.Node.WebAPI.Query.UserPrincipal(DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,string)'></a>
 

@@ -23,12 +23,23 @@ namespace DiGi.Node.PostgreSQL
         /// <param name="npgsqlConnection">The open connection, outside a transaction.</param>
         /// <param name="nodeJob">The job: id, account, package, target, machine, request id, input and raised memory limit.</param>
         /// <param name="nodeJobCreator">Who asked for the job.</param>
-        /// <param name="preferredNodeId">The machine that may claim it alone for the head start, or null for no head start.</param>
+        /// <param name="preferredNodeIds">The available machines in the server's ranking, the best first (04 §3.4, D57); the first that can claim the job right now gets the head start. Null or empty for no head start.</param>
         /// <param name="accessTokenId">The token that asked for the job, or null.</param>
+        /// <param name="resumeFromJobId">The job "Run again" continues from (D102): its checkpoint is taken over when the package is the same. Null for a new job.</param>
+        /// <param name="minimumWindowsBuild">The oldest Windows build that gets jobs, as the claim asks it, or null.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What became of the request, and the job.</returns>
-        public static async Task<NodeJobInsertResult> InsertNodeJobAsync(this NpgsqlConnection? npgsqlConnection, NodeJob? nodeJob, NodeJobCreator nodeJobCreator, Guid? preferredNodeId, Guid? accessTokenId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public static async Task<NodeJobInsertResult> InsertNodeJobAsync(
+            this NpgsqlConnection? npgsqlConnection,
+            NodeJob? nodeJob,
+            NodeJobCreator nodeJobCreator,
+            IReadOnlyList<Guid>? preferredNodeIds,
+            Guid? accessTokenId,
+            Guid? resumeFromJobId = null,
+            int? minimumWindowsBuild = null,
+            int commandTimeout = 30,
+            CancellationToken cancellationToken = default)
         {
             if (npgsqlConnection is null)
             {
@@ -133,10 +144,10 @@ namespace DiGi.Node.PostgreSQL
             }
 
             string commandText = $@"
-                INSERT INTO {Constants.TableName.Job} (id, user_id, email, package_id, target, node_id, preferred_node_id, preferred_until, request_id, created_by, access_token_id, input, status, memory_limit_mib)
-                VALUES (@id, @user_id, @email, @package_id, @target, @node_id, @preferred_node_id,
-                    CASE WHEN @preferred_node_id IS NULL THEN NULL ELSE now() + @head_start END,
-                    @request_id, @created_by, @access_token_id, @input, @status, @memory_limit_mib);";
+                INSERT INTO {Constants.TableName.Job} (id, user_id, email, package_id, target, node_id, request_id, created_by, access_token_id, input, status, memory_limit_mib, resume_from_job_id, checkpoint)
+                VALUES (@id, @user_id, @email, @package_id, @target, @node_id,
+                    @request_id, @created_by, @access_token_id, @input, @status, @memory_limit_mib, @resume_from_job_id,
+                    (SELECT checkpoint FROM {Constants.TableName.Job} WHERE id = @resume_from_job_id AND user_id = @user_id AND package_id = @package_id));";
 
             await using (NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection, npgsqlTransaction))
             {
@@ -147,14 +158,38 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("package_id", NpgsqlDbType.Uuid) { Value = nodeJob.PackageId });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("target", NpgsqlDbType.Smallint) { Value = (short)nodeJob.Target });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("node_id", NpgsqlDbType.Uuid) { Value = (object?)nodeJob.NodeId ?? DBNull.Value });
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("preferred_node_id", NpgsqlDbType.Uuid) { Value = (object?)preferredNodeId ?? DBNull.Value });
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("head_start", NpgsqlDbType.Interval) { Value = DiGi.Node.Constants.Duration.HeadStart });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("resume_from_job_id", NpgsqlDbType.Uuid) { Value = (object?)resumeFromJobId ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("request_id", NpgsqlDbType.Uuid) { Value = (object?)nodeJob.RequestId ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("created_by", NpgsqlDbType.Smallint) { Value = (short)nodeJobCreator });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("access_token_id", NpgsqlDbType.Uuid) { Value = (object?)accessTokenId ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("input", NpgsqlDbType.Jsonb) { Value = nodeJob.InputJson });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("status", NpgsqlDbType.Smallint) { Value = (short)NodeJobStatus.Queued });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("memory_limit_mib", NpgsqlDbType.Integer) { Value = (object?)nodeJob.MemoryLimitMiB ?? DBNull.Value });
+                await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
+            }
+
+            // The head start of D57: the first ranked machine the claim itself would give this job to, asked with the
+            // claim's own conditions while the job is still invisible to everybody else.
+            Guid? preferredNodeId = null;
+            if (preferredNodeIds is not null)
+            {
+                foreach (Guid candidateNodeId in preferredNodeIds)
+                {
+                    if (await DiGi.Node.PostgreSQL.Query.HasClaimableNodeJobAsync(npgsqlConnection, candidateNodeId, minimumWindowsBuild, nodeJob.Id, commandTimeout, cancellationToken) == true)
+                    {
+                        preferredNodeId = candidateNodeId;
+                        break;
+                    }
+                }
+            }
+
+            if (preferredNodeId is Guid nodeId_Preferred)
+            {
+                await using NpgsqlCommand npgsqlCommand = new($"UPDATE {Constants.TableName.Job} SET preferred_node_id = @preferred_node_id, preferred_until = now() + @head_start WHERE id = @id;", npgsqlConnection, npgsqlTransaction);
+                npgsqlCommand.CommandTimeout = commandTimeout;
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("id", NpgsqlDbType.Uuid) { Value = nodeJob.Id });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("preferred_node_id", NpgsqlDbType.Uuid) { Value = nodeId_Preferred });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("head_start", NpgsqlDbType.Interval) { Value = DiGi.Node.Constants.Duration.HeadStart });
                 await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
             }
 
@@ -168,7 +203,7 @@ namespace DiGi.Node.PostgreSQL
             await npgsqlConnection.InsertNodeJobEventAsync([nodeJob.Id], NodeEventType.JobCreated, nodeJobCreator == NodeJobCreator.AccessToken ? NodeEventSeverity.Notice : NodeEventSeverity.Info, nodeEventActor, commandTimeout, cancellationToken);
 
             await npgsqlTransaction.CommitAsync(cancellationToken);
-            return new NodeJobInsertResult(NodeInsertOutcome.Inserted, nodeJob.Id);
+            return new NodeJobInsertResult(NodeInsertOutcome.Inserted, nodeJob.Id, preferredNodeId);
         }
     }
 }

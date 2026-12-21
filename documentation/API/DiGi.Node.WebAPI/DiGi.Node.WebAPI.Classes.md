@@ -381,6 +381,40 @@ public string? ReleasesDirectory { get; }
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.WebAPI.Classes.NodeDatabaseExceptionFilterAttribute'></a>
+
+## NodeDatabaseExceptionFilterAttribute Class
+
+Answers 503 with `Retry-After` when a route of a node controller cannot reach the database \(04 §1\), instead of the 500 an open that throws would give\.
+
+Only a connection that could not be made, broke or timed out is answered so: an error the server itself reports, such as a broken constraint, is a fault and stays a 500.
+
+```csharp
+public sealed class NodeDatabaseExceptionFilterAttribute : Microsoft.AspNetCore.Mvc.Filters.ExceptionFilterAttribute
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [System\.Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute 'System\.Attribute') → [Microsoft\.AspNetCore\.Mvc\.Filters\.ExceptionFilterAttribute](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.filters.exceptionfilterattribute 'Microsoft\.AspNetCore\.Mvc\.Filters\.ExceptionFilterAttribute') → NodeDatabaseExceptionFilterAttribute
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeDatabaseExceptionFilterAttribute.OnException(Microsoft.AspNetCore.Mvc.Filters.ExceptionContext)'></a>
+
+## NodeDatabaseExceptionFilterAttribute\.OnException\(ExceptionContext\) Method
+
+Turns the failure of a database connection into the 503 answer\.
+
+```csharp
+public override void OnException(Microsoft.AspNetCore.Mvc.Filters.ExceptionContext context);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeDatabaseExceptionFilterAttribute.OnException(Microsoft.AspNetCore.Mvc.Filters.ExceptionContext).context'></a>
+
+`context` [Microsoft\.AspNetCore\.Mvc\.Filters\.ExceptionContext](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.filters.exceptioncontext 'Microsoft\.AspNetCore\.Mvc\.Filters\.ExceptionContext')
+
+The exception and the request it happened in\.
+
+Implements [OnException\(ExceptionContext\)](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.filters.iexceptionfilter.onexception#microsoft-aspnetcore-mvc-filters-iexceptionfilter-onexception(microsoft-aspnetcore-mvc-filters-exceptioncontext) 'Microsoft\.AspNetCore\.Mvc\.Filters\.IExceptionFilter\.OnException\(Microsoft\.AspNetCore\.Mvc\.Filters\.ExceptionContext\)')
+
 <a name='DiGi.Node.WebAPI.Classes.NodeErrorContentResult'></a>
 
 ## NodeErrorContentResult Class
@@ -413,7 +447,7 @@ public System.Nullable<int> RetryAfterSeconds { get; set; }
 
 The heartbeat of a machine \(`node/heartbeat`, 04 §3\): the control channel a tray keeps open, which stores what it reports and answers what the machine must know \- the jobs to stop, whether one is claimable, the serials that fetch changed data, and the version rules\.
 
-A machine with room for another job long-polls (`?wait=`, D39): the answer is held up to `maxWaitSeconds` and comes at once when a job is inserted for it, something is cancelled or a serial changes. The server's hold is capped at 55 s (the proxies cut at 60 s, D33). With `maxWaitSeconds = 0` every machine falls back to plain polling.
+A machine with room for another job long-polls (`?wait=`, D39): the answer is held up to `maxWaitSeconds` and comes at once when there is a job to claim or to stop, or something wakes the machine. A standing condition - the kill switch, a stored stop, an old version - is held like any other answer, so it never makes a machine ask in a loop. The server's hold is capped at 55 s (the proxies cut at 60 s, D33). With `maxWaitSeconds = 0` every machine falls back to plain polling.
 
 The kill switch does not 503 here: the heartbeat answers with its `Code` and the cancels, and nothing is claimed (D36). A machine below the minimum version is answered as usual - it keeps heartbeating, so the web still sees it (04 §7).
 
@@ -497,7 +531,7 @@ The token that cancels the request\.
 
 ## NodeHeartbeatSignal Class
 
-The in\-process signal that answers a held heartbeat at once \(04 §3\.3, D39\): inserting a job, a cancel, a changed serial or a new minimum version wakes the machines it concerns, so a job waits about a second for its machine instead of a poll interval\.
+The in\-process signal that answers a held heartbeat at once \(04 §3\.3, D39\): inserting a job, a cancel, a changed serial or a removed machine wakes the machines it concerns, so a job waits about a second for its machine instead of a poll interval\. A changed minimum version or kill switch of `Node.json` wakes nobody: the heartbeat reads it again when its hold ends\.
 
 One process hosts the extension today (D39); if it ever runs as several, this signal moves to PostgreSQL `LISTEN/NOTIFY`. A restart only makes the trays ask again.
 
@@ -529,30 +563,76 @@ The machine\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True while a heartbeat is held\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.WaitAsync(System.Guid,System.TimeSpan,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.Register(System.Guid)'></a>
 
-## NodeHeartbeatSignal\.WaitAsync\(Guid, TimeSpan, CancellationToken\) Method
+## NodeHeartbeatSignal\.Register\(Guid\) Method
 
-Holds the caller until something wakes the machine or the wait runs out\.
+Registers the waiter of a heartbeat, before the heartbeat reads what there is to say: a wake that arrives between that read and the wait is then kept by the waiter instead of being lost\.
+
+A machine has one waiter. A second heartbeat of the same machine takes its place, and the one it replaced is completed with false, so it answers instead of being held with nobody able to wake it.
 
 ```csharp
-public System.Threading.Tasks.Task<bool> WaitAsync(System.Guid nodeId, System.TimeSpan maxWait, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public System.Threading.Tasks.TaskCompletionSource<bool> Register(System.Guid nodeId);
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.WaitAsync(System.Guid,System.TimeSpan,System.Threading.CancellationToken).nodeId'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.Register(System.Guid).nodeId'></a>
 
 `nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The machine whose heartbeat is held\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.WaitAsync(System.Guid,System.TimeSpan,System.Threading.CancellationToken).maxWait'></a>
+#### Returns
+[System\.Threading\.Tasks\.TaskCompletionSource&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskcompletionsource-1 'System\.Threading\.Tasks\.TaskCompletionSource\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskcompletionsource-1 'System\.Threading\.Tasks\.TaskCompletionSource\`1')  
+The waiter, to give to [WaitAsync\(TaskCompletionSource&lt;bool&gt;, TimeSpan, CancellationToken\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.WaitAsync(System.Threading.Tasks.TaskCompletionSource_bool_,System.TimeSpan,System.Threading.CancellationToken) 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal\.WaitAsync\(System\.Threading\.Tasks\.TaskCompletionSource\<bool\>, System\.TimeSpan, System\.Threading\.CancellationToken\)') and afterwards to [Unregister\(Guid, TaskCompletionSource&lt;bool&gt;\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.Unregister(System.Guid,System.Threading.Tasks.TaskCompletionSource_bool_) 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal\.Unregister\(System\.Guid, System\.Threading\.Tasks\.TaskCompletionSource\<bool\>\)')\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.Unregister(System.Guid,System.Threading.Tasks.TaskCompletionSource_bool_)'></a>
+
+## NodeHeartbeatSignal\.Unregister\(Guid, TaskCompletionSource\<bool\>\) Method
+
+Removes the waiter of a heartbeat that is answered\. A newer waiter of the same machine stays\.
+
+```csharp
+public void Unregister(System.Guid nodeId, System.Threading.Tasks.TaskCompletionSource<bool> taskCompletionSource);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.Unregister(System.Guid,System.Threading.Tasks.TaskCompletionSource_bool_).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.Unregister(System.Guid,System.Threading.Tasks.TaskCompletionSource_bool_).taskCompletionSource'></a>
+
+`taskCompletionSource` [System\.Threading\.Tasks\.TaskCompletionSource&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskcompletionsource-1 'System\.Threading\.Tasks\.TaskCompletionSource\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskcompletionsource-1 'System\.Threading\.Tasks\.TaskCompletionSource\`1')
+
+The waiter [Register\(Guid\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.Register(System.Guid) 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal\.Register\(System\.Guid\)') gave\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.WaitAsync(System.Threading.Tasks.TaskCompletionSource_bool_,System.TimeSpan,System.Threading.CancellationToken)'></a>
+
+## NodeHeartbeatSignal\.WaitAsync\(TaskCompletionSource\<bool\>, TimeSpan, CancellationToken\) Method
+
+Holds the caller until something wakes its waiter or the wait runs out\.
+
+```csharp
+public static System.Threading.Tasks.Task<bool> WaitAsync(System.Threading.Tasks.TaskCompletionSource<bool> taskCompletionSource, System.TimeSpan maxWait, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.WaitAsync(System.Threading.Tasks.TaskCompletionSource_bool_,System.TimeSpan,System.Threading.CancellationToken).taskCompletionSource'></a>
+
+`taskCompletionSource` [System\.Threading\.Tasks\.TaskCompletionSource&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskcompletionsource-1 'System\.Threading\.Tasks\.TaskCompletionSource\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskcompletionsource-1 'System\.Threading\.Tasks\.TaskCompletionSource\`1')
+
+The waiter [Register\(Guid\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.Register(System.Guid) 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal\.Register\(System\.Guid\)') gave\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.WaitAsync(System.Threading.Tasks.TaskCompletionSource_bool_,System.TimeSpan,System.Threading.CancellationToken).maxWait'></a>
 
 `maxWait` [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
 The longest time to hold it, [System\.TimeSpan\.Zero](https://learn.microsoft.com/en-us/dotnet/api/system.timespan.zero 'System\.TimeSpan\.Zero') to not hold at all\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.WaitAsync(System.Guid,System.TimeSpan,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.WaitAsync(System.Threading.Tasks.TaskCompletionSource_bool_,System.TimeSpan,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -560,7 +640,7 @@ The token that cancels the request\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-True when the machine was woken; false when the wait ran out or was zero\.
+True when the machine was woken; false when the wait ran out or was zero, or a newer heartbeat took its place\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal.Wake(System.Guid)'></a>
 
@@ -604,36 +684,42 @@ public class NodeJobsController : DiGi.WebAPI.Classes.WebAPIController
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeJobsController
 ### Constructors
 
-<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider)'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider)'></a>
 
-## NodeJobsController\(NodeServiceState, NodePostgreSQLConverter, IUserDirectory, TimeProvider\) Constructor
+## NodeJobsController\(NodeServiceState, NodePostgreSQLConverter, NodeHeartbeatSignal, IUserDirectory, TimeProvider\) Constructor
 
 Initializes a new instance of the [NodeJobsController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeJobsController 'DiGi\.Node\.WebAPI\.Classes\.NodeJobsController') class\.
 
 ```csharp
-public NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, System.TimeProvider? timeProvider=null);
+public NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, System.TimeProvider? timeProvider=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).nodeServiceState'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).nodeServiceState'></a>
 
 `nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
 
 The settings of the running service\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).nodePostgreSQLConverter'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).nodePostgreSQLConverter'></a>
 
 `nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
 
 The database of the service\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).userDirectory'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).nodeHeartbeatSignal'></a>
+
+`nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
+
+The signal that wakes held heartbeats when a job returns to the queue\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).userDirectory'></a>
 
 `userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
 
 The accounts of the platform; null on a host without the user extension, and the claim then gives out nothing\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).timeProvider'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.NodeJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider).timeProvider'></a>
 
 `timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
 
@@ -746,7 +832,7 @@ The token that cancels the request\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-200 with a [DiGi\.Node\.Classes\.NodeJobClaimResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobclaimresult 'DiGi\.Node\.Classes\.NodeJobClaimResult'); 204 when there is none or none fits; 401 without a session; 426 below the minimum version; 503 without the user directory or the database\.
+200 with a [DiGi\.Node\.Classes\.NodeJobClaimResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobclaimresult 'DiGi\.Node\.Classes\.NodeJobClaimResult'); 204 when there is none or none fits, or the service is switched off; 401 without a session; 426 below the minimum version; 503 without the user directory or the database\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeJobsController.CompleteAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
 
@@ -779,7 +865,7 @@ The token that cancels the request\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-200 with a [DiGi\.Node\.Classes\.NodeJobStateResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobstateresult 'DiGi\.Node\.Classes\.NodeJobStateResult'); 401 without a session; 404 for another machine's job; 409 when the result is not used; 413 over 1 MiB of result\.
+200 with a [DiGi\.Node\.Classes\.NodeJobStateResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobstateresult 'DiGi\.Node\.Classes\.NodeJobStateResult'); 400 without a JSON result; 401 without a session; 404 for another machine's job; 409 when the result is not used; 413 over 1 MiB of result\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeJobsController.DeliverAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
 
@@ -845,7 +931,7 @@ The token that cancels the request\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-200 with a [DiGi\.Node\.Classes\.NodeJobStateResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobstateresult 'DiGi\.Node\.Classes\.NodeJobStateResult'); 400 over 4 KB of message; 401 without a session; 404 for another machine's job; 409 for a wrong claim\.
+200 with a [DiGi\.Node\.Classes\.NodeJobStateResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobstateresult 'DiGi\.Node\.Classes\.NodeJobStateResult'); 400 for a body that cannot be read; 401 without a session; 404 for another machine's job; 409 for a wrong claim; 413 over 4 KB of message\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeJobsController.GateAsync(DiGi.Node.WebAPI.Classes.NodeSessionIdentity,bool,System.Threading.CancellationToken)'></a>
 
@@ -886,6 +972,8 @@ The answer to send instead, or null to go on\.
 
 Reports progress of a running job and renews its lease \(04 §4\)\. An older `seq` or `checkpointSeq` is ignored; the answer says when the worker must stop\.
 
+A report sooner than 2 s after the last one answers 429 and changes nothing - the lease is then younger than that - and a checkpoint sooner than 30 s after the stored one is ignored. Neither limit holds for a job that waits for its worker to stop.
+
 ```csharp
 public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ProgressAsync(System.Guid id, System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
@@ -911,7 +999,48 @@ The token that cancels the request\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-200 with a [DiGi\.Node\.Classes\.NodeJobProgressResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobprogressresult 'DiGi\.Node\.Classes\.NodeJobProgressResult'); 401 without a session; 404 for another machine's job; 409 for a wrong claim\.
+200 with a [DiGi\.Node\.Classes\.NodeJobProgressResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobprogressresult 'DiGi\.Node\.Classes\.NodeJobProgressResult'); 400 for a body that cannot be read; 401 without a session; 404 for another machine's job; 409 for a wrong claim; 413 over 256 KiB of checkpoint; 429 for a report that came too soon\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ReadRequest_TRequest_(System.Text.Json.Nodes.JsonObject,System.Func_System.Text.Json.Nodes.JsonObject,TRequest_,DiGi.Node.Classes.NodeJobMeasures)'></a>
+
+## NodeJobsController\.ReadRequest\<TRequest\>\(JsonObject, Func\<JsonObject,TRequest\>, NodeJobMeasures\) Method
+
+Reads the body of a job route\. The measures are read apart, so they never refuse a call and no type the sender names is bound\.
+
+```csharp
+private static TRequest? ReadRequest<TRequest>(System.Text.Json.Nodes.JsonObject? jsonObject, System.Func<System.Text.Json.Nodes.JsonObject?,TRequest> func, out DiGi.Node.Classes.NodeJobMeasures? nodeJobMeasures)
+    where TRequest : class;
+```
+#### Type parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ReadRequest_TRequest_(System.Text.Json.Nodes.JsonObject,System.Func_System.Text.Json.Nodes.JsonObject,TRequest_,DiGi.Node.Classes.NodeJobMeasures).TRequest'></a>
+
+`TRequest`
+
+The request of the route\.
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ReadRequest_TRequest_(System.Text.Json.Nodes.JsonObject,System.Func_System.Text.Json.Nodes.JsonObject,TRequest_,DiGi.Node.Classes.NodeJobMeasures).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, or null\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ReadRequest_TRequest_(System.Text.Json.Nodes.JsonObject,System.Func_System.Text.Json.Nodes.JsonObject,TRequest_,DiGi.Node.Classes.NodeJobMeasures).func'></a>
+
+`func` [System\.Func&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')[System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')[TRequest](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeJobsController.ReadRequest_TRequest_(System.Text.Json.Nodes.JsonObject,System.Func_System.Text.Json.Nodes.JsonObject,TRequest_,DiGi.Node.Classes.NodeJobMeasures).TRequest 'DiGi\.Node\.WebAPI\.Classes\.NodeJobsController\.ReadRequest\<TRequest\>\(System\.Text\.Json\.Nodes\.JsonObject, System\.Func\<System\.Text\.Json\.Nodes\.JsonObject,TRequest\>, DiGi\.Node\.Classes\.NodeJobMeasures\)\.TRequest')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')
+
+Builds the request from the body\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ReadRequest_TRequest_(System.Text.Json.Nodes.JsonObject,System.Func_System.Text.Json.Nodes.JsonObject,TRequest_,DiGi.Node.Classes.NodeJobMeasures).nodeJobMeasures'></a>
+
+`nodeJobMeasures` [DiGi\.Node\.Classes\.NodeJobMeasures](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobmeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
+
+What the job used, or null\.
+
+#### Returns
+[TRequest](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeJobsController.ReadRequest_TRequest_(System.Text.Json.Nodes.JsonObject,System.Func_System.Text.Json.Nodes.JsonObject,TRequest_,DiGi.Node.Classes.NodeJobMeasures).TRequest 'DiGi\.Node\.WebAPI\.Classes\.NodeJobsController\.ReadRequest\<TRequest\>\(System\.Text\.Json\.Nodes\.JsonObject, System\.Func\<System\.Text\.Json\.Nodes\.JsonObject,TRequest\>, DiGi\.Node\.Classes\.NodeJobMeasures\)\.TRequest')  
+The request, or null when a field of the body cannot be read, such as a claim that is not an id\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeJobsController.ResumeAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
 
@@ -1012,36 +1141,42 @@ The token that cancels the request\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 200 with a [DiGi\.Node\.Classes\.NodeJobStateResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobstateresult 'DiGi\.Node\.Classes\.NodeJobStateResult'); 401 without a session; 404 for another machine's job; 409 for a wrong claim or a job in another state\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Guid,System.Threading.CancellationToken)'></a>
 
-## NodeJobsController\.TransitionAsync\(NodeTransitionResult, Guid, Guid, CancellationToken\) Method
+## NodeJobsController\.TransitionAsync\(NodeTransitionResult, Guid, Guid, Guid, CancellationToken\) Method
 
-Maps the outcome of a job transition to its answer: a repeat answers 200 with the current state \(04 §1\)\. A job another machine holds answers 404 \- someone else's resource, never 403 \- while a wrong claim on one's own job answers 409, a lease lost\.
+Maps the outcome of a job transition to its answer: a repeat answers 200 with the current state \(04 §1\)\. A job another machine holds answers 404 \- someone else's resource, never 403 \- while a wrong claim on one's own job, or a claim the machine made and lost, answers 409, a lease lost\.
 
 ```csharp
-private System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult nodeTransitionResult, System.Guid nodeId, System.Guid jobId, System.Threading.CancellationToken cancellationToken);
+private System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult nodeTransitionResult, System.Guid nodeId, System.Guid jobId, System.Guid claimId, System.Threading.CancellationToken cancellationToken);
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Threading.CancellationToken).nodeTransitionResult'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Guid,System.Threading.CancellationToken).nodeTransitionResult'></a>
 
 `nodeTransitionResult` [DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodetransitionresult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')
 
 What became of the transition\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Threading.CancellationToken).nodeId'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Guid,System.Threading.CancellationToken).nodeId'></a>
 
 `nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The machine that asked\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Threading.CancellationToken).jobId'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Guid,System.Threading.CancellationToken).jobId'></a>
 
 `jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The job\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Guid,System.Threading.CancellationToken).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The claim the machine named\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.TransitionAsync(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult,System.Guid,System.Guid,System.Guid,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -1050,6 +1185,37 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.UnreadableRequestResult()'></a>
+
+## NodeJobsController\.UnreadableRequestResult\(\) Method
+
+Answers a body that cannot be read\.
+
+```csharp
+private static DiGi.Node.WebAPI.Classes.NodeErrorContentResult UnreadableRequestResult();
+```
+
+#### Returns
+[NodeErrorContentResult](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeErrorContentResult 'DiGi\.Node\.WebAPI\.Classes\.NodeErrorContentResult')  
+The 400 answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.WakeWhenQueued(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult)'></a>
+
+## NodeJobsController\.WakeWhenQueued\(NodeTransitionResult\) Method
+
+Wakes the held heartbeats when a committed change put a job back into the queue \(04 §3\.3\)\.
+
+```csharp
+private void WakeWhenQueued(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult nodeTransitionResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobsController.WakeWhenQueued(DiGi.Node.PostgreSQL.Classes.NodeTransitionResult).nodeTransitionResult'></a>
+
+`nodeTransitionResult` [DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodetransitionresult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')
+
+What became of the transition\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeKeyController'></a>
 
@@ -1504,7 +1670,7 @@ True when the code is invalid and every further use answers 404\.
 
 ## NodePairingLimiter\.RecordApprovalFailure\(int\) Method
 
-Counts one failed pairing approval of an account\. A caller locked out is never counted again inside its lockout, so the Security event is raised once at the start of the lockout: the route asks [ApprovalLockout\(int\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodePairingLimiter.ApprovalLockout(int) 'DiGi\.Node\.WebAPI\.Classes\.NodePairingLimiter\.ApprovalLockout\(int\)') before an attempt and only an unlocked account reaches this method\.
+Counts one failed pairing approval of an account\. A failure inside a lockout is not counted, so the Security event is raised once at the start of the lockout\.
 
 ```csharp
 public bool RecordApprovalFailure(int userId);
@@ -1562,6 +1728,44 @@ The hash of the device code, the identifier of the pairing\.
 #### Returns
 [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
 The time still to wait, or null when the poll is allowed\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.ReleaseApproval(int)'></a>
+
+## NodePairingLimiter\.ReleaseApproval\(int\) Method
+
+Gives back an attempt taken with [ReserveApproval\(int\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodePairingLimiter.ReserveApproval(int) 'DiGi\.Node\.WebAPI\.Classes\.NodePairingLimiter\.ReserveApproval\(int\)')\. A failure stays counted through [RecordApprovalFailure\(int\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodePairingLimiter.RecordApprovalFailure(int) 'DiGi\.Node\.WebAPI\.Classes\.NodePairingLimiter\.RecordApprovalFailure\(int\)')\.
+
+```csharp
+public void ReleaseApproval(int userId);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.ReleaseApproval(int).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.ReserveApproval(int)'></a>
+
+## NodePairingLimiter\.ReserveApproval\(int\) Method
+
+Takes one of the approval attempts an account has left, in one step, so that approvals sent at the same time cannot all pass before the first failure is counted\. Every attempt taken is given back with [ReleaseApproval\(int\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodePairingLimiter.ReleaseApproval(int) 'DiGi\.Node\.WebAPI\.Classes\.NodePairingLimiter\.ReleaseApproval\(int\)') once its outcome is recorded\.
+
+```csharp
+public System.Nullable<System.TimeSpan> ReserveApproval(int userId);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.ReserveApproval(int).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+Null when the attempt may go on; otherwise how long the account has to wait, and nothing is taken\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodePairingLimiter.TryStartPairing(string,bool)'></a>
 
@@ -1648,7 +1852,7 @@ The token that cancels the request\.
 
 ## NodeServiceState Class
 
-The settings of the running service\. `Node.json` is read again when the file changes, so the kill switch works without a restart\.
+The settings of the running service\. `Node.json` is read again when the file or the `release.json` it points to changes, so the kill switch works without a restart\.
 
 Switching the service on again starts the startup grace once more (16 §7.1): the machines that were silent while it was off are not taken as gone.
 
@@ -2134,6 +2338,502 @@ The machine\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when this failure crossed the threshold and a [DiGi\.Node\.Enums\.NodeEventType\.NodeSessionFailures](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodeeventtype.nodesessionfailures 'DiGi\.Node\.Enums\.NodeEventType\.NodeSessionFailures') event should be written\.
 
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController'></a>
+
+## NodeUserJobsController Class
+
+The job routes of a signed\-in account \(`node/user/jobs`, 04 §6\): run a script, list and read the jobs, cancel one and run one again\.
+
+The two reads accept a session or a personal access token of the scope `node.read`. The writes accept a session only: running with a token is the scope `node.run` of phase 3 (04 §6.1).
+
+Every job is the creator's: another account's job is answered 404, as one that does not exist.
+
+```csharp
+public class NodeUserJobsController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeUserJobsController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.NodeUserJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator)'></a>
+
+## NodeUserJobsController\(NodeServiceState, NodePostgreSQLConverter, NodeHeartbeatSignal, TimeProvider, IUserDirectory, SecurityKeyManager, TokenRevocationStore, IAccessTokenValidator\) Constructor
+
+Initializes a new instance of the [NodeUserJobsController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeUserJobsController 'DiGi\.Node\.WebAPI\.Classes\.NodeUserJobsController') class\.
+
+```csharp
+public NodeUserJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, System.TimeProvider timeProvider, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null, DiGi.WebAPI.Interfaces.IAccessTokenValidator? accessTokenValidator=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.NodeUserJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.NodeUserJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.NodeUserJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).nodeHeartbeatSignal'></a>
+
+`nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
+
+The held heartbeats, woken when a job arrives or is cancelled\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.NodeUserJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.NodeUserJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The accounts of the platform; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.NodeUserJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).securityKeyManager'></a>
+
+`securityKeyManager` [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager')
+
+The keys the user sessions are signed with; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.NodeUserJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).tokenRevocationStore'></a>
+
+`tokenRevocationStore` [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore')
+
+The revoked user sessions; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.NodeUserJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).accessTokenValidator'></a>
+
+`accessTokenValidator` [DiGi\.WebAPI\.Interfaces\.IAccessTokenValidator](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.interfaces.iaccesstokenvalidator 'DiGi\.WebAPI\.Interfaces\.IAccessTokenValidator')
+
+The personal access tokens; null on a host without the user extension\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.CancelAsync(System.Guid,System.Threading.CancellationToken)'></a>
+
+## NodeUserJobsController\.CancelAsync\(Guid, CancellationToken\) Method
+
+Cancels one of the caller's jobs: a queued or interrupted one ends at once, one a machine works on is asked to stop \(04 §6\)\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> CancelAsync(System.Guid id, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.CancelAsync(System.Guid,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.CancelAsync(System.Guid,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeJobStateResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobstateresult 'DiGi\.Node\.Classes\.NodeJobStateResult'); 400 without a JSON content type; 401 without a session; 404 for a job that is not the caller's; 409 for a job that has ended; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetAsync(System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken)'></a>
+
+## NodeUserJobsController\.GetAsync\(Nullable\<int\>, Nullable\<int\>, CancellationToken\) Method
+
+Lists the caller's jobs, newest first, with their progress \(04 §6\)\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetAsync(System.Nullable<int> state=null, System.Nullable<int> take=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetAsync(System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken).state'></a>
+
+`state` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+A [DiGi\.Node\.Enums\.NodeJobStatus](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobstatus 'DiGi\.Node\.Enums\.NodeJobStatus') to list only the jobs in it, or nothing for all\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetAsync(System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken).take'></a>
+
+`take` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+How many at most; 50 by default, never over 200\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetAsync(System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeJobsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobsresult 'DiGi\.Node\.Classes\.NodeJobsResult'); 400 for an unknown state; 401 without a session or a `node.read` token; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetByIdAsync(System.Guid,System.Threading.CancellationToken)'></a>
+
+## NodeUserJobsController\.GetByIdAsync\(Guid, CancellationToken\) Method
+
+Reads one of the caller's jobs with its last log lines and its result \(04 §6\)\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetByIdAsync(System.Guid id, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetByIdAsync(System.Guid,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetByIdAsync(System.Guid,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeJobDetailsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobdetailsresult 'DiGi\.Node\.Classes\.NodeJobDetailsResult'); 401 without a session or a `node.read` token; 404 for a job that is not the caller's; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.InsertAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobCreator,System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Threading.CancellationToken)'></a>
+
+## NodeUserJobsController\.InsertAsync\(NodeUser, NodeJobCreator, Guid, NodeJobTarget, Nullable\<Guid\>, string, Nullable\<Guid\>, Nullable\<Guid\>, CancellationToken\) Method
+
+Checks a new job against the script and the machines it may go to, stores it and wakes those machines\.
+
+```csharp
+private System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> InsertAsync(DiGi.Node.Classes.NodeUser nodeUser, DiGi.Node.Enums.NodeJobCreator nodeJobCreator, System.Guid packageId, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, string? inputJson, System.Nullable<System.Guid> requestId, System.Nullable<System.Guid> resumeFromJobId, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.InsertAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobCreator,System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Threading.CancellationToken).nodeUser'></a>
+
+`nodeUser` [DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.InsertAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobCreator,System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Threading.CancellationToken).nodeJobCreator'></a>
+
+`nodeJobCreator` [DiGi\.Node\.Enums\.NodeJobCreator](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobcreator 'DiGi\.Node\.Enums\.NodeJobCreator')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.InsertAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobCreator,System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Threading.CancellationToken).packageId'></a>
+
+`packageId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.InsertAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobCreator,System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Threading.CancellationToken).nodeJobTarget'></a>
+
+`nodeJobTarget` [DiGi\.Node\.Enums\.NodeJobTarget](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobtarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.InsertAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobCreator,System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.InsertAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobCreator,System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Threading.CancellationToken).inputJson'></a>
+
+`inputJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.InsertAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobCreator,System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Threading.CancellationToken).requestId'></a>
+
+`requestId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.InsertAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobCreator,System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Threading.CancellationToken).resumeFromJobId'></a>
+
+`resumeFromJobId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.InsertAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobCreator,System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.PostAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeUserJobsController\.PostAsync\(JsonObject, CancellationToken\) Method
+
+Runs a script: creates a queued job, gives the best free machine a head start and wakes the machines that may take it \(04 §6, D57\)\.
+
+A repeated `requestId` answers the job it already created, so a click lost on a slow link never runs twice. A request with the header `X-DiGi-Subject: Assistant` is recorded as made by the assistant (19 §7).
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> PostAsync(System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.PostAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+A [DiGi\.Node\.Classes\.NodeJobCreateRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobcreaterequest 'DiGi\.Node\.Classes\.NodeJobCreateRequest')\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.PostAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with the [DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob'); 400 for a request or input that does not fit; 401 without a session; 404 for a script or machine the caller cannot use; 409 for a disabled script \(with the newest version\) or a reused `requestId`; 413 for an input over the limit; 429 when the account has too many jobs; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.ReaderAsync(System.Threading.CancellationToken)'></a>
+
+## NodeUserJobsController\.ReaderAsync\(CancellationToken\) Method
+
+Resolves the caller of a read from a session or a token of the scope `node.read`, failing closed \(04 §6\.1\)\.
+
+```csharp
+private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> ReaderAsync(System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.ReaderAsync(System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The account, or null when there is no such credential \- or no user extension to ask\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.RequestNodeJobCreator()'></a>
+
+## NodeUserJobsController\.RequestNodeJobCreator\(\) Method
+
+Says who asks for a job from the request's subject header \(19 §7\); null for a value the service does not know\.
+
+```csharp
+private System.Nullable<DiGi.Node.Enums.NodeJobCreator> RequestNodeJobCreator();
+```
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[DiGi\.Node\.Enums\.NodeJobCreator](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobcreator 'DiGi\.Node\.Enums\.NodeJobCreator')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.RerunAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeUserJobsController\.RerunAsync\(Guid, JsonObject, CancellationToken\) Method
+
+Runs an expired, failed or cancelled job again with the same input, continuing from its checkpoint \(04 §6\)\.
+
+When its version of the script is disabled, the answer is 409 with the newest one; sending that as `packageId` starts it from the beginning (D102).
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> RerunAsync(System.Guid id, System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.RerunAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job to run again\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.RerunAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+A [DiGi\.Node\.Classes\.NodeJobRerunRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobrerunrequest 'DiGi\.Node\.Classes\.NodeJobRerunRequest'), or an empty object\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.RerunAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with the new [DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob'); otherwise the answers of [PostAsync\(JsonObject, CancellationToken\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeUserJobsController.PostAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken) 'DiGi\.Node\.WebAPI\.Classes\.NodeUserJobsController\.PostAsync\(System\.Text\.Json\.Nodes\.JsonObject, System\.Threading\.CancellationToken\)'), and 409 for a job that has not expired, failed or been cancelled\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.UserAsync(System.Threading.CancellationToken)'></a>
+
+## NodeUserJobsController\.UserAsync\(CancellationToken\) Method
+
+Resolves the caller of a write from the user session alone, failing closed \(04 §6\)\.
+
+```csharp
+private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.UserAsync(System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The account, or null when there is no session for an existing account \- or no user extension to ask\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.Wake(System.Collections.Generic.List_System.Guid_,System.Nullable_System.Guid_)'></a>
+
+## NodeUserJobsController\.Wake\(List\<Guid\>, Nullable\<Guid\>\) Method
+
+Wakes the machine with the head start at once and the others when it ends; without one, all at once\.
+
+```csharp
+private void Wake(System.Collections.Generic.List<System.Guid> nodeIds, System.Nullable<System.Guid> preferredNodeId);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.Wake(System.Collections.Generic.List_System.Guid_,System.Nullable_System.Guid_).nodeIds'></a>
+
+`nodeIds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.Wake(System.Collections.Generic.List_System.Guid_,System.Nullable_System.Guid_).preferredNodeId'></a>
+
+`preferredNodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController'></a>
+
+## NodeUserMachinesController Class
+
+The read routes about the machines of a signed\-in account \(`node/user/nodes`, 04 §6\): the list with the derived status, and for one machine the scripts that can run on it\.
+
+Both accept a session or a personal access token of the scope `node.read` (04 §6.1). A member of a shared machine sees only what 15 §7 allows.
+
+```csharp
+public class NodeUserMachinesController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeUserMachinesController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.NodeUserMachinesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator)'></a>
+
+## NodeUserMachinesController\(NodeServiceState, NodePostgreSQLConverter, NodeHeartbeatSignal, TimeProvider, IUserDirectory, SecurityKeyManager, TokenRevocationStore, IAccessTokenValidator\) Constructor
+
+Initializes a new instance of the [NodeUserMachinesController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeUserMachinesController 'DiGi\.Node\.WebAPI\.Classes\.NodeUserMachinesController') class\.
+
+```csharp
+public NodeUserMachinesController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, System.TimeProvider timeProvider, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null, DiGi.WebAPI.Interfaces.IAccessTokenValidator? accessTokenValidator=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.NodeUserMachinesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.NodeUserMachinesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.NodeUserMachinesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).nodeHeartbeatSignal'></a>
+
+`nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
+
+The held heartbeats, which count as hearing from a machine\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.NodeUserMachinesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.NodeUserMachinesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The accounts of the platform; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.NodeUserMachinesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).securityKeyManager'></a>
+
+`securityKeyManager` [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager')
+
+The keys the user sessions are signed with; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.NodeUserMachinesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).tokenRevocationStore'></a>
+
+`tokenRevocationStore` [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore')
+
+The revoked user sessions; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.NodeUserMachinesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).accessTokenValidator'></a>
+
+`accessTokenValidator` [DiGi\.WebAPI\.Interfaces\.IAccessTokenValidator](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.interfaces.iaccesstokenvalidator 'DiGi\.WebAPI\.Interfaces\.IAccessTokenValidator')
+
+The personal access tokens; null on a host without the user extension\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.GetAsync(System.Threading.CancellationToken)'></a>
+
+## NodeUserMachinesController\.GetAsync\(CancellationToken\) Method
+
+Lists the machines the caller owns and those shared with the caller \(04 §6\): the derived status, for an owner the live load \(§3\.5\), the caller's role and default choice\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetAsync(System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.GetAsync(System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeOverviewsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeoverviewsresult 'DiGi\.Node\.Classes\.NodeOverviewsResult'); 401 without a session or a `node.read` token; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.GetFitAsync(System.Guid,System.Threading.CancellationToken)'></a>
+
+## NodeUserMachinesController\.GetFitAsync\(Guid, CancellationToken\) Method
+
+For one machine, every script the caller can run with a verdict whether it fits \(04 §6\): the machine's "Can run" list\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetFitAsync(System.Guid id, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.GetFitAsync(System.Guid,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.GetFitAsync(System.Guid,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodePackageFitsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepackagefitsresult 'DiGi\.Node\.Classes\.NodePackageFitsResult'); 401 without a session or a `node.read` token; 404 for a machine the caller has no grant on; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.UserAsync(System.Threading.CancellationToken)'></a>
+
+## NodeUserMachinesController\.UserAsync\(CancellationToken\) Method
+
+Resolves the caller from a session or a token of the scope `node.read`, failing closed \(04 §6\.1\)\.
+
+```csharp
+private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserMachinesController.UserAsync(System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The account, or null when there is no such credential \- or no user extension to ask\.
+
 <a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController'></a>
 
 ## NodeUserNodesController Class
@@ -2149,42 +2849,48 @@ public class NodeUserNodesController : DiGi.WebAPI.Classes.WebAPIController
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeUserNodesController
 ### Constructors
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore)'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore)'></a>
 
-## NodeUserNodesController\(NodeServiceState, NodePostgreSQLConverter, IUserDirectory, SecurityKeyManager, TokenRevocationStore\) Constructor
+## NodeUserNodesController\(NodeServiceState, NodePostgreSQLConverter, NodeHeartbeatSignal, IUserDirectory, SecurityKeyManager, TokenRevocationStore\) Constructor
 
 Initializes a new instance of the [NodeUserNodesController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeUserNodesController 'DiGi\.Node\.WebAPI\.Classes\.NodeUserNodesController') class\.
 
 ```csharp
-public NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null);
+public NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).nodeServiceState'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).nodeServiceState'></a>
 
 `nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
 
 The settings of the running service\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).nodePostgreSQLConverter'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).nodePostgreSQLConverter'></a>
 
 `nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
 
 The database of the service\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).userDirectory'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).nodeHeartbeatSignal'></a>
+
+`nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
+
+The signal that wakes a held heartbeat\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).userDirectory'></a>
 
 `userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
 
 The accounts of the platform; null on a host without the user extension\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).securityKeyManager'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).securityKeyManager'></a>
 
 `securityKeyManager` [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager')
 
 The keys the user sessions are signed with; null on a host without the user extension\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).tokenRevocationStore'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.NodeUserNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).tokenRevocationStore'></a>
 
 `tokenRevocationStore` [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore')
 
@@ -2272,6 +2978,150 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The account, or null when there is no session for an existing account \- or no user extension to ask\.
 
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController'></a>
+
+## NodeUserPackagesController Class
+
+The read routes about the scripts a signed\-in account can run \(`node/user/packages`, 04 §6\): the list with parameter schema and requirements, and for one script every machine that could run it\.
+
+Both accept a session or a personal access token of the scope `node.read` (04 §6.1).
+
+```csharp
+public class NodeUserPackagesController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeUserPackagesController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.NodeUserPackagesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator)'></a>
+
+## NodeUserPackagesController\(NodeServiceState, NodePostgreSQLConverter, NodeHeartbeatSignal, TimeProvider, IUserDirectory, SecurityKeyManager, TokenRevocationStore, IAccessTokenValidator\) Constructor
+
+Initializes a new instance of the [NodeUserPackagesController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeUserPackagesController 'DiGi\.Node\.WebAPI\.Classes\.NodeUserPackagesController') class\.
+
+```csharp
+public NodeUserPackagesController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, System.TimeProvider timeProvider, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null, DiGi.WebAPI.Interfaces.IAccessTokenValidator? accessTokenValidator=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.NodeUserPackagesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.NodeUserPackagesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.NodeUserPackagesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).nodeHeartbeatSignal'></a>
+
+`nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
+
+The held heartbeats, which count as hearing from a machine\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.NodeUserPackagesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.NodeUserPackagesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The accounts of the platform; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.NodeUserPackagesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).securityKeyManager'></a>
+
+`securityKeyManager` [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager')
+
+The keys the user sessions are signed with; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.NodeUserPackagesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).tokenRevocationStore'></a>
+
+`tokenRevocationStore` [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore')
+
+The revoked user sessions; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.NodeUserPackagesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).accessTokenValidator'></a>
+
+`accessTokenValidator` [DiGi\.WebAPI\.Interfaces\.IAccessTokenValidator](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.interfaces.iaccesstokenvalidator 'DiGi\.WebAPI\.Interfaces\.IAccessTokenValidator')
+
+The personal access tokens; null on a host without the user extension\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.GetAsync(System.Threading.CancellationToken)'></a>
+
+## NodeUserPackagesController\.GetAsync\(CancellationToken\) Method
+
+Lists the scripts the caller can run: the system ones and the caller's own, without disabled versions, each with its manifest \(parameter schema, capabilities, requirements\)\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetAsync(System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.GetAsync(System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodePackagesResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepackagesresult 'DiGi\.Node\.Classes\.NodePackagesResult'); 401 without a session or a `node.read` token; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.GetFitAsync(System.Guid,System.Threading.CancellationToken)'></a>
+
+## NodeUserPackagesController\.GetFitAsync\(Guid, CancellationToken\) Method
+
+For one script, every machine the caller can use with a fit verdict and its reasons, in the server's ranking \(10 §4\.1\): a machine that does not fit comes last\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetFitAsync(System.Guid id, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.GetFitAsync(System.Guid,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The script\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.GetFitAsync(System.Guid,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeMachineFitsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodemachinefitsresult 'DiGi\.Node\.Classes\.NodeMachineFitsResult'); 401 without a session or a `node.read` token; 404 for a script the caller cannot run; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.UserAsync(System.Threading.CancellationToken)'></a>
+
+## NodeUserPackagesController\.UserAsync\(CancellationToken\) Method
+
+Resolves the caller from a session or a token of the scope `node.read`, failing closed \(04 §6\.1\)\.
+
+```csharp
+private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController.UserAsync(System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The account, or null when there is no such credential \- or no user extension to ask\.
+
 <a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController'></a>
 
 ## NodeUserPairingsController Class
@@ -2287,54 +3137,60 @@ public class NodeUserPairingsController : DiGi.WebAPI.Classes.WebAPIController
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeUserPairingsController
 ### Constructors
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider)'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider)'></a>
 
-## NodeUserPairingsController\(NodeServiceState, NodePostgreSQLConverter, NodePairingLimiter, IUserDirectory, SecurityKeyManager, TokenRevocationStore, TimeProvider\) Constructor
+## NodeUserPairingsController\(NodeServiceState, NodePostgreSQLConverter, NodePairingLimiter, NodeHeartbeatSignal, IUserDirectory, SecurityKeyManager, TokenRevocationStore, TimeProvider\) Constructor
 
 Initializes a new instance of the [NodeUserPairingsController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeUserPairingsController 'DiGi\.Node\.WebAPI\.Classes\.NodeUserPairingsController') class\.
 
 ```csharp
-public NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodePairingLimiter nodePairingLimiter, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null, System.TimeProvider? timeProvider=null);
+public NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodePairingLimiter nodePairingLimiter, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null, System.TimeProvider? timeProvider=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).nodeServiceState'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).nodeServiceState'></a>
 
 `nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
 
 The settings of the running service\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).nodePostgreSQLConverter'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).nodePostgreSQLConverter'></a>
 
 `nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
 
 The database of the service\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).nodePairingLimiter'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).nodePairingLimiter'></a>
 
 `nodePairingLimiter` [NodePairingLimiter](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodePairingLimiter 'DiGi\.Node\.WebAPI\.Classes\.NodePairingLimiter')
 
 The counters of the pairing limits\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).userDirectory'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).nodeHeartbeatSignal'></a>
+
+`nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
+
+The signal that wakes a held heartbeat\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).userDirectory'></a>
 
 `userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
 
 The accounts of the platform; null on a host without the user extension\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).securityKeyManager'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).securityKeyManager'></a>
 
 `securityKeyManager` [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager')
 
 The keys the user sessions are signed with; null on a host without the user extension\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).tokenRevocationStore'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).tokenRevocationStore'></a>
 
 `tokenRevocationStore` [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore')
 
 The revoked user sessions; null on a host without the user extension\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).timeProvider'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.NodeUserPairingsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodePairingLimiter,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,System.TimeProvider).timeProvider'></a>
 
 `timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
 
@@ -2367,6 +3223,39 @@ The token that cancels the request\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 200 with a [DiGi\.Node\.Classes\.NodeIdResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeidresult 'DiGi\.Node\.Classes\.NodeIdResult'); 400 for an invalid body; 401 without a session; 403 for a session that is not fresh; 404 for an unknown code or a machine of another account; 409 at the machine limit or with a key that is taken; 429 in a lockout; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.ApproveReservedAsync(DiGi.Node.Classes.NodeUser,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeUserPairingsController\.ApproveReservedAsync\(NodeUser, JsonObject, CancellationToken\) Method
+
+The approval itself, run while one attempt of the account is taken\.
+
+```csharp
+private System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ApproveReservedAsync(DiGi.Node.Classes.NodeUser nodeUser, System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.ApproveReservedAsync(DiGi.Node.Classes.NodeUser,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).nodeUser'></a>
+
+`nodeUser` [DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')
+
+The account that approves\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.ApproveReservedAsync(DiGi.Node.Classes.NodeUser,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body of the request\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.ApproveReservedAsync(DiGi.Node.Classes.NodeUser,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer of [ApproveAsync\(JsonObject, CancellationToken\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeUserPairingsController.ApproveAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken) 'DiGi\.Node\.WebAPI\.Classes\.NodeUserPairingsController\.ApproveAsync\(System\.Text\.Json\.Nodes\.JsonObject, System\.Threading\.CancellationToken\)')\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController.LookupAsync(string,System.Threading.CancellationToken)'></a>
 

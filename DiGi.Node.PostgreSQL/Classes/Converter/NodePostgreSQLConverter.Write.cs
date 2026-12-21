@@ -1,6 +1,7 @@
 using DiGi.PostgreSQL.Classes;
 using Npgsql;
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -79,12 +80,22 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// </summary>
         /// <param name="nodeJob">The job: id, account, package, target, machine, request id, input and raised memory limit.</param>
         /// <param name="nodeJobCreator">Who asked for the job.</param>
-        /// <param name="preferredNodeId">The machine that may claim it alone for the head start, or null for no head start.</param>
+        /// <param name="preferredNodeIds">The available machines in the server's ranking, the best first; the first that can claim the job gets the head start. Null or empty for no head start.</param>
         /// <param name="accessTokenId">The token that asked for the job, or null.</param>
+        /// <param name="resumeFromJobId">The job "Run again" continues from, or null.</param>
+        /// <param name="minimumWindowsBuild">The oldest Windows build that gets jobs, or null.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What became of the request, and the job.</returns>
-        public async Task<NodeJobInsertResult> InsertNodeJobAsync(DiGi.Node.Classes.NodeJob? nodeJob, DiGi.Node.Enums.NodeJobCreator nodeJobCreator, Guid? preferredNodeId, Guid? accessTokenId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public async Task<NodeJobInsertResult> InsertNodeJobAsync(
+            DiGi.Node.Classes.NodeJob? nodeJob,
+            DiGi.Node.Enums.NodeJobCreator nodeJobCreator,
+            IReadOnlyList<Guid>? preferredNodeIds,
+            Guid? accessTokenId,
+            Guid? resumeFromJobId = null,
+            int? minimumWindowsBuild = null,
+            int commandTimeout = 30,
+            CancellationToken cancellationToken = default)
         {
             await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
             if (npgsqlConnection is null)
@@ -93,7 +104,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await npgsqlConnection.InsertNodeJobAsync(nodeJob, nodeJobCreator, preferredNodeId, accessTokenId, commandTimeout, cancellationToken);
+            return await npgsqlConnection.InsertNodeJobAsync(nodeJob, nodeJobCreator, preferredNodeIds, accessTokenId, resumeFromJobId, minimumWindowsBuild, commandTimeout, cancellationToken);
         }
 
         /// <summary>

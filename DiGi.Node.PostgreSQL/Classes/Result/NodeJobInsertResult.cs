@@ -13,10 +13,12 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// </summary>
         /// <param name="outcome">What became of the request.</param>
         /// <param name="jobId">The job that was added or found, or null when there is none.</param>
-        public NodeJobInsertResult(NodeInsertOutcome outcome, Guid? jobId)
+        /// <param name="preferredNodeId">The machine that got the head start of D57, or null.</param>
+        public NodeJobInsertResult(NodeInsertOutcome outcome, Guid? jobId, Guid? preferredNodeId = null)
         {
             Outcome = outcome;
             JobId = jobId;
+            PreferredNodeId = preferredNodeId;
         }
 
         /// <summary>
@@ -28,5 +30,10 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// Gets the job that was added or found, or null when there is none.
         /// </summary>
         public Guid? JobId { get; }
+
+        /// <summary>
+        /// Gets the machine that got the head start of D57, or null when there was none.
+        /// </summary>
+        public Guid? PreferredNodeId { get; }
     }
 }

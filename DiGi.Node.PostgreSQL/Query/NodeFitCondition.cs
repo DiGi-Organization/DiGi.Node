@@ -17,6 +17,7 @@ namespace DiGi.Node.PostgreSQL
                 AND p.runtime_api <= @runtime_api
                 AND (p.trust = 1 OR a.role = 1 OR a.allow_user_packages)
                 AND (NOT p.requires_write OR a.allow_write)
+                AND (a.role = 1 OR NOT COALESCE(p.manifest -> 'Capabilities' ? '{DiGi.Node.Constants.Capability.FilesReadUserPicked}', false))
                 AND (p.min_logical_processors IS NULL OR p.min_logical_processors <= @usable_processors)
                 AND (p.min_memory_mib IS NULL OR p.min_memory_mib <= @memory_mib)
                 AND (p.min_free_disk_gib IS NULL OR p.min_free_disk_gib <= @free_disk_gib)

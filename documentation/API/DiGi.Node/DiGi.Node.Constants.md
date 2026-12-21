@@ -536,6 +536,32 @@ public const string IpCountry = "CF-IPCountry";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Constants.HeaderName.Subject'></a>
+
+## HeaderName\.Subject Field
+
+Says who speaks for a session: the AI Assistant of the site adds it to every call it makes \(19 §7\)\. It can only lower what a request may do, so forging it gains nothing\.
+
+```csharp
+public const string Subject = "X-DiGi-Subject";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.HeaderName.SubjectAssistant'></a>
+
+## HeaderName\.SubjectAssistant Field
+
+The value of [Subject](DiGi.Node.Constants.md#DiGi.Node.Constants.HeaderName.Subject 'DiGi\.Node\.Constants\.HeaderName\.Subject') for the AI Assistant\.
+
+```csharp
+public const string SubjectAssistant = "Assistant";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.HeaderName.Version'></a>
 
 ## HeaderName\.Version Field
