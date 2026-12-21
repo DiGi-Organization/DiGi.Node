@@ -27,7 +27,7 @@
 
   <Target Name="CopyUserFiles" AfterTargets="Build">
     <ItemGroup>
-      <_UserFiles Include="$(ProjectDir)..\user files\**\*.*" />
+      <_UserFiles Include="$(ProjectDir)..\user files\**\*.*" Exclude="$(ProjectDir)..\user files\reports\**\*.*" />
     </ItemGroup>
     <Message Text="Copying all user files from directory..." Importance="high" />
     <Copy SourceFiles="@(_UserFiles)" DestinationFiles="@(_UserFiles->'$(OutputPath)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />

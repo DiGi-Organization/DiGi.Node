@@ -1551,6 +1551,105 @@ public System.Nullable<int> Threads { get; }
 #### Property Value
 [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
+<a name='DiGi.Node.Classes.NodeErrorResult'></a>
+
+## NodeErrorResult Class
+
+The body of a failed answer of the DiGi Node web API\.
+
+```csharp
+public class NodeErrorResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeErrorResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeErrorResult.NodeErrorResult(DiGi.Node.Classes.NodeErrorResult)'></a>
+
+## NodeErrorResult\(NodeErrorResult\) Constructor
+
+Initializes a new instance of the [NodeErrorResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeErrorResult 'DiGi\.Node\.Classes\.NodeErrorResult') class as a copy of another instance\.
+
+```csharp
+public NodeErrorResult(DiGi.Node.Classes.NodeErrorResult? nodeErrorResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeErrorResult.NodeErrorResult(DiGi.Node.Classes.NodeErrorResult).nodeErrorResult'></a>
+
+`nodeErrorResult` [NodeErrorResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeErrorResult 'DiGi\.Node\.Classes\.NodeErrorResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeErrorResult.NodeErrorResult(string,string)'></a>
+
+## NodeErrorResult\(string, string\) Constructor
+
+Initializes a new instance of the [NodeErrorResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeErrorResult 'DiGi\.Node\.Classes\.NodeErrorResult') class\.
+
+```csharp
+public NodeErrorResult(string? code, string? message);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeErrorResult.NodeErrorResult(string,string).code'></a>
+
+`code` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The stable error code\.
+
+<a name='DiGi.Node.Classes.NodeErrorResult.NodeErrorResult(string,string).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The text for a person, or null\.
+
+<a name='DiGi.Node.Classes.NodeErrorResult.NodeErrorResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeErrorResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeErrorResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeErrorResult 'DiGi\.Node\.Classes\.NodeErrorResult') class from its JSON representation\.
+
+```csharp
+public NodeErrorResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeErrorResult.NodeErrorResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeErrorResult.Code'></a>
+
+## NodeErrorResult\.Code Property
+
+Gets the stable error code\.
+
+```csharp
+public string? Code { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeErrorResult.Message'></a>
+
+## NodeErrorResult\.Message Property
+
+Gets the text for a person, or null\.
+
+```csharp
+public string? Message { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Classes.NodeFitItem'></a>
 
 ## NodeFitItem Class
@@ -2630,6 +2729,162 @@ public System.Nullable<long> Units { get; }
 
 #### Property Value
 [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRelease'></a>
+
+## NodeRelease Class
+
+The current installer of DiGi Node that the download page shows\.
+
+```csharp
+public class NodeRelease : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeRelease
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeRelease.NodeRelease(DiGi.Node.Classes.NodeRelease)'></a>
+
+## NodeRelease\(NodeRelease\) Constructor
+
+Initializes a new instance of the [NodeRelease](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRelease 'DiGi\.Node\.Classes\.NodeRelease') class as a copy of another instance\.
+
+```csharp
+public NodeRelease(DiGi.Node.Classes.NodeRelease? nodeRelease);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRelease.NodeRelease(DiGi.Node.Classes.NodeRelease).nodeRelease'></a>
+
+`nodeRelease` [NodeRelease](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRelease 'DiGi\.Node\.Classes\.NodeRelease')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeRelease.NodeRelease(string,System.Nullable_System.DateTimeOffset_,long,string,string)'></a>
+
+## NodeRelease\(string, Nullable\<DateTimeOffset\>, long, string, string\) Constructor
+
+Initializes a new instance of the [NodeRelease](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRelease 'DiGi\.Node\.Classes\.NodeRelease') class\.
+
+```csharp
+public NodeRelease(string? version, System.Nullable<System.DateTimeOffset> releasedAt, long size, string? sha256, string? fileName);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRelease.NodeRelease(string,System.Nullable_System.DateTimeOffset_,long,string,string).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the installer, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeRelease.NodeRelease(string,System.Nullable_System.DateTimeOffset_,long,string,string).releasedAt'></a>
+
+`releasedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The moment the installer was released, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeRelease.NodeRelease(string,System.Nullable_System.DateTimeOffset_,long,string,string).size'></a>
+
+`size` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The size of the installer in bytes\.
+
+<a name='DiGi.Node.Classes.NodeRelease.NodeRelease(string,System.Nullable_System.DateTimeOffset_,long,string,string).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 hash of the installer as lower\-case hexadecimal, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeRelease.NodeRelease(string,System.Nullable_System.DateTimeOffset_,long,string,string).fileName'></a>
+
+`fileName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The file name of the installer, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeRelease.NodeRelease(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeRelease\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeRelease](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRelease 'DiGi\.Node\.Classes\.NodeRelease') class from its JSON representation\.
+
+```csharp
+public NodeRelease(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRelease.NodeRelease(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeRelease.FileName'></a>
+
+## NodeRelease\.FileName Property
+
+Gets the file name of the installer, or null when it is unknown\.
+
+```csharp
+public string? FileName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeRelease.ReleasedAt'></a>
+
+## NodeRelease\.ReleasedAt Property
+
+Gets the moment the installer was released, or null when it is unknown\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> ReleasedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRelease.Sha256'></a>
+
+## NodeRelease\.Sha256 Property
+
+Gets the SHA\-256 hash of the installer as lower\-case hexadecimal, or null when it is unknown\.
+
+```csharp
+public string? Sha256 { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeRelease.Size'></a>
+
+## NodeRelease\.Size Property
+
+Gets the size of the installer in bytes\.
+
+```csharp
+public long Size { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.Classes.NodeRelease.Version'></a>
+
+## NodeRelease\.Version Property
+
+Gets the version of the installer, or null when it is unknown\.
+
+```csharp
+public string? Version { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 <a name='DiGi.Node.Classes.NodeSettingDefinition'></a>
 

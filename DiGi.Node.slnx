@@ -11,4 +11,8 @@
   </Project>
   <Project Path="DiGi.Node.Runtime/DiGi.Node.Runtime.csproj" />
   <Project Path="DiGi.Node/DiGi.Node.csproj" />
+  <Project Path="DiGi.Node.WebAPI/DiGi.Node.WebAPI.csproj">
+    <BuildDependency Project="DiGi.Node.PostgreSQL/DiGi.Node.PostgreSQL.csproj" />
+    <BuildDependency Project="DiGi.Node/DiGi.Node.csproj" />
+  </Project>
 </Solution>

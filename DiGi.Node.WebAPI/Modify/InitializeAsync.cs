@@ -1,0 +1,52 @@
+using DiGi.Node.PostgreSQL.Classes;
+using DiGi.Node.PostgreSQL.Interfaces;
+using DiGi.Node.WebAPI.Classes;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using System;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace DiGi.Node.WebAPI
+{
+    public static partial class Modify
+    {
+        /// <summary>
+        /// Registers the services of the DiGi Node web API: the settings of <c>Node.json</c> and <c>NodeAdmin.json</c>, the startup grace, the client address rule and the database converter.
+        /// <para>Found by reflection by DiGi.WebAPI.WindowsService (a type named <c>Modify</c> with a public static <c>InitializeAsync(IServiceCollection)</c>). A service registered before is kept.</para>
+        /// </summary>
+        /// <param name="serviceCollection">The service collection of the host.</param>
+        /// <returns>A task that completes when the services are registered.</returns>
+        public static async Task InitializeAsync(this IServiceCollection serviceCollection)
+        {
+            if (serviceCollection is null)
+            {
+                return;
+            }
+
+            // Everything is read beside this extension, never beside the host: the service host loads every extension
+            // into one load context, and its base directory is not an extension folder (DiGi-Organization/DiGi.User.WebAPI#12).
+            string? directory_Extension = Path.GetDirectoryName(typeof(Modify).Assembly.Location);
+
+            serviceCollection.TryAddSingleton(TimeProvider.System);
+            serviceCollection.TryAddSingleton(DiGi.WebAPI.Create.ClientAddressOptions());
+            serviceCollection.TryAddSingleton(new NodeStartupGrace());
+            serviceCollection.TryAddSingleton(serviceProvider => new NodeServiceState(directory_Extension, serviceProvider.GetRequiredService<NodeStartupGrace>(), serviceProvider.GetRequiredService<TimeProvider>()));
+            serviceCollection.TryAddSingleton(Create.NodeAdminConfiguration(directory_Extension));
+
+            NodePostgreSQLConverter? nodePostgreSQLConverter = PostgreSQL.Create.NodePostgreSQLConverterManager()?.GetPostgreSQLConverters<INodePostgreSQLConverter>()?.OfType<NodePostgreSQLConverter>().FirstOrDefault();
+            if (nodePostgreSQLConverter is null)
+            {
+                // A controller is activated per request, so without a registration every route would answer 500. A
+                // converter without connection data makes every operation answer "unavailable" instead.
+                Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "No {Type} configured. Place {FileName} in {Directory}. The node routes answer 503 until it is present.", nameof(NodePostgreSQLConverter), PostgreSQL.Constants.FileName.PostgreSQL_Main, directory_Extension ?? string.Empty);
+                nodePostgreSQLConverter = new NodePostgreSQLConverter(null);
+            }
+
+            serviceCollection.TryAddSingleton(nodePostgreSQLConverter);
+
+            await Task.CompletedTask;
+        }
+    }
+}

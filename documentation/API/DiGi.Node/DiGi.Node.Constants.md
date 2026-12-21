@@ -275,3 +275,55 @@ public const string Manifest = "manifest.json";
 
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode'></a>
+
+## NodeErrorCode Class
+
+The stable codes of the failed answers of the DiGi Node web API\. A code is part of the wire contract: it is added and never renamed\.
+
+```csharp
+public static class NodeErrorCode
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeErrorCode
+### Fields
+
+<a name='DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable'></a>
+
+## NodeErrorCode\.DatabaseUnavailable Field
+
+The database of the service does not answer, or is not configured \(503\)\.
+
+```csharp
+public const string DatabaseUnavailable = "DatabaseUnavailable";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.NodeServiceDisabled'></a>
+
+## NodeErrorCode\.NodeServiceDisabled Field
+
+The node features are switched off, by the kill switch or by a stop of everything \(503\)\.
+
+```csharp
+public const string NodeServiceDisabled = "NodeServiceDisabled";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.ReleaseUnreadable'></a>
+
+## NodeErrorCode\.ReleaseUnreadable Field
+
+The description of the current release is present but cannot be read \(503\)\.
+
+```csharp
+public const string ReleaseUnreadable = "ReleaseUnreadable";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
