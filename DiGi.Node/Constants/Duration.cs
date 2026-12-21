@@ -46,5 +46,60 @@ namespace DiGi.Node.Constants
         /// The time from a change that shortens a retention period to its start, in which it can be taken back.
         /// </summary>
         public static readonly TimeSpan RetentionDelay = TimeSpan.FromDays(7);
+
+        /// <summary>
+        /// The time a pairing code stays valid.
+        /// </summary>
+        public static readonly TimeSpan PairingCode = TimeSpan.FromMinutes(10);
+
+        /// <summary>
+        /// The shortest time between two polls of the pairing token.
+        /// </summary>
+        public static readonly TimeSpan PairingPoll = TimeSpan.FromSeconds(5);
+
+        /// <summary>
+        /// The time after the first answer of the pairing token during which a repeat answers the same.
+        /// </summary>
+        public static readonly TimeSpan PairingRepeat = TimeSpan.FromMinutes(2);
+
+        /// <summary>
+        /// The time a session challenge stays valid.
+        /// </summary>
+        public static readonly TimeSpan SessionChallenge = TimeSpan.FromSeconds(60);
+
+        /// <summary>
+        /// The time a session token of a machine stays valid.
+        /// </summary>
+        public static readonly TimeSpan Session = TimeSpan.FromMinutes(15);
+
+        /// <summary>
+        /// The time a job token or a delivery token stays valid.
+        /// </summary>
+        public static readonly TimeSpan JobToken = TimeSpan.FromMinutes(15);
+
+        /// <summary>
+        /// The age of a key from which a session opens only the rotation routes.
+        /// </summary>
+        public static readonly TimeSpan KeyRotation = TimeSpan.FromDays(30);
+
+        /// <summary>
+        /// The time a new key waits for its confirmation before it is dropped.
+        /// </summary>
+        public static readonly TimeSpan PendingKey = TimeSpan.FromDays(7);
+
+        /// <summary>
+        /// The time after which an unused key is revoked.
+        /// </summary>
+        public static readonly TimeSpan UnusedKey = TimeSpan.FromDays(90);
+
+        /// <summary>
+        /// The shortest time between two progress messages of a job.
+        /// </summary>
+        public static readonly TimeSpan Progress = TimeSpan.FromSeconds(2);
+
+        /// <summary>
+        /// The shortest time between two accepted checkpoints of a job.
+        /// </summary>
+        public static readonly TimeSpan Checkpoint = TimeSpan.FromSeconds(30);
     }
 }

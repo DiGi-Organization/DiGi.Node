@@ -97,5 +97,115 @@ namespace DiGi.Node.Enums
         /// Data is kept for a shorter time from a later date on.
         /// </summary>
         [Description("Retention shortened")] RetentionShortened = 17,
+
+        /// <summary>
+        /// A new machine took the place of an old one, with its name, history and grants.
+        /// </summary>
+        [Description("Machine replaced")] NodeReplaced = 18,
+
+        /// <summary>
+        /// A pairing was approved for the account from a country not seen before.
+        /// </summary>
+        [Description("Pairing from a new country")] PairingFromNewCountry = 19,
+
+        /// <summary>
+        /// A machine was renamed in its tray.
+        /// </summary>
+        [Description("Machine renamed")] NodeRenamed = 20,
+
+        /// <summary>
+        /// A machine went offline while it held a job.
+        /// </summary>
+        [Description("Machine offline with a job")] NodeOfflineWithJob = 21,
+
+        /// <summary>
+        /// A machine has been offline for more than a day.
+        /// </summary>
+        [Description("Machine offline")] NodeOffline = 22,
+
+        /// <summary>
+        /// A machine came back after more than a day offline.
+        /// </summary>
+        [Description("Machine back online")] NodeReturned = 23,
+
+        /// <summary>
+        /// A machine has been unused and will be disconnected in seven days.
+        /// </summary>
+        [Description("Machine about to be disconnected")] NodeUnusedSoon = 24,
+
+        /// <summary>
+        /// A machine was disconnected because it was unused.
+        /// </summary>
+        [Description("Machine disconnected as unused")] NodeUnused = 25,
+
+        /// <summary>
+        /// The key of a machine moved from the TPM to software storage at a rotation.
+        /// </summary>
+        [Description("Machine key moved to software")] NodeKeyDowngraded = 26,
+
+        /// <summary>
+        /// Sessions of a machine failed repeatedly on a wrong signature.
+        /// </summary>
+        [Description("Repeated session failures")] NodeSessionFailures = 27,
+
+        /// <summary>
+        /// The key of a machine was renewed.
+        /// </summary>
+        [Description("Machine key renewed")] NodeKeyRenewed = 28,
+
+        /// <summary>
+        /// An update is available for a machine.
+        /// </summary>
+        [Description("Update available")] NodeUpdateAvailable = 29,
+
+        /// <summary>
+        /// A machine must be updated before it takes jobs.
+        /// </summary>
+        [Description("Update required")] NodeUpdateRequired = 30,
+
+        /// <summary>
+        /// A machine was updated to a new version.
+        /// </summary>
+        [Description("Machine updated")] NodeUpdated = 31,
+
+        /// <summary>
+        /// The sandbox check failed on a machine, so it takes no jobs.
+        /// </summary>
+        [Description("Sandbox check failed")] NodeSandboxFailed = 32,
+
+        /// <summary>
+        /// The specification of a machine crossed a requirement of a recently used script.
+        /// </summary>
+        [Description("Machine specification changed")] NodeSpecificationChanged = 33,
+
+        /// <summary>
+        /// A machine could not refresh the list of trusted keys.
+        /// </summary>
+        [Description("Key list not refreshed")] NodeKeyListStale = 34,
+
+        /// <summary>
+        /// No machine can start a queued job.
+        /// </summary>
+        [Description("Job cannot start")] JobCannotStart = 35,
+
+        /// <summary>
+        /// A job has waited for a machine for six days and ends tomorrow.
+        /// </summary>
+        [Description("Job waiting too long")] JobWaitingLong = 36,
+
+        /// <summary>
+        /// A pairing code was locked after repeated failures.
+        /// </summary>
+        [Description("Pairing locked")] PairingLocked = 37,
+
+        /// <summary>
+        /// The operator disconnected every machine of the account.
+        /// </summary>
+        [Description("Account disconnected")] AccountDisconnected = 38,
+
+        /// <summary>
+        /// Something is wrong with the service; told to the operator only.
+        /// </summary>
+        [Description("Operator alarm")] OperatorAlarm = 39,
     }
 }

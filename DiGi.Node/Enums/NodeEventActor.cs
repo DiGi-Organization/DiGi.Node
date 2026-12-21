@@ -47,5 +47,10 @@ namespace DiGi.Node.Enums
         /// The server.
         /// </summary>
         [Description("System")] System = 7,
+
+        /// <summary>
+        /// The operator of the service.
+        /// </summary>
+        [Description("Operator")] Operator = 8,
     }
 }

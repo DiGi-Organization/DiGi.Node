@@ -81,6 +81,58 @@ public const string ProcessSpawn = "process.spawn";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Constants.Default'></a>
+
+## Default Class
+
+The fixed addresses and formats of DiGi Node\.
+
+```csharp
+public static class Default
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Default
+### Fields
+
+<a name='DiGi.Node.Constants.Default.NodeWebAPIUri'></a>
+
+## Default\.NodeWebAPIUri Field
+
+The base address of the web API of DiGi Node\.
+
+```csharp
+public const string NodeWebAPIUri = "https://api.digiproject.uk";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.Default.UserCodeAlphabet'></a>
+
+## Default\.UserCodeAlphabet Field
+
+The characters of a user code: no zero, one, letter O, letter I or letter L\.
+
+```csharp
+public const string UserCodeAlphabet = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.Default.UserCodeLength'></a>
+
+## Default\.UserCodeLength Field
+
+The number of characters of a user code, shown in two groups of four\.
+
+```csharp
+public const int UserCodeLength = 8;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Node.Constants.DirectoryName'></a>
 
 ## DirectoryName Class
@@ -159,6 +211,19 @@ public static readonly TimeSpan AnyMachineAge;
 #### Field Value
 [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
+<a name='DiGi.Node.Constants.Duration.Checkpoint'></a>
+
+## Duration\.Checkpoint Field
+
+The shortest time between two accepted checkpoints of a job\.
+
+```csharp
+public static readonly TimeSpan Checkpoint;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
 <a name='DiGi.Node.Constants.Duration.HandBackHold'></a>
 
 ## Duration\.HandBackHold Field
@@ -180,6 +245,32 @@ The time for which only the best\-ranked free machine may claim a job that any m
 
 ```csharp
 public static readonly TimeSpan HeadStart;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.JobToken'></a>
+
+## Duration\.JobToken Field
+
+The time a job token or a delivery token stays valid\.
+
+```csharp
+public static readonly TimeSpan JobToken;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.KeyRotation'></a>
+
+## Duration\.KeyRotation Field
+
+The age of a key from which a session opens only the rotation routes\.
+
+```csharp
+public static readonly TimeSpan KeyRotation;
 ```
 
 #### Field Value
@@ -224,6 +315,71 @@ public static readonly TimeSpan OrphanGrace;
 #### Field Value
 [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
+<a name='DiGi.Node.Constants.Duration.PairingCode'></a>
+
+## Duration\.PairingCode Field
+
+The time a pairing code stays valid\.
+
+```csharp
+public static readonly TimeSpan PairingCode;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.PairingPoll'></a>
+
+## Duration\.PairingPoll Field
+
+The shortest time between two polls of the pairing token\.
+
+```csharp
+public static readonly TimeSpan PairingPoll;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.PairingRepeat'></a>
+
+## Duration\.PairingRepeat Field
+
+The time after the first answer of the pairing token during which a repeat answers the same\.
+
+```csharp
+public static readonly TimeSpan PairingRepeat;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.PendingKey'></a>
+
+## Duration\.PendingKey Field
+
+The time a new key waits for its confirmation before it is dropped\.
+
+```csharp
+public static readonly TimeSpan PendingKey;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.Progress'></a>
+
+## Duration\.Progress Field
+
+The shortest time between two progress messages of a job\.
+
+```csharp
+public static readonly TimeSpan Progress;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
 <a name='DiGi.Node.Constants.Duration.RetentionDelay'></a>
 
 ## Duration\.RetentionDelay Field
@@ -237,6 +393,32 @@ public static readonly TimeSpan RetentionDelay;
 #### Field Value
 [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
+<a name='DiGi.Node.Constants.Duration.Session'></a>
+
+## Duration\.Session Field
+
+The time a session token of a machine stays valid\.
+
+```csharp
+public static readonly TimeSpan Session;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.SessionChallenge'></a>
+
+## Duration\.SessionChallenge Field
+
+The time a session challenge stays valid\.
+
+```csharp
+public static readonly TimeSpan SessionChallenge;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
 <a name='DiGi.Node.Constants.Duration.StartGrace'></a>
 
 ## Duration\.StartGrace Field
@@ -245,6 +427,19 @@ The time after a start of the server during which no lease and no interrupted jo
 
 ```csharp
 public static readonly TimeSpan StartGrace;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.UnusedKey'></a>
+
+## Duration\.UnusedKey Field
+
+The time after which an unused key is revoked\.
+
+```csharp
+public static readonly TimeSpan UnusedKey;
 ```
 
 #### Field Value
@@ -276,6 +471,175 @@ public const string Manifest = "manifest.json";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Constants.HeaderName'></a>
+
+## HeaderName Class
+
+The names of the headers of the node protocol\.
+
+```csharp
+public static class HeaderName
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → HeaderName
+### Fields
+
+<a name='DiGi.Node.Constants.HeaderName.Version'></a>
+
+## HeaderName\.Version Field
+
+The version of the tray application, on every request of a machine\.
+
+```csharp
+public const string Version = "X-DiGi-Node-Version";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.Limit'></a>
+
+## Limit Class
+
+The fixed limits of the node protocol, shared by the server and the tray\. A limit that can be changed is a setting, not listed here\.
+
+```csharp
+public static class Limit
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Limit
+### Fields
+
+<a name='DiGi.Node.Constants.Limit.CheckpointJsonBytes'></a>
+
+## Limit\.CheckpointJsonBytes Field
+
+The largest size of a checkpoint JSON in bytes\.
+
+```csharp
+public const int CheckpointJsonBytes = 262144;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.DefaultTake'></a>
+
+## Limit\.DefaultTake Field
+
+The number of items a list answers when the caller does not say\.
+
+```csharp
+public const int DefaultTake = 50;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.ErrorMessageBytes'></a>
+
+## Limit\.ErrorMessageBytes Field
+
+The largest size of the message of a failed job in bytes\.
+
+```csharp
+public const int ErrorMessageBytes = 4096;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.InputJsonBytes'></a>
+
+## Limit\.InputJsonBytes Field
+
+The largest size of the input JSON of a job in bytes\.
+
+```csharp
+public const int InputJsonBytes = 262144;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.JobLogLines'></a>
+
+## Limit\.JobLogLines Field
+
+The largest number of log lines kept for a job; the oldest are dropped\.
+
+```csharp
+public const int JobLogLines = 2000;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.LogLineLength'></a>
+
+## Limit\.LogLineLength Field
+
+The largest number of characters of one log line\.
+
+```csharp
+public const int LogLineLength = 500;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.MaxTake'></a>
+
+## Limit\.MaxTake Field
+
+The largest number of items a list answers\.
+
+```csharp
+public const int MaxTake = 200;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.ProgressLogLines'></a>
+
+## Limit\.ProgressLogLines Field
+
+The largest number of log lines in one progress message\.
+
+```csharp
+public const int ProgressLogLines = 20;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.ResultJsonBytes'></a>
+
+## Limit\.ResultJsonBytes Field
+
+The largest size of the result JSON of a job in bytes\.
+
+```csharp
+public const int ResultJsonBytes = 1048576;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.SystemPackageBytes'></a>
+
+## Limit\.SystemPackageBytes Field
+
+The largest size of a system package in bytes\.
+
+```csharp
+public const int SystemPackageBytes = 52428800;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Node.Constants.NodeErrorCode'></a>
 
 ## NodeErrorCode Class
@@ -289,6 +653,19 @@ public static class NodeErrorCode
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeErrorCode
 ### Fields
 
+<a name='DiGi.Node.Constants.NodeErrorCode.AuthorizationPending'></a>
+
+## NodeErrorCode\.AuthorizationPending Field
+
+The pairing was not approved yet \(400, the spelling of RFC 8628\)\.
+
+```csharp
+public const string AuthorizationPending = "authorization_pending";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable'></a>
 
 ## NodeErrorCode\.DatabaseUnavailable Field
@@ -297,6 +674,32 @@ The database of the service does not answer, or is not configured \(503\)\.
 
 ```csharp
 public const string DatabaseUnavailable = "DatabaseUnavailable";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.ExpiredToken'></a>
+
+## NodeErrorCode\.ExpiredToken Field
+
+The pairing code is no longer valid \(400, the spelling of RFC 8628\)\.
+
+```csharp
+public const string ExpiredToken = "expired_token";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.NodeOwnerDeleted'></a>
+
+## NodeErrorCode\.NodeOwnerDeleted Field
+
+The account that owns the machine no longer exists \(401\)\.
+
+```csharp
+public const string NodeOwnerDeleted = "NodeOwnerDeleted";
 ```
 
 #### Field Value
@@ -315,6 +718,32 @@ public const string NodeServiceDisabled = "NodeServiceDisabled";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Constants.NodeErrorCode.NotForModels'></a>
+
+## NodeErrorCode\.NotForModels Field
+
+The action is not open to an AI model \(403\)\.
+
+```csharp
+public const string NotForModels = "NotForModels";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.PackageDisabled'></a>
+
+## NodeErrorCode\.PackageDisabled Field
+
+The package version of the job is disabled \(409\)\.
+
+```csharp
+public const string PackageDisabled = "PackageDisabled";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.NodeErrorCode.ReleaseUnreadable'></a>
 
 ## NodeErrorCode\.ReleaseUnreadable Field
@@ -323,6 +752,162 @@ The description of the current release is present but cannot be read \(503\)\.
 
 ```csharp
 public const string ReleaseUnreadable = "ReleaseUnreadable";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.SessionNotFresh'></a>
+
+## NodeErrorCode\.SessionNotFresh Field
+
+The action needs a sign\-in with a password within the last hour \(403\)\.
+
+```csharp
+public const string SessionNotFresh = "SessionNotFresh";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.SlowDown'></a>
+
+## NodeErrorCode\.SlowDown Field
+
+The pairing token is polled too often \(400, the spelling of RFC 8628\)\.
+
+```csharp
+public const string SlowDown = "slow_down";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.UpdateRequired'></a>
+
+## NodeErrorCode\.UpdateRequired Field
+
+The tray is below the minimum version \(426\)\.
+
+```csharp
+public const string UpdateRequired = "UpdateRequired";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.SignaturePurpose'></a>
+
+## SignaturePurpose Class
+
+The first line of each text a machine signs, so a signature made for one route cannot be used on another\.
+
+```csharp
+public static class SignaturePurpose
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → SignaturePurpose
+### Fields
+
+<a name='DiGi.Node.Constants.SignaturePurpose.Consent'></a>
+
+## SignaturePurpose\.Consent Field
+
+Replacing the consent given at the machine\.
+
+```csharp
+public const string Consent = "digi-node-consent";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.SignaturePurpose.KeyRotation'></a>
+
+## SignaturePurpose\.KeyRotation Field
+
+Rotating the key\.
+
+```csharp
+public const string KeyRotation = "digi-node-rotate";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.SignaturePurpose.Pairing'></a>
+
+## SignaturePurpose\.Pairing Field
+
+Proving the key of a pairing request\.
+
+```csharp
+public const string Pairing = "digi-node-pairing";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.SignaturePurpose.Removal'></a>
+
+## SignaturePurpose\.Removal Field
+
+Removing the machine\.
+
+```csharp
+public const string Removal = "digi-node-remove";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.SignaturePurpose.Session'></a>
+
+## SignaturePurpose\.Session Field
+
+Asking for a session\.
+
+```csharp
+public const string Session = "digi-node-session";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.TokenPrefix'></a>
+
+## TokenPrefix Class
+
+The first characters of the tokens of DiGi Node\.
+
+```csharp
+public static class TokenPrefix
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → TokenPrefix
+### Fields
+
+<a name='DiGi.Node.Constants.TokenPrefix.Job'></a>
+
+## TokenPrefix\.Job Field
+
+A token of one job, also used for a delivery\.
+
+```csharp
+public const string Job = "digi_job_";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.TokenPrefix.Session'></a>
+
+## TokenPrefix\.Session Field
+
+A session token of a machine\.
+
+```csharp
+public const string Session = "digi_node_";
 ```
 
 #### Field Value

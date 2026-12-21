@@ -179,6 +179,39 @@ public static class Query
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Query
 ### Methods
 
+<a name='DiGi.Node.Query.ConsentSignatureBytes(System.Guid,string,string)'></a>
+
+## Query\.ConsentSignatureBytes\(Guid, string, string\) Method
+
+The text a machine signs to replace its consent: the purpose, the machine, the challenge and the SHA\-256 \(hexadecimal\) of the consent text exactly as sent, one per line\.
+
+```csharp
+public static byte[]? ConsentSignatureBytes(System.Guid nodeId, string? challenge, string? consent);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.ConsentSignatureBytes(System.Guid,string,string).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the machine\.
+
+<a name='DiGi.Node.Query.ConsentSignatureBytes(System.Guid,string,string).challenge'></a>
+
+`challenge` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The challenge of the server\.
+
+<a name='DiGi.Node.Query.ConsentSignatureBytes(System.Guid,string,string).consent'></a>
+
+`consent` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The consent JSON text as sent\.
+
+#### Returns
+[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
+The UTF\-8 bytes of the text, or null when a part is missing or the challenge holds a line break\.
+
 <a name='DiGi.Node.Query.CpuPercent(System.Nullable_int_)'></a>
 
 ## Query\.CpuPercent\(Nullable\<int\>\) Method
@@ -255,6 +288,39 @@ The trust level of the package\.
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the capability is allowed; otherwise, false\.
+
+<a name='DiGi.Node.Query.IsNodeSignatureValid(string,byte[],string)'></a>
+
+## Query\.IsNodeSignatureValid\(string, byte\[\], string\) Method
+
+Checks a signature of a machine: ECDSA P\-256 with SHA\-256 in IEEE P1363 encoding \(64 bytes\)\.
+
+```csharp
+public static bool IsNodeSignatureValid(string? publicKey, byte[]? bytes, string? signature);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsNodeSignatureValid(string,byte[],string).publicKey'></a>
+
+`publicKey` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The public key of the machine, Base64 SubjectPublicKeyInfo\.
+
+<a name='DiGi.Node.Query.IsNodeSignatureValid(string,byte[],string).bytes'></a>
+
+`bytes` [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The signed text, see for example [SessionSignatureBytes\(Guid, string\)](DiGi.Node.md#DiGi.Node.Query.SessionSignatureBytes(System.Guid,string) 'DiGi\.Node\.Query\.SessionSignatureBytes\(System\.Guid, string\)')\.
+
+<a name='DiGi.Node.Query.IsNodeSignatureValid(string,byte[],string).signature'></a>
+
+`signature` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The signature, Base64\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the signature is valid; false for any missing or unreadable part\.
 
 <a name='DiGi.Node.Query.IsPackagePathValid(string)'></a>
 
@@ -363,6 +429,39 @@ The minimum version, or null when there is none\. One that cannot be read suppor
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the version is supported; otherwise, false\.
+
+<a name='DiGi.Node.Query.KeyRotationSignatureBytes(System.Guid,string,string)'></a>
+
+## Query\.KeyRotationSignatureBytes\(Guid, string, string\) Method
+
+The text both the old and the new key sign to rotate the key: the purpose, the machine, the challenge and the new public key, one per line\.
+
+```csharp
+public static byte[]? KeyRotationSignatureBytes(System.Guid nodeId, string? challenge, string? newPublicKey);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.KeyRotationSignatureBytes(System.Guid,string,string).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the machine\.
+
+<a name='DiGi.Node.Query.KeyRotationSignatureBytes(System.Guid,string,string).challenge'></a>
+
+`challenge` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The challenge of the server\.
+
+<a name='DiGi.Node.Query.KeyRotationSignatureBytes(System.Guid,string,string).newPublicKey'></a>
+
+`newPublicKey` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The new public key, Base64 SubjectPublicKeyInfo\.
+
+#### Returns
+[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
+The UTF\-8 bytes of the text, or null when a part is missing or holds a line break\.
 
 <a name='DiGi.Node.Query.MaxAttempts(thisDiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.PackageTrust)'></a>
 
@@ -803,6 +902,27 @@ The current time\.
 [PackageVerificationResult](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageVerificationResult 'DiGi\.Node\.Classes\.PackageVerificationResult')  
 The result; [Verified](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageVerificationResult.Verified 'DiGi\.Node\.Classes\.PackageVerificationResult\.Verified') is true only when every check passed\.
 
+<a name='DiGi.Node.Query.PairingSignatureBytes(string)'></a>
+
+## Query\.PairingSignatureBytes\(string\) Method
+
+The text a machine signs to prove the key of its pairing request: the purpose and the device code, one per line\.
+
+```csharp
+public static byte[]? PairingSignatureBytes(string? deviceCode);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.PairingSignatureBytes(string).deviceCode'></a>
+
+`deviceCode` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The device code of the pairing\.
+
+#### Returns
+[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
+The UTF\-8 bytes of the text, or null when a part is missing or holds a line break\.
+
 <a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.PackageManifest)'></a>
 
 ## Query\.RejectionMessage\(this PackageManifest\) Method
@@ -858,3 +978,57 @@ The package as a readable and seekable stream, which is left open\.
 #### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The difference, or null when there is none\.
+
+<a name='DiGi.Node.Query.RemovalSignatureBytes(System.Guid,string)'></a>
+
+## Query\.RemovalSignatureBytes\(Guid, string\) Method
+
+The text a machine signs to remove itself: the purpose, the machine and the challenge, one per line\.
+
+```csharp
+public static byte[]? RemovalSignatureBytes(System.Guid nodeId, string? challenge);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.RemovalSignatureBytes(System.Guid,string).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the machine\.
+
+<a name='DiGi.Node.Query.RemovalSignatureBytes(System.Guid,string).challenge'></a>
+
+`challenge` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The challenge of the server\.
+
+#### Returns
+[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
+The UTF\-8 bytes of the text, or null when a part is missing or holds a line break\.
+
+<a name='DiGi.Node.Query.SessionSignatureBytes(System.Guid,string)'></a>
+
+## Query\.SessionSignatureBytes\(Guid, string\) Method
+
+The text a machine signs to ask for a session: the purpose, the machine and the challenge, one per line\.
+
+```csharp
+public static byte[]? SessionSignatureBytes(System.Guid nodeId, string? challenge);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.SessionSignatureBytes(System.Guid,string).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the machine\.
+
+<a name='DiGi.Node.Query.SessionSignatureBytes(System.Guid,string).challenge'></a>
+
+`challenge` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The challenge of the server\.
+
+#### Returns
+[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
+The UTF\-8 bytes of the text, or null when a part is missing or holds a line break\.

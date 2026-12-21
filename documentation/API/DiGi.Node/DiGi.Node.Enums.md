@@ -138,6 +138,77 @@ The machine itself\.
 
 The server\.
 
+<a name='DiGi.Node.Enums.NodeEventActor.Operator'></a>
+
+`Operator` 8
+
+The operator of the service\.
+
+<a name='DiGi.Node.Enums.NodeEventCategory'></a>
+
+## NodeEventCategory Enum
+
+The group an event belongs to in the feed and in the notification preferences\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeEventCategory
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeEventCategory.Undefined'></a>
+
+`Undefined` 0
+
+No category\.
+
+<a name='DiGi.Node.Enums.NodeEventCategory.Security'></a>
+
+`Security` 1
+
+Events about the safety of the account or a machine; they cannot be muted\.
+
+<a name='DiGi.Node.Enums.NodeEventCategory.Decisions'></a>
+
+`Decisions` 2
+
+Events that need the user to act\.
+
+<a name='DiGi.Node.Enums.NodeEventCategory.Jobs'></a>
+
+`Jobs` 3
+
+A job or a workflow finished, failed, expired or is stuck\.
+
+<a name='DiGi.Node.Enums.NodeEventCategory.Interruptions'></a>
+
+`Interruptions` 4
+
+A job was interrupted, resumed or moved\.
+
+<a name='DiGi.Node.Enums.NodeEventCategory.Machines'></a>
+
+`Machines` 5
+
+A machine went offline or needs an update\.
+
+<a name='DiGi.Node.Enums.NodeEventCategory.Sharing'></a>
+
+`Sharing` 6
+
+Events about shared machines\.
+
+<a name='DiGi.Node.Enums.NodeEventCategory.Info'></a>
+
+`Info` 7
+
+Events that only inform\.
+
+<a name='DiGi.Node.Enums.NodeEventCategory.Operator'></a>
+
+`Operator` 8
+
+Alarms of the service, for the operator only\.
+
 <a name='DiGi.Node.Enums.NodeEventSeverity'></a>
 
 ## NodeEventSeverity Enum
@@ -303,6 +374,138 @@ The operator changed a limit of the account\.
 `RetentionShortened` 17
 
 Data is kept for a shorter time from a later date on\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeReplaced'></a>
+
+`NodeReplaced` 18
+
+A new machine took the place of an old one, with its name, history and grants\.
+
+<a name='DiGi.Node.Enums.NodeEventType.PairingFromNewCountry'></a>
+
+`PairingFromNewCountry` 19
+
+A pairing was approved for the account from a country not seen before\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeRenamed'></a>
+
+`NodeRenamed` 20
+
+A machine was renamed in its tray\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeOfflineWithJob'></a>
+
+`NodeOfflineWithJob` 21
+
+A machine went offline while it held a job\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeOffline'></a>
+
+`NodeOffline` 22
+
+A machine has been offline for more than a day\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeReturned'></a>
+
+`NodeReturned` 23
+
+A machine came back after more than a day offline\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeUnusedSoon'></a>
+
+`NodeUnusedSoon` 24
+
+A machine has been unused and will be disconnected in seven days\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeUnused'></a>
+
+`NodeUnused` 25
+
+A machine was disconnected because it was unused\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeKeyDowngraded'></a>
+
+`NodeKeyDowngraded` 26
+
+The key of a machine moved from the TPM to software storage at a rotation\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeSessionFailures'></a>
+
+`NodeSessionFailures` 27
+
+Sessions of a machine failed repeatedly on a wrong signature\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeKeyRenewed'></a>
+
+`NodeKeyRenewed` 28
+
+The key of a machine was renewed\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeUpdateAvailable'></a>
+
+`NodeUpdateAvailable` 29
+
+An update is available for a machine\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeUpdateRequired'></a>
+
+`NodeUpdateRequired` 30
+
+A machine must be updated before it takes jobs\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeUpdated'></a>
+
+`NodeUpdated` 31
+
+A machine was updated to a new version\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeSandboxFailed'></a>
+
+`NodeSandboxFailed` 32
+
+The sandbox check failed on a machine, so it takes no jobs\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeSpecificationChanged'></a>
+
+`NodeSpecificationChanged` 33
+
+The specification of a machine crossed a requirement of a recently used script\.
+
+<a name='DiGi.Node.Enums.NodeEventType.NodeKeyListStale'></a>
+
+`NodeKeyListStale` 34
+
+A machine could not refresh the list of trusted keys\.
+
+<a name='DiGi.Node.Enums.NodeEventType.JobCannotStart'></a>
+
+`JobCannotStart` 35
+
+No machine can start a queued job\.
+
+<a name='DiGi.Node.Enums.NodeEventType.JobWaitingLong'></a>
+
+`JobWaitingLong` 36
+
+A job has waited for a machine for six days and ends tomorrow\.
+
+<a name='DiGi.Node.Enums.NodeEventType.PairingLocked'></a>
+
+`PairingLocked` 37
+
+A pairing code was locked after repeated failures\.
+
+<a name='DiGi.Node.Enums.NodeEventType.AccountDisconnected'></a>
+
+`AccountDisconnected` 38
+
+The operator disconnected every machine of the account\.
+
+<a name='DiGi.Node.Enums.NodeEventType.OperatorAlarm'></a>
+
+`OperatorAlarm` 39
+
+Something is wrong with the service; told to the operator only\.
 
 <a name='DiGi.Node.Enums.NodeFit'></a>
 
@@ -746,6 +949,41 @@ From 60 % to below 85 %\.
 `High` 3
 
 85 % and more\.
+
+<a name='DiGi.Node.Enums.NodeNotificationChannel'></a>
+
+## NodeNotificationChannel Enum
+
+Where an event also goes, besides the feed, which keeps everything\. A stored channel the server does not know is kept\.
+
+```csharp
+public enum NodeNotificationChannel
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeNotificationChannel.Undefined'></a>
+
+`Undefined` 0
+
+No channel\.
+
+<a name='DiGi.Node.Enums.NodeNotificationChannel.Bell'></a>
+
+`Bell` 1
+
+The bell of the web page\.
+
+<a name='DiGi.Node.Enums.NodeNotificationChannel.Tray'></a>
+
+`Tray` 2
+
+The tray application of a machine\.
+
+<a name='DiGi.Node.Enums.NodeNotificationChannel.Email'></a>
+
+`Email` 3
+
+E\-mail\.
 
 <a name='DiGi.Node.Enums.NodePackageCreator'></a>
 

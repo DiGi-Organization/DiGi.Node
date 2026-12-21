@@ -1414,6 +1414,577 @@ public string? WorkerVersion { get; }
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Classes.NodeAccessApproval'></a>
+
+## NodeAccessApproval Class
+
+One account that was approved at the machine\.
+
+```csharp
+public class NodeAccessApproval : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeAccessApproval
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAccessApproval.NodeAccessApproval(DiGi.Node.Classes.NodeAccessApproval)'></a>
+
+## NodeAccessApproval\(NodeAccessApproval\) Constructor
+
+Initializes a new instance of the [NodeAccessApproval](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAccessApproval 'DiGi\.Node\.Classes\.NodeAccessApproval') class as a copy of another instance\.
+
+```csharp
+public NodeAccessApproval(DiGi.Node.Classes.NodeAccessApproval? nodeAccessApproval);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAccessApproval.NodeAccessApproval(DiGi.Node.Classes.NodeAccessApproval).nodeAccessApproval'></a>
+
+`nodeAccessApproval` [NodeAccessApproval](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAccessApproval 'DiGi\.Node\.Classes\.NodeAccessApproval')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeAccessApproval.NodeAccessApproval(System.Guid,System.Nullable_System.DateTimeOffset_)'></a>
+
+## NodeAccessApproval\(Guid, Nullable\<DateTimeOffset\>\) Constructor
+
+Initializes a new instance of the [NodeAccessApproval](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAccessApproval 'DiGi\.Node\.Classes\.NodeAccessApproval') class\.
+
+```csharp
+public NodeAccessApproval(System.Guid accessId, System.Nullable<System.DateTimeOffset> acceptedAt);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAccessApproval.NodeAccessApproval(System.Guid,System.Nullable_System.DateTimeOffset_).accessId'></a>
+
+`accessId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the access grant\.
+
+<a name='DiGi.Node.Classes.NodeAccessApproval.NodeAccessApproval(System.Guid,System.Nullable_System.DateTimeOffset_).acceptedAt'></a>
+
+`acceptedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the account accepted the grant, or null when it is unknown; an approval with another time is ignored\.
+
+<a name='DiGi.Node.Classes.NodeAccessApproval.NodeAccessApproval(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAccessApproval\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAccessApproval](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAccessApproval 'DiGi\.Node\.Classes\.NodeAccessApproval') class from its JSON representation\.
+
+```csharp
+public NodeAccessApproval(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAccessApproval.NodeAccessApproval(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAccessApproval.AcceptedAt'></a>
+
+## NodeAccessApproval\.AcceptedAt Property
+
+Gets the time the account accepted the grant, or null when it is unknown; an approval with another time is ignored\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> AcceptedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAccessApproval.AccessId'></a>
+
+## NodeAccessApproval\.AccessId Property
+
+Gets the id of the access grant\.
+
+```csharp
+public System.Guid AccessId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeAdminActionResult'></a>
+
+## NodeAdminActionResult Class
+
+How much an operator action stopped or removed\.
+
+```csharp
+public class NodeAdminActionResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeAdminActionResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAdminActionResult.NodeAdminActionResult(DiGi.Node.Classes.NodeAdminActionResult)'></a>
+
+## NodeAdminActionResult\(NodeAdminActionResult\) Constructor
+
+Initializes a new instance of the [NodeAdminActionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminActionResult 'DiGi\.Node\.Classes\.NodeAdminActionResult') class as a copy of another instance\.
+
+```csharp
+public NodeAdminActionResult(DiGi.Node.Classes.NodeAdminActionResult? nodeAdminActionResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminActionResult.NodeAdminActionResult(DiGi.Node.Classes.NodeAdminActionResult).nodeAdminActionResult'></a>
+
+`nodeAdminActionResult` [NodeAdminActionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminActionResult 'DiGi\.Node\.Classes\.NodeAdminActionResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeAdminActionResult.NodeAdminActionResult(int,int)'></a>
+
+## NodeAdminActionResult\(int, int\) Constructor
+
+Initializes a new instance of the [NodeAdminActionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminActionResult 'DiGi\.Node\.Classes\.NodeAdminActionResult') class\.
+
+```csharp
+public NodeAdminActionResult(int nodeCount, int jobCount);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminActionResult.NodeAdminActionResult(int,int).nodeCount'></a>
+
+`nodeCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of machines removed\.
+
+<a name='DiGi.Node.Classes.NodeAdminActionResult.NodeAdminActionResult(int,int).jobCount'></a>
+
+`jobCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of jobs ended\.
+
+<a name='DiGi.Node.Classes.NodeAdminActionResult.NodeAdminActionResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAdminActionResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAdminActionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminActionResult 'DiGi\.Node\.Classes\.NodeAdminActionResult') class from its JSON representation\.
+
+```csharp
+public NodeAdminActionResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminActionResult.NodeAdminActionResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAdminActionResult.JobCount'></a>
+
+## NodeAdminActionResult\.JobCount Property
+
+Gets the number of jobs ended\.
+
+```csharp
+public int JobCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeAdminActionResult.NodeCount'></a>
+
+## NodeAdminActionResult\.NodeCount Property
+
+Gets the number of machines removed\.
+
+```csharp
+public int NodeCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeAdminSettingRequest'></a>
+
+## NodeAdminSettingRequest Class
+
+Sets a setting by the operator, for everybody or for one account\.
+
+```csharp
+public class NodeAdminSettingRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeAdminSettingRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAdminSettingRequest.NodeAdminSettingRequest(DiGi.Node.Classes.NodeAdminSettingRequest)'></a>
+
+## NodeAdminSettingRequest\(NodeAdminSettingRequest\) Constructor
+
+Initializes a new instance of the [NodeAdminSettingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminSettingRequest 'DiGi\.Node\.Classes\.NodeAdminSettingRequest') class as a copy of another instance\.
+
+```csharp
+public NodeAdminSettingRequest(DiGi.Node.Classes.NodeAdminSettingRequest? nodeAdminSettingRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminSettingRequest.NodeAdminSettingRequest(DiGi.Node.Classes.NodeAdminSettingRequest).nodeAdminSettingRequest'></a>
+
+`nodeAdminSettingRequest` [NodeAdminSettingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminSettingRequest 'DiGi\.Node\.Classes\.NodeAdminSettingRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeAdminSettingRequest.NodeAdminSettingRequest(string,System.Nullable_int_,System.Nullable_long_,string)'></a>
+
+## NodeAdminSettingRequest\(string, Nullable\<int\>, Nullable\<long\>, string\) Constructor
+
+Initializes a new instance of the [NodeAdminSettingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminSettingRequest 'DiGi\.Node\.Classes\.NodeAdminSettingRequest') class\.
+
+```csharp
+public NodeAdminSettingRequest(string? key, System.Nullable<int> userId, System.Nullable<long> value, string? reason);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminSettingRequest.NodeAdminSettingRequest(string,System.Nullable_int_,System.Nullable_long_,string).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The key of the setting\.
+
+<a name='DiGi.Node.Classes.NodeAdminSettingRequest.NodeAdminSettingRequest(string,System.Nullable_int_,System.Nullable_long_,string).userId'></a>
+
+`userId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The account the setting is set for, or null for everybody\.
+
+<a name='DiGi.Node.Classes.NodeAdminSettingRequest.NodeAdminSettingRequest(string,System.Nullable_int_,System.Nullable_long_,string).value'></a>
+
+`value` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The value of the setting, or null to reset it\.
+
+<a name='DiGi.Node.Classes.NodeAdminSettingRequest.NodeAdminSettingRequest(string,System.Nullable_int_,System.Nullable_long_,string).reason'></a>
+
+`reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Why the operator changes the setting\.
+
+<a name='DiGi.Node.Classes.NodeAdminSettingRequest.NodeAdminSettingRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAdminSettingRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAdminSettingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminSettingRequest 'DiGi\.Node\.Classes\.NodeAdminSettingRequest') class from its JSON representation\.
+
+```csharp
+public NodeAdminSettingRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminSettingRequest.NodeAdminSettingRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAdminSettingRequest.Key'></a>
+
+## NodeAdminSettingRequest\.Key Property
+
+Gets the key of the setting\.
+
+```csharp
+public string? Key { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminSettingRequest.Reason'></a>
+
+## NodeAdminSettingRequest\.Reason Property
+
+Gets why the operator changes the setting\.
+
+```csharp
+public string? Reason { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminSettingRequest.UserId'></a>
+
+## NodeAdminSettingRequest\.UserId Property
+
+Gets the account the setting is set for, or null for everybody\.
+
+```csharp
+public System.Nullable<int> UserId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminSettingRequest.Value'></a>
+
+## NodeAdminSettingRequest\.Value Property
+
+Gets the value of the setting, or null to reset it\.
+
+```csharp
+public System.Nullable<long> Value { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAlarm'></a>
+
+## NodeAlarm Class
+
+An alarm of the service, told to the operator\.
+
+```csharp
+public class NodeAlarm : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeAlarm
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAlarm.NodeAlarm(DiGi.Node.Classes.NodeAlarm)'></a>
+
+## NodeAlarm\(NodeAlarm\) Constructor
+
+Initializes a new instance of the [NodeAlarm](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarm 'DiGi\.Node\.Classes\.NodeAlarm') class as a copy of another instance\.
+
+```csharp
+public NodeAlarm(DiGi.Node.Classes.NodeAlarm? nodeAlarm);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAlarm.NodeAlarm(DiGi.Node.Classes.NodeAlarm).nodeAlarm'></a>
+
+`nodeAlarm` [NodeAlarm](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarm 'DiGi\.Node\.Classes\.NodeAlarm')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeAlarm.NodeAlarm(string,DiGi.Node.Enums.NodeEventSeverity,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string)'></a>
+
+## NodeAlarm\(string, NodeEventSeverity, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, string\) Constructor
+
+Initializes a new instance of the [NodeAlarm](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarm 'DiGi\.Node\.Classes\.NodeAlarm') class\.
+
+```csharp
+public NodeAlarm(string? key, DiGi.Node.Enums.NodeEventSeverity severity, System.Nullable<System.DateTimeOffset> raisedAt, System.Nullable<System.DateTimeOffset> overAt, string? dataJson);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAlarm.NodeAlarm(string,DiGi.Node.Enums.NodeEventSeverity,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What the alarm is about, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeAlarm.NodeAlarm(string,DiGi.Node.Enums.NodeEventSeverity,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).severity'></a>
+
+`severity` [NodeEventSeverity](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventSeverity 'DiGi\.Node\.Enums\.NodeEventSeverity')
+
+How important the alarm is\.
+
+<a name='DiGi.Node.Classes.NodeAlarm.NodeAlarm(string,DiGi.Node.Enums.NodeEventSeverity,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).raisedAt'></a>
+
+`raisedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the alarm was raised, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeAlarm.NodeAlarm(string,DiGi.Node.Enums.NodeEventSeverity,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).overAt'></a>
+
+`overAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the alarm was over, or null while it is open\.
+
+<a name='DiGi.Node.Classes.NodeAlarm.NodeAlarm(string,DiGi.Node.Enums.NodeEventSeverity,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).dataJson'></a>
+
+`dataJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The values of the alarm as JSON, or null when they are unknown\.
+
+<a name='DiGi.Node.Classes.NodeAlarm.NodeAlarm(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAlarm\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAlarm](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarm 'DiGi\.Node\.Classes\.NodeAlarm') class from its JSON representation\.
+
+```csharp
+public NodeAlarm(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAlarm.NodeAlarm(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAlarm.DataJson'></a>
+
+## NodeAlarm\.DataJson Property
+
+Gets the values of the alarm as JSON, or null when they are unknown\.
+
+```csharp
+public string? DataJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAlarm.Key'></a>
+
+## NodeAlarm\.Key Property
+
+Gets what the alarm is about, or null when it is unknown\.
+
+```csharp
+public string? Key { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAlarm.OverAt'></a>
+
+## NodeAlarm\.OverAt Property
+
+Gets the time the alarm was over, or null while it is open\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> OverAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAlarm.RaisedAt'></a>
+
+## NodeAlarm\.RaisedAt Property
+
+Gets the time the alarm was raised, or null when it is unknown\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> RaisedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAlarm.Severity'></a>
+
+## NodeAlarm\.Severity Property
+
+Gets how important the alarm is\.
+
+```csharp
+public DiGi.Node.Enums.NodeEventSeverity Severity { get; }
+```
+
+#### Property Value
+[NodeEventSeverity](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventSeverity 'DiGi\.Node\.Enums\.NodeEventSeverity')
+
+<a name='DiGi.Node.Classes.NodeAlarmsResult'></a>
+
+## NodeAlarmsResult Class
+
+The open alarms and the recent ones\.
+
+```csharp
+public class NodeAlarmsResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeAlarmsResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAlarmsResult.NodeAlarmsResult(DiGi.Node.Classes.NodeAlarmsResult)'></a>
+
+## NodeAlarmsResult\(NodeAlarmsResult\) Constructor
+
+Initializes a new instance of the [NodeAlarmsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarmsResult 'DiGi\.Node\.Classes\.NodeAlarmsResult') class as a copy of another instance\.
+
+```csharp
+public NodeAlarmsResult(DiGi.Node.Classes.NodeAlarmsResult? nodeAlarmsResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAlarmsResult.NodeAlarmsResult(DiGi.Node.Classes.NodeAlarmsResult).nodeAlarmsResult'></a>
+
+`nodeAlarmsResult` [NodeAlarmsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarmsResult 'DiGi\.Node\.Classes\.NodeAlarmsResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeAlarmsResult.NodeAlarmsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAlarm_)'></a>
+
+## NodeAlarmsResult\(IEnumerable\<NodeAlarm\>\) Constructor
+
+Initializes a new instance of the [NodeAlarmsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarmsResult 'DiGi\.Node\.Classes\.NodeAlarmsResult') class\.
+
+```csharp
+public NodeAlarmsResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeAlarm>? nodeAlarms);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAlarmsResult.NodeAlarmsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAlarm_).nodeAlarms'></a>
+
+`nodeAlarms` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeAlarm](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarm 'DiGi\.Node\.Classes\.NodeAlarm')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The alarms\.
+
+<a name='DiGi.Node.Classes.NodeAlarmsResult.NodeAlarmsResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAlarmsResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAlarmsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarmsResult 'DiGi\.Node\.Classes\.NodeAlarmsResult') class from its JSON representation\.
+
+```csharp
+public NodeAlarmsResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAlarmsResult.NodeAlarmsResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAlarmsResult.NodeAlarms'></a>
+
+## NodeAlarmsResult\.NodeAlarms Property
+
+Gets the alarms\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeAlarm>? NodeAlarms { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeAlarm](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarm 'DiGi\.Node\.Classes\.NodeAlarm')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
 <a name='DiGi.Node.Classes.NodeBudget'></a>
 
 ## NodeBudget Class
@@ -1551,6 +2122,303 @@ public System.Nullable<int> Threads { get; }
 #### Property Value
 [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
+<a name='DiGi.Node.Classes.NodeConsent'></a>
+
+## NodeConsent Class
+
+The consent given at a machine to jobs of other accounts; its JSON text is what the machine signs\.
+
+```csharp
+public class NodeConsent : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeConsent
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeConsent.NodeConsent(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAccessApproval_)'></a>
+
+## NodeConsent\(bool, IEnumerable\<NodeAccessApproval\>\) Constructor
+
+Initializes a new instance of the [NodeConsent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeConsent 'DiGi\.Node\.Classes\.NodeConsent') class\.
+
+```csharp
+public NodeConsent(bool acceptSharedJobs, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeAccessApproval>? nodeAccessApprovals);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeConsent.NodeConsent(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAccessApproval_).acceptSharedJobs'></a>
+
+`acceptSharedJobs` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the machine takes jobs of other accounts\.
+
+<a name='DiGi.Node.Classes.NodeConsent.NodeConsent(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAccessApproval_).nodeAccessApprovals'></a>
+
+`nodeAccessApprovals` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeAccessApproval](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAccessApproval 'DiGi\.Node\.Classes\.NodeAccessApproval')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The accounts approved at the machine\.
+
+<a name='DiGi.Node.Classes.NodeConsent.NodeConsent(DiGi.Node.Classes.NodeConsent)'></a>
+
+## NodeConsent\(NodeConsent\) Constructor
+
+Initializes a new instance of the [NodeConsent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeConsent 'DiGi\.Node\.Classes\.NodeConsent') class as a copy of another instance\.
+
+```csharp
+public NodeConsent(DiGi.Node.Classes.NodeConsent? nodeConsent);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeConsent.NodeConsent(DiGi.Node.Classes.NodeConsent).nodeConsent'></a>
+
+`nodeConsent` [NodeConsent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeConsent 'DiGi\.Node\.Classes\.NodeConsent')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeConsent.NodeConsent(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeConsent\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeConsent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeConsent 'DiGi\.Node\.Classes\.NodeConsent') class from its JSON representation\.
+
+```csharp
+public NodeConsent(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeConsent.NodeConsent(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeConsent.AcceptSharedJobs'></a>
+
+## NodeConsent\.AcceptSharedJobs Property
+
+Gets the answer whether the machine takes jobs of other accounts\.
+
+```csharp
+public bool AcceptSharedJobs { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeConsent.NodeAccessApprovals'></a>
+
+## NodeConsent\.NodeAccessApprovals Property
+
+Gets the accounts approved at the machine\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeAccessApproval>? NodeAccessApprovals { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeAccessApproval](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAccessApproval 'DiGi\.Node\.Classes\.NodeAccessApproval')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeConsentRequest'></a>
+
+## NodeConsentRequest Class
+
+Replaces the consent given at a machine, signed by its key\.
+
+```csharp
+public class NodeConsentRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeConsentRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeConsentRequest.NodeConsentRequest(DiGi.Node.Classes.NodeConsentRequest)'></a>
+
+## NodeConsentRequest\(NodeConsentRequest\) Constructor
+
+Initializes a new instance of the [NodeConsentRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeConsentRequest 'DiGi\.Node\.Classes\.NodeConsentRequest') class as a copy of another instance\.
+
+```csharp
+public NodeConsentRequest(DiGi.Node.Classes.NodeConsentRequest? nodeConsentRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeConsentRequest.NodeConsentRequest(DiGi.Node.Classes.NodeConsentRequest).nodeConsentRequest'></a>
+
+`nodeConsentRequest` [NodeConsentRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeConsentRequest 'DiGi\.Node\.Classes\.NodeConsentRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeConsentRequest.NodeConsentRequest(string,string,string)'></a>
+
+## NodeConsentRequest\(string, string, string\) Constructor
+
+Initializes a new instance of the [NodeConsentRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeConsentRequest 'DiGi\.Node\.Classes\.NodeConsentRequest') class\.
+
+```csharp
+public NodeConsentRequest(string? consent, string? challenge, string? signature);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeConsentRequest.NodeConsentRequest(string,string,string).consent'></a>
+
+`consent` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The JSON text of a [NodeConsent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeConsent 'DiGi\.Node\.Classes\.NodeConsent') exactly as signed, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeConsentRequest.NodeConsentRequest(string,string,string).challenge'></a>
+
+`challenge` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The challenge of the server, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeConsentRequest.NodeConsentRequest(string,string,string).signature'></a>
+
+`signature` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The signature of the consent text, Base64, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeConsentRequest.NodeConsentRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeConsentRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeConsentRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeConsentRequest 'DiGi\.Node\.Classes\.NodeConsentRequest') class from its JSON representation\.
+
+```csharp
+public NodeConsentRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeConsentRequest.NodeConsentRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeConsentRequest.Challenge'></a>
+
+## NodeConsentRequest\.Challenge Property
+
+Gets the challenge of the server, or null when it is unknown\.
+
+```csharp
+public string? Challenge { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeConsentRequest.Consent'></a>
+
+## NodeConsentRequest\.Consent Property
+
+Gets the JSON text of a [NodeConsent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeConsent 'DiGi\.Node\.Classes\.NodeConsent') exactly as signed, or null when it is unknown\.
+
+```csharp
+public string? Consent { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeConsentRequest.Signature'></a>
+
+## NodeConsentRequest\.Signature Property
+
+Gets the signature of the consent text, Base64, or null when it is unknown\.
+
+```csharp
+public string? Signature { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeDefaultRequest'></a>
+
+## NodeDefaultRequest Class
+
+Makes a machine the default machine of the caller, or stops\.
+
+```csharp
+public class NodeDefaultRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeDefaultRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeDefaultRequest.NodeDefaultRequest(bool)'></a>
+
+## NodeDefaultRequest\(bool\) Constructor
+
+Initializes a new instance of the [NodeDefaultRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeDefaultRequest 'DiGi\.Node\.Classes\.NodeDefaultRequest') class\.
+
+```csharp
+public NodeDefaultRequest(bool isDefault);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeDefaultRequest.NodeDefaultRequest(bool).isDefault'></a>
+
+`isDefault` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the machine is the default machine\.
+
+<a name='DiGi.Node.Classes.NodeDefaultRequest.NodeDefaultRequest(DiGi.Node.Classes.NodeDefaultRequest)'></a>
+
+## NodeDefaultRequest\(NodeDefaultRequest\) Constructor
+
+Initializes a new instance of the [NodeDefaultRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeDefaultRequest 'DiGi\.Node\.Classes\.NodeDefaultRequest') class as a copy of another instance\.
+
+```csharp
+public NodeDefaultRequest(DiGi.Node.Classes.NodeDefaultRequest? nodeDefaultRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeDefaultRequest.NodeDefaultRequest(DiGi.Node.Classes.NodeDefaultRequest).nodeDefaultRequest'></a>
+
+`nodeDefaultRequest` [NodeDefaultRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeDefaultRequest 'DiGi\.Node\.Classes\.NodeDefaultRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeDefaultRequest.NodeDefaultRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeDefaultRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeDefaultRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeDefaultRequest 'DiGi\.Node\.Classes\.NodeDefaultRequest') class from its JSON representation\.
+
+```csharp
+public NodeDefaultRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeDefaultRequest.NodeDefaultRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeDefaultRequest.IsDefault'></a>
+
+## NodeDefaultRequest\.IsDefault Property
+
+Gets the answer whether the machine is the default machine\.
+
+```csharp
+public bool IsDefault { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
 <a name='DiGi.Node.Classes.NodeErrorResult'></a>
 
 ## NodeErrorResult Class
@@ -1562,6 +2430,10 @@ public class NodeErrorResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.I
 ```
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeErrorResult
+
+Derived  
+↳ [NodePackageDisabledResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageDisabledResult 'DiGi\.Node\.Classes\.NodePackageDisabledResult')  
+↳ [NodeUpdateRequiredResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUpdateRequiredResult 'DiGi\.Node\.Classes\.NodeUpdateRequiredResult')
 
 Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
 ### Constructors
@@ -1649,6 +2521,592 @@ public string? Message { get; }
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeEvent'></a>
+
+## NodeEvent Class
+
+One event told to a user or a machine\.
+
+```csharp
+public class NodeEvent : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeEvent
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(DiGi.Node.Classes.NodeEvent)'></a>
+
+## NodeEvent\(NodeEvent\) Constructor
+
+Initializes a new instance of the [NodeEvent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEvent 'DiGi\.Node\.Classes\.NodeEvent') class as a copy of another instance\.
+
+```csharp
+public NodeEvent(DiGi.Node.Classes.NodeEvent? nodeEvent);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(DiGi.Node.Classes.NodeEvent).nodeEvent'></a>
+
+`nodeEvent` [NodeEvent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEvent 'DiGi\.Node\.Classes\.NodeEvent')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string)'></a>
+
+## NodeEvent\(Guid, NodeEventType, NodeEventSeverity, NodeEventActor, Nullable\<Guid\>, Nullable\<Guid\>, string, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, string\) Constructor
+
+Initializes a new instance of the [NodeEvent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEvent 'DiGi\.Node\.Classes\.NodeEvent') class\.
+
+```csharp
+public NodeEvent(System.Guid id, DiGi.Node.Enums.NodeEventType type, DiGi.Node.Enums.NodeEventSeverity severity, DiGi.Node.Enums.NodeEventActor actor, System.Nullable<System.Guid> nodeId, System.Nullable<System.Guid> jobId, string? dataJson, System.Nullable<System.DateTimeOffset> createdAt, System.Nullable<System.DateTimeOffset> readAt, System.Nullable<System.DateTimeOffset> resolvedAt, string? text);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the event\.
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).type'></a>
+
+`type` [NodeEventType](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventType 'DiGi\.Node\.Enums\.NodeEventType')
+
+What happened\.
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).severity'></a>
+
+`severity` [NodeEventSeverity](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventSeverity 'DiGi\.Node\.Enums\.NodeEventSeverity')
+
+How important it is\.
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).actor'></a>
+
+`actor` [NodeEventActor](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventActor 'DiGi\.Node\.Enums\.NodeEventActor')
+
+Who did it\.
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine concerned, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).jobId'></a>
+
+`jobId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The job concerned, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).dataJson'></a>
+
+`dataJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The values of the event, or null when there are none\.
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).createdAt'></a>
+
+`createdAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time it happened, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).readAt'></a>
+
+`readAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time it was read, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).resolvedAt'></a>
+
+`resolvedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time a decision was resolved, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).text'></a>
+
+`text` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The sentence about the event, or null when there is none\.
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeEvent\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeEvent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEvent 'DiGi\.Node\.Classes\.NodeEvent') class from its JSON representation\.
+
+```csharp
+public NodeEvent(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeEvent.Actor'></a>
+
+## NodeEvent\.Actor Property
+
+Gets who did it\.
+
+```csharp
+public DiGi.Node.Enums.NodeEventActor Actor { get; }
+```
+
+#### Property Value
+[NodeEventActor](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventActor 'DiGi\.Node\.Enums\.NodeEventActor')
+
+<a name='DiGi.Node.Classes.NodeEvent.CreatedAt'></a>
+
+## NodeEvent\.CreatedAt Property
+
+Gets the time it happened, or null when it is unknown\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> CreatedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeEvent.DataJson'></a>
+
+## NodeEvent\.DataJson Property
+
+Gets the values of the event, or null when there are none\.
+
+```csharp
+public string? DataJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeEvent.Id'></a>
+
+## NodeEvent\.Id Property
+
+Gets the id of the event\.
+
+```csharp
+public System.Guid Id { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeEvent.JobId'></a>
+
+## NodeEvent\.JobId Property
+
+Gets the job concerned, or null when it is unknown\.
+
+```csharp
+public System.Nullable<System.Guid> JobId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeId'></a>
+
+## NodeEvent\.NodeId Property
+
+Gets the machine concerned, or null when it is unknown\.
+
+```csharp
+public System.Nullable<System.Guid> NodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeEvent.ReadAt'></a>
+
+## NodeEvent\.ReadAt Property
+
+Gets the time it was read, or null when it is unknown\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> ReadAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeEvent.ResolvedAt'></a>
+
+## NodeEvent\.ResolvedAt Property
+
+Gets the time a decision was resolved, or null when it is unknown\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> ResolvedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeEvent.Severity'></a>
+
+## NodeEvent\.Severity Property
+
+Gets how important the event is\.
+
+```csharp
+public DiGi.Node.Enums.NodeEventSeverity Severity { get; }
+```
+
+#### Property Value
+[NodeEventSeverity](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventSeverity 'DiGi\.Node\.Enums\.NodeEventSeverity')
+
+<a name='DiGi.Node.Classes.NodeEvent.Text'></a>
+
+## NodeEvent\.Text Property
+
+Gets the sentence about the event, or null when there is none\.
+
+```csharp
+public string? Text { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeEvent.Type'></a>
+
+## NodeEvent\.Type Property
+
+Gets what happened\.
+
+```csharp
+public DiGi.Node.Enums.NodeEventType Type { get; }
+```
+
+#### Property Value
+[NodeEventType](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventType 'DiGi\.Node\.Enums\.NodeEventType')
+
+<a name='DiGi.Node.Classes.NodeEventReadRequest'></a>
+
+## NodeEventReadRequest Class
+
+Marks events of the caller as read\.
+
+```csharp
+public class NodeEventReadRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeEventReadRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeEventReadRequest.NodeEventReadRequest(DiGi.Node.Classes.NodeEventReadRequest)'></a>
+
+## NodeEventReadRequest\(NodeEventReadRequest\) Constructor
+
+Initializes a new instance of the [NodeEventReadRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEventReadRequest 'DiGi\.Node\.Classes\.NodeEventReadRequest') class as a copy of another instance\.
+
+```csharp
+public NodeEventReadRequest(DiGi.Node.Classes.NodeEventReadRequest? nodeEventReadRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeEventReadRequest.NodeEventReadRequest(DiGi.Node.Classes.NodeEventReadRequest).nodeEventReadRequest'></a>
+
+`nodeEventReadRequest` [NodeEventReadRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEventReadRequest 'DiGi\.Node\.Classes\.NodeEventReadRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeEventReadRequest.NodeEventReadRequest(System.Collections.Generic.IEnumerable_System.Guid_,System.Nullable_System.DateTimeOffset_)'></a>
+
+## NodeEventReadRequest\(IEnumerable\<Guid\>, Nullable\<DateTimeOffset\>\) Constructor
+
+Initializes a new instance of the [NodeEventReadRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEventReadRequest 'DiGi\.Node\.Classes\.NodeEventReadRequest') class\.
+
+```csharp
+public NodeEventReadRequest(System.Collections.Generic.IEnumerable<System.Guid>? ids, System.Nullable<System.DateTimeOffset> upTo);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeEventReadRequest.NodeEventReadRequest(System.Collections.Generic.IEnumerable_System.Guid_,System.Nullable_System.DateTimeOffset_).ids'></a>
+
+`ids` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The ids of the events, or null\.
+
+<a name='DiGi.Node.Classes.NodeEventReadRequest.NodeEventReadRequest(System.Collections.Generic.IEnumerable_System.Guid_,System.Nullable_System.DateTimeOffset_).upTo'></a>
+
+`upTo` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+Marks every event created up to this time, or null\.
+
+<a name='DiGi.Node.Classes.NodeEventReadRequest.NodeEventReadRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeEventReadRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeEventReadRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEventReadRequest 'DiGi\.Node\.Classes\.NodeEventReadRequest') class from its JSON representation\.
+
+```csharp
+public NodeEventReadRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeEventReadRequest.NodeEventReadRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeEventReadRequest.Ids'></a>
+
+## NodeEventReadRequest\.Ids Property
+
+Gets the ids of the events, or null\.
+
+```csharp
+public System.Collections.Generic.List<System.Guid>? Ids { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeEventReadRequest.UpTo'></a>
+
+## NodeEventReadRequest\.UpTo Property
+
+Gets the time up to which every event is marked as read, or null\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> UpTo { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeEventsResult'></a>
+
+## NodeEventsResult Class
+
+A page of events\.
+
+```csharp
+public class NodeEventsResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeEventsResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeEventsResult.NodeEventsResult(DiGi.Node.Classes.NodeEventsResult)'></a>
+
+## NodeEventsResult\(NodeEventsResult\) Constructor
+
+Initializes a new instance of the [NodeEventsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEventsResult 'DiGi\.Node\.Classes\.NodeEventsResult') class as a copy of another instance\.
+
+```csharp
+public NodeEventsResult(DiGi.Node.Classes.NodeEventsResult? nodeEventsResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeEventsResult.NodeEventsResult(DiGi.Node.Classes.NodeEventsResult).nodeEventsResult'></a>
+
+`nodeEventsResult` [NodeEventsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEventsResult 'DiGi\.Node\.Classes\.NodeEventsResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeEventsResult.NodeEventsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeEvent_,string)'></a>
+
+## NodeEventsResult\(IEnumerable\<NodeEvent\>, string\) Constructor
+
+Initializes a new instance of the [NodeEventsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEventsResult 'DiGi\.Node\.Classes\.NodeEventsResult') class\.
+
+```csharp
+public NodeEventsResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeEvent>? nodeEvents, string? cursor);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeEventsResult.NodeEventsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeEvent_,string).nodeEvents'></a>
+
+`nodeEvents` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeEvent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEvent 'DiGi\.Node\.Classes\.NodeEvent')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The events\.
+
+<a name='DiGi.Node.Classes.NodeEventsResult.NodeEventsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeEvent_,string).cursor'></a>
+
+`cursor` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The value to ask for the events after these\.
+
+<a name='DiGi.Node.Classes.NodeEventsResult.NodeEventsResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeEventsResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeEventsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEventsResult 'DiGi\.Node\.Classes\.NodeEventsResult') class from its JSON representation\.
+
+```csharp
+public NodeEventsResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeEventsResult.NodeEventsResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeEventsResult.Cursor'></a>
+
+## NodeEventsResult\.Cursor Property
+
+Gets the value to ask for the events after these\.
+
+```csharp
+public string? Cursor { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeEventsResult.NodeEvents'></a>
+
+## NodeEventsResult\.NodeEvents Property
+
+Gets the events\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeEvent>? NodeEvents { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeEvent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEvent 'DiGi\.Node\.Classes\.NodeEvent')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeEventSummaryResult'></a>
+
+## NodeEventSummaryResult Class
+
+What the bell of the web page shows\.
+
+```csharp
+public class NodeEventSummaryResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeEventSummaryResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeEventSummaryResult.NodeEventSummaryResult(DiGi.Node.Classes.NodeEventSummaryResult)'></a>
+
+## NodeEventSummaryResult\(NodeEventSummaryResult\) Constructor
+
+Initializes a new instance of the [NodeEventSummaryResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEventSummaryResult 'DiGi\.Node\.Classes\.NodeEventSummaryResult') class as a copy of another instance\.
+
+```csharp
+public NodeEventSummaryResult(DiGi.Node.Classes.NodeEventSummaryResult? nodeEventSummaryResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeEventSummaryResult.NodeEventSummaryResult(DiGi.Node.Classes.NodeEventSummaryResult).nodeEventSummaryResult'></a>
+
+`nodeEventSummaryResult` [NodeEventSummaryResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEventSummaryResult 'DiGi\.Node\.Classes\.NodeEventSummaryResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeEventSummaryResult.NodeEventSummaryResult(int,bool,bool)'></a>
+
+## NodeEventSummaryResult\(int, bool, bool\) Constructor
+
+Initializes a new instance of the [NodeEventSummaryResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEventSummaryResult 'DiGi\.Node\.Classes\.NodeEventSummaryResult') class\.
+
+```csharp
+public NodeEventSummaryResult(int unread, bool pinned, bool poll);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeEventSummaryResult.NodeEventSummaryResult(int,bool,bool).unread'></a>
+
+`unread` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of unread warnings, decisions and security events\.
+
+<a name='DiGi.Node.Classes.NodeEventSummaryResult.NodeEventSummaryResult(int,bool,bool).pinned'></a>
+
+`pinned` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether a decision or security event is among them\.
+
+<a name='DiGi.Node.Classes.NodeEventSummaryResult.NodeEventSummaryResult(int,bool,bool).poll'></a>
+
+`poll` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the page should keep asking\.
+
+<a name='DiGi.Node.Classes.NodeEventSummaryResult.NodeEventSummaryResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeEventSummaryResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeEventSummaryResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEventSummaryResult 'DiGi\.Node\.Classes\.NodeEventSummaryResult') class from its JSON representation\.
+
+```csharp
+public NodeEventSummaryResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeEventSummaryResult.NodeEventSummaryResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeEventSummaryResult.Pinned'></a>
+
+## NodeEventSummaryResult\.Pinned Property
+
+Gets the answer whether a decision or security event is among them\.
+
+```csharp
+public bool Pinned { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeEventSummaryResult.Poll'></a>
+
+## NodeEventSummaryResult\.Poll Property
+
+Gets the answer whether the page should keep asking\.
+
+```csharp
+public bool Poll { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeEventSummaryResult.Unread'></a>
+
+## NodeEventSummaryResult\.Unread Property
+
+Gets the number of unread warnings, decisions and security events\.
+
+```csharp
+public int Unread { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 <a name='DiGi.Node.Classes.NodeFitItem'></a>
 
@@ -1904,6 +3362,1223 @@ public System.Collections.Generic.List<DiGi.Node.Classes.NodeFitItem>? NodeFitIt
 
 #### Property Value
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeFitItem](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeFitItem 'DiGi\.Node\.Classes\.NodeFitItem')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest'></a>
+
+## NodeHeartbeatRequest Class
+
+The heartbeat of a machine\.
+
+```csharp
+public class NodeHeartbeatRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeHeartbeatRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(DiGi.Node.Classes.NodeHeartbeatRequest)'></a>
+
+## NodeHeartbeatRequest\(NodeHeartbeatRequest\) Constructor
+
+Initializes a new instance of the [NodeHeartbeatRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeartbeatRequest 'DiGi\.Node\.Classes\.NodeHeartbeatRequest') class as a copy of another instance\.
+
+```csharp
+public NodeHeartbeatRequest(DiGi.Node.Classes.NodeHeartbeatRequest? nodeHeartbeatRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(DiGi.Node.Classes.NodeHeartbeatRequest).nodeHeartbeatRequest'></a>
+
+`nodeHeartbeatRequest` [NodeHeartbeatRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeartbeatRequest 'DiGi\.Node\.Classes\.NodeHeartbeatRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings)'></a>
+
+## NodeHeartbeatRequest\(string, string, string, Nullable\<int\>, string, string, NodeState, NodeBusyReason, Nullable\<bool\>, IEnumerable\<NodeHeldJob\>, NodeBudget, Nullable\<int\>, Nullable\<int\>, string, NodeSpecification, Nullable\<bool\>, Nullable\<int\>, Nullable\<int\>, NodeHeartbeatSettings\) Constructor
+
+Initializes a new instance of the [NodeHeartbeatRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeartbeatRequest 'DiGi\.Node\.Classes\.NodeHeartbeatRequest') class\.
+
+```csharp
+public NodeHeartbeatRequest(string? appVersion, string? workerVersion, string? runtimeVersion, System.Nullable<int> runtimeApi, string? machineName, string? displayName, DiGi.Node.Enums.NodeState state, DiGi.Node.Enums.NodeBusyReason busyReason, System.Nullable<bool> sandboxOk, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeHeldJob>? nodeHeldJobs, DiGi.Node.Classes.NodeBudget? budget, System.Nullable<int> availableMemoryMiB, System.Nullable<int> cpuPercent, string? specificationHash, DiGi.Node.Classes.NodeSpecification? specification, System.Nullable<bool> onBattery, System.Nullable<int> downKbps, System.Nullable<int> rttMs, DiGi.Node.Classes.NodeHeartbeatSettings? settings);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).appVersion'></a>
+
+`appVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the tray application\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).workerVersion'></a>
+
+`workerVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the worker\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).runtimeVersion'></a>
+
+`runtimeVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the \.NET runtime\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).runtimeApi'></a>
+
+`runtimeApi` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The version of the runtime interface packages are loaded against\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).machineName'></a>
+
+`machineName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the computer\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).displayName'></a>
+
+`displayName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name the user gave the machine, or null\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).state'></a>
+
+`state` [NodeState](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeState 'DiGi\.Node\.Enums\.NodeState')
+
+The state of the machine in its own view\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).busyReason'></a>
+
+`busyReason` [NodeBusyReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeBusyReason 'DiGi\.Node\.Enums\.NodeBusyReason')
+
+The reason a busy machine claims nothing\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).sandboxOk'></a>
+
+`sandboxOk` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The result of the last sandbox check\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).nodeHeldJobs'></a>
+
+`nodeHeldJobs` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeHeldJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeldJob 'DiGi\.Node\.Classes\.NodeHeldJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The jobs the machine holds\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).budget'></a>
+
+`budget` [NodeBudget](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeBudget 'DiGi\.Node\.Classes\.NodeBudget')
+
+The machine budget from the tray settings\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).availableMemoryMiB'></a>
+
+`availableMemoryMiB` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The free physical memory in MiB\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).cpuPercent'></a>
+
+`cpuPercent` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The processor use of the whole machine in percent\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).specificationHash'></a>
+
+`specificationHash` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The hash of the current specification\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).specification'></a>
+
+`specification` [NodeSpecification](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSpecification 'DiGi\.Node\.Classes\.NodeSpecification')
+
+The specification, only when its hash changed or the server asked\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).onBattery'></a>
+
+`onBattery` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The answer whether the machine runs on battery\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).downKbps'></a>
+
+`downKbps` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The measured download speed in kbit/s\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).rttMs'></a>
+
+`rttMs` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The measured round trip in milliseconds\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(string,string,string,System.Nullable_int_,string,string,DiGi.Node.Enums.NodeState,DiGi.Node.Enums.NodeBusyReason,System.Nullable_bool_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeHeldJob_,DiGi.Node.Classes.NodeBudget,System.Nullable_int_,System.Nullable_int_,string,DiGi.Node.Classes.NodeSpecification,System.Nullable_bool_,System.Nullable_int_,System.Nullable_int_,DiGi.Node.Classes.NodeHeartbeatSettings).settings'></a>
+
+`settings` [NodeHeartbeatSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeartbeatSettings 'DiGi\.Node\.Classes\.NodeHeartbeatSettings')
+
+The local settings of the tray\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeHeartbeatRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeHeartbeatRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeartbeatRequest 'DiGi\.Node\.Classes\.NodeHeartbeatRequest') class from its JSON representation\.
+
+```csharp
+public NodeHeartbeatRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeartbeatRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.AppVersion'></a>
+
+## NodeHeartbeatRequest\.AppVersion Property
+
+Gets the version of the tray application\.
+
+```csharp
+public string? AppVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.AvailableMemoryMiB'></a>
+
+## NodeHeartbeatRequest\.AvailableMemoryMiB Property
+
+Gets the free physical memory in MiB\.
+
+```csharp
+public System.Nullable<int> AvailableMemoryMiB { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.Budget'></a>
+
+## NodeHeartbeatRequest\.Budget Property
+
+Gets the machine budget from the tray settings\.
+
+```csharp
+public DiGi.Node.Classes.NodeBudget? Budget { get; }
+```
+
+#### Property Value
+[NodeBudget](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeBudget 'DiGi\.Node\.Classes\.NodeBudget')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.BusyReason'></a>
+
+## NodeHeartbeatRequest\.BusyReason Property
+
+Gets the reason a busy machine claims nothing\.
+
+```csharp
+public DiGi.Node.Enums.NodeBusyReason BusyReason { get; }
+```
+
+#### Property Value
+[NodeBusyReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeBusyReason 'DiGi\.Node\.Enums\.NodeBusyReason')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.CpuPercent'></a>
+
+## NodeHeartbeatRequest\.CpuPercent Property
+
+Gets the processor use of the whole machine in percent\.
+
+```csharp
+public System.Nullable<int> CpuPercent { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.DisplayName'></a>
+
+## NodeHeartbeatRequest\.DisplayName Property
+
+Gets the name the user gave the machine, or null\.
+
+```csharp
+public string? DisplayName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.DownKbps'></a>
+
+## NodeHeartbeatRequest\.DownKbps Property
+
+Gets the measured download speed in kbit/s\.
+
+```csharp
+public System.Nullable<int> DownKbps { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.MachineName'></a>
+
+## NodeHeartbeatRequest\.MachineName Property
+
+Gets the name of the computer\.
+
+```csharp
+public string? MachineName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.NodeHeldJobs'></a>
+
+## NodeHeartbeatRequest\.NodeHeldJobs Property
+
+Gets the jobs the machine holds\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeHeldJob>? NodeHeldJobs { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeHeldJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeldJob 'DiGi\.Node\.Classes\.NodeHeldJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.OnBattery'></a>
+
+## NodeHeartbeatRequest\.OnBattery Property
+
+Gets the answer whether the machine runs on battery\.
+
+```csharp
+public System.Nullable<bool> OnBattery { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.RttMs'></a>
+
+## NodeHeartbeatRequest\.RttMs Property
+
+Gets the measured round trip in milliseconds\.
+
+```csharp
+public System.Nullable<int> RttMs { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.RuntimeApi'></a>
+
+## NodeHeartbeatRequest\.RuntimeApi Property
+
+Gets the version of the runtime interface packages are loaded against\.
+
+```csharp
+public System.Nullable<int> RuntimeApi { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.RuntimeVersion'></a>
+
+## NodeHeartbeatRequest\.RuntimeVersion Property
+
+Gets the version of the \.NET runtime\.
+
+```csharp
+public string? RuntimeVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.SandboxOk'></a>
+
+## NodeHeartbeatRequest\.SandboxOk Property
+
+Gets the result of the last sandbox check\.
+
+```csharp
+public System.Nullable<bool> SandboxOk { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.Settings'></a>
+
+## NodeHeartbeatRequest\.Settings Property
+
+Gets the local settings of the tray\.
+
+```csharp
+public DiGi.Node.Classes.NodeHeartbeatSettings? Settings { get; }
+```
+
+#### Property Value
+[NodeHeartbeatSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeartbeatSettings 'DiGi\.Node\.Classes\.NodeHeartbeatSettings')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.Specification'></a>
+
+## NodeHeartbeatRequest\.Specification Property
+
+Gets the specification, only when its hash changed or the server asked\.
+
+```csharp
+public DiGi.Node.Classes.NodeSpecification? Specification { get; }
+```
+
+#### Property Value
+[NodeSpecification](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSpecification 'DiGi\.Node\.Classes\.NodeSpecification')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.SpecificationHash'></a>
+
+## NodeHeartbeatRequest\.SpecificationHash Property
+
+Gets the hash of the current specification\.
+
+```csharp
+public string? SpecificationHash { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.State'></a>
+
+## NodeHeartbeatRequest\.State Property
+
+Gets the state of the machine in its own view\.
+
+```csharp
+public DiGi.Node.Enums.NodeState State { get; }
+```
+
+#### Property Value
+[NodeState](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeState 'DiGi\.Node\.Enums\.NodeState')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatRequest.WorkerVersion'></a>
+
+## NodeHeartbeatRequest\.WorkerVersion Property
+
+Gets the version of the worker\.
+
+```csharp
+public string? WorkerVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult'></a>
+
+## NodeHeartbeatResult Class
+
+The answer to a heartbeat\.
+
+```csharp
+public class NodeHeartbeatResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeHeartbeatResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string)'></a>
+
+## NodeHeartbeatResult\(bool, IEnumerable\<NodeJobCancellation\>, string, string, Nullable\<int\>, string, Nullable\<DateTimeOffset\>, string, int, int, string, int, long, long, int, int, int, bool, bool, string\) Constructor
+
+Initializes a new instance of the [NodeHeartbeatResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeartbeatResult 'DiGi\.Node\.Classes\.NodeHeartbeatResult') class\.
+
+```csharp
+public NodeHeartbeatResult(bool jobAvailable, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeJobCancellation>? nodeJobCancellations, string? minimumVersion, string? latestVersion, System.Nullable<int> minimumWindowsBuild, string? nextMinimumVersion, System.Nullable<System.DateTimeOffset> nextMinimumVersionAt, string? problemReportAddress, int nextHeartbeatSeconds, int maxWaitSeconds, string? displayName, int keyListSerial, long accessSerial, long eventSerial, int leaseSeconds, int resumeWindowSeconds, int resumeLimitSeconds, bool specificationRequested, bool consentRequested, string? code);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).jobAvailable'></a>
+
+`jobAvailable` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether there is a job the machine could claim\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).nodeJobCancellations'></a>
+
+`nodeJobCancellations` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeJobCancellation](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCancellation 'DiGi\.Node\.Classes\.NodeJobCancellation')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The jobs the machine must stop\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).minimumVersion'></a>
+
+`minimumVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The lowest tray version that gets jobs\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).latestVersion'></a>
+
+`latestVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The newest released tray version\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).minimumWindowsBuild'></a>
+
+`minimumWindowsBuild` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The lowest Windows build that gets jobs\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).nextMinimumVersion'></a>
+
+`nextMinimumVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The announced next minimum version\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).nextMinimumVersionAt'></a>
+
+`nextMinimumVersionAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the next minimum version applies\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).problemReportAddress'></a>
+
+`problemReportAddress` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Where problems are reported\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).nextHeartbeatSeconds'></a>
+
+`nextHeartbeatSeconds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of seconds to the next heartbeat of an idle machine\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).maxWaitSeconds'></a>
+
+`maxWaitSeconds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The longest time a heartbeat may be held, zero to poll\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).displayName'></a>
+
+`displayName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the machine as the server holds it\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).keyListSerial'></a>
+
+`keyListSerial` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The serial of the current server key list\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).accessSerial'></a>
+
+`accessSerial` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The serial of the access grants of the machine\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).eventSerial'></a>
+
+`eventSerial` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The serial of the events about the machine\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).leaseSeconds'></a>
+
+`leaseSeconds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of seconds a claim stays valid without progress\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).resumeWindowSeconds'></a>
+
+`resumeWindowSeconds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of seconds an interrupted job waits for its machine only\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).resumeLimitSeconds'></a>
+
+`resumeLimitSeconds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of seconds after which an interrupted job cannot be resumed\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).specificationRequested'></a>
+
+`specificationRequested` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the server asks for the specification\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).consentRequested'></a>
+
+`consentRequested` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the server asks for the signed consent again\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(bool,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJobCancellation_,string,string,System.Nullable_int_,string,System.Nullable_System.DateTimeOffset_,string,int,int,string,int,long,long,int,int,int,bool,bool,string).code'></a>
+
+`code` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The reason no job is given, for example that the node service is disabled, or null\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(DiGi.Node.Classes.NodeHeartbeatResult)'></a>
+
+## NodeHeartbeatResult\(NodeHeartbeatResult\) Constructor
+
+Initializes a new instance of the [NodeHeartbeatResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeartbeatResult 'DiGi\.Node\.Classes\.NodeHeartbeatResult') class as a copy of another instance\.
+
+```csharp
+public NodeHeartbeatResult(DiGi.Node.Classes.NodeHeartbeatResult? nodeHeartbeatResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(DiGi.Node.Classes.NodeHeartbeatResult).nodeHeartbeatResult'></a>
+
+`nodeHeartbeatResult` [NodeHeartbeatResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeartbeatResult 'DiGi\.Node\.Classes\.NodeHeartbeatResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeHeartbeatResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeHeartbeatResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeartbeatResult 'DiGi\.Node\.Classes\.NodeHeartbeatResult') class from its JSON representation\.
+
+```csharp
+public NodeHeartbeatResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeHeartbeatResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.AccessSerial'></a>
+
+## NodeHeartbeatResult\.AccessSerial Property
+
+Gets the serial of the access grants of the machine\.
+
+```csharp
+public long AccessSerial { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.Code'></a>
+
+## NodeHeartbeatResult\.Code Property
+
+Gets the reason no job is given, for example that the node service is disabled, or null\.
+
+```csharp
+public string? Code { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.ConsentRequested'></a>
+
+## NodeHeartbeatResult\.ConsentRequested Property
+
+Gets the answer whether the server asks for the signed consent again\.
+
+```csharp
+public bool ConsentRequested { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.DisplayName'></a>
+
+## NodeHeartbeatResult\.DisplayName Property
+
+Gets the name of the machine as the server holds it\.
+
+```csharp
+public string? DisplayName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.EventSerial'></a>
+
+## NodeHeartbeatResult\.EventSerial Property
+
+Gets the serial of the events about the machine\.
+
+```csharp
+public long EventSerial { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.JobAvailable'></a>
+
+## NodeHeartbeatResult\.JobAvailable Property
+
+Gets the answer whether there is a job the machine could claim\.
+
+```csharp
+public bool JobAvailable { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.KeyListSerial'></a>
+
+## NodeHeartbeatResult\.KeyListSerial Property
+
+Gets the serial of the current server key list\.
+
+```csharp
+public int KeyListSerial { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.LatestVersion'></a>
+
+## NodeHeartbeatResult\.LatestVersion Property
+
+Gets the newest released tray version\.
+
+```csharp
+public string? LatestVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.LeaseSeconds'></a>
+
+## NodeHeartbeatResult\.LeaseSeconds Property
+
+Gets the number of seconds a claim stays valid without progress\.
+
+```csharp
+public int LeaseSeconds { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.MaxWaitSeconds'></a>
+
+## NodeHeartbeatResult\.MaxWaitSeconds Property
+
+Gets the longest time a heartbeat may be held, zero to poll\.
+
+```csharp
+public int MaxWaitSeconds { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.MinimumVersion'></a>
+
+## NodeHeartbeatResult\.MinimumVersion Property
+
+Gets the lowest tray version that gets jobs\.
+
+```csharp
+public string? MinimumVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.MinimumWindowsBuild'></a>
+
+## NodeHeartbeatResult\.MinimumWindowsBuild Property
+
+Gets the lowest Windows build that gets jobs\.
+
+```csharp
+public System.Nullable<int> MinimumWindowsBuild { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NextHeartbeatSeconds'></a>
+
+## NodeHeartbeatResult\.NextHeartbeatSeconds Property
+
+Gets the number of seconds to the next heartbeat of an idle machine\.
+
+```csharp
+public int NextHeartbeatSeconds { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NextMinimumVersion'></a>
+
+## NodeHeartbeatResult\.NextMinimumVersion Property
+
+Gets the announced next minimum version\.
+
+```csharp
+public string? NextMinimumVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NextMinimumVersionAt'></a>
+
+## NodeHeartbeatResult\.NextMinimumVersionAt Property
+
+Gets the time the next minimum version applies\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> NextMinimumVersionAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.NodeJobCancellations'></a>
+
+## NodeHeartbeatResult\.NodeJobCancellations Property
+
+Gets the jobs the machine must stop\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeJobCancellation>? NodeJobCancellations { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeJobCancellation](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCancellation 'DiGi\.Node\.Classes\.NodeJobCancellation')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.ProblemReportAddress'></a>
+
+## NodeHeartbeatResult\.ProblemReportAddress Property
+
+Gets where problems are reported\.
+
+```csharp
+public string? ProblemReportAddress { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.ResumeLimitSeconds'></a>
+
+## NodeHeartbeatResult\.ResumeLimitSeconds Property
+
+Gets the number of seconds after which an interrupted job cannot be resumed\.
+
+```csharp
+public int ResumeLimitSeconds { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.ResumeWindowSeconds'></a>
+
+## NodeHeartbeatResult\.ResumeWindowSeconds Property
+
+Gets the number of seconds an interrupted job waits for its machine only\.
+
+```csharp
+public int ResumeWindowSeconds { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatResult.SpecificationRequested'></a>
+
+## NodeHeartbeatResult\.SpecificationRequested Property
+
+Gets the answer whether the server asks for the specification\.
+
+```csharp
+public bool SpecificationRequested { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings'></a>
+
+## NodeHeartbeatSettings Class
+
+The local settings of the tray, sent with a heartbeat\.
+
+```csharp
+public class NodeHeartbeatSettings : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeHeartbeatSettings
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.NodeHeartbeatSettings(DiGi.Node.Classes.NodeHeartbeatSettings)'></a>
+
+## NodeHeartbeatSettings\(NodeHeartbeatSettings\) Constructor
+
+Initializes a new instance of the [NodeHeartbeatSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeartbeatSettings 'DiGi\.Node\.Classes\.NodeHeartbeatSettings') class as a copy of another instance\.
+
+```csharp
+public NodeHeartbeatSettings(DiGi.Node.Classes.NodeHeartbeatSettings? nodeHeartbeatSettings);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.NodeHeartbeatSettings(DiGi.Node.Classes.NodeHeartbeatSettings).nodeHeartbeatSettings'></a>
+
+`nodeHeartbeatSettings` [NodeHeartbeatSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeartbeatSettings 'DiGi\.Node\.Classes\.NodeHeartbeatSettings')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.NodeHeartbeatSettings(System.Nullable_int_,System.Nullable_int_,bool,bool,bool,bool)'></a>
+
+## NodeHeartbeatSettings\(Nullable\<int\>, Nullable\<int\>, bool, bool, bool, bool\) Constructor
+
+Initializes a new instance of the [NodeHeartbeatSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeartbeatSettings 'DiGi\.Node\.Classes\.NodeHeartbeatSettings') class\.
+
+```csharp
+public NodeHeartbeatSettings(System.Nullable<int> maxCpuPercent, System.Nullable<int> maxMemoryPercent, bool onlyWhenIdle, bool runOnBattery, bool acceptSharedJobs, bool ownerJobsFirst);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.NodeHeartbeatSettings(System.Nullable_int_,System.Nullable_int_,bool,bool,bool,bool).maxCpuPercent'></a>
+
+`maxCpuPercent` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The largest share of the processor jobs may use in percent, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.NodeHeartbeatSettings(System.Nullable_int_,System.Nullable_int_,bool,bool,bool,bool).maxMemoryPercent'></a>
+
+`maxMemoryPercent` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The largest share of the memory jobs may use in percent, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.NodeHeartbeatSettings(System.Nullable_int_,System.Nullable_int_,bool,bool,bool,bool).onlyWhenIdle'></a>
+
+`onlyWhenIdle` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether jobs run only while nobody uses the PC\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.NodeHeartbeatSettings(System.Nullable_int_,System.Nullable_int_,bool,bool,bool,bool).runOnBattery'></a>
+
+`runOnBattery` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether jobs run on battery\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.NodeHeartbeatSettings(System.Nullable_int_,System.Nullable_int_,bool,bool,bool,bool).acceptSharedJobs'></a>
+
+`acceptSharedJobs` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether jobs of other accounts are taken; in a heartbeat it can only switch sharing off\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.NodeHeartbeatSettings(System.Nullable_int_,System.Nullable_int_,bool,bool,bool,bool).ownerJobsFirst'></a>
+
+`ownerJobsFirst` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether jobs of the owner go first\.
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.NodeHeartbeatSettings(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeHeartbeatSettings\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeHeartbeatSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeartbeatSettings 'DiGi\.Node\.Classes\.NodeHeartbeatSettings') class from its JSON representation\.
+
+```csharp
+public NodeHeartbeatSettings(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.NodeHeartbeatSettings(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.AcceptSharedJobs'></a>
+
+## NodeHeartbeatSettings\.AcceptSharedJobs Property
+
+Gets whether jobs of other accounts are taken; in a heartbeat it can only switch sharing off\.
+
+```csharp
+public bool AcceptSharedJobs { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.MaxCpuPercent'></a>
+
+## NodeHeartbeatSettings\.MaxCpuPercent Property
+
+Gets the largest share of the processor jobs may use in percent, or null when it is unknown\.
+
+```csharp
+public System.Nullable<int> MaxCpuPercent { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.MaxMemoryPercent'></a>
+
+## NodeHeartbeatSettings\.MaxMemoryPercent Property
+
+Gets the largest share of the memory jobs may use in percent, or null when it is unknown\.
+
+```csharp
+public System.Nullable<int> MaxMemoryPercent { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.OnlyWhenIdle'></a>
+
+## NodeHeartbeatSettings\.OnlyWhenIdle Property
+
+Gets whether jobs run only while nobody uses the PC\.
+
+```csharp
+public bool OnlyWhenIdle { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.OwnerJobsFirst'></a>
+
+## NodeHeartbeatSettings\.OwnerJobsFirst Property
+
+Gets whether jobs of the owner go first\.
+
+```csharp
+public bool OwnerJobsFirst { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeHeartbeatSettings.RunOnBattery'></a>
+
+## NodeHeartbeatSettings\.RunOnBattery Property
+
+Gets whether jobs run on battery\.
+
+```csharp
+public bool RunOnBattery { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeHeldJob'></a>
+
+## NodeHeldJob Class
+
+A job a machine holds, named in its heartbeat\.
+
+```csharp
+public class NodeHeldJob : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeHeldJob
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeHeldJob.NodeHeldJob(DiGi.Node.Classes.NodeHeldJob)'></a>
+
+## NodeHeldJob\(NodeHeldJob\) Constructor
+
+Initializes a new instance of the [NodeHeldJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeldJob 'DiGi\.Node\.Classes\.NodeHeldJob') class as a copy of another instance\.
+
+```csharp
+public NodeHeldJob(DiGi.Node.Classes.NodeHeldJob? nodeHeldJob);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeHeldJob.NodeHeldJob(DiGi.Node.Classes.NodeHeldJob).nodeHeldJob'></a>
+
+`nodeHeldJob` [NodeHeldJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeldJob 'DiGi\.Node\.Classes\.NodeHeldJob')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeHeldJob.NodeHeldJob(System.Guid,System.Guid)'></a>
+
+## NodeHeldJob\(Guid, Guid\) Constructor
+
+Initializes a new instance of the [NodeHeldJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeldJob 'DiGi\.Node\.Classes\.NodeHeldJob') class\.
+
+```csharp
+public NodeHeldJob(System.Guid jobId, System.Guid claimId);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeHeldJob.NodeHeldJob(System.Guid,System.Guid).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the job\.
+
+<a name='DiGi.Node.Classes.NodeHeldJob.NodeHeldJob(System.Guid,System.Guid).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the claim\.
+
+<a name='DiGi.Node.Classes.NodeHeldJob.NodeHeldJob(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeHeldJob\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeHeldJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeHeldJob 'DiGi\.Node\.Classes\.NodeHeldJob') class from its JSON representation\.
+
+```csharp
+public NodeHeldJob(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeHeldJob.NodeHeldJob(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeHeldJob.ClaimId'></a>
+
+## NodeHeldJob\.ClaimId Property
+
+Gets the id of the claim\.
+
+```csharp
+public System.Guid ClaimId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeHeldJob.JobId'></a>
+
+## NodeHeldJob\.JobId Property
+
+Gets the id of the job\.
+
+```csharp
+public System.Guid JobId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeIdResult'></a>
+
+## NodeIdResult Class
+
+Answers with the id of the machine an action applied to\.
+
+```csharp
+public class NodeIdResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeIdResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeIdResult.NodeIdResult(DiGi.Node.Classes.NodeIdResult)'></a>
+
+## NodeIdResult\(NodeIdResult\) Constructor
+
+Initializes a new instance of the [NodeIdResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeIdResult 'DiGi\.Node\.Classes\.NodeIdResult') class as a copy of another instance\.
+
+```csharp
+public NodeIdResult(DiGi.Node.Classes.NodeIdResult? nodeIdResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeIdResult.NodeIdResult(DiGi.Node.Classes.NodeIdResult).nodeIdResult'></a>
+
+`nodeIdResult` [NodeIdResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeIdResult 'DiGi\.Node\.Classes\.NodeIdResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeIdResult.NodeIdResult(System.Guid)'></a>
+
+## NodeIdResult\(Guid\) Constructor
+
+Initializes a new instance of the [NodeIdResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeIdResult 'DiGi\.Node\.Classes\.NodeIdResult') class\.
+
+```csharp
+public NodeIdResult(System.Guid nodeId);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeIdResult.NodeIdResult(System.Guid).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the machine\.
+
+<a name='DiGi.Node.Classes.NodeIdResult.NodeIdResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeIdResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeIdResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeIdResult 'DiGi\.Node\.Classes\.NodeIdResult') class from its JSON representation\.
+
+```csharp
+public NodeIdResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeIdResult.NodeIdResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeIdResult.NodeId'></a>
+
+## NodeIdResult\.NodeId Property
+
+Gets the id of the machine\.
+
+```csharp
+public System.Guid NodeId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 <a name='DiGi.Node.Classes.NodeJob'></a>
 
@@ -2517,6 +5192,1585 @@ public int UserId { get; }
 #### Property Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+<a name='DiGi.Node.Classes.NodeJobAbandonRequest'></a>
+
+## NodeJobAbandonRequest Class
+
+Hands a job back before the machine shuts down, sleeps, exits or updates\.
+
+```csharp
+public class NodeJobAbandonRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeJobAbandonRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobAbandonRequest.NodeJobAbandonRequest(DiGi.Node.Classes.NodeJobAbandonRequest)'></a>
+
+## NodeJobAbandonRequest\(NodeJobAbandonRequest\) Constructor
+
+Initializes a new instance of the [NodeJobAbandonRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobAbandonRequest 'DiGi\.Node\.Classes\.NodeJobAbandonRequest') class as a copy of another instance\.
+
+```csharp
+public NodeJobAbandonRequest(DiGi.Node.Classes.NodeJobAbandonRequest? nodeJobAbandonRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobAbandonRequest.NodeJobAbandonRequest(DiGi.Node.Classes.NodeJobAbandonRequest).nodeJobAbandonRequest'></a>
+
+`nodeJobAbandonRequest` [NodeJobAbandonRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobAbandonRequest 'DiGi\.Node\.Classes\.NodeJobAbandonRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobAbandonRequest.NodeJobAbandonRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,bool,DiGi.Node.Classes.NodeJobMeasures)'></a>
+
+## NodeJobAbandonRequest\(Guid, NodeJobReason, bool, NodeJobMeasures\) Constructor
+
+Initializes a new instance of the [NodeJobAbandonRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobAbandonRequest 'DiGi\.Node\.Classes\.NodeJobAbandonRequest') class\.
+
+```csharp
+public NodeJobAbandonRequest(System.Guid claimId, DiGi.Node.Enums.NodeJobReason reason, bool workerAlive, DiGi.Node.Classes.NodeJobMeasures? measures);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobAbandonRequest.NodeJobAbandonRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,bool,DiGi.Node.Classes.NodeJobMeasures).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the claim\.
+
+<a name='DiGi.Node.Classes.NodeJobAbandonRequest.NodeJobAbandonRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,bool,DiGi.Node.Classes.NodeJobMeasures).reason'></a>
+
+`reason` [NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+Why the job is handed back\.
+
+<a name='DiGi.Node.Classes.NodeJobAbandonRequest.NodeJobAbandonRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,bool,DiGi.Node.Classes.NodeJobMeasures).workerAlive'></a>
+
+`workerAlive` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the worker process still runs\.
+
+<a name='DiGi.Node.Classes.NodeJobAbandonRequest.NodeJobAbandonRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,bool,DiGi.Node.Classes.NodeJobMeasures).measures'></a>
+
+`measures` [NodeJobMeasures](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobMeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
+
+What the job really used, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeJobAbandonRequest.NodeJobAbandonRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobAbandonRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobAbandonRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobAbandonRequest 'DiGi\.Node\.Classes\.NodeJobAbandonRequest') class from its JSON representation\.
+
+```csharp
+public NodeJobAbandonRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobAbandonRequest.NodeJobAbandonRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobAbandonRequest.ClaimId'></a>
+
+## NodeJobAbandonRequest\.ClaimId Property
+
+Gets the id of the claim\.
+
+```csharp
+public System.Guid ClaimId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobAbandonRequest.Measures'></a>
+
+## NodeJobAbandonRequest\.Measures Property
+
+Gets what the job really used, or null when it is unknown\.
+
+```csharp
+public DiGi.Node.Classes.NodeJobMeasures? Measures { get; }
+```
+
+#### Property Value
+[NodeJobMeasures](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobMeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
+
+<a name='DiGi.Node.Classes.NodeJobAbandonRequest.Reason'></a>
+
+## NodeJobAbandonRequest\.Reason Property
+
+Gets why the job is handed back\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobReason Reason { get; }
+```
+
+#### Property Value
+[NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+<a name='DiGi.Node.Classes.NodeJobAbandonRequest.WorkerAlive'></a>
+
+## NodeJobAbandonRequest\.WorkerAlive Property
+
+Gets the answer whether the worker process still runs\.
+
+```csharp
+public bool WorkerAlive { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeJobCanceledRequest'></a>
+
+## NodeJobCanceledRequest Class
+
+Acknowledges a cancellation, or reports one made at the machine\.
+
+```csharp
+public class NodeJobCanceledRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeJobCanceledRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobCanceledRequest.NodeJobCanceledRequest(DiGi.Node.Classes.NodeJobCanceledRequest)'></a>
+
+## NodeJobCanceledRequest\(NodeJobCanceledRequest\) Constructor
+
+Initializes a new instance of the [NodeJobCanceledRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCanceledRequest 'DiGi\.Node\.Classes\.NodeJobCanceledRequest') class as a copy of another instance\.
+
+```csharp
+public NodeJobCanceledRequest(DiGi.Node.Classes.NodeJobCanceledRequest? nodeJobCanceledRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobCanceledRequest.NodeJobCanceledRequest(DiGi.Node.Classes.NodeJobCanceledRequest).nodeJobCanceledRequest'></a>
+
+`nodeJobCanceledRequest` [NodeJobCanceledRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCanceledRequest 'DiGi\.Node\.Classes\.NodeJobCanceledRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobCanceledRequest.NodeJobCanceledRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,string,DiGi.Node.Classes.NodeJobMeasures)'></a>
+
+## NodeJobCanceledRequest\(Guid, NodeJobReason, string, NodeJobMeasures\) Constructor
+
+Initializes a new instance of the [NodeJobCanceledRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCanceledRequest 'DiGi\.Node\.Classes\.NodeJobCanceledRequest') class\.
+
+```csharp
+public NodeJobCanceledRequest(System.Guid claimId, DiGi.Node.Enums.NodeJobReason reason, string? activityJson, DiGi.Node.Classes.NodeJobMeasures? measures);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobCanceledRequest.NodeJobCanceledRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,string,DiGi.Node.Classes.NodeJobMeasures).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the claim\.
+
+<a name='DiGi.Node.Classes.NodeJobCanceledRequest.NodeJobCanceledRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,string,DiGi.Node.Classes.NodeJobMeasures).reason'></a>
+
+`reason` [NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+Why the job ended\.
+
+<a name='DiGi.Node.Classes.NodeJobCanceledRequest.NodeJobCanceledRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,string,DiGi.Node.Classes.NodeJobMeasures).activityJson'></a>
+
+`activityJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What the job read and wrote through the broker, or null\.
+
+<a name='DiGi.Node.Classes.NodeJobCanceledRequest.NodeJobCanceledRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,string,DiGi.Node.Classes.NodeJobMeasures).measures'></a>
+
+`measures` [NodeJobMeasures](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobMeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
+
+What the job really used, or null\.
+
+<a name='DiGi.Node.Classes.NodeJobCanceledRequest.NodeJobCanceledRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobCanceledRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobCanceledRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCanceledRequest 'DiGi\.Node\.Classes\.NodeJobCanceledRequest') class from its JSON representation\.
+
+```csharp
+public NodeJobCanceledRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobCanceledRequest.NodeJobCanceledRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobCanceledRequest.ActivityJson'></a>
+
+## NodeJobCanceledRequest\.ActivityJson Property
+
+Gets what the job read and wrote through the broker, or null\.
+
+```csharp
+public string? ActivityJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobCanceledRequest.ClaimId'></a>
+
+## NodeJobCanceledRequest\.ClaimId Property
+
+Gets the id of the claim\.
+
+```csharp
+public System.Guid ClaimId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobCanceledRequest.Measures'></a>
+
+## NodeJobCanceledRequest\.Measures Property
+
+Gets what the job really used, or null\.
+
+```csharp
+public DiGi.Node.Classes.NodeJobMeasures? Measures { get; }
+```
+
+#### Property Value
+[NodeJobMeasures](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobMeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
+
+<a name='DiGi.Node.Classes.NodeJobCanceledRequest.Reason'></a>
+
+## NodeJobCanceledRequest\.Reason Property
+
+Gets why the job ended\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobReason Reason { get; }
+```
+
+#### Property Value
+[NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+<a name='DiGi.Node.Classes.NodeJobCancellation'></a>
+
+## NodeJobCancellation Class
+
+A job a machine must stop\.
+
+```csharp
+public class NodeJobCancellation : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeJobCancellation
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobCancellation.NodeJobCancellation(DiGi.Node.Classes.NodeJobCancellation)'></a>
+
+## NodeJobCancellation\(NodeJobCancellation\) Constructor
+
+Initializes a new instance of the [NodeJobCancellation](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCancellation 'DiGi\.Node\.Classes\.NodeJobCancellation') class as a copy of another instance\.
+
+```csharp
+public NodeJobCancellation(DiGi.Node.Classes.NodeJobCancellation? nodeJobCancellation);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobCancellation.NodeJobCancellation(DiGi.Node.Classes.NodeJobCancellation).nodeJobCancellation'></a>
+
+`nodeJobCancellation` [NodeJobCancellation](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCancellation 'DiGi\.Node\.Classes\.NodeJobCancellation')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobCancellation.NodeJobCancellation(System.Guid,DiGi.Node.Enums.NodeJobReason)'></a>
+
+## NodeJobCancellation\(Guid, NodeJobReason\) Constructor
+
+Initializes a new instance of the [NodeJobCancellation](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCancellation 'DiGi\.Node\.Classes\.NodeJobCancellation') class\.
+
+```csharp
+public NodeJobCancellation(System.Guid jobId, DiGi.Node.Enums.NodeJobReason reason);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobCancellation.NodeJobCancellation(System.Guid,DiGi.Node.Enums.NodeJobReason).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the job\.
+
+<a name='DiGi.Node.Classes.NodeJobCancellation.NodeJobCancellation(System.Guid,DiGi.Node.Enums.NodeJobReason).reason'></a>
+
+`reason` [NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+Why the job must be stopped; a job stopped by the operator is ended without a grace period\.
+
+<a name='DiGi.Node.Classes.NodeJobCancellation.NodeJobCancellation(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobCancellation\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobCancellation](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCancellation 'DiGi\.Node\.Classes\.NodeJobCancellation') class from its JSON representation\.
+
+```csharp
+public NodeJobCancellation(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobCancellation.NodeJobCancellation(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobCancellation.JobId'></a>
+
+## NodeJobCancellation\.JobId Property
+
+Gets the id of the job\.
+
+```csharp
+public System.Guid JobId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobCancellation.Reason'></a>
+
+## NodeJobCancellation\.Reason Property
+
+Gets why the job must be stopped; a job stopped by the operator is ended without a grace period\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobReason Reason { get; }
+```
+
+#### Property Value
+[NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult'></a>
+
+## NodeJobClaimResult Class
+
+A job given to a machine\.
+
+```csharp
+public class NodeJobClaimResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeJobClaimResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(DiGi.Node.Classes.NodeJobClaimResult)'></a>
+
+## NodeJobClaimResult\(NodeJobClaimResult\) Constructor
+
+Initializes a new instance of the [NodeJobClaimResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobClaimResult 'DiGi\.Node\.Classes\.NodeJobClaimResult') class as a copy of another instance\.
+
+```csharp
+public NodeJobClaimResult(DiGi.Node.Classes.NodeJobClaimResult? nodeJobClaimResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(DiGi.Node.Classes.NodeJobClaimResult).nodeJobClaimResult'></a>
+
+`nodeJobClaimResult` [NodeJobClaimResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobClaimResult 'DiGi\.Node\.Classes\.NodeJobClaimResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation)'></a>
+
+## NodeJobClaimResult\(Guid, Guid, int, int, int, NodeJobOwner, string, int, int, NodePackageReference, string, IEnumerable\<string\>, string, Nullable\<DateTimeOffset\>, PackageExecution, NodeJobLimits, NodeJobReservation\) Constructor
+
+Initializes a new instance of the [NodeJobClaimResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobClaimResult 'DiGi\.Node\.Classes\.NodeJobClaimResult') class\.
+
+```csharp
+public NodeJobClaimResult(System.Guid jobId, System.Guid claimId, int leaseSeconds, int resumeWindowSeconds, int resumeLimitSeconds, DiGi.Node.Classes.NodeJobOwner? jobOwner, string? checkpointJson, int checkpointSeq, int attempt, DiGi.Node.Classes.NodePackageReference? package, string? inputJson, System.Collections.Generic.IEnumerable<string>? capabilities, string? jobToken, System.Nullable<System.DateTimeOffset> jobTokenExpiresAt, DiGi.Node.Classes.PackageExecution? execution, DiGi.Node.Classes.NodeJobLimits? limits, DiGi.Node.Classes.NodeJobReservation? reservation);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the job\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the claim\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).leaseSeconds'></a>
+
+`leaseSeconds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of seconds the claim stays valid without progress\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).resumeWindowSeconds'></a>
+
+`resumeWindowSeconds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of seconds an interrupted job waits for its machine only\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).resumeLimitSeconds'></a>
+
+`resumeLimitSeconds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of seconds after which an interrupted job cannot be resumed\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).jobOwner'></a>
+
+`jobOwner` [NodeJobOwner](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobOwner 'DiGi\.Node\.Classes\.NodeJobOwner')
+
+The account the job belongs to\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).checkpointJson'></a>
+
+`checkpointJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The checkpoint to start from, or null\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).checkpointSeq'></a>
+
+`checkpointSeq` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of the checkpoint\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).attempt'></a>
+
+`attempt` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of this attempt\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).package'></a>
+
+`package` [NodePackageReference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageReference 'DiGi\.Node\.Classes\.NodePackageReference')
+
+The package to run\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).inputJson'></a>
+
+`inputJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The input of the job\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).capabilities'></a>
+
+`capabilities` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+What the job may do\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).jobToken'></a>
+
+`jobToken` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The token of the job\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).jobTokenExpiresAt'></a>
+
+`jobTokenExpiresAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the token expires\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).execution'></a>
+
+`execution` [PackageExecution](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageExecution 'DiGi\.Node\.Classes\.PackageExecution')
+
+How the job may be run again\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).limits'></a>
+
+`limits` [NodeJobLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobLimits 'DiGi\.Node\.Classes\.NodeJobLimits')
+
+The limits of the job\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Guid,System.Guid,int,int,int,DiGi.Node.Classes.NodeJobOwner,string,int,int,DiGi.Node.Classes.NodePackageReference,string,System.Collections.Generic.IEnumerable_string_,string,System.Nullable_System.DateTimeOffset_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.NodeJobLimits,DiGi.Node.Classes.NodeJobReservation).reservation'></a>
+
+`reservation` [NodeJobReservation](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobReservation 'DiGi\.Node\.Classes\.NodeJobReservation')
+
+What the job reserves\.
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobClaimResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobClaimResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobClaimResult 'DiGi\.Node\.Classes\.NodeJobClaimResult') class from its JSON representation\.
+
+```csharp
+public NodeJobClaimResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.NodeJobClaimResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.Attempt'></a>
+
+## NodeJobClaimResult\.Attempt Property
+
+Gets the number of this attempt\.
+
+```csharp
+public int Attempt { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.Capabilities'></a>
+
+## NodeJobClaimResult\.Capabilities Property
+
+Gets what the job may do\.
+
+```csharp
+public System.Collections.Generic.List<string>? Capabilities { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.CheckpointJson'></a>
+
+## NodeJobClaimResult\.CheckpointJson Property
+
+Gets the checkpoint to start from, or null\.
+
+```csharp
+public string? CheckpointJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.CheckpointSeq'></a>
+
+## NodeJobClaimResult\.CheckpointSeq Property
+
+Gets the number of the checkpoint\.
+
+```csharp
+public int CheckpointSeq { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.ClaimId'></a>
+
+## NodeJobClaimResult\.ClaimId Property
+
+Gets the id of the claim\.
+
+```csharp
+public System.Guid ClaimId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.Execution'></a>
+
+## NodeJobClaimResult\.Execution Property
+
+Gets how the job may be run again\.
+
+```csharp
+public DiGi.Node.Classes.PackageExecution? Execution { get; }
+```
+
+#### Property Value
+[PackageExecution](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageExecution 'DiGi\.Node\.Classes\.PackageExecution')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.InputJson'></a>
+
+## NodeJobClaimResult\.InputJson Property
+
+Gets the input of the job\.
+
+```csharp
+public string? InputJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.JobId'></a>
+
+## NodeJobClaimResult\.JobId Property
+
+Gets the id of the job\.
+
+```csharp
+public System.Guid JobId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.JobOwner'></a>
+
+## NodeJobClaimResult\.JobOwner Property
+
+Gets the account the job belongs to\.
+
+```csharp
+public DiGi.Node.Classes.NodeJobOwner? JobOwner { get; }
+```
+
+#### Property Value
+[NodeJobOwner](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobOwner 'DiGi\.Node\.Classes\.NodeJobOwner')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.JobToken'></a>
+
+## NodeJobClaimResult\.JobToken Property
+
+Gets the token of the job\.
+
+```csharp
+public string? JobToken { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.JobTokenExpiresAt'></a>
+
+## NodeJobClaimResult\.JobTokenExpiresAt Property
+
+Gets the time the token expires\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> JobTokenExpiresAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.LeaseSeconds'></a>
+
+## NodeJobClaimResult\.LeaseSeconds Property
+
+Gets the number of seconds the claim stays valid without progress\.
+
+```csharp
+public int LeaseSeconds { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.Limits'></a>
+
+## NodeJobClaimResult\.Limits Property
+
+Gets the limits of the job\.
+
+```csharp
+public DiGi.Node.Classes.NodeJobLimits? Limits { get; }
+```
+
+#### Property Value
+[NodeJobLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobLimits 'DiGi\.Node\.Classes\.NodeJobLimits')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.Package'></a>
+
+## NodeJobClaimResult\.Package Property
+
+Gets the package to run\.
+
+```csharp
+public DiGi.Node.Classes.NodePackageReference? Package { get; }
+```
+
+#### Property Value
+[NodePackageReference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageReference 'DiGi\.Node\.Classes\.NodePackageReference')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.Reservation'></a>
+
+## NodeJobClaimResult\.Reservation Property
+
+Gets what the job reserves\.
+
+```csharp
+public DiGi.Node.Classes.NodeJobReservation? Reservation { get; }
+```
+
+#### Property Value
+[NodeJobReservation](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobReservation 'DiGi\.Node\.Classes\.NodeJobReservation')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.ResumeLimitSeconds'></a>
+
+## NodeJobClaimResult\.ResumeLimitSeconds Property
+
+Gets the number of seconds after which an interrupted job cannot be resumed\.
+
+```csharp
+public int ResumeLimitSeconds { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobClaimResult.ResumeWindowSeconds'></a>
+
+## NodeJobClaimResult\.ResumeWindowSeconds Property
+
+Gets the number of seconds an interrupted job waits for its machine only\.
+
+```csharp
+public int ResumeWindowSeconds { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobCompleteRequest'></a>
+
+## NodeJobCompleteRequest Class
+
+Reports that a job finished\.
+
+```csharp
+public class NodeJobCompleteRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeJobCompleteRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobCompleteRequest.NodeJobCompleteRequest(DiGi.Node.Classes.NodeJobCompleteRequest)'></a>
+
+## NodeJobCompleteRequest\(NodeJobCompleteRequest\) Constructor
+
+Initializes a new instance of the [NodeJobCompleteRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCompleteRequest 'DiGi\.Node\.Classes\.NodeJobCompleteRequest') class as a copy of another instance\.
+
+```csharp
+public NodeJobCompleteRequest(DiGi.Node.Classes.NodeJobCompleteRequest? nodeJobCompleteRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobCompleteRequest.NodeJobCompleteRequest(DiGi.Node.Classes.NodeJobCompleteRequest).nodeJobCompleteRequest'></a>
+
+`nodeJobCompleteRequest` [NodeJobCompleteRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCompleteRequest 'DiGi\.Node\.Classes\.NodeJobCompleteRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobCompleteRequest.NodeJobCompleteRequest(System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures)'></a>
+
+## NodeJobCompleteRequest\(Guid, string, string, NodeJobMeasures\) Constructor
+
+Initializes a new instance of the [NodeJobCompleteRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCompleteRequest 'DiGi\.Node\.Classes\.NodeJobCompleteRequest') class\.
+
+```csharp
+public NodeJobCompleteRequest(System.Guid claimId, string? resultJson, string? activityJson, DiGi.Node.Classes.NodeJobMeasures? measures);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobCompleteRequest.NodeJobCompleteRequest(System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the claim\.
+
+<a name='DiGi.Node.Classes.NodeJobCompleteRequest.NodeJobCompleteRequest(System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures).resultJson'></a>
+
+`resultJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The result of the job, or null when the job produced none\.
+
+<a name='DiGi.Node.Classes.NodeJobCompleteRequest.NodeJobCompleteRequest(System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures).activityJson'></a>
+
+`activityJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What the job read and wrote through the broker, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeJobCompleteRequest.NodeJobCompleteRequest(System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures).measures'></a>
+
+`measures` [NodeJobMeasures](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobMeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
+
+What the job really used, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeJobCompleteRequest.NodeJobCompleteRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobCompleteRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobCompleteRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCompleteRequest 'DiGi\.Node\.Classes\.NodeJobCompleteRequest') class from its JSON representation\.
+
+```csharp
+public NodeJobCompleteRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobCompleteRequest.NodeJobCompleteRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobCompleteRequest.ActivityJson'></a>
+
+## NodeJobCompleteRequest\.ActivityJson Property
+
+Gets what the job read and wrote through the broker, or null when it is unknown\.
+
+```csharp
+public string? ActivityJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobCompleteRequest.ClaimId'></a>
+
+## NodeJobCompleteRequest\.ClaimId Property
+
+Gets the id of the claim\.
+
+```csharp
+public System.Guid ClaimId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobCompleteRequest.Measures'></a>
+
+## NodeJobCompleteRequest\.Measures Property
+
+Gets what the job really used, or null when it is unknown\.
+
+```csharp
+public DiGi.Node.Classes.NodeJobMeasures? Measures { get; }
+```
+
+#### Property Value
+[NodeJobMeasures](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobMeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
+
+<a name='DiGi.Node.Classes.NodeJobCompleteRequest.ResultJson'></a>
+
+## NodeJobCompleteRequest\.ResultJson Property
+
+Gets the result of the job, or null when the job produced none\.
+
+```csharp
+public string? ResultJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest'></a>
+
+## NodeJobCreateRequest Class
+
+Creates a job\.
+
+```csharp
+public class NodeJobCreateRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeJobCreateRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(DiGi.Node.Classes.NodeJobCreateRequest)'></a>
+
+## NodeJobCreateRequest\(NodeJobCreateRequest\) Constructor
+
+Initializes a new instance of the [NodeJobCreateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCreateRequest 'DiGi\.Node\.Classes\.NodeJobCreateRequest') class as a copy of another instance\.
+
+```csharp
+public NodeJobCreateRequest(DiGi.Node.Classes.NodeJobCreateRequest? nodeJobCreateRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(DiGi.Node.Classes.NodeJobCreateRequest).nodeJobCreateRequest'></a>
+
+`nodeJobCreateRequest` [NodeJobCreateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCreateRequest 'DiGi\.Node\.Classes\.NodeJobCreateRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid)'></a>
+
+## NodeJobCreateRequest\(Guid, NodeJobTarget, Nullable\<Guid\>, string, Guid\) Constructor
+
+Initializes a new instance of the [NodeJobCreateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCreateRequest 'DiGi\.Node\.Classes\.NodeJobCreateRequest') class\.
+
+```csharp
+public NodeJobCreateRequest(System.Guid packageId, DiGi.Node.Enums.NodeJobTarget target, System.Nullable<System.Guid> nodeId, string? inputJson, System.Guid requestId);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid).packageId'></a>
+
+`packageId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the package\.
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid).target'></a>
+
+`target` [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+Which machines may run the job\.
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine, when the target is one machine\.
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid).inputJson'></a>
+
+`inputJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The input of the job\.
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid).requestId'></a>
+
+`requestId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+An id of the request; a repeat answers the job it already created\.
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobCreateRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobCreateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCreateRequest 'DiGi\.Node\.Classes\.NodeJobCreateRequest') class from its JSON representation\.
+
+```csharp
+public NodeJobCreateRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.InputJson'></a>
+
+## NodeJobCreateRequest\.InputJson Property
+
+Gets the input of the job\.
+
+```csharp
+public string? InputJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeId'></a>
+
+## NodeJobCreateRequest\.NodeId Property
+
+Gets the machine, when the target is one machine\.
+
+```csharp
+public System.Nullable<System.Guid> NodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.PackageId'></a>
+
+## NodeJobCreateRequest\.PackageId Property
+
+Gets the id of the package\.
+
+```csharp
+public System.Guid PackageId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.RequestId'></a>
+
+## NodeJobCreateRequest\.RequestId Property
+
+Gets an id of the request; a repeat answers the job it already created\.
+
+```csharp
+public System.Guid RequestId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.Target'></a>
+
+## NodeJobCreateRequest\.Target Property
+
+Gets which machines may run the job\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobTarget Target { get; }
+```
+
+#### Property Value
+[NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+<a name='DiGi.Node.Classes.NodeJobDeliveryResult'></a>
+
+## NodeJobDeliveryResult Class
+
+A token that only uploads the outputs of a job that finished after its lease ended\.
+
+```csharp
+public class NodeJobDeliveryResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeJobDeliveryResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobDeliveryResult.NodeJobDeliveryResult(DiGi.Node.Classes.NodeJobDeliveryResult)'></a>
+
+## NodeJobDeliveryResult\(NodeJobDeliveryResult\) Constructor
+
+Initializes a new instance of the [NodeJobDeliveryResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobDeliveryResult 'DiGi\.Node\.Classes\.NodeJobDeliveryResult') class as a copy of another instance\.
+
+```csharp
+public NodeJobDeliveryResult(DiGi.Node.Classes.NodeJobDeliveryResult? nodeJobDeliveryResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobDeliveryResult.NodeJobDeliveryResult(DiGi.Node.Classes.NodeJobDeliveryResult).nodeJobDeliveryResult'></a>
+
+`nodeJobDeliveryResult` [NodeJobDeliveryResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobDeliveryResult 'DiGi\.Node\.Classes\.NodeJobDeliveryResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobDeliveryResult.NodeJobDeliveryResult(string,int)'></a>
+
+## NodeJobDeliveryResult\(string, int\) Constructor
+
+Initializes a new instance of the [NodeJobDeliveryResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobDeliveryResult 'DiGi\.Node\.Classes\.NodeJobDeliveryResult') class\.
+
+```csharp
+public NodeJobDeliveryResult(string? deliveryToken, int expiresIn);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobDeliveryResult.NodeJobDeliveryResult(string,int).deliveryToken'></a>
+
+`deliveryToken` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The token\.
+
+<a name='DiGi.Node.Classes.NodeJobDeliveryResult.NodeJobDeliveryResult(string,int).expiresIn'></a>
+
+`expiresIn` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of seconds it stays valid\.
+
+<a name='DiGi.Node.Classes.NodeJobDeliveryResult.NodeJobDeliveryResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobDeliveryResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobDeliveryResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobDeliveryResult 'DiGi\.Node\.Classes\.NodeJobDeliveryResult') class from its JSON representation\.
+
+```csharp
+public NodeJobDeliveryResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobDeliveryResult.NodeJobDeliveryResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobDeliveryResult.DeliveryToken'></a>
+
+## NodeJobDeliveryResult\.DeliveryToken Property
+
+Gets the token\.
+
+```csharp
+public string? DeliveryToken { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobDeliveryResult.ExpiresIn'></a>
+
+## NodeJobDeliveryResult\.ExpiresIn Property
+
+Gets the number of seconds it stays valid\.
+
+```csharp
+public int ExpiresIn { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobDetailsResult'></a>
+
+## NodeJobDetailsResult Class
+
+One job with its last log lines\.
+
+```csharp
+public class NodeJobDetailsResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeJobDetailsResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_)'></a>
+
+## NodeJobDetailsResult\(NodeJob, IEnumerable\<string\>\) Constructor
+
+Initializes a new instance of the [NodeJobDetailsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobDetailsResult 'DiGi\.Node\.Classes\.NodeJobDetailsResult') class\.
+
+```csharp
+public NodeJobDetailsResult(DiGi.Node.Classes.NodeJob? nodeJob, System.Collections.Generic.IEnumerable<string>? logLines);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_).nodeJob'></a>
+
+`nodeJob` [NodeJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJob 'DiGi\.Node\.Classes\.NodeJob')
+
+The job\.
+
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_).logLines'></a>
+
+`logLines` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The last log lines\.
+
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJobDetailsResult)'></a>
+
+## NodeJobDetailsResult\(NodeJobDetailsResult\) Constructor
+
+Initializes a new instance of the [NodeJobDetailsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobDetailsResult 'DiGi\.Node\.Classes\.NodeJobDetailsResult') class as a copy of another instance\.
+
+```csharp
+public NodeJobDetailsResult(DiGi.Node.Classes.NodeJobDetailsResult? nodeJobDetailsResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJobDetailsResult).nodeJobDetailsResult'></a>
+
+`nodeJobDetailsResult` [NodeJobDetailsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobDetailsResult 'DiGi\.Node\.Classes\.NodeJobDetailsResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobDetailsResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobDetailsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobDetailsResult 'DiGi\.Node\.Classes\.NodeJobDetailsResult') class from its JSON representation\.
+
+```csharp
+public NodeJobDetailsResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.LogLines'></a>
+
+## NodeJobDetailsResult\.LogLines Property
+
+Gets the last log lines\.
+
+```csharp
+public System.Collections.Generic.List<string>? LogLines { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJob'></a>
+
+## NodeJobDetailsResult\.NodeJob Property
+
+Gets the job\.
+
+```csharp
+public DiGi.Node.Classes.NodeJob? NodeJob { get; }
+```
+
+#### Property Value
+[NodeJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJob 'DiGi\.Node\.Classes\.NodeJob')
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest'></a>
+
+## NodeJobFailRequest Class
+
+Reports that a job failed\.
+
+```csharp
+public class NodeJobFailRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeJobFailRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.NodeJobFailRequest(DiGi.Node.Classes.NodeJobFailRequest)'></a>
+
+## NodeJobFailRequest\(NodeJobFailRequest\) Constructor
+
+Initializes a new instance of the [NodeJobFailRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobFailRequest 'DiGi\.Node\.Classes\.NodeJobFailRequest') class as a copy of another instance\.
+
+```csharp
+public NodeJobFailRequest(DiGi.Node.Classes.NodeJobFailRequest? nodeJobFailRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.NodeJobFailRequest(DiGi.Node.Classes.NodeJobFailRequest).nodeJobFailRequest'></a>
+
+`nodeJobFailRequest` [NodeJobFailRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobFailRequest 'DiGi\.Node\.Classes\.NodeJobFailRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.NodeJobFailRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,string,DiGi.Node.Classes.NodeJobMeasures)'></a>
+
+## NodeJobFailRequest\(Guid, NodeJobReason, string, string, string, string, NodeJobMeasures\) Constructor
+
+Initializes a new instance of the [NodeJobFailRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobFailRequest 'DiGi\.Node\.Classes\.NodeJobFailRequest') class\.
+
+```csharp
+public NodeJobFailRequest(System.Guid claimId, DiGi.Node.Enums.NodeJobReason reason, string? errorType, string? message, string? details, string? activityJson, DiGi.Node.Classes.NodeJobMeasures? measures);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.NodeJobFailRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,string,DiGi.Node.Classes.NodeJobMeasures).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the claim\.
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.NodeJobFailRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,string,DiGi.Node.Classes.NodeJobMeasures).reason'></a>
+
+`reason` [NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+Why the job failed\.
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.NodeJobFailRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,string,DiGi.Node.Classes.NodeJobMeasures).errorType'></a>
+
+`errorType` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The type of the error, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.NodeJobFailRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,string,DiGi.Node.Classes.NodeJobMeasures).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The message of the error, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.NodeJobFailRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,string,DiGi.Node.Classes.NodeJobMeasures).details'></a>
+
+`details` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Further details of the error, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.NodeJobFailRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,string,DiGi.Node.Classes.NodeJobMeasures).activityJson'></a>
+
+`activityJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What the job read and wrote through the broker, or null\.
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.NodeJobFailRequest(System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,string,DiGi.Node.Classes.NodeJobMeasures).measures'></a>
+
+`measures` [NodeJobMeasures](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobMeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
+
+What the job really used, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.NodeJobFailRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobFailRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobFailRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobFailRequest 'DiGi\.Node\.Classes\.NodeJobFailRequest') class from its JSON representation\.
+
+```csharp
+public NodeJobFailRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.NodeJobFailRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.ActivityJson'></a>
+
+## NodeJobFailRequest\.ActivityJson Property
+
+Gets what the job read and wrote through the broker, or null\.
+
+```csharp
+public string? ActivityJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.ClaimId'></a>
+
+## NodeJobFailRequest\.ClaimId Property
+
+Gets the id of the claim\.
+
+```csharp
+public System.Guid ClaimId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.Details'></a>
+
+## NodeJobFailRequest\.Details Property
+
+Gets further details of the error, or null when it is unknown\.
+
+```csharp
+public string? Details { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.ErrorType'></a>
+
+## NodeJobFailRequest\.ErrorType Property
+
+Gets the type of the error, or null when it is unknown\.
+
+```csharp
+public string? ErrorType { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.Measures'></a>
+
+## NodeJobFailRequest\.Measures Property
+
+Gets what the job really used, or null when it is unknown\.
+
+```csharp
+public DiGi.Node.Classes.NodeJobMeasures? Measures { get; }
+```
+
+#### Property Value
+[NodeJobMeasures](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobMeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.Message'></a>
+
+## NodeJobFailRequest\.Message Property
+
+Gets the message of the error, or null when it is unknown\.
+
+```csharp
+public string? Message { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobFailRequest.Reason'></a>
+
+## NodeJobFailRequest\.Reason Property
+
+Gets why the job failed\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobReason Reason { get; }
+```
+
+#### Property Value
+[NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+<a name='DiGi.Node.Classes.NodeJobLimits'></a>
+
+## NodeJobLimits Class
+
+The limits of a claimed job\.
+
+```csharp
+public class NodeJobLimits : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeJobLimits
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobLimits.NodeJobLimits(DiGi.Node.Classes.NodeJobLimits)'></a>
+
+## NodeJobLimits\(NodeJobLimits\) Constructor
+
+Initializes a new instance of the [NodeJobLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobLimits 'DiGi\.Node\.Classes\.NodeJobLimits') class as a copy of another instance\.
+
+```csharp
+public NodeJobLimits(DiGi.Node.Classes.NodeJobLimits? nodeJobLimits);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobLimits.NodeJobLimits(DiGi.Node.Classes.NodeJobLimits).nodeJobLimits'></a>
+
+`nodeJobLimits` [NodeJobLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobLimits 'DiGi\.Node\.Classes\.NodeJobLimits')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobLimits.NodeJobLimits(System.Nullable_int_,System.Nullable_int_,System.Nullable_int_,System.Nullable_int_)'></a>
+
+## NodeJobLimits\(Nullable\<int\>, Nullable\<int\>, Nullable\<int\>, Nullable\<int\>\) Constructor
+
+Initializes a new instance of the [NodeJobLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobLimits 'DiGi\.Node\.Classes\.NodeJobLimits') class\.
+
+```csharp
+public NodeJobLimits(System.Nullable<int> wallClockMinutes, System.Nullable<int> memoryMiB, System.Nullable<int> maxCpuPercent, System.Nullable<int> outputMiB);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobLimits.NodeJobLimits(System.Nullable_int_,System.Nullable_int_,System.Nullable_int_,System.Nullable_int_).wallClockMinutes'></a>
+
+`wallClockMinutes` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The longest run time in minutes, or null when it is unlimited\.
+
+<a name='DiGi.Node.Classes.NodeJobLimits.NodeJobLimits(System.Nullable_int_,System.Nullable_int_,System.Nullable_int_,System.Nullable_int_).memoryMiB'></a>
+
+`memoryMiB` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The memory limit in MiB, or null when it is unlimited\.
+
+<a name='DiGi.Node.Classes.NodeJobLimits.NodeJobLimits(System.Nullable_int_,System.Nullable_int_,System.Nullable_int_,System.Nullable_int_).maxCpuPercent'></a>
+
+`maxCpuPercent` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The largest share of the processor in percent, or null when it is unlimited\.
+
+<a name='DiGi.Node.Classes.NodeJobLimits.NodeJobLimits(System.Nullable_int_,System.Nullable_int_,System.Nullable_int_,System.Nullable_int_).outputMiB'></a>
+
+`outputMiB` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The largest output in MiB, or null when it is unlimited\.
+
+<a name='DiGi.Node.Classes.NodeJobLimits.NodeJobLimits(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobLimits\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobLimits 'DiGi\.Node\.Classes\.NodeJobLimits') class from its JSON representation\.
+
+```csharp
+public NodeJobLimits(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobLimits.NodeJobLimits(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobLimits.MaxCpuPercent'></a>
+
+## NodeJobLimits\.MaxCpuPercent Property
+
+Gets the largest share of the processor in percent, or null when it is unlimited\.
+
+```csharp
+public System.Nullable<int> MaxCpuPercent { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJobLimits.MemoryMiB'></a>
+
+## NodeJobLimits\.MemoryMiB Property
+
+Gets the memory limit in MiB, or null when it is unlimited\.
+
+```csharp
+public System.Nullable<int> MemoryMiB { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJobLimits.OutputMiB'></a>
+
+## NodeJobLimits\.OutputMiB Property
+
+Gets the largest output in MiB, or null when it is unlimited\.
+
+```csharp
+public System.Nullable<int> OutputMiB { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJobLimits.WallClockMinutes'></a>
+
+## NodeJobLimits\.WallClockMinutes Property
+
+Gets the longest run time in minutes, or null when it is unlimited\.
+
+```csharp
+public System.Nullable<int> WallClockMinutes { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
 <a name='DiGi.Node.Classes.NodeJobMeasures'></a>
 
 ## NodeJobMeasures Class
@@ -2730,6 +6984,3769 @@ public System.Nullable<long> Units { get; }
 #### Property Value
 [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
+<a name='DiGi.Node.Classes.NodeJobOwner'></a>
+
+## NodeJobOwner Class
+
+The account a claimed job belongs to\.
+
+```csharp
+public class NodeJobOwner : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeJobOwner
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobOwner.NodeJobOwner(bool,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_)'></a>
+
+## NodeJobOwner\(bool, string, Nullable\<Guid\>, Nullable\<DateTimeOffset\>\) Constructor
+
+Initializes a new instance of the [NodeJobOwner](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobOwner 'DiGi\.Node\.Classes\.NodeJobOwner') class\.
+
+```csharp
+public NodeJobOwner(bool isNodeOwner, string? maskedEmail, System.Nullable<System.Guid> accessId, System.Nullable<System.DateTimeOffset> acceptedAt);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobOwner.NodeJobOwner(bool,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).isNodeOwner'></a>
+
+`isNodeOwner` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the account owns the machine\.
+
+<a name='DiGi.Node.Classes.NodeJobOwner.NodeJobOwner(bool,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).maskedEmail'></a>
+
+`maskedEmail` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The masked e\-mail address of the account, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeJobOwner.NodeJobOwner(bool,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).accessId'></a>
+
+`accessId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The id of its access grant, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeJobOwner.NodeJobOwner(bool,string,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_).acceptedAt'></a>
+
+`acceptedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time it accepted the grant, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeJobOwner.NodeJobOwner(DiGi.Node.Classes.NodeJobOwner)'></a>
+
+## NodeJobOwner\(NodeJobOwner\) Constructor
+
+Initializes a new instance of the [NodeJobOwner](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobOwner 'DiGi\.Node\.Classes\.NodeJobOwner') class as a copy of another instance\.
+
+```csharp
+public NodeJobOwner(DiGi.Node.Classes.NodeJobOwner? nodeJobOwner);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobOwner.NodeJobOwner(DiGi.Node.Classes.NodeJobOwner).nodeJobOwner'></a>
+
+`nodeJobOwner` [NodeJobOwner](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobOwner 'DiGi\.Node\.Classes\.NodeJobOwner')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobOwner.NodeJobOwner(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobOwner\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobOwner](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobOwner 'DiGi\.Node\.Classes\.NodeJobOwner') class from its JSON representation\.
+
+```csharp
+public NodeJobOwner(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobOwner.NodeJobOwner(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobOwner.AcceptedAt'></a>
+
+## NodeJobOwner\.AcceptedAt Property
+
+Gets the time it accepted the grant, or null when it is unknown\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> AcceptedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJobOwner.AccessId'></a>
+
+## NodeJobOwner\.AccessId Property
+
+Gets the id of its access grant, or null when it is unknown\.
+
+```csharp
+public System.Nullable<System.Guid> AccessId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJobOwner.IsNodeOwner'></a>
+
+## NodeJobOwner\.IsNodeOwner Property
+
+Gets the answer whether the account owns the machine\.
+
+```csharp
+public bool IsNodeOwner { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeJobOwner.MaskedEmail'></a>
+
+## NodeJobOwner\.MaskedEmail Property
+
+Gets the masked e\-mail address of the account, or null when it is unknown\.
+
+```csharp
+public string? MaskedEmail { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest'></a>
+
+## NodeJobProgressRequest Class
+
+The progress of a running job; it renews the lease\.
+
+```csharp
+public class NodeJobProgressRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeJobProgressRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.NodeJobProgressRequest(DiGi.Node.Classes.NodeJobProgressRequest)'></a>
+
+## NodeJobProgressRequest\(NodeJobProgressRequest\) Constructor
+
+Initializes a new instance of the [NodeJobProgressRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobProgressRequest 'DiGi\.Node\.Classes\.NodeJobProgressRequest') class as a copy of another instance\.
+
+```csharp
+public NodeJobProgressRequest(DiGi.Node.Classes.NodeJobProgressRequest? nodeJobProgressRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.NodeJobProgressRequest(DiGi.Node.Classes.NodeJobProgressRequest).nodeJobProgressRequest'></a>
+
+`nodeJobProgressRequest` [NodeJobProgressRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobProgressRequest 'DiGi\.Node\.Classes\.NodeJobProgressRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.NodeJobProgressRequest(System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,System.Nullable_int_,System.Nullable_int_)'></a>
+
+## NodeJobProgressRequest\(Guid, int, Nullable\<long\>, Nullable\<long\>, string, IEnumerable\<string\>, string, int, Nullable\<int\>, Nullable\<int\>\) Constructor
+
+Initializes a new instance of the [NodeJobProgressRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobProgressRequest 'DiGi\.Node\.Classes\.NodeJobProgressRequest') class\.
+
+```csharp
+public NodeJobProgressRequest(System.Guid claimId, int seq, System.Nullable<long> current, System.Nullable<long> total, string? message, System.Collections.Generic.IEnumerable<string>? logLines, string? checkpointJson, int checkpointSeq, System.Nullable<int> cpuPercent, System.Nullable<int> availableMemoryMiB);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.NodeJobProgressRequest(System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,System.Nullable_int_,System.Nullable_int_).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the claim\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.NodeJobProgressRequest(System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,System.Nullable_int_,System.Nullable_int_).seq'></a>
+
+`seq` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of the message; an older one is ignored\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.NodeJobProgressRequest(System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,System.Nullable_int_,System.Nullable_int_).current'></a>
+
+`current` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The work done\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.NodeJobProgressRequest(System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,System.Nullable_int_,System.Nullable_int_).total'></a>
+
+`total` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The work in total\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.NodeJobProgressRequest(System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,System.Nullable_int_,System.Nullable_int_).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+A short text about the progress\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.NodeJobProgressRequest(System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,System.Nullable_int_,System.Nullable_int_).logLines'></a>
+
+`logLines` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+New log lines\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.NodeJobProgressRequest(System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,System.Nullable_int_,System.Nullable_int_).checkpointJson'></a>
+
+`checkpointJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+A checkpoint to resume from, or null\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.NodeJobProgressRequest(System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,System.Nullable_int_,System.Nullable_int_).checkpointSeq'></a>
+
+`checkpointSeq` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of the checkpoint; an older one is ignored\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.NodeJobProgressRequest(System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,System.Nullable_int_,System.Nullable_int_).cpuPercent'></a>
+
+`cpuPercent` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The processor use of the whole machine in percent\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.NodeJobProgressRequest(System.Guid,int,System.Nullable_long_,System.Nullable_long_,string,System.Collections.Generic.IEnumerable_string_,string,int,System.Nullable_int_,System.Nullable_int_).availableMemoryMiB'></a>
+
+`availableMemoryMiB` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The free physical memory in MiB\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.NodeJobProgressRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobProgressRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobProgressRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobProgressRequest 'DiGi\.Node\.Classes\.NodeJobProgressRequest') class from its JSON representation\.
+
+```csharp
+public NodeJobProgressRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.NodeJobProgressRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.AvailableMemoryMiB'></a>
+
+## NodeJobProgressRequest\.AvailableMemoryMiB Property
+
+Gets the free physical memory in MiB\.
+
+```csharp
+public System.Nullable<int> AvailableMemoryMiB { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.CheckpointJson'></a>
+
+## NodeJobProgressRequest\.CheckpointJson Property
+
+Gets a checkpoint to resume from, or null\.
+
+```csharp
+public string? CheckpointJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.CheckpointSeq'></a>
+
+## NodeJobProgressRequest\.CheckpointSeq Property
+
+Gets the number of the checkpoint; an older one is ignored\.
+
+```csharp
+public int CheckpointSeq { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.ClaimId'></a>
+
+## NodeJobProgressRequest\.ClaimId Property
+
+Gets the id of the claim\.
+
+```csharp
+public System.Guid ClaimId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.CpuPercent'></a>
+
+## NodeJobProgressRequest\.CpuPercent Property
+
+Gets the processor use of the whole machine in percent\.
+
+```csharp
+public System.Nullable<int> CpuPercent { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.Current'></a>
+
+## NodeJobProgressRequest\.Current Property
+
+Gets the work done\.
+
+```csharp
+public System.Nullable<long> Current { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.LogLines'></a>
+
+## NodeJobProgressRequest\.LogLines Property
+
+Gets new log lines\.
+
+```csharp
+public System.Collections.Generic.List<string>? LogLines { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.Message'></a>
+
+## NodeJobProgressRequest\.Message Property
+
+Gets a short text about the progress\.
+
+```csharp
+public string? Message { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.Seq'></a>
+
+## NodeJobProgressRequest\.Seq Property
+
+Gets the number of the message; an older one is ignored\.
+
+```csharp
+public int Seq { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobProgressRequest.Total'></a>
+
+## NodeJobProgressRequest\.Total Property
+
+Gets the work in total\.
+
+```csharp
+public System.Nullable<long> Total { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult'></a>
+
+## NodeJobProgressResult Class
+
+The answer to a progress message\.
+
+```csharp
+public class NodeJobProgressResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeJobProgressResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult.NodeJobProgressResult(bool,DiGi.Node.Enums.NodeJobReason,int,string,System.Nullable_System.DateTimeOffset_)'></a>
+
+## NodeJobProgressResult\(bool, NodeJobReason, int, string, Nullable\<DateTimeOffset\>\) Constructor
+
+Initializes a new instance of the [NodeJobProgressResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobProgressResult 'DiGi\.Node\.Classes\.NodeJobProgressResult') class\.
+
+```csharp
+public NodeJobProgressResult(bool cancel, DiGi.Node.Enums.NodeJobReason reason, int leaseSeconds, string? jobToken, System.Nullable<System.DateTimeOffset> jobTokenExpiresAt);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult.NodeJobProgressResult(bool,DiGi.Node.Enums.NodeJobReason,int,string,System.Nullable_System.DateTimeOffset_).cancel'></a>
+
+`cancel` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the machine must stop the job\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult.NodeJobProgressResult(bool,DiGi.Node.Enums.NodeJobReason,int,string,System.Nullable_System.DateTimeOffset_).reason'></a>
+
+`reason` [NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+Why it must stop\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult.NodeJobProgressResult(bool,DiGi.Node.Enums.NodeJobReason,int,string,System.Nullable_System.DateTimeOffset_).leaseSeconds'></a>
+
+`leaseSeconds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of seconds the lease now lasts\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult.NodeJobProgressResult(bool,DiGi.Node.Enums.NodeJobReason,int,string,System.Nullable_System.DateTimeOffset_).jobToken'></a>
+
+`jobToken` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+A renewed job token, or null\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult.NodeJobProgressResult(bool,DiGi.Node.Enums.NodeJobReason,int,string,System.Nullable_System.DateTimeOffset_).jobTokenExpiresAt'></a>
+
+`jobTokenExpiresAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the token expires\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult.NodeJobProgressResult(DiGi.Node.Classes.NodeJobProgressResult)'></a>
+
+## NodeJobProgressResult\(NodeJobProgressResult\) Constructor
+
+Initializes a new instance of the [NodeJobProgressResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobProgressResult 'DiGi\.Node\.Classes\.NodeJobProgressResult') class as a copy of another instance\.
+
+```csharp
+public NodeJobProgressResult(DiGi.Node.Classes.NodeJobProgressResult? nodeJobProgressResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult.NodeJobProgressResult(DiGi.Node.Classes.NodeJobProgressResult).nodeJobProgressResult'></a>
+
+`nodeJobProgressResult` [NodeJobProgressResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobProgressResult 'DiGi\.Node\.Classes\.NodeJobProgressResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult.NodeJobProgressResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobProgressResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobProgressResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobProgressResult 'DiGi\.Node\.Classes\.NodeJobProgressResult') class from its JSON representation\.
+
+```csharp
+public NodeJobProgressResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult.NodeJobProgressResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult.Cancel'></a>
+
+## NodeJobProgressResult\.Cancel Property
+
+Gets the answer whether the machine must stop the job\.
+
+```csharp
+public bool Cancel { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult.JobToken'></a>
+
+## NodeJobProgressResult\.JobToken Property
+
+Gets a renewed job token, or null\.
+
+```csharp
+public string? JobToken { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult.JobTokenExpiresAt'></a>
+
+## NodeJobProgressResult\.JobTokenExpiresAt Property
+
+Gets the time the token expires\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> JobTokenExpiresAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult.LeaseSeconds'></a>
+
+## NodeJobProgressResult\.LeaseSeconds Property
+
+Gets the number of seconds the lease now lasts\.
+
+```csharp
+public int LeaseSeconds { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobProgressResult.Reason'></a>
+
+## NodeJobProgressResult\.Reason Property
+
+Gets why it must stop\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobReason Reason { get; }
+```
+
+#### Property Value
+[NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+<a name='DiGi.Node.Classes.NodeJobRequest'></a>
+
+## NodeJobRequest Class
+
+The body of a request about a claimed job that carries nothing but the claim\.
+
+```csharp
+public class NodeJobRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeJobRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobRequest.NodeJobRequest(DiGi.Node.Classes.NodeJobRequest)'></a>
+
+## NodeJobRequest\(NodeJobRequest\) Constructor
+
+Initializes a new instance of the [NodeJobRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobRequest 'DiGi\.Node\.Classes\.NodeJobRequest') class as a copy of another instance\.
+
+```csharp
+public NodeJobRequest(DiGi.Node.Classes.NodeJobRequest? nodeJobRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobRequest.NodeJobRequest(DiGi.Node.Classes.NodeJobRequest).nodeJobRequest'></a>
+
+`nodeJobRequest` [NodeJobRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobRequest 'DiGi\.Node\.Classes\.NodeJobRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobRequest.NodeJobRequest(System.Guid)'></a>
+
+## NodeJobRequest\(Guid\) Constructor
+
+Initializes a new instance of the [NodeJobRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobRequest 'DiGi\.Node\.Classes\.NodeJobRequest') class\.
+
+```csharp
+public NodeJobRequest(System.Guid claimId);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobRequest.NodeJobRequest(System.Guid).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the claim\.
+
+<a name='DiGi.Node.Classes.NodeJobRequest.NodeJobRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobRequest 'DiGi\.Node\.Classes\.NodeJobRequest') class from its JSON representation\.
+
+```csharp
+public NodeJobRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobRequest.NodeJobRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobRequest.ClaimId'></a>
+
+## NodeJobRequest\.ClaimId Property
+
+Gets the id of the claim\.
+
+```csharp
+public System.Guid ClaimId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobRerunRequest'></a>
+
+## NodeJobRerunRequest Class
+
+Runs an ended job again\.
+
+```csharp
+public class NodeJobRerunRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeJobRerunRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobRerunRequest.NodeJobRerunRequest(DiGi.Node.Classes.NodeJobRerunRequest)'></a>
+
+## NodeJobRerunRequest\(NodeJobRerunRequest\) Constructor
+
+Initializes a new instance of the [NodeJobRerunRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobRerunRequest 'DiGi\.Node\.Classes\.NodeJobRerunRequest') class as a copy of another instance\.
+
+```csharp
+public NodeJobRerunRequest(DiGi.Node.Classes.NodeJobRerunRequest? nodeJobRerunRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobRerunRequest.NodeJobRerunRequest(DiGi.Node.Classes.NodeJobRerunRequest).nodeJobRerunRequest'></a>
+
+`nodeJobRerunRequest` [NodeJobRerunRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobRerunRequest 'DiGi\.Node\.Classes\.NodeJobRerunRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobRerunRequest.NodeJobRerunRequest(System.Nullable_System.Guid_,System.Nullable_System.Guid_)'></a>
+
+## NodeJobRerunRequest\(Nullable\<Guid\>, Nullable\<Guid\>\) Constructor
+
+Initializes a new instance of the [NodeJobRerunRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobRerunRequest 'DiGi\.Node\.Classes\.NodeJobRerunRequest') class\.
+
+```csharp
+public NodeJobRerunRequest(System.Nullable<System.Guid> packageId, System.Nullable<System.Guid> requestId);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobRerunRequest.NodeJobRerunRequest(System.Nullable_System.Guid_,System.Nullable_System.Guid_).packageId'></a>
+
+`packageId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+Another package version to run, or null for the same one\.
+
+<a name='DiGi.Node.Classes.NodeJobRerunRequest.NodeJobRerunRequest(System.Nullable_System.Guid_,System.Nullable_System.Guid_).requestId'></a>
+
+`requestId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+An id of the request; a repeat answers the job it already created\.
+
+<a name='DiGi.Node.Classes.NodeJobRerunRequest.NodeJobRerunRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobRerunRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobRerunRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobRerunRequest 'DiGi\.Node\.Classes\.NodeJobRerunRequest') class from its JSON representation\.
+
+```csharp
+public NodeJobRerunRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobRerunRequest.NodeJobRerunRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobRerunRequest.PackageId'></a>
+
+## NodeJobRerunRequest\.PackageId Property
+
+Gets another package version to run, or null for the same one\.
+
+```csharp
+public System.Nullable<System.Guid> PackageId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJobRerunRequest.RequestId'></a>
+
+## NodeJobRerunRequest\.RequestId Property
+
+Gets an id of the request; a repeat answers the job it already created\.
+
+```csharp
+public System.Nullable<System.Guid> RequestId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJobReservation'></a>
+
+## NodeJobReservation Class
+
+What a claimed job reserves of the machine budget\.
+
+```csharp
+public class NodeJobReservation : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeJobReservation
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobReservation.NodeJobReservation(DiGi.Node.Classes.NodeJobReservation)'></a>
+
+## NodeJobReservation\(NodeJobReservation\) Constructor
+
+Initializes a new instance of the [NodeJobReservation](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobReservation 'DiGi\.Node\.Classes\.NodeJobReservation') class as a copy of another instance\.
+
+```csharp
+public NodeJobReservation(DiGi.Node.Classes.NodeJobReservation? nodeJobReservation);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobReservation.NodeJobReservation(DiGi.Node.Classes.NodeJobReservation).nodeJobReservation'></a>
+
+`nodeJobReservation` [NodeJobReservation](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobReservation 'DiGi\.Node\.Classes\.NodeJobReservation')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobReservation.NodeJobReservation(int,int,int,int)'></a>
+
+## NodeJobReservation\(int, int, int, int\) Constructor
+
+Initializes a new instance of the [NodeJobReservation](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobReservation 'DiGi\.Node\.Classes\.NodeJobReservation') class\.
+
+```csharp
+public NodeJobReservation(int threads, int memoryMiB, int diskGiB, int processes);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobReservation.NodeJobReservation(int,int,int,int).threads'></a>
+
+`threads` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of threads\.
+
+<a name='DiGi.Node.Classes.NodeJobReservation.NodeJobReservation(int,int,int,int).memoryMiB'></a>
+
+`memoryMiB` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The memory in MiB\.
+
+<a name='DiGi.Node.Classes.NodeJobReservation.NodeJobReservation(int,int,int,int).diskGiB'></a>
+
+`diskGiB` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The disk space in GiB\.
+
+<a name='DiGi.Node.Classes.NodeJobReservation.NodeJobReservation(int,int,int,int).processes'></a>
+
+`processes` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of processes\.
+
+<a name='DiGi.Node.Classes.NodeJobReservation.NodeJobReservation(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobReservation\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobReservation](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobReservation 'DiGi\.Node\.Classes\.NodeJobReservation') class from its JSON representation\.
+
+```csharp
+public NodeJobReservation(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobReservation.NodeJobReservation(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobReservation.DiskGiB'></a>
+
+## NodeJobReservation\.DiskGiB Property
+
+Gets the disk space in GiB\.
+
+```csharp
+public int DiskGiB { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobReservation.MemoryMiB'></a>
+
+## NodeJobReservation\.MemoryMiB Property
+
+Gets the memory in MiB\.
+
+```csharp
+public int MemoryMiB { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobReservation.Processes'></a>
+
+## NodeJobReservation\.Processes Property
+
+Gets the number of processes\.
+
+```csharp
+public int Processes { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobReservation.Threads'></a>
+
+## NodeJobReservation\.Threads Property
+
+Gets the number of threads\.
+
+```csharp
+public int Threads { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobResumeRequest'></a>
+
+## NodeJobResumeRequest Class
+
+Takes an interrupted job back\.
+
+```csharp
+public class NodeJobResumeRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeJobResumeRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobResumeRequest.NodeJobResumeRequest(DiGi.Node.Classes.NodeJobResumeRequest)'></a>
+
+## NodeJobResumeRequest\(NodeJobResumeRequest\) Constructor
+
+Initializes a new instance of the [NodeJobResumeRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobResumeRequest 'DiGi\.Node\.Classes\.NodeJobResumeRequest') class as a copy of another instance\.
+
+```csharp
+public NodeJobResumeRequest(DiGi.Node.Classes.NodeJobResumeRequest? nodeJobResumeRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobResumeRequest.NodeJobResumeRequest(DiGi.Node.Classes.NodeJobResumeRequest).nodeJobResumeRequest'></a>
+
+`nodeJobResumeRequest` [NodeJobResumeRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobResumeRequest 'DiGi\.Node\.Classes\.NodeJobResumeRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobResumeRequest.NodeJobResumeRequest(System.Guid,bool)'></a>
+
+## NodeJobResumeRequest\(Guid, bool\) Constructor
+
+Initializes a new instance of the [NodeJobResumeRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobResumeRequest 'DiGi\.Node\.Classes\.NodeJobResumeRequest') class\.
+
+```csharp
+public NodeJobResumeRequest(System.Guid claimId, bool workerAlive);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobResumeRequest.NodeJobResumeRequest(System.Guid,bool).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the claim\.
+
+<a name='DiGi.Node.Classes.NodeJobResumeRequest.NodeJobResumeRequest(System.Guid,bool).workerAlive'></a>
+
+`workerAlive` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the worker process still runs\.
+
+<a name='DiGi.Node.Classes.NodeJobResumeRequest.NodeJobResumeRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobResumeRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobResumeRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobResumeRequest 'DiGi\.Node\.Classes\.NodeJobResumeRequest') class from its JSON representation\.
+
+```csharp
+public NodeJobResumeRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobResumeRequest.NodeJobResumeRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobResumeRequest.ClaimId'></a>
+
+## NodeJobResumeRequest\.ClaimId Property
+
+Gets the id of the claim\.
+
+```csharp
+public System.Guid ClaimId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobResumeRequest.WorkerAlive'></a>
+
+## NodeJobResumeRequest\.WorkerAlive Property
+
+Gets the answer whether the worker process still runs\.
+
+```csharp
+public bool WorkerAlive { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult'></a>
+
+## NodeJobResumeResult Class
+
+The new lease of a resumed job\.
+
+```csharp
+public class NodeJobResumeResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeJobResumeResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.NodeJobResumeResult(DiGi.Node.Classes.NodeJobResumeResult)'></a>
+
+## NodeJobResumeResult\(NodeJobResumeResult\) Constructor
+
+Initializes a new instance of the [NodeJobResumeResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobResumeResult 'DiGi\.Node\.Classes\.NodeJobResumeResult') class as a copy of another instance\.
+
+```csharp
+public NodeJobResumeResult(DiGi.Node.Classes.NodeJobResumeResult? nodeJobResumeResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.NodeJobResumeResult(DiGi.Node.Classes.NodeJobResumeResult).nodeJobResumeResult'></a>
+
+`nodeJobResumeResult` [NodeJobResumeResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobResumeResult 'DiGi\.Node\.Classes\.NodeJobResumeResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.NodeJobResumeResult(System.Guid,int,string,System.Nullable_System.DateTimeOffset_,string,int,int)'></a>
+
+## NodeJobResumeResult\(Guid, int, string, Nullable\<DateTimeOffset\>, string, int, int\) Constructor
+
+Initializes a new instance of the [NodeJobResumeResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobResumeResult 'DiGi\.Node\.Classes\.NodeJobResumeResult') class\.
+
+```csharp
+public NodeJobResumeResult(System.Guid claimId, int leaseSeconds, string? jobToken, System.Nullable<System.DateTimeOffset> jobTokenExpiresAt, string? checkpointJson, int checkpointSeq, int attempt);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.NodeJobResumeResult(System.Guid,int,string,System.Nullable_System.DateTimeOffset_,string,int,int).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the claim, a new one when the worker was gone\.
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.NodeJobResumeResult(System.Guid,int,string,System.Nullable_System.DateTimeOffset_,string,int,int).leaseSeconds'></a>
+
+`leaseSeconds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of seconds the lease lasts\.
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.NodeJobResumeResult(System.Guid,int,string,System.Nullable_System.DateTimeOffset_,string,int,int).jobToken'></a>
+
+`jobToken` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The token of the job, or null\.
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.NodeJobResumeResult(System.Guid,int,string,System.Nullable_System.DateTimeOffset_,string,int,int).jobTokenExpiresAt'></a>
+
+`jobTokenExpiresAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the token expires, or null\.
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.NodeJobResumeResult(System.Guid,int,string,System.Nullable_System.DateTimeOffset_,string,int,int).checkpointJson'></a>
+
+`checkpointJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The checkpoint to start from, or null\.
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.NodeJobResumeResult(System.Guid,int,string,System.Nullable_System.DateTimeOffset_,string,int,int).checkpointSeq'></a>
+
+`checkpointSeq` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of the checkpoint\.
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.NodeJobResumeResult(System.Guid,int,string,System.Nullable_System.DateTimeOffset_,string,int,int).attempt'></a>
+
+`attempt` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of this attempt\.
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.NodeJobResumeResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobResumeResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobResumeResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobResumeResult 'DiGi\.Node\.Classes\.NodeJobResumeResult') class from its JSON representation\.
+
+```csharp
+public NodeJobResumeResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.NodeJobResumeResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.Attempt'></a>
+
+## NodeJobResumeResult\.Attempt Property
+
+Gets the number of this attempt\.
+
+```csharp
+public int Attempt { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.CheckpointJson'></a>
+
+## NodeJobResumeResult\.CheckpointJson Property
+
+Gets the checkpoint to start from, or null\.
+
+```csharp
+public string? CheckpointJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.CheckpointSeq'></a>
+
+## NodeJobResumeResult\.CheckpointSeq Property
+
+Gets the number of the checkpoint\.
+
+```csharp
+public int CheckpointSeq { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.ClaimId'></a>
+
+## NodeJobResumeResult\.ClaimId Property
+
+Gets the id of the claim, a new one when the worker was gone\.
+
+```csharp
+public System.Guid ClaimId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.JobToken'></a>
+
+## NodeJobResumeResult\.JobToken Property
+
+Gets the token of the job, or null\.
+
+```csharp
+public string? JobToken { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.JobTokenExpiresAt'></a>
+
+## NodeJobResumeResult\.JobTokenExpiresAt Property
+
+Gets the time the token expires, or null\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> JobTokenExpiresAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJobResumeResult.LeaseSeconds'></a>
+
+## NodeJobResumeResult\.LeaseSeconds Property
+
+Gets the number of seconds the lease lasts\.
+
+```csharp
+public int LeaseSeconds { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeJobsResult'></a>
+
+## NodeJobsResult Class
+
+The jobs of the caller\.
+
+```csharp
+public class NodeJobsResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeJobsResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobsResult.NodeJobsResult(DiGi.Node.Classes.NodeJobsResult)'></a>
+
+## NodeJobsResult\(NodeJobsResult\) Constructor
+
+Initializes a new instance of the [NodeJobsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobsResult 'DiGi\.Node\.Classes\.NodeJobsResult') class as a copy of another instance\.
+
+```csharp
+public NodeJobsResult(DiGi.Node.Classes.NodeJobsResult? nodeJobsResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobsResult.NodeJobsResult(DiGi.Node.Classes.NodeJobsResult).nodeJobsResult'></a>
+
+`nodeJobsResult` [NodeJobsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobsResult 'DiGi\.Node\.Classes\.NodeJobsResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobsResult.NodeJobsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJob_)'></a>
+
+## NodeJobsResult\(IEnumerable\<NodeJob\>\) Constructor
+
+Initializes a new instance of the [NodeJobsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobsResult 'DiGi\.Node\.Classes\.NodeJobsResult') class\.
+
+```csharp
+public NodeJobsResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeJob>? nodeJobs);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobsResult.NodeJobsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeJob_).nodeJobs'></a>
+
+`nodeJobs` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJob 'DiGi\.Node\.Classes\.NodeJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The jobs\.
+
+<a name='DiGi.Node.Classes.NodeJobsResult.NodeJobsResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobsResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobsResult 'DiGi\.Node\.Classes\.NodeJobsResult') class from its JSON representation\.
+
+```csharp
+public NodeJobsResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobsResult.NodeJobsResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobsResult.NodeJobs'></a>
+
+## NodeJobsResult\.NodeJobs Property
+
+Gets the jobs\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeJob>? NodeJobs { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJob 'DiGi\.Node\.Classes\.NodeJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeJobStateResult'></a>
+
+## NodeJobStateResult Class
+
+The state of a job after a transition, also answered when the transition is repeated\.
+
+```csharp
+public class NodeJobStateResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeJobStateResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobStateResult.NodeJobStateResult(DiGi.Node.Classes.NodeJobStateResult)'></a>
+
+## NodeJobStateResult\(NodeJobStateResult\) Constructor
+
+Initializes a new instance of the [NodeJobStateResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobStateResult 'DiGi\.Node\.Classes\.NodeJobStateResult') class as a copy of another instance\.
+
+```csharp
+public NodeJobStateResult(DiGi.Node.Classes.NodeJobStateResult? nodeJobStateResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobStateResult.NodeJobStateResult(DiGi.Node.Classes.NodeJobStateResult).nodeJobStateResult'></a>
+
+`nodeJobStateResult` [NodeJobStateResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobStateResult 'DiGi\.Node\.Classes\.NodeJobStateResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeJobStateResult.NodeJobStateResult(System.Guid,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason)'></a>
+
+## NodeJobStateResult\(Guid, NodeJobStatus, NodeJobReason\) Constructor
+
+Initializes a new instance of the [NodeJobStateResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobStateResult 'DiGi\.Node\.Classes\.NodeJobStateResult') class\.
+
+```csharp
+public NodeJobStateResult(System.Guid jobId, DiGi.Node.Enums.NodeJobStatus status, DiGi.Node.Enums.NodeJobReason reason);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobStateResult.NodeJobStateResult(System.Guid,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the job\.
+
+<a name='DiGi.Node.Classes.NodeJobStateResult.NodeJobStateResult(System.Guid,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason).status'></a>
+
+`status` [NodeJobStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobStatus 'DiGi\.Node\.Enums\.NodeJobStatus')
+
+The status of the job\.
+
+<a name='DiGi.Node.Classes.NodeJobStateResult.NodeJobStateResult(System.Guid,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason).reason'></a>
+
+`reason` [NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+The reason of the status\.
+
+<a name='DiGi.Node.Classes.NodeJobStateResult.NodeJobStateResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobStateResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobStateResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobStateResult 'DiGi\.Node\.Classes\.NodeJobStateResult') class from its JSON representation\.
+
+```csharp
+public NodeJobStateResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobStateResult.NodeJobStateResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobStateResult.JobId'></a>
+
+## NodeJobStateResult\.JobId Property
+
+Gets the id of the job\.
+
+```csharp
+public System.Guid JobId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobStateResult.Reason'></a>
+
+## NodeJobStateResult\.Reason Property
+
+Gets the reason of the status\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobReason Reason { get; }
+```
+
+#### Property Value
+[NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+<a name='DiGi.Node.Classes.NodeJobStateResult.Status'></a>
+
+## NodeJobStateResult\.Status Property
+
+Gets the status of the job\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobStatus Status { get; }
+```
+
+#### Property Value
+[NodeJobStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobStatus 'DiGi\.Node\.Enums\.NodeJobStatus')
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest'></a>
+
+## NodeKeyRotateRequest Class
+
+Registers a new key of a machine as pending\.
+
+```csharp
+public class NodeKeyRotateRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeKeyRotateRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest.NodeKeyRotateRequest(DiGi.Node.Classes.NodeKeyRotateRequest)'></a>
+
+## NodeKeyRotateRequest\(NodeKeyRotateRequest\) Constructor
+
+Initializes a new instance of the [NodeKeyRotateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeKeyRotateRequest 'DiGi\.Node\.Classes\.NodeKeyRotateRequest') class as a copy of another instance\.
+
+```csharp
+public NodeKeyRotateRequest(DiGi.Node.Classes.NodeKeyRotateRequest? nodeKeyRotateRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest.NodeKeyRotateRequest(DiGi.Node.Classes.NodeKeyRotateRequest).nodeKeyRotateRequest'></a>
+
+`nodeKeyRotateRequest` [NodeKeyRotateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeKeyRotateRequest 'DiGi\.Node\.Classes\.NodeKeyRotateRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest.NodeKeyRotateRequest(string,DiGi.Node.Enums.NodeKeyKind,string,string,string)'></a>
+
+## NodeKeyRotateRequest\(string, NodeKeyKind, string, string, string\) Constructor
+
+Initializes a new instance of the [NodeKeyRotateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeKeyRotateRequest 'DiGi\.Node\.Classes\.NodeKeyRotateRequest') class\.
+
+```csharp
+public NodeKeyRotateRequest(string? newPublicKey, DiGi.Node.Enums.NodeKeyKind newKeyKind, string? challenge, string? oldKeySignature, string? newKeySignature);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest.NodeKeyRotateRequest(string,DiGi.Node.Enums.NodeKeyKind,string,string,string).newPublicKey'></a>
+
+`newPublicKey` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The new public key, Base64 SubjectPublicKeyInfo\.
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest.NodeKeyRotateRequest(string,DiGi.Node.Enums.NodeKeyKind,string,string,string).newKeyKind'></a>
+
+`newKeyKind` [NodeKeyKind](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeKeyKind 'DiGi\.Node\.Enums\.NodeKeyKind')
+
+The place the new key is kept, as reported\.
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest.NodeKeyRotateRequest(string,DiGi.Node.Enums.NodeKeyKind,string,string,string).challenge'></a>
+
+`challenge` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The challenge of the server\.
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest.NodeKeyRotateRequest(string,DiGi.Node.Enums.NodeKeyKind,string,string,string).oldKeySignature'></a>
+
+`oldKeySignature` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The signature of the rotation text by the old key, Base64\.
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest.NodeKeyRotateRequest(string,DiGi.Node.Enums.NodeKeyKind,string,string,string).newKeySignature'></a>
+
+`newKeySignature` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The signature of the rotation text by the new key, Base64\.
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest.NodeKeyRotateRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeKeyRotateRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeKeyRotateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeKeyRotateRequest 'DiGi\.Node\.Classes\.NodeKeyRotateRequest') class from its JSON representation\.
+
+```csharp
+public NodeKeyRotateRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest.NodeKeyRotateRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest.Challenge'></a>
+
+## NodeKeyRotateRequest\.Challenge Property
+
+Gets the challenge of the server\.
+
+```csharp
+public string? Challenge { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest.NewKeyKind'></a>
+
+## NodeKeyRotateRequest\.NewKeyKind Property
+
+Gets the place the new key is kept, as reported\.
+
+```csharp
+public DiGi.Node.Enums.NodeKeyKind NewKeyKind { get; }
+```
+
+#### Property Value
+[NodeKeyKind](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeKeyKind 'DiGi\.Node\.Enums\.NodeKeyKind')
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest.NewKeySignature'></a>
+
+## NodeKeyRotateRequest\.NewKeySignature Property
+
+Gets the signature of the rotation text by the new key, Base64\.
+
+```csharp
+public string? NewKeySignature { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest.NewPublicKey'></a>
+
+## NodeKeyRotateRequest\.NewPublicKey Property
+
+Gets the new public key, Base64 SubjectPublicKeyInfo\.
+
+```csharp
+public string? NewPublicKey { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeKeyRotateRequest.OldKeySignature'></a>
+
+## NodeKeyRotateRequest\.OldKeySignature Property
+
+Gets the signature of the rotation text by the old key, Base64\.
+
+```csharp
+public string? OldKeySignature { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeMachineFit'></a>
+
+## NodeMachineFit Class
+
+Whether one machine can run a package\.
+
+```csharp
+public class NodeMachineFit : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeMachineFit
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeMachineFit.NodeMachineFit(DiGi.Node.Classes.NodeMachineFit)'></a>
+
+## NodeMachineFit\(NodeMachineFit\) Constructor
+
+Initializes a new instance of the [NodeMachineFit](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMachineFit 'DiGi\.Node\.Classes\.NodeMachineFit') class as a copy of another instance\.
+
+```csharp
+public NodeMachineFit(DiGi.Node.Classes.NodeMachineFit? nodeMachineFit);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMachineFit.NodeMachineFit(DiGi.Node.Classes.NodeMachineFit).nodeMachineFit'></a>
+
+`nodeMachineFit` [NodeMachineFit](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMachineFit 'DiGi\.Node\.Classes\.NodeMachineFit')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeMachineFit.NodeMachineFit(System.Guid,string,DiGi.Node.Enums.NodeStatus,DiGi.Node.Classes.NodeFitResult)'></a>
+
+## NodeMachineFit\(Guid, string, NodeStatus, NodeFitResult\) Constructor
+
+Initializes a new instance of the [NodeMachineFit](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMachineFit 'DiGi\.Node\.Classes\.NodeMachineFit') class\.
+
+```csharp
+public NodeMachineFit(System.Guid nodeId, string? name, DiGi.Node.Enums.NodeStatus status, DiGi.Node.Classes.NodeFitResult? fit);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMachineFit.NodeMachineFit(System.Guid,string,DiGi.Node.Enums.NodeStatus,DiGi.Node.Classes.NodeFitResult).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the machine\.
+
+<a name='DiGi.Node.Classes.NodeMachineFit.NodeMachineFit(System.Guid,string,DiGi.Node.Enums.NodeStatus,DiGi.Node.Classes.NodeFitResult).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the machine, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeMachineFit.NodeMachineFit(System.Guid,string,DiGi.Node.Enums.NodeStatus,DiGi.Node.Classes.NodeFitResult).status'></a>
+
+`status` [NodeStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus 'DiGi\.Node\.Enums\.NodeStatus')
+
+The status of the machine\.
+
+<a name='DiGi.Node.Classes.NodeMachineFit.NodeMachineFit(System.Guid,string,DiGi.Node.Enums.NodeStatus,DiGi.Node.Classes.NodeFitResult).fit'></a>
+
+`fit` [NodeFitResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeFitResult 'DiGi\.Node\.Classes\.NodeFitResult')
+
+The verdict and the reasons, or null when they are unknown\.
+
+<a name='DiGi.Node.Classes.NodeMachineFit.NodeMachineFit(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeMachineFit\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeMachineFit](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMachineFit 'DiGi\.Node\.Classes\.NodeMachineFit') class from its JSON representation\.
+
+```csharp
+public NodeMachineFit(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMachineFit.NodeMachineFit(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeMachineFit.Fit'></a>
+
+## NodeMachineFit\.Fit Property
+
+Gets the verdict and the reasons, or null when they are unknown\.
+
+```csharp
+public DiGi.Node.Classes.NodeFitResult? Fit { get; }
+```
+
+#### Property Value
+[NodeFitResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeFitResult 'DiGi\.Node\.Classes\.NodeFitResult')
+
+<a name='DiGi.Node.Classes.NodeMachineFit.Name'></a>
+
+## NodeMachineFit\.Name Property
+
+Gets the name of the machine, or null when it is unknown\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeMachineFit.NodeId'></a>
+
+## NodeMachineFit\.NodeId Property
+
+Gets the id of the machine\.
+
+```csharp
+public System.Guid NodeId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeMachineFit.Status'></a>
+
+## NodeMachineFit\.Status Property
+
+Gets the status of the machine\.
+
+```csharp
+public DiGi.Node.Enums.NodeStatus Status { get; }
+```
+
+#### Property Value
+[NodeStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus 'DiGi\.Node\.Enums\.NodeStatus')
+
+<a name='DiGi.Node.Classes.NodeMachineFitsResult'></a>
+
+## NodeMachineFitsResult Class
+
+Every machine of the caller for one package, best first\.
+
+```csharp
+public class NodeMachineFitsResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeMachineFitsResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeMachineFitsResult.NodeMachineFitsResult(DiGi.Node.Classes.NodeMachineFitsResult)'></a>
+
+## NodeMachineFitsResult\(NodeMachineFitsResult\) Constructor
+
+Initializes a new instance of the [NodeMachineFitsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMachineFitsResult 'DiGi\.Node\.Classes\.NodeMachineFitsResult') class as a copy of another instance\.
+
+```csharp
+public NodeMachineFitsResult(DiGi.Node.Classes.NodeMachineFitsResult? nodeMachineFitsResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMachineFitsResult.NodeMachineFitsResult(DiGi.Node.Classes.NodeMachineFitsResult).nodeMachineFitsResult'></a>
+
+`nodeMachineFitsResult` [NodeMachineFitsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMachineFitsResult 'DiGi\.Node\.Classes\.NodeMachineFitsResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeMachineFitsResult.NodeMachineFitsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeMachineFit_)'></a>
+
+## NodeMachineFitsResult\(IEnumerable\<NodeMachineFit\>\) Constructor
+
+Initializes a new instance of the [NodeMachineFitsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMachineFitsResult 'DiGi\.Node\.Classes\.NodeMachineFitsResult') class\.
+
+```csharp
+public NodeMachineFitsResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeMachineFit>? nodeMachineFits);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMachineFitsResult.NodeMachineFitsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeMachineFit_).nodeMachineFits'></a>
+
+`nodeMachineFits` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeMachineFit](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMachineFit 'DiGi\.Node\.Classes\.NodeMachineFit')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The machines, best first\.
+
+<a name='DiGi.Node.Classes.NodeMachineFitsResult.NodeMachineFitsResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeMachineFitsResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeMachineFitsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMachineFitsResult 'DiGi\.Node\.Classes\.NodeMachineFitsResult') class from its JSON representation\.
+
+```csharp
+public NodeMachineFitsResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMachineFitsResult.NodeMachineFitsResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeMachineFitsResult.NodeMachineFits'></a>
+
+## NodeMachineFitsResult\.NodeMachineFits Property
+
+Gets the machines, best first\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeMachineFit>? NodeMachineFits { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeMachineFit](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMachineFit 'DiGi\.Node\.Classes\.NodeMachineFit')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeNotificationPreference'></a>
+
+## NodeNotificationPreference Class
+
+Where the events of one category also go\.
+
+```csharp
+public class NodeNotificationPreference : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeNotificationPreference
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeNotificationPreference.NodeNotificationPreference(DiGi.Node.Classes.NodeNotificationPreference)'></a>
+
+## NodeNotificationPreference\(NodeNotificationPreference\) Constructor
+
+Initializes a new instance of the [NodeNotificationPreference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeNotificationPreference 'DiGi\.Node\.Classes\.NodeNotificationPreference') class as a copy of another instance\.
+
+```csharp
+public NodeNotificationPreference(DiGi.Node.Classes.NodeNotificationPreference? nodeNotificationPreference);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeNotificationPreference.NodeNotificationPreference(DiGi.Node.Classes.NodeNotificationPreference).nodeNotificationPreference'></a>
+
+`nodeNotificationPreference` [NodeNotificationPreference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeNotificationPreference 'DiGi\.Node\.Classes\.NodeNotificationPreference')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeNotificationPreference.NodeNotificationPreference(DiGi.Node.Enums.NodeEventCategory,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeNotificationChannel_)'></a>
+
+## NodeNotificationPreference\(NodeEventCategory, IEnumerable\<NodeNotificationChannel\>\) Constructor
+
+Initializes a new instance of the [NodeNotificationPreference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeNotificationPreference 'DiGi\.Node\.Classes\.NodeNotificationPreference') class\.
+
+```csharp
+public NodeNotificationPreference(DiGi.Node.Enums.NodeEventCategory category, System.Collections.Generic.IEnumerable<DiGi.Node.Enums.NodeNotificationChannel>? channels);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeNotificationPreference.NodeNotificationPreference(DiGi.Node.Enums.NodeEventCategory,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeNotificationChannel_).category'></a>
+
+`category` [NodeEventCategory](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventCategory 'DiGi\.Node\.Enums\.NodeEventCategory')
+
+The category\.
+
+<a name='DiGi.Node.Classes.NodeNotificationPreference.NodeNotificationPreference(DiGi.Node.Enums.NodeEventCategory,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeNotificationChannel_).channels'></a>
+
+`channels` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeNotificationChannel](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeNotificationChannel 'DiGi\.Node\.Enums\.NodeNotificationChannel')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The channels besides the feed\.
+
+<a name='DiGi.Node.Classes.NodeNotificationPreference.NodeNotificationPreference(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeNotificationPreference\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeNotificationPreference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeNotificationPreference 'DiGi\.Node\.Classes\.NodeNotificationPreference') class from its JSON representation\.
+
+```csharp
+public NodeNotificationPreference(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeNotificationPreference.NodeNotificationPreference(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeNotificationPreference.Category'></a>
+
+## NodeNotificationPreference\.Category Property
+
+Gets the category\.
+
+```csharp
+public DiGi.Node.Enums.NodeEventCategory Category { get; }
+```
+
+#### Property Value
+[NodeEventCategory](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventCategory 'DiGi\.Node\.Enums\.NodeEventCategory')
+
+<a name='DiGi.Node.Classes.NodeNotificationPreference.Channels'></a>
+
+## NodeNotificationPreference\.Channels Property
+
+Gets the channels besides the feed\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Enums.NodeNotificationChannel>? Channels { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeNotificationChannel](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeNotificationChannel 'DiGi\.Node\.Enums\.NodeNotificationChannel')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeNotificationPreferenceSet'></a>
+
+## NodeNotificationPreferenceSet Class
+
+The notification preferences of an account, read and written as a whole\.
+
+```csharp
+public class NodeNotificationPreferenceSet : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeNotificationPreferenceSet
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeNotificationPreferenceSet.NodeNotificationPreferenceSet(DiGi.Node.Classes.NodeNotificationPreferenceSet)'></a>
+
+## NodeNotificationPreferenceSet\(NodeNotificationPreferenceSet\) Constructor
+
+Initializes a new instance of the [NodeNotificationPreferenceSet](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeNotificationPreferenceSet 'DiGi\.Node\.Classes\.NodeNotificationPreferenceSet') class as a copy of another instance\.
+
+```csharp
+public NodeNotificationPreferenceSet(DiGi.Node.Classes.NodeNotificationPreferenceSet? nodeNotificationPreferenceSet);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeNotificationPreferenceSet.NodeNotificationPreferenceSet(DiGi.Node.Classes.NodeNotificationPreferenceSet).nodeNotificationPreferenceSet'></a>
+
+`nodeNotificationPreferenceSet` [NodeNotificationPreferenceSet](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeNotificationPreferenceSet 'DiGi\.Node\.Classes\.NodeNotificationPreferenceSet')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeNotificationPreferenceSet.NodeNotificationPreferenceSet(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeNotificationPreference_)'></a>
+
+## NodeNotificationPreferenceSet\(IEnumerable\<NodeNotificationPreference\>\) Constructor
+
+Initializes a new instance of the [NodeNotificationPreferenceSet](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeNotificationPreferenceSet 'DiGi\.Node\.Classes\.NodeNotificationPreferenceSet') class\.
+
+```csharp
+public NodeNotificationPreferenceSet(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeNotificationPreference>? nodeNotificationPreferences);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeNotificationPreferenceSet.NodeNotificationPreferenceSet(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeNotificationPreference_).nodeNotificationPreferences'></a>
+
+`nodeNotificationPreferences` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeNotificationPreference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeNotificationPreference 'DiGi\.Node\.Classes\.NodeNotificationPreference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The preferences by category\.
+
+<a name='DiGi.Node.Classes.NodeNotificationPreferenceSet.NodeNotificationPreferenceSet(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeNotificationPreferenceSet\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeNotificationPreferenceSet](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeNotificationPreferenceSet 'DiGi\.Node\.Classes\.NodeNotificationPreferenceSet') class from its JSON representation\.
+
+```csharp
+public NodeNotificationPreferenceSet(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeNotificationPreferenceSet.NodeNotificationPreferenceSet(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeNotificationPreferenceSet.NodeNotificationPreferences'></a>
+
+## NodeNotificationPreferenceSet\.NodeNotificationPreferences Property
+
+Gets the preferences by category\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeNotificationPreference>? NodeNotificationPreferences { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeNotificationPreference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeNotificationPreference 'DiGi\.Node\.Classes\.NodeNotificationPreference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeOverview'></a>
+
+## NodeOverview Class
+
+A machine as its user sees it, with what the server derives\.
+
+```csharp
+public class NodeOverview : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeOverview
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool)'></a>
+
+## NodeOverview\(Node, NodeStatus, NodeLoadLevel, NodeAccessRole, bool\) Constructor
+
+Initializes a new instance of the [NodeOverview](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeOverview 'DiGi\.Node\.Classes\.NodeOverview') class\.
+
+```csharp
+public NodeOverview(DiGi.Node.Classes.Node? node, DiGi.Node.Enums.NodeStatus status, DiGi.Node.Enums.NodeLoadLevel loadLevel, DiGi.Node.Enums.NodeAccessRole role, bool isDefault);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool).node'></a>
+
+`node` [Node](DiGi.Node.Classes.md#DiGi.Node.Classes.Node 'DiGi\.Node\.Classes\.Node')
+
+The machine, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool).status'></a>
+
+`status` [NodeStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus 'DiGi\.Node\.Enums\.NodeStatus')
+
+The status of the machine\.
+
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool).loadLevel'></a>
+
+`loadLevel` [NodeLoadLevel](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeLoadLevel 'DiGi\.Node\.Enums\.NodeLoadLevel')
+
+The level of the processor use\.
+
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool).role'></a>
+
+`role` [NodeAccessRole](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeAccessRole 'DiGi\.Node\.Enums\.NodeAccessRole')
+
+The role of the caller on the machine\.
+
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool).isDefault'></a>
+
+`isDefault` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether it is the default machine of the caller\.
+
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.NodeOverview)'></a>
+
+## NodeOverview\(NodeOverview\) Constructor
+
+Initializes a new instance of the [NodeOverview](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeOverview 'DiGi\.Node\.Classes\.NodeOverview') class as a copy of another instance\.
+
+```csharp
+public NodeOverview(DiGi.Node.Classes.NodeOverview? nodeOverview);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.NodeOverview).nodeOverview'></a>
+
+`nodeOverview` [NodeOverview](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeOverview 'DiGi\.Node\.Classes\.NodeOverview')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeOverview\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeOverview](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeOverview 'DiGi\.Node\.Classes\.NodeOverview') class from its JSON representation\.
+
+```csharp
+public NodeOverview(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeOverview.IsDefault'></a>
+
+## NodeOverview\.IsDefault Property
+
+Gets a value indicating whether it is the default machine of the caller\.
+
+```csharp
+public bool IsDefault { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeOverview.LoadLevel'></a>
+
+## NodeOverview\.LoadLevel Property
+
+Gets the level of the processor use\.
+
+```csharp
+public DiGi.Node.Enums.NodeLoadLevel LoadLevel { get; }
+```
+
+#### Property Value
+[NodeLoadLevel](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeLoadLevel 'DiGi\.Node\.Enums\.NodeLoadLevel')
+
+<a name='DiGi.Node.Classes.NodeOverview.Node'></a>
+
+## NodeOverview\.Node Property
+
+Gets the machine, or null when it is unknown\.
+
+```csharp
+public DiGi.Node.Classes.Node? Node { get; }
+```
+
+#### Property Value
+[Node](DiGi.Node.Classes.md#DiGi.Node.Classes.Node 'DiGi\.Node\.Classes\.Node')
+
+<a name='DiGi.Node.Classes.NodeOverview.Role'></a>
+
+## NodeOverview\.Role Property
+
+Gets the role of the caller on the machine\.
+
+```csharp
+public DiGi.Node.Enums.NodeAccessRole Role { get; }
+```
+
+#### Property Value
+[NodeAccessRole](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeAccessRole 'DiGi\.Node\.Enums\.NodeAccessRole')
+
+<a name='DiGi.Node.Classes.NodeOverview.Status'></a>
+
+## NodeOverview\.Status Property
+
+Gets the status of the machine\.
+
+```csharp
+public DiGi.Node.Enums.NodeStatus Status { get; }
+```
+
+#### Property Value
+[NodeStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus 'DiGi\.Node\.Enums\.NodeStatus')
+
+<a name='DiGi.Node.Classes.NodeOverviewsResult'></a>
+
+## NodeOverviewsResult Class
+
+The machines of the caller\.
+
+```csharp
+public class NodeOverviewsResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeOverviewsResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeOverviewsResult.NodeOverviewsResult(DiGi.Node.Classes.NodeOverviewsResult)'></a>
+
+## NodeOverviewsResult\(NodeOverviewsResult\) Constructor
+
+Initializes a new instance of the [NodeOverviewsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeOverviewsResult 'DiGi\.Node\.Classes\.NodeOverviewsResult') class as a copy of another instance\.
+
+```csharp
+public NodeOverviewsResult(DiGi.Node.Classes.NodeOverviewsResult? nodeOverviewsResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeOverviewsResult.NodeOverviewsResult(DiGi.Node.Classes.NodeOverviewsResult).nodeOverviewsResult'></a>
+
+`nodeOverviewsResult` [NodeOverviewsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeOverviewsResult 'DiGi\.Node\.Classes\.NodeOverviewsResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeOverviewsResult.NodeOverviewsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeOverview_)'></a>
+
+## NodeOverviewsResult\(IEnumerable\<NodeOverview\>\) Constructor
+
+Initializes a new instance of the [NodeOverviewsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeOverviewsResult 'DiGi\.Node\.Classes\.NodeOverviewsResult') class\.
+
+```csharp
+public NodeOverviewsResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeOverview>? nodeOverviews);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeOverviewsResult.NodeOverviewsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeOverview_).nodeOverviews'></a>
+
+`nodeOverviews` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeOverview](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeOverview 'DiGi\.Node\.Classes\.NodeOverview')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The machines\.
+
+<a name='DiGi.Node.Classes.NodeOverviewsResult.NodeOverviewsResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeOverviewsResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeOverviewsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeOverviewsResult 'DiGi\.Node\.Classes\.NodeOverviewsResult') class from its JSON representation\.
+
+```csharp
+public NodeOverviewsResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeOverviewsResult.NodeOverviewsResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeOverviewsResult.NodeOverviews'></a>
+
+## NodeOverviewsResult\.NodeOverviews Property
+
+Gets the machines\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeOverview>? NodeOverviews { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeOverview](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeOverview 'DiGi\.Node\.Classes\.NodeOverview')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodePackage'></a>
+
+## NodePackage Class
+
+A package a user can run\.
+
+```csharp
+public class NodePackage : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodePackage
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePackage.NodePackage(DiGi.Node.Classes.NodePackage)'></a>
+
+## NodePackage\(NodePackage\) Constructor
+
+Initializes a new instance of the [NodePackage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackage 'DiGi\.Node\.Classes\.NodePackage') class as a copy of another instance\.
+
+```csharp
+public NodePackage(DiGi.Node.Classes.NodePackage? nodePackage);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackage.NodePackage(DiGi.Node.Classes.NodePackage).nodePackage'></a>
+
+`nodePackage` [NodePackage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackage 'DiGi\.Node\.Classes\.NodePackage')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodePackage.NodePackage(System.Guid,string,DiGi.Node.Classes.PackageManifest,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_)'></a>
+
+## NodePackage\(Guid, string, PackageManifest, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>\) Constructor
+
+Initializes a new instance of the [NodePackage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackage 'DiGi\.Node\.Classes\.NodePackage') class\.
+
+```csharp
+public NodePackage(System.Guid id, string? sha256, DiGi.Node.Classes.PackageManifest? manifest, System.Nullable<System.DateTimeOffset> createdAt, System.Nullable<System.DateTimeOffset> disabledAt);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackage.NodePackage(System.Guid,string,DiGi.Node.Classes.PackageManifest,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the package\.
+
+<a name='DiGi.Node.Classes.NodePackage.NodePackage(System.Guid,string,DiGi.Node.Classes.PackageManifest,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the package ZIP, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePackage.NodePackage(System.Guid,string,DiGi.Node.Classes.PackageManifest,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).manifest'></a>
+
+`manifest` [PackageManifest](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageManifest 'DiGi\.Node\.Classes\.PackageManifest')
+
+The manifest, with the parameter schema and the requirements, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePackage.NodePackage(System.Guid,string,DiGi.Node.Classes.PackageManifest,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).createdAt'></a>
+
+`createdAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time it was published, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePackage.NodePackage(System.Guid,string,DiGi.Node.Classes.PackageManifest,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).disabledAt'></a>
+
+`disabledAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time it was disabled, or null while it is enabled\.
+
+<a name='DiGi.Node.Classes.NodePackage.NodePackage(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePackage\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePackage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackage 'DiGi\.Node\.Classes\.NodePackage') class from its JSON representation\.
+
+```csharp
+public NodePackage(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackage.NodePackage(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePackage.CreatedAt'></a>
+
+## NodePackage\.CreatedAt Property
+
+Gets the time it was published, or null when it is unknown\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> CreatedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodePackage.DisabledAt'></a>
+
+## NodePackage\.DisabledAt Property
+
+Gets the time it was disabled, or null while it is enabled\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> DisabledAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodePackage.Id'></a>
+
+## NodePackage\.Id Property
+
+Gets the id of the package\.
+
+```csharp
+public System.Guid Id { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodePackage.Manifest'></a>
+
+## NodePackage\.Manifest Property
+
+Gets the manifest, with the parameter schema and the requirements, or null when it is unknown\.
+
+```csharp
+public DiGi.Node.Classes.PackageManifest? Manifest { get; }
+```
+
+#### Property Value
+[PackageManifest](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageManifest 'DiGi\.Node\.Classes\.PackageManifest')
+
+<a name='DiGi.Node.Classes.NodePackage.Sha256'></a>
+
+## NodePackage\.Sha256 Property
+
+Gets the SHA\-256 of the package ZIP, or null when it is unknown\.
+
+```csharp
+public string? Sha256 { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePackageDisabledResult'></a>
+
+## NodePackageDisabledResult Class
+
+The failed answer to running a job whose package version is disabled\.
+
+```csharp
+public class NodePackageDisabledResult : DiGi.Node.Classes.NodeErrorResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → [NodeErrorResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeErrorResult 'DiGi\.Node\.Classes\.NodeErrorResult') → NodePackageDisabledResult
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePackageDisabledResult.NodePackageDisabledResult(DiGi.Node.Classes.NodePackageDisabledResult)'></a>
+
+## NodePackageDisabledResult\(NodePackageDisabledResult\) Constructor
+
+Initializes a new instance of the [NodePackageDisabledResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageDisabledResult 'DiGi\.Node\.Classes\.NodePackageDisabledResult') class as a copy of another instance\.
+
+```csharp
+public NodePackageDisabledResult(DiGi.Node.Classes.NodePackageDisabledResult? nodePackageDisabledResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackageDisabledResult.NodePackageDisabledResult(DiGi.Node.Classes.NodePackageDisabledResult).nodePackageDisabledResult'></a>
+
+`nodePackageDisabledResult` [NodePackageDisabledResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageDisabledResult 'DiGi\.Node\.Classes\.NodePackageDisabledResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodePackageDisabledResult.NodePackageDisabledResult(string,string,System.Nullable_System.Guid_)'></a>
+
+## NodePackageDisabledResult\(string, string, Nullable\<Guid\>\) Constructor
+
+Initializes a new instance of the [NodePackageDisabledResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageDisabledResult 'DiGi\.Node\.Classes\.NodePackageDisabledResult') class\.
+
+```csharp
+public NodePackageDisabledResult(string? code, string? message, System.Nullable<System.Guid> packageId);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackageDisabledResult.NodePackageDisabledResult(string,string,System.Nullable_System.Guid_).code'></a>
+
+`code` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The stable error code\.
+
+<a name='DiGi.Node.Classes.NodePackageDisabledResult.NodePackageDisabledResult(string,string,System.Nullable_System.Guid_).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The text for a person, or null\.
+
+<a name='DiGi.Node.Classes.NodePackageDisabledResult.NodePackageDisabledResult(string,string,System.Nullable_System.Guid_).packageId'></a>
+
+`packageId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The newest package version, or null when there is none\.
+
+<a name='DiGi.Node.Classes.NodePackageDisabledResult.NodePackageDisabledResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePackageDisabledResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePackageDisabledResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageDisabledResult 'DiGi\.Node\.Classes\.NodePackageDisabledResult') class from its JSON representation\.
+
+```csharp
+public NodePackageDisabledResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackageDisabledResult.NodePackageDisabledResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePackageDisabledResult.PackageId'></a>
+
+## NodePackageDisabledResult\.PackageId Property
+
+Gets the newest package version, or null when there is none\.
+
+```csharp
+public System.Nullable<System.Guid> PackageId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodePackageFit'></a>
+
+## NodePackageFit Class
+
+Whether one package can run on a machine\.
+
+```csharp
+public class NodePackageFit : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodePackageFit
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePackageFit.NodePackageFit(DiGi.Node.Classes.NodePackageFit)'></a>
+
+## NodePackageFit\(NodePackageFit\) Constructor
+
+Initializes a new instance of the [NodePackageFit](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageFit 'DiGi\.Node\.Classes\.NodePackageFit') class as a copy of another instance\.
+
+```csharp
+public NodePackageFit(DiGi.Node.Classes.NodePackageFit? nodePackageFit);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackageFit.NodePackageFit(DiGi.Node.Classes.NodePackageFit).nodePackageFit'></a>
+
+`nodePackageFit` [NodePackageFit](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageFit 'DiGi\.Node\.Classes\.NodePackageFit')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodePackageFit.NodePackageFit(System.Guid,string,string,DiGi.Node.Classes.NodeFitResult)'></a>
+
+## NodePackageFit\(Guid, string, string, NodeFitResult\) Constructor
+
+Initializes a new instance of the [NodePackageFit](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageFit 'DiGi\.Node\.Classes\.NodePackageFit') class\.
+
+```csharp
+public NodePackageFit(System.Guid packageId, string? name, string? version, DiGi.Node.Classes.NodeFitResult? fit);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackageFit.NodePackageFit(System.Guid,string,string,DiGi.Node.Classes.NodeFitResult).packageId'></a>
+
+`packageId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the package\.
+
+<a name='DiGi.Node.Classes.NodePackageFit.NodePackageFit(System.Guid,string,string,DiGi.Node.Classes.NodeFitResult).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the package, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePackageFit.NodePackageFit(System.Guid,string,string,DiGi.Node.Classes.NodeFitResult).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the package, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePackageFit.NodePackageFit(System.Guid,string,string,DiGi.Node.Classes.NodeFitResult).fit'></a>
+
+`fit` [NodeFitResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeFitResult 'DiGi\.Node\.Classes\.NodeFitResult')
+
+The verdict and the reasons, or null when they are unknown\.
+
+<a name='DiGi.Node.Classes.NodePackageFit.NodePackageFit(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePackageFit\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePackageFit](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageFit 'DiGi\.Node\.Classes\.NodePackageFit') class from its JSON representation\.
+
+```csharp
+public NodePackageFit(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackageFit.NodePackageFit(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePackageFit.Fit'></a>
+
+## NodePackageFit\.Fit Property
+
+Gets the verdict and the reasons, or null when they are unknown\.
+
+```csharp
+public DiGi.Node.Classes.NodeFitResult? Fit { get; }
+```
+
+#### Property Value
+[NodeFitResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeFitResult 'DiGi\.Node\.Classes\.NodeFitResult')
+
+<a name='DiGi.Node.Classes.NodePackageFit.Name'></a>
+
+## NodePackageFit\.Name Property
+
+Gets the name of the package, or null when it is unknown\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePackageFit.PackageId'></a>
+
+## NodePackageFit\.PackageId Property
+
+Gets the id of the package\.
+
+```csharp
+public System.Guid PackageId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodePackageFit.Version'></a>
+
+## NodePackageFit\.Version Property
+
+Gets the version of the package, or null when it is unknown\.
+
+```csharp
+public string? Version { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePackageFitsResult'></a>
+
+## NodePackageFitsResult Class
+
+Every runnable package for one machine\.
+
+```csharp
+public class NodePackageFitsResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodePackageFitsResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePackageFitsResult.NodePackageFitsResult(DiGi.Node.Classes.NodePackageFitsResult)'></a>
+
+## NodePackageFitsResult\(NodePackageFitsResult\) Constructor
+
+Initializes a new instance of the [NodePackageFitsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageFitsResult 'DiGi\.Node\.Classes\.NodePackageFitsResult') class as a copy of another instance\.
+
+```csharp
+public NodePackageFitsResult(DiGi.Node.Classes.NodePackageFitsResult? nodePackageFitsResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackageFitsResult.NodePackageFitsResult(DiGi.Node.Classes.NodePackageFitsResult).nodePackageFitsResult'></a>
+
+`nodePackageFitsResult` [NodePackageFitsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageFitsResult 'DiGi\.Node\.Classes\.NodePackageFitsResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodePackageFitsResult.NodePackageFitsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePackageFit_)'></a>
+
+## NodePackageFitsResult\(IEnumerable\<NodePackageFit\>\) Constructor
+
+Initializes a new instance of the [NodePackageFitsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageFitsResult 'DiGi\.Node\.Classes\.NodePackageFitsResult') class\.
+
+```csharp
+public NodePackageFitsResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodePackageFit>? nodePackageFits);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackageFitsResult.NodePackageFitsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePackageFit_).nodePackageFits'></a>
+
+`nodePackageFits` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodePackageFit](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageFit 'DiGi\.Node\.Classes\.NodePackageFit')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The packages\.
+
+<a name='DiGi.Node.Classes.NodePackageFitsResult.NodePackageFitsResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePackageFitsResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePackageFitsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageFitsResult 'DiGi\.Node\.Classes\.NodePackageFitsResult') class from its JSON representation\.
+
+```csharp
+public NodePackageFitsResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackageFitsResult.NodePackageFitsResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePackageFitsResult.NodePackageFits'></a>
+
+## NodePackageFitsResult\.NodePackageFits Property
+
+Gets the packages\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodePackageFit>? NodePackageFits { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodePackageFit](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageFit 'DiGi\.Node\.Classes\.NodePackageFit')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodePackagePublishRequest'></a>
+
+## NodePackagePublishRequest Class
+
+Publishes a package\.
+
+```csharp
+public class NodePackagePublishRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodePackagePublishRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePackagePublishRequest.NodePackagePublishRequest(DiGi.Node.Classes.NodePackagePublishRequest)'></a>
+
+## NodePackagePublishRequest\(NodePackagePublishRequest\) Constructor
+
+Initializes a new instance of the [NodePackagePublishRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackagePublishRequest 'DiGi\.Node\.Classes\.NodePackagePublishRequest') class as a copy of another instance\.
+
+```csharp
+public NodePackagePublishRequest(DiGi.Node.Classes.NodePackagePublishRequest? nodePackagePublishRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackagePublishRequest.NodePackagePublishRequest(DiGi.Node.Classes.NodePackagePublishRequest).nodePackagePublishRequest'></a>
+
+`nodePackagePublishRequest` [NodePackagePublishRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackagePublishRequest 'DiGi\.Node\.Classes\.NodePackagePublishRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodePackagePublishRequest.NodePackagePublishRequest(DiGi.Node.Classes.PackageSignature,string)'></a>
+
+## NodePackagePublishRequest\(PackageSignature, string\) Constructor
+
+Initializes a new instance of the [NodePackagePublishRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackagePublishRequest 'DiGi\.Node\.Classes\.NodePackagePublishRequest') class\.
+
+```csharp
+public NodePackagePublishRequest(DiGi.Node.Classes.PackageSignature? signature, string? content);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackagePublishRequest.NodePackagePublishRequest(DiGi.Node.Classes.PackageSignature,string).signature'></a>
+
+`signature` [PackageSignature](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageSignature 'DiGi\.Node\.Classes\.PackageSignature')
+
+The signature over the manifest inside the package, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePackagePublishRequest.NodePackagePublishRequest(DiGi.Node.Classes.PackageSignature,string).content'></a>
+
+`content` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The package ZIP as Base64, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePackagePublishRequest.NodePackagePublishRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePackagePublishRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePackagePublishRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackagePublishRequest 'DiGi\.Node\.Classes\.NodePackagePublishRequest') class from its JSON representation\.
+
+```csharp
+public NodePackagePublishRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackagePublishRequest.NodePackagePublishRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePackagePublishRequest.Content'></a>
+
+## NodePackagePublishRequest\.Content Property
+
+Gets the package ZIP as Base64, or null when it is unknown\.
+
+```csharp
+public string? Content { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePackagePublishRequest.Signature'></a>
+
+## NodePackagePublishRequest\.Signature Property
+
+Gets the signature over the manifest inside the package, or null when it is unknown\.
+
+```csharp
+public DiGi.Node.Classes.PackageSignature? Signature { get; }
+```
+
+#### Property Value
+[PackageSignature](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageSignature 'DiGi\.Node\.Classes\.PackageSignature')
+
+<a name='DiGi.Node.Classes.NodePackagePublishResult'></a>
+
+## NodePackagePublishResult Class
+
+A published package\.
+
+```csharp
+public class NodePackagePublishResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodePackagePublishResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePackagePublishResult.NodePackagePublishResult(DiGi.Node.Classes.NodePackagePublishResult)'></a>
+
+## NodePackagePublishResult\(NodePackagePublishResult\) Constructor
+
+Initializes a new instance of the [NodePackagePublishResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackagePublishResult 'DiGi\.Node\.Classes\.NodePackagePublishResult') class as a copy of another instance\.
+
+```csharp
+public NodePackagePublishResult(DiGi.Node.Classes.NodePackagePublishResult? nodePackagePublishResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackagePublishResult.NodePackagePublishResult(DiGi.Node.Classes.NodePackagePublishResult).nodePackagePublishResult'></a>
+
+`nodePackagePublishResult` [NodePackagePublishResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackagePublishResult 'DiGi\.Node\.Classes\.NodePackagePublishResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodePackagePublishResult.NodePackagePublishResult(System.Guid,string)'></a>
+
+## NodePackagePublishResult\(Guid, string\) Constructor
+
+Initializes a new instance of the [NodePackagePublishResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackagePublishResult 'DiGi\.Node\.Classes\.NodePackagePublishResult') class\.
+
+```csharp
+public NodePackagePublishResult(System.Guid id, string? sha256);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackagePublishResult.NodePackagePublishResult(System.Guid,string).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the package\.
+
+<a name='DiGi.Node.Classes.NodePackagePublishResult.NodePackagePublishResult(System.Guid,string).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the package ZIP, or null\.
+
+<a name='DiGi.Node.Classes.NodePackagePublishResult.NodePackagePublishResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePackagePublishResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePackagePublishResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackagePublishResult 'DiGi\.Node\.Classes\.NodePackagePublishResult') class from its JSON representation\.
+
+```csharp
+public NodePackagePublishResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackagePublishResult.NodePackagePublishResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePackagePublishResult.Id'></a>
+
+## NodePackagePublishResult\.Id Property
+
+Gets the id of the package\.
+
+```csharp
+public System.Guid Id { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodePackagePublishResult.Sha256'></a>
+
+## NodePackagePublishResult\.Sha256 Property
+
+Gets the SHA\-256 of the package ZIP, or null\.
+
+```csharp
+public string? Sha256 { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePackageReference'></a>
+
+## NodePackageReference Class
+
+The package a claimed job runs\.
+
+```csharp
+public class NodePackageReference : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodePackageReference
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePackageReference.NodePackageReference(DiGi.Node.Classes.NodePackageReference)'></a>
+
+## NodePackageReference\(NodePackageReference\) Constructor
+
+Initializes a new instance of the [NodePackageReference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageReference 'DiGi\.Node\.Classes\.NodePackageReference') class as a copy of another instance\.
+
+```csharp
+public NodePackageReference(DiGi.Node.Classes.NodePackageReference? nodePackageReference);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackageReference.NodePackageReference(DiGi.Node.Classes.NodePackageReference).nodePackageReference'></a>
+
+`nodePackageReference` [NodePackageReference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageReference 'DiGi\.Node\.Classes\.NodePackageReference')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodePackageReference.NodePackageReference(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.PackageEntryPoint)'></a>
+
+## NodePackageReference\(string, string, PackageTrust, PackageEntryPoint\) Constructor
+
+Initializes a new instance of the [NodePackageReference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageReference 'DiGi\.Node\.Classes\.NodePackageReference') class\.
+
+```csharp
+public NodePackageReference(string? sha256, string? manifestSha256, DiGi.Node.Enums.PackageTrust trust, DiGi.Node.Classes.PackageEntryPoint? entryPoint);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackageReference.NodePackageReference(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.PackageEntryPoint).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the package ZIP as lower\-case hexadecimal, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePackageReference.NodePackageReference(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.PackageEntryPoint).manifestSha256'></a>
+
+`manifestSha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the manifest as lower\-case hexadecimal, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePackageReference.NodePackageReference(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.PackageEntryPoint).trust'></a>
+
+`trust` [PackageTrust](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageTrust 'DiGi\.Node\.Enums\.PackageTrust')
+
+The trust level of the package\.
+
+<a name='DiGi.Node.Classes.NodePackageReference.NodePackageReference(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.PackageEntryPoint).entryPoint'></a>
+
+`entryPoint` [PackageEntryPoint](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageEntryPoint 'DiGi\.Node\.Classes\.PackageEntryPoint')
+
+The type to run, or null when the package declares none\.
+
+<a name='DiGi.Node.Classes.NodePackageReference.NodePackageReference(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePackageReference\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePackageReference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageReference 'DiGi\.Node\.Classes\.NodePackageReference') class from its JSON representation\.
+
+```csharp
+public NodePackageReference(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackageReference.NodePackageReference(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePackageReference.EntryPoint'></a>
+
+## NodePackageReference\.EntryPoint Property
+
+Gets the type to run, or null when the package declares none\.
+
+```csharp
+public DiGi.Node.Classes.PackageEntryPoint? EntryPoint { get; }
+```
+
+#### Property Value
+[PackageEntryPoint](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageEntryPoint 'DiGi\.Node\.Classes\.PackageEntryPoint')
+
+<a name='DiGi.Node.Classes.NodePackageReference.ManifestSha256'></a>
+
+## NodePackageReference\.ManifestSha256 Property
+
+Gets the SHA\-256 of the manifest as lower\-case hexadecimal, or null when it is unknown\.
+
+```csharp
+public string? ManifestSha256 { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePackageReference.Sha256'></a>
+
+## NodePackageReference\.Sha256 Property
+
+Gets the SHA\-256 of the package ZIP as lower\-case hexadecimal, or null when it is unknown\.
+
+```csharp
+public string? Sha256 { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePackageReference.Trust'></a>
+
+## NodePackageReference\.Trust Property
+
+Gets the trust level of the package\.
+
+```csharp
+public DiGi.Node.Enums.PackageTrust Trust { get; }
+```
+
+#### Property Value
+[PackageTrust](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageTrust 'DiGi\.Node\.Enums\.PackageTrust')
+
+<a name='DiGi.Node.Classes.NodePackagesResult'></a>
+
+## NodePackagesResult Class
+
+The packages a user can run\.
+
+```csharp
+public class NodePackagesResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodePackagesResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePackagesResult.NodePackagesResult(DiGi.Node.Classes.NodePackagesResult)'></a>
+
+## NodePackagesResult\(NodePackagesResult\) Constructor
+
+Initializes a new instance of the [NodePackagesResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackagesResult 'DiGi\.Node\.Classes\.NodePackagesResult') class as a copy of another instance\.
+
+```csharp
+public NodePackagesResult(DiGi.Node.Classes.NodePackagesResult? nodePackagesResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackagesResult.NodePackagesResult(DiGi.Node.Classes.NodePackagesResult).nodePackagesResult'></a>
+
+`nodePackagesResult` [NodePackagesResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackagesResult 'DiGi\.Node\.Classes\.NodePackagesResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodePackagesResult.NodePackagesResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePackage_)'></a>
+
+## NodePackagesResult\(IEnumerable\<NodePackage\>\) Constructor
+
+Initializes a new instance of the [NodePackagesResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackagesResult 'DiGi\.Node\.Classes\.NodePackagesResult') class\.
+
+```csharp
+public NodePackagesResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodePackage>? nodePackages);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackagesResult.NodePackagesResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePackage_).nodePackages'></a>
+
+`nodePackages` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodePackage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackage 'DiGi\.Node\.Classes\.NodePackage')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The packages\.
+
+<a name='DiGi.Node.Classes.NodePackagesResult.NodePackagesResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePackagesResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePackagesResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackagesResult 'DiGi\.Node\.Classes\.NodePackagesResult') class from its JSON representation\.
+
+```csharp
+public NodePackagesResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePackagesResult.NodePackagesResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePackagesResult.NodePackages'></a>
+
+## NodePackagesResult\.NodePackages Property
+
+Gets the packages\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodePackage>? NodePackages { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodePackage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackage 'DiGi\.Node\.Classes\.NodePackage')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodePairingApproveRequest'></a>
+
+## NodePairingApproveRequest Class
+
+The approval of a pairing by a signed\-in user\.
+
+```csharp
+public class NodePairingApproveRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodePairingApproveRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePairingApproveRequest.NodePairingApproveRequest(DiGi.Node.Classes.NodePairingApproveRequest)'></a>
+
+## NodePairingApproveRequest\(NodePairingApproveRequest\) Constructor
+
+Initializes a new instance of the [NodePairingApproveRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingApproveRequest 'DiGi\.Node\.Classes\.NodePairingApproveRequest') class as a copy of another instance\.
+
+```csharp
+public NodePairingApproveRequest(DiGi.Node.Classes.NodePairingApproveRequest? nodePairingApproveRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairingApproveRequest.NodePairingApproveRequest(DiGi.Node.Classes.NodePairingApproveRequest).nodePairingApproveRequest'></a>
+
+`nodePairingApproveRequest` [NodePairingApproveRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingApproveRequest 'DiGi\.Node\.Classes\.NodePairingApproveRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodePairingApproveRequest.NodePairingApproveRequest(string,string,System.Nullable_System.Guid_)'></a>
+
+## NodePairingApproveRequest\(string, string, Nullable\<Guid\>\) Constructor
+
+Initializes a new instance of the [NodePairingApproveRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingApproveRequest 'DiGi\.Node\.Classes\.NodePairingApproveRequest') class\.
+
+```csharp
+public NodePairingApproveRequest(string? userCode, string? name, System.Nullable<System.Guid> replaceNodeId);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairingApproveRequest.NodePairingApproveRequest(string,string,System.Nullable_System.Guid_).userCode'></a>
+
+`userCode` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The code shown in the tray\.
+
+<a name='DiGi.Node.Classes.NodePairingApproveRequest.NodePairingApproveRequest(string,string,System.Nullable_System.Guid_).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name the user gives the machine, or null\.
+
+<a name='DiGi.Node.Classes.NodePairingApproveRequest.NodePairingApproveRequest(string,string,System.Nullable_System.Guid_).replaceNodeId'></a>
+
+`replaceNodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine of the user that the new one takes the place of, or null\.
+
+<a name='DiGi.Node.Classes.NodePairingApproveRequest.NodePairingApproveRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePairingApproveRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePairingApproveRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingApproveRequest 'DiGi\.Node\.Classes\.NodePairingApproveRequest') class from its JSON representation\.
+
+```csharp
+public NodePairingApproveRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairingApproveRequest.NodePairingApproveRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePairingApproveRequest.Name'></a>
+
+## NodePairingApproveRequest\.Name Property
+
+Gets the name the user gives the machine, or null\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairingApproveRequest.ReplaceNodeId'></a>
+
+## NodePairingApproveRequest\.ReplaceNodeId Property
+
+Gets the machine of the user that the new one takes the place of, or null\.
+
+```csharp
+public System.Nullable<System.Guid> ReplaceNodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodePairingApproveRequest.UserCode'></a>
+
+## NodePairingApproveRequest\.UserCode Property
+
+Gets the code shown in the tray\.
+
+```csharp
+public string? UserCode { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairingLookupResult'></a>
+
+## NodePairingLookupResult Class
+
+The waiting pairing request shown on the approval page\.
+
+```csharp
+public class NodePairingLookupResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodePairingLookupResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePairingLookupResult.NodePairingLookupResult(DiGi.Node.Classes.NodePairingLookupResult)'></a>
+
+## NodePairingLookupResult\(NodePairingLookupResult\) Constructor
+
+Initializes a new instance of the [NodePairingLookupResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingLookupResult 'DiGi\.Node\.Classes\.NodePairingLookupResult') class as a copy of another instance\.
+
+```csharp
+public NodePairingLookupResult(DiGi.Node.Classes.NodePairingLookupResult? nodePairingLookupResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairingLookupResult.NodePairingLookupResult(DiGi.Node.Classes.NodePairingLookupResult).nodePairingLookupResult'></a>
+
+`nodePairingLookupResult` [NodePairingLookupResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingLookupResult 'DiGi\.Node\.Classes\.NodePairingLookupResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodePairingLookupResult.NodePairingLookupResult(string,string,string)'></a>
+
+## NodePairingLookupResult\(string, string, string\) Constructor
+
+Initializes a new instance of the [NodePairingLookupResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingLookupResult 'DiGi\.Node\.Classes\.NodePairingLookupResult') class\.
+
+```csharp
+public NodePairingLookupResult(string? machineName, string? osVersion, string? country);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairingLookupResult.NodePairingLookupResult(string,string,string).machineName'></a>
+
+`machineName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the computer\.
+
+<a name='DiGi.Node.Classes.NodePairingLookupResult.NodePairingLookupResult(string,string,string).osVersion'></a>
+
+`osVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the operating system\.
+
+<a name='DiGi.Node.Classes.NodePairingLookupResult.NodePairingLookupResult(string,string,string).country'></a>
+
+`country` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The country of the requesting address, or null\.
+
+<a name='DiGi.Node.Classes.NodePairingLookupResult.NodePairingLookupResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePairingLookupResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePairingLookupResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingLookupResult 'DiGi\.Node\.Classes\.NodePairingLookupResult') class from its JSON representation\.
+
+```csharp
+public NodePairingLookupResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairingLookupResult.NodePairingLookupResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePairingLookupResult.Country'></a>
+
+## NodePairingLookupResult\.Country Property
+
+Gets the country of the requesting address, or null\.
+
+```csharp
+public string? Country { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairingLookupResult.MachineName'></a>
+
+## NodePairingLookupResult\.MachineName Property
+
+Gets the name of the computer\.
+
+```csharp
+public string? MachineName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairingLookupResult.OsVersion'></a>
+
+## NodePairingLookupResult\.OsVersion Property
+
+Gets the version of the operating system\.
+
+```csharp
+public string? OsVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairingRequest'></a>
+
+## NodePairingRequest Class
+
+The request of an unpaired tray to start a pairing\.
+
+```csharp
+public class NodePairingRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodePairingRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePairingRequest.NodePairingRequest(DiGi.Node.Classes.NodePairingRequest)'></a>
+
+## NodePairingRequest\(NodePairingRequest\) Constructor
+
+Initializes a new instance of the [NodePairingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingRequest 'DiGi\.Node\.Classes\.NodePairingRequest') class as a copy of another instance\.
+
+```csharp
+public NodePairingRequest(DiGi.Node.Classes.NodePairingRequest? nodePairingRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairingRequest.NodePairingRequest(DiGi.Node.Classes.NodePairingRequest).nodePairingRequest'></a>
+
+`nodePairingRequest` [NodePairingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingRequest 'DiGi\.Node\.Classes\.NodePairingRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodePairingRequest.NodePairingRequest(string,string,string,DiGi.Node.Classes.NodeSpecification,string,DiGi.Node.Enums.NodeKeyKind)'></a>
+
+## NodePairingRequest\(string, string, string, NodeSpecification, string, NodeKeyKind\) Constructor
+
+Initializes a new instance of the [NodePairingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingRequest 'DiGi\.Node\.Classes\.NodePairingRequest') class\.
+
+```csharp
+public NodePairingRequest(string? machineName, string? osVersion, string? appVersion, DiGi.Node.Classes.NodeSpecification? hardware, string? publicKey, DiGi.Node.Enums.NodeKeyKind keyKind);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairingRequest.NodePairingRequest(string,string,string,DiGi.Node.Classes.NodeSpecification,string,DiGi.Node.Enums.NodeKeyKind).machineName'></a>
+
+`machineName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the computer, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePairingRequest.NodePairingRequest(string,string,string,DiGi.Node.Classes.NodeSpecification,string,DiGi.Node.Enums.NodeKeyKind).osVersion'></a>
+
+`osVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the operating system, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePairingRequest.NodePairingRequest(string,string,string,DiGi.Node.Classes.NodeSpecification,string,DiGi.Node.Enums.NodeKeyKind).appVersion'></a>
+
+`appVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the tray application, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePairingRequest.NodePairingRequest(string,string,string,DiGi.Node.Classes.NodeSpecification,string,DiGi.Node.Enums.NodeKeyKind).hardware'></a>
+
+`hardware` [NodeSpecification](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSpecification 'DiGi\.Node\.Classes\.NodeSpecification')
+
+The specification of the machine, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePairingRequest.NodePairingRequest(string,string,string,DiGi.Node.Classes.NodeSpecification,string,DiGi.Node.Enums.NodeKeyKind).publicKey'></a>
+
+`publicKey` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The public key of the machine, Base64 SubjectPublicKeyInfo, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePairingRequest.NodePairingRequest(string,string,string,DiGi.Node.Classes.NodeSpecification,string,DiGi.Node.Enums.NodeKeyKind).keyKind'></a>
+
+`keyKind` [NodeKeyKind](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeKeyKind 'DiGi\.Node\.Enums\.NodeKeyKind')
+
+The place the key is kept, as reported\.
+
+<a name='DiGi.Node.Classes.NodePairingRequest.NodePairingRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePairingRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePairingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingRequest 'DiGi\.Node\.Classes\.NodePairingRequest') class from its JSON representation\.
+
+```csharp
+public NodePairingRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairingRequest.NodePairingRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePairingRequest.AppVersion'></a>
+
+## NodePairingRequest\.AppVersion Property
+
+Gets the version of the tray application, or null when it is unknown\.
+
+```csharp
+public string? AppVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairingRequest.Hardware'></a>
+
+## NodePairingRequest\.Hardware Property
+
+Gets the specification of the machine, or null when it is unknown\.
+
+```csharp
+public DiGi.Node.Classes.NodeSpecification? Hardware { get; }
+```
+
+#### Property Value
+[NodeSpecification](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSpecification 'DiGi\.Node\.Classes\.NodeSpecification')
+
+<a name='DiGi.Node.Classes.NodePairingRequest.KeyKind'></a>
+
+## NodePairingRequest\.KeyKind Property
+
+Gets the place the key is kept, as reported\.
+
+```csharp
+public DiGi.Node.Enums.NodeKeyKind KeyKind { get; }
+```
+
+#### Property Value
+[NodeKeyKind](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeKeyKind 'DiGi\.Node\.Enums\.NodeKeyKind')
+
+<a name='DiGi.Node.Classes.NodePairingRequest.MachineName'></a>
+
+## NodePairingRequest\.MachineName Property
+
+Gets the name of the computer, or null when it is unknown\.
+
+```csharp
+public string? MachineName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairingRequest.OsVersion'></a>
+
+## NodePairingRequest\.OsVersion Property
+
+Gets the version of the operating system, or null when it is unknown\.
+
+```csharp
+public string? OsVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairingRequest.PublicKey'></a>
+
+## NodePairingRequest\.PublicKey Property
+
+Gets the public key of the machine, Base64 SubjectPublicKeyInfo, or null when it is unknown\.
+
+```csharp
+public string? PublicKey { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairingResult'></a>
+
+## NodePairingResult Class
+
+The answer to the start of a pairing\.
+
+```csharp
+public class NodePairingResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodePairingResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePairingResult.NodePairingResult(DiGi.Node.Classes.NodePairingResult)'></a>
+
+## NodePairingResult\(NodePairingResult\) Constructor
+
+Initializes a new instance of the [NodePairingResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingResult 'DiGi\.Node\.Classes\.NodePairingResult') class as a copy of another instance\.
+
+```csharp
+public NodePairingResult(DiGi.Node.Classes.NodePairingResult? nodePairingResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairingResult.NodePairingResult(DiGi.Node.Classes.NodePairingResult).nodePairingResult'></a>
+
+`nodePairingResult` [NodePairingResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingResult 'DiGi\.Node\.Classes\.NodePairingResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodePairingResult.NodePairingResult(string,string,string,int,int)'></a>
+
+## NodePairingResult\(string, string, string, int, int\) Constructor
+
+Initializes a new instance of the [NodePairingResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingResult 'DiGi\.Node\.Classes\.NodePairingResult') class\.
+
+```csharp
+public NodePairingResult(string? deviceCode, string? userCode, string? verificationUri, int expiresIn, int interval);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairingResult.NodePairingResult(string,string,string,int,int).deviceCode'></a>
+
+`deviceCode` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The secret code the tray polls with\.
+
+<a name='DiGi.Node.Classes.NodePairingResult.NodePairingResult(string,string,string,int,int).userCode'></a>
+
+`userCode` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The code the user types or confirms\.
+
+<a name='DiGi.Node.Classes.NodePairingResult.NodePairingResult(string,string,string,int,int).verificationUri'></a>
+
+`verificationUri` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The page where the user approves\.
+
+<a name='DiGi.Node.Classes.NodePairingResult.NodePairingResult(string,string,string,int,int).expiresIn'></a>
+
+`expiresIn` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of seconds the codes stay valid\.
+
+<a name='DiGi.Node.Classes.NodePairingResult.NodePairingResult(string,string,string,int,int).interval'></a>
+
+`interval` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The shortest number of seconds between two polls\.
+
+<a name='DiGi.Node.Classes.NodePairingResult.NodePairingResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePairingResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePairingResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingResult 'DiGi\.Node\.Classes\.NodePairingResult') class from its JSON representation\.
+
+```csharp
+public NodePairingResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairingResult.NodePairingResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePairingResult.DeviceCode'></a>
+
+## NodePairingResult\.DeviceCode Property
+
+Gets the secret code the tray polls with\.
+
+```csharp
+public string? DeviceCode { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairingResult.ExpiresIn'></a>
+
+## NodePairingResult\.ExpiresIn Property
+
+Gets the number of seconds the codes stay valid\.
+
+```csharp
+public int ExpiresIn { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodePairingResult.Interval'></a>
+
+## NodePairingResult\.Interval Property
+
+Gets the shortest number of seconds between two polls\.
+
+```csharp
+public int Interval { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodePairingResult.UserCode'></a>
+
+## NodePairingResult\.UserCode Property
+
+Gets the code the user types or confirms\.
+
+```csharp
+public string? UserCode { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairingResult.VerificationUri'></a>
+
+## NodePairingResult\.VerificationUri Property
+
+Gets the page where the user approves\.
+
+```csharp
+public string? VerificationUri { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairingTokenRequest'></a>
+
+## NodePairingTokenRequest Class
+
+The poll of a tray for the result of its pairing\.
+
+```csharp
+public class NodePairingTokenRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodePairingTokenRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePairingTokenRequest.NodePairingTokenRequest(DiGi.Node.Classes.NodePairingTokenRequest)'></a>
+
+## NodePairingTokenRequest\(NodePairingTokenRequest\) Constructor
+
+Initializes a new instance of the [NodePairingTokenRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingTokenRequest 'DiGi\.Node\.Classes\.NodePairingTokenRequest') class as a copy of another instance\.
+
+```csharp
+public NodePairingTokenRequest(DiGi.Node.Classes.NodePairingTokenRequest? nodePairingTokenRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairingTokenRequest.NodePairingTokenRequest(DiGi.Node.Classes.NodePairingTokenRequest).nodePairingTokenRequest'></a>
+
+`nodePairingTokenRequest` [NodePairingTokenRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingTokenRequest 'DiGi\.Node\.Classes\.NodePairingTokenRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodePairingTokenRequest.NodePairingTokenRequest(string,string)'></a>
+
+## NodePairingTokenRequest\(string, string\) Constructor
+
+Initializes a new instance of the [NodePairingTokenRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingTokenRequest 'DiGi\.Node\.Classes\.NodePairingTokenRequest') class\.
+
+```csharp
+public NodePairingTokenRequest(string? deviceCode, string? signature);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairingTokenRequest.NodePairingTokenRequest(string,string).deviceCode'></a>
+
+`deviceCode` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The secret device code of the pairing, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePairingTokenRequest.NodePairingTokenRequest(string,string).signature'></a>
+
+`signature` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The signature of the pairing text by the key of the request, Base64, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodePairingTokenRequest.NodePairingTokenRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePairingTokenRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePairingTokenRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingTokenRequest 'DiGi\.Node\.Classes\.NodePairingTokenRequest') class from its JSON representation\.
+
+```csharp
+public NodePairingTokenRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePairingTokenRequest.NodePairingTokenRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePairingTokenRequest.DeviceCode'></a>
+
+## NodePairingTokenRequest\.DeviceCode Property
+
+Gets the secret device code of the pairing, or null when it is unknown\.
+
+```csharp
+public string? DeviceCode { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePairingTokenRequest.Signature'></a>
+
+## NodePairingTokenRequest\.Signature Property
+
+Gets the signature of the pairing text by the key of the request, Base64, or null when it is unknown\.
+
+```csharp
+public string? Signature { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeReasonRequest'></a>
+
+## NodeReasonRequest Class
+
+The body of an operator action\.
+
+```csharp
+public class NodeReasonRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeReasonRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeReasonRequest.NodeReasonRequest(DiGi.Node.Classes.NodeReasonRequest)'></a>
+
+## NodeReasonRequest\(NodeReasonRequest\) Constructor
+
+Initializes a new instance of the [NodeReasonRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeReasonRequest 'DiGi\.Node\.Classes\.NodeReasonRequest') class as a copy of another instance\.
+
+```csharp
+public NodeReasonRequest(DiGi.Node.Classes.NodeReasonRequest? nodeReasonRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeReasonRequest.NodeReasonRequest(DiGi.Node.Classes.NodeReasonRequest).nodeReasonRequest'></a>
+
+`nodeReasonRequest` [NodeReasonRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeReasonRequest 'DiGi\.Node\.Classes\.NodeReasonRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeReasonRequest.NodeReasonRequest(string)'></a>
+
+## NodeReasonRequest\(string\) Constructor
+
+Initializes a new instance of the [NodeReasonRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeReasonRequest 'DiGi\.Node\.Classes\.NodeReasonRequest') class\.
+
+```csharp
+public NodeReasonRequest(string? reason);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeReasonRequest.NodeReasonRequest(string).reason'></a>
+
+`reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Why the operator acts, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeReasonRequest.NodeReasonRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeReasonRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeReasonRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeReasonRequest 'DiGi\.Node\.Classes\.NodeReasonRequest') class from its JSON representation\.
+
+```csharp
+public NodeReasonRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeReasonRequest.NodeReasonRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeReasonRequest.Reason'></a>
+
+## NodeReasonRequest\.Reason Property
+
+Gets why the operator acts, or null when it is unknown\.
+
+```csharp
+public string? Reason { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Classes.NodeRelease'></a>
 
 ## NodeRelease Class
@@ -2881,6 +10898,520 @@ Gets the version of the installer, or null when it is unknown\.
 
 ```csharp
 public string? Version { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeSelfRemoveRequest'></a>
+
+## NodeSelfRemoveRequest Class
+
+Removes the machine that sends it, signed by its key\.
+
+```csharp
+public class NodeSelfRemoveRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeSelfRemoveRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeSelfRemoveRequest.NodeSelfRemoveRequest(DiGi.Node.Classes.NodeSelfRemoveRequest)'></a>
+
+## NodeSelfRemoveRequest\(NodeSelfRemoveRequest\) Constructor
+
+Initializes a new instance of the [NodeSelfRemoveRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSelfRemoveRequest 'DiGi\.Node\.Classes\.NodeSelfRemoveRequest') class as a copy of another instance\.
+
+```csharp
+public NodeSelfRemoveRequest(DiGi.Node.Classes.NodeSelfRemoveRequest? nodeSelfRemoveRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSelfRemoveRequest.NodeSelfRemoveRequest(DiGi.Node.Classes.NodeSelfRemoveRequest).nodeSelfRemoveRequest'></a>
+
+`nodeSelfRemoveRequest` [NodeSelfRemoveRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSelfRemoveRequest 'DiGi\.Node\.Classes\.NodeSelfRemoveRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeSelfRemoveRequest.NodeSelfRemoveRequest(System.Guid,string,string)'></a>
+
+## NodeSelfRemoveRequest\(Guid, string, string\) Constructor
+
+Initializes a new instance of the [NodeSelfRemoveRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSelfRemoveRequest 'DiGi\.Node\.Classes\.NodeSelfRemoveRequest') class\.
+
+```csharp
+public NodeSelfRemoveRequest(System.Guid nodeId, string? challenge, string? signature);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSelfRemoveRequest.NodeSelfRemoveRequest(System.Guid,string,string).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the machine\.
+
+<a name='DiGi.Node.Classes.NodeSelfRemoveRequest.NodeSelfRemoveRequest(System.Guid,string,string).challenge'></a>
+
+`challenge` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The challenge of the server, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeSelfRemoveRequest.NodeSelfRemoveRequest(System.Guid,string,string).signature'></a>
+
+`signature` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The signature of the removal text, Base64, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeSelfRemoveRequest.NodeSelfRemoveRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeSelfRemoveRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeSelfRemoveRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSelfRemoveRequest 'DiGi\.Node\.Classes\.NodeSelfRemoveRequest') class from its JSON representation\.
+
+```csharp
+public NodeSelfRemoveRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSelfRemoveRequest.NodeSelfRemoveRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeSelfRemoveRequest.Challenge'></a>
+
+## NodeSelfRemoveRequest\.Challenge Property
+
+Gets the challenge of the server, or null when it is unknown\.
+
+```csharp
+public string? Challenge { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeSelfRemoveRequest.NodeId'></a>
+
+## NodeSelfRemoveRequest\.NodeId Property
+
+Gets the id of the machine\.
+
+```csharp
+public System.Guid NodeId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeSelfRemoveRequest.Signature'></a>
+
+## NodeSelfRemoveRequest\.Signature Property
+
+Gets the signature of the removal text, Base64, or null when it is unknown\.
+
+```csharp
+public string? Signature { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeRequest'></a>
+
+## NodeSessionChallengeRequest Class
+
+Asks for a challenge a machine signs to get a session\.
+
+```csharp
+public class NodeSessionChallengeRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeSessionChallengeRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeRequest.NodeSessionChallengeRequest(DiGi.Node.Classes.NodeSessionChallengeRequest)'></a>
+
+## NodeSessionChallengeRequest\(NodeSessionChallengeRequest\) Constructor
+
+Initializes a new instance of the [NodeSessionChallengeRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionChallengeRequest 'DiGi\.Node\.Classes\.NodeSessionChallengeRequest') class as a copy of another instance\.
+
+```csharp
+public NodeSessionChallengeRequest(DiGi.Node.Classes.NodeSessionChallengeRequest? nodeSessionChallengeRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeRequest.NodeSessionChallengeRequest(DiGi.Node.Classes.NodeSessionChallengeRequest).nodeSessionChallengeRequest'></a>
+
+`nodeSessionChallengeRequest` [NodeSessionChallengeRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionChallengeRequest 'DiGi\.Node\.Classes\.NodeSessionChallengeRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeRequest.NodeSessionChallengeRequest(System.Guid)'></a>
+
+## NodeSessionChallengeRequest\(Guid\) Constructor
+
+Initializes a new instance of the [NodeSessionChallengeRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionChallengeRequest 'DiGi\.Node\.Classes\.NodeSessionChallengeRequest') class\.
+
+```csharp
+public NodeSessionChallengeRequest(System.Guid nodeId);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeRequest.NodeSessionChallengeRequest(System.Guid).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the machine\.
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeRequest.NodeSessionChallengeRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeSessionChallengeRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeSessionChallengeRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionChallengeRequest 'DiGi\.Node\.Classes\.NodeSessionChallengeRequest') class from its JSON representation\.
+
+```csharp
+public NodeSessionChallengeRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeRequest.NodeSessionChallengeRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeRequest.NodeId'></a>
+
+## NodeSessionChallengeRequest\.NodeId Property
+
+Gets the id of the machine\.
+
+```csharp
+public System.Guid NodeId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeResult'></a>
+
+## NodeSessionChallengeResult Class
+
+A challenge a machine signs to get a session\.
+
+```csharp
+public class NodeSessionChallengeResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeSessionChallengeResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeResult.NodeSessionChallengeResult(DiGi.Node.Classes.NodeSessionChallengeResult)'></a>
+
+## NodeSessionChallengeResult\(NodeSessionChallengeResult\) Constructor
+
+Initializes a new instance of the [NodeSessionChallengeResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionChallengeResult 'DiGi\.Node\.Classes\.NodeSessionChallengeResult') class as a copy of another instance\.
+
+```csharp
+public NodeSessionChallengeResult(DiGi.Node.Classes.NodeSessionChallengeResult? nodeSessionChallengeResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeResult.NodeSessionChallengeResult(DiGi.Node.Classes.NodeSessionChallengeResult).nodeSessionChallengeResult'></a>
+
+`nodeSessionChallengeResult` [NodeSessionChallengeResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionChallengeResult 'DiGi\.Node\.Classes\.NodeSessionChallengeResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeResult.NodeSessionChallengeResult(string,int)'></a>
+
+## NodeSessionChallengeResult\(string, int\) Constructor
+
+Initializes a new instance of the [NodeSessionChallengeResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionChallengeResult 'DiGi\.Node\.Classes\.NodeSessionChallengeResult') class\.
+
+```csharp
+public NodeSessionChallengeResult(string? challenge, int expiresIn);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeResult.NodeSessionChallengeResult(string,int).challenge'></a>
+
+`challenge` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The challenge, usable once\.
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeResult.NodeSessionChallengeResult(string,int).expiresIn'></a>
+
+`expiresIn` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of seconds it stays valid\.
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeResult.NodeSessionChallengeResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeSessionChallengeResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeSessionChallengeResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionChallengeResult 'DiGi\.Node\.Classes\.NodeSessionChallengeResult') class from its JSON representation\.
+
+```csharp
+public NodeSessionChallengeResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeResult.NodeSessionChallengeResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeResult.Challenge'></a>
+
+## NodeSessionChallengeResult\.Challenge Property
+
+Gets the challenge, usable once\.
+
+```csharp
+public string? Challenge { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeSessionChallengeResult.ExpiresIn'></a>
+
+## NodeSessionChallengeResult\.ExpiresIn Property
+
+Gets the number of seconds it stays valid\.
+
+```csharp
+public int ExpiresIn { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeSessionRequest'></a>
+
+## NodeSessionRequest Class
+
+Asks for a session token with a signed challenge\.
+
+```csharp
+public class NodeSessionRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeSessionRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeSessionRequest.NodeSessionRequest(DiGi.Node.Classes.NodeSessionRequest)'></a>
+
+## NodeSessionRequest\(NodeSessionRequest\) Constructor
+
+Initializes a new instance of the [NodeSessionRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionRequest 'DiGi\.Node\.Classes\.NodeSessionRequest') class as a copy of another instance\.
+
+```csharp
+public NodeSessionRequest(DiGi.Node.Classes.NodeSessionRequest? nodeSessionRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSessionRequest.NodeSessionRequest(DiGi.Node.Classes.NodeSessionRequest).nodeSessionRequest'></a>
+
+`nodeSessionRequest` [NodeSessionRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionRequest 'DiGi\.Node\.Classes\.NodeSessionRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeSessionRequest.NodeSessionRequest(System.Guid,string,string)'></a>
+
+## NodeSessionRequest\(Guid, string, string\) Constructor
+
+Initializes a new instance of the [NodeSessionRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionRequest 'DiGi\.Node\.Classes\.NodeSessionRequest') class\.
+
+```csharp
+public NodeSessionRequest(System.Guid nodeId, string? challenge, string? signature);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSessionRequest.NodeSessionRequest(System.Guid,string,string).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the machine\.
+
+<a name='DiGi.Node.Classes.NodeSessionRequest.NodeSessionRequest(System.Guid,string,string).challenge'></a>
+
+`challenge` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The challenge of the server, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeSessionRequest.NodeSessionRequest(System.Guid,string,string).signature'></a>
+
+`signature` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The signature of the session text as Base64, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeSessionRequest.NodeSessionRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeSessionRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeSessionRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionRequest 'DiGi\.Node\.Classes\.NodeSessionRequest') class from its JSON representation\.
+
+```csharp
+public NodeSessionRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSessionRequest.NodeSessionRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeSessionRequest.Challenge'></a>
+
+## NodeSessionRequest\.Challenge Property
+
+Gets the challenge of the server, or null when it is unknown\.
+
+```csharp
+public string? Challenge { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeSessionRequest.NodeId'></a>
+
+## NodeSessionRequest\.NodeId Property
+
+Gets the id of the machine\.
+
+```csharp
+public System.Guid NodeId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeSessionRequest.Signature'></a>
+
+## NodeSessionRequest\.Signature Property
+
+Gets the signature of the session text as Base64, or null when it is unknown\.
+
+```csharp
+public string? Signature { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeSessionResult'></a>
+
+## NodeSessionResult Class
+
+A session of a machine\.
+
+```csharp
+public class NodeSessionResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeSessionResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeSessionResult.NodeSessionResult(DiGi.Node.Classes.NodeSessionResult)'></a>
+
+## NodeSessionResult\(NodeSessionResult\) Constructor
+
+Initializes a new instance of the [NodeSessionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionResult 'DiGi\.Node\.Classes\.NodeSessionResult') class as a copy of another instance\.
+
+```csharp
+public NodeSessionResult(DiGi.Node.Classes.NodeSessionResult? nodeSessionResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSessionResult.NodeSessionResult(DiGi.Node.Classes.NodeSessionResult).nodeSessionResult'></a>
+
+`nodeSessionResult` [NodeSessionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionResult 'DiGi\.Node\.Classes\.NodeSessionResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeSessionResult.NodeSessionResult(string,int)'></a>
+
+## NodeSessionResult\(string, int\) Constructor
+
+Initializes a new instance of the [NodeSessionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionResult 'DiGi\.Node\.Classes\.NodeSessionResult') class\.
+
+```csharp
+public NodeSessionResult(string? sessionToken, int expiresIn);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSessionResult.NodeSessionResult(string,int).sessionToken'></a>
+
+`sessionToken` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The token of the session\.
+
+<a name='DiGi.Node.Classes.NodeSessionResult.NodeSessionResult(string,int).expiresIn'></a>
+
+`expiresIn` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of seconds it stays valid\.
+
+<a name='DiGi.Node.Classes.NodeSessionResult.NodeSessionResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeSessionResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeSessionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSessionResult 'DiGi\.Node\.Classes\.NodeSessionResult') class from its JSON representation\.
+
+```csharp
+public NodeSessionResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSessionResult.NodeSessionResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeSessionResult.ExpiresIn'></a>
+
+## NodeSessionResult\.ExpiresIn Property
+
+Gets the number of seconds it stays valid\.
+
+```csharp
+public int ExpiresIn { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeSessionResult.SessionToken'></a>
+
+## NodeSessionResult\.SessionToken Property
+
+Gets the token of the session\.
+
+```csharp
+public string? SessionToken { get; }
 ```
 
 #### Property Value
@@ -3368,6 +11899,303 @@ public long Value { get; }
 
 #### Property Value
 [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.Classes.NodeSettingsResult'></a>
+
+## NodeSettingsResult Class
+
+The settings of an account\.
+
+```csharp
+public class NodeSettingsResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeSettingsResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeSettingsResult.NodeSettingsResult(DiGi.Node.Classes.NodeSettingsResult)'></a>
+
+## NodeSettingsResult\(NodeSettingsResult\) Constructor
+
+Initializes a new instance of the [NodeSettingsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingsResult 'DiGi\.Node\.Classes\.NodeSettingsResult') class as a copy of another instance\.
+
+```csharp
+public NodeSettingsResult(DiGi.Node.Classes.NodeSettingsResult? nodeSettingsResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSettingsResult.NodeSettingsResult(DiGi.Node.Classes.NodeSettingsResult).nodeSettingsResult'></a>
+
+`nodeSettingsResult` [NodeSettingsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingsResult 'DiGi\.Node\.Classes\.NodeSettingsResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeSettingsResult.NodeSettingsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingResult_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingUsage_)'></a>
+
+## NodeSettingsResult\(IEnumerable\<NodeSettingResult\>, IEnumerable\<NodeSettingUsage\>\) Constructor
+
+Initializes a new instance of the [NodeSettingsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingsResult 'DiGi\.Node\.Classes\.NodeSettingsResult') class\.
+
+```csharp
+public NodeSettingsResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeSettingResult>? nodeSettingResults, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeSettingUsage>? nodeSettingUsages);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSettingsResult.NodeSettingsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingResult_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingUsage_).nodeSettingResults'></a>
+
+`nodeSettingResults` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeSettingResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingResult 'DiGi\.Node\.Classes\.NodeSettingResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The effective values with their ranges\.
+
+<a name='DiGi.Node.Classes.NodeSettingsResult.NodeSettingsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingResult_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingUsage_).nodeSettingUsages'></a>
+
+`nodeSettingUsages` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeSettingUsage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingUsage 'DiGi\.Node\.Classes\.NodeSettingUsage')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The current use\.
+
+<a name='DiGi.Node.Classes.NodeSettingsResult.NodeSettingsResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeSettingsResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeSettingsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingsResult 'DiGi\.Node\.Classes\.NodeSettingsResult') class from its JSON representation\.
+
+```csharp
+public NodeSettingsResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSettingsResult.NodeSettingsResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeSettingsResult.NodeSettingResults'></a>
+
+## NodeSettingsResult\.NodeSettingResults Property
+
+Gets the effective values with their ranges\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeSettingResult>? NodeSettingResults { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeSettingResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingResult 'DiGi\.Node\.Classes\.NodeSettingResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeSettingsResult.NodeSettingUsages'></a>
+
+## NodeSettingsResult\.NodeSettingUsages Property
+
+Gets the current use\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeSettingUsage>? NodeSettingUsages { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeSettingUsage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingUsage 'DiGi\.Node\.Classes\.NodeSettingUsage')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeSettingUsage'></a>
+
+## NodeSettingUsage Class
+
+How much of a limit an account uses now\.
+
+```csharp
+public class NodeSettingUsage : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeSettingUsage
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeSettingUsage.NodeSettingUsage(DiGi.Node.Classes.NodeSettingUsage)'></a>
+
+## NodeSettingUsage\(NodeSettingUsage\) Constructor
+
+Initializes a new instance of the [NodeSettingUsage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingUsage 'DiGi\.Node\.Classes\.NodeSettingUsage') class as a copy of another instance\.
+
+```csharp
+public NodeSettingUsage(DiGi.Node.Classes.NodeSettingUsage? nodeSettingUsage);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSettingUsage.NodeSettingUsage(DiGi.Node.Classes.NodeSettingUsage).nodeSettingUsage'></a>
+
+`nodeSettingUsage` [NodeSettingUsage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingUsage 'DiGi\.Node\.Classes\.NodeSettingUsage')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeSettingUsage.NodeSettingUsage(string,long)'></a>
+
+## NodeSettingUsage\(string, long\) Constructor
+
+Initializes a new instance of the [NodeSettingUsage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingUsage 'DiGi\.Node\.Classes\.NodeSettingUsage') class\.
+
+```csharp
+public NodeSettingUsage(string? key, long value);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSettingUsage.NodeSettingUsage(string,long).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The key of the setting\.
+
+<a name='DiGi.Node.Classes.NodeSettingUsage.NodeSettingUsage(string,long).value'></a>
+
+`value` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The current use\.
+
+<a name='DiGi.Node.Classes.NodeSettingUsage.NodeSettingUsage(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeSettingUsage\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeSettingUsage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingUsage 'DiGi\.Node\.Classes\.NodeSettingUsage') class from its JSON representation\.
+
+```csharp
+public NodeSettingUsage(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSettingUsage.NodeSettingUsage(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeSettingUsage.Key'></a>
+
+## NodeSettingUsage\.Key Property
+
+Gets the key of the setting\.
+
+```csharp
+public string? Key { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeSettingUsage.Value'></a>
+
+## NodeSettingUsage\.Value Property
+
+Gets the current use\.
+
+```csharp
+public long Value { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.Classes.NodeSignedManifestResult'></a>
+
+## NodeSignedManifestResult Class
+
+The manifest of a package with its signature\.
+
+```csharp
+public class NodeSignedManifestResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeSignedManifestResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeSignedManifestResult.NodeSignedManifestResult(DiGi.Node.Classes.NodeSignedManifestResult)'></a>
+
+## NodeSignedManifestResult\(NodeSignedManifestResult\) Constructor
+
+Initializes a new instance of the [NodeSignedManifestResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSignedManifestResult 'DiGi\.Node\.Classes\.NodeSignedManifestResult') class as a copy of another instance\.
+
+```csharp
+public NodeSignedManifestResult(DiGi.Node.Classes.NodeSignedManifestResult? nodeSignedManifestResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSignedManifestResult.NodeSignedManifestResult(DiGi.Node.Classes.NodeSignedManifestResult).nodeSignedManifestResult'></a>
+
+`nodeSignedManifestResult` [NodeSignedManifestResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSignedManifestResult 'DiGi\.Node\.Classes\.NodeSignedManifestResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeSignedManifestResult.NodeSignedManifestResult(string,DiGi.Node.Classes.PackageSignature)'></a>
+
+## NodeSignedManifestResult\(string, PackageSignature\) Constructor
+
+Initializes a new instance of the [NodeSignedManifestResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSignedManifestResult 'DiGi\.Node\.Classes\.NodeSignedManifestResult') class\.
+
+```csharp
+public NodeSignedManifestResult(string? manifest, DiGi.Node.Classes.PackageSignature? signature);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSignedManifestResult.NodeSignedManifestResult(string,DiGi.Node.Classes.PackageSignature).manifest'></a>
+
+`manifest` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The exact bytes of the manifest, Base64\.
+
+<a name='DiGi.Node.Classes.NodeSignedManifestResult.NodeSignedManifestResult(string,DiGi.Node.Classes.PackageSignature).signature'></a>
+
+`signature` [PackageSignature](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageSignature 'DiGi\.Node\.Classes\.PackageSignature')
+
+The signature over the manifest, or null\.
+
+<a name='DiGi.Node.Classes.NodeSignedManifestResult.NodeSignedManifestResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeSignedManifestResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeSignedManifestResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSignedManifestResult 'DiGi\.Node\.Classes\.NodeSignedManifestResult') class from its JSON representation\.
+
+```csharp
+public NodeSignedManifestResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSignedManifestResult.NodeSignedManifestResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeSignedManifestResult.Manifest'></a>
+
+## NodeSignedManifestResult\.Manifest Property
+
+Gets the exact bytes of the manifest, Base64\.
+
+```csharp
+public string? Manifest { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeSignedManifestResult.Signature'></a>
+
+## NodeSignedManifestResult\.Signature Property
+
+Gets the signature over the manifest, or null\.
+
+```csharp
+public DiGi.Node.Classes.PackageSignature? Signature { get; }
+```
+
+#### Property Value
+[PackageSignature](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageSignature 'DiGi\.Node\.Classes\.PackageSignature')
 
 <a name='DiGi.Node.Classes.NodeSpecification'></a>
 
@@ -3889,6 +12717,96 @@ public bool Succeeded { get; }
 #### Property Value
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
+<a name='DiGi.Node.Classes.NodeUpdateRequiredResult'></a>
+
+## NodeUpdateRequiredResult Class
+
+The failed answer to a tray below the minimum version\.
+
+```csharp
+public class NodeUpdateRequiredResult : DiGi.Node.Classes.NodeErrorResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → [NodeErrorResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeErrorResult 'DiGi\.Node\.Classes\.NodeErrorResult') → NodeUpdateRequiredResult
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeUpdateRequiredResult.NodeUpdateRequiredResult(DiGi.Node.Classes.NodeUpdateRequiredResult)'></a>
+
+## NodeUpdateRequiredResult\(NodeUpdateRequiredResult\) Constructor
+
+Initializes a new instance of the [NodeUpdateRequiredResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUpdateRequiredResult 'DiGi\.Node\.Classes\.NodeUpdateRequiredResult') class as a copy of another instance\.
+
+```csharp
+public NodeUpdateRequiredResult(DiGi.Node.Classes.NodeUpdateRequiredResult? nodeUpdateRequiredResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeUpdateRequiredResult.NodeUpdateRequiredResult(DiGi.Node.Classes.NodeUpdateRequiredResult).nodeUpdateRequiredResult'></a>
+
+`nodeUpdateRequiredResult` [NodeUpdateRequiredResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUpdateRequiredResult 'DiGi\.Node\.Classes\.NodeUpdateRequiredResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeUpdateRequiredResult.NodeUpdateRequiredResult(string,string,string)'></a>
+
+## NodeUpdateRequiredResult\(string, string, string\) Constructor
+
+Initializes a new instance of the [NodeUpdateRequiredResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUpdateRequiredResult 'DiGi\.Node\.Classes\.NodeUpdateRequiredResult') class\.
+
+```csharp
+public NodeUpdateRequiredResult(string? code, string? message, string? minimumVersion);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeUpdateRequiredResult.NodeUpdateRequiredResult(string,string,string).code'></a>
+
+`code` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The stable error code\.
+
+<a name='DiGi.Node.Classes.NodeUpdateRequiredResult.NodeUpdateRequiredResult(string,string,string).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The text for a person, or null\.
+
+<a name='DiGi.Node.Classes.NodeUpdateRequiredResult.NodeUpdateRequiredResult(string,string,string).minimumVersion'></a>
+
+`minimumVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The lowest tray version that gets jobs\.
+
+<a name='DiGi.Node.Classes.NodeUpdateRequiredResult.NodeUpdateRequiredResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeUpdateRequiredResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeUpdateRequiredResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUpdateRequiredResult 'DiGi\.Node\.Classes\.NodeUpdateRequiredResult') class from its JSON representation\.
+
+```csharp
+public NodeUpdateRequiredResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeUpdateRequiredResult.NodeUpdateRequiredResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeUpdateRequiredResult.MinimumVersion'></a>
+
+## NodeUpdateRequiredResult\.MinimumVersion Property
+
+Gets the lowest tray version that gets jobs\.
+
+```csharp
+public string? MinimumVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Classes.NodeUser'></a>
 
 ## NodeUser Class
@@ -3987,6 +12905,105 @@ public int UserId { get; }
 
 #### Property Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeUserSettingRequest'></a>
+
+## NodeUserSettingRequest Class
+
+Sets a setting of the caller\.
+
+```csharp
+public class NodeUserSettingRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeUserSettingRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeUserSettingRequest.NodeUserSettingRequest(DiGi.Node.Classes.NodeUserSettingRequest)'></a>
+
+## NodeUserSettingRequest\(NodeUserSettingRequest\) Constructor
+
+Initializes a new instance of the [NodeUserSettingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUserSettingRequest 'DiGi\.Node\.Classes\.NodeUserSettingRequest') class as a copy of another instance\.
+
+```csharp
+public NodeUserSettingRequest(DiGi.Node.Classes.NodeUserSettingRequest? nodeUserSettingRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeUserSettingRequest.NodeUserSettingRequest(DiGi.Node.Classes.NodeUserSettingRequest).nodeUserSettingRequest'></a>
+
+`nodeUserSettingRequest` [NodeUserSettingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUserSettingRequest 'DiGi\.Node\.Classes\.NodeUserSettingRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeUserSettingRequest.NodeUserSettingRequest(string,System.Nullable_long_)'></a>
+
+## NodeUserSettingRequest\(string, Nullable\<long\>\) Constructor
+
+Initializes a new instance of the [NodeUserSettingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUserSettingRequest 'DiGi\.Node\.Classes\.NodeUserSettingRequest') class\.
+
+```csharp
+public NodeUserSettingRequest(string? key, System.Nullable<long> value);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeUserSettingRequest.NodeUserSettingRequest(string,System.Nullable_long_).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The key of the setting\.
+
+<a name='DiGi.Node.Classes.NodeUserSettingRequest.NodeUserSettingRequest(string,System.Nullable_long_).value'></a>
+
+`value` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The value of the setting, or null to reset it\.
+
+<a name='DiGi.Node.Classes.NodeUserSettingRequest.NodeUserSettingRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeUserSettingRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeUserSettingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUserSettingRequest 'DiGi\.Node\.Classes\.NodeUserSettingRequest') class from its JSON representation\.
+
+```csharp
+public NodeUserSettingRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeUserSettingRequest.NodeUserSettingRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeUserSettingRequest.Key'></a>
+
+## NodeUserSettingRequest\.Key Property
+
+Gets the key of the setting\.
+
+```csharp
+public string? Key { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeUserSettingRequest.Value'></a>
+
+## NodeUserSettingRequest\.Value Property
+
+Gets the value of the setting, or null to reset it\.
+
+```csharp
+public System.Nullable<long> Value { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Node.Classes.PackageEntryPoint'></a>
 
