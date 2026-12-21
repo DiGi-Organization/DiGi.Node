@@ -71,7 +71,7 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to remove a machine.");
             }
 
-            if (!DiGi.WebAPI.Query.IsSessionFresh(User))
+            if (!DiGi.WebAPI.Query.IsSessionFresh(Query.UserPrincipal(securityKeyManager, tokenRevocationStore, Request.Headers.Authorization)))
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status403Forbidden, DiGi.Node.Constants.NodeErrorCode.SessionNotFresh, "Sign in with your password to remove a machine.");
             }

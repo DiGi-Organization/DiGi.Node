@@ -8,6 +8,7 @@ namespace DiGi.Node.PostgreSQL
     {
         /// <summary>
         /// Gets the answer whether the operator has stopped the whole service.
+        /// <para>A database that holds no tables yet has stopped nothing: every table is created at the first write, so a missing one reads as not stopped rather than as unreachable.</para>
         /// </summary>
         /// <param name="npgsqlConnection">The open connection.</param>
         /// <param name="commandTimeout">The timeout of the command in seconds.</param>
@@ -29,7 +30,7 @@ namespace DiGi.Node.PostgreSQL
             }
             catch (PostgresException postgresException) when (postgresException.SqlState == PostgresErrorCodes.UndefinedTable)
             {
-                return null;
+                return false;
             }
         }
     }

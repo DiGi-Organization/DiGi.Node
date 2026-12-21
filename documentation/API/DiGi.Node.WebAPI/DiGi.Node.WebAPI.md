@@ -494,11 +494,9 @@ The code for display, or null when it does not hold exactly eight characters\.
 
 ## Query\.UserEmail\(SecurityKeyManager, TokenRevocationStore, string\) Method
 
-Validates a bearer token issued by the user extension and returns the identity it carries\. The logic is the one of DiGi\.GIS\.WebAPI's `GetUserEmail`, copied here because an extension must not reference another extension\.
+Validates a bearer token issued by the user extension and returns the account it carries\. The logic is the one of DiGi\.GIS\.WebAPI's `GetUserEmail`, copied here because an extension must not reference another extension\.
 
-Denies by default: a missing [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager') or [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore') (a host without the user extension), a missing or malformed `Authorization` header, a failed signature or lifetime check, or a revoked `jti` all answer `null`. Callers map `null` to HTTP 401.
-
-A token that is not a user session - a `digi_node_` session of a machine or a `digi_job_` token - cannot validate here, so a node credential is refused on every `node/user/` route (04 §6).
+Denies by default, through [UserPrincipal\(SecurityKeyManager, TokenRevocationStore, string\)](DiGi.Node.WebAPI.md#DiGi.Node.WebAPI.Query.UserPrincipal(DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,string) 'DiGi\.Node\.WebAPI\.Query\.UserPrincipal\(DiGi\.WebAPI\.Classes\.SecurityKeyManager, DiGi\.WebAPI\.Classes\.TokenRevocationStore, string\)') and one step further: a valid token that carries no usable identity cannot be attributed to a user, so it is a denial (a 401) rather than a write recorded under an empty account. A token that is not a user session - a `digi_node_` session of a machine or a `digi_job_` token - cannot validate here, so a node credential is refused on every `node/user/` route (04 §6).
 
 ```csharp
 public static string? UserEmail(DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore, string? authorizationHeader);
@@ -526,3 +524,38 @@ The value of the request's `Authorization` header, or null\.
 #### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The [System\.Security\.Claims\.ClaimTypes\.Email](https://learn.microsoft.com/en-us/dotnet/api/system.security.claims.claimtypes.email 'System\.Security\.Claims\.ClaimTypes\.Email') the token carries, or null on every denial path\.
+
+<a name='DiGi.Node.WebAPI.Query.UserPrincipal(DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,string)'></a>
+
+## Query\.UserPrincipal\(SecurityKeyManager, TokenRevocationStore, string\) Method
+
+Validates a bearer token issued by the user extension and returns the identity it carries, without asking it for an account\.
+
+Denies by default: a missing [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager') or [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore') (a host without the user extension), a missing or malformed `Authorization` header, a failed signature or lifetime check, or a revoked `jti` all answer null. Callers map null to HTTP 401. The principal is where [DiGi\.WebAPI\.Query\.IsSessionFresh\(System\.Security\.Claims\.ClaimsPrincipal,System\.Int32,System\.Nullable\{System\.DateTimeOffset\}\)](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.query.issessionfresh#digi-webapi-query-issessionfresh(system-security-claims-claimsprincipal-system-int32-system-nullable{system-datetimeoffset}) 'DiGi\.WebAPI\.Query\.IsSessionFresh\(System\.Security\.Claims\.ClaimsPrincipal,System\.Int32,System\.Nullable\{System\.DateTimeOffset\}\)') reads the sign-in time: these controllers take no `[Authorize]` and the host never fills `ControllerBase.User`, so the freshness of a session is read from the token this method validated.
+
+```csharp
+public static System.Security.Claims.ClaimsPrincipal? UserPrincipal(DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore, string? authorizationHeader);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.UserPrincipal(DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,string).securityKeyManager'></a>
+
+`securityKeyManager` [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager')
+
+The user extension's security key manager; null on a host without it\.
+
+<a name='DiGi.Node.WebAPI.Query.UserPrincipal(DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,string).tokenRevocationStore'></a>
+
+`tokenRevocationStore` [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore')
+
+The user extension's token revocation store; null on a host without it\.
+
+<a name='DiGi.Node.WebAPI.Query.UserPrincipal(DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,string).authorizationHeader'></a>
+
+`authorizationHeader` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The value of the request's `Authorization` header, or null\.
+
+#### Returns
+[System\.Security\.Claims\.ClaimsPrincipal](https://learn.microsoft.com/en-us/dotnet/api/system.security.claims.claimsprincipal 'System\.Security\.Claims\.ClaimsPrincipal')  
+The identity of the token, or null on every denial path\.

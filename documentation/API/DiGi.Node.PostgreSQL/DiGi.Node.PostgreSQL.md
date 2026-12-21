@@ -2818,6 +2818,8 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 
 Gets the answer whether the operator has stopped the whole service\.
 
+A database that holds no tables yet has stopped nothing: every table is created at the first write, so a missing one reads as not stopped rather than as unreachable.
+
 ```csharp
 public static System.Threading.Tasks.Task<System.Nullable<bool>> IsNodeServiceStoppedAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
