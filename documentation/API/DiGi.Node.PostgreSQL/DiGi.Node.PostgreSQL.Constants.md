@@ -16,6 +16,19 @@ public static class AdvisoryLockName
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → AdvisoryLockName
 ### Fields
 
+<a name='DiGi.Node.PostgreSQL.Constants.AdvisoryLockName.Account'></a>
+
+## AdvisoryLockName\.Account Field
+
+Held, together with the account id, while the limits of one account are counted and used, so two requests cannot both take the last place\. The id 0 stands for everybody\.
+
+```csharp
+public const string Account = "digi_node.account";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.PostgreSQL.Constants.AdvisoryLockName.Schema'></a>
 
 ## AdvisoryLockName\.Schema Field

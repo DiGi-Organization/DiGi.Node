@@ -224,6 +224,19 @@ public static readonly TimeSpan OrphanGrace;
 #### Field Value
 [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
+<a name='DiGi.Node.Constants.Duration.RetentionDelay'></a>
+
+## Duration\.RetentionDelay Field
+
+The time from a change that shortens a retention period to its start, in which it can be taken back\.
+
+```csharp
+public static readonly TimeSpan RetentionDelay;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
 <a name='DiGi.Node.Constants.Duration.StartGrace'></a>
 
 ## Duration\.StartGrace Field

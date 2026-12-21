@@ -14,5 +14,10 @@ namespace DiGi.Node.PostgreSQL.Constants
         /// Held shared by every transaction that gives a job to a machine or takes its result, and alone by a stop, so a stop misses none of them.
         /// </summary>
         public const string Service = "digi_node.service";
+
+        /// <summary>
+        /// Held, together with the account id, while the limits of one account are counted and used, so two requests cannot both take the last place. The id 0 stands for everybody.
+        /// </summary>
+        public const string Account = "digi_node.account";
     }
 }

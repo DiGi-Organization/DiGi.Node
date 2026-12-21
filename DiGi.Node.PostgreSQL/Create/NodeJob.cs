@@ -1,0 +1,52 @@
+using Npgsql;
+using System;
+
+namespace DiGi.Node.PostgreSQL
+{
+    public static partial class Create
+    {
+        /// <summary>
+        /// Builds the contract <see cref="DiGi.Node.Classes.NodeJob"/> from the current row of <c>SELECT * FROM node.job</c>.
+        /// </summary>
+        /// <param name="npgsqlDataReader">The reader positioned on the row, or null.</param>
+        /// <returns>The new instance, or null without a reader.</returns>
+        public static DiGi.Node.Classes.NodeJob? NodeJob(this NpgsqlDataReader? npgsqlDataReader)
+        {
+            if (npgsqlDataReader is null)
+            {
+                return null;
+            }
+
+            return new DiGi.Node.Classes.NodeJob(
+                (Guid)npgsqlDataReader["id"],
+                (int)npgsqlDataReader["user_id"],
+                (string)npgsqlDataReader["email"],
+                (Guid)npgsqlDataReader["package_id"],
+                null,
+                (DiGi.Node.Enums.NodeJobTarget)(short)npgsqlDataReader["target"],
+                npgsqlDataReader["node_id"] as Guid?,
+                npgsqlDataReader["request_id"] as Guid?,
+                npgsqlDataReader["claimed_node_id"] as Guid?,
+                npgsqlDataReader["claim_id"] as Guid?,
+                (string)npgsqlDataReader["input"],
+                npgsqlDataReader["memory_limit_mib"] as int?,
+                (DiGi.Node.Enums.NodeJobStatus)(short)npgsqlDataReader["status"],
+                (DiGi.Node.Enums.NodeJobReason)(short)npgsqlDataReader["reason"],
+                npgsqlDataReader["progress_current"] as long?,
+                npgsqlDataReader["progress_total"] as long?,
+                npgsqlDataReader["progress_message"] as string,
+                (int)npgsqlDataReader["attempts"],
+                npgsqlDataReader["checkpoint"] as string,
+                (int)npgsqlDataReader["checkpoint_seq"],
+                npgsqlDataReader["result"] as string,
+                npgsqlDataReader["error_type"] as string,
+                npgsqlDataReader["error_message"] as string,
+                npgsqlDataReader["claimed_at"] is DateTime claimedAt ? new DateTimeOffset(claimedAt) : null,
+                npgsqlDataReader["interrupted_at"] is DateTime interruptedAt ? new DateTimeOffset(interruptedAt) : null,
+                new DateTimeOffset((DateTime)npgsqlDataReader["created_at"]),
+                npgsqlDataReader["started_at"] is DateTime startedAt ? new DateTimeOffset(startedAt) : null,
+                npgsqlDataReader["finished_at"] is DateTime finishedAt ? new DateTimeOffset(finishedAt) : null,
+                (bool)npgsqlDataReader["finished_late"]);
+        }
+    }
+}

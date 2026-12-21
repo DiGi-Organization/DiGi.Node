@@ -41,5 +41,10 @@ namespace DiGi.Node.Constants
         /// The age a machine and a grant on it must have before the machine claims a job that does not name it.
         /// </summary>
         public static readonly TimeSpan AnyMachineAge = TimeSpan.FromHours(24);
+
+        /// <summary>
+        /// The time from a change that shortens a retention period to its start, in which it can be taken back.
+        /// </summary>
+        public static readonly TimeSpan RetentionDelay = TimeSpan.FromDays(7);
     }
 }
