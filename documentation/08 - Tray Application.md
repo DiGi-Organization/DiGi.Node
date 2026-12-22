@@ -54,8 +54,8 @@
 ```
 
 **More settings…** opens a window with every setting of §5, each with its range, its default and **Reset to default**. **Diagnostics** holds the logs folder,
-Copy diagnostics and Report problem (§7). A setting whose effect is not built yet (`AutoApproveOwnScripts`, `AcceptSharedJobs`,
-`UpdateWhenIdle`) says so in that window.
+Copy diagnostics and Report problem (§7). A setting whose effect is not built yet (`AutoApproveOwnScripts`, `AcceptSharedJobs`)
+says so in that window.
 
 **Not in the window yet:** the account line, the list of members and the recent jobs of the sketch. A machine's session has
 no route that gives them; the **Activity** list shows how jobs ended.
@@ -132,7 +132,7 @@ queue instead, after a confirmation; it is disabled for a script that cannot be 
 | `RunOnBattery` | `false` | Off: no new jobs on battery (§5.1, D94). On: jobs run on battery, except those of a package with `allowOnBattery: false`. Shown only on a machine with a battery. Sent in the heartbeat |
 | `StopOnBatteryPercent` | 30 | The battery level at which a running job is interrupted (§5.1). Shown only on a machine with a battery |
 | `KeepAwakeWhileRunning` | `true` | `SetThreadExecutionState` stops idle sleep while a job runs **and the machine is plugged in** ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
-| `UpdateWhenIdle` | `false` | Install a downloaded update by itself as soon as no job runs and the window is closed ([09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)). Off: the user clicks "Update and restart" |
+| `UpdateWhenIdle` | `false` | Install a downloaded update by itself as soon as no job runs, no result waits, nothing is measured or paired and every window of DiGi Node is closed ([09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)). Off: the user clicks "Update and restart" |
 | `QuietWhileWorking` | `false` | "Quiet while I work": no toasts except Security and Decisions ([17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)) |
 | `LogDays` | 14 | How long the tray keeps its log files (§7) |
 | `OfferModel`, `ModelPort`, `OfferedModels` (track M) | `false`, found automatically, none | "Use the model on this computer in my DiGi assistants": LM Studio or Ollama on `127.0.0.1`, only the models the user ticked (D119), only for the account that paired the machine ([23 §5](23%20-%20Own%20AI%20Models.md#5-a-model-on-the-users-own-computer), D109). A token of the local program is kept apart, encrypted with Windows DPAPI |
@@ -237,7 +237,6 @@ These parts of this document wait for another issue.
 |---|---|
 | The first-run confirmation, with the server key list ([07 §5](07%20-%20Security.md#5-signing-and-key-management)). Until then every user package is `PackageRejected` (D141) | stage 2, user scripts |
 | The check of taking turns with two Windows accounts | by hand, with the first package that runs |
-| The banner of an update that is ready, **Update and restart**, `UpdateWhenIdle` | DiGi-Organization/DiGi.Node#9 |
 | Outputs: uploads, the delivery token, `StorageFull`, the artifact cache and its sweep | DiGi-Organization/DiGi.Node#11 |
 | `AcceptSharedJobs`, `AutoApproveOwnScripts`, the list of members | DiGi-Organization/DiGi.Node#19 |
 | The broker | when a package first needs it (D5) |

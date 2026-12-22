@@ -146,10 +146,20 @@ sequenceDiagram
   late. A package rebuilt from a delta that differs from the index is refused, and the full package is downloaded in the same go. A package that is on the disk already is compared too.
   After a failed download the package of the installed version stays: Velopack would delete it, and the next update could not be a delta.
 - **Tried on 2026-12-22** with an installed trial and a feed on the same computer: 0.1.2 was ready 9 s after the start of 0.1.1, from a delta; with a changed base package the rebuilt one was refused and the full one
-  loaded; a changed index was refused; a restart did not install the waiting package. **Nothing installs an update yet:** the banner, the click and `UpdateWhenIdle` are still to be built.
+  loaded; a changed index was refused; a restart did not install the waiting package.
+- **As built: the banner and the installation** (D154). An available machine with a ready update has the amber icon and the hover text "Update 0.1.4 available"; a busy, paused or failed one keeps its own state, with the banner in the window.
+  **Update and restart** installs at once when no job runs. Otherwise a window asks: **Cancel the job and update** · **Update when the job finishes** · **Not now**.
+- **Waiting for the jobs:** the running jobs go on to their end; nothing is claimed, resumed or measured, and the server reads the state `Updating`. The choice is kept in `state.json`, so it holds after a restart
+  of the tray. **Take jobs again** in the banner ends it. It ends by itself when the update is not ready for 10 minutes, cannot be installed or was taken back: a broken update never keeps a machine without jobs.
+- **The steps of an installation:** no more claims → signature, version and files are checked, before any job is stopped → the jobs end, and their results are delivered or stay in the outbox → a heartbeat says `Updating` (at most 5 s) →
+  everything is checked again → `Update.exe` is started and waits up to 60 s → the normal exit. Only a job the user agreed to cancel is canceled; one that started in that moment is kept and goes on after the update.
+  A window that was hidden stays hidden after the restart. If a step fails before `Update.exe` starts, the tray connects again and goes on as before.
+- **An installation that fails is not started by itself again** for the same version, or the machine would restart without end. The banner stays, and a click tries it again.
+- **Tried on 2026-12-22** with an installed, unpaired trial: a hidden tray with `UpdateWhenIdle` replaced itself 9 s after its start, and 0.1.2 ran about 1 s after 0.1.1 ended; with a file of the program held open the installation
+  failed, 0.1.1 came back and did not try again; a click then installed it. Not tried yet: a paired machine with a job, and the sandbox check after an update.
 - **There is one channel, `stable`.** A beta channel is not built: it would need releases of its own and someone to test them. The folder name keeps the channel, so one can be added later.
 - **Update when idle** (`UpdateWhenIdle`, off by default, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)): the tray applies a downloaded and checked update by itself
-  when no job runs, no result waits in the outbox and its window is closed.
+  when no job runs, no result waits in the outbox, nothing is measured or paired and all its windows are closed.
 - **Forced minimum:** if the server answers 426 or `minimumVersion > current`, the banner becomes "Update required"
   and the node claims nothing until it updates. Jobs it already runs finish. When an update may be forced: §5.1.
 - **Rollback:** Velopack restores the previous version only when applying the update itself fails; after a successful
