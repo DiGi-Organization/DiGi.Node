@@ -75,7 +75,7 @@ id>')` stay as they are.
 │  Account │ Integrations │ [Nodes]                                      │
 ├ Machines ─────────────────────────────────────── [Download DiGi Node] ┤
 │ Run DiGi calculations on your own computers.                           │
-│ ● Studio workstation (JAKUB-WS)   0.1.3   Available · 2 jobs 2 s ago 🗑 │
+│ ● Studio workstation (JAKUB-WS)   0.1.3   Busy · 2 jobs      2 s ago 🗑 │
 │   Ryzen 9 7950X · 16C/32T · 64 GB · RTX 5090 32 GB · 812 GB free  [▾] │
 │   Load ██████░░░░ 62 %   Reserved 18 of 24 threads · 29 of 38 GB      │
 │ ● Laptop (JAKUB-XPS)              0.1.3   Busy · Solar 35 % 4 s ago  🗑 │
@@ -144,11 +144,12 @@ id>')` stay as they are.
   approved in the tray shows "Waiting for approval at the machine" ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)).
 - Status texts include the two connection states of [16 §9](16%20-%20Interruptions%20and%20Slow%20Networks.md#9-node-status-with-an-unreliable-connection):
   "Busy · connection delayed" and "Unavailable · job waiting (8 min)".
-- A machine running jobs with room left stays **Available** with its job count ("Available · 2 jobs"); **Busy** means
-  it takes nothing more right now: "Busy · full" (its budget is reserved), "Busy · low memory", or "Busy · another
-  Windows user". The count is `RunningJobCount` of the machine list
-  ([04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-some-read-routes-also-accept-a-token)). The derived status of
-  [04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status) is `Busy` for a machine that holds any claimed job, so "Available · 2 jobs" is not reached yet.
+- A machine running jobs is **Busy**, with room left too: the status is the derived one of
+  [04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status), and there is no "Available" while a job is held (decided 2026-12-22, owner).
+  The text carries the job count ("Busy · 2 jobs"), `RunningJobCount` of the machine list
+  ([04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-some-read-routes-also-accept-a-token)). Where the machine takes nothing
+  more and says why (`busyReason`), the text gives that instead: "Busy · full" (its budget is reserved), "Busy · low memory", or
+  "Busy · another Windows user".
   The **reserved line** next to the load bar shows the reserved part of the machine budget, from the server's record of the
   reservations ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)): `ReservedThreads` and `ReservedMemoryMiB`
   against the totals of the node's `Budget`. A member's row carries no budget, so a member's line has no totals yet. A member of a shared machine sees the reserved line without whose jobs they are, and no load bar.
