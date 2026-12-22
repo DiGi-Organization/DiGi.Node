@@ -237,7 +237,7 @@ These parts of this document wait for another issue.
 |---|---|
 | The first-run confirmation, with the server key list ([07 §5](07%20-%20Security.md#5-signing-and-key-management)). Until then every user package is `PackageRejected` (D141) | stage 2, user scripts |
 | The check of taking turns with two Windows accounts | by hand, with the first package that runs |
-| Update check, **Update and restart**, `UpdateWhenIdle` | DiGi-Organization/DiGi.Node#9 |
+| The banner of an update that is ready, **Update and restart**, `UpdateWhenIdle` | DiGi-Organization/DiGi.Node#9 |
 | Outputs: uploads, the delivery token, `StorageFull`, the artifact cache and its sweep | DiGi-Organization/DiGi.Node#11 |
 | `AcceptSharedJobs`, `AutoApproveOwnScripts`, the list of members | DiGi-Organization/DiGi.Node#19 |
 | The broker | when a package first needs it (D5) |

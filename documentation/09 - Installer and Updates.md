@@ -139,6 +139,14 @@ sequenceDiagram
 - **What Velopack does by itself and the tray must prevent** (seen in the trial, 1.2.161): it installs any newer package that lies in its `packages` folder at the
   next start, without a check and without a click, so `SetAutoApplyOnStartup(false)` is required; it accepts a damaged package that is already on disk; and
   `ApplyUpdatesAndRestart` ends the process without the normal exit.
+- **As built: check and download** (`NodeUpdater`, `NodeUpdateManager`, D153). The tray looks at its start and every 4 h, up to 10 % later at random, and at once when the
+  heartbeat names a higher `latestVersion` or a 426 names a minimum. After a failure it waits 1 min, doubled up to 1 h. It needs neither a pairing nor a working sandbox, because a
+  release that repairs a machine has to reach it. A broken download goes on where it stopped; one without a byte for 60 s counts as broken.
+- **The checks run inside Velopack's download, not after it.** At its end Velopack replaces `Update.exe` with the one in the package, whether the package is right or not, so a check afterwards would come too
+  late. A package rebuilt from a delta that differs from the index is refused, and the full package is downloaded in the same go. A package that is on the disk already is compared too.
+  After a failed download the package of the installed version stays: Velopack would delete it, and the next update could not be a delta.
+- **Tried on 2026-12-22** with an installed trial and a feed on the same computer: 0.1.2 was ready 9 s after the start of 0.1.1, from a delta; with a changed base package the rebuilt one was refused and the full one
+  loaded; a changed index was refused; a restart did not install the waiting package. **Nothing installs an update yet:** the banner, the click and `UpdateWhenIdle` are still to be built.
 - **There is one channel, `stable`.** A beta channel is not built: it would need releases of its own and someone to test them. The folder name keeps the channel, so one can be added later.
 - **Update when idle** (`UpdateWhenIdle`, off by default, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)): the tray applies a downloaded and checked update by itself
   when no job runs, no result waits in the outbox and its window is closed.
