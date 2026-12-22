@@ -327,8 +327,17 @@ again** in the tray. A DiGi Node update alone does not trigger it, because it do
 is never broken.
 
 **It waits** while a job runs, on battery, while `OnlyWhenIdle` keeps the node from claiming, while another Windows profile has the turn (D55), and while other programs
-use more than 20 % of the CPU (`GetSystemTimes` over 10 s); **Measure again** skips only the last check. A claimable job always goes first. Until a
+use more than 20 % of the CPU (`GetSystemTimes`, quiet for 10 s); **Measure again** skips only the last check. It does not queue for the turn, it looks again after a minute.
+A claimable job always goes first: a running measurement is ended, its processors are free before the claim, and it comes back later. Until a
 machine has a score it ranks after otherwise equal machines that have one, and it fails a `benchmarkMultiThread` minimum.
+
+**The kernel (version 1):** is the sun hidden, for 40 points and 16 directions, by the 192 triangles of a building and its neighbors. The score is
+rounds per second. It uses only operations that every processor rounds the same way, so every round has one right result; a wrong one gives no
+score. Any change of it raises `version`. It runs in LPAC, six runs of 0.8 s. Measured on 2026-12-22 on a machine with 32 threads (24 for jobs), Release
+build, three times: 3,505–3,952 on one thread, 50,349–50,784 on 24.
+
+**Kept** in `benchmark.json` beside the settings, with the processor, the memory and `MaxCpuPercent` it was measured with. A score of another processor is not
+sent. A failed measurement is tried again after an hour. Every job records the single-thread score of its start (`speed_single`, [25 §1](25%20-%20Runs%20and%20Results.md#1-what-every-job-records-d126)).
 
 ### 3.3 Long-poll (D39)
 A plain 15 s poll makes a job wait 7.5 s on average (15 s at worst) before it starts, and every node stage of a
