@@ -204,16 +204,29 @@ DiGi Node runs on **Windows 11, 64-bit, in a version that still gets security up
 Facts: a build below the minimum gets no job, also when its tray asks for one; raising the minimum stops new claims within one heartbeat, and running jobs finish.
 
 ## 7. Uninstall
-Uninstalling from Windows "Installed apps" calls the Velopack uninstall hook. It removes the `Run` key and then tries
-`POST node/nodes/self/remove` (best effort, 10 s), so the machine leaves the list at once. The tray has ended by then and its session token with it, so the request is **signed by
-the node key** instead ([04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-need-the-node-key)). It therefore runs **before** the key is deleted. If it fails, the
-machine shows as unavailable until the user deletes it, and its key is useless because it no longer exists.
+Uninstalling from Windows "Installed apps" ends the tray and its workers, then starts the program once more with the Velopack uninstall hook
+(`Modify.Uninstall`, `NodeUninstallFlow`). It does this, in this order; a step that fails is logged and the next one runs, because there is no second try:
 
-The hook also removes the notification identity `HKCU\Software\Classes\AppUserModelId\DiGi.Node.UI` ([08 §2](08%20-%20Tray%20Application.md#2-tray-icon-and-menu)).
-The hook then deletes the node keys (also the key of an unfinished pairing), the identity, the settings and the job folders in `%LOCALAPPDATA%\DiGi.Node.Data\`,
-and asks whether to keep the downloaded scripts and tools for a later install. Velopack kills the hook after 60 s, so the required
-cleanup runs first and the question answers itself with "Remove" after 30 s. A silent uninstall does not ask and
-removes everything.
+1. Remove the `Run` value, so that nothing starts the program again.
+2. Tell the server: `POST node/nodes/self/remove`, best effort, 10 s in all, so the machine leaves the list at once. The session token ended with the tray, so the
+   request is **signed by the node key** ([04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-need-the-node-key)) and therefore comes **before** the key is deleted. If it
+   fails, the machine shows as unavailable until the user deletes it, and its key is useless because it no longer exists.
+3. Delete the node keys, also the key of an unfinished pairing, and then everything in `%LOCALAPPDATA%\DiGi.Node.Data\` except the downloads: identity, settings, jobs, outbox, logs.
+4. Remove the notification identity `HKCU\Software\Classes\AppUserModelId\DiGi.Node.UI` ([08 §2](08%20-%20Tray%20Application.md#2-tray-icon-and-menu)) and the sandbox profiles an ended worker left behind.
+5. Ask whether to keep the downloaded scripts and tools (`files`, `packages`) for a later install. The question answers itself with "Remove" after 30 s. Without downloads it is not asked.
+
+Velopack kills the hook after 60 s, so the question is over at the latest 45 s after the start, and what has to go is gone before it appears.
+
+**A silent uninstall does not ask and removes everything.** Velopack tells the hook only the version, so the hook reads the command line of the program that started it and
+looks for `--silent` (D151). If Windows does not tell it, the hook asks.
+
+**What stays:** Velopack's own log files in `%LOCALAPPDATA%\velopack\` (paths of the program and versions, nothing of the account). `Update.exe` still writes to them after the hook has ended, so the hook cannot delete them.
+
+**A trial build has names of its own** (D152): `DiGi.Node.Trial` instead of `DiGi.Node` at the start of the data folder, the registry values, the node keys, the shared Windows objects and
+the sandbox profiles. So installing and uninstalling a trial never touches the real program beside it.
+
+**Tried on 2026-12-22** with an installed trial (Velopack 1.2.161): a repair over the running tray kept the data; an uninstall ended the tray, asked within 1 s and answered itself after 30 s;
+a silent one took 1 s. Both left no program folder, data folder, `Run` value or notification identity. The trial was not paired: that the server revokes the machine is checked by a fact against the real routes.
 
 ## Sources
 - Velopack source, read 2026-12-18 (`src/bins/src/commands/install.rs`, `uninstall.rs`, `apply_windows_impl.rs`): a repair renames and then deletes the install root, an uninstall empties it after a hook of at most 60 s, a successful update deletes the old version.
