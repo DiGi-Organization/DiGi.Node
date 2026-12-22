@@ -54,6 +54,11 @@ A job that needs more than `limits.memoryMiB` fails alone, by design. Today the 
 - The job stores its own value in `node.job.memory_limit_mib` (`NULL` = the package's). The claim reserves and the fit check compares `COALESCE(job, package)`.
 - The tray compares the limit it receives with the **signed manifest** and refuses anything above `memoryMaxMiB` as `PackageRejected`, so a wrong server value cannot widen a job. The machine's own budget stays the outer limit.
 
+**How the tray tells it from a crash** (DiGi-Organization/DiGi.Node#8). The peak memory cannot show it: .NET gives up at three quarters of the limit
+([18 §12.1](18%20-%20Workflows%20and%20Artifacts.md#121-sandbox-spike-2026-12-18-d86)). It is `MemoryLimit` when Windows reports the hit limit, when the job itself ended for lack of memory, or
+when the exit code says so. The rules in order: a finished result counts, even after a stop or a short memory; then a stop, the time limit, the memory limit, and last an
+error of the job or a crash. A stack overflow for lack of memory that Windows does not report stays a crash.
+
 ## 3. Estimate and trial run (D127)
 ### 3.1 What the user sees
 ```

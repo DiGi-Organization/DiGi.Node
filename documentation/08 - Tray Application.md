@@ -231,7 +231,8 @@ another issue.
 
 | Part | Waits for |
 |---|---|
-| The worker and its sandbox, deleting its leftover profiles (the tray calls for it), the budget Job Object with the processor and memory shares, the benchmark and **Measure again**, the local `job.log`, the first-run confirmation | DiGi-Organization/DiGi.Node#8 |
+| The worker and its sandbox, deleting its leftover profiles (the tray calls for it), the budget Job Object with the processor and memory shares, the benchmark and **Measure again**, the local `job.log` | DiGi-Organization/DiGi.Node#8 |
+| The first-run confirmation, with the server key list ([07 §5](07%20-%20Security.md#5-signing-and-key-management)). Until then every user package is `PackageRejected` (D141) | stage 2, user scripts |
 | A package with `allowOnBattery: false` is interrupted after unplugging although `RunOnBattery` is on (the claim must carry the flag) | DiGi-Organization/DiGi.Node#8 |
 | The countdown of an offline job, and the two-account check of taking turns (it needs a running job) | DiGi-Organization/DiGi.Node#8 |
 | Update check, **Update and restart**, Velopack hooks, the uninstall of §5 and [09 §7](09%20-%20Installer%20and%20Updates.md#7-uninstall), `UpdateWhenIdle` | DiGi-Organization/DiGi.Node#9 |

@@ -74,7 +74,8 @@ The sample is spaced and ordered for reading, and leaves out the `_type` every n
   part of the signed manifest, so no server flag can lower it. **`Lpac` is the default for a new package** and is kept
   when the package's start fact passes under LPAC; `AppContainer` is chosen per package only with a recorded reason
   (the denied DLL or object, measured). A missing or `Undefined` value, or `Lpac` together with the `gpu` capability,
-  fails as `PackageRejected` (under LPAC a GPU silently becomes the software adapter). Stage-2 user packages are always
+  fails as `PackageRejected` (under LPAC a GPU silently becomes the software adapter). So does `Lpac` with more than one
+  process, because no process can start another one there ([18 §12.1](18%20-%20Workflows%20and%20Artifacts.md#121-sandbox-spike-2026-12-18-d86)). Stage-2 user packages are always
   `Lpac`: the compile service sets it and the user cannot choose.
 - **Limits and resources:** `limits.memoryMiB` and `limits.wallClockMinutes` are required; a step also needs `limits.outputMiB`, the most its outputs may
   take together, compressed ([18 §3.2](18%20-%20Workflows%20and%20Artifacts.md#32-manifest-additions)). Missing `resources` mean one thread minimum, as many as are free, and one process.
@@ -122,7 +123,7 @@ The sample is spaced and ordered for reading, and leaves out the `_type` every n
 | Loading | A custom `AssemblyLoadContext` resolves each assembly name to its file in the package cache, using the manifest's file map. Native libraries resolve through `LoadUnmanagedDll`. Nothing is copied |
 | Protocol | JSON lines on stdin/stdout, UTF-8 **without BOM**, `InvariantCulture`, `en-US` UI culture (`Coding - AI Assistant.md` §6.4). Stderr is for diagnostics only. The worker never initialises `DiGi.Serilog`: its file sink is not writable in the sandbox |
 | API to the job | `INodeJobContext` (in `DiGi.Node.Runtime`): `InputJson`, `CancellationToken`, `Report(long current, long? total, string? message)`, `Log(level, template, args)`, `HttpClient` (backed by the broker handler, §3.1), `ScratchDirectory`, `CheckpointJson` and `SaveCheckpointAsync` ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
-| Entry point | `INodeTask.ExecuteAsync(INodeJobContext context)` → `NodeTaskResult` (serializable, ends in `Result`) |
+| Entry point | `INodeTask.ExecuteAsync(INodeJobContext nodeJobContext)` → `Task<string?>`: the result as JSON text; an exception means that the job failed (D139) |
 
 ### 3.1 The broker
 > [!NOTE]
@@ -273,7 +274,7 @@ JsonNode? jsonNode = JsonNode.Parse(context.InputJson);
 int countyId = (int)jsonNode!["countyId"]!;
 List<BuildingModel> buildingModels = await BuildingModelsByCountyIdAsync(context.HttpClient, countyId, cancellationToken: context.CancellationToken);
 context.Report(buildingModels.Count, buildingModels.Count, "Loaded");
-return NodeTaskResult.Json(new JsonObject { ["count"] = buildingModels.Count });
+return new JsonObject { ["count"] = buildingModels.Count }.ToJsonString();
 ```
 
 The script uses only the members of `INodeJobContext` (§3). Reading helpers such as `BuildingModelsByCountyIdAsync` (an illustrative name) come from the library package

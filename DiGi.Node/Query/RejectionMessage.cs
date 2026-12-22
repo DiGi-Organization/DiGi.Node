@@ -81,6 +81,12 @@ namespace DiGi.Node
                 return "The resources are out of range";
             }
 
+            // Measured: in this sandbox no process can start another one (18 §12.1).
+            if (packageResources?.Processes > 1 && packageManifest.Sandbox == Enums.NodeSandboxMode.Lpac)
+            {
+                return "More than one process does not work in the sandbox Lpac";
+            }
+
             List<PackageFile> packageFiles = packageManifest.Files ?? [];
             HashSet<string> paths = new(StringComparer.OrdinalIgnoreCase);
             foreach (PackageFile packageFile in packageFiles)

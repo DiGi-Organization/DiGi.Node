@@ -166,3 +166,37 @@ The cancellation token of the job\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the tray accepted the checkpoint for delivery; false when it is null, too large, or the job is ending\.
+
+<a name='DiGi.Node.Runtime.Interfaces.INodeTask'></a>
+
+## INodeTask Interface
+
+Defines the entry point of a task package\. The worker creates one instance through its public constructor without parameters and calls it once\.
+
+Packages compile against this interface, so a released version never changes.
+
+```csharp
+public interface INodeTask
+```
+### Methods
+
+<a name='DiGi.Node.Runtime.Interfaces.INodeTask.ExecuteAsync(DiGi.Node.Runtime.Interfaces.INodeJobContext)'></a>
+
+## INodeTask\.ExecuteAsync\(INodeJobContext\) Method
+
+Runs the job\. An exception means that the job failed; a [System\.OperationCanceledException](https://learn.microsoft.com/en-us/dotnet/api/system.operationcanceledexception 'System\.OperationCanceledException') after [CancellationToken](DiGi.Node.Runtime.Interfaces.md#DiGi.Node.Runtime.Interfaces.INodeJobContext.CancellationToken 'DiGi\.Node\.Runtime\.Interfaces\.INodeJobContext\.CancellationToken') was cancelled means that it stopped as asked\.
+
+```csharp
+System.Threading.Tasks.Task<string?> ExecuteAsync(DiGi.Node.Runtime.Interfaces.INodeJobContext nodeJobContext);
+```
+#### Parameters
+
+<a name='DiGi.Node.Runtime.Interfaces.INodeTask.ExecuteAsync(DiGi.Node.Runtime.Interfaces.INodeJobContext).nodeJobContext'></a>
+
+`nodeJobContext` [INodeJobContext](DiGi.Node.Runtime.Interfaces.md#DiGi.Node.Runtime.Interfaces.INodeJobContext 'DiGi\.Node\.Runtime\.Interfaces\.INodeJobContext')
+
+What the job sees of the node that runs it\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The result as JSON text, at most 1 MiB, or null for a job without one\.

@@ -314,7 +314,7 @@ Core counts do not say how fast a machine is: a 2019 laptop with 8 threads and a
 differ threefold. The canary package already runs at every start ([07 §4.3](07%20-%20Security.md#43-the-canary-every-tray-start-and-after-every-update));
 at the times below it also times a fixed, deterministic CPU workload in the sandbox (a solar shading kernel on a
 bundled building, single-threaded and on as many threads as jobs may use, best of three, about 5 s in all). The score
-is relative work per second, comparable across machines because the workload and its package hash are fixed. A new
+is relative work per second, comparable across machines because the workload is fixed: a small kernel of its own that uses only the base library and no engine (D140). A new
 benchmark package version starts a new scale (`version`), and the page and the ranking compare only scores of the same
 version.
 
