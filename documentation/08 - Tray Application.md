@@ -123,7 +123,7 @@ queue instead, after a confirmation; it is disabled for a script that cannot be 
 | `LogDays` | 14 | How long the tray keeps its log files (§7) |
 | `OfferModel`, `ModelPort`, `OfferedModels` (track M) | `false`, found automatically, none | "Use the model on this computer in my DiGi assistants": LM Studio or Ollama on `127.0.0.1`, only the models the user ticked (D119), only for the account that paired the machine ([23 §5](23%20-%20Own%20AI%20Models.md#5-a-model-on-the-users-own-computer), D109). A token of the local program is kept apart, encrypted with Windows DPAPI |
 
-`settings.json`, `identity.json`, `journal.json` and the outbox are written atomically (temp file, flush to disk,
+`settings.json`, `identity.json`, `journal.json`, `claims\<jobId>.json` (the claim of each held job, without its job token) and the outbox are written atomically (temp file, flush to disk,
 `File.Replace`), so a power cut leaves the old file or the new one ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)).
 
 **Who can change these files.** They are protected from other Windows accounts by the profile's permissions and from jobs by the sandbox. A program that already runs
@@ -196,11 +196,13 @@ Facts: the text shown is the text copied; a line the user removed is not copied;
 The full rules are in [16](16%20-%20Interruptions%20and%20Slow%20Networks.md). In short:
 - **Exit during a job** asks "A job is running. Hand it back and exit, or cancel it?". Hand back posts `abandon`
   (reason `NodeExit`): the job becomes `Interrupted` and resumes when the tray starts again, unless
-  another machine took it after 10 minutes, which only an idempotent package allows (D59). Cancel ends it `Canceled`.
+  another machine took it after 10 minutes, which only an idempotent package allows (D59). A job that may not run again
+  expires at a hand back, and the question says so. Cancel ends it `Canceled`.
 - **Sleep:** `abandon` with `workerAlive: true` before the machine sleeps; on resume, `resume` with the same frozen
   worker, which simply continues. Idle sleep is prevented while a job runs (`KeepAwakeWhileRunning`).
-- **Windows shutdown** (`SessionEnding`): `ShutdownBlockReasonCreate` names the running job on Windows' shutdown screen
-  without blocking; `abandon` (reason `Shutdown`), then the worker is killed with the Job Object.
+- **Windows shutdown:** `ShutdownBlockReasonCreate` names the running job on Windows' shutdown screen without blocking.
+  Once Windows confirms the end: `abandon` (reason `Shutdown`), then the worker is killed with the Job Object. A shutdown
+  that another application cancels leaves the tray and its jobs running (D135).
 - **Power loss, crash, kill:** nothing is posted. The lease expires on the server and the job becomes `Interrupted`.
   At the next start the tray delivers its outbox, then resumes the job named in `journal.json` from the last
   checkpoint, if no other machine has taken it ([16 §6.2](16%20-%20Interruptions%20and%20Slow%20Networks.md#62-start-after-an-unclean-stop-e1-e2-e4)).

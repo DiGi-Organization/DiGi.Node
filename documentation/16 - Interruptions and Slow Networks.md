@@ -141,7 +141,8 @@ namespace DiGi.Node.Runtime.Interfaces
   sums). It never names a file in the scratch folder or an output. A step whose state does not fit declares `"checkpoints": false` and starts again; long
   work is better split with `map`, where every finished element is already stored. No step of phases 1 to 3 saves checkpoints except the canary variant of §10.
 - **Delivery:** the tray keeps only the newest checkpoint and sends it with the next renewal (`POST node/jobs/{id}/progress`
-  carries an optional `checkpointJson` and a monotonic `checkpointSeq`). At most one per 30 s reaches the server. The
+  carries an optional `checkpointJson` and a monotonic `checkpointSeq`). At most one per 30 s reaches the server; one
+  sent sooner is ignored, also the last one of a hand back, so a handed-back job can redo up to 30 s of work. The
   server keeps the highest `checkpointSeq` and ignores an older one that arrives late. The number belongs to the job, not to the claim: the
   claim and every `resume` answer return the stored `checkpointSeq`, and the tray counts on from there, so a restarted tray or another machine
   never starts again at 1 and gets ignored.
@@ -174,15 +175,18 @@ The manifest gains an `execution` block, signed with the rest of the manifest:
 
 ## 6. The node side
 ### 6.1 Local journal and outbox
-`DiGi.Node.Data\journal.json` (atomic, §2.7) records the job the node holds: `jobId`, `claimId`, the package hash, the job
-folder and the last renewal. It is written at claim and at every resume, and deleted when the job's final transition
-was accepted.
+`DiGi.Node.Data\journal.json` (atomic, §2.7) lists the jobs the node holds (several can run at once): `jobId`, `claimId`, the
+package hash, the job folder and the last renewal of each. An entry is written at claim and at every resume, and removed when
+the job's final transition was accepted or the job was given up. The claim is kept in `claims\<jobId>.json`, without the job
+token, so that the job can be started again. A journal that cannot be read at the moment is read again and never overwritten
+meanwhile; nothing is deleted on the word of a damaged one.
 
 `DiGi.Node.Data\outbox\<jobId>.json` holds a final transition the server has not confirmed yet: `complete` (with the result),
-`fail` or `canceled`, plus the `claimId` and, for a step, the hashes of its output files, which are moved to
+`fail`, `canceled` or the `abandon` of a hand back (which so survives a restart), plus the `claimId` and, for a step, the hashes of its output files, which are moved to
 `DiGi.Node.Data\outbox\<jobId>\` first and deleted once the `complete` is confirmed. The worker's result is written to the outbox **before** the first `complete`
-post. The tray retries it with backoff (§8.2) until it gets 200, or a definitive 404/409, which it logs at Warning and
-keeps in `DiGi.Node.Data\outbox\rejected\` for 7 days for diagnostics.
+post, and before a progress request still on its way is waited for. The tray retries it with backoff (§8.2) until it gets a 200
+that names the job (any other 2xx, such as the page of a captive portal, is not an answer and the entry stays), or a definitive
+400/404/409/413, which it logs at Warning and keeps in `DiGi.Node.Data\outbox\rejected\` for 7 days for diagnostics (D136).
 
 The server accepts a `complete` from any claim of the job while the job is **not terminal**: `Interrupted`, `Queued`,
 or held by another node. In the last case the other node's next renewal answers `cancel: true` with reason
@@ -216,9 +220,11 @@ new work.
 On every start, before the first claim and after the canary:
 1. Deliver the outbox. A result that finished just before the power cut is posted first, so a 12-hour job is never
    re-run because its last request was lost.
-2. If `journal.json` names a job: `POST node/jobs/{id}/resume { claimId, workerAlive: false }`. On 200, start a new
-   worker with the returned checkpoint. On 409, clean up and go idle.
-3. Delete `*.tmp` and `*.partial` files, job folders that no journal names, and leftover
+2. For each job `journal.json` names: `POST node/jobs/{id}/resume { claimId, workerAlive: false }`. On 200, start a new
+   worker with the returned checkpoint. On 404 or 409, clean up.
+3. Delete `*.partial` files, `*.tmp` files below the data folder (of those in the folder itself only `journal.json.tmp`, so
+   that a write of the settings or the identity is not raced), job folders that no journal names (a link inside one is
+   removed, never followed), and leftover
    `DiGi.Node.Worker.*` AppContainer profiles ([15 §6](15%20-%20Shared%20Nodes.md#6-isolation-between-users-on-one-machine)).
 
 **Limit (unattended machines):** the tray starts at Windows sign-in (`HKCU\...\Run`). After a power cut, a machine that
@@ -237,13 +243,13 @@ DPAPI keys, which S4U cannot open; whether a TPM key opens under S4U is untested
 ### 6.3 Shutdown, sleep and exit (E2, E3, E5)
 | Event | Tray |
 |---|---|
-| Shutdown or restart (`SessionEnding`) | Calls `ShutdownBlockReasonCreate("A DiGi job is running (35 %)")`, so Windows names the job on its "apps are preventing shutdown" screen. It does not block. On `SessionEnded`: `POST node/jobs/{id}/abandon { claimId, reason: Shutdown }` with a 2 s timeout, then kills the worker. After the restart, §6.2 |
+| Shutdown or restart (`WM_QUERYENDSESSION`, then `WM_ENDSESSION`) | While a job runs, `ShutdownBlockReasonCreate("A DiGi job is running (35 %)")` names it on Windows' "apps are preventing shutdown" screen. It does not block: the tray answers the question with yes itself, because WPF would end the process at the question, also when another app then keeps Windows running (D135). On the confirmed end: `POST node/jobs/{id}/abandon { claimId, reason: Shutdown }` with a 2 s timeout, then kills the worker. After the restart, §6.2 |
 | Sleep (`PowerModeChanged` Suspend) | `POST .../abandon { reason: Sleep, workerAlive: true }` with a 2 s timeout. The worker is frozen with the machine |
 | The user returns with `OnlyWhenIdle` on | CPU jobs continue under the cap `InUseCpuPercent` (10 %); a `gpu` job is handed back with `abandon { reason: UserActive, workerAlive: false }` and resumes or runs again by §5 (D46) |
 | On battery with `RunOnBattery` off | No new jobs. A running job goes on down to `StopOnBatteryPercent` (30 %), then `abandon { reason: OnBattery, workerAlive: false }` ([08 §5.1](08%20-%20Tray%20Application.md#51-on-battery-d94), D94) |
 | Resume from sleep | `POST .../resume { workerAlive: true }` at once. On 200 the frozen worker continues. On 409 the tray kills it |
 | Keeping the machine awake | While a job runs and the machine is plugged in (D94), `SetThreadExecutionState(ES_CONTINUOUS \| ES_SYSTEM_REQUIRED)` stops **idle** sleep. A closed lid or the Sleep button still sleeps. Setting `KeepAwakeWhileRunning`, default on ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)) |
-| Exit during a job | "A job is running. Hand it back and exit, or cancel it?" **Hand back** posts `abandon { reason: NodeExit }`: the job becomes `Interrupted`, and is resumed when the tray starts again, unless another node took it after the window (§3). **Cancel** ends it `Canceled` |
+| Exit during a job | "A job is running. Hand it back and exit, or cancel it?" **Hand back** posts `abandon { reason: NodeExit }`: the job becomes `Interrupted`, and is resumed when the tray starts again, unless another node took it after the window (§3); a job that may not run again expires instead, and the question says so. **Cancel** ends it `Canceled`. A claim or resume still on its way starts no worker: a job canceled meanwhile is reported `Canceled` under the claim that then holds, any other is given back and stays in the journal when the server answers `Interrupted` |
 | Update during a job | The update waits for the job by default ("Update when the job finishes", [09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)). Updating now hands the job back (`reason: Update`) and resumes after the restart |
 
 `abandon` is a hint that saves the lease wait: the job becomes `Interrupted` at once and its window starts. If the post
@@ -269,7 +275,7 @@ refused with 401 while `pendingKeyName` is set makes the tray try the pending ke
 | Parameter | Value | Why |
 |---|---|---|
 | `leaseSeconds` | 120 | How long a silent node keeps its job before it becomes `Interrupted` |
-| Renewal | Every 20 s while a job runs, a dedicated control request (progress posts renew as well) | Six chances per lease: five renewals in a row can be lost before the lease ends |
+| Renewal | Every 20 s while a job runs: a `progress` post, a control request that never waits behind data. It is what renews; there is no route of its own | Six chances per lease: five renewals in a row can be lost before the lease ends |
 | Request timeout, control | 15 s; a long-poll heartbeat gets its `wait` on top (10 s by default, D39) | A renewal that takes longer is retried, not waited on |
 | Lease considered lost by the node | `leaseSeconds` after the **send time** of the last successful renewal, on the `Stopwatch` | Conservative: the server's lease can only end later |
 | Worker kept alive without contact | Until the earlier of: the send time of the last successful renewal + `leaseSeconds + resumeLimitSeconds` (about 24 h), and the send time of an `abandon` + `resumeLimitSeconds` | Long enough to resume with the live worker. Both bounds fall before the server's limit can end (the server's lease ends after the renewal was sent, and the limit counts from when the `abandon` arrived), so the node never computes past the limit. Offline it cannot know that another node took the job, so it may compute in vain for a while; it cannot write, and the first finished result wins (§6.1) |
@@ -283,6 +289,9 @@ A job token is valid only while its claim's lease is alive ([04 §4.2](04%20-%20
 worker that has lost its lease therefore cannot write: if the job was meanwhile given to another node, the old
 worker's writes fail with 401 and the tray stops it. Two nodes never write for the same job at the same time, except
 for requests already in flight when the lease ended, which idempotent writes make harmless.
+
+A machine the server refuses as removed drops its jobs and kills their workers. A node key that only cannot be opened (a TPM
+that is not ready, for example) proves no removal and drops nothing.
 
 ### 7.1 After a server restart
 While the server is down no node can renew, so after an outage longer than the lease every running job would look
