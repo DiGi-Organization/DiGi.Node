@@ -166,7 +166,7 @@ cannot raise it.
 | Setting | Default | Enforced by |
 |---|---|---|
 | `MaxCpuPercent` | 75 | A hard CPU rate cap on the **budget Job Object** that every job's Job Object is nested in. Measured exact: two jobs of 32 threads each used 51 % of the machine under a 50 % cap |
-| `MaxMemoryPercent` | 60 % of physical memory | `JOB_OBJECT_LIMIT_JOB_MEMORY` on the budget Job Object: a **backstop only** (see 3) |
+| `MaxMemoryPercent` | 60 % of physical memory | `JOB_OBJECT_LIMIT_JOB_MEMORY` on the budget Job Object: a **backstop only** (see 3), set to the reservations of the running jobs + 512 MiB, so that the limit of a job always acts first |
 | `MinFreeMemoryGiB` | 4 | The pressure watch (5) |
 | `MaxDataDiskGiB` | 50, and `MinFreeDiskGiB` (20) of the disk always stay free (D94) | Package and artifact caches and job folders; the tray's disk check |
 | `MaxConcurrentJobs` | `0` = automatic (as many as fit) | The claim; `1` restores the single-job behaviour |
@@ -203,7 +203,8 @@ its own, then resumed):
 - **Core affinity** = the granted threads, disjoint from other jobs' cores. Measured: each job then reports
   `Environment.ProcessorCount` = its grant, so `Parallel.For` sizes itself correctly. A CPU rate cap alone does not:
   under a 50 % cap .NET still reported all 32 processors. The worker also gets `DOTNET_PROCESSOR_COUNT` = the grant.
-  Affinity masks cover one processor group (64 logical processors); machines above that use CPU sets (spike item).
+  The affinity is set per processor group (64 logical processors): on a machine with several groups a job stays inside one
+  and gets at most its size. **Not verified** on such a machine.
 - Priority class `BELOW_NORMAL`, `ActiveProcessLimit` = `resources.processes`, kill-on-close, the UI limits of
   [07 §4.1](07%20-%20Security.md#41-layers).
 
@@ -318,7 +319,7 @@ and should not download `DiGi.Core` twice when both use the same build.
 
 1. **Process per job** settles conflicts: each worker loads exactly one consistent closure. No two versions ever share
    a process.
-2. **File-level content addressing** settles reuse: the node's cache is `%LOCALAPPDATA%\DiGi.Node.Data\files\<sha256>`.
+2. **File-level content addressing** settles reuse: the node's cache is `%LOCALAPPDATA%\DiGi.Node.Data\files\<sha256>.<extension>`. The extension stays because Windows loads no library without one (measured in DiGi-Organization/DiGi.Node#8).
    A manifest lists file hashes, and the node downloads only the files it lacks. A file is downloaded to
    `<sha256>.partial`, continued with an HTTP `Range` request after an interruption, and renamed into the cache only
    after its hash matches, so a power cut never leaves a broken file in the cache

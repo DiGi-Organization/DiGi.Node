@@ -604,6 +604,12 @@ is only a backstop, and core affinity is what confines a job. `DOTNET_PROCESSOR_
    `Directory.Delete(path, true)` fails with error 5 without administrator rights, so the folder stays (T26). Remove links as
    links first, without following them; done that way, the folder went and the junction's target survived.
 
+**Found while building the launcher** (DiGi-Organization/DiGi.Node#8, 2026-12-22, the same machine)
+- `GetTokenInformation(TokenIsLessPrivilegedAppContainer)` fails with `0xC0000003`. An LPAC token carries the security attribute
+  `WIN://NOALLAPPPKG` instead. The launcher reads it before the process is resumed, and the worker reports what it finds itself.
+- A worker that uses the installed .NET does not find it under LPAC (`0x80008083`), because the registry is hidden. The shipped worker is self-contained
+  (D47); for a development build the launcher passes `DOTNET_ROOT`.
+
 Creating a symlink needs a privilege the test account lacks, so that denial in the plain AppContainer says nothing about the
 sandbox; the denied access through the prepared link does.
 
