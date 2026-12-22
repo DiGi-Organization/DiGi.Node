@@ -610,6 +610,10 @@ is only a backstop, and core affinity is what confines a job. `DOTNET_PROCESSOR_
 - A worker that uses the installed .NET does not find it under LPAC (`0x80008083`), because the registry is hidden. The shipped worker is self-contained
   (D47); for a development build the launcher passes `DOTNET_ROOT`.
 - A native library named by its hash loads. One that imports another library of its package by name does not (`0x8007007E`, "one of its dependencies").
+- The UI limits do not stop `OpenClipboard`; they refuse `GetClipboardData` with error 5, also for a format the clipboard does not hold. The
+  self-check uses that, so it works with an empty clipboard and reads no content.
+- Under LPAC the name resolution of .NET fails while its class starts (`TypeInitializationException` around error 10107).
+- The whole self-check, three workers and the controls, takes about 1 s with the installed .NET.
 
 Creating a symlink needs a privilege the test account lacks, so that denial in the plain AppContainer says nothing about the
 sandbox; the denied access through the prepared link does.

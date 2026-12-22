@@ -149,13 +149,22 @@ SID or a capability stay reachable, which hides most system objects. Each packag
 ### 4.3 The canary (every tray start, and after every update)
 The pattern comes from `Coding - AI Assistant.md` §6.3:
 - **Positive:** a built-in canary package returns `{ "ok": true, "sum": 3 }` from input `{1, 2}`.
+- **Two sandboxes:** the package runs in LPAC and in a plain AppContainer, and once more in a child process of the latter.
 - **Negative, all of which must fail:** read a file in the user's profile (`%USERPROFILE%\Desktop`), read the tray's
   credential store, open a TCP socket to `api.digiproject.uk:443`, resolve DNS, start `cmd.exe`, write outside the job
-  folder, read the clipboard, **escape the job folder through a junction or symlink created inside it**, **write to the
+  folder, read the clipboard, **escape the job folder through a junction created inside it** (creating a symlink needs a privilege, so its denial would say nothing), **write to the
   read-only package cache**, **read a file of another account's user package**, **open a named object (event, section, mutex) created by the tray**, and **read a file
   that the previous job wrote to its job folder or to its AppContainer profile** (T26). A
   spawned child fails the same file and socket probes.
-- It runs at every start, after every update and after any change to sandbox ACLs.
+- **Every denial has a control:** the tray tries the same thing outside the sandbox, where it has to work. A wrong path therefore cannot
+  look like a working sandbox, and a probe that did not run counts as a failure. LPAC has to refuse a file that is open to all plain
+  AppContainers, and a plain one has to read it.
+- **What cannot be judged now** gives no answer (`sandboxOk: null`), which claims nothing either: there is no network, so a refused connection
+  proves nothing, or another program holds the clipboard open. The check runs again after a minute (D142). A machine that reaches the
+  server only through a proxy never gets an answer.
+- **The clipboard** is asked for a format nobody uses, so no content is read. The job limits let it be opened and refuse the data.
+- It runs at every start, which covers updates and the rights the tray sets at its start. After a failure it runs again every hour; after a pass
+  not until the next start.
 - Any failure means the tray **claims no jobs**, shows "Sandbox check failed", logs at Error, and reports
   `sandboxOk: false` in the heartbeat (the web shows it on the machine row). It never falls back to unsandboxed.
 
