@@ -25,8 +25,8 @@ available → restart".
 - **As built (DiGi-Organization/DiGi.Node#8):** `DiGi.Maintenance/Scripts/PublishNode.ps1` writes the folder `DiGi.Node.UI\publish`: the tray, the worker and the package of the
   self-check with .NET 10.0.16, 272 files, 180 MiB (75 MB as a ZIP without the symbols). The build output `bin` stays framework-dependent.
 - **We patch the runtime.** The release checklist requires the latest 10.0.x servicing release; a .NET security
-  fix leads to a release under the rules of §5.1 (D91), which the owner approves. The size of a Velopack
-  delta after a runtime patch is a spike item. The heartbeat's `runtimeVersion` lets the server see stragglers.
+  fix leads to a release under the rules of §5.1 (D91), which the owner approves. A Velopack
+  delta over a runtime patch (10.0.15 to 10.0.16) is **8.3 MB** instead of 76.1 MB for the full package. The heartbeat's `runtimeVersion` lets the server see stragglers.
 - `vpk pack --packId DiGi.Node --packVersion <x.y.z> --packDir publish --mainExe DiGi.Node.UI.exe --icon node.ico
   --channel stable` produces `DiGi.Node-stable-Setup.exe`, the full `.nupkg`, the delta `.nupkg` and `releases.stable.json`. The release script copies the
   installer to `DiGi.Node-win-Setup.exe`, the name the download page links to (D147).
@@ -43,7 +43,7 @@ available → restart".
 3. `minimumWindowsBuild` is still the oldest build that gets security updates (§6.1).
 4. `BuildAll.ps1`, all facts, and the sandbox facts against the new `publish` folder.
 5. `PackNode.ps1`.
-6. **The owner** connects the drive of the current key, runs `SignNodeRelease.ps1` and removes the drive.
+6. **The owner** connects the drive of the current key, runs `SignNodeRelease.ps1` and removes the drive. If this release drops the key that signed the server key list, the owner first signs that list anew with the next key (D155).
 7. Install the signed `Setup.exe` over the previous version on a test machine; the self-check passes.
 8. Upload in this order: packages and installer, `release-index.json`, `release.json`. The last one makes the server tell every tray.
 9. Keep a backup of `releases\stable`. The next delta is made from it.
@@ -156,7 +156,10 @@ sequenceDiagram
   A window that was hidden stays hidden after the restart. If a step fails before `Update.exe` starts, the tray connects again and goes on as before.
 - **An installation that fails is not started by itself again** for the same version, or the machine would restart without end. The banner stays, and a click tries it again.
 - **Tried on 2026-12-22** with an installed, unpaired trial: a hidden tray with `UpdateWhenIdle` replaced itself 9 s after its start, and 0.1.2 ran about 1 s after 0.1.1 ended; with a file of the program held open the installation
-  failed, 0.1.1 came back and did not try again; a click then installed it. Not tried yet: a paired machine with a job, and the sandbox check after an update.
+  failed, 0.1.1 came back and did not try again; a click then installed it.
+- **The whole chain, tried on 2026-12-22** with a trial and a feed on the same computer: installed; updated by a delta over a .NET patch in 11 s; a changed index and a changed package refused; updated in full while the delta was missing; an older
+  release with a genuine signature refused; a repair kept the data; the uninstall left nothing. The sandbox self-check, run on the installed program folder, passed after the installation, both updates and the repair.
+  Not tried yet: a paired machine with a running job, and the real server.
 - **There is one channel, `stable`.** A beta channel is not built: it would need releases of its own and someone to test them. The folder name keeps the channel, so one can be added later.
 - **Update when idle** (`UpdateWhenIdle`, off by default, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)): the tray applies a downloaded and checked update by itself
   when no job runs, no result waits in the outbox, nothing is measured or paired and all its windows are closed.

@@ -14,15 +14,16 @@ This repository holds the shared, UI-free parts:
 | `DiGi.Node` | `netstandard2.0` | Contracts: node, job, package manifest, statuses, progress; `Query`/`Create`/`Modify`/`Convert` (exists) |
 | `DiGi.Node.Runtime` | `netstandard2.0` | The only API a script or package sees: `INodeJobContext` exists; `INodeStep` with typed inputs and outputs is planned |
 | `DiGi.Node.PostgreSQL` | `net10.0` | Tables of `node_main`, the claim and transitions of jobs, the sweeps, stops and retention (exists) |
-| `DiGi.Node.WebAPI` | `net10.0` | Web API extension on `api.digiproject.uk`: pairing, heartbeat, jobs, packages; the user's machine list (planned) |
+| `DiGi.Node.WebAPI` | `net10.0` | Web API extension on `api.digiproject.uk`: pairing, heartbeat, jobs, packages, release files; the user's machine list (exists) |
 
 > [!IMPORTANT]
-> **Status: phase 1 has started.** The contracts, their rules and the database layer exist; no route or service calls them yet. The design, its research and the open questions are in
+> **Status: phase 1 is being built.** The contracts, the database layer, the web API, the tray with its sandboxed worker, the installer and the updates exist. No release is published yet, and no package runs
+> before the owner has made the release keys ([DiGi.Node#9](https://github.com/DiGi-Organization/DiGi.Node/issues/9)). The design, its research and the open questions are in
 > [documentation/](documentation/README.md). Read [Decisions and Open Questions](documentation/13%20-%20Decisions%20and%20Open%20Questions.md)
 > before starting any implementation issue.
 
 ## Related repositories
-- `DiGi.Node.UI`: the tray application, the sandboxed worker and, later, the installer/updater.
+- `DiGi.Node.UI`: the tray application, the sandboxed worker, the updater and the install instructions.
 - `DiGi.User.WebAPI.UI`: the Settings pages, the relay routes and the `user.js` section for the machine list.
 - `DiGi.GIS.WebAPI.UI`, `DiGi.WebAPI.UI`: the two sites that show these pages.
 - `DiGi.Scripting`: C# (Roslyn) and Python (IronPython) script execution.

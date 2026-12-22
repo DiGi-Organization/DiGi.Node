@@ -3,7 +3,7 @@
 How the design meets every AI Guideline that applies (`DiGi.Maintenance/documentation/AI Guidelines/`). If a guideline
 changes, re-check the row. If this design and a guideline disagree, the guideline wins: fix this document.
 
-The server side is built (issues 1.1–1.3: the contracts, `DiGi.Node.PostgreSQL` and `DiGi.Node.WebAPI`); the tray and the worker are built too (1.7, 1.8), without the installer; the web pages are not. The Status column says:
+The server side is built (issues 1.1–1.3: the contracts, `DiGi.Node.PostgreSQL` and `DiGi.Node.WebAPI`); the tray, the worker, the installer and the updates are built too (1.7–1.9), but no release is published; the web pages are not finished. The Status column says:
 - **met**: already true of this repository or its documents. "met (server)" leaves the parts that are not built as they were planned;
 - **planned**: written into the design, and checked when the named issue ([12](12%20-%20Roadmap.md)) is closed;
 - **deferred**: deliberately not in the planned work yet; the row says until when.
