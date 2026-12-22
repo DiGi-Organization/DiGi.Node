@@ -22,7 +22,7 @@ This repository holds the shared, UI-free parts:
 > before starting any implementation issue.
 
 ## Related repositories
-- `DiGi.Node.UI`: the tray application, the sandboxed worker and the installer/updater (created later).
+- `DiGi.Node.UI`: the tray application, the sandboxed worker and, later, the installer/updater.
 - `DiGi.User.WebAPI.UI`: the Settings pages, the relay routes and the `user.js` section for the machine list.
 - `DiGi.GIS.WebAPI.UI`, `DiGi.WebAPI.UI`: the two sites that show these pages.
 - `DiGi.Scripting`: C# (Roslyn) and Python (IronPython) script execution.

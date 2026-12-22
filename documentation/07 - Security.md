@@ -119,7 +119,7 @@ SID or a capability stay reachable, which hides most system objects. Each packag
 - **`AppContainer` only with a measured reason** recorded with the package: EnergyPlus (its `python312.dll` is denied
   while it loads, [18 §12](18%20-%20Workflows%20and%20Artifacts.md#12-sandbox-and-load-tests-2026-12-17)) and every
   `gpu` package (LPAC silently falls back to WARP). `gpu` + `Lpac` is rejected.
-- The worker logs the mode it used, and "What this job did" shows it. A new tool or package version re-runs the start
+- The first line of the job's log names the mode that Windows applied, so the server has it for "What this job did"; the tray shows it with the job. A new tool or package version re-runs the start
   fact in its declared mode.
 - Stage-2 user packages are always `Lpac`.
 
@@ -132,7 +132,7 @@ SID or a capability stay reachable, which hides most system objects. Each packag
   (D47), so the tray grants `ALL APPLICATION PACKAGES` and `ALL RESTRICTED APP PACKAGES` read and execute on the app
   root, which a Velopack update's new folder inherits. The data folder is outside that root (D6, [08 §1](08%20-%20Tray%20Application.md#1-shape)), so this broad
   grant never covers the settings, the journal, the outbox or the cache. The worker's own DLLs need that grant anyway. The LPAC start
-  with the runtime in the app folder is measured by the canary (issue 1.8).
+  with the runtime in the app folder works: facts start the published worker in both modes, and the canary repeats it at every start.
 - **Timing and cache side channels:** out of scope for a single-user machine. On a shared node several jobs, also of
   different users, run at once (D31) on **disjoint cores**, so they share no core-private cache but do share the
   last-level cache and memory bandwidth. Cross-user timing side channels are accepted as out of scope, like cache

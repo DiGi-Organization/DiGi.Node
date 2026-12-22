@@ -614,6 +614,7 @@ is only a backstop, and core affinity is what confines a job. `DOTNET_PROCESSOR_
   self-check uses that, so it works with an empty clipboard and reads no content.
 - Under LPAC the name resolution of .NET fails while its class starts (`TypeInitializationException` around error 10107).
 - The whole self-check, three workers and the controls, takes about 1 s with the installed .NET.
+- The published, self-contained worker starts in both modes from a folder it shares with the tray, and runs on the .NET in that folder.
 
 Creating a symlink needs a privilege the test account lacks, so that denial in the plain AppContainer says nothing about the
 sandbox; the denied access through the prepared link does.

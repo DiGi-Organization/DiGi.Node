@@ -119,9 +119,9 @@ The sample is spaced and ordered for reading, and leaves out the `_type` every n
 | Start | The tray creates the process **suspended** inside a Job Object, applies limits, then resumes it, so no code runs outside the limits (Microsoft's recommended order, see Sources) |
 | Sandbox | AppContainer, one profile per job, with no Windows capabilities, **LPAC when the manifest says `Lpac`** (D42): no network, no access to user files or the registry outside its own folder ([07 §4](07%20-%20Security.md#4-the-sandbox)) |
 | Limits | The job's own Job Object, nested in the node's budget Job Object (§3.2): memory = the job's reservation, core affinity = its granted threads, `BELOW_NORMAL` priority, active processes = `resources.processes` (default 1), kill-on-close, UI restrictions (no clipboard, no desktop switching). The CPU cap sits on the budget job |
-| Folder | `%LOCALAPPDATA%\DiGi.Node.Data\jobs\<jobId>\`: a scratch folder, the only writable path, ACL-granted to the container SID and deleted after the job |
+| Folder | `%LOCALAPPDATA%\DiGi.Node.Data\jobs\<jobId>\`: the part of the tray, with the local `job.log`; the job cannot reach it. Each start gets a new folder with a random name inside: a scratch folder, the only writable path, ACL-granted to the container SID and deleted after the job |
 | Loading | A custom `AssemblyLoadContext` resolves each assembly name to its file in the package cache, using the manifest's file map. Native libraries resolve through `LoadUnmanagedDll`. Nothing is copied. **Limit (measured):** a native library that imports another library **of its package** by name does not load, because the cache names files by hash. Such a package needs a solution first (DiGi-Organization/DiGi.Node#14) |
-| Protocol | JSON lines on stdin/stdout, UTF-8 **without BOM**, `InvariantCulture`, `en-US` UI culture (`Coding - AI Assistant.md` §6.4). Stderr is for diagnostics only. The worker never initialises `DiGi.Serilog`: its file sink is not writable in the sandbox |
+| Protocol | JSON lines on stdin/stdout, UTF-8 **without BOM**, `InvariantCulture`, `en-US` UI culture (`Coding - AI Assistant.md` §6.4). Stderr is for diagnostics only. The first line of the log names the sandbox: `Sandbox: LPAC` or `Sandbox: AppContainer`. The worker never initialises `DiGi.Serilog`: its file sink is not writable in the sandbox |
 | API to the job | `INodeJobContext` (in `DiGi.Node.Runtime`): `InputJson`, `CancellationToken`, `Report(long current, long? total, string? message)`, `Log(level, template, args)`, `HttpClient` (backed by the broker handler, §3.1), `ScratchDirectory`, `CheckpointJson` and `SaveCheckpointAsync` ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
 | Entry point | `INodeTask.ExecuteAsync(INodeJobContext nodeJobContext)` → `Task<string?>`: the result as JSON text; an exception means that the job failed (D139) |
 
@@ -335,7 +335,7 @@ and should not download `DiGi.Core` twice when both use the same build.
 4. **`DiGi.Node.Runtime` is the only shared surface.** It is BCL-only and loaded by the worker, never shipped inside a
    package. Its interfaces only grow: `INodeJobContext2 : INodeJobContext`, never a changed signature. The manifest
    states the `runtimeApi` integer it needs.
-5. **The shared framework is the node's.** Packages target `net10.0` and may use only `Microsoft.NETCore.App`. A
+5. **The shared framework is the node's,** the one the worker brings along (D47). Packages target `net10.0` and may use only `Microsoft.NETCore.App`. A
    package that needs `Microsoft.AspNetCore.App` or `Microsoft.WindowsDesktop.App` is refused at publish time unless the
    node installs that framework (Q3). This is a real constraint for the pilot, see §7.
 6. **Assembly version unification:** DiGi assemblies set `AssemblyVersion = Major.Minor.Build` (`Directory.Build.props`).

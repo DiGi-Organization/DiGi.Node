@@ -58,8 +58,11 @@ Copy diagnostics and Report problem (§7). A setting whose effect is not built y
 `UpdateWhenIdle`) says so in that window.
 
 **Not in the window yet:** the account line, the list of members and the recent jobs of the sketch. A machine's session has
-no route that gives them; the **Activity** list shows how jobs ended. The speed waits for the worker's benchmark, and the
-countdown of an offline job ("8 min left" below and in the hover text) for a job that can run (§9).
+no route that gives them; the **Activity** list shows how jobs ended.
+
+**As built (DiGi-Organization/DiGi.Node#8):** under the line of the computer is a button that measures the speed (**Measure again** once there is one). It is shown only when the
+sandbox check passed, and says when it waits or measures. A job shows its sandbox under its name. While it is offline, the window and the hover text say how long it goes on; that is
+the time until the server can no longer take it back ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)), usually about 24 hours, not a few minutes.
 
 **Remove this machine…** is a button of the window, shown once the machine was paired. After a question it ends the jobs,
 tells the server (`POST node/nodes/self/remove`, signed by the node key, a best effort as at uninstall), then deletes
@@ -162,7 +165,7 @@ The user decides whether a laptop works on battery, not only the package. With `
 | It is unplugged during a job | The job goes on until the battery falls to `StopOnBatteryPercent`, **30 %** by default. Then the tray interrupts every job (`abandon`, reason `OnBattery`, `workerAlive: false`) |
 | It is plugged in again | Claims again at once. It resumes an interrupted job by the usual rules, unless another machine has taken it meanwhile ([16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions)) |
 
-- With `RunOnBattery` on, a job of a package that forbids battery is treated as above.
+- With `RunOnBattery` on, a job of a package that forbids battery is treated as above. The tray reads that from the signed manifest, not from the claim. The interrupted job waits for mains power.
 - The tray asks for no wake lock on battery, so an unplugged laptop goes to sleep as usual.
 - A battery level that cannot be read counts as below that level.
 
@@ -189,7 +192,7 @@ All loops take the tray's root `CancellationToken`, rethrow only a requested can
 - Tray log: the shared Serilog file sink writes the current day to `DiGi.Node.Data\logs\log-<yyyyMMdd>.txt`. At start, daily and
   after a settings change the tray renames older days to `DiGi.Node.UI-<date>.log` and deletes those older than `LogDays` (14).
 - The job log goes to the server (bounded), with a local copy in `DiGi.Node.Data\jobs\<id>\job.log` until the job folder is
-  cleaned.
+  cleaned. The copy is outside the folder the job can write to, because a job could replace it with a link there. It stops at 10 MiB.
 - **Copy diagnostics** collects versions, the sandbox canary result, the last 200 tray log lines and the heartbeat state,
   and **redacts** every `digi_node_`, `digi_job_`, `digi_pat_` and bearer pattern before writing it to the clipboard.
 
@@ -226,17 +229,16 @@ The full rules are in [16](16%20-%20Interruptions%20and%20Slow%20Networks.md). I
   the job continues. If the job meanwhile went to another node, the tray gets 409 and stops the worker.
 
 ## 9. Not built yet (DiGi-Organization/DiGi.Node#7)
-The tray of issue 1.7 runs no jobs: without the worker of 1.8 it claims nothing. These parts of this document wait for
-another issue.
+The worker, its sandbox, the benchmark and the local log are built (DiGi-Organization/DiGi.Node#8). **No package runs yet all the same:** no public release key is
+compiled in (`TODO [NodeReleaseKey]`), so the tray refuses every downloaded package until the owner has created the key ([07 §5](07%20-%20Security.md#5-signing-and-key-management)).
+These parts of this document wait for another issue.
 
 | Part | Waits for |
 |---|---|
-| The worker and its sandbox, deleting its leftover profiles (the tray calls for it), the budget Job Object with the processor and memory shares, the benchmark and **Measure again**, the local `job.log` | DiGi-Organization/DiGi.Node#8 |
 | The first-run confirmation, with the server key list ([07 §5](07%20-%20Security.md#5-signing-and-key-management)). Until then every user package is `PackageRejected` (D141) | stage 2, user scripts |
-| A package with `allowOnBattery: false` is interrupted after unplugging although `RunOnBattery` is on (the claim must carry the flag) | DiGi-Organization/DiGi.Node#8 |
-| The countdown of an offline job, and the two-account check of taking turns (it needs a running job) | DiGi-Organization/DiGi.Node#8 |
+| The check of taking turns with two Windows accounts | by hand, with the first package that runs |
 | Update check, **Update and restart**, Velopack hooks, the uninstall of §5 and [09 §7](09%20-%20Installer%20and%20Updates.md#7-uninstall), `UpdateWhenIdle` | DiGi-Organization/DiGi.Node#9 |
-| Outputs: uploads, the delivery token, `StorageFull`, the package and artifact caches and their sweep | DiGi-Organization/DiGi.Node#11 |
+| Outputs: uploads, the delivery token, `StorageFull`, the artifact cache and its sweep | DiGi-Organization/DiGi.Node#11 |
 | `AcceptSharedJobs`, `AutoApproveOwnScripts`, the list of members | DiGi-Organization/DiGi.Node#19 |
 | The broker | when a package first needs it (D5) |
 

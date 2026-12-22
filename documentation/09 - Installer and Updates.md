@@ -22,6 +22,8 @@ available → restart".
   runtime in the app folder; there is no prerequisite and no `--framework` argument to `vpk pack`. Measured on a minimal
   WPF app: 132 MB, 244 files, **56.9 MB compressed**, the size of the first download (framework-dependent: 1 MB, but
   the Desktop Runtime is a machine-wide install that needs admin).
+- **As built (DiGi-Organization/DiGi.Node#8):** `DiGi.Maintenance/Scripts/PublishNode.ps1` writes the folder `DiGi.Node.UI\publish`: the tray, the worker and the package of the
+  self-check with .NET 10.0.16, 272 files, 180 MiB (75 MB as a ZIP without the symbols). The build output `bin` stays framework-dependent.
 - **We patch the runtime.** The release checklist requires the latest 10.0.x servicing release; a .NET security
   fix leads to a release under the rules of §5.1 (D91), which the owner approves. The size of a Velopack
   delta after a runtime patch is a spike item. The heartbeat's `runtimeVersion` lets the server see stragglers.
