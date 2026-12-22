@@ -1229,13 +1229,13 @@ The machine holds a job with a live lease, but its last request is late\.
 
 `Busy` 11
 
-The machine claims nothing more right now, or it holds a claimed job\.
+The machine claims nothing more right now: it says it is busy, or it installs an update\.
 
 <a name='DiGi.Node.Enums.NodeStatus.Available'></a>
 
 `Available` 12
 
-The machine can take a job\.
+The machine can take a job, also while it runs others with room left\.
 
 <a name='DiGi.Node.Enums.PackageKind'></a>
 

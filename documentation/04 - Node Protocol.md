@@ -262,8 +262,8 @@ Response:
 | Unavailable | **red** | No heartbeat held open now, and `now - last_seen_at > maxWaitSeconds + 3 × nextHeartbeatSeconds` (55 s with the defaults; 45 s with long-poll off) |
 | Paused | grey | `state = Paused` |
 | Busy · connection delayed | blue (not pulsing) | It holds a job with a live lease, but `now - last_seen_at > 2 × nextHeartbeatSeconds` ([16 §9](16%20-%20Interruptions%20and%20Slow%20Networks.md#9-node-status-with-an-unreliable-connection)) |
-| Busy | blue (pulsing) | `state = Busy` or `Updating`, or it holds a claimed job. A member sees "Busy" without whose job ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
-| Available | **green** | otherwise |
+| Busy | blue (pulsing) | `state = Busy` or `Updating`: the node takes nothing more right now. A claimed job alone does not make it `Busy`. A member sees "Busy" without whose job ([15 §7](15%20-%20Shared%20Nodes.md#7-who-sees-what)) |
+| Available | **green** | otherwise, also while it runs jobs and has room left |
 
 - A heartbeat held open now counts as hearing from the node now, for "connection delayed" as well.
 - `nextHeartbeatSeconds` lets the server slow every node down under load without a release.

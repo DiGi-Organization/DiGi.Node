@@ -64,12 +64,12 @@ namespace DiGi.Node.Enums
         [Description("Busy, connection delayed")] BusyConnectionDelayed = 10,
 
         /// <summary>
-        /// The machine claims nothing more right now, or it holds a claimed job.
+        /// The machine claims nothing more right now: it says it is busy, or it installs an update.
         /// </summary>
         [Description("Busy")] Busy = 11,
 
         /// <summary>
-        /// The machine can take a job.
+        /// The machine can take a job, also while it runs others with room left.
         /// </summary>
         [Description("Available")] Available = 12,
     }

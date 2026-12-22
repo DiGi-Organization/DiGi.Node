@@ -12,6 +12,7 @@ namespace DiGi.Node
         /// <summary>
         /// Derives the status of a machine. The first rule that matches wins, in the order of the values of <see cref="Enums.NodeStatus"/>. The result is never stored, so a dead node cannot stay "green".
         /// <para>A sandbox check without a result counts as failed, because such a machine gets no jobs. A machine that installs an update counts as busy, because it claims nothing.</para>
+        /// <para>A machine that runs jobs and has room for another reads <see cref="Enums.NodeStatus.Available"/>: whether there is room is the node's own answer, which it gives as its state.</para>
         /// </summary>
         /// <param name="node">The machine.</param>
         /// <param name="nodeJobs">The jobs of the machine; jobs of other machines are ignored.</param>
@@ -103,7 +104,8 @@ namespace DiGi.Node
                 return Enums.NodeStatus.BusyConnectionDelayed;
             }
 
-            if (holdsActiveJob || node.State == Enums.NodeState.Busy || node.State == Enums.NodeState.Updating)
+            // A held job alone does not make a machine busy: the node reports Busy itself when it takes nothing more (04 §3).
+            if (node.State == Enums.NodeState.Busy || node.State == Enums.NodeState.Updating)
             {
                 return Enums.NodeStatus.Busy;
             }

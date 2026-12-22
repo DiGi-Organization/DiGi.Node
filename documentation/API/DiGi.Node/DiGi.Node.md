@@ -1221,6 +1221,8 @@ Derives the status of a machine\. The first rule that matches wins, in the order
 
 A sandbox check without a result counts as failed, because such a machine gets no jobs. A machine that installs an update counts as busy, because it claims nothing.
 
+A machine that runs jobs and has room for another reads [Available](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus.Available 'DiGi\.Node\.Enums\.NodeStatus\.Available'): whether there is room is the node's own answer, which it gives as its state.
+
 ```csharp
 public static DiGi.Node.Enums.NodeStatus NodeStatus(this DiGi.Node.Classes.Node? node, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeJob>? nodeJobs, DiGi.Node.Classes.NodeStatusOptions? nodeStatusOptions, bool heartbeatHeld, System.DateTimeOffset now);
 ```
