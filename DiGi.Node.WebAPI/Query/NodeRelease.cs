@@ -1,5 +1,4 @@
 using DiGi.Node.Classes;
-using System.IO;
 
 namespace DiGi.Node.WebAPI
 {
@@ -13,13 +12,7 @@ namespace DiGi.Node.WebAPI
         /// <returns>The release, or null when it is not configured or cannot be read.</returns>
         public static NodeRelease? NodeRelease(string? directory, string? releasesDirectory)
         {
-            if (string.IsNullOrWhiteSpace(releasesDirectory))
-            {
-                return null;
-            }
-
-            string directory_Base = string.IsNullOrWhiteSpace(directory) ? System.IO.Directory.GetCurrentDirectory() : Path.GetFullPath(directory);
-            return Create.NodeRelease(Path.GetFullPath(releasesDirectory, directory_Base));
+            return Create.NodeRelease(ReleasesDirectory(directory, releasesDirectory));
         }
     }
 }

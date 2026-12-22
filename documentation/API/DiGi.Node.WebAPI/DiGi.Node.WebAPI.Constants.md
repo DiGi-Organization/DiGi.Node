@@ -81,6 +81,19 @@ public static class FileName
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → FileName
 ### Fields
 
+<a name='DiGi.Node.WebAPI.Constants.FileName.KeyList'></a>
+
+## FileName\.KeyList Field
+
+The signed list of server keys, in the folder of the releases\.
+
+```csharp
+public const string KeyList = "keylist.json";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.WebAPI.Constants.FileName.NodeAdminConfiguration'></a>
 
 ## FileName\.NodeAdminConfiguration Field

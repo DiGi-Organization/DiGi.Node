@@ -2633,7 +2633,7 @@ True when the pairing may start; false when a limit is reached\.
 
 The releases of DiGi Node \(`node/releases`\)\. Anonymous: the download page reads it before anybody signs in\.
 
-Releases are not published through a route; the deployment copies the signed files to the releases folder. The kill switch does not apply here, because it guards the routes under `node/user/` and the machines.
+Releases are not published through a route; the deployment copies the signed files to the releases folder. What a tray trusts is their signature, not this server. The kill switch does not apply here, because it guards the routes under `node/user/` and the machines.
 
 ```csharp
 public class NodeReleaseController : DiGi.WebAPI.Classes.WebAPIController
@@ -2680,6 +2680,54 @@ The token that cancels the request\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 200 with a [DiGi\.Node\.Classes\.NodeRelease](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderelease 'DiGi\.Node\.Classes\.NodeRelease'); 404 when nothing is published; 503 when the description cannot be read\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeReleaseController.FileAsync(string,System.Threading.CancellationToken)'></a>
+
+## NodeReleaseController\.FileAsync\(string, CancellationToken\) Method
+
+Returns a file of a release: the signed index, the installer or an update package\. A part of it can be asked for with `Range`, so a broken download goes on where it stopped\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> FileAsync(string? fileName, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeReleaseController.FileAsync(string,System.Threading.CancellationToken).fileName'></a>
+
+`fileName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the file; only the names of [DiGi\.Node\.Query\.IsReleaseFileName\(System\.String\)](https://learn.microsoft.com/en-us/dotnet/api/digi.node.query.isreleasefilename#digi-node-query-isreleasefilename(system-string) 'DiGi\.Node\.Query\.IsReleaseFileName\(System\.String\)') are served\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeReleaseController.FileAsync(string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 or 206 with the file; 404 for another name or a file that is not published; 503 while the file cannot be opened\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeReleaseController.KeysAsync(System.Threading.CancellationToken)'></a>
+
+## NodeReleaseController\.KeysAsync\(CancellationToken\) Method
+
+Returns the list of server keys with the signature of a release key\. The tray checks the signature and the serial\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> KeysAsync(System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeReleaseController.KeysAsync(System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeSignedContent](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesignedcontent 'DiGi\.Node\.Classes\.NodeSignedContent'); 404 when no list is published; 503 when it cannot be read\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeServiceState'></a>
 

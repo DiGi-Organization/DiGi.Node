@@ -19,5 +19,10 @@ namespace DiGi.Node.WebAPI.Constants
         /// The description of the current installer, in the folder of the releases.
         /// </summary>
         public const string NodeRelease = "release.json";
+
+        /// <summary>
+        /// The signed list of server keys, in the folder of the releases.
+        /// </summary>
+        public const string KeyList = "keylist.json";
     }
 }

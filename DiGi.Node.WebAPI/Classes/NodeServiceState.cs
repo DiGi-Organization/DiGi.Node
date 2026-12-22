@@ -257,14 +257,7 @@ namespace DiGi.Node.WebAPI.Classes
 
         private DateTime WriteTimeRelease(string? releasesDirectory)
         {
-            if (string.IsNullOrWhiteSpace(releasesDirectory))
-            {
-                return default;
-            }
-
-            // The path Query.NodeRelease reads.
-            string directory_Base = string.IsNullOrWhiteSpace(directory) ? System.IO.Directory.GetCurrentDirectory() : Path.GetFullPath(directory);
-            return File.GetLastWriteTimeUtc(Path.Combine(Path.GetFullPath(releasesDirectory, directory_Base), Constants.FileName.NodeRelease));
+            return Query.ReleasesDirectory(directory, releasesDirectory) is string directory_Releases ? File.GetLastWriteTimeUtc(Path.Combine(directory_Releases, Constants.FileName.NodeRelease)) : default;
         }
     }
 }

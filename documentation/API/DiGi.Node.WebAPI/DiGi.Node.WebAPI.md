@@ -30,6 +30,27 @@ public static string DeviceCode();
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The device code\.
 
+<a name='DiGi.Node.WebAPI.Create.KeyListSignedContent(string)'></a>
+
+## Create\.KeyListSignedContent\(string\) Method
+
+Loads the signed list of server keys from `keylist.json` in the folder of the releases\. The server has no release key and does not check the signature; each tray does\.
+
+```csharp
+public static DiGi.Node.Classes.NodeSignedContent? KeyListSignedContent(string? directory);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Create.KeyListSignedContent(string).directory'></a>
+
+`directory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the releases\.
+
+#### Returns
+[DiGi\.Node\.Classes\.NodeSignedContent](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesignedcontent 'DiGi\.Node\.Classes\.NodeSignedContent')  
+The signed list, or null when the file is missing or cannot be read, or lacks its content or signature\.
+
 <a name='DiGi.Node.WebAPI.Create.NodeAdminConfiguration(string)'></a>
 
 ## Create\.NodeAdminConfiguration\(string\) Method
@@ -826,6 +847,27 @@ The job or delivery token\.
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The hash, lowercase hexadecimal, or null when the token is missing\.
 
+<a name='DiGi.Node.WebAPI.Query.KeyListSerial(thisDiGi.Node.Classes.NodeSignedContent)'></a>
+
+## Query\.KeyListSerial\(this NodeSignedContent\) Method
+
+Gets the serial of the published list of server keys, which the heartbeat tells every machine\. The signature is not checked here; a tray that fetches the list checks it\.
+
+```csharp
+public static int KeyListSerial(this DiGi.Node.Classes.NodeSignedContent? nodeSignedContent);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.KeyListSerial(thisDiGi.Node.Classes.NodeSignedContent).nodeSignedContent'></a>
+
+`nodeSignedContent` [DiGi\.Node\.Classes\.NodeSignedContent](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesignedcontent 'DiGi\.Node\.Classes\.NodeSignedContent')
+
+The signed list, or null when none is published\.
+
+#### Returns
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')  
+The serial, or 0 when there is no list or it cannot be read\.
+
 <a name='DiGi.Node.WebAPI.Query.MinimumVersion(thisDiGi.Node.WebAPI.Classes.NodeConfiguration,System.DateTimeOffset)'></a>
 
 ## Query\.MinimumVersion\(this NodeConfiguration, DateTimeOffset\) Method
@@ -1186,6 +1228,33 @@ The package as a readable and seekable stream, which is left open\.
 #### Returns
 [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
 The bytes of the first entry named `manifest.json`, or null when there is none, it is larger than the limit, or the package cannot be read\.
+
+<a name='DiGi.Node.WebAPI.Query.ReleasesDirectory(string,string)'></a>
+
+## Query\.ReleasesDirectory\(string, string\) Method
+
+Gets the full path of the folder of the releases\. A relative folder is resolved against the folder of the extension \(D10\)\.
+
+```csharp
+public static string? ReleasesDirectory(string? directory, string? releasesDirectory);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.ReleasesDirectory(string,string).directory'></a>
+
+`directory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the extension, or null for the current folder\.
+
+<a name='DiGi.Node.WebAPI.Query.ReleasesDirectory(string,string).releasesDirectory'></a>
+
+`releasesDirectory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the published releases, from `Node.json`\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The full path, or null when no folder is configured\.
 
 <a name='DiGi.Node.WebAPI.Query.RequestJsonObject(System.Text.Json.Nodes.JsonObject,System.Type,string)'></a>
 

@@ -11249,6 +11249,164 @@ public string? Version { get; }
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Classes.NodeReleaseIndex'></a>
+
+## NodeReleaseIndex Class
+
+What a release key signs for a release: the version, the feed of the updater and every file of the full package\.
+
+The files are listed one by one because a package rebuilt from a delta has the same files as the released one but is another ZIP, so one hash over the package cannot check it.
+
+```csharp
+public class NodeReleaseIndex : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeReleaseIndex
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeReleaseIndex.NodeReleaseIndex(DiGi.Node.Classes.NodeReleaseIndex)'></a>
+
+## NodeReleaseIndex\(NodeReleaseIndex\) Constructor
+
+Initializes a new instance of the [NodeReleaseIndex](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeReleaseIndex 'DiGi\.Node\.Classes\.NodeReleaseIndex') class as a copy of another instance\.
+
+```csharp
+public NodeReleaseIndex(DiGi.Node.Classes.NodeReleaseIndex? nodeReleaseIndex);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeReleaseIndex.NodeReleaseIndex(DiGi.Node.Classes.NodeReleaseIndex).nodeReleaseIndex'></a>
+
+`nodeReleaseIndex` [NodeReleaseIndex](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeReleaseIndex 'DiGi\.Node\.Classes\.NodeReleaseIndex')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeReleaseIndex.NodeReleaseIndex(string,System.Nullable_System.DateTimeOffset_,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_)'></a>
+
+## NodeReleaseIndex\(string, Nullable\<DateTimeOffset\>, string, string, IEnumerable\<PackageFile\>\) Constructor
+
+Initializes a new instance of the [NodeReleaseIndex](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeReleaseIndex 'DiGi\.Node\.Classes\.NodeReleaseIndex') class\.
+
+```csharp
+public NodeReleaseIndex(string? version, System.Nullable<System.DateTimeOffset> releasedAt, string? runtimeVersion, string? feed, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackageFile>? packageFiles);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeReleaseIndex.NodeReleaseIndex(string,System.Nullable_System.DateTimeOffset_,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the release\.
+
+<a name='DiGi.Node.Classes.NodeReleaseIndex.NodeReleaseIndex(string,System.Nullable_System.DateTimeOffset_,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_).releasedAt'></a>
+
+`releasedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The moment of the release\.
+
+<a name='DiGi.Node.Classes.NodeReleaseIndex.NodeReleaseIndex(string,System.Nullable_System.DateTimeOffset_,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_).runtimeVersion'></a>
+
+`runtimeVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of \.NET inside the release\.
+
+<a name='DiGi.Node.Classes.NodeReleaseIndex.NodeReleaseIndex(string,System.Nullable_System.DateTimeOffset_,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_).feed'></a>
+
+`feed` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The exact text of the feed the packaging tool wrote \(`releases.stable.json`\)\.
+
+<a name='DiGi.Node.Classes.NodeReleaseIndex.NodeReleaseIndex(string,System.Nullable_System.DateTimeOffset_,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_).packageFiles'></a>
+
+`packageFiles` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[PackageFile](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageFile 'DiGi\.Node\.Classes\.PackageFile')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+Every file of the full package of this version\.
+
+<a name='DiGi.Node.Classes.NodeReleaseIndex.NodeReleaseIndex(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeReleaseIndex\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeReleaseIndex](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeReleaseIndex 'DiGi\.Node\.Classes\.NodeReleaseIndex') class from its JSON representation\.
+
+```csharp
+public NodeReleaseIndex(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeReleaseIndex.NodeReleaseIndex(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeReleaseIndex.Feed'></a>
+
+## NodeReleaseIndex\.Feed Property
+
+Gets the exact text of the feed the packaging tool wrote \(`releases.stable.json`\)\.
+
+```csharp
+public string? Feed { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeReleaseIndex.Files'></a>
+
+## NodeReleaseIndex\.Files Property
+
+Gets every file of the full package of this version\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.PackageFile>? Files { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[PackageFile](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageFile 'DiGi\.Node\.Classes\.PackageFile')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeReleaseIndex.ReleasedAt'></a>
+
+## NodeReleaseIndex\.ReleasedAt Property
+
+Gets the moment of the release\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> ReleasedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeReleaseIndex.RuntimeVersion'></a>
+
+## NodeReleaseIndex\.RuntimeVersion Property
+
+Gets the version of \.NET inside the release\.
+
+```csharp
+public string? RuntimeVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeReleaseIndex.Version'></a>
+
+## NodeReleaseIndex\.Version Property
+
+Gets the version of the release\.
+
+```csharp
+public string? Version { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Classes.NodeSelfRemoveRequest'></a>
 
 ## NodeSelfRemoveRequest Class
@@ -12443,6 +12601,105 @@ public long Value { get; }
 
 #### Property Value
 [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.Classes.NodeSignedContent'></a>
+
+## NodeSignedContent Class
+
+A document signed with a release key: the release index \([NodeReleaseIndex](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeReleaseIndex 'DiGi\.Node\.Classes\.NodeReleaseIndex')\) or the list of server keys \([PackageKeyList](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageKeyList 'DiGi\.Node\.Classes\.PackageKeyList')\)\. The exact bytes travel beside the signature, so nothing has to be written again to check them\.
+
+```csharp
+public class NodeSignedContent : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeSignedContent
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeSignedContent.NodeSignedContent(DiGi.Node.Classes.NodeSignedContent)'></a>
+
+## NodeSignedContent\(NodeSignedContent\) Constructor
+
+Initializes a new instance of the [NodeSignedContent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSignedContent 'DiGi\.Node\.Classes\.NodeSignedContent') class as a copy of another instance\.
+
+```csharp
+public NodeSignedContent(DiGi.Node.Classes.NodeSignedContent? nodeSignedContent);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSignedContent.NodeSignedContent(DiGi.Node.Classes.NodeSignedContent).nodeSignedContent'></a>
+
+`nodeSignedContent` [NodeSignedContent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSignedContent 'DiGi\.Node\.Classes\.NodeSignedContent')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeSignedContent.NodeSignedContent(string,DiGi.Node.Classes.PackageSignature)'></a>
+
+## NodeSignedContent\(string, PackageSignature\) Constructor
+
+Initializes a new instance of the [NodeSignedContent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSignedContent 'DiGi\.Node\.Classes\.NodeSignedContent') class\.
+
+```csharp
+public NodeSignedContent(string? content, DiGi.Node.Classes.PackageSignature? signature);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSignedContent.NodeSignedContent(string,DiGi.Node.Classes.PackageSignature).content'></a>
+
+`content` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The exact bytes of the document, Base64\.
+
+<a name='DiGi.Node.Classes.NodeSignedContent.NodeSignedContent(string,DiGi.Node.Classes.PackageSignature).signature'></a>
+
+`signature` [PackageSignature](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageSignature 'DiGi\.Node\.Classes\.PackageSignature')
+
+The signature over the purpose of the document and its bytes, or null\.
+
+<a name='DiGi.Node.Classes.NodeSignedContent.NodeSignedContent(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeSignedContent\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeSignedContent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSignedContent 'DiGi\.Node\.Classes\.NodeSignedContent') class from its JSON representation\.
+
+```csharp
+public NodeSignedContent(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeSignedContent.NodeSignedContent(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeSignedContent.Content'></a>
+
+## NodeSignedContent\.Content Property
+
+Gets the exact bytes of the document, Base64\.
+
+```csharp
+public string? Content { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeSignedContent.Signature'></a>
+
+## NodeSignedContent\.Signature Property
+
+Gets the signature over the purpose of the document and its bytes, or null\.
+
+```csharp
+public DiGi.Node.Classes.PackageSignature? Signature { get; }
+```
+
+#### Property Value
+[PackageSignature](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageSignature 'DiGi\.Node\.Classes\.PackageSignature')
 
 <a name='DiGi.Node.Classes.NodeSignedManifestResult'></a>
 

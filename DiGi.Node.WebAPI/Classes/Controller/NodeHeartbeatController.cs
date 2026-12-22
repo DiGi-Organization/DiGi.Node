@@ -241,7 +241,7 @@ namespace DiGi.Node.WebAPI.Classes
                 nextHeartbeatSeconds,
                 maxWaitSeconds,
                 displayName ?? nodeSessionIdentity.Node.MachineName,
-                0,
+                Create.KeyListSignedContent(Query.ReleasesDirectory(nodeServiceState.Directory, nodeConfiguration.ReleasesDirectory)).KeyListSerial(),
                 accessSerial,
                 eventSerial,
                 (int)DiGi.Node.Constants.Duration.Lease.TotalSeconds,

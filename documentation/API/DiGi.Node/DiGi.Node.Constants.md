@@ -1199,11 +1199,50 @@ public const string UpdateRequired = "UpdateRequired";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Constants.ReleaseFileName'></a>
+
+## ReleaseFileName Class
+
+The names of the files of a release, as the release script writes them and `node/releases/{fileName}` serves them\.
+
+```csharp
+public static class ReleaseFileName
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → ReleaseFileName
+### Fields
+
+<a name='DiGi.Node.Constants.ReleaseFileName.Index'></a>
+
+## ReleaseFileName\.Index Field
+
+The signed index of the newest release, a [NodeSignedContent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSignedContent 'DiGi\.Node\.Classes\.NodeSignedContent') with a [NodeReleaseIndex](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeReleaseIndex 'DiGi\.Node\.Classes\.NodeReleaseIndex')\. The tray looks for updates in it\.
+
+```csharp
+public const string Index = "release-index.json";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.ReleaseFileName.Setup'></a>
+
+## ReleaseFileName\.Setup Field
+
+The installer of the newest release\. The name stays the same for every version, because the download page links to it\.
+
+```csharp
+public const string Setup = "DiGi.Node-win-Setup.exe";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.SignaturePurpose'></a>
 
 ## SignaturePurpose Class
 
-The first line of each text a machine signs, so a signature made for one route cannot be used on another\.
+The first line of each text a machine or a release key signs, so a signature made for one purpose cannot be used for another\.
 
 ```csharp
 public static class SignaturePurpose
@@ -1220,6 +1259,19 @@ Replacing the consent given at the machine\.
 
 ```csharp
 public const string Consent = "digi-node-consent";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.SignaturePurpose.KeyList'></a>
+
+## SignaturePurpose\.KeyList Field
+
+The list of server keys, signed with a release key\.
+
+```csharp
+public const string KeyList = "digi-node-keys";
 ```
 
 #### Field Value
@@ -1246,6 +1298,19 @@ Proving the key of a pairing request\.
 
 ```csharp
 public const string Pairing = "digi-node-pairing";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.SignaturePurpose.Release'></a>
+
+## SignaturePurpose\.Release Field
+
+The index of a release, signed with a release key\.
+
+```csharp
+public const string Release = "digi-node-release";
 ```
 
 #### Field Value

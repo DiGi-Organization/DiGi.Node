@@ -382,6 +382,27 @@ The path from the manifest\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the path is safe; otherwise, false\.
 
+<a name='DiGi.Node.Query.IsReleaseFileName(string)'></a>
+
+## Query\.IsReleaseFileName\(string\) Method
+
+Determines whether a name is one of the files of a release that everybody may download: the signed index, the installer, or a full or delta package of the channel `stable`\. Anything else is refused, so neither a path nor another file of the folder can be asked for\.
+
+```csharp
+public static bool IsReleaseFileName(string? fileName);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsReleaseFileName(string).fileName'></a>
+
+`fileName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name, compared with its case\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True for a file of a release; otherwise, false\.
+
 <a name='DiGi.Node.Query.IsSignatureValid(thisDiGi.Node.Classes.PackageKey,byte[],DiGi.Node.Classes.PackageSignature)'></a>
 
 ## Query\.IsSignatureValid\(this PackageKey, byte\[\], PackageSignature\) Method
@@ -442,6 +463,33 @@ The current time\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True until the end of its validity; false without a list or without an end\.
 
+<a name='DiGi.Node.Query.IsVersionNewer(string,string)'></a>
+
+## Query\.IsVersionNewer\(string, string\) Method
+
+Determines whether a version is higher than the installed one\. An equal or lower version is never an update, whoever offers it\.
+
+```csharp
+public static bool IsVersionNewer(string? version, string? version_Installed);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsVersionNewer(string,string).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The offered version\. One that cannot be read is not newer\.
+
+<a name='DiGi.Node.Query.IsVersionNewer(string,string).version_Installed'></a>
+
+`version_Installed` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The installed version\. Nothing is newer than one that is missing or cannot be read\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the offered version is higher; otherwise, false\.
+
 <a name='DiGi.Node.Query.IsVersionSupported(string,string)'></a>
 
 ## Query\.IsVersionSupported\(string, string\) Method
@@ -468,6 +516,27 @@ The minimum version, or null when there is none\. One that cannot be read suppor
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the version is supported; otherwise, false\.
+
+<a name='DiGi.Node.Query.KeyListSignatureBytes(byte[])'></a>
+
+## Query\.KeyListSignatureBytes\(byte\[\]\) Method
+
+The bytes a release key signs for the list of server keys: the purpose, a line break and the bytes of the list\.
+
+```csharp
+public static byte[]? KeyListSignatureBytes(byte[]? bytes);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.KeyListSignatureBytes(byte[]).bytes'></a>
+
+`bytes` [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The exact bytes of the list\.
+
+#### Returns
+[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
+The bytes to sign, or null when there is nothing to sign\.
 
 <a name='DiGi.Node.Query.KeyPublicHash(string)'></a>
 
@@ -1271,6 +1340,93 @@ The parameter schema of the package as JSON text\.
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 The problems with the input; an empty list means the input is valid\.
 
+<a name='DiGi.Node.Query.PurposeSignatureBytes(string,byte[])'></a>
+
+## Query\.PurposeSignatureBytes\(string, byte\[\]\) Method
+
+The bytes to sign for a document with a purpose: the purpose, a line break and the bytes of the document\. A manifest is signed without a purpose and starts with a brace, so neither can pass for the other\.
+
+```csharp
+public static byte[]? PurposeSignatureBytes(string? purpose, byte[]? bytes);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.PurposeSignatureBytes(string,byte[]).purpose'></a>
+
+`purpose` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The purpose, one of [SignaturePurpose](DiGi.Node.Constants.md#DiGi.Node.Constants.SignaturePurpose 'DiGi\.Node\.Constants\.SignaturePurpose')\.
+
+<a name='DiGi.Node.Query.PurposeSignatureBytes(string,byte[]).bytes'></a>
+
+`bytes` [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The exact bytes of the document\.
+
+#### Returns
+[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
+The bytes to sign, or null when the purpose is missing or holds a line break, or there is no document\.
+
+<a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.NodeReleaseIndex,string)'></a>
+
+## Query\.RejectionMessage\(this NodeReleaseIndex, string\) Method
+
+Gets the reason why a release may not be installed over the running version\. The signature of the index was checked before \([TryGetSignedContent&lt;T&gt;\(this NodeSignedContent, string, IEnumerable&lt;PackageKey&gt;, T\)](DiGi.Node.md#DiGi.Node.Query.TryGetSignedContent_T_(thisDiGi.Node.Classes.NodeSignedContent,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,T) 'DiGi\.Node\.Query\.TryGetSignedContent\<T\>\(this DiGi\.Node\.Classes\.NodeSignedContent, string, System\.Collections\.Generic\.IEnumerable\<DiGi\.Node\.Classes\.PackageKey\>, T\)')\)\.
+
+```csharp
+public static string? RejectionMessage(this DiGi.Node.Classes.NodeReleaseIndex? nodeReleaseIndex, string? version);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.NodeReleaseIndex,string).nodeReleaseIndex'></a>
+
+`nodeReleaseIndex` [NodeReleaseIndex](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeReleaseIndex 'DiGi\.Node\.Classes\.NodeReleaseIndex')
+
+The index of the release\.
+
+<a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.NodeReleaseIndex,string).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The installed version\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The reason, or null when the release may be installed\.
+
+<a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.PackageKeyList,int,System.DateTimeOffset)'></a>
+
+## Query\.RejectionMessage\(this PackageKeyList, int, DateTimeOffset\) Method
+
+Gets the reason why a list of server keys may not replace the stored one\. The signature of the list was checked before \([TryGetSignedContent&lt;T&gt;\(this NodeSignedContent, string, IEnumerable&lt;PackageKey&gt;, T\)](DiGi.Node.md#DiGi.Node.Query.TryGetSignedContent_T_(thisDiGi.Node.Classes.NodeSignedContent,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,T) 'DiGi\.Node\.Query\.TryGetSignedContent\<T\>\(this DiGi\.Node\.Classes\.NodeSignedContent, string, System\.Collections\.Generic\.IEnumerable\<DiGi\.Node\.Classes\.PackageKey\>, T\)')\)\.
+
+```csharp
+public static string? RejectionMessage(this DiGi.Node.Classes.PackageKeyList? packageKeyList, int serial, System.DateTimeOffset now);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.PackageKeyList,int,System.DateTimeOffset).packageKeyList'></a>
+
+`packageKeyList` [PackageKeyList](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageKeyList 'DiGi\.Node\.Classes\.PackageKeyList')
+
+The list\.
+
+<a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.PackageKeyList,int,System.DateTimeOffset).serial'></a>
+
+`serial` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The serial of the stored list, or 0 when there is none\.
+
+<a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.PackageKeyList,int,System.DateTimeOffset).now'></a>
+
+`now` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The current time\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The reason, or null when the list may be stored and used\.
+
 <a name='DiGi.Node.Query.RejectionMessage(thisDiGi.Node.Classes.PackageManifest)'></a>
 
 ## Query\.RejectionMessage\(this PackageManifest\) Method
@@ -1326,6 +1482,27 @@ The package as a readable and seekable stream, which is left open\.
 #### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The difference, or null when there is none\.
+
+<a name='DiGi.Node.Query.ReleaseSignatureBytes(byte[])'></a>
+
+## Query\.ReleaseSignatureBytes\(byte\[\]\) Method
+
+The bytes a release key signs for the index of a release: the purpose, a line break and the bytes of the index\.
+
+```csharp
+public static byte[]? ReleaseSignatureBytes(byte[]? bytes);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.ReleaseSignatureBytes(byte[]).bytes'></a>
+
+`bytes` [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The exact bytes of the index\.
+
+#### Returns
+[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
+The bytes to sign, or null when there is nothing to sign\.
 
 <a name='DiGi.Node.Query.RemovalSignatureBytes(System.Guid,string)'></a>
 
@@ -1401,3 +1578,50 @@ The specification, or null\.
 #### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The hash, uppercase hexadecimal, or null without a specification\.
+
+<a name='DiGi.Node.Query.TryGetSignedContent_T_(thisDiGi.Node.Classes.NodeSignedContent,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,T)'></a>
+
+## Query\.TryGetSignedContent\<T\>\(this NodeSignedContent, string, IEnumerable\<PackageKey\>, T\) Method
+
+Tries to read a document signed with a release key\. Nothing of the document is read before its signature is valid\. A field this version does not know is ignored, so an older tray can still read the index of the release that updates it\.
+
+```csharp
+public static bool TryGetSignedContent<T>(this DiGi.Node.Classes.NodeSignedContent? nodeSignedContent, string? purpose, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackageKey>? packageKeys, out T? result)
+    where T : class, DiGi.Core.Interfaces.ISerializableObject;
+```
+#### Type parameters
+
+<a name='DiGi.Node.Query.TryGetSignedContent_T_(thisDiGi.Node.Classes.NodeSignedContent,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,T).T'></a>
+
+`T`
+
+The type of the document\.
+#### Parameters
+
+<a name='DiGi.Node.Query.TryGetSignedContent_T_(thisDiGi.Node.Classes.NodeSignedContent,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,T).nodeSignedContent'></a>
+
+`nodeSignedContent` [NodeSignedContent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSignedContent 'DiGi\.Node\.Classes\.NodeSignedContent')
+
+The document with its signature\.
+
+<a name='DiGi.Node.Query.TryGetSignedContent_T_(thisDiGi.Node.Classes.NodeSignedContent,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,T).purpose'></a>
+
+`purpose` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The purpose the signature must be made for, one of [SignaturePurpose](DiGi.Node.Constants.md#DiGi.Node.Constants.SignaturePurpose 'DiGi\.Node\.Constants\.SignaturePurpose')\.
+
+<a name='DiGi.Node.Query.TryGetSignedContent_T_(thisDiGi.Node.Classes.NodeSignedContent,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,T).packageKeys'></a>
+
+`packageKeys` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[PackageKey](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageKey 'DiGi\.Node\.Classes\.PackageKey')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The release keys compiled into the application\.
+
+<a name='DiGi.Node.Query.TryGetSignedContent_T_(thisDiGi.Node.Classes.NodeSignedContent,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,T).result'></a>
+
+`result` [T](DiGi.Node.md#DiGi.Node.Query.TryGetSignedContent_T_(thisDiGi.Node.Classes.NodeSignedContent,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,T).T 'DiGi\.Node\.Query\.TryGetSignedContent\<T\>\(this DiGi\.Node\.Classes\.NodeSignedContent, string, System\.Collections\.Generic\.IEnumerable\<DiGi\.Node\.Classes\.PackageKey\>, T\)\.T')
+
+The document, or null when it is refused\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when a trusted release key signed the document for this purpose and it can be read; otherwise, false\.

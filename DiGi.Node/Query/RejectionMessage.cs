@@ -199,5 +199,78 @@ namespace DiGi.Node
                 return "The package cannot be read";
             }
         }
+
+        /// <summary>
+        /// Gets the reason why a release may not be installed over the running version. The signature of the index was checked before (<see cref="TryGetSignedContent"/>).
+        /// </summary>
+        /// <param name="nodeReleaseIndex">The index of the release.</param>
+        /// <param name="version">The installed version.</param>
+        /// <returns>The reason, or null when the release may be installed.</returns>
+        public static string? RejectionMessage(this NodeReleaseIndex? nodeReleaseIndex, string? version)
+        {
+            if (nodeReleaseIndex is null)
+            {
+                return "The index is missing";
+            }
+
+            if (!IsVersionNewer(nodeReleaseIndex.Version, version))
+            {
+                return "The version is not higher than the installed one";
+            }
+
+            if (string.IsNullOrWhiteSpace(nodeReleaseIndex.Feed))
+            {
+                return "The index has no feed";
+            }
+
+            if (nodeReleaseIndex.Files is not { Count: > 0 } packageFiles)
+            {
+                return "The index lists no files";
+            }
+
+            // Windows does not tell two names apart that differ only in case, so one would replace the other.
+            HashSet<string> paths = new(StringComparer.OrdinalIgnoreCase);
+            foreach (PackageFile packageFile in packageFiles)
+            {
+                if (string.IsNullOrWhiteSpace(packageFile.Path) || packageFile.Size < 0 || packageFile.Sha256 is not { Length: 64 } sha256 || !sha256.All(x => x is (>= '0' and <= '9') or (>= 'a' and <= 'f')))
+                {
+                    return "The index has a file without a path, size or SHA-256";
+                }
+
+                if (!paths.Add(packageFile.Path!))
+                {
+                    return "The index lists a file twice";
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Gets the reason why a list of server keys may not replace the stored one. The signature of the list was checked before (<see cref="TryGetSignedContent"/>).
+        /// </summary>
+        /// <param name="packageKeyList">The list.</param>
+        /// <param name="serial">The serial of the stored list, or 0 when there is none.</param>
+        /// <param name="now">The current time.</param>
+        /// <returns>The reason, or null when the list may be stored and used.</returns>
+        public static string? RejectionMessage(this PackageKeyList? packageKeyList, int serial, DateTimeOffset now)
+        {
+            if (packageKeyList is null)
+            {
+                return "The key list is missing";
+            }
+
+            if (packageKeyList.Serial < 1)
+            {
+                return "The key list has no serial";
+            }
+
+            if (packageKeyList.Serial < serial)
+            {
+                return "The serial is lower than the stored one";
+            }
+
+            return packageKeyList.IsValid(now) ? null : "The key list is no longer valid";
+        }
     }
 }

@@ -1,7 +1,7 @@
 namespace DiGi.Node.Constants
 {
     /// <summary>
-    /// The first line of each text a machine signs, so a signature made for one route cannot be used on another.
+    /// The first line of each text a machine or a release key signs, so a signature made for one purpose cannot be used for another.
     /// </summary>
     public static class SignaturePurpose
     {
@@ -29,5 +29,15 @@ namespace DiGi.Node.Constants
         /// Removing the machine.
         /// </summary>
         public const string Removal = "digi-node-remove";
+
+        /// <summary>
+        /// The index of a release, signed with a release key.
+        /// </summary>
+        public const string Release = "digi-node-release";
+
+        /// <summary>
+        /// The list of server keys, signed with a release key.
+        /// </summary>
+        public const string KeyList = "digi-node-keys";
     }
 }
