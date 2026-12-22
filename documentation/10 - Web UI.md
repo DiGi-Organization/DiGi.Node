@@ -146,8 +146,12 @@ id>')` stay as they are.
   "Busy · connection delayed" and "Unavailable · job waiting (8 min)".
 - A machine running jobs with room left stays **Available** with its job count ("Available · 2 jobs"); **Busy** means
   it takes nothing more right now: "Busy · full" (its budget is reserved), "Busy · low memory", or "Busy · another
-  Windows user". The **reserved line** next to the load bar shows the reserved part of the machine budget, from the server's record of the
-  reservations ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)). A member of a shared machine sees the reserved line without whose jobs they are, and no load bar.
+  Windows user". The count is `RunningJobCount` of the machine list
+  ([04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-some-read-routes-also-accept-a-token)). The derived status of
+  [04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status) is `Busy` for a machine that holds any claimed job, so "Available · 2 jobs" is not reached yet.
+  The **reserved line** next to the load bar shows the reserved part of the machine budget, from the server's record of the
+  reservations ([06 §3.2](06%20-%20Script%20Execution%20and%20Packages.md#32-machine-budget-and-concurrent-jobs)): `ReservedThreads` and `ReservedMemoryMiB`
+  against the totals of the node's `Budget`. A member's row carries no budget, so a member's line has no totals yet. A member of a shared machine sees the reserved line without whose jobs they are, and no load bar.
   The two numbers differ on purpose: reserved is what DiGi jobs may use, load is what all programs use now.
 
 #### 2.1.1 Machine details panel
@@ -274,7 +278,8 @@ The user is told about every action of [17](17%20-%20User%20Information%20and%20
   required, a sandbox failure. Each has its action buttons and stays until resolved.
 - **Activity** section in the Nodes tab (`digiUser.setupNodeActivity(sectionId)`): every event still kept (90 days by default),
   newest first, filterable by machine, job and category (the categories of [17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences), filtered by the server), each with who did it and its actions ("Run again",
-  "This wasn't me", "Open job").
+  "This wasn't me", "Open job"). The newest page comes first; "Show older" asks for the next one with `before` = the page's `OlderCursor` and the same
+  filters, until it is null, so every kept event can be reached ([04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-session-jwt-some-read-routes-also-accept-a-token)).
 - **Notifications** preferences (a dialog from the Activity section): where each category also goes, with Security
   fixed on ([17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)).
 - **Limits and storage** (`digiUser.setupNodeSettings(sectionId)`, below Activity): what the account uses of its limits, and how long its jobs and files are kept
@@ -453,7 +458,7 @@ This is the defence of an existing transport, not a rule about nodes, so another
 | `GET user/nodes/ai/permissions`, `POST user/nodes/ai/permissions`, `POST user/nodes/ai/pause` | `GET node/user/ai/permissions`, `POST node/user/ai/permissions`, `POST node/user/ai/pause` |
 | `GET user/nodes/fit?nodeId=` | `GET node/user/nodes/{id}/fit` |
 | `GET user/nodes/events/summary` | `GET node/user/events/summary` |
-| `GET user/nodes/events?after=&take=&nodeId=&jobId=&category=` | `GET node/user/events` |
+| `GET user/nodes/events?after=&take=&nodeId=&jobId=&category=&before=` | `GET node/user/events` |
 | `POST user/nodes/events/read` | `POST node/user/events/read` |
 | `GET user/nodes/notifications`, `POST user/nodes/notifications` | `GET`/`POST node/user/notifications/preferences` |
 | `GET user/nodes/settings`, `POST user/nodes/settings` `{ key, value }` | `GET node/user/settings`, `POST node/user/settings` |

@@ -13,7 +13,7 @@ namespace DiGi.Node.PostgreSQL
     public static partial class Query
     {
         /// <summary>
-        /// Reads the machines an account has an accepted grant on, with that grant, the queued jobs that name each and the jobs each holds.
+        /// Reads the machines an account has an accepted grant on, with that grant, the queued jobs that name each, the jobs each holds and what the running ones reserve of its budget.
         /// <para>A removed machine and an ended grant are not listed. The members of a shared machine get it too: what they may see of it is decided by the caller (15 §7).</para>
         /// </summary>
         /// <param name="npgsqlConnection">The open connection.</param>
@@ -63,6 +63,7 @@ namespace DiGi.Node.PostgreSQL
                 }
 
                 Dictionary<Guid, List<DiGi.Node.Classes.NodeJob>> nodeJobs_ByNode = [];
+                Dictionary<Guid, (int Threads, int MemoryMiB)> reservations_ByNode = [];
                 if (rows.Count > 0)
                 {
                     Guid[] nodeIds = new Guid[rows.Count];
@@ -91,6 +92,13 @@ namespace DiGi.Node.PostgreSQL
                         }
 
                         nodeJobs.Add(nodeJob);
+
+                        // The reservations count for the same jobs as the claim counts them for (05 §4), with the status the job reads as now.
+                        if (nodeJob.Status is NodeJobStatus.Claimed or NodeJobStatus.Running or NodeJobStatus.CancelRequested)
+                        {
+                            reservations_ByNode.TryGetValue(nodeId, out (int Threads, int MemoryMiB) reservation);
+                            reservations_ByNode[nodeId] = (reservation.Threads + (int)npgsqlDataReader["reserved_threads"], reservation.MemoryMiB + (int)npgsqlDataReader["reserved_memory_mib"]);
+                        }
                     }
                 }
 
@@ -98,7 +106,8 @@ namespace DiGi.Node.PostgreSQL
                 foreach ((DiGi.Node.Classes.Node Node, NodeAccessRole Role, bool IsDefault, bool AllowUserPackages, bool AllowWrite, int QueuedJobs) row in rows)
                 {
                     nodeJobs_ByNode.TryGetValue(row.Node.Id, out List<DiGi.Node.Classes.NodeJob>? nodeJobs);
-                    nodeUserMachineResults.Add(new NodeUserMachineResult(row.Node, row.Role, row.IsDefault, row.AllowUserPackages, row.AllowWrite, row.QueuedJobs, nodeJobs));
+                    reservations_ByNode.TryGetValue(row.Node.Id, out (int Threads, int MemoryMiB) reservation);
+                    nodeUserMachineResults.Add(new NodeUserMachineResult(row.Node, row.Role, row.IsDefault, row.AllowUserPackages, row.AllowWrite, row.QueuedJobs, nodeJobs, reservation.Threads, reservation.MemoryMiB));
                 }
 
                 return nodeUserMachineResults;

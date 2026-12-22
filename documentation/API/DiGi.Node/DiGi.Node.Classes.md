@@ -2923,28 +2923,34 @@ public NodeEventsResult(DiGi.Node.Classes.NodeEventsResult? nodeEventsResult);
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeEventsResult.NodeEventsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeEvent_,string)'></a>
+<a name='DiGi.Node.Classes.NodeEventsResult.NodeEventsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeEvent_,string,string)'></a>
 
-## NodeEventsResult\(IEnumerable\<NodeEvent\>, string\) Constructor
+## NodeEventsResult\(IEnumerable\<NodeEvent\>, string, string\) Constructor
 
 Initializes a new instance of the [NodeEventsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEventsResult 'DiGi\.Node\.Classes\.NodeEventsResult') class\.
 
 ```csharp
-public NodeEventsResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeEvent>? nodeEvents, string? cursor);
+public NodeEventsResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeEvent>? nodeEvents, string? cursor, string? olderCursor=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeEventsResult.NodeEventsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeEvent_,string).nodeEvents'></a>
+<a name='DiGi.Node.Classes.NodeEventsResult.NodeEventsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeEvent_,string,string).nodeEvents'></a>
 
 `nodeEvents` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeEvent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEvent 'DiGi\.Node\.Classes\.NodeEvent')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The events\.
 
-<a name='DiGi.Node.Classes.NodeEventsResult.NodeEventsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeEvent_,string).cursor'></a>
+<a name='DiGi.Node.Classes.NodeEventsResult.NodeEventsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeEvent_,string,string).cursor'></a>
 
 `cursor` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The value to ask for the events after these\.
+
+<a name='DiGi.Node.Classes.NodeEventsResult.NodeEventsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeEvent_,string,string).olderCursor'></a>
+
+`olderCursor` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The value to ask for the events before these, or null when there are none or the route does not page back\.
 
 <a name='DiGi.Node.Classes.NodeEventsResult.NodeEventsResult(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -2989,6 +2995,19 @@ public System.Collections.Generic.List<DiGi.Node.Classes.NodeEvent>? NodeEvents 
 
 #### Property Value
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeEvent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEvent 'DiGi\.Node\.Classes\.NodeEvent')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeEventsResult.OlderCursor'></a>
+
+## NodeEventsResult\.OlderCursor Property
+
+Gets the value to ask for the events before these, as `before` of `GET node/user/events`, or null when there are none\. The events of a machine \(`GET node/events`\) are not paged back and carry none\.
+
+```csharp
+public string? OlderCursor { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 <a name='DiGi.Node.Classes.NodeEventSummaryResult'></a>
 
@@ -8902,46 +8921,64 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
 ### Constructors
 
-<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool)'></a>
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool,System.Nullable_int_,System.Nullable_int_,System.Nullable_int_)'></a>
 
-## NodeOverview\(Node, NodeStatus, NodeLoadLevel, NodeAccessRole, bool\) Constructor
+## NodeOverview\(Node, NodeStatus, NodeLoadLevel, NodeAccessRole, bool, Nullable\<int\>, Nullable\<int\>, Nullable\<int\>\) Constructor
 
 Initializes a new instance of the [NodeOverview](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeOverview 'DiGi\.Node\.Classes\.NodeOverview') class\.
 
 ```csharp
-public NodeOverview(DiGi.Node.Classes.Node? node, DiGi.Node.Enums.NodeStatus status, DiGi.Node.Enums.NodeLoadLevel loadLevel, DiGi.Node.Enums.NodeAccessRole role, bool isDefault);
+public NodeOverview(DiGi.Node.Classes.Node? node, DiGi.Node.Enums.NodeStatus status, DiGi.Node.Enums.NodeLoadLevel loadLevel, DiGi.Node.Enums.NodeAccessRole role, bool isDefault, System.Nullable<int> runningJobCount, System.Nullable<int> reservedThreads, System.Nullable<int> reservedMemoryMiB);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool).node'></a>
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool,System.Nullable_int_,System.Nullable_int_,System.Nullable_int_).node'></a>
 
 `node` [Node](DiGi.Node.Classes.md#DiGi.Node.Classes.Node 'DiGi\.Node\.Classes\.Node')
 
 The machine, or null when it is unknown\.
 
-<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool).status'></a>
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool,System.Nullable_int_,System.Nullable_int_,System.Nullable_int_).status'></a>
 
 `status` [NodeStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus 'DiGi\.Node\.Enums\.NodeStatus')
 
 The status of the machine\.
 
-<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool).loadLevel'></a>
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool,System.Nullable_int_,System.Nullable_int_,System.Nullable_int_).loadLevel'></a>
 
 `loadLevel` [NodeLoadLevel](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeLoadLevel 'DiGi\.Node\.Enums\.NodeLoadLevel')
 
 The level of the processor use\.
 
-<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool).role'></a>
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool,System.Nullable_int_,System.Nullable_int_,System.Nullable_int_).role'></a>
 
 `role` [NodeAccessRole](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeAccessRole 'DiGi\.Node\.Enums\.NodeAccessRole')
 
 The role of the caller on the machine\.
 
-<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool).isDefault'></a>
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool,System.Nullable_int_,System.Nullable_int_,System.Nullable_int_).isDefault'></a>
 
 `isDefault` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 A value indicating whether it is the default machine of the caller\.
+
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool,System.Nullable_int_,System.Nullable_int_,System.Nullable_int_).runningJobCount'></a>
+
+`runningJobCount` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The number of jobs the machine runs now, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool,System.Nullable_int_,System.Nullable_int_,System.Nullable_int_).reservedThreads'></a>
+
+`reservedThreads` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The threads of the machine budget those jobs hold, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.Node,DiGi.Node.Enums.NodeStatus,DiGi.Node.Enums.NodeLoadLevel,DiGi.Node.Enums.NodeAccessRole,bool,System.Nullable_int_,System.Nullable_int_,System.Nullable_int_).reservedMemoryMiB'></a>
+
+`reservedMemoryMiB` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The memory of the machine budget those jobs hold in MiB, or null when it is unknown\.
 
 <a name='DiGi.Node.Classes.NodeOverview.NodeOverview(DiGi.Node.Classes.NodeOverview)'></a>
 
@@ -9017,6 +9054,32 @@ public DiGi.Node.Classes.Node? Node { get; }
 #### Property Value
 [Node](DiGi.Node.Classes.md#DiGi.Node.Classes.Node 'DiGi\.Node\.Classes\.Node')
 
+<a name='DiGi.Node.Classes.NodeOverview.ReservedMemoryMiB'></a>
+
+## NodeOverview\.ReservedMemoryMiB Property
+
+Gets the memory of the machine budget the jobs of [RunningJobCount](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeOverview.RunningJobCount 'DiGi\.Node\.Classes\.NodeOverview\.RunningJobCount') hold in MiB, or null when it is unknown\.
+
+```csharp
+public System.Nullable<int> ReservedMemoryMiB { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeOverview.ReservedThreads'></a>
+
+## NodeOverview\.ReservedThreads Property
+
+Gets the threads of the machine budget the jobs of [RunningJobCount](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeOverview.RunningJobCount 'DiGi\.Node\.Classes\.NodeOverview\.RunningJobCount') hold, from the server's record of the reservations \(06 §3\.2\), or null when it is unknown\.
+
+```csharp
+public System.Nullable<int> ReservedThreads { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
 <a name='DiGi.Node.Classes.NodeOverview.Role'></a>
 
 ## NodeOverview\.Role Property
@@ -9029,6 +9092,19 @@ public DiGi.Node.Enums.NodeAccessRole Role { get; }
 
 #### Property Value
 [NodeAccessRole](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeAccessRole 'DiGi\.Node\.Enums\.NodeAccessRole')
+
+<a name='DiGi.Node.Classes.NodeOverview.RunningJobCount'></a>
+
+## NodeOverview\.RunningJobCount Property
+
+Gets the number of jobs the machine runs now: claimed, running or waiting for a cancellation\. An interrupted job is not counted\. Null when it is unknown\.
+
+```csharp
+public System.Nullable<int> RunningJobCount { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Node.Classes.NodeOverview.Status'></a>
 
@@ -12166,78 +12242,84 @@ public NodeSettingResult(DiGi.Node.Classes.NodeSettingResult? nodeSettingResult)
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,bool)'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool)'></a>
 
-## NodeSettingResult\(string, long, NodeSettingSource, long, Nullable\<long\>, Nullable\<long\>, Nullable\<long\>, long, long, long, bool\) Constructor
+## NodeSettingResult\(string, long, NodeSettingSource, long, Nullable\<long\>, Nullable\<long\>, Nullable\<long\>, long, long, long, Nullable\<long\>, bool\) Constructor
 
 Initializes a new instance of the [NodeSettingResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingResult 'DiGi\.Node\.Classes\.NodeSettingResult') class\.
 
 ```csharp
-public NodeSettingResult(string? key, long value, DiGi.Node.Enums.NodeSettingSource nodeSettingSource, long allowed, System.Nullable<long> platformValue, System.Nullable<long> accountValue, System.Nullable<long> userValue, long defaultValue, long minimum, long maximum, bool isOutOfRange);
+public NodeSettingResult(string? key, long value, DiGi.Node.Enums.NodeSettingSource nodeSettingSource, long allowed, System.Nullable<long> platformValue, System.Nullable<long> accountValue, System.Nullable<long> userValue, long defaultValue, long minimum, long maximum, System.Nullable<long> userMinimum, bool isOutOfRange);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,bool).key'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).key'></a>
 
 `key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The key\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,bool).value'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).value'></a>
 
 `value` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The value that counts\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,bool).nodeSettingSource'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).nodeSettingSource'></a>
 
 `nodeSettingSource` [NodeSettingSource](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeSettingSource 'DiGi\.Node\.Enums\.NodeSettingSource')
 
 The level the value comes from; [Undefined](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeSettingSource.Undefined 'DiGi\.Node\.Enums\.NodeSettingSource\.Undefined') for the default\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,bool).allowed'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).allowed'></a>
 
 `allowed` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The value the operator allows the account\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,bool).platformValue'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).platformValue'></a>
 
 `platformValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The stored value for everybody\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,bool).accountValue'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).accountValue'></a>
 
 `accountValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The stored value of the operator for the account\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,bool).userValue'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).userValue'></a>
 
 `userValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The stored own value of the account\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,bool).defaultValue'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).defaultValue'></a>
 
 `defaultValue` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The default\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,bool).minimum'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).minimum'></a>
 
 `minimum` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The smallest value\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,bool).maximum'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).maximum'></a>
 
 `maximum` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The largest value\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,bool).isOutOfRange'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).userMinimum'></a>
+
+`userMinimum` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The smallest own value of a user, or null when it is the minimum\.
+
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).isOutOfRange'></a>
 
 `isOutOfRange` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
@@ -12377,6 +12459,19 @@ public DiGi.Node.Enums.NodeSettingSource Source { get; }
 
 #### Property Value
 [NodeSettingSource](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeSettingSource 'DiGi\.Node\.Enums\.NodeSettingSource')
+
+<a name='DiGi.Node.Classes.NodeSettingResult.UserMinimum'></a>
+
+## NodeSettingResult\.UserMinimum Property
+
+Gets the smallest own value of a user, or null when it is [Minimum](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingResult.Minimum 'DiGi\.Node\.Classes\.NodeSettingResult\.Minimum')\. It may lie below [Minimum](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingResult.Minimum 'DiGi\.Node\.Classes\.NodeSettingResult\.Minimum'), which limits the values the operator stores\.
+
+```csharp
+public System.Nullable<long> UserMinimum { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Node.Classes.NodeSettingResult.UserValue'></a>
 

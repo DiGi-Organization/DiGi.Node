@@ -41,6 +41,9 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(Maximum))]
         private readonly long maximum;
 
+        [JsonInclude, JsonPropertyName(nameof(UserMinimum))]
+        private readonly long? userMinimum;
+
         [JsonInclude, JsonPropertyName(nameof(IsOutOfRange))]
         private readonly bool isOutOfRange;
 
@@ -57,6 +60,7 @@ namespace DiGi.Node.Classes
         /// <param name="defaultValue">The default.</param>
         /// <param name="minimum">The smallest value.</param>
         /// <param name="maximum">The largest value.</param>
+        /// <param name="userMinimum">The smallest own value of a user, or null when it is the minimum.</param>
         /// <param name="isOutOfRange">The answer whether a stored value lies outside its range and was counted as the nearest end; the caller logs it at Error.</param>
         public NodeSettingResult(
             string? key,
@@ -69,6 +73,7 @@ namespace DiGi.Node.Classes
             long defaultValue,
             long minimum,
             long maximum,
+            long? userMinimum,
             bool isOutOfRange)
             : base()
         {
@@ -82,6 +87,7 @@ namespace DiGi.Node.Classes
             this.defaultValue = defaultValue;
             this.minimum = minimum;
             this.maximum = maximum;
+            this.userMinimum = userMinimum;
             this.isOutOfRange = isOutOfRange;
         }
 
@@ -104,6 +110,7 @@ namespace DiGi.Node.Classes
                 defaultValue = nodeSettingResult.defaultValue;
                 minimum = nodeSettingResult.minimum;
                 maximum = nodeSettingResult.maximum;
+                userMinimum = nodeSettingResult.userMinimum;
                 isOutOfRange = nodeSettingResult.isOutOfRange;
             }
         }
@@ -176,6 +183,12 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public long Maximum => maximum;
+
+        /// <summary>
+        /// Gets the smallest own value of a user, or null when it is <see cref="Minimum"/>. It may lie below <see cref="Minimum"/>, which limits the values the operator stores.
+        /// </summary>
+        [JsonIgnore]
+        public long? UserMinimum => userMinimum;
 
         /// <summary>
         /// Gets the answer whether a stored value lies outside its range and was counted as the nearest end; the caller logs it at Error.

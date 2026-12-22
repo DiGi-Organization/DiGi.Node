@@ -3616,50 +3616,56 @@ When the timer of the sweeps last ran, or null on a host without the timer\.
 The clock, or null for the system clock\.
 ### Methods
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,System.Threading.CancellationToken)'></a>
 
-## NodeUserEventsController\.GetAsync\(Nullable\<long\>, Nullable\<int\>, Nullable\<Guid\>, Nullable\<Guid\>, string, CancellationToken\) Method
+## NodeUserEventsController\.GetAsync\(Nullable\<long\>, Nullable\<int\>, Nullable\<Guid\>, Nullable\<Guid\>, string, string, CancellationToken\) Method
 
-Lists the caller's events, newest first, with the cursor to ask for the newer ones \(04 §6\)\.
+Lists the caller's events, newest first, with the cursor to ask for the newer ones and the one for the older ones \(04 §6\)\.
 
 The cursor is the serial of an event, the microseconds since the epoch of its time. A token never gets an event of severity Security; the session of the same account does.
 
 ```csharp
-public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetAsync(System.Nullable<long> after=null, System.Nullable<int> take=null, System.Nullable<System.Guid> nodeId=null, System.Nullable<System.Guid> jobId=null, string? category=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetAsync(System.Nullable<long> after=null, System.Nullable<int> take=null, System.Nullable<System.Guid> nodeId=null, System.Nullable<System.Guid> jobId=null, string? category=null, string? before=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Threading.CancellationToken).after'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,System.Threading.CancellationToken).after'></a>
 
 `after` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The serial after which events are listed, or nothing for the newest ones\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Threading.CancellationToken).take'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,System.Threading.CancellationToken).take'></a>
 
 `take` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 How many at most; 50 by default, never over 200\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Threading.CancellationToken).nodeId'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,System.Threading.CancellationToken).nodeId'></a>
 
 `nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 A machine, to list only the events about it\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Threading.CancellationToken).jobId'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,System.Threading.CancellationToken).jobId'></a>
 
 `jobId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 A job, to list only the events about it\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Threading.CancellationToken).category'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,System.Threading.CancellationToken).category'></a>
 
 `category` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 A [DiGi\.Node\.Enums\.NodeEventCategory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodeeventcategory 'DiGi\.Node\.Enums\.NodeEventCategory') by name or number, to list only the events in it \(17 §6\)\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,System.Threading.CancellationToken).before'></a>
+
+`before` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The `OlderCursor` of a page, to list the events older than it with the same filters, or nothing for no upper end\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -3667,7 +3673,7 @@ The token that cancels the request\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-200 with a [DiGi\.Node\.Classes\.NodeEventsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeeventsresult 'DiGi\.Node\.Classes\.NodeEventsResult'); 400 for a negative cursor or an unknown category; 401 without a session or a `node.read` token; 404 for a machine or a job the caller does not know; 503 when the service is off or the database does not answer\.
+200 with a [DiGi\.Node\.Classes\.NodeEventsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeeventsresult 'DiGi\.Node\.Classes\.NodeEventsResult'); 400 for a negative cursor, a `before` that is no cursor or an unknown category; 401 without a session or a `node.read` token; 404 for a machine or a job the caller does not know; 503 when the service is off or the database does not answer\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.ReadAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
 

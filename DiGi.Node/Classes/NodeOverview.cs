@@ -26,6 +26,15 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(IsDefault))]
         private readonly bool isDefault;
 
+        [JsonInclude, JsonPropertyName(nameof(RunningJobCount))]
+        private readonly int? runningJobCount;
+
+        [JsonInclude, JsonPropertyName(nameof(ReservedThreads))]
+        private readonly int? reservedThreads;
+
+        [JsonInclude, JsonPropertyName(nameof(ReservedMemoryMiB))]
+        private readonly int? reservedMemoryMiB;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeOverview"/> class.
         /// </summary>
@@ -34,7 +43,18 @@ namespace DiGi.Node.Classes
         /// <param name="loadLevel">The level of the processor use.</param>
         /// <param name="role">The role of the caller on the machine.</param>
         /// <param name="isDefault">A value indicating whether it is the default machine of the caller.</param>
-        public NodeOverview(Node? node, NodeStatus status, NodeLoadLevel loadLevel, NodeAccessRole role, bool isDefault)
+        /// <param name="runningJobCount">The number of jobs the machine runs now, or null when it is unknown.</param>
+        /// <param name="reservedThreads">The threads of the machine budget those jobs hold, or null when it is unknown.</param>
+        /// <param name="reservedMemoryMiB">The memory of the machine budget those jobs hold in MiB, or null when it is unknown.</param>
+        public NodeOverview(
+            Node? node,
+            NodeStatus status,
+            NodeLoadLevel loadLevel,
+            NodeAccessRole role,
+            bool isDefault,
+            int? runningJobCount,
+            int? reservedThreads,
+            int? reservedMemoryMiB)
             : base()
         {
             this.node = Core.Query.Clone(node);
@@ -42,6 +62,9 @@ namespace DiGi.Node.Classes
             this.loadLevel = loadLevel;
             this.role = role;
             this.isDefault = isDefault;
+            this.runningJobCount = runningJobCount;
+            this.reservedThreads = reservedThreads;
+            this.reservedMemoryMiB = reservedMemoryMiB;
         }
 
         /// <summary>
@@ -58,6 +81,9 @@ namespace DiGi.Node.Classes
                 loadLevel = nodeOverview.loadLevel;
                 role = nodeOverview.role;
                 isDefault = nodeOverview.isDefault;
+                runningJobCount = nodeOverview.runningJobCount;
+                reservedThreads = nodeOverview.reservedThreads;
+                reservedMemoryMiB = nodeOverview.reservedMemoryMiB;
             }
         }
 
@@ -99,5 +125,23 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public bool IsDefault => isDefault;
+
+        /// <summary>
+        /// Gets the number of jobs the machine runs now: claimed, running or waiting for a cancellation. An interrupted job is not counted. Null when it is unknown.
+        /// </summary>
+        [JsonIgnore]
+        public int? RunningJobCount => runningJobCount;
+
+        /// <summary>
+        /// Gets the threads of the machine budget the jobs of <see cref="RunningJobCount"/> hold, from the server's record of the reservations (06 §3.2), or null when it is unknown.
+        /// </summary>
+        [JsonIgnore]
+        public int? ReservedThreads => reservedThreads;
+
+        /// <summary>
+        /// Gets the memory of the machine budget the jobs of <see cref="RunningJobCount"/> hold in MiB, or null when it is unknown.
+        /// </summary>
+        [JsonIgnore]
+        public int? ReservedMemoryMiB => reservedMemoryMiB;
     }
 }

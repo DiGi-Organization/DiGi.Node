@@ -70,6 +70,7 @@ namespace DiGi.Node
                 nodeSettingDefinition.DefaultValue,
                 minimum,
                 maximum,
+                nodeSettingDefinition.UserMinimum,
                 isOutOfRange);
         }
 

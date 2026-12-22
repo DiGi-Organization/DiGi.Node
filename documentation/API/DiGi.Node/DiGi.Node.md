@@ -675,6 +675,35 @@ How loudly it is told\.
 [NodeEventCategory](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventCategory 'DiGi\.Node\.Enums\.NodeEventCategory')  
 The category, or [Undefined](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventCategory.Undefined 'DiGi\.Node\.Enums\.NodeEventCategory\.Undefined') for an event of no type or of a type this version does not know\.
 
+<a name='DiGi.Node.Query.NodeEventCursor(long,System.Guid)'></a>
+
+## Query\.NodeEventCursor\(long, Guid\) Method
+
+Gets the place of one event in the feed of an account, as the event route takes it in `before` to list the older ones \(04 §6\)\.
+
+It holds the serial and the id, because several events of one transaction share their serial. A caller passes it back as it got it.
+
+```csharp
+public static string NodeEventCursor(long serial, System.Guid id);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeEventCursor(long,System.Guid).serial'></a>
+
+`serial` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The serial of the event \([NodeEventSerial\(this Nullable&lt;DateTimeOffset&gt;\)](DiGi.Node.md#DiGi.Node.Query.NodeEventSerial(thisSystem.Nullable_System.DateTimeOffset_) 'DiGi\.Node\.Query\.NodeEventSerial\(this System\.Nullable\<System\.DateTimeOffset\>\)')\)\.
+
+<a name='DiGi.Node.Query.NodeEventCursor(long,System.Guid).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the event\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The cursor\.
+
 <a name='DiGi.Node.Query.NodeEventDataText(thisSystem.Text.Json.Nodes.JsonObject,string)'></a>
 
 ## Query\.NodeEventDataText\(this JsonObject, string\) Method
@@ -1625,3 +1654,36 @@ The document, or null when it is refused\.
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when a trusted release key signed the document for this purpose and it can be read; otherwise, false\.
+
+<a name='DiGi.Node.Query.TryNodeEventCursor(string,System.DateTimeOffset,System.Guid)'></a>
+
+## Query\.TryNodeEventCursor\(string, DateTimeOffset, Guid\) Method
+
+Reads a cursor that [NodeEventCursor\(long, Guid\)](DiGi.Node.md#DiGi.Node.Query.NodeEventCursor(long,System.Guid) 'DiGi\.Node\.Query\.NodeEventCursor\(long, System\.Guid\)') gave: the time of the event it points at and its id\.
+
+```csharp
+public static bool TryNodeEventCursor(string? cursor, out System.DateTimeOffset createdAt, out System.Guid id);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.TryNodeEventCursor(string,System.DateTimeOffset,System.Guid).cursor'></a>
+
+`cursor` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The cursor, or null\.
+
+<a name='DiGi.Node.Query.TryNodeEventCursor(string,System.DateTimeOffset,System.Guid).createdAt'></a>
+
+`createdAt` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The time the event was written, in UTC\.
+
+<a name='DiGi.Node.Query.TryNodeEventCursor(string,System.DateTimeOffset,System.Guid).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the event\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True for a cursor; false for null and for any other text\.

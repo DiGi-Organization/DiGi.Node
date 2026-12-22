@@ -19,7 +19,18 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="allowWrite">Whether the account allowed a script to write on it.</param>
         /// <param name="queuedJobs">The queued jobs that name the machine.</param>
         /// <param name="nodeJobs">The jobs the machine holds, interrupted ones included.</param>
-        public NodeUserMachineResult(DiGi.Node.Classes.Node node, NodeAccessRole role, bool isDefault, bool allowUserPackages, bool allowWrite, int queuedJobs, List<NodeJob>? nodeJobs)
+        /// <param name="reservedThreads">The threads of the budget the running jobs hold.</param>
+        /// <param name="reservedMemoryMiB">The memory of the budget the running jobs hold in MiB.</param>
+        public NodeUserMachineResult(
+            DiGi.Node.Classes.Node node,
+            NodeAccessRole role,
+            bool isDefault,
+            bool allowUserPackages,
+            bool allowWrite,
+            int queuedJobs,
+            List<NodeJob>? nodeJobs,
+            int reservedThreads,
+            int reservedMemoryMiB)
         {
             Node = node;
             Role = role;
@@ -28,6 +39,8 @@ namespace DiGi.Node.PostgreSQL.Classes
             AllowWrite = allowWrite;
             QueuedJobs = queuedJobs;
             NodeJobs = nodeJobs ?? [];
+            ReservedThreads = reservedThreads;
+            ReservedMemoryMiB = reservedMemoryMiB;
         }
 
         /// <summary>
@@ -64,5 +77,20 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// Gets the jobs the machine holds, interrupted ones included.
         /// </summary>
         public List<NodeJob> NodeJobs { get; }
+
+        /// <summary>
+        /// Gets the number of jobs the machine runs now: claimed, running or waiting for a cancellation.
+        /// </summary>
+        public int RunningJobCount => NodeJobs.FindAll(x => x.Status is NodeJobStatus.Claimed or NodeJobStatus.Running or NodeJobStatus.CancelRequested).Count;
+
+        /// <summary>
+        /// Gets the threads of the budget the running jobs hold.
+        /// </summary>
+        public int ReservedThreads { get; }
+
+        /// <summary>
+        /// Gets the memory of the budget the running jobs hold in MiB.
+        /// </summary>
+        public int ReservedMemoryMiB { get; }
     }
 }

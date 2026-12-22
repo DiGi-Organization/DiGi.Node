@@ -8,7 +8,7 @@ namespace DiGi.Node.WebAPI
     public static partial class Query
     {
         /// <summary>
-        /// Gives the row of the machine list for one machine (04 §6): an owner gets the machine with its load only while that is current (§3.5), a member only what 15 §7 allows.
+        /// Gives the row of the machine list for one machine (04 §6): an owner gets the machine with its load only while that is current (§3.5), a member only what 15 §7 allows. Both get the number of running jobs and what they reserve, which name no job and no account.
         /// </summary>
         /// <param name="nodeUserMachineResult">The machine with the account's grant.</param>
         /// <param name="nodeStatus">The status of the machine now.</param>
@@ -19,7 +19,7 @@ namespace DiGi.Node.WebAPI
 
             if (nodeUserMachineResult.Role != NodeAccessRole.Owner)
             {
-                return new DiGi.Node.Classes.NodeOverview(DiGi.Node.Query.MemberView(node), nodeStatus, NodeLoadLevel.Undefined, nodeUserMachineResult.Role, nodeUserMachineResult.IsDefault);
+                return new DiGi.Node.Classes.NodeOverview(DiGi.Node.Query.MemberView(node), nodeStatus, NodeLoadLevel.Undefined, nodeUserMachineResult.Role, nodeUserMachineResult.IsDefault, nodeUserMachineResult.RunningJobCount, nodeUserMachineResult.ReservedThreads, nodeUserMachineResult.ReservedMemoryMiB);
             }
 
             int? cpuPercent = DiGi.Node.Query.CpuPercent(node, nodeStatus);
@@ -34,7 +34,7 @@ namespace DiGi.Node.WebAPI
                 jsonObject[nameof(DiGi.Node.Classes.Node.AvailableMemoryMiB)] = null;
             }
 
-            return new DiGi.Node.Classes.NodeOverview(new DiGi.Node.Classes.Node(jsonObject), nodeStatus, DiGi.Node.Query.NodeLoadLevel(cpuPercent), nodeUserMachineResult.Role, nodeUserMachineResult.IsDefault);
+            return new DiGi.Node.Classes.NodeOverview(new DiGi.Node.Classes.Node(jsonObject), nodeStatus, DiGi.Node.Query.NodeLoadLevel(cpuPercent), nodeUserMachineResult.Role, nodeUserMachineResult.IsDefault, nodeUserMachineResult.RunningJobCount, nodeUserMachineResult.ReservedThreads, nodeUserMachineResult.ReservedMemoryMiB);
         }
     }
 }

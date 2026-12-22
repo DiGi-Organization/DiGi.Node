@@ -5228,74 +5228,82 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeSettingUsage](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingusage 'DiGi\.Node\.Classes\.NodeSettingUsage')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 One usage per counted limit, keyed by the key of the setting that limits it, or null without a connection or when the counts could not be read\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,string,int,System.Threading.CancellationToken)'></a>
 
-## Query\.NodeUserEventsAsync\(this NpgsqlConnection, int, Nullable\<long\>, int, Nullable\<Guid\>, Nullable\<Guid\>, Nullable\<NodeEventCategory\>, bool, int, CancellationToken\) Method
+## Query\.NodeUserEventsAsync\(this NpgsqlConnection, int, Nullable\<long\>, int, Nullable\<Guid\>, Nullable\<Guid\>, Nullable\<NodeEventCategory\>, bool, string, int, CancellationToken\) Method
 
-Gets the activity feed of one account \(17 §7\.3\): its own events, newest first, those newer than a cursor, narrowed by machine, job and category\.
+Gets the activity feed of one account \(17 §7\.3\): its own events, newest first, those newer than a cursor or older than one, narrowed by machine, job and category\.
 
 The cursor is the serial of an event, the microseconds since the epoch of its time, the same number the heartbeat answers as `eventSerial`. The feed is the account's own rows, so another account's events never appear whatever the filters say.
 
+Older events are paged with [before](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,string,int,System.Threading.CancellationToken).before 'DiGi\.Node\.PostgreSQL\.Query\.NodeUserEventsAsync\(this Npgsql\.NpgsqlConnection, int, System\.Nullable\<long\>, int, System\.Nullable\<System\.Guid\>, System\.Nullable\<System\.Guid\>, System\.Nullable\<DiGi\.Node\.Enums\.NodeEventCategory\>, bool, string, int, System\.Threading\.CancellationToken\)\.before'): the `OlderCursor` of a page lists the events that follow its last one, newest first, with the same filters.
+
 ```csharp
-public static System.Threading.Tasks.Task<DiGi.Node.Classes.NodeEventsResult?> NodeUserEventsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int userId, System.Nullable<long> after=null, int take=50, System.Nullable<System.Guid> nodeId=null, System.Nullable<System.Guid> jobId=null, System.Nullable<DiGi.Node.Enums.NodeEventCategory> nodeEventCategory=null, bool excludeSecurity=false, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public static System.Threading.Tasks.Task<DiGi.Node.Classes.NodeEventsResult?> NodeUserEventsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int userId, System.Nullable<long> after=null, int take=50, System.Nullable<System.Guid> nodeId=null, System.Nullable<System.Guid> jobId=null, System.Nullable<DiGi.Node.Enums.NodeEventCategory> nodeEventCategory=null, bool excludeSecurity=false, string? before=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,string,int,System.Threading.CancellationToken).npgsqlConnection'></a>
 
 `npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
 
 The open connection, or null\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).userId'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,string,int,System.Threading.CancellationToken).userId'></a>
 
 `userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The identifier of the account that is told\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).after'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,string,int,System.Threading.CancellationToken).after'></a>
 
 `after` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The serial after which events are read, or null for the newest ones\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).take'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,string,int,System.Threading.CancellationToken).take'></a>
 
 `take` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 How many events at most, between 1 and the limit of [DiGi\.Node\.Constants\.Limit\.MaxTake](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.limit.maxtake 'DiGi\.Node\.Constants\.Limit\.MaxTake')\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).nodeId'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,string,int,System.Threading.CancellationToken).nodeId'></a>
 
 `nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The machine the events are about, or null for every one\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).jobId'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,string,int,System.Threading.CancellationToken).jobId'></a>
 
 `jobId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The job the events are about, or null for every one\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).nodeEventCategory'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,string,int,System.Threading.CancellationToken).nodeEventCategory'></a>
 
 `nodeEventCategory` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[DiGi\.Node\.Enums\.NodeEventCategory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodeeventcategory 'DiGi\.Node\.Enums\.NodeEventCategory')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The category of the events, or null for every one\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).excludeSecurity'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,string,int,System.Threading.CancellationToken).excludeSecurity'></a>
 
 `excludeSecurity` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 True to leave out the events of severity Security, which a personal access token never gets \(04 §6\.1, D115\)\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,string,int,System.Threading.CancellationToken).before'></a>
+
+`before` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The `OlderCursor` of a page, to read the events that are older than it, or null for no upper end\. A text that is no cursor reads nothing\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,string,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The timeout of the command in seconds\.
 
-<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_long_,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_DiGi.Node.Enums.NodeEventCategory_,bool,string,int,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -5303,13 +5311,13 @@ The cancellation token\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeEventsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeeventsresult 'DiGi\.Node\.Classes\.NodeEventsResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-The events with the cursor to continue from: the serial of the newest event read, or the given serial, or 0, when there was none; an empty result when the table is missing; null without a connection\.
+The events with the cursor to continue from: the serial of the newest event read, or the given serial, or 0, when there was none; with them the cursor of the older events, or null when there are none\. An empty result when the table is missing; null without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Query.NodeUserMachineResultsAsync(thisNpgsql.NpgsqlConnection,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken)'></a>
 
 ## Query\.NodeUserMachineResultsAsync\(this NpgsqlConnection, int, Nullable\<DateTimeOffset\>, int, CancellationToken\) Method
 
-Reads the machines an account has an accepted grant on, with that grant, the queued jobs that name each and the jobs each holds\.
+Reads the machines an account has an accepted grant on, with that grant, the queued jobs that name each, the jobs each holds and what the running ones reserve of its budget\.
 
 A removed machine and an ended grant are not listed. The members of a shared machine get it too: what they may see of it is decided by the caller (15 §7).
 

@@ -17,16 +17,21 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(Cursor))]
         private readonly string? cursor;
 
+        [JsonInclude, JsonPropertyName(nameof(OlderCursor))]
+        private readonly string? olderCursor;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeEventsResult"/> class.
         /// </summary>
         /// <param name="nodeEvents">The events.</param>
         /// <param name="cursor">The value to ask for the events after these.</param>
-        public NodeEventsResult(IEnumerable<NodeEvent>? nodeEvents, string? cursor)
+        /// <param name="olderCursor">The value to ask for the events before these, or null when there are none or the route does not page back.</param>
+        public NodeEventsResult(IEnumerable<NodeEvent>? nodeEvents, string? cursor, string? olderCursor = null)
             : base()
         {
             this.nodeEvents = Core.Query.CloneAndFilterNulls(nodeEvents);
             this.cursor = cursor;
+            this.olderCursor = olderCursor;
         }
 
         /// <summary>
@@ -40,6 +45,7 @@ namespace DiGi.Node.Classes
             {
                 nodeEvents = Core.Query.CloneAndFilterNulls(nodeEventsResult.nodeEvents);
                 cursor = nodeEventsResult.cursor;
+                olderCursor = nodeEventsResult.olderCursor;
             }
         }
 
@@ -63,5 +69,11 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public string? Cursor => cursor;
+
+        /// <summary>
+        /// Gets the value to ask for the events before these, as <c>before</c> of <c>GET node/user/events</c>, or null when there are none. The events of a machine (<c>GET node/events</c>) are not paged back and carry none.
+        /// </summary>
+        [JsonIgnore]
+        public string? OlderCursor => olderCursor;
     }
 }

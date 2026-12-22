@@ -11,7 +11,7 @@ namespace DiGi.Node.PostgreSQL.Classes
     public partial class NodePostgreSQLConverter
     {
         /// <summary>
-        /// Reads the activity feed of an account: its own events, newest first, after a cursor, narrowed by machine, job and category.
+        /// Reads the activity feed of an account: its own events, newest first, after a cursor or before one, narrowed by machine, job and category.
         /// </summary>
         /// <param name="userId">The identifier of the account that is told.</param>
         /// <param name="after">The serial after which events are read, or null for the newest ones.</param>
@@ -20,9 +20,10 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="jobId">The job the events are about, or null.</param>
         /// <param name="nodeEventCategory">The category of the events, or null.</param>
         /// <param name="excludeSecurity">True to leave out the events of severity Security, as for a personal access token.</param>
+        /// <param name="before">The <c>OlderCursor</c> of a page, to read the events older than it, or null.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        /// <returns>The events with the cursor to continue from; null without a connection.</returns>
+        /// <returns>The events with the cursor to continue from and the one of the older events; null without a connection.</returns>
         public async Task<NodeEventsResult?> NodeUserEventsAsync(
             int userId,
             long? after = null,
@@ -31,6 +32,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             Guid? jobId = null,
             NodeEventCategory? nodeEventCategory = null,
             bool excludeSecurity = false,
+            string? before = null,
             int commandTimeout = 30,
             CancellationToken cancellationToken = default)
         {
@@ -41,7 +43,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(npgsqlConnection, userId, after, take, nodeId, jobId, nodeEventCategory, excludeSecurity, commandTimeout, cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeUserEventsAsync(npgsqlConnection, userId, after, take, nodeId, jobId, nodeEventCategory, excludeSecurity, before, commandTimeout, cancellationToken);
         }
 
         /// <summary>

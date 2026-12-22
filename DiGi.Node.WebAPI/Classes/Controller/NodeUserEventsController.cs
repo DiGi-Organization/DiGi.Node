@@ -70,7 +70,7 @@ namespace DiGi.Node.WebAPI.Classes
         }
 
         /// <summary>
-        /// Lists the caller's events, newest first, with the cursor to ask for the newer ones (04 §6).
+        /// Lists the caller's events, newest first, with the cursor to ask for the newer ones and the one for the older ones (04 §6).
         /// <para>The cursor is the serial of an event, the microseconds since the epoch of its time. A token never gets an event of severity Security; the session of the same account does.</para>
         /// </summary>
         /// <param name="after">The serial after which events are listed, or nothing for the newest ones.</param>
@@ -78,8 +78,9 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="nodeId">A machine, to list only the events about it.</param>
         /// <param name="jobId">A job, to list only the events about it.</param>
         /// <param name="category">A <see cref="NodeEventCategory"/> by name or number, to list only the events in it (17 §6).</param>
+        /// <param name="before">The <c>OlderCursor</c> of a page, to list the events older than it with the same filters, or nothing for no upper end.</param>
         /// <param name="cancellationToken">The token that cancels the request.</param>
-        /// <returns>200 with a <see cref="NodeEventsResult"/>; 400 for a negative cursor or an unknown category; 401 without a session or a <c>node.read</c> token; 404 for a machine or a job the caller does not know; 503 when the service is off or the database does not answer.</returns>
+        /// <returns>200 with a <see cref="NodeEventsResult"/>; 400 for a negative cursor, a <c>before</c> that is no cursor or an unknown category; 401 without a session or a <c>node.read</c> token; 404 for a machine or a job the caller does not know; 503 when the service is off or the database does not answer.</returns>
         [HttpGet("", Name = $"{nameof(NodeUserEventsController)}_{nameof(GetAsync)}")]
         [ApiExplorerSettings(IgnoreApi = false)]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -87,7 +88,7 @@ namespace DiGi.Node.WebAPI.Classes
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
-        public async Task<IActionResult> GetAsync([FromQuery] long? after = null, [FromQuery] int? take = null, [FromQuery] Guid? nodeId = null, [FromQuery] Guid? jobId = null, [FromQuery] string? category = null, CancellationToken cancellationToken = default)
+        public async Task<IActionResult> GetAsync([FromQuery] long? after = null, [FromQuery] int? take = null, [FromQuery] Guid? nodeId = null, [FromQuery] Guid? jobId = null, [FromQuery] string? category = null, [FromQuery] string? before = null, CancellationToken cancellationToken = default)
         {
             (NodeUser? nodeUser, bool isSession) = await ReaderAsync(cancellationToken);
             if (nodeUser is null)
@@ -98,6 +99,11 @@ namespace DiGi.Node.WebAPI.Classes
             if (after is < 0)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "after must be the serial of an event.");
+            }
+
+            if (before is not null && !DiGi.Node.Query.TryNodeEventCursor(before, out _, out _))
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "before must be the older cursor of a page.");
             }
 
             NodeEventCategory? nodeEventCategory = null;
@@ -137,7 +143,7 @@ namespace DiGi.Node.WebAPI.Classes
             int count = Math.Clamp(take ?? DiGi.Node.Constants.Limit.DefaultTake, 1, DiGi.Node.Constants.Limit.MaxTake);
 
             // A token never gets a Security event: it tells about new countries, keys and tokens, which helps a thief and no calculation.
-            NodeEventsResult? nodeEventsResult = await nodePostgreSQLConverter.NodeUserEventsAsync(nodeUser.UserId, after, count, nodeId, jobId, nodeEventCategory, !isSession, cancellationToken: cancellationToken);
+            NodeEventsResult? nodeEventsResult = await nodePostgreSQLConverter.NodeUserEventsAsync(nodeUser.UserId, after, count, nodeId, jobId, nodeEventCategory, !isSession, before, cancellationToken: cancellationToken);
             if (nodeEventsResult is null)
             {
                 return Unavailable();

@@ -175,7 +175,7 @@ The assistants' list and query are twins of these in the User libraries, because
 |---|---|---|
 | `GET node/admin/settings?userId=` | Operator (`key` header) | Every setting with default, range, value for everybody and, with `userId`, the values for that account |
 | `POST node/admin/settings` `{ key, userId?, value, reason }` | Operator | Sets one value; `value: null` resets it. 400 for a value outside the range, naming the range |
-| `GET node/user/settings` | Session | The caller's effective values, own values, ranges and current use |
+| `GET node/user/settings` | Session | The caller's effective values, own values, ranges and current use. A range is `Minimum` to `Maximum`; where the user may go below `Minimum`, `UserMinimum` names the user's own smallest value (`retention.jobDays`: 14, minimum 30), else it is null or equal to `Minimum` |
 | `POST node/user/settings` `{ key, value }` | Fresh session | Sets or resets one of the caller's own values; a key the user may not set answers 403 |
 | `GET user/assistant/settings`, `POST user/assistant/settings` | Session; the `POST` a fresh one | The same for `assistant.ownMessagesPerDay`; the `GET` also gives the web server the effective limits before a message |
 

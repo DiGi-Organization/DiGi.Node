@@ -991,7 +991,7 @@ The name, or null when the account may see none\.
 
 ## Query\.NodeOverview\(this NodeUserMachineResult, NodeStatus\) Method
 
-Gives the row of the machine list for one machine \(04 §6\): an owner gets the machine with its load only while that is current \(§3\.5\), a member only what 15 §7 allows\.
+Gives the row of the machine list for one machine \(04 §6\): an owner gets the machine with its load only while that is current \(§3\.5\), a member only what 15 §7 allows\. Both get the number of running jobs and what they reserve, which name no job and no account\.
 
 ```csharp
 public static DiGi.Node.Classes.NodeOverview NodeOverview(this DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult nodeUserMachineResult, DiGi.Node.Enums.NodeStatus nodeStatus);
