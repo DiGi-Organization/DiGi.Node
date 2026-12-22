@@ -28,7 +28,9 @@ available → restart".
   fix leads to a release under the rules of §5.1 (D91), which the owner approves. The size of a Velopack
   delta after a runtime patch is a spike item. The heartbeat's `runtimeVersion` lets the server see stragglers.
 - `vpk pack --packId DiGi.Node --packVersion <x.y.z> --packDir publish --mainExe DiGi.Node.UI.exe --icon node.ico
-  --channel stable` produces `DiGi.Node-win-Setup.exe`, the full `.nupkg`, the delta `.nupkg` and `releases.stable.json`.
+  --channel stable` produces `DiGi.Node-stable-Setup.exe`, the full `.nupkg`, the delta `.nupkg` and `releases.stable.json`. The release script copies the
+  installer to `DiGi.Node-win-Setup.exe`, the name the download page links to (D147).
+- **Measured in a trial (2026-12-22, Velopack 1.2.161):** `Setup.exe` 87.2 MB, full package 79.6 MB, delta 97 KB when only our own code changed.
 - Version = the repository version branch / `Directory.Build.props` (`Major.Minor.Build`), consistent with
   `GitHub - Branches and Commits.md` §4. A release is cut only on explicit request.
 
@@ -66,9 +68,27 @@ What that means:
 | B. GitHub Releases (`GithubSource`) | Free CDN, built into Velopack. Possible since the repository went public (D35) | A second domain the node must reach and trust; the server no longer sees adoption |
 | C. Blob storage / CDN (`SimpleWebSource`) | Scales | Another service and another domain |
 
-**Recommendation: A** with Velopack's `SimpleWebSource("https://api.digiproject.uk/node/releases")`, served as static
-files by `DiGi.Node.WebAPI` (read-only, anonymous, `Cache-Control` set). `releases.<channel>.json` is small, and
-`.nupkg` files are immutable.
+**Decision: A**, served by `DiGi.Node.WebAPI` (read-only, anonymous). The tray reads it with an update source of its own, because Velopack's
+`SimpleWebSource` trusts the feed as it comes.
+
+**As built, server side ([DiGi.Node#9](https://github.com/DiGi-Organization/DiGi.Node/issues/9), D149).** The files lie in `ReleasesDirectory` of `Node.json`:
+
+| Route | File | Answer |
+|---|---|---|
+| `GET node/releases/{fileName}` | `release-index.json`, `DiGi.Node-win-Setup.exe`, `DiGi.Node-<version>-stable-full.nupkg` and `-delta.nupkg` | The file as an attachment with `nosniff` and `Range`. Packages are `immutable`, the other two `no-cache`. Any other name is 404, also when such a file exists |
+| `GET node/releases/keys` | `keylist.json` | The signed list of server keys. Its serial is the `keyListSerial` of the heartbeat; without the file 404 and serial 0 |
+| `GET node/releases/current` | `release.json` | What the download page shows; not signed, and nothing a tray trusts |
+
+### 4.1 The signed index (D146)
+`release-index.json` is a `NodeSignedContent`: the exact bytes of a `NodeReleaseIndex` as Base64, and the signature of a release key over
+`digi-node-release`, a line break and these bytes. The key list is signed the same way with `digi-node-keys`. The purpose in front keeps a signature
+for one document from passing for another. The index holds:
+- the version, the date and the version of .NET inside;
+- the exact text of Velopack's `releases.stable.json`, so the tray reads the feed only after the signature;
+- **path, size and SHA-256 of every file in the full package.** A package rebuilt from a delta is another ZIP with another hash, and Velopack does not check it
+  afterwards. In the trial all 271 files of a rebuilt package were equal to the released ones, so the contents are what is compared.
+
+A field an older tray does not know is ignored in both, or that tray could not read the release that updates it.
 
 ## 5. The update flow in the tray
 ```mermaid
@@ -81,24 +101,27 @@ sequenceDiagram
     T->>T: verify the release-key signature of the index
     T->>T: refuse a version that is not higher than the installed one
     T->>F: DownloadUpdatesAsync (background, delta first, full on failure)
-    T->>T: compare the package's SHA-256 with the signed index
+    T->>T: compare every file of the package with the signed index
     T->>U: banner "Update 0.1.4 is available" + menu item
     U->>T: clicks "Update and restart"
     alt a job is running
         T->>U: "Cancel the running job and update?" (or "Update when the job finishes")
     end
     T->>T: stop claims, cancel or finish the job, post state Updating
-    T->>T: check signature, version and SHA-256 once more
-    T->>T: ApplyUpdatesAndRestart: exit, apply, relaunch
+    T->>T: check signature, version and files once more
+    T->>T: WaitExitThenApplyUpdates: normal exit, apply, relaunch
     T->>T: on start: re-grant sandbox ACLs, run the canary, heartbeat with the new version
 ```
 
 - **What the tray refuses, whatever the server says** ([07 §5](07%20-%20Security.md#5-signing-and-key-management), T1). Each has a fact that shows the refusal:
-  1. an index without a valid release-key signature, or a package whose SHA-256 is not the one in it;
+  1. an index without a valid release-key signature, or a package whose files are not exactly the ones in it (§4.1);
   2. **a version equal to or lower than the installed one.** Velopack can be told to downgrade; DiGi Node never allows it, so a compromised server
      cannot bring back an old release with a known hole, though it carries a genuine signature;
   3. a **server key list** with a serial lower than the stored one. The highest list is kept in `DiGi.Node.Data\keylist.json`, outside the install folder, so
      neither a restart, an update nor a repair brings an old list back.
+- **What Velopack does by itself and the tray must prevent** (seen in the trial, 1.2.161): it installs any newer package that lies in its `packages` folder at the
+  next start, without a check and without a click, so `SetAutoApplyOnStartup(false)` is required; it accepts a damaged package that is already on disk; and
+  `ApplyUpdatesAndRestart` ends the process without the normal exit.
 - **There is one channel, `stable`.** A beta channel is not built: it would need releases of its own and someone to test them. The folder name keeps the channel, so one can be added later.
 - **Update when idle** (`UpdateWhenIdle`, off by default, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)): the tray applies a downloaded and checked update by itself
   when no job runs, no result waits in the outbox and its window is closed.
@@ -148,7 +171,7 @@ DiGi Node runs on **Windows 11, 64-bit, in a version that still gets security up
 
 | Case | What happens |
 |---|---|
-| Windows 10 or older | The installer refuses: "DiGi Node needs Windows 11". The tray makes the same check at every start, so a copied folder does not run either |
+| Windows 10 or older | The installer refuses: "DiGi Node needs Windows 11". The tray makes the same check at every start, so a copied folder does not run either. **Today only the second half works:** Velopack 1.2.161 does not compare the build number, so its installer accepts Windows 10 (D148) |
 | A Windows 11 build below `minimumWindowsBuild` | The machine stays paired and visible as "Windows too old" and gets no jobs. The tray says which version is needed |
 | The last Windows quality update is older than 60 days | A warning in the tray and on the machine row. Jobs still run |
 

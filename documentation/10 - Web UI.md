@@ -503,7 +503,7 @@ forwards no header of the browser, `X-DiGi-Subject` and `X-DiGi-Client-IP` inclu
 │ ▸ What DiGi Node collects                                              │
 └────────────────────────────────────────────────────────────────────────┘
 ```
-- Version, size and SHA-256 come from `GET node/releases/current`, which reads them from the published, release-key-signed index. They are never typed into the view. If the route does not
+- Version, size and SHA-256 come from `GET node/releases/current`, which reads them from the published `release.json`. They are never typed into the view. If the route does not
   answer, the page shows the button and "The checksum could not be loaded", not an old one.
 - **What the checksum is good for:** it shows that a file from another place, or a damaged one, is not our release. It does not protect against a compromised DiGi server, which could
   change both. Later updates do not depend on it, because the tray checks the release key itself ([09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)).
