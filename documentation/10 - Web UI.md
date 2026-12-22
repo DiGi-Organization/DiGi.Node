@@ -465,6 +465,7 @@ This is the defence of an existing transport, not a rule about nodes, so another
 | `GET user/nodes/settings`, `POST user/nodes/settings` `{ key, value }` | `GET node/user/settings`, `POST node/user/settings` |
 | `GET user/assistant/settings`, `POST user/assistant/settings` `{ key, value }` (track M) | `GET user/assistant/settings`, `POST user/assistant/settings` |
 | `GET user/nodes/packages/fit?packageId=` | `GET node/user/packages/{id}/fit` |
+| `GET user/nodes/counties?text=` (the county search of the run form; needs the session, sends no token upstream) | `GET gis/administrativeareal2D/referencesbyname?text=` |
 | `POST user/nodes/estimates`, `GET user/nodes/results/overview?workflow=&countyId=&parameters=` (phase 3) | `POST node/user/estimates`, `GET node/user/results/overview` |
 | `GET user/nodes/setups`, `POST user/nodes/setups`, `POST user/nodes/setups/update` `{ id, … }`, `POST user/nodes/setups/remove` `{ id }` (phase 3) | `GET`/`POST node/user/setups`, `POST node/user/setups/{id}/update`, `DELETE node/user/setups?id=` |
 | `GET user/nodes/workflows/map?id=&value=&after=` (phase 3), `POST user/nodes/workflows/stop` `{ id }` (track X) | `GET node/user/workflows/{id}/map`, `POST node/user/workflows/{id}/stop` |
