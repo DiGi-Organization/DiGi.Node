@@ -10,7 +10,7 @@ namespace DiGi.Node.PostgreSQL
     public static partial class Query
     {
         /// <summary>
-        /// Gets the jobs of one account, newest first.
+        /// Gets the jobs of one account, newest first, without their input, checkpoint and result, which only one job read at a time carries: a list of them has no bound on its size.
         /// </summary>
         /// <param name="npgsqlConnection">The open connection.</param>
         /// <param name="userId">The identifier of the account.</param>
@@ -39,7 +39,7 @@ namespace DiGi.Node.PostgreSQL
                 DiGi.Node.Enums.NodeJobStatus nodeJobStatus_Temp => [(short)nodeJobStatus_Temp],
             };
 
-            await using NpgsqlCommand npgsqlCommand = new($"SELECT *, now() AS now FROM {Constants.TableName.Job} WHERE user_id = @user_id AND (@statuses IS NULL OR status = ANY (@statuses)) ORDER BY created_at DESC, id LIMIT @count;", npgsqlConnection);
+            await using NpgsqlCommand npgsqlCommand = new($"SELECT id, user_id, email, package_id, target, node_id, request_id, claimed_node_id, claim_id, NULL::text AS input, memory_limit_mib, status, reason, progress_current, progress_total, progress_message, attempts, NULL::text AS checkpoint, checkpoint_seq, NULL::text AS result, error_type, error_message, claimed_at, interrupted_at, created_at, started_at, finished_at, finished_late, now() AS now FROM {Constants.TableName.Job} WHERE user_id = @user_id AND (@statuses IS NULL OR status = ANY (@statuses)) ORDER BY created_at DESC, id LIMIT @count;", npgsqlConnection);
             npgsqlCommand.CommandTimeout = commandTimeout;
             npgsqlCommand.Parameters.AddWithValue("user_id", userId);
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("statuses", NpgsqlDbType.Array | NpgsqlDbType.Smallint) { Value = (object?)statuses ?? DBNull.Value });

@@ -42,6 +42,19 @@ public const string PairingBudget = "pairing.budget";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Constants.AlarmKey.SweepStalled'></a>
+
+## AlarmKey\.SweepStalled Field
+
+The timer of the sweeps and timely events has not finished a run for too long\.
+
+```csharp
+public const string SweepStalled = "sweep.stalled";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.Capability'></a>
 
 ## Capability Class
@@ -289,6 +302,19 @@ public static readonly TimeSpan Checkpoint;
 #### Field Value
 [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
+<a name='DiGi.Node.Constants.Duration.DailySweep'></a>
+
+## Duration\.DailySweep Field
+
+The pause between two passes of the daily work: account reconciliation, unused machines and retention\.
+
+```csharp
+public static readonly TimeSpan DailySweep;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
 <a name='DiGi.Node.Constants.Duration.HandBackHold'></a>
 
 ## Duration\.HandBackHold Field
@@ -531,6 +557,32 @@ The time after a start of the server during which no lease and no interrupted jo
 
 ```csharp
 public static readonly TimeSpan StartGrace;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.SweepInterval'></a>
+
+## Duration\.SweepInterval Field
+
+The pause between two passes of the timer of the sweeps and timely events \(17 §7\.2, D26\)\.
+
+```csharp
+public static readonly TimeSpan SweepInterval;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.SweepStall'></a>
+
+## Duration\.SweepStall Field
+
+The time without a finished pass after which the operator is told that the timer stands \(17 §3\.6\)\.
+
+```csharp
+public static readonly TimeSpan SweepStall;
 ```
 
 #### Field Value
@@ -882,6 +934,32 @@ The largest size of a system package in bytes\.
 
 ```csharp
 public const int SystemPackageBytes = 52428800;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.SystemWallClockMinutes'></a>
+
+## Limit\.SystemWallClockMinutes Field
+
+The longest wall\-clock limit a system package may declare, in minutes: 12 hours \(04 §8\)\.
+
+```csharp
+public const int SystemWallClockMinutes = 720;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.UserWallClockMinutes'></a>
+
+## Limit\.UserWallClockMinutes Field
+
+The longest wall\-clock limit a user package may declare, in minutes: 1 hour \(04 §8\)\.
+
+```csharp
+public const int UserWallClockMinutes = 60;
 ```
 
 #### Field Value

@@ -41,6 +41,16 @@ namespace DiGi.Node.Constants
         public const int ErrorMessageBytes = 4 * 1024;
 
         /// <summary>
+        /// The longest wall-clock limit a system package may declare, in minutes: 12 hours (04 §8).
+        /// </summary>
+        public const int SystemWallClockMinutes = 12 * 60;
+
+        /// <summary>
+        /// The longest wall-clock limit a user package may declare, in minutes: 1 hour (04 §8).
+        /// </summary>
+        public const int UserWallClockMinutes = 60;
+
+        /// <summary>
         /// The largest size of a system package in bytes.
         /// </summary>
         public const int SystemPackageBytes = 50 * 1024 * 1024;

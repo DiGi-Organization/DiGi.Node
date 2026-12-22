@@ -307,7 +307,7 @@ True when an open alarm was ended; false when there was none or it could not be 
 
 ## Modify\.InitializeAsync\(this IServiceCollection\) Method
 
-Registers the services of the DiGi Node web API: the settings of `Node.json` and `NodeAdmin.json`, the startup grace, the client address rule and the database converter\.
+Registers the services of the DiGi Node web API: the settings of `Node.json` and `NodeAdmin.json`, the startup grace, the client address rule, the database converter and the timer of the sweeps\.
 
 Found by reflection by DiGi.WebAPI.WindowsService (a type named `Modify` with a public static `InitializeAsync(IServiceCollection)`). A service registered before is kept.
 
@@ -325,6 +325,53 @@ The service collection of the host\.
 #### Returns
 [System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')  
 A task that completes when the services are registered\.
+
+<a name='DiGi.Node.WebAPI.Modify.InsertNodeCannotStartEventsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Threading.CancellationToken)'></a>
+
+## Modify\.InsertNodeCannotStartEventsAsync\(this NodePostgreSQLConverter, NodeServiceState, NodeHeartbeatSignal, TimeProvider, CancellationToken\) Method
+
+Tells the creator of each queued single job that has waited longer than their `notify.cannotStartMinutes` and that no machine could start, at most once an hour per job \(17 §3\.3, §7\.2\)\.
+
+A machine could start it when the job may use it, the script is allowed on it and fits it, and it is not offline, paused or below the minimum version or Windows build. A busy machine counts: its job waits for its turn.
+
+```csharp
+public static System.Threading.Tasks.Task<int> InsertNodeCannotStartEventsAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, System.TimeProvider timeProvider, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Modify.InsertNodeCannotStartEventsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Modify.InsertNodeCannotStartEventsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Threading.CancellationToken).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Modify.InsertNodeCannotStartEventsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Threading.CancellationToken).nodeHeartbeatSignal'></a>
+
+`nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
+
+The held heartbeats, to read which machines are connected\.
+
+<a name='DiGi.Node.WebAPI.Modify.InsertNodeCannotStartEventsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Threading.CancellationToken).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock\.
+
+<a name='DiGi.Node.WebAPI.Modify.InsertNodeCannotStartEventsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The number of events written, or \-1 without a database or readable settings\.
 
 <a name='DiGi.Node.WebAPI.Modify.RaiseNodeOperatorAlarmAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.Collections.Generic.IEnumerable_int_,string,DiGi.Node.Enums.NodeEventSeverity,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
 
@@ -384,6 +431,71 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the alarm was raised now; false when it is open already, when its data is not allowed, or when it could not be written\.
+
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,System.Threading.CancellationToken)'></a>
+
+## Modify\.RunNodeSweepAsync\(this NodePostgreSQLConverter, NodeServiceState, NodeSweepState, NodeHeartbeatSignal, INodeMailSender, IUserDirectory, TimeProvider, CancellationToken\) Method
+
+Runs one pass of the timer \(17 §7\.2\): old script versions, the sweeps of 05 §4 for everybody, lapsed keys and the events only time causes, the pending mail, and once a day the account reconciliation, unused machines and retention\.
+
+Only one pass runs at a time, also across hosts. While the node features are off only the daily work runs. In the startup grace no lease and no window ends and no machine is told about. While everything is stopped nobody is told that a job cannot start or waits.
+
+```csharp
+public static System.Threading.Tasks.Task<bool> RunNodeSweepAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeSweepState nodeSweepState, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, DiGi.Node.Interfaces.INodeMailSender nodeMailSender, DiGi.Node.Interfaces.IUserDirectory? userDirectory, System.TimeProvider timeProvider, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,System.Threading.CancellationToken).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,System.Threading.CancellationToken).nodeSweepState'></a>
+
+`nodeSweepState` [NodeSweepState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSweepState 'DiGi\.Node\.WebAPI\.Classes\.NodeSweepState')
+
+Where the times of the passes are kept\.
+
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,System.Threading.CancellationToken).nodeHeartbeatSignal'></a>
+
+`nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
+
+The held heartbeats, to read which machines are connected\.
+
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,System.Threading.CancellationToken).nodeMailSender'></a>
+
+`nodeMailSender` [DiGi\.Node\.Interfaces\.INodeMailSender](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.inodemailsender 'DiGi\.Node\.Interfaces\.INodeMailSender')
+
+The seam to the mail queue\.
+
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,System.Threading.CancellationToken).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The accounts of the platform, or null; without it no account is reconciled\.
+
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,System.Threading.CancellationToken).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock\.
+
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when the pass finished; false when another pass runs or the database is not available\.
 
 <a name='DiGi.Node.WebAPI.Modify.WakeAfterAsync(thisDiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.Collections.Generic.IReadOnlyList_System.Guid_,System.TimeSpan,System.TimeProvider,System.Threading.CancellationToken)'></a>
 
@@ -665,6 +777,33 @@ The public key, Base64 SubjectPublicKeyInfo, or null\.
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the text is such a key\.
+
+<a name='DiGi.Node.WebAPI.Query.IsNodeSweepStalled(thisDiGi.Node.WebAPI.Classes.NodeSweepState,System.DateTimeOffset)'></a>
+
+## Query\.IsNodeSweepStalled\(this NodeSweepState, DateTimeOffset\) Method
+
+Determines whether the timer of the sweeps has not finished a pass for [DiGi\.Node\.Constants\.Duration\.SweepStall](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.duration.sweepstall 'DiGi\.Node\.Constants\.Duration\.SweepStall') \(17 §3\.6\)\.
+
+```csharp
+public static bool IsNodeSweepStalled(this DiGi.Node.WebAPI.Classes.NodeSweepState? nodeSweepState, System.DateTimeOffset now);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.IsNodeSweepStalled(thisDiGi.Node.WebAPI.Classes.NodeSweepState,System.DateTimeOffset).nodeSweepState'></a>
+
+`nodeSweepState` [NodeSweepState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSweepState 'DiGi\.Node\.WebAPI\.Classes\.NodeSweepState')
+
+The times of the passes, or null\.
+
+<a name='DiGi.Node.WebAPI.Query.IsNodeSweepStalled(thisDiGi.Node.WebAPI.Classes.NodeSweepState,System.DateTimeOffset).now'></a>
+
+`now` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The time now\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the timer stands\.
 
 <a name='DiGi.Node.WebAPI.Query.JobTokenHash(string)'></a>
 

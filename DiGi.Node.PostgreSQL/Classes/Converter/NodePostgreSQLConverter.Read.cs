@@ -72,7 +72,7 @@ namespace DiGi.Node.PostgreSQL.Classes
         }
 
         /// <summary>
-        /// Gets the jobs of one account, newest first.
+        /// Gets the jobs of one account, newest first, without their input, checkpoint and result.
         /// </summary>
         /// <param name="userId">The identifier of the account.</param>
         /// <param name="count">The maximum number of jobs to read.</param>

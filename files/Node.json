@@ -6,5 +6,6 @@
   "MinimumVersion": null,
   "NextMinimumVersion": null,
   "NextMinimumVersionAt": null,
-  "ReleasesDirectory": null
+  "ReleasesDirectory": null,
+  "SolverVersion": null
 }

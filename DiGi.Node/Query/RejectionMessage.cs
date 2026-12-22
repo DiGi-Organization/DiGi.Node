@@ -60,6 +60,11 @@ namespace DiGi.Node
                 return "The memory or wall-clock limit is missing";
             }
 
+            if (packageLimits.WallClockMinutes > (packageManifest.Trust == Enums.PackageTrust.System ? Constants.Limit.SystemWallClockMinutes : Constants.Limit.UserWallClockMinutes))
+            {
+                return "The wall-clock limit is above what the trust level allows";
+            }
+
             if (packageLimits.OutputMiB is <= 0 || (packageManifest.Kind == Enums.PackageKind.Step && packageLimits.OutputMiB is null))
             {
                 return "The output limit of a step is missing";

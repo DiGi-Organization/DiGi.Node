@@ -19,5 +19,10 @@ namespace DiGi.Node.PostgreSQL.Constants
         /// Held, together with the account id, while the limits of one account are counted and used, so two requests cannot both take the last place. The id 0 stands for everybody.
         /// </summary>
         public const string Account = "digi_node.account";
+
+        /// <summary>
+        /// Held for the length of a timer pass, so only one host sweeps at a time (17 §7.2).
+        /// </summary>
+        public const string Sweep = "digi_node.sweep";
     }
 }

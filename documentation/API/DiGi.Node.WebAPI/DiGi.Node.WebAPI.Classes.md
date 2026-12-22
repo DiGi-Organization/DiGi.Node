@@ -865,64 +865,70 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 Implements [INodeWebAPISerializableObject](DiGi.Node.WebAPI.Interfaces.md#DiGi.Node.WebAPI.Interfaces.INodeWebAPISerializableObject 'DiGi\.Node\.WebAPI\.Interfaces\.INodeWebAPISerializableObject'), [INodeWebAPIObject](DiGi.Node.WebAPI.Interfaces.md#DiGi.Node.WebAPI.Interfaces.INodeWebAPIObject 'DiGi\.Node\.WebAPI\.Interfaces\.INodeWebAPIObject'), [DiGi\.Node\.Interfaces\.INodeObject](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.inodeobject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Node\.Interfaces\.INodeSerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.inodeserializableobject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
 ### Constructors
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string)'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_)'></a>
 
-## NodeConfiguration\(bool, IEnumerable\<int\>, string, Nullable\<int\>, string, string, Nullable\<DateTimeOffset\>, string\) Constructor
+## NodeConfiguration\(bool, IEnumerable\<int\>, string, Nullable\<int\>, string, string, Nullable\<DateTimeOffset\>, string, Nullable\<int\>\) Constructor
 
 Initializes a new instance of the [NodeConfiguration](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeConfiguration 'DiGi\.Node\.WebAPI\.Classes\.NodeConfiguration') class\.
 
 ```csharp
-public NodeConfiguration(bool enabled, System.Collections.Generic.IEnumerable<int>? operatorUserIds, string? problemReportAddress, System.Nullable<int> minimumWindowsBuild, string? minimumVersion, string? nextMinimumVersion, System.Nullable<System.DateTimeOffset> nextMinimumVersionAt, string? releasesDirectory);
+public NodeConfiguration(bool enabled, System.Collections.Generic.IEnumerable<int>? operatorUserIds, string? problemReportAddress, System.Nullable<int> minimumWindowsBuild, string? minimumVersion, string? nextMinimumVersion, System.Nullable<System.DateTimeOffset> nextMinimumVersionAt, string? releasesDirectory, System.Nullable<int> solverVersion=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string).enabled'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).enabled'></a>
 
 `enabled` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 The kill switch; false switches every node feature off\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string).operatorUserIds'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).operatorUserIds'></a>
 
 `operatorUserIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The account ids that receive operator alarms\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string).problemReportAddress'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).problemReportAddress'></a>
 
 `problemReportAddress` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The address problems are reported to\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string).minimumWindowsBuild'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).minimumWindowsBuild'></a>
 
 `minimumWindowsBuild` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The minimum Windows build the node runs on\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string).minimumVersion'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).minimumVersion'></a>
 
 `minimumVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The minimum version of the node that is still supported\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string).nextMinimumVersion'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).nextMinimumVersion'></a>
 
 `nextMinimumVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The version the minimum version is raised to\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string).nextMinimumVersionAt'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).nextMinimumVersionAt'></a>
 
 `nextMinimumVersionAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The date and time the minimum version is raised at\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string).releasesDirectory'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).releasesDirectory'></a>
 
 `releasesDirectory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The folder of the published releases, absolute or relative to the folder of the extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).solverVersion'></a>
+
+`solverVersion` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The solver version the server checks results with, or null to leave the solver versions alone\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(DiGi.Node.WebAPI.Classes.NodeConfiguration)'></a>
 
@@ -1062,6 +1068,19 @@ public string? ReleasesDirectory { get; }
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.SolverVersion'></a>
+
+## NodeConfiguration\.SolverVersion Property
+
+Gets the solver version the server checks results with, or null to leave the solver versions alone\. A system package made for another version is disabled when the service sees it \(D102, 06 §5\.1\)\.
+
+```csharp
+public System.Nullable<int> SolverVersion { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Node.WebAPI.Classes.NodeDatabaseExceptionFilterAttribute'></a>
 
@@ -2120,6 +2139,56 @@ The token that cancels the request\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 200 with a [DiGi\.Node\.Classes\.NodeIdResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeidresult 'DiGi\.Node\.Classes\.NodeIdResult'); 400 for an invalid body; 401 for a missing or wrong signature or challenge; 404 for a machine that is gone; 503 when the database does not answer\.
 
+<a name='DiGi.Node.WebAPI.Classes.NodeNullMailSender'></a>
+
+## NodeNullMailSender Class
+
+The mail sender of phase 1: it takes nothing, so `node.event.emailed_at` stays `NULL` \(D40\)\.
+
+```csharp
+public class NodeNullMailSender : DiGi.Node.Interfaces.INodeMailSender
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeNullMailSender
+
+Implements [DiGi\.Node\.Interfaces\.INodeMailSender](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.inodemailsender 'DiGi\.Node\.Interfaces\.INodeMailSender')
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeNullMailSender.SendAsync(DiGi.Node.Classes.NodeUser,System.Collections.Generic.List_DiGi.Node.Classes.NodeEvent_,System.Threading.CancellationToken)'></a>
+
+## NodeNullMailSender\.SendAsync\(NodeUser, List\<NodeEvent\>, CancellationToken\) Method
+
+Takes no event\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<System.Guid>?> SendAsync(DiGi.Node.Classes.NodeUser nodeUser, System.Collections.Generic.List<DiGi.Node.Classes.NodeEvent> nodeEvents, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeNullMailSender.SendAsync(DiGi.Node.Classes.NodeUser,System.Collections.Generic.List_DiGi.Node.Classes.NodeEvent_,System.Threading.CancellationToken).nodeUser'></a>
+
+`nodeUser` [DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')
+
+The account and its address\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeNullMailSender.SendAsync(DiGi.Node.Classes.NodeUser,System.Collections.Generic.List_DiGi.Node.Classes.NodeEvent_,System.Threading.CancellationToken).nodeEvents'></a>
+
+`nodeEvents` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeEvent](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeevent 'DiGi\.Node\.Classes\.NodeEvent')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The events that are not mailed yet\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeNullMailSender.SendAsync(DiGi.Node.Classes.NodeUser,System.Collections.Generic.List_DiGi.Node.Classes.NodeEvent_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+Implements [SendAsync\(NodeUser, List&lt;NodeEvent&gt;, CancellationToken\)](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.inodemailsender.sendasync#digi-node-interfaces-inodemailsender-sendasync(digi-node-classes-nodeuser-system-collections-generic-list{digi-node-classes-nodeevent}-system-threading-cancellationtoken) 'DiGi\.Node\.Interfaces\.INodeMailSender\.SendAsync\(DiGi\.Node\.Classes\.NodeUser,System\.Collections\.Generic\.List\{DiGi\.Node\.Classes\.NodeEvent\},System\.Threading\.CancellationToken\)')
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+Null\.
+
 <a name='DiGi.Node.WebAPI.Classes.NodePackagesController'></a>
 
 ## NodePackagesController Class
@@ -2745,7 +2814,7 @@ What the alarm is about, one of [DiGi\.Node\.Constants\.AlarmKey](https://learn.
 
 ## NodeServiceState\.RaiseAlarm\(string, NodeEventSeverity, JsonObject\) Method
 
-Raises an operator alarm in the background \(17 §3\.6, D92\): the caller does not wait for the database, and an alarm that cannot be written is logged, never thrown\. It is raised once and again only after it was over \([CloseAlarm\(string\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState.CloseAlarm(string) 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState\.CloseAlarm\(string\)')\)\.
+Raises an operator alarm in the background \(17 §3\.6, D92\): the caller does not wait for the database, and an alarm that cannot be written is logged, never thrown\. It is raised once and again only after it was over \([CloseAlarm\(string\)](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState.CloseAlarm(string) 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState\.CloseAlarm\(string\)')\)\. While a raise of the same key is still waiting to be written, a further one adds nothing, so a condition that repeats with every request cannot queue work without end\.
 
 ```csharp
 public void RaiseAlarm(string key, DiGi.Node.Enums.NodeEventSeverity nodeEventSeverity, System.Text.Json.Nodes.JsonObject data);
@@ -3264,6 +3333,164 @@ The token that cancels the read\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeSettingResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingresult 'DiGi\.Node\.Classes\.NodeSettingResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The settings, or null when they could not be read\.
 
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepService'></a>
+
+## NodeSweepService Class
+
+The hosted timer of the web API \(D26, 17 §7\.2\): every 60 seconds it runs one pass of [RunNodeSweepAsync\(this NodePostgreSQLConverter, NodeServiceState, NodeSweepState, NodeHeartbeatSignal, INodeMailSender, IUserDirectory, TimeProvider, CancellationToken\)](DiGi.Node.WebAPI.md#DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,System.Threading.CancellationToken) 'DiGi\.Node\.WebAPI\.Modify\.RunNodeSweepAsync\(this DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter, DiGi\.Node\.WebAPI\.Classes\.NodeServiceState, DiGi\.Node\.WebAPI\.Classes\.NodeSweepState, DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal, DiGi\.Node\.Interfaces\.INodeMailSender, DiGi\.Node\.Interfaces\.IUserDirectory, System\.TimeProvider, System\.Threading\.CancellationToken\)')\. It adds events only; status stays derived on read\. A pass that fails is logged and the next one runs\.
+
+```csharp
+public class NodeSweepService : Microsoft.Extensions.Hosting.BackgroundService
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.Extensions\.Hosting\.BackgroundService](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.hosting.backgroundservice 'Microsoft\.Extensions\.Hosting\.BackgroundService') → NodeSweepService
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepService.NodeSweepService(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory)'></a>
+
+## NodeSweepService\(NodePostgreSQLConverter, NodeServiceState, NodeSweepState, NodeHeartbeatSignal, INodeMailSender, TimeProvider, IUserDirectory\) Constructor
+
+Initializes a new instance of the [NodeSweepService](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSweepService 'DiGi\.Node\.WebAPI\.Classes\.NodeSweepService') class\.
+
+```csharp
+public NodeSweepService(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeSweepState nodeSweepState, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, DiGi.Node.Interfaces.INodeMailSender nodeMailSender, System.TimeProvider timeProvider, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepService.NodeSweepService(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepService.NodeSweepService(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepService.NodeSweepService(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory).nodeSweepState'></a>
+
+`nodeSweepState` [NodeSweepState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSweepState 'DiGi\.Node\.WebAPI\.Classes\.NodeSweepState')
+
+Where the times of the passes are kept\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepService.NodeSweepService(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory).nodeHeartbeatSignal'></a>
+
+`nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
+
+The held heartbeats, to read which machines are connected\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepService.NodeSweepService(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory).nodeMailSender'></a>
+
+`nodeMailSender` [DiGi\.Node\.Interfaces\.INodeMailSender](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.inodemailsender 'DiGi\.Node\.Interfaces\.INodeMailSender')
+
+The seam to the mail queue\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepService.NodeSweepService(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepService.NodeSweepService(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The accounts of the platform; null on a host without the user extension\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepService.ExecuteAsync(System.Threading.CancellationToken)'></a>
+
+## NodeSweepService\.ExecuteAsync\(CancellationToken\) Method
+
+Runs the passes until the host stops\.
+
+```csharp
+protected override System.Threading.Tasks.Task ExecuteAsync(System.Threading.CancellationToken stoppingToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepService.ExecuteAsync(System.Threading.CancellationToken).stoppingToken'></a>
+
+`stoppingToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token of the host\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')  
+A task that ends when the host stops\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepState'></a>
+
+## NodeSweepState Class
+
+When the timer of the sweeps and timely events last ran\. It lives in memory \(D8, one host process\), so that a request can tell that the timer stands\.
+
+```csharp
+public class NodeSweepState
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeSweepState
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepState.NodeSweepState(System.TimeProvider)'></a>
+
+## NodeSweepState\(TimeProvider\) Constructor
+
+Initializes a new instance of the [NodeSweepState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSweepState 'DiGi\.Node\.WebAPI\.Classes\.NodeSweepState') class\. The timer starts now\.
+
+```csharp
+public NodeSweepState(System.TimeProvider? timeProvider=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepState.NodeSweepState(System.TimeProvider).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock, or null for the system clock\.
+### Properties
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepState.LastCompletedAt'></a>
+
+## NodeSweepState\.LastCompletedAt Property
+
+Gets or sets the time the last pass finished, or null when none did\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> LastCompletedAt { get; set; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepState.LastDailyAt'></a>
+
+## NodeSweepState\.LastDailyAt Property
+
+Gets or sets the time the daily work last finished, or null when it did not yet\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> LastDailyAt { get; set; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSweepState.StartedAt'></a>
+
+## NodeSweepState\.StartedAt Property
+
+Gets the time the state was created, counted as the start of the timer\.
+
+```csharp
+public System.DateTimeOffset StartedAt { get; }
+```
+
+#### Property Value
+[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
 <a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController'></a>
 
 ## NodeUserEventsController Class
@@ -3281,52 +3508,64 @@ public class NodeUserEventsController : DiGi.WebAPI.Classes.WebAPIController
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeUserEventsController
 ### Constructors
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator)'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,DiGi.Node.WebAPI.Classes.NodeSweepState,System.TimeProvider)'></a>
 
-## NodeUserEventsController\(NodeServiceState, NodePostgreSQLConverter, IUserDirectory, SecurityKeyManager, TokenRevocationStore, IAccessTokenValidator\) Constructor
+## NodeUserEventsController\(NodeServiceState, NodePostgreSQLConverter, IUserDirectory, SecurityKeyManager, TokenRevocationStore, IAccessTokenValidator, NodeSweepState, TimeProvider\) Constructor
 
 Initializes a new instance of the [NodeUserEventsController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeUserEventsController 'DiGi\.Node\.WebAPI\.Classes\.NodeUserEventsController') class\.
 
 ```csharp
-public NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null, DiGi.WebAPI.Interfaces.IAccessTokenValidator? accessTokenValidator=null);
+public NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null, DiGi.WebAPI.Interfaces.IAccessTokenValidator? accessTokenValidator=null, DiGi.Node.WebAPI.Classes.NodeSweepState? nodeSweepState=null, System.TimeProvider? timeProvider=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).nodeServiceState'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,DiGi.Node.WebAPI.Classes.NodeSweepState,System.TimeProvider).nodeServiceState'></a>
 
 `nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
 
 The settings of the running service\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).nodePostgreSQLConverter'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,DiGi.Node.WebAPI.Classes.NodeSweepState,System.TimeProvider).nodePostgreSQLConverter'></a>
 
 `nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
 
 The database of the service\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).userDirectory'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,DiGi.Node.WebAPI.Classes.NodeSweepState,System.TimeProvider).userDirectory'></a>
 
 `userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
 
 The accounts of the platform; null on a host without the user extension\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).securityKeyManager'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,DiGi.Node.WebAPI.Classes.NodeSweepState,System.TimeProvider).securityKeyManager'></a>
 
 `securityKeyManager` [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager')
 
 The keys the user sessions are signed with; null on a host without the user extension\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).tokenRevocationStore'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,DiGi.Node.WebAPI.Classes.NodeSweepState,System.TimeProvider).tokenRevocationStore'></a>
 
 `tokenRevocationStore` [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore')
 
 The revoked user sessions; null on a host without the user extension\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator).accessTokenValidator'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,DiGi.Node.WebAPI.Classes.NodeSweepState,System.TimeProvider).accessTokenValidator'></a>
 
 `accessTokenValidator` [DiGi\.WebAPI\.Interfaces\.IAccessTokenValidator](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.interfaces.iaccesstokenvalidator 'DiGi\.WebAPI\.Interfaces\.IAccessTokenValidator')
 
 The personal access tokens; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,DiGi.Node.WebAPI.Classes.NodeSweepState,System.TimeProvider).nodeSweepState'></a>
+
+`nodeSweepState` [NodeSweepState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSweepState 'DiGi\.Node\.WebAPI\.Classes\.NodeSweepState')
+
+When the timer of the sweeps last ran, or null on a host without the timer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.NodeUserEventsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,DiGi.Node.WebAPI.Classes.NodeSweepState,System.TimeProvider).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock, or null for the system clock\.
 ### Methods
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.GetAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Threading.CancellationToken)'></a>

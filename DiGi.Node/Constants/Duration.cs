@@ -121,5 +121,20 @@ namespace DiGi.Node.Constants
         /// How far back the operator's list of alarms reaches for the alarms that are over (17 §3.6); an alarm that is still open is always listed.
         /// </summary>
         public static readonly TimeSpan AlarmHistory = TimeSpan.FromDays(90);
+
+        /// <summary>
+        /// The pause between two passes of the timer of the sweeps and timely events (17 §7.2, D26).
+        /// </summary>
+        public static readonly TimeSpan SweepInterval = TimeSpan.FromSeconds(60);
+
+        /// <summary>
+        /// The time without a finished pass after which the operator is told that the timer stands (17 §3.6).
+        /// </summary>
+        public static readonly TimeSpan SweepStall = TimeSpan.FromMinutes(15);
+
+        /// <summary>
+        /// The pause between two passes of the daily work: account reconciliation, unused machines and retention.
+        /// </summary>
+        public static readonly TimeSpan DailySweep = TimeSpan.FromDays(1);
     }
 }

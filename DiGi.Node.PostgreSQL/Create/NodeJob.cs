@@ -31,7 +31,7 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlDataReader["request_id"] as Guid?,
                 npgsqlDataReader["claimed_node_id"] as Guid?,
                 npgsqlDataReader["claim_id"] as Guid?,
-                (string)npgsqlDataReader["input"],
+                npgsqlDataReader["input"] as string,
                 npgsqlDataReader["memory_limit_mib"] as int?,
                 (DiGi.Node.Enums.NodeJobStatus)(short)npgsqlDataReader["status"],
                 (DiGi.Node.Enums.NodeJobReason)(short)npgsqlDataReader["reason"],

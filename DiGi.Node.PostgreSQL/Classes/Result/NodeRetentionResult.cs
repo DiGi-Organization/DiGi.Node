@@ -16,6 +16,7 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="packageCount">The withdrawn scripts of users deleted.</param>
         /// <param name="sessionCount">The expired sessions deleted.</param>
         /// <param name="pairingCount">The finished pairings deleted.</param>
+        /// <param name="alarmCount">The operator alarms deleted.</param>
         public NodeRetentionResult(
             int jobCount,
             int noticeCount,
@@ -24,7 +25,8 @@ namespace DiGi.Node.PostgreSQL.Classes
             int accessCount,
             int packageCount,
             int sessionCount,
-            int pairingCount)
+            int pairingCount,
+            int alarmCount)
         {
             JobCount = jobCount;
             NoticeCount = noticeCount;
@@ -34,12 +36,18 @@ namespace DiGi.Node.PostgreSQL.Classes
             PackageCount = packageCount;
             SessionCount = sessionCount;
             PairingCount = pairingCount;
+            AlarmCount = alarmCount;
         }
 
         /// <summary>
         /// Gets the ended grants and invitations deleted.
         /// </summary>
         public int AccessCount { get; }
+
+        /// <summary>
+        /// Gets the operator alarms deleted.
+        /// </summary>
+        public int AlarmCount { get; }
 
         /// <summary>
         /// Gets the events deleted.

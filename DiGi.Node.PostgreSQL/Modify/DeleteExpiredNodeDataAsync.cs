@@ -16,7 +16,7 @@ namespace DiGi.Node.PostgreSQL
     {
         /// <summary>
         /// Deletes what is older than its retention period (05 §5). Run it once a day.
-        /// <para>Finished jobs go after the <c>retention.jobDays</c> of their account, and their creators are told seven days before. Events go after <c>retention.eventDays</c>, except unresolved decisions and unread security events. Revoked machines and grants go after 30 days; expired sessions, finished pairings and withdrawn scripts no job uses go at once. When the settings cannot be read, nothing is deleted, and a value outside its range counts as the nearest end of the range.</para>
+        /// <para>Finished jobs go after the <c>retention.jobDays</c> of their account, and their creators are told seven days before. Events go after <c>retention.eventDays</c>, except unresolved decisions and unread security events. Revoked machines and grants go after 30 days; expired sessions, finished pairings and withdrawn scripts no job uses go at once. Operator alarms go 90 days after they are over. When the settings cannot be read, nothing is deleted, and a value outside its range counts as the nearest end of the range.</para>
         /// </summary>
         /// <param name="npgsqlConnection">The open connection.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
@@ -112,8 +112,10 @@ namespace DiGi.Node.PostgreSQL
             // after the first answer, at the first session, or with its machine (04 §2.1 rule 4).
             string commandText_Pairing = $"DELETE FROM {Constants.TableName.Pairing} p WHERE (p.node_id IS NULL AND p.expires_at < now()) OR p.token_issued_at < now() - interval '2 minutes' OR (p.node_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM {Constants.TableName.Node} n WHERE n.id = p.node_id AND n.revoked_at IS NULL));";
 
-            int[] counts = new int[5];
-            string[] commandTexts = [commandText_Event, commandText_Access, commandText_Node, commandText_Session, commandText_Pairing];
+            string commandText_Alarm = $"DELETE FROM {Constants.TableName.Alarm} WHERE over_at < now() - interval '90 days';";
+
+            int[] counts = new int[6];
+            string[] commandTexts = [commandText_Event, commandText_Access, commandText_Node, commandText_Session, commandText_Pairing, commandText_Alarm];
             for (int i = 0; i < commandTexts.Length; i++)
             {
                 await using NpgsqlCommand npgsqlCommand = new(commandTexts[i], npgsqlConnection);
@@ -156,7 +158,7 @@ namespace DiGi.Node.PostgreSQL
                 }
             }
 
-            return new NodeRetentionResult(jobCount, noticeCount, counts[0], counts[2], counts[1], contentPaths.Count, counts[3], counts[4]);
+            return new NodeRetentionResult(jobCount, noticeCount, counts[0], counts[2], counts[1], contentPaths.Count, counts[3], counts[4], counts[5]);
         }
     }
 }

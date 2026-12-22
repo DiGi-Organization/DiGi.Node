@@ -55,6 +55,19 @@ public const string Service = "digi_node.service";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.PostgreSQL.Constants.AdvisoryLockName.Sweep'></a>
+
+## AdvisoryLockName\.Sweep Field
+
+Held for the length of a timer pass, so only one host sweeps at a time \(17 §7\.2\)\.
+
+```csharp
+public const string Sweep = "digi_node.sweep";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.PostgreSQL.Constants.FileName'></a>
 
 ## FileName Class

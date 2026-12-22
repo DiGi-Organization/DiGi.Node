@@ -14,5 +14,10 @@ namespace DiGi.Node.Constants
         /// A <c>minimumVersion</c> above the newest published release was ignored. Severity Warning.
         /// </summary>
         public const string MinimumVersionIgnored = "version.minimumIgnored";
+
+        /// <summary>
+        /// The timer of the sweeps and timely events has not finished a run for too long.
+        /// </summary>
+        public const string SweepStalled = "sweep.stalled";
     }
 }

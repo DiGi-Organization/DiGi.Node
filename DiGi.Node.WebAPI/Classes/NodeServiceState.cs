@@ -23,6 +23,7 @@ namespace DiGi.Node.WebAPI.Classes
         private readonly NodePostgreSQLConverter? nodePostgreSQLConverter;
         private readonly IUserDirectory? userDirectory;
 
+        private readonly Dictionary<string, object> alarmRaises_Pending = new(StringComparer.Ordinal);
         private Task alarmTail = Task.CompletedTask;
         private NodeConfiguration? nodeConfiguration;
         private DateTimeOffset startedAt;
@@ -143,7 +144,8 @@ namespace DiGi.Node.WebAPI.Classes
                         minimumVersion_Valid,
                         nextMinimumVersion_Valid,
                         nextMinimumVersionAt_Valid,
-                        nodeConfiguration_Temp.ReleasesDirectory);
+                        nodeConfiguration_Temp.ReleasesDirectory,
+                        nodeConfiguration_Temp.SolverVersion);
 
                     if (nodeConfiguration is not null && !nodeConfiguration.Enabled && nodeConfiguration_Temp.Enabled)
                     {
@@ -176,7 +178,7 @@ namespace DiGi.Node.WebAPI.Classes
         }
 
         /// <summary>
-        /// Raises an operator alarm in the background (17 §3.6, D92): the caller does not wait for the database, and an alarm that cannot be written is logged, never thrown. It is raised once and again only after it was over (<see cref="CloseAlarm"/>).
+        /// Raises an operator alarm in the background (17 §3.6, D92): the caller does not wait for the database, and an alarm that cannot be written is logged, never thrown. It is raised once and again only after it was over (<see cref="CloseAlarm"/>). While a raise of the same key is still waiting to be written, a further one adds nothing, so a condition that repeats with every request cannot queue work without end.
         /// </summary>
         /// <param name="key">What the alarm is about, one of <see cref="DiGi.Node.Constants.AlarmKey"/>.</param>
         /// <param name="nodeEventSeverity">How important the alarm is.</param>
@@ -197,7 +199,12 @@ namespace DiGi.Node.WebAPI.Classes
                 return;
             }
 
-            Enqueue(() => nodePostgreSQLConverter.CloseNodeOperatorAlarmAsync(key));
+            lock (@lock)
+            {
+                // A raise that follows this close has to be written after it.
+                alarmRaises_Pending.Remove(key);
+                Enqueue(() => nodePostgreSQLConverter.CloseNodeOperatorAlarmAsync(key));
+            }
         }
 
         private void Raise(string key, NodeEventSeverity nodeEventSeverity, JsonObject data, IEnumerable<int>? operatorUserIds)
@@ -210,7 +217,33 @@ namespace DiGi.Node.WebAPI.Classes
 
             // The accounts are read now: the file may change before the alarm is written.
             int[]? operatorUserIds_Temp = operatorUserIds is null ? null : [.. operatorUserIds];
-            Enqueue(() => nodePostgreSQLConverter.RaiseNodeOperatorAlarmAsync(userDirectory, operatorUserIds_Temp, key, nodeEventSeverity, data));
+            lock (@lock)
+            {
+                // The mark of this raise: a close may let a newer one of the same key wait, whose mark this one must not take away.
+                object mark = new();
+                if (!alarmRaises_Pending.TryAdd(key, mark))
+                {
+                    return;
+                }
+
+                Enqueue(async () =>
+                {
+                    try
+                    {
+                        await nodePostgreSQLConverter.RaiseNodeOperatorAlarmAsync(userDirectory, operatorUserIds_Temp, key, nodeEventSeverity, data);
+                    }
+                    finally
+                    {
+                        lock (@lock)
+                        {
+                            if (alarmRaises_Pending.TryGetValue(key, out object? mark_Pending) && ReferenceEquals(mark_Pending, mark))
+                            {
+                                alarmRaises_Pending.Remove(key);
+                            }
+                        }
+                    }
+                });
+            }
         }
 
         // One after the other, so an alarm that is raised and then ended cannot be written in the other order. The work never throws.

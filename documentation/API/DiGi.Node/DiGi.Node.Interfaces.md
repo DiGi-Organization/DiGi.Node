@@ -3,6 +3,50 @@
 ## DiGi\.Node\.Interfaces Namespace
 ### Interfaces
 
+<a name='DiGi.Node.Interfaces.INodeMailSender'></a>
+
+## INodeMailSender Interface
+
+The seam to the mail queue \(D40, 17 §7\.2\): it takes the events of an account that may be mailed\. Combining, limits and retries happen behind it\. Until the mail service exists, a sender that takes nothing is registered\.
+
+```csharp
+public interface INodeMailSender
+```
+### Methods
+
+<a name='DiGi.Node.Interfaces.INodeMailSender.SendAsync(DiGi.Node.Classes.NodeUser,System.Collections.Generic.List_DiGi.Node.Classes.NodeEvent_,System.Threading.CancellationToken)'></a>
+
+## INodeMailSender\.SendAsync\(NodeUser, List\<NodeEvent\>, CancellationToken\) Method
+
+Takes the pending events of one account over into the mail queue\.
+
+```csharp
+System.Threading.Tasks.Task<System.Collections.Generic.List<System.Guid>?> SendAsync(DiGi.Node.Classes.NodeUser nodeUser, System.Collections.Generic.List<DiGi.Node.Classes.NodeEvent> nodeEvents, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.Interfaces.INodeMailSender.SendAsync(DiGi.Node.Classes.NodeUser,System.Collections.Generic.List_DiGi.Node.Classes.NodeEvent_,System.Threading.CancellationToken).nodeUser'></a>
+
+`nodeUser` [NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser')
+
+The account and its address\.
+
+<a name='DiGi.Node.Interfaces.INodeMailSender.SendAsync(DiGi.Node.Classes.NodeUser,System.Collections.Generic.List_DiGi.Node.Classes.NodeEvent_,System.Threading.CancellationToken).nodeEvents'></a>
+
+`nodeEvents` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeEvent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEvent 'DiGi\.Node\.Classes\.NodeEvent')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The events that are not mailed yet, oldest first\.
+
+<a name='DiGi.Node.Interfaces.INodeMailSender.SendAsync(DiGi.Node.Classes.NodeUser,System.Collections.Generic.List_DiGi.Node.Classes.NodeEvent_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The events the sender took, which are not handed to it again; null or empty for none\.
+
 <a name='DiGi.Node.Interfaces.INodeObject'></a>
 
 ## INodeObject Interface

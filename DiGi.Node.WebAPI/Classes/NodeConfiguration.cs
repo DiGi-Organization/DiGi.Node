@@ -34,6 +34,9 @@ namespace DiGi.Node.WebAPI.Classes
         [JsonInclude, JsonPropertyName(nameof(ReleasesDirectory))]
         private readonly string? releasesDirectory;
 
+        [JsonInclude, JsonPropertyName(nameof(SolverVersion))]
+        private readonly int? solverVersion;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeConfiguration"/> class.
         /// </summary>
@@ -45,6 +48,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="nextMinimumVersion">The version the minimum version is raised to.</param>
         /// <param name="nextMinimumVersionAt">The date and time the minimum version is raised at.</param>
         /// <param name="releasesDirectory">The folder of the published releases, absolute or relative to the folder of the extension.</param>
+        /// <param name="solverVersion">The solver version the server checks results with, or null to leave the solver versions alone.</param>
         public NodeConfiguration(
             bool enabled,
             IEnumerable<int>? operatorUserIds,
@@ -53,7 +57,8 @@ namespace DiGi.Node.WebAPI.Classes
             string? minimumVersion,
             string? nextMinimumVersion,
             DateTimeOffset? nextMinimumVersionAt,
-            string? releasesDirectory)
+            string? releasesDirectory,
+            int? solverVersion = null)
             : base()
         {
             this.enabled = enabled;
@@ -64,6 +69,7 @@ namespace DiGi.Node.WebAPI.Classes
             this.nextMinimumVersion = nextMinimumVersion;
             this.nextMinimumVersionAt = nextMinimumVersionAt;
             this.releasesDirectory = releasesDirectory;
+            this.solverVersion = solverVersion;
         }
 
         /// <summary>
@@ -83,6 +89,7 @@ namespace DiGi.Node.WebAPI.Classes
                 nextMinimumVersion = nodeConfiguration.nextMinimumVersion;
                 nextMinimumVersionAt = nodeConfiguration.nextMinimumVersionAt;
                 releasesDirectory = nodeConfiguration.releasesDirectory;
+                solverVersion = nodeConfiguration.solverVersion;
             }
         }
 
@@ -142,5 +149,11 @@ namespace DiGi.Node.WebAPI.Classes
         /// </summary>
         [JsonIgnore]
         public string? ReleasesDirectory => releasesDirectory;
+
+        /// <summary>
+        /// Gets the solver version the server checks results with, or null to leave the solver versions alone. A system package made for another version is disabled when the service sees it (D102, 06 §5.1).
+        /// </summary>
+        [JsonIgnore]
+        public int? SolverVersion => solverVersion;
     }
 }

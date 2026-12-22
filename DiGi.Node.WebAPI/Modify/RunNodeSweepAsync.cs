@@ -1,0 +1,104 @@
+﻿using DiGi.Node.Classes;
+using DiGi.Node.Interfaces;
+using DiGi.Node.PostgreSQL.Classes;
+using DiGi.Node.WebAPI.Classes;
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace DiGi.Node.WebAPI
+{
+    public static partial class Modify
+    {
+        /// <summary>
+        /// Runs one pass of the timer (17 §7.2): old script versions, the sweeps of 05 §4 for everybody, lapsed keys and the events only time causes, the pending mail, and once a day the account reconciliation, unused machines and retention.
+        /// <para>Only one pass runs at a time, also across hosts. While the node features are off only the daily work runs. In the startup grace no lease and no window ends and no machine is told about. While everything is stopped nobody is told that a job cannot start or waits.</para>
+        /// </summary>
+        /// <param name="nodePostgreSQLConverter">The database of the service.</param>
+        /// <param name="nodeServiceState">The settings of the running service.</param>
+        /// <param name="nodeSweepState">Where the times of the passes are kept.</param>
+        /// <param name="nodeHeartbeatSignal">The held heartbeats, to read which machines are connected.</param>
+        /// <param name="nodeMailSender">The seam to the mail queue.</param>
+        /// <param name="userDirectory">The accounts of the platform, or null; without it no account is reconciled.</param>
+        /// <param name="timeProvider">The clock.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>True when the pass finished; false when another pass runs or the database is not available.</returns>
+        public static async Task<bool> RunNodeSweepAsync(
+            this NodePostgreSQLConverter nodePostgreSQLConverter,
+            NodeServiceState nodeServiceState,
+            NodeSweepState nodeSweepState,
+            NodeHeartbeatSignal nodeHeartbeatSignal,
+            INodeMailSender nodeMailSender,
+            IUserDirectory? userDirectory,
+            TimeProvider timeProvider,
+            CancellationToken cancellationToken = default)
+        {
+            // Read first: switching the service on again restarts the grace.
+            NodeConfiguration nodeConfiguration = nodeServiceState.NodeConfiguration;
+
+            await using NodeSweepLock? nodeSweepLock = await nodePostgreSQLConverter.NodeSweepLockAsync(cancellationToken: cancellationToken);
+            if (nodeSweepLock is null)
+            {
+                return false;
+            }
+
+            if (nodeConfiguration.Enabled)
+            {
+                // Before the sweep, which cancels the waiting jobs of a disabled script.
+                await nodePostgreSQLConverter.DisableOutdatedNodePackagesAsync(nodeConfiguration.SolverVersion, cancellationToken: cancellationToken);
+
+                for (int i = 0; i < 100; i++)
+                {
+                    NodeSweepResult? nodeSweepResult = await nodePostgreSQLConverter.SweepNodeJobsAsync(null, nodeServiceState.NodeStartupGrace, cancellationToken: cancellationToken);
+                    if (nodeSweepResult is null || !nodeSweepResult.HasMore)
+                    {
+                        break;
+                    }
+                }
+
+                await nodePostgreSQLConverter.LapseNodePendingKeysAsync(cancellationToken: cancellationToken);
+
+                if (!nodeServiceState.NodeStartupGrace.IsActive)
+                {
+                    await nodePostgreSQLConverter.InsertNodeMachineTimelyEventsAsync(cancellationToken: cancellationToken);
+                }
+
+                if (await nodePostgreSQLConverter.IsNodeServiceStoppedAsync(cancellationToken: cancellationToken) == false)
+                {
+                    await nodePostgreSQLConverter.InsertNodeLongWaitingJobEventsAsync(cancellationToken: cancellationToken);
+                    await nodePostgreSQLConverter.InsertNodeCannotStartEventsAsync(nodeServiceState, nodeHeartbeatSignal, timeProvider, cancellationToken);
+                }
+
+                List<(NodeUser NodeUser, List<NodeEvent> NodeEvents)>? pending = await nodePostgreSQLConverter.NodePendingMailEventsAsync(cancellationToken: cancellationToken);
+                foreach ((NodeUser nodeUser, List<NodeEvent> nodeEvents) in pending ?? [])
+                {
+                    List<Guid>? ids = await nodeMailSender.SendAsync(nodeUser, nodeEvents, cancellationToken);
+                    if (ids is { Count: > 0 })
+                    {
+                        await nodePostgreSQLConverter.SetNodeEventsEmailedAsync(ids, cancellationToken: cancellationToken);
+                    }
+                }
+            }
+
+            DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
+            if (nodeSweepState.LastDailyAt is not DateTimeOffset lastDailyAt || dateTimeOffset - lastDailyAt >= DiGi.Node.Constants.Duration.DailySweep)
+            {
+                await nodePostgreSQLConverter.ReconcileNodeAccountsAsync(userDirectory, cancellationToken: cancellationToken);
+                await nodePostgreSQLConverter.RevokeUnusedNodeKeysAsync(cancellationToken: cancellationToken);
+                await nodePostgreSQLConverter.DeleteExpiredNodeDataAsync(cancellationToken: cancellationToken);
+                nodeSweepState.LastDailyAt = dateTimeOffset;
+            }
+
+            // The first pass also ends an alarm left open before a restart.
+            bool isStalled = nodeSweepState.LastCompletedAt is null || nodeSweepState.IsNodeSweepStalled(dateTimeOffset);
+            nodeSweepState.LastCompletedAt = dateTimeOffset;
+            if (isStalled)
+            {
+                nodeServiceState.CloseAlarm(DiGi.Node.Constants.AlarmKey.SweepStalled);
+            }
+
+            return true;
+        }
+    }
+}

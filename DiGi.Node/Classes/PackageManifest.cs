@@ -61,6 +61,9 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(Limits))]
         private readonly PackageLimits? limits;
 
+        [JsonInclude, JsonPropertyName(nameof(SolverVersion))]
+        private readonly int? solverVersion;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="PackageManifest"/> class.
         /// </summary>
@@ -80,6 +83,7 @@ namespace DiGi.Node.Classes
         /// <param name="packageRequirements">The machine requirements.</param>
         /// <param name="packageResources">The reserved resources.</param>
         /// <param name="packageLimits">The limits.</param>
+        /// <param name="solverVersion">The version of the solver whose results a server step checks, or null for a package no step checks.</param>
         public PackageManifest(
             string? name,
             string? version,
@@ -96,7 +100,8 @@ namespace DiGi.Node.Classes
             PackageExecution? packageExecution,
             PackageRequirements? packageRequirements,
             PackageResources? packageResources,
-            PackageLimits? packageLimits)
+            PackageLimits? packageLimits,
+            int? solverVersion = null)
             : base()
         {
             this.name = name;
@@ -115,6 +120,7 @@ namespace DiGi.Node.Classes
             requirements = Core.Query.Clone(packageRequirements);
             resources = Core.Query.Clone(packageResources);
             limits = Core.Query.Clone(packageLimits);
+            this.solverVersion = solverVersion;
         }
 
         /// <summary>
@@ -142,6 +148,7 @@ namespace DiGi.Node.Classes
                 requirements = Core.Query.Clone(packageManifest.requirements);
                 resources = Core.Query.Clone(packageManifest.resources);
                 limits = Core.Query.Clone(packageManifest.limits);
+                solverVersion = packageManifest.solverVersion;
             }
         }
 
@@ -249,5 +256,11 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public PackageLimits? Limits => Core.Query.Clone(limits);
+
+        /// <summary>
+        /// Gets the version of the solver whose results a server step checks, or null for a package no step checks (D102, 06 §5.1). The server disables a package made for another solver version than its own.
+        /// </summary>
+        [JsonIgnore]
+        public int? SolverVersion => solverVersion;
     }
 }

@@ -25,6 +25,31 @@ the relay calls. Route and parameter names below are the proposal. Once a route 
 - `CancellationToken` last in every action and passed through to the converter.
 - Enums travel as integers (`Coding - WebAPI Contracts.md`, client checklist).
 
+### 1.1 As built in `DiGi.Node.WebAPI` ([DiGi.Node#6](https://github.com/DiGi-Organization/DiGi.Node/issues/6))
+The classes of `DiGi.Node` (`Classes/Request`, `Classes/Result`) are the contract: a client references them and never writes the names by
+hand. Where this document and the classes differ, the classes are right.
+
+- **Names are PascalCase,** in bodies and in the answers. The braces in the tables and diagrams below name the fields, not their spelling.
+  An answer carries `_type`. A request needs none: the server rebuilds the body against the contract of the route, keeps only its members and
+  refuses a value of another kind or a control character.
+- **One request and one answer class per route:** `NodeHeartbeatRequest` → `NodeHeartbeatResult`, `NodeJobCompleteRequest` → `NodeJobStateResult`, and so on. A refusal is
+  `NodeErrorResult { Code, Message }` with a code of `Constants.NodeErrorCode`; 426 is `NodeUpdateRequiredResult { MinimumVersion }`.
+- **Heartbeat:** the answer names each cancel with its reason in `NodeJobCancellations`, and `Code` says why nothing is handed out. The request also carries `RuntimeApi`,
+  which the claim compares with the manifest (§7).
+- **`fail`, `canceled`, `abandon`:** the reason is a `NodeJobReason` number. The broker's summary is `ActivityJson`, JSON text, on `complete`, `fail` and `canceled`.
+- **Notification preferences:** `NodeNotificationPreferenceSet`, one entry per category with its channels, read and written whole.
+- **Publish** (`POST node/admin/packages`): `{ Signature, Content }`, `Content` being the ZIP in Base64. The signed manifest is inside the ZIP.
+  `GET node/packages/{sha256}/manifest` answers `{ Manifest, Signature }`.
+- **Run again** (`rerun`): `{ PackageId?, RequestId? }`. A repeated `RequestId` returns the job it already made.
+- **Operator routes:** `alarms`, `settings`, `stop`, `resume`, `packages/{id}/stop` and `accounts/{userId}/disconnect` exist. The machine and job lists, dispute clearing and
+  package withdrawal are [DiGi.Node#16](https://github.com/DiGi-Organization/DiGi.Node/issues/16).
+- **Counters of §8 per hour or minute,** the code lookups and the pairing lockout live in the memory of the one host process, so a restart starts them again.
+- **Publishing and releases:** the release public key is configuration, committed empty, so publishing is refused until the owner sets it. Without
+  `release.json` in `ReleasesDirectory`, `GET node/releases/current` answers 404.
+- **Not built yet:** sharing (access, invitations, hand back from the web), `node/user/ai/…`, approve and deny, models, setups, estimates, workflows, artifacts and the script routes.
+- **Known limits:** a `canceled` that arrives after the job has returned to `Queued` answers 409 and its activity is not stored; the kill switch does not refuse `resume` of a job the
+  machine already holds; the event feed pages forward only (`after`).
+
 ## 2. Pairing
 Modelled on the OAuth 2.0 Device Authorization Grant (RFC 8628): the device never handles the user's password or
 session.
@@ -182,19 +207,19 @@ full sends one whenever **5 s** have passed without a progress post, because tho
 
 Request:
 ```json
-{ "appVersion": "0.1.3", "workerVersion": "0.1.3", "runtimeVersion": "10.0.1",
-  "machineName": "JAKUB-WS", "displayName": "Studio workstation",
-  "state": 1, "busyReason": 0, "sandboxOk": true, "jobs": [ { "jobId": "5b0c…", "claimId": "e91d…" } ],
-  "budget": { "threads": 24, "memoryMiB": 39321, "diskGiB": 50, "maxConcurrentJobs": 0 }, "availableMemoryMiB": 30210, "cpuPercent": 62,
-  "specificationHash": "6c1f…", "specification": null, "onBattery": false, "downKbps": 48000, "rttMs": 31,
-  "settings": { "maxCpuPercent": 75, "maxMemoryPercent": 60, "onlyWhenIdle": false, "runOnBattery": false, "acceptSharedJobs": false, "ownerJobsFirst": true } }
+{ "AppVersion": "0.1.3", "WorkerVersion": "0.1.3", "RuntimeVersion": "10.0.1",
+  "MachineName": "JAKUB-WS", "DisplayName": "Studio workstation",
+  "State": 1, "BusyReason": 0, "SandboxOk": true, "NodeHeldJobs": [ { "JobId": "5b0c…", "ClaimId": "e91d…" } ],
+  "Budget": { "Threads": 24, "MemoryMiB": 39321, "DiskGiB": 50, "MaxConcurrentJobs": 0 }, "AvailableMemoryMiB": 30210, "CpuPercent": 62,
+  "SpecificationHash": "6c1f…", "Specification": null, "OnBattery": false, "DownKbps": 48000, "RttMs": 31,
+  "Settings": { "MaxCpuPercent": 75, "MaxMemoryPercent": 60, "OnlyWhenIdle": false, "RunOnBattery": false, "AcceptSharedJobs": false, "OwnerJobsFirst": true } }
 ```
 Response:
 ```json
-{ "jobAvailable": true, "cancelJobIds": [], "minimumVersion": "0.1.0", "latestVersion": "0.1.4", "minimumWindowsBuild": 26100,
-  "nextMinimumVersion": null, "nextMinimumVersionAt": null, "problemReportAddress": null,
-  "nextHeartbeatSeconds": 15, "maxWaitSeconds": 10, "displayName": "Studio workstation", "keyListSerial": 7, "accessSerial": 4, "eventSerial": 112,
-  "leaseSeconds": 120, "resumeWindowSeconds": 600, "resumeLimitSeconds": 86400, "specificationRequested": false, "consentRequested": false }
+{ "JobAvailable": true, "NodeJobCancellations": [], "MinimumVersion": "0.1.0", "LatestVersion": "0.1.4", "MinimumWindowsBuild": 26100,
+  "NextMinimumVersion": null, "NextMinimumVersionAt": null, "ProblemReportAddress": null,
+  "NextHeartbeatSeconds": 15, "MaxWaitSeconds": 10, "DisplayName": "Studio workstation", "KeyListSerial": 7, "AccessSerial": 4, "EventSerial": 112,
+  "LeaseSeconds": 120, "ResumeWindowSeconds": 600, "ResumeLimitSeconds": 86400, "SpecificationRequested": false, "ConsentRequested": false }
 ```
 
 - `sandboxOk` is the result of the last canary ([07 §4.3](07%20-%20Security.md#43-the-canary-every-tray-start-and-after-every-update)). A node that reports anything but `true` gets no jobs:
@@ -249,13 +274,13 @@ The tray describes the machine so that the user can decide which scripts to run 
 and so that the claim never gives a machine a job it cannot run (§4, [06 §2.1](06%20-%20Script%20Execution%20and%20Packages.md#21-requirements)).
 
 ```json
-"specification": {
-  "cpu": { "model": "AMD Ryzen 9 7950X 16-Core Processor", "physicalCores": 16, "logicalProcessors": 32, "baseClockMHz": 4500 },
-  "memoryMiB": 65536,
-  "gpus": [ { "name": "NVIDIA GeForce RTX 5090", "vendor": "NVIDIA", "dedicatedMemoryMiB": 32768, "direct3D12": true } ],
-  "freeDiskGiB": 812, "osVersion": "Windows 11 Pro 24H2 (26100)", "osBuild": 26100, "osUpdatedAt": "2026-12-09",
-  "dotNetRuntime": "10.0.1", "hasBattery": false,
-  "benchmark": { "singleThread": 1480, "multiThread": 31200, "threads": 24, "version": 1, "measuredAt": "2026-12-17T08:12:00+01:00" } }
+"Specification": {
+  "Cpu": { "Model": "AMD Ryzen 9 7950X 16-Core Processor", "PhysicalCores": 16, "LogicalProcessors": 32, "BaseClockMHz": 4500 },
+  "MemoryMiB": 65536,
+  "Gpus": [ { "Name": "NVIDIA GeForce RTX 5090", "Vendor": "NVIDIA", "DedicatedMemoryMiB": 32768, "Direct3D12": true } ],
+  "FreeDiskGiB": 812, "OsVersion": "Windows 11 Pro 24H2 (26100)", "OsBuild": 26100, "OsUpdatedAt": "2026-12-09",
+  "DotNetRuntime": "10.0.1", "HasBattery": false,
+  "Benchmark": { "SingleThread": 1480, "MultiThread": 31200, "Threads": 24, "Version": 1, "MeasuredAt": "2026-12-17T08:12:00+01:00" } }
 ```
 
 | Field | Source (no administrator rights, no WMI) | Shown as |
@@ -391,23 +416,23 @@ The machine list shows how busy each machine is right now, as a bar from 0 to 10
 | `GET node/models/requests?wait=`, `POST node/models/requests/{id}/chunks` (track M) | The tray fetches a model call of its own account and returns the answer, only while its setting `OfferModel` is on | Held in memory only; one at a time; 4 MiB and 10 minutes. Fields, order and repeats: [23 §5.1](23%20-%20Own%20AI%20Models.md#51-the-chunk-protocol-d119) |
 | `GET node/access` | The node's owners and members (`accessId`, `acceptedAt`, role, masked e-mail) and grant options | For the tray's window and its approval prompt ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). An account that waits for approval comes with its full address |
 | `PUT node/access/approved` | `{ consent, challenge, signature }`; `consent` is a JSON string `{ acceptSharedJobs, approved: [ { accessId, acceptedAt } ] }` with the whole local list | Signed with the node key (§2.6). Sent when the list, the setting or the grants change, and when a heartbeat answers `consentRequested`. An entry whose `acceptedAt` is not the grant's current one is ignored |
-| `GET node/packages/{sha256}` | Download a package ZIP | Only packages referenced by a job this node holds a lease on (404 otherwise). Immutable: `Cache-Control: immutable`, `ETag` = the hash, `Accept-Ranges: bytes`, so an interrupted download continues ([16 §8.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#84-packages-on-a-slow-link)) |
+| `GET node/packages/{sha256}` | Download a package ZIP | Only packages referenced by a job this node holds a lease on (404 otherwise). Immutable: `Cache-Control: private, immutable`, `ETag` = the hash, `Accept-Ranges: bytes`, so an interrupted download continues ([16 §8.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#84-packages-on-a-slow-link)) |
 | `GET node/packages/{sha256}/manifest` | Signed manifest | Verified before the ZIP is used ([06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package)) |
 
 `complete`, `fail`, `canceled` and `abandon` also carry `measures`: what the job really used ([25 §1](25%20-%20Runs%20and%20Results.md#1-what-every-job-records-d126), D126). A missing or unreadable value is stored as `NULL` and never refuses the call.
 
 ### 4.1 Claim response
 ```json
-{ "jobId": "5b0c…", "claimId": "e91d…", "leaseSeconds": 120, "resumeWindowSeconds": 600, "resumeLimitSeconds": 86400,
-  "jobOwner": { "isNodeOwner": false, "maskedEmail": "a…@…pl", "accessId": "c210…", "acceptedAt": "2026-12-16T09:12:00Z" },
-  "checkpointJson": null, "checkpointSeq": 0, "attempt": 1,
-  "package": { "sha256": "9f2e…", "manifestSha256": "41aa…", "trust": 1, "entryPoint": "DiGi.Node.Packages.Solar.SolveTask" },
-  "inputJson": "{ \"countyIds\": [1201], \"radii\": [0,50,100] }",
-  "capabilities": ["gis.read"],
-  "jobToken": "digi_job_…", "jobTokenExpiresAt": "2026-12-16T14:05:00Z",
-  "execution": { "idempotent": true, "maxAttempts": 5, "checkpoints": false },
-  "limits": { "wallClockMinutes": 720, "memoryMiB": 16384, "maxCpuPercent": 75 },
-  "reservation": { "threads": 16, "memoryMiB": 16384, "diskGiB": 2, "processes": 1 } }
+{ "JobId": "5b0c…", "ClaimId": "e91d…", "LeaseSeconds": 120, "ResumeWindowSeconds": 600, "ResumeLimitSeconds": 86400,
+  "JobOwner": { "IsNodeOwner": false, "MaskedEmail": "a…@…pl", "AccessId": "c210…", "AcceptedAt": "2026-12-16T09:12:00Z" },
+  "CheckpointJson": null, "CheckpointSeq": 0, "Attempt": 1,
+  "Package": { "Sha256": "9f2e…", "ManifestSha256": "41aa…", "Trust": 1, "EntryPoint": "DiGi.Node.Packages.Solar.SolveTask" },
+  "InputJson": "{ \"countyIds\": [1201], \"radii\": [0,50,100] }",
+  "Capabilities": ["gis.read"],
+  "JobToken": "digi_job_…", "JobTokenExpiresAt": "2026-12-16T14:05:00Z",
+  "Execution": { "Idempotent": true, "MaxAttempts": 5, "Checkpoints": false },
+  "Limits": { "WallClockMinutes": 720, "MemoryMiB": 16384, "MaxCpuPercent": 75 },
+  "Reservation": { "Threads": 16, "MemoryMiB": 16384, "DiskGiB": 2, "Processes": 1 } }
 ```
 
 ### 4.2 The job token
@@ -544,7 +569,7 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `POST node/user/events/read` | `{ ids[] }` or `{ upTo }`: mark the caller's own events as read; other ids are ignored. A decision stays in the banner until it is resolved |
 | `GET node/user/notifications/preferences`, `POST node/user/notifications/preferences` | Where each category also goes; security cannot be muted ([17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)) |
 | `POST node/user/jobs/{id}/rerun` | "Run again" for an `Expired`, `Failed` or `Canceled` job: a new job with the same input and `resumeFromJobId`. If its package version is disabled, the answer is 409 with the newest one; sending that as `packageId` starts it from the beginning, without a checkpoint (D102, [06 §5.1](06%20-%20Script%20Execution%20and%20Packages.md#51-how-long-old-versions-stay-usable-d102)) |
-| `GET node/user/jobs?state=&take=` | **`node.read`**. Jobs with progress. `take` at most 200 (50 by default) |
+| `GET node/user/jobs?state=&take=` | **`node.read`**. Jobs with progress, without their input, checkpoint and result, which `{id}` carries. `take` at most 200 (50 by default) |
 | `GET node/user/jobs/{id}` | **`node.read`**. One job, with its last log lines and result |
 | `POST node/user/jobs/{id}/cancel` | **`node.run`** (phase 3). Cancel |
 | `POST node/user/jobs/{id}/approve`, `POST node/user/jobs/{id}/deny` | Answer a model's request that waits in `AwaitingApproval` ([19 §5](19%20-%20AI%20Permissions.md#5-asking)). Session only |

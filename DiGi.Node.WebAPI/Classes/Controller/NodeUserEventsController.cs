@@ -35,6 +35,8 @@ namespace DiGi.Node.WebAPI.Classes
         private readonly DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore;
 
         private readonly DiGi.WebAPI.Interfaces.IAccessTokenValidator? accessTokenValidator;
+        private readonly NodeSweepState? nodeSweepState;
+        private readonly TimeProvider timeProvider;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeUserEventsController"/> class.
@@ -45,13 +47,17 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="securityKeyManager">The keys the user sessions are signed with; null on a host without the user extension.</param>
         /// <param name="tokenRevocationStore">The revoked user sessions; null on a host without the user extension.</param>
         /// <param name="accessTokenValidator">The personal access tokens; null on a host without the user extension.</param>
+        /// <param name="nodeSweepState">When the timer of the sweeps last ran, or null on a host without the timer.</param>
+        /// <param name="timeProvider">The clock, or null for the system clock.</param>
         public NodeUserEventsController(
             NodeServiceState nodeServiceState,
             NodePostgreSQLConverter nodePostgreSQLConverter,
             IUserDirectory? userDirectory = null,
             DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager = null,
             DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore = null,
-            DiGi.WebAPI.Interfaces.IAccessTokenValidator? accessTokenValidator = null)
+            DiGi.WebAPI.Interfaces.IAccessTokenValidator? accessTokenValidator = null,
+            NodeSweepState? nodeSweepState = null,
+            TimeProvider? timeProvider = null)
         {
             this.nodeServiceState = nodeServiceState;
             this.nodePostgreSQLConverter = nodePostgreSQLConverter;
@@ -59,6 +65,8 @@ namespace DiGi.Node.WebAPI.Classes
             this.securityKeyManager = securityKeyManager;
             this.tokenRevocationStore = tokenRevocationStore;
             this.accessTokenValidator = accessTokenValidator;
+            this.nodeSweepState = nodeSweepState;
+            this.timeProvider = timeProvider ?? TimeProvider.System;
         }
 
         /// <summary>
@@ -124,9 +132,8 @@ namespace DiGi.Node.WebAPI.Classes
                 }
             }
 
-            // TODO [OperatorAlarm] 17 §3.6: "NodeSweepService has not finished a run for 15 minutes" (Warning) is checked here, because a
-            // sweep that hangs cannot report itself. Remove when NodeSweepService (stage 9) records the time of its last run: read that time
-            // here and raise the alarm through nodeServiceState.RaiseAlarm (a new key in DiGi.Node.Constants.AlarmKey), and end it with CloseAlarm.
+            CheckSweep();
+
             int count = Math.Clamp(take ?? DiGi.Node.Constants.Limit.DefaultTake, 1, DiGi.Node.Constants.Limit.MaxTake);
 
             // A token never gets a Security event: it tells about new countries, keys and tokens, which helps a thief and no calculation.
@@ -162,6 +169,8 @@ namespace DiGi.Node.WebAPI.Classes
             {
                 return nodeErrorContentResult;
             }
+
+            CheckSweep();
 
             NodeEventSummaryResult? nodeEventSummaryResult = await nodePostgreSQLConverter.NodeEventSummaryAsync(nodeUser.UserId, cancellationToken: cancellationToken);
             if (nodeEventSummaryResult is null)
@@ -263,6 +272,22 @@ namespace DiGi.Node.WebAPI.Classes
             }
 
             return (await userDirectory.TryGetUserAsync(email, cancellationToken: cancellationToken), isSession);
+        }
+
+        // A sweep that hangs cannot report itself, so the request that reads the events checks the time of its last run (17 §3.6). The
+        // alarm is raised once; the sweep ends it when it finishes a run again.
+        private void CheckSweep()
+        {
+            if (nodeSweepState.IsNodeSweepStalled(timeProvider.GetUtcNow()))
+            {
+                System.Text.Json.Nodes.JsonObject data_Alarm = new()
+                {
+                    ["alarm"] = "NodeSweepService has not finished a run for 15 minutes",
+                    ["step"] = "sweep",
+                };
+
+                nodeServiceState.RaiseAlarm(DiGi.Node.Constants.AlarmKey.SweepStalled, NodeEventSeverity.Warning, data_Alarm);
+            }
         }
 
         /// <summary>

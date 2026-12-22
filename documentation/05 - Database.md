@@ -91,6 +91,15 @@ Choices made while building where this document left room or two of its rules me
 - **An unreadable user database is not "no accounts":** `IUserDirectory.ExistingUserIdsAsync` answers `null`, and nothing is marked or deleted.
 - **E-mail copies** are refreshed by the account id only, never compared.
 
+### 1.6 `NodeSweepService`, as built in `DiGi.Node.WebAPI` ([DiGi.Node#6](https://github.com/DiGi-Organization/DiGi.Node/issues/6))
+- **One pass every 60 s,** by one process only: a transaction advisory lock taken with `pg_try_advisory_xact_lock`, and a host that does not get it skips the pass.
+- **Every pass, while `Enabled` is `true`:** disable old system packages ([06 §5.1](06%20-%20Script%20Execution%20and%20Packages.md#51-how-long-old-versions-stay-usable-d102)), move the jobs (§4), let unconfirmed keys lapse,
+  write the events about a silent or returning machine (not during the grace after a start), then the events about waiting jobs (not while a "Stop now" is active), then e-mail.
+- **Once a day, also while the kill switch is off:** the reconciliation (§1.2), keys unused for 90 days, and retention (§5), alarms over for more than 90 days included.
+- **E-mail goes through `INodeMailSender`,** and only a sender that sends nothing is registered: no mail leaves until a host registers a real one.
+- **A stalled sweep** (no pass for 15 minutes) raises the alarm `sweep.stalled` from the event routes a page asks, because a stopped service cannot report itself.
+- **A busy machine counts as able to start** a job, so "cannot start" is said only when no machine could take it even when free.
+
 ## 2. Tables
 ### `node.node`
 | Column | Type | Notes |
@@ -147,7 +156,7 @@ Indexes: `(user_id) WHERE revoked_at IS NULL` for "machines shared with me"; `(n
 
 ### `node.pairing`
 `device_code_hash text PK`, `user_code text UNIQUE`, `machine_name`, `os_version`, `app_version`, `request_ip_country`,
-`public_key`, `key_kind`, `expires_at`, `approved_user_id NULL`, `approved_email NULL`, `approved_name NULL`, `node_id NULL`,
+`public_key`, `key_kind`, `hardware jsonb` (handed to the machine at approval), `expires_at`, `approved_user_id NULL`, `approved_email NULL`, `approved_name NULL`, `node_id NULL`,
 `token_issued_at NULL`. A row is deleted at the node's first session, 2 minutes after `token_issued_at`, or on expiry,
 so a lost token answer can be repeated
 ([16 §6.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#64-credentials-and-pairing-survive-a-power-cut)).
@@ -163,6 +172,7 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 |---|---|---|
 | `id` | `uuid` PK | |
 | `sha256` | `text NOT NULL UNIQUE` | Hash of the ZIP; the content address |
+| `manifest_bytes` | `bytea` | The signed bytes of the manifest, served as they are: `jsonb` writes a document back differently |
 | `name`, `version` | `text NOT NULL` | `UNIQUE (name, version, owner_user_id) NULLS NOT DISTINCT` (`Coding - PostgreSQL.md` §2) |
 | `owner_user_id`, `owner_email` | `integer NULL`, `text NULL` | The account and its display copy (§1.1); `NULL` for a system package |
 | `trust` | `smallint NOT NULL` | `PackageTrust`: `Undefined = 0`, `System = 1`, `User = 2` |
@@ -275,6 +285,10 @@ The user's AI permissions, one row per subject, and the pause switch: [19 §7](1
 ### `node.service_stop`
 `id uuid` PK, `stopped_at`, `stop_reason text`, `resumed_at NULL`, `resume_reason text NULL`. One row per "Stop now, everything" ([04 §5.1](04%20-%20Node%20Protocol.md#51-stop-now-d93)); a unique index allows one row
 without `resumed_at`, and while it exists nothing is claimed and user routes answer `503 NodeServiceDisabled`. The rows are kept as a record.
+
+### `node.alarm`
+The operator alarms ([17 §3.6](17%20-%20User%20Information%20and%20Notifications.md#36-operator-alarms-d92)): `id uuid` PK, `key text` (what is wrong), `severity`, `raised_at`, `over_at NULL`, `data jsonb`. A unique index on `key`
+where `over_at IS NULL` keeps one open alarm per cause. Each account of `OperatorUserIds` also gets an event. An alarm over for more than 90 days is deleted.
 
 ### `node.job_log`
 `job_id uuid` FK cascade, `seq int`, `at timestamptz`, `level smallint`, `message text` (≤ 500). PK `(job_id, seq)`.

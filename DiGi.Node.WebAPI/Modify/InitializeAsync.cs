@@ -14,7 +14,7 @@ namespace DiGi.Node.WebAPI
     public static partial class Modify
     {
         /// <summary>
-        /// Registers the services of the DiGi Node web API: the settings of <c>Node.json</c> and <c>NodeAdmin.json</c>, the startup grace, the client address rule and the database converter.
+        /// Registers the services of the DiGi Node web API: the settings of <c>Node.json</c> and <c>NodeAdmin.json</c>, the startup grace, the client address rule, the database converter and the timer of the sweeps.
         /// <para>Found by reflection by DiGi.WebAPI.WindowsService (a type named <c>Modify</c> with a public static <c>InitializeAsync(IServiceCollection)</c>). A service registered before is kept.</para>
         /// </summary>
         /// <param name="serviceCollection">The service collection of the host.</param>
@@ -44,6 +44,11 @@ namespace DiGi.Node.WebAPI
             serviceCollection.TryAddSingleton(serviceProvider => new NodeSessionChallengeStore(serviceProvider.GetRequiredService<TimeProvider>()));
             serviceCollection.TryAddSingleton(new NodeHeartbeatSignal());
             serviceCollection.TryAddSingleton(serviceProvider => new NodeSettingCache(serviceProvider.GetRequiredService<TimeProvider>()));
+
+            // The timer of the sweeps and timely events (D26). Phase 1 sends no mail (D40).
+            serviceCollection.TryAddSingleton<INodeMailSender, NodeNullMailSender>();
+            serviceCollection.TryAddSingleton(serviceProvider => new NodeSweepState(serviceProvider.GetRequiredService<TimeProvider>()));
+            serviceCollection.AddHostedService<NodeSweepService>();
 
             NodePostgreSQLConverter? nodePostgreSQLConverter = PostgreSQL.Create.NodePostgreSQLConverterManager()?.GetPostgreSQLConverters<INodePostgreSQLConverter>()?.OfType<NodePostgreSQLConverter>().FirstOrDefault();
             if (nodePostgreSQLConverter is null)

@@ -3,6 +3,7 @@ using Npgsql;
 using NpgsqlTypes;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -13,6 +14,7 @@ namespace DiGi.Node.PostgreSQL
     {
         /// <summary>
         /// Records one event for the creator of each job, with the script, the reason and the machine. It is called inside the transaction of the change it records, after the change.
+        /// <para>Only an owner of the machine is told its Windows name; anybody else gets the name it was given, if any (07 §7).</para>
         /// <para>A job of a workflow gets none: a workflow is told about as a whole (17 §3.5).</para>
         /// </summary>
         /// <param name="npgsqlConnection">The open connection.</param>
@@ -39,7 +41,7 @@ namespace DiGi.Node.PostgreSQL
             string commandText = $@"
                 INSERT INTO {Constants.TableName.Event} (id, recipient_user_id, recipient_email, type, severity, actor, node_id, job_id, data)
                 SELECT gen_random_uuid(), j.user_id, j.email, @type, @severity, @actor, j.claimed_node_id, j.id,
-                    jsonb_build_object('packageName', p.name, 'packageVersion', p.version, 'reason', j.reason, 'machineName', COALESCE(n.display_name, n.machine_name))
+                    jsonb_build_object('packageName', p.name, 'packageVersion', p.version, 'reason', j.reason, 'machineName', CASE WHEN EXISTS (SELECT 1 FROM {Constants.TableName.NodeAccess} a WHERE a.node_id = n.id AND a.user_id = j.user_id AND a.role = {((int)NodeAccessRole.Owner).ToString(CultureInfo.InvariantCulture)} AND a.accepted_at IS NOT NULL AND a.revoked_at IS NULL) THEN COALESCE(n.display_name, n.machine_name) ELSE n.display_name END)
                 FROM {Constants.TableName.Job} j
                 JOIN {Constants.TableName.Package} p ON p.id = j.package_id
                 LEFT JOIN {Constants.TableName.Node} n ON n.id = j.claimed_node_id
