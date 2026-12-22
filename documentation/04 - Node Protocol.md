@@ -141,8 +141,11 @@ Identity follows the credential, never the machine name: two machines may share 
 cancels the queued and running jobs that target it, its owners' and its members' (`CancelRequested`, then `Canceled`
 when the lease expires; reason `NodeDeleted`), and removes the row after the retention period ([05](05%20-%20Database.md)).
 Jobs with a wider target (`OwnNodes`, `AnyAccessibleNode`) stay queued for other nodes.
-The node's next request gets 401, and so does its next session request. The tray then stops its worker, deletes the
-node key and shows "This machine was removed from your account".
+The node's next request gets 401, and so does its next session request. After **three refused sessions in a row**,
+each with a fresh challenge, the tray stops its worker and shows "This machine was removed from your account". It
+**keeps** the node key and `identity.json` (D134), because a 401 can also come from a fault or a wrong setting of the
+server. It then tries once an hour, so such a fault ends by itself; a removed machine is never accepted again. The keys
+are deleted by the next successful pairing, by "Remove this machine" and by uninstalling ([08 §5](08%20-%20Tray%20Application.md)).
 
 ### 2.4 Pairing is the only way to connect a machine
 There is no registration with a personal access token (D2, 2026-12-18). An earlier draft had one, with a scope of its

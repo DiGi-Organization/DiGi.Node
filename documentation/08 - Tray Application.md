@@ -69,7 +69,8 @@ States the window handles:
    choice is made there ([04 §2.2](04%20-%20Node%20Protocol.md#22-re-pairing-and-reinstall)).
 2. **Paired:** as in the sketch. The first time, one line says what the machine gives: "DiGi Node may use up to 24 of 32 threads, 38 GB of memory and 50 GB of disk.
    [Change]". It asks nothing and disappears once it is closed (D94).
-3. **Removed:** "This machine was removed from your account" plus "Connect again".
+3. **Removed:** "This machine was removed from your account" plus "Connect again", after three refused sessions in a
+   row. The node key stays until the next successful pairing ([04 §2.3](04%20-%20Node%20Protocol.md#23-deleting-a-machine), D134).
 4. **Update required (426):** a banner with the update button only. No jobs run.
 5. **Sandbox failed:** a red banner, a link to the diagnostics, no jobs.
 6. **Offline:** "Cannot reach DiGi". It retries with backoff and jitter (1 s → 60 s for a held job, 5 s → 5 min when
@@ -134,7 +135,8 @@ The **node key** (D37) is held by Windows, not in a file of the tray: a persiste
 the TPM (`Microsoft Platform Crypto Provider`) when one is present, else in the software key storage, created under
 the Windows user that runs the tray. `DiGi.Node.Data\identity.json` holds no secret, only `{ nodeId, keyName, keyKind,
 pendingKeyName }` (the key names are `DiGi.Node-<nodeId>-<n>`). The **session token** lives in memory only. Neither is
-ever shown, logged or copied to the clipboard. Uninstalling and "Remove this machine" delete the keys.
+ever shown, logged or copied to the clipboard. Uninstalling and "Remove this machine" delete the keys, and so
+does the next successful pairing. A machine removed on the server keeps them (D134).
 
 ### 5.1 On battery (D94)
 The user decides whether a laptop works on battery, not only the package. With `RunOnBattery` off:
