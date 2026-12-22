@@ -153,7 +153,10 @@ DiGi Node runs on **Windows 11, 64-bit, in a version that still gets security up
 - `minimumWindowsBuild` is a key in `Node.json`, sent with the heartbeat, so it can rise without a release. It starts as the oldest build that Microsoft
   still updates for Home and Pro on the day of the first release, and is checked again at every release.
 - A build the tray cannot read gets no jobs. An unknown update date gives no warning.
-- Virus definitions arrive daily and do not count as an update. Issue 1.7 finds a source for the date that needs no administrator rights and no WMI.
+- Virus definitions arrive daily and do not count as an update. The date (found in issue 1.7, measured 2026-12-22 on Windows 11 build 26300 without
+  elevation) is the newest `InstallTimeHigh`/`InstallTimeLow` of the installed cumulative updates: the subkeys `Package_for_RollupFix*` with `CurrentState` 112 under
+  `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\Packages`. It matched the Windows Update history and depends on neither the language of Windows
+  nor COM. No such key means unknown.
 - Windows 10 can be looked at again for the official release with external users. Its consumer security updates end on 2027-10-12.
 
 Facts: a build below the minimum gets no job, also when its tray asks for one; raising the minimum stops new claims within one heartbeat, and running jobs finish.

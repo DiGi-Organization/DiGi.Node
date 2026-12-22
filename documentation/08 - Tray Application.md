@@ -134,7 +134,8 @@ can turn sharing on **from elsewhere**. A file that is damaged or has values out
 The **node key** (D37) is held by Windows, not in a file of the tray: a persisted CNG key with export disabled, in
 the TPM (`Microsoft Platform Crypto Provider`) when one is present, else in the software key storage, created under
 the Windows user that runs the tray. `DiGi.Node.Data\identity.json` holds no secret, only `{ nodeId, keyName, keyKind,
-pendingKeyName }` (the key names are `DiGi.Node-<nodeId>-<n>`). The **session token** lives in memory only. Neither is
+pendingKeyName, keyCreatedAt }` (the key names are `DiGi.Node-<nodeId>-<n>`; `keyCreatedAt` says when the rotation is due). What the tray only remembers,
+and the user does not set, is in `DiGi.Node.Data\state.json`: that the line about the budget was closed, and the problem report address. The **session token** lives in memory only. Neither is
 ever shown, logged or copied to the clipboard. Uninstalling and "Remove this machine" delete the keys, and so
 does the next successful pairing. A machine removed on the server keeps them (D134).
 
