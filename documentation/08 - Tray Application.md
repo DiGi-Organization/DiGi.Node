@@ -180,7 +180,7 @@ never "on battery".
 | Broker (not built until a package needs it, D5) | per worker request | Allowlist check → HTTP to the fixed base URI with the job token → response back to the worker ([06 §3.1](06%20-%20Script%20Execution%20and%20Packages.md#31-the-broker)) |
 | Specification | at start, after resume from sleep, every 10 min | Collect the machine specification without WMI or admin rights; send it with the next heartbeat only when its hash changed ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)). Benchmark on a relevant change and every 30 days, within the machine budget, never during a job or on battery; **Measure again** next to the speed in the window (D60, [04 §3.2](04%20-%20Node%20Protocol.md#32-benchmark)) |
 | Update check | at start, then every 4 h | Velopack `CheckForUpdatesAsync` → `DownloadUpdatesAsync` in the background → signature, hash and version checks → banner ([09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)) |
-| Cache sweep | daily | Delete cached files not used by any package in 30 days, keeping the cache ≤ `PackageCacheGiB` (2) |
+| Cache sweep | daily, and before each package download | Delete cached files not used in 30 days and unfinished downloads after 7, then the oldest until the cache is ≤ `PackageCacheGiB` (2) and `MinFreeDiskGiB` stays free. A file used in the last 24 hours stays, because a running job may hold it |
 
 All loops take the tray's root `CancellationToken`, rethrow only a requested cancellation, and log through
 `Serilog.Modify.Log` templates (`"{Type}: …"`), as `DiGi/CLAUDE.md` requires.

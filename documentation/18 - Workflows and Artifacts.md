@@ -609,6 +609,7 @@ is only a backstop, and core affinity is what confines a job. `DOTNET_PROCESSOR_
   `WIN://NOALLAPPPKG` instead. The launcher reads it before the process is resumed, and the worker reports what it finds itself.
 - A worker that uses the installed .NET does not find it under LPAC (`0x80008083`), because the registry is hidden. The shipped worker is self-contained
   (D47); for a development build the launcher passes `DOTNET_ROOT`.
+- A native library named by its hash loads. One that imports another library of its package by name does not (`0x8007007E`, "one of its dependencies").
 
 Creating a symlink needs a privilege the test account lacks, so that denial in the plain AppContainer says nothing about the
 sandbox; the denied access through the prepared link does.

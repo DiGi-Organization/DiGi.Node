@@ -120,7 +120,7 @@ The sample is spaced and ordered for reading, and leaves out the `_type` every n
 | Sandbox | AppContainer, one profile per job, with no Windows capabilities, **LPAC when the manifest says `Lpac`** (D42): no network, no access to user files or the registry outside its own folder ([07 §4](07%20-%20Security.md#4-the-sandbox)) |
 | Limits | The job's own Job Object, nested in the node's budget Job Object (§3.2): memory = the job's reservation, core affinity = its granted threads, `BELOW_NORMAL` priority, active processes = `resources.processes` (default 1), kill-on-close, UI restrictions (no clipboard, no desktop switching). The CPU cap sits on the budget job |
 | Folder | `%LOCALAPPDATA%\DiGi.Node.Data\jobs\<jobId>\`: a scratch folder, the only writable path, ACL-granted to the container SID and deleted after the job |
-| Loading | A custom `AssemblyLoadContext` resolves each assembly name to its file in the package cache, using the manifest's file map. Native libraries resolve through `LoadUnmanagedDll`. Nothing is copied |
+| Loading | A custom `AssemblyLoadContext` resolves each assembly name to its file in the package cache, using the manifest's file map. Native libraries resolve through `LoadUnmanagedDll`. Nothing is copied. **Limit (measured):** a native library that imports another library **of its package** by name does not load, because the cache names files by hash. Such a package needs a solution first (DiGi-Organization/DiGi.Node#14) |
 | Protocol | JSON lines on stdin/stdout, UTF-8 **without BOM**, `InvariantCulture`, `en-US` UI culture (`Coding - AI Assistant.md` §6.4). Stderr is for diagnostics only. The worker never initialises `DiGi.Serilog`: its file sink is not writable in the sandbox |
 | API to the job | `INodeJobContext` (in `DiGi.Node.Runtime`): `InputJson`, `CancellationToken`, `Report(long current, long? total, string? message)`, `Log(level, template, args)`, `HttpClient` (backed by the broker handler, §3.1), `ScratchDirectory`, `CheckpointJson` and `SaveCheckpointAsync` ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
 | Entry point | `INodeTask.ExecuteAsync(INodeJobContext nodeJobContext)` → `Task<string?>`: the result as JSON text; an exception means that the job failed (D139) |
@@ -320,9 +320,11 @@ and should not download `DiGi.Core` twice when both use the same build.
 1. **Process per job** settles conflicts: each worker loads exactly one consistent closure. No two versions ever share
    a process.
 2. **File-level content addressing** settles reuse: the node's cache is `%LOCALAPPDATA%\DiGi.Node.Data\files\<sha256>.<extension>`. The extension stays because Windows loads no library without one (measured in DiGi-Organization/DiGi.Node#8).
-   A manifest lists file hashes, and the node downloads only the files it lacks. A file is downloaded to
-   `<sha256>.partial`, continued with an HTTP `Range` request after an interruption, and renamed into the cache only
-   after its hash matches, so a power cut never leaves a broken file in the cache
+   The server serves a package as **one ZIP**, so equal files save disk space, not download. The ZIP is downloaded to
+   `packages\<sha256>.partial`, continued with an HTTP `Range` request after an interruption, and renamed only after its hash matches,
+   so a power cut never leaves a broken file in the cache. The ZIP and its signed manifest stay in `packages\`, which no sandbox can open. **Before
+   every start** the tray checks the ZIP, the signature and every listed file again, and unpacks what is missing or damaged. The answer of the
+   server does not name the signing key, so the tray tries each key it trusts
    ([16 §8.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#84-packages-on-a-slow-link)). Two packages built against the same
    `DiGi.Core` build share one file. A different build is a different hash and is kept side by side. This shared cache holds system and
    library files only. The compiled files of a **user** package are kept per account, outside it, and only that account's jobs can open them

@@ -222,7 +222,7 @@ On every start, before the first claim and after the canary:
    re-run because its last request was lost.
 2. For each job `journal.json` names: `POST node/jobs/{id}/resume { claimId, workerAlive: false }`. On 200, start a new
    worker with the returned checkpoint. On 404 or 409, clean up.
-3. Delete `*.partial` files, `*.tmp` files below the data folder (of those in the folder itself only `journal.json.tmp`, so
+3. Delete `*.partial` files (not those in `packages\`: a package download goes on after a restart, and the cache deletes them after 7 days), `*.tmp` files below the data folder (of those in the folder itself only `journal.json.tmp`, so
    that a write of the settings or the identity is not raced), job folders that no journal names (a link inside one is
    removed, never followed), and leftover
    `DiGi.Node.Worker.*` AppContainer profiles ([15 §6](15%20-%20Shared%20Nodes.md#6-isolation-between-users-on-one-machine)).
@@ -345,6 +345,8 @@ This applies once the broker exists (D5). Steps use no broker; the tray's measur
 - Files are downloaded one by one, content-addressed ([06 §5](06%20-%20Script%20Execution%20and%20Packages.md#5-versions-and-library-reuse)),
   to `<sha256>.partial`. An interrupted download continues with an HTTP `Range` request (`If-Range` with the hash as
   the `ETag`; the route sends `Accept-Ranges: bytes`). The file is renamed into the cache only after its SHA-256 matches.
+- **As built (DiGi-Organization/DiGi.Node#8):** the unit is the ZIP of a package. At most two downloads run at once, and jobs that need the same package share one. Without an
+  answer the download waits for the connection; after 10 error answers in a row, or 3 packages with a wrong hash, the job fails.
 - A job waits for its package with the lease renewed. Download time counts against neither the lease nor the job's
   wall clock.
 
