@@ -31,8 +31,25 @@ available → restart".
   --channel stable` produces `DiGi.Node-stable-Setup.exe`, the full `.nupkg`, the delta `.nupkg` and `releases.stable.json`. The release script copies the
   installer to `DiGi.Node-win-Setup.exe`, the name the download page links to (D147).
 - **Measured in a trial (2026-12-22, Velopack 1.2.161):** `Setup.exe` 87.2 MB, full package 79.6 MB, delta 97 KB when only our own code changed.
+- **As built ([DiGi.Node#9](https://github.com/DiGi-Organization/DiGi.Node/issues/9)):** `PackNode.ps1` in `DiGi.Maintenance/Scripts` packs into `DiGi.Node.UI\releases\stable`,
+  `SignNodeRelease.ps1` signs. `vpk` refuses a program that does not start Velopack first in `Main`. A trial (`-Trial`) has its own package id and trusts only a trial
+  key compiled in by a build property; the signing script never signs one as a release.
 - Version = the repository version branch / `Directory.Build.props` (`Major.Minor.Build`), consistent with
   `GitHub - Branches and Commits.md` §4. A release is cut only on explicit request.
+
+### 2.1 Release checklist
+1. The owner asked for the release and its version (D91).
+2. The newest .NET 10 SDK is installed; `PackNode.ps1` stops otherwise.
+3. `minimumWindowsBuild` is still the oldest build that gets security updates (§6.1).
+4. `BuildAll.ps1`, all facts, and the sandbox facts against the new `publish` folder.
+5. `PackNode.ps1`.
+6. **The owner** connects the drive of the current key, runs `SignNodeRelease.ps1` and removes the drive.
+7. Install the signed `Setup.exe` over the previous version on a test machine; the self-check passes.
+8. Upload in this order: packages and installer, `release-index.json`, `release.json`. The last one makes the server tell every tray.
+9. Keep a backup of `releases\stable`. The next delta is made from it.
+
+**When a key is replaced,** the release that drops it is signed with the other key of the release before. A tray that skipped that release knows neither of the two
+keys that follow, so the release that carried the change stays downloadable, and such a tray needs the installer by hand.
 
 ## 3. Code signing
 **Owner decision (Q18, D34, 2026-12-17): no Authenticode code signing for now; it is out of scope.** Releases ship
