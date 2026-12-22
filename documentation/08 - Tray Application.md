@@ -1,7 +1,8 @@
 # 08 — Tray Application (DiGi.Node.UI)
 
 ## 1. Shape
-- `DiGi.Node.UI.exe`: `WinExe`, `net10.0-windows`, WPF window inside
+- `DiGi.Node.UI.exe`: `WinExe`, `net10.0-windows10.0.19041.0` (Windows notifications need it; it adds about 25 MB of Windows SDK
+  assemblies), WPF window inside
   `NodeTrayApplicationContext : DiGi.UI.Windows.Classes.TrayApplicationContext<MainWindow>`, the same pattern as
   `GISPostgreSQLTrayApplicationContext`.
 - `DiGi.Node.Worker.exe`: console, `net10.0`, no UI, started per job ([06 §3](06%20-%20Script%20Execution%20and%20Packages.md#3-the-worker-process)).
@@ -28,7 +29,7 @@
 | Icon | DiGi node icon. `SetIndicator(...)` dot: green = available, blue = busy (animated icons while a job runs, `SetAnimated(true)`), grey = paused, red = disconnected or sandbox failure, amber = update available |
 | Hover (`GetHoverText`) | `Studio workstation — Busy` / `Solar radiation 4,210 / 12,000 (35 %)` / `Solar radiation for a…@…pl (35 %)` / `Offline — job waiting (8 min)` / `Update 0.1.4 available` |
 | Menu | Open · Pause / Resume · Cancel current job · *Update and restart* (shown only when an update is downloaded) · Open in browser (`/settings/nodes`) · Exit |
-| Notifications | Toasts for the events about this machine of severity Notice and above ([17 §3](17%20-%20User%20Information%20and%20Notifications.md#3-event-catalogue)): paired, jobs starting and ending on it (a member's included), approvals and consents needed at the machine, updates, sandbox failures, removal, lost and restored connection, a job resumed after an interruption. "Quiet while I work" mutes toasts, never decisions or security events. A toast is an XML document, and its text holds names chosen by others (a script, a member's address), so it is built with an XML writer that escapes them, never by joining strings; a fact shows a name with `<`, `&` and `"` as text. The toast's buttons carry only an event id, never a link from the text |
+| Notifications | Toasts for the events about this machine of severity Notice and above ([17 §3](17%20-%20User%20Information%20and%20Notifications.md#3-event-catalogue)): paired, jobs starting and ending on it (a member's included), approvals and consents needed at the machine, updates, sandbox failures, removal, lost and restored connection, a job resumed after an interruption. "Quiet while I work" mutes toasts, never decisions or security events. A toast is an XML document, and its text holds names chosen by others (a script, a member's address), so it is built with an XML writer that escapes them, never by joining strings; a fact shows a name with `<`, `&` and `"` as text. The toast's buttons carry only an event id, never a link from the text. One read of events shows at most five toasts, decisions and security events first, then one "N more events" (D137); what exists at a machine's first read is history and shows none. The tray registers its application id under `HKCU\Software\Classes\AppUserModelId`; a click on a toast after the tray has exited does nothing |
 | Activity | The window's **Activity** list: the same events, newest first, kept locally 30 days and refreshed through `eventSerial` ([04 §3](04%20-%20Node%20Protocol.md#3-heartbeat-and-status)) |
 
 ## 3. Main window
@@ -53,7 +54,11 @@
 ```
 
 **More settings…** opens a window with every setting of §5, each with its range, its default and **Reset to default**. **Diagnostics** holds the logs folder,
-Copy diagnostics and Report problem (§7).
+Copy diagnostics and Report problem (§7). A setting whose effect is not built yet (`AutoApproveOwnScripts`, `AcceptSharedJobs`,
+`UpdateWhenIdle`) says so in that window.
+
+**Not in the window yet:** the account line, the list of members and the recent jobs of the sketch. A machine's session has
+no route that gives them; the **Activity** list shows how jobs ended. The speed waits for the worker's benchmark.
 
 **Loading** (`Coding - WPF Deferred Loading.md`): the window opens at once with what the tray already knows. Whatever comes from the server
 (members, recent events, the account of a job) is read in the background through a `Func<CancellationToken, Task<T?>>` with a progress bar at the bottom left;
@@ -135,7 +140,8 @@ The **node key** (D37) is held by Windows, not in a file of the tray: a persiste
 the TPM (`Microsoft Platform Crypto Provider`) when one is present, else in the software key storage, created under
 the Windows user that runs the tray. `DiGi.Node.Data\identity.json` holds no secret, only `{ nodeId, keyName, keyKind,
 pendingKeyName, keyCreatedAt }` (the key names are `DiGi.Node-<nodeId>-<n>`; `keyCreatedAt` says when the rotation is due). What the tray only remembers,
-and the user does not set, is in `DiGi.Node.Data\state.json`: that the line about the budget was closed, and the problem report address. The **session token** lives in memory only. Neither is
+and the user does not set, is in `DiGi.Node.Data\state.json`: that the line about the budget was closed, and the problem report address. The events of the Activity list (30 days) are in
+`DiGi.Node.Data\events.json`. The **session token** lives in memory only. Neither is
 ever shown, logged or copied to the clipboard. Uninstalling and "Remove this machine" delete the keys, and so
 does the next successful pairing. A machine removed on the server keeps them (D134).
 
@@ -172,7 +178,8 @@ All loops take the tray's root `CancellationToken`, rethrow only a requested can
 `Serilog.Modify.Log` templates (`"{Type}: …"`), as `DiGi/CLAUDE.md` requires.
 
 ## 7. Logs and diagnostics
-- Tray log: `DiGi.Node.Data\logs\DiGi.Node.UI-<date>.log` (Serilog file sink), kept for `LogDays` (14).
+- Tray log: the shared Serilog file sink writes the current day to `DiGi.Node.Data\logs\log-<yyyyMMdd>.txt`. At start, daily and
+  after a settings change the tray renames older days to `DiGi.Node.UI-<date>.log` and deletes those older than `LogDays` (14).
 - The job log goes to the server (bounded), with a local copy in `DiGi.Node.Data\jobs\<id>\job.log` until the job folder is
   cleaned.
 - **Copy diagnostics** collects versions, the sandbox canary result, the last 200 tray log lines and the heartbeat state,
