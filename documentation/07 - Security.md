@@ -243,6 +243,11 @@ running **user** packages when its list expires, at most 90 days later. That is 
 before the review of 2026-12-18): a node kept from fetching the new list could trust a stolen server key for that long,
 though only for sandboxed user packages. System packages are unaffected.
 
+**As built ([DiGi.Node#9](https://github.com/DiGi-Organization/DiGi.Node/issues/9), D155, `NodeKeyListUpdater`).** The tray fetches `GET node/releases/keys` at its start, paired or not, and once for each higher serial. After a failure or a refusal it
+waits 1 min, doubled up to 1 h. An expired list keeps its serial, so no older one is taken after it. While the stored file cannot be read, no list is taken, because its serial is not known. A new list counts at once, even when it cannot be stored yet.
+When a release drops the release key that signed the stored list, that list no longer counts and its serial is forgotten; the owner therefore signs the list anew with the next release key before that release.
+**No package uses the list yet:** user packages stay refused until the first-run confirmation exists (`TODO [NodeUserPackages]`, D141).
+
 ## 6. Result integrity
 A node runs code on hardware that the server does not control, so **a node's output is a claim, not a fact**. For the
 owner's private data this is fine: the owner can only fool themselves. For **shared** tables (`building_solar_radiation`

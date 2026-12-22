@@ -151,7 +151,7 @@ the Windows user that runs the tray. `DiGi.Node.Data\identity.json` holds no sec
 pendingKeyName, keyCreatedAt, pairingKeyName }` (the key names are `DiGi.Node-<nodeId>-<n>`; `keyCreatedAt` says when the rotation is due;
 `pairingKeyName` is the key of a pairing that is not approved yet, while the earlier identity is kept (D138)). A file another
 program holds for a moment, such as a backup or an antivirus scan, is waited for and not taken as damaged. What the tray only remembers,
-and the user does not set, is in `DiGi.Node.Data\state.json`: that the line about the budget was closed, and the problem report address. The events of the Activity list (30 days) are in
+and the user does not set, is in `DiGi.Node.Data\state.json`: that the line about the budget was closed, the problem report address, and the update that waits for the jobs or was tried last. The signed list of server keys is in `keylist.json` ([07 §5](07%20-%20Security.md#5-signing-and-key-management)). The events of the Activity list (30 days) are in
 `DiGi.Node.Data\events.json`. The **session token** lives in memory only. Neither is
 ever shown, logged or copied to the clipboard. Uninstalling and "Remove this machine" delete the keys, and so
 does the next successful pairing. A machine removed on the server keeps them (D134).
