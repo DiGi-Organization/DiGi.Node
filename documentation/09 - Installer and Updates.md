@@ -168,7 +168,7 @@ the node key** instead ([04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-n
 machine shows as unavailable until the user deletes it, and its key is useless because it no longer exists.
 
 The hook also removes the notification identity `HKCU\Software\Classes\AppUserModelId\DiGi.Node.UI` ([08 §2](08%20-%20Tray%20Application.md#2-tray-icon-and-menu)).
-The hook then deletes the node keys, the identity, the settings and the job folders in `%LOCALAPPDATA%\DiGi.Node.Data\`,
+The hook then deletes the node keys (also the key of an unfinished pairing), the identity, the settings and the job folders in `%LOCALAPPDATA%\DiGi.Node.Data\`,
 and asks whether to keep the downloaded scripts and tools for a later install. Velopack kills the hook after 60 s, so the required
 cleanup runs first and the question answers itself with "Remove" after 30 s. A silent uninstall does not ask and
 removes everything.

@@ -40,7 +40,7 @@ exceeds its limits is a **failure** (`Failed`), as before.
    rule: never acknowledge before the target data is committed (`Coding - PostgreSQL Distributed Queue Processing.md` §4).
 6. **Control traffic is never queued behind data traffic** (§8.1).
 7. **Every local file that must survive a power cut is written atomically:** write to `<name>.tmp`,
-   `FileStream.Flush(flushToDisk: true)`, then `File.Replace` (or `File.Move` when the target does not exist yet). The
+   `FileStream.Flush(flushToDisk: true)`, then `File.Move(temporary, target, overwrite: true)`, one rename. Not `File.Replace`: it takes several steps, and a process killed between them left no file at all (measured 2026-12-22: 167 of 600 kills, against 0 with the rename). The
    reader sees the old file or the new one, never half of one. This covers `settings.json`, `identity.json`,
    `journal.json`, the outbox and every cached package file.
 

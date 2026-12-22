@@ -58,7 +58,13 @@ Copy diagnostics and Report problem (§7). A setting whose effect is not built y
 `UpdateWhenIdle`) says so in that window.
 
 **Not in the window yet:** the account line, the list of members and the recent jobs of the sketch. A machine's session has
-no route that gives them; the **Activity** list shows how jobs ended. The speed waits for the worker's benchmark.
+no route that gives them; the **Activity** list shows how jobs ended. The speed waits for the worker's benchmark, and the
+countdown of an offline job ("8 min left" below and in the hover text) for a job that can run (§9).
+
+**Remove this machine…** is a button of the window, shown once the machine was paired. After a question it ends the jobs,
+tells the server (`POST node/nodes/self/remove`, signed by the node key, a best effort as at uninstall), then deletes
+`identity.json`, the node keys and what was held for jobs; unconfirmed results go to `outbox\rejected`. When the server
+cannot be told, it says so: the machine then has to be deleted on the web page as well.
 
 **Loading** (`Coding - WPF Deferred Loading.md`): the window opens at once with what the tray already knows. Whatever comes from the server
 (members, recent events, the account of a job) is read in the background through a `Func<CancellationToken, Task<T?>>` with a progress bar at the bottom left;
@@ -129,7 +135,7 @@ queue instead, after a confirmation; it is disabled for a script that cannot be 
 | `OfferModel`, `ModelPort`, `OfferedModels` (track M) | `false`, found automatically, none | "Use the model on this computer in my DiGi assistants": LM Studio or Ollama on `127.0.0.1`, only the models the user ticked (D119), only for the account that paired the machine ([23 §5](23%20-%20Own%20AI%20Models.md#5-a-model-on-the-users-own-computer), D109). A token of the local program is kept apart, encrypted with Windows DPAPI |
 
 `settings.json`, `identity.json`, `journal.json`, `claims\<jobId>.json` (the claim of each held job, without its job token) and the outbox are written atomically (temp file, flush to disk,
-`File.Replace`), so a power cut leaves the old file or the new one ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)).
+one rename over the old file), so a power cut leaves the old file or the new one ([16 §2](16%20-%20Interruptions%20and%20Slow%20Networks.md#2-principles)).
 
 **Who can change these files.** They are protected from other Windows accounts by the profile's permissions and from jobs by the sandbox. A program that already runs
 as the same Windows user can change them, and it can use the node key as well, so it could also give the consent for shared jobs: a checksum
@@ -139,7 +145,9 @@ can turn sharing on **from elsewhere**. A file that is damaged or has values out
 The **node key** (D37) is held by Windows, not in a file of the tray: a persisted CNG key with export disabled, in
 the TPM (`Microsoft Platform Crypto Provider`) when one is present, else in the software key storage, created under
 the Windows user that runs the tray. `DiGi.Node.Data\identity.json` holds no secret, only `{ nodeId, keyName, keyKind,
-pendingKeyName, keyCreatedAt }` (the key names are `DiGi.Node-<nodeId>-<n>`; `keyCreatedAt` says when the rotation is due). What the tray only remembers,
+pendingKeyName, keyCreatedAt, pairingKeyName }` (the key names are `DiGi.Node-<nodeId>-<n>`; `keyCreatedAt` says when the rotation is due;
+`pairingKeyName` is the key of a pairing that is not approved yet, while the earlier identity is kept (D138)). A file another
+program holds for a moment, such as a backup or an antivirus scan, is waited for and not taken as damaged. What the tray only remembers,
 and the user does not set, is in `DiGi.Node.Data\state.json`: that the line about the budget was closed, and the problem report address. The events of the Activity list (30 days) are in
 `DiGi.Node.Data\events.json`. The **session token** lives in memory only. Neither is
 ever shown, logged or copied to the clipboard. Uninstalling and "Remove this machine" delete the keys, and so
@@ -211,7 +219,23 @@ The full rules are in [16](16%20-%20Interruptions%20and%20Slow%20Networks.md). I
   Once Windows confirms the end: `abandon` (reason `Shutdown`), then the worker is killed with the Job Object. A shutdown
   that another application cancels leaves the tray and its jobs running (D135).
 - **Power loss, crash, kill:** nothing is posted. The lease expires on the server and the job becomes `Interrupted`.
-  At the next start the tray delivers its outbox, then resumes the job named in `journal.json` from the last
+  At the next start the tray delivers its outbox, deletes what no journal names and the leftover sandbox
+  profiles (before any worker starts), then resumes the job named in `journal.json` from the last
   checkpoint, if no other machine has taken it ([16 §6.2](16%20-%20Interruptions%20and%20Slow%20Networks.md#62-start-after-an-unclean-stop-e1-e2-e4)).
 - **Lost network:** the job keeps running; the broker holds its requests; on reconnect the tray renews or resumes and
   the job continues. If the job meanwhile went to another node, the tray gets 409 and stops the worker.
+
+## 9. Not built yet (DiGi-Organization/DiGi.Node#7)
+The tray of issue 1.7 runs no jobs: without the worker of 1.8 it claims nothing. These parts of this document wait for
+another issue.
+
+| Part | Waits for |
+|---|---|
+| The worker and its sandbox, deleting its leftover profiles (the tray calls for it), the budget Job Object with the processor and memory shares, the benchmark and **Measure again**, the local `job.log`, the first-run confirmation | DiGi-Organization/DiGi.Node#8 |
+| A package with `allowOnBattery: false` is interrupted after unplugging although `RunOnBattery` is on (the claim must carry the flag) | DiGi-Organization/DiGi.Node#8 |
+| The countdown of an offline job, and the two-account check of taking turns (it needs a running job) | DiGi-Organization/DiGi.Node#8 |
+| Update check, **Update and restart**, Velopack hooks, the uninstall of §5 and [09 §7](09%20-%20Installer%20and%20Updates.md#7-uninstall), `UpdateWhenIdle` | DiGi-Organization/DiGi.Node#9 |
+| Outputs: uploads, the delivery token, `StorageFull`, the package and artifact caches and their sweep | DiGi-Organization/DiGi.Node#11 |
+| `AcceptSharedJobs`, `AutoApproveOwnScripts`, the list of members | DiGi-Organization/DiGi.Node#19 |
+| The broker | when a package first needs it (D5) |
+
