@@ -229,8 +229,8 @@ The full rules are in [16](16%20-%20Interruptions%20and%20Slow%20Networks.md). I
   the job continues. If the job meanwhile went to another node, the tray gets 409 and stops the worker.
 
 ## 9. Not built yet (DiGi-Organization/DiGi.Node#7)
-The worker, its sandbox, the benchmark and the local log are built (DiGi-Organization/DiGi.Node#8). **No package runs yet all the same:** no public release key is
-compiled in (`TODO [NodeReleaseKey]`), so the tray refuses every downloaded package until the owner has created the key ([07 §5](07%20-%20Security.md#5-signing-and-key-management)).
+The worker, its sandbox, the benchmark and the local log are built (DiGi-Organization/DiGi.Node#8). The two public release keys are compiled in since
+2026-12-23. **No package runs yet all the same:** none is signed with a release key, and the tray refuses every other one ([07 §5](07%20-%20Security.md#5-signing-and-key-management)).
 These parts of this document wait for another issue.
 
 | Part | Waits for |

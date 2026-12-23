@@ -17,8 +17,8 @@ This repository holds the shared, UI-free parts:
 | `DiGi.Node.WebAPI` | `net10.0` | Web API extension on `api.digiproject.uk`: pairing, heartbeat, jobs, packages, release files; the user's machine list (exists) |
 
 > [!IMPORTANT]
-> **Status: phase 1 is being built.** The contracts, the database layer, the web API, the tray with its sandboxed worker, the installer and the updates exist. No release is published yet, and no package runs
-> before the owner has made the release keys ([DiGi.Node#9](https://github.com/DiGi-Organization/DiGi.Node/issues/9)). The design, its research and the open questions are in
+> **Status: phase 1 is being built.** The contracts, the database layer, the web API, the tray with its sandboxed worker, the installer and the updates exist. The two public release keys are built in. No release
+> and no signed package is published yet ([DiGi.Node#9](https://github.com/DiGi-Organization/DiGi.Node/issues/9)). The design, its research and the open questions are in
 > [documentation/](documentation/README.md). Read [Decisions and Open Questions](documentation/13%20-%20Decisions%20and%20Open%20Questions.md)
 > before starting any implementation issue.
 
