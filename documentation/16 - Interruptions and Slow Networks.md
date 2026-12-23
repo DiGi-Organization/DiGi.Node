@@ -454,9 +454,12 @@ user back in, the tray starts behind the lock screen, and the job resumes (D56).
 development server, `http://localhost:<port>/` or a private IPv4 address. A normal build always talks to the address compiled into it, and the script refuses the option for a release. In such a trial:
 - The connection is not encrypted: only a test database, on a network you trust.
 - The self-check still tests the real server's address, as in a release, so the computer needs the internet.
-- **Connect** opens the pairing page of the real site, which does not know the code. Approve it on the development server (`POST node/user/pairings/approve`).
+- **Connect** opens the pairing page of the real site, which does not know the code. Approve it on the development server with its command `approve`.
 - Start it from Windows or a normal terminal. Started by a packaged desktop app, it inherits that app's redirected `%LOCALAPPDATA%`; a junction there cannot be read even outside the sandbox, so the
   self-check fails and the machine takes no jobs.
+
+**The development server** is `DiGi.Node.DevelopmentServer` in the repository DiGi.Test: the real service with a database of its own. It keeps its state, so it can be ended during a job (check 5). Its README has the set-up and
+the commands. For check 1 pair both machines a day ahead: a machine takes a job for any machine only 24 hours after its pairing.
 
 **Tried on 2026-12-23** on one computer: paired with a development server, the self-check passed, and a canary job was downloaded, run and completed.
 
