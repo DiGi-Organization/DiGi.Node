@@ -25,7 +25,7 @@ What the owner needs and does to release a new version of DiGi Node. A release i
 ### The release folder on the server
 The files belong on the server that runs the **web API** (`DiGi.WebAPI.WindowsService`), not on the one with the websites. There is no fixed place: `Node.json` names the folder.
 
-1. Deploy the current `DiGi.Node.WebAPI` to the server.
+1. [Update the service on the server](#update-the-service-on-the-server) with the current `DiGi.Node.WebAPI`.
 2. Create a folder on the server **outside** the folder of the service, so that a deploy does not touch it, for example `D:\NodeReleases`.
 3. Let the account that runs the service read it.
 4. In `extensions\node\Node.json` of the service set the folder, with double backslashes:
@@ -35,8 +35,20 @@ The files belong on the server that runs the **web API** (`DiGi.WebAPI.WindowsSe
    ```
 
    The service reads the file again by itself; it needs no restart. With `null` there are no releases, and their addresses answer 404.
-5. **Make the same change on the build computer, or the next deploy undoes it:** copy `DiGi.Node\files\Node.json` to `DiGi.Node\user files\Node.json`, if it is not there yet, and set the folder in the copy. The build takes this copy instead of the standard file, and Git ignores it.
-   From then on make every change of `Node.json` in this copy too, because a deploy replaces the file on the server.
+
+### Update the service on the server
+`Deploy.ps1` on the build computer fills the synchronized software folder. It does not carry `Node.json` and `NodeAdmin.json`: **these two files belong to the server, and only the owner changes them there.** The copies in `DiGi.Node\user files` count only for a service on the build computer.
+
+1. Run `Deploy.ps1` and wait until the folder is synchronized to the server.
+2. On the server, open PowerShell **as administrator** in the folder `Scripts` of the synchronized software folder. See first what would change:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File ".\UpdateWebAPIService.ps1" -Preview
+   ```
+
+3. Run it without `-Preview`. It stops the service, copies the files, keeps the two settings files, starts the service and checks that it answers. If the synchronization is not finished, it changes nothing and says so.
+
+A server without the two files gets the standard ones, in which DiGi Node is switched off. **Never use `robocopy /MIR` for this folder:** it deletes the settings of the server.
 
 ### Switch DiGi Node on
 `"Enabled"` in the same `Node.json` is the main switch of DiGi Node on the server. **The standard file has `false`.**
@@ -46,9 +58,10 @@ The files belong on the server that runs the **web API** (`DiGi.WebAPI.WindowsSe
 | `false` | can be downloaded | refused with 503 |
 | `true` | can be downloaded | work |
 
-1. To go live, set `"Enabled": true` in `DiGi.Node\user files\Node.json` on the build computer, then build and deploy.
-2. To stop DiGi Node at once, set `false` in `extensions\node\Node.json` on the server. The service reads it by itself, without a restart. Set it in the copy on the build computer too, or the next deploy switches DiGi Node on again.
-3. If it was switched on only on the server, set `true` in the copy before the next deploy, or that deploy switches it off.
+**It stays `false` until the owner has signed the checks of phase 1** ([DiGi.Node#12](https://github.com/DiGi-Organization/DiGi.Node/issues/12), [12 - Roadmap](../12%20-%20Roadmap.md)): switching on opens DiGi Node to every signed-in account at once.
+
+1. To go live, the owner sets `"Enabled": true` in `extensions\node\Node.json` **on the server**. The service reads it by itself, without a restart. No script and no deploy changes it.
+2. To stop DiGi Node at once, set `false` in the same file.
 
 ### Set the oldest Windows allowed
 `"MinimumWindowsBuild"` in the same `Node.json` is the oldest Windows 11 build that gets jobs. A computer below it stays connected, but shows as "Windows too old" and gets no jobs. The standard file has `null`: no limit.
@@ -57,13 +70,13 @@ The rule: the oldest build that Microsoft still updates for **Home and Pro**.
 
 1. Open [Microsoft's release information of Windows 11](https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information).
 2. In the table of the current versions, find the oldest one whose updates for Home and Pro have not ended.
-3. Take the first part of its build number, for example `26200` of `26200.10253`, and set it in `DiGi.Node\user files\Node.json`, without quotation marks:
+3. Take the first part of its build number, for example `26200` of `26200.10253`, and set it in `extensions\node\Node.json` on the server, without quotation marks:
 
    ```json
    "MinimumWindowsBuild": 26200,
    ```
 
-4. Build and deploy. To raise the limit without a deploy, change it in `extensions\node\Node.json` on the server too.
+   The service reads it by itself, without a restart.
 
 On 2026-12-22 the value was `26200` (version 25H2), whose updates for Home and Pro end on 2027-10-12. The limit sees only the build number, so it also stops Enterprise and Education computers with an older version that still gets updates.
 
@@ -76,25 +89,25 @@ On 2026-12-22 the value was `26200` (version 25H2), whose updates for Home and P
    SELECT id, email FROM users ORDER BY id;
    ```
 
-2. Set the ids in `DiGi.Node\user files\Node.json`, separated by commas. The numbers here are examples:
+2. Set the ids in `extensions\node\Node.json` on the server, separated by commas. The numbers here are examples:
 
    ```json
    "OperatorUserIds": [1, 2],
    ```
 
-3. Build and deploy. Never write real ids or e-mail addresses into this guide.
+3. Never write real ids or e-mail addresses into this guide.
 
 ### Set the address for problem reports
 `"ProblemReportAddress"` in the same `Node.json` is the e-mail address for **Report problem** in DiGi Node. The user sees the diagnostics first; then DiGi Node copies them and opens the user's own e-mail program with this address. Nothing is sent by itself. The standard file has `null`: the button then only copies the text.
 
 1. Choose a mailbox that is read regularly and only by the operator: reports can contain names of computers and scripts. Every user with a connected DiGi Node can see the address, so do not take one that is used to sign in.
-2. Set it in `DiGi.Node\user files\Node.json`. The address here is an example; the real one stays out of the public repositories:
+2. Set it in `extensions\node\Node.json` on the server. The address here is an example; the real one stays out of the public repositories:
 
    ```json
    "ProblemReportAddress": "support@example.com",
    ```
 
-3. Build and deploy. Each DiGi Node gets the address from the server when it is connected.
+3. Each DiGi Node gets the address from the server when it is connected.
 4. Send a test message to the address, and check that it arrives.
 
 Reports of **security holes** do not go there, but to GitHub's private vulnerability reporting, as `SECURITY.md` of the repositories says.
