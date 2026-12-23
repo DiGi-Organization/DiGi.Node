@@ -39,6 +39,8 @@ code exists yet.
 | 25 | [Runs and Results](25%20-%20Runs%20and%20Results.md) | What a job records, estimate and trial run, only what changed, results on the map, saved setups, "Explain this failure", the design explorer (D126–D132) |
 | 26 | [Future Ideas](26%20-%20Future%20Ideas.md) | Ideas that are not designed or planned: schedules, comparing runs, Grasshopper and Revit, result passport, workflow builder, contribution page |
 
+The guides for releasing DiGi Node and for its release keys are in [AI Guidelines](AI%20Guidelines/README.md).
+
 ## The design in one page
 1. **One source of control:** every node, job, script and package is a row in PostgreSQL, owned by DiGi.Node.PostgreSQL.
    The Settings page and the tray both read that state. Nodes never connect to PostgreSQL directly: production
