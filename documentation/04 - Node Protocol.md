@@ -142,7 +142,7 @@ cancels the queued and running jobs that target it, its owners' and its members'
 when the lease expires; reason `NodeDeleted`), and removes the row after the retention period ([05](05%20-%20Database.md)).
 Jobs with a wider target (`OwnNodes`, `AnyAccessibleNode`) stay queued for other nodes.
 The node's next request gets 401, and so does its next session request. After **three refused sessions in a row**,
-each with a fresh challenge, the tray stops its worker and shows "This machine was removed from your account". It
+each with a fresh challenge (while a job is held after 1 s and 2 s, otherwise after 5 s and 10 s), the tray stops its worker and shows "This machine was removed from your account". It
 **keeps** the node key and `identity.json` (D134), because a 401 can also come from a fault or a wrong setting of the
 server. It then tries once an hour, so such a fault ends by itself; a removed machine is never accepted again. The keys
 are deleted by the next successful pairing, by "Remove this machine" and by uninstalling ([08 §5](08%20-%20Tray%20Application.md)).
@@ -490,7 +490,7 @@ transitions are accepted only with the job's current `claimId` from the node tha
 | Node owner, web, **Hand back** (D54) | `POST node/user/nodes/{nodeId}/jobs/{id}/handback` → `CancelRequested` with reason `HandedBack`. The node sees `cancel: true, reason: HandedBack`, stops the worker, sends its newest checkpoint with a last `progress`, and posts `canceled`: the job becomes `Queued`, not `Canceled` ([15 §5.1](15%20-%20Shared%20Nodes.md#51-hand-back)) | ≤ 5 s, plus the grace period |
 | Tray, **Hand back** | The worker gets `cancel` on stdin → a last `progress` with the newest checkpoint → `abandon { reason: HandedBack, workerAlive: false }` → `Queued` | immediate |
 | Tray | Cancel button (any job on the machine, also a member's) → the worker gets `cancel` on stdin → the tray posts `canceled` with reason `AtMachine`, because the person at the machine need not be an owner. A member sees "Cancelled at the machine" | immediate |
-| Machine deleted | Revocation → 401 → the tray kills the worker | ≤ 5 s |
+| Machine deleted | Revocation → 401 → three refused sessions within about 3 s → the tray kills the worker (§2.3) | ≤ 5 s after the first 401. The next request comes at once from a machine with room, whose held heartbeat the removal ends, and within 5 s from a full one |
 
 In the worker, `cancel` trips the `CancellationToken` passed to the entry point. After a **10 s grace period** the tray
 kills the job object, whatever the code does. Only "Stop now" skips the grace period (§5.1). Only a requested cancellation ends as `canceled`: a timeout or a crash
