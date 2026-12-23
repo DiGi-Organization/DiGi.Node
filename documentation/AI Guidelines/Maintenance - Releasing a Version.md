@@ -175,12 +175,22 @@ The script writes `release-index.json` and `release.json`. It refuses a key that
 Install the signed `DiGi.Node-win-Setup.exe` over the previous version on the test computer. Check that it starts, that the machine is still connected, and that the self-check of the sandbox passes.
 
 ### 5. Copy it to the server
-Copy from `DiGi.Node.UI\releases\stable` into the [release folder of the server](#the-release-folder-on-the-server), without subfolders and without renaming a file, **in this order**:
-1. the installer `DiGi.Node-win-Setup.exe`, over the old one, and the new packages (`.nupkg`); the older packages stay;
-2. `release-index.json`;
-3. `release.json`, always last: it makes the server tell every installed DiGi Node about the update.
+1. On the build computer, put the signed release into the synchronized software folder. This builds nothing and leaves the service alone:
 
-This is done by hand until the script of [DiGi.Maintenance#24](https://github.com/DiGi-Organization/DiGi.Maintenance/issues/24) exists.
+   ```powershell
+   pwsh -NoProfile -ExecutionPolicy Bypass -File ".\Deploy.ps1" -NodeRelease
+   ```
+
+2. Wait until the folder is synchronized to the server.
+3. On the server, open PowerShell in the folder `Scripts` of the synchronized software folder, with an account that may write to the [release folder](#the-release-folder-on-the-server). Check first, then run it without `-Preview`:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File ".\PublishNodeRelease.ps1" -Preview
+   ```
+
+The script takes the release folder from `Node.json`. It checks every file before it copies the first one, and copies `release.json` last, because that file makes the server tell every installed DiGi Node about the update. If it stops because somebody is downloading the installer, run it again.
+
+**By hand,** if a script is not available: copy, without renaming a file and in this order, the installer and the new packages (`.nupkg`), then `release-index.json`, then `release.json`. The older packages stay. Wait for the synchronization first.
 
 ### 6. Afterwards
 1. Check in a browser that <https://api.digiproject.uk/node/releases/current> shows the new version and that <https://api.digiproject.uk/node/releases/DiGi.Node-win-Setup.exe> downloads the installer.
@@ -194,6 +204,7 @@ This is done by hand until the script of [DiGi.Maintenance#24](https://github.co
 | Packing refuses the version | Choose one that is higher than the newest in `releases\stable` |
 | Packing refuses uncommitted changes | Commit them first |
 | Signing refuses the key | Use the stick of a key that both this version and the last release trust |
+| The server script says a file is missing or not the signed one | Wait until the folder is synchronized, then run it again |
 | The test fails | Do not copy anything. Fix it and release a **higher** version |
 | The addresses of step 6 answer 404 | `ReleasesDirectory` is not set, a file is missing in the folder, or the server has no current `DiGi.Node.WebAPI` |
 | The download works, but no machine can connect | `Enabled` is `false` in `Node.json` on the server |

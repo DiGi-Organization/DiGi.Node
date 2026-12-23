@@ -415,7 +415,7 @@ DiGi projects reference each other through `HintPath`, which **drops transitive 
 - `NodeAdminConfiguration` (`Key`, `Enabled`) is built by a factory that fails closed and is registered once as a singleton. The committed
   `files/NodeAdmin.json` has `Enabled = false` and an empty key; the real one is in `user files/`. Keys are compared with `CryptographicOperations.FixedTimeEquals`.
 - **The key is not what makes a package trusted.** The route also checks the release-key signature, every file hash and the file paths (§2), so a stolen admin key can upload
-  nothing new that a node would run. Releases of the tray are not published through a route: `Deploy.ps1` copies the signed files to the releases folder.
+  nothing new that a node would run. Releases of the tray are not published through a route: `Deploy.ps1 -NodeRelease` and, on the server, `PublishNodeRelease.ps1` copy the signed files to the releases folder.
 
 > [!NOTE]
 > **Superseded for the pilot (Q3, 2026-12-17).** Packages no longer call DiGi APIs: they are steps over artifacts, and
