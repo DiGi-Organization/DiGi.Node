@@ -91,7 +91,10 @@ Choices made while building where this document left room or two of its rules me
 - **A stop of one package** is `package.disabled_at` plus its cancelled jobs; `node.service_stop` holds "everything" only.
 - **`resume`** also accepts a job still `Claimed` or `Running` with the matching claim id: a machine can restart inside its lease.
 - **The DDL** checks the catalog before `CREATE INDEX` and `ADD COLUMN`, as both lock the table even when they change nothing.
-- **`node.job.workflow_id`** exists already (nullable), because the claim order and the sweep read it; the workflow tables come with #10.
+- **`node.job.workflow_id`** exists already (nullable), because the claim order and the sweep read it; its other workflow columns and the workflow tables came with #10. An existing
+  database gets them the next time the server checks the schema: that check names the added columns too.
+- **A deleted account's workflows and artifacts** (§1.2): with its jobs, its unfinished workflows and their steps end `Canceled` and its references lose their pin and expire;
+  the next run deletes the rows. The blobs stay until the retention sweep finds them without a reference.
 - **An unreadable user database is not "no accounts":** `IUserDirectory.ExistingUserIdsAsync` answers `null`, and nothing is marked or deleted.
 - **E-mail copies** are refreshed by the account id only, never compared.
 
@@ -283,7 +286,7 @@ Saved setups: [25 §9.1](25%20-%20Runs%20and%20Results.md#91-tables) (D130). Rem
 The user's AI permissions, one row per subject, and the pause switch: [19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code).
 
 ### Workflow and artifact tables
-`node.artifact`, `node.artifact_ref`, `node.workflow`, `node.workflow_step`, and the workflow columns of `node.job` (`workflow_id`,
+`node.artifact`, `node.artifact_ref`, `node.artifact_upload`, `node.workflow`, `node.workflow_step`, and the workflow columns of `node.job` (`workflow_id`,
 `step_id`, `memo_key`, `input_artifacts`, `output_artifacts`): [18 §10](18%20-%20Workflows%20and%20Artifacts.md#10-database).
 
 ### `node.service_stop`

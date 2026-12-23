@@ -16,7 +16,7 @@ namespace DiGi.Node.PostgreSQL
     {
         /// <summary>
         /// Brings node_main in line with the accounts that exist (05 §1.2). Run it once a day.
-        /// <para>The e-mail copies of existing accounts are refreshed, by the account id only. A missing account is marked; after seven days its machines are revoked where it was the last owner, its grants are revoked and its unfinished jobs are canceled. One run later its remaining data is deleted, so no row carries its id. An account that is back is unmarked. When the directory cannot be read, nothing changes.</para>
+        /// <para>The e-mail copies of existing accounts are refreshed, by the account id only. A missing account is marked; after seven days its machines are revoked where it was the last owner, its grants are revoked its unfinished jobs and workflows are canceled and its artifact references expire. One run later its remaining data is deleted, so no row carries its id. An account that is back is unmarked. When the directory cannot be read, nothing changes.</para>
         /// </summary>
         /// <param name="npgsqlConnection">The open connection, outside a transaction.</param>
         /// <param name="userDirectory">The directory of the accounts.</param>
@@ -42,6 +42,9 @@ namespace DiGi.Node.PostgreSQL
                 (Constants.TableName.Pairing, "approved_user_id", "approved_email"),
                 (Constants.TableName.NotificationPreference, "user_id", null),
                 (Constants.TableName.Setting, "user_id", null),
+                (Constants.TableName.Workflow, "owner_user_id", "owner_email"),
+                (Constants.TableName.ArtifactReference, "owner_user_id", null),
+                (Constants.TableName.ArtifactUpload, "user_id", null),
                 (Constants.TableName.OrphanedAccount, "user_id", null),
             ];
 
@@ -108,6 +111,9 @@ namespace DiGi.Node.PostgreSQL
             {
                 string commandText_Delete = $@"
                     DELETE FROM {Constants.TableName.Job} WHERE user_id = ANY (@user_ids);
+                    DELETE FROM {Constants.TableName.Workflow} WHERE owner_user_id = ANY (@user_ids);
+                    DELETE FROM {Constants.TableName.ArtifactReference} WHERE owner_user_id = ANY (@user_ids);
+                    DELETE FROM {Constants.TableName.ArtifactUpload} WHERE user_id = ANY (@user_ids);
                     DELETE FROM {Constants.TableName.Event} WHERE recipient_user_id = ANY (@user_ids);
                     DELETE FROM {Constants.TableName.NotificationPreference} WHERE user_id = ANY (@user_ids);
                     DELETE FROM {Constants.TableName.Setting} WHERE user_id = ANY (@user_ids);
@@ -163,6 +169,15 @@ namespace DiGi.Node.PostgreSQL
                     UPDATE {Constants.TableName.Job} SET status = 12, reason = 20, finished_at = now(), interrupted_at = NULL, job_token_hash = NULL,
                         delivery_token_hash = NULL, delivery_token_claim_id = NULL, delivery_token_expires_at = NULL
                     WHERE user_id = ANY (@user_ids) AND status < 10;
+
+                    UPDATE {Constants.TableName.WorkflowStep} s SET status = 12
+                    FROM {Constants.TableName.Workflow} w
+                    WHERE w.id = s.workflow_id AND w.owner_user_id = ANY (@user_ids) AND w.status < 10 AND s.status < 10;
+
+                    UPDATE {Constants.TableName.Workflow} SET status = 12, reason = 20, finished_at = now(), reserved_bytes = 0
+                    WHERE owner_user_id = ANY (@user_ids) AND status < 10;
+
+                    UPDATE {Constants.TableName.ArtifactReference} SET expires_at = now(), pinned = false WHERE owner_user_id = ANY (@user_ids);
 
                     DELETE FROM {Constants.TableName.Event} WHERE recipient_user_id = ANY (@user_ids);
                     DELETE FROM {Constants.TableName.NotificationPreference} WHERE user_id = ANY (@user_ids);

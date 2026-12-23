@@ -74,8 +74,18 @@ namespace DiGi.Node.PostgreSQL
                     finished_at timestamptz,
                     finished_late boolean NOT NULL DEFAULT false,
                     workflow_id uuid,
+                    step_id text,
+                    memo_key text,
+                    input_artifacts text[],
+                    output_artifacts text[],
                     CHECK ((preferred_node_id IS NULL) = (preferred_until IS NULL))
                 );
+
+                ALTER TABLE {Constants.TableName.Job}
+                    ADD COLUMN IF NOT EXISTS step_id text,
+                    ADD COLUMN IF NOT EXISTS memo_key text,
+                    ADD COLUMN IF NOT EXISTS input_artifacts text[],
+                    ADD COLUMN IF NOT EXISTS output_artifacts text[];
 
                 CREATE INDEX IF NOT EXISTS {Constants.IndexName.JobUser} ON {Constants.TableName.Job} (user_id, created_at DESC);
 
@@ -97,7 +107,11 @@ namespace DiGi.Node.PostgreSQL
 
                 CREATE UNIQUE INDEX IF NOT EXISTS {Constants.IndexName.JobDeliveryToken} ON {Constants.TableName.Job} (delivery_token_hash) WHERE delivery_token_hash IS NOT NULL;
 
-                CREATE INDEX IF NOT EXISTS {Constants.IndexName.JobAttempts} ON {Constants.TableName.Job} (attempts);";
+                CREATE INDEX IF NOT EXISTS {Constants.IndexName.JobAttempts} ON {Constants.TableName.Job} (attempts);
+
+                CREATE INDEX IF NOT EXISTS {Constants.IndexName.JobWorkflow} ON {Constants.TableName.Job} (workflow_id, step_id) WHERE workflow_id IS NOT NULL;
+
+                CREATE INDEX IF NOT EXISTS {Constants.IndexName.JobMemo} ON {Constants.TableName.Job} (user_id, memo_key) WHERE memo_key IS NOT NULL AND status = 10;";
 
             await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);
             npgsqlCommand.CommandTimeout = commandTimeout;

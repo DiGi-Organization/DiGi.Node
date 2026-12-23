@@ -133,6 +133,71 @@ public const string AlarmRaised = "idx_alarm_raised";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.PostgreSQL.Constants.IndexName.ArtifactReferenceArtifact'></a>
+
+## IndexName\.ArtifactReferenceArtifact Field
+
+The index `idx_artifact_ref_sha256`\.
+
+```csharp
+public const string ArtifactReferenceArtifact = "idx_artifact_ref_sha256";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.IndexName.ArtifactReferenceExpiry'></a>
+
+## IndexName\.ArtifactReferenceExpiry Field
+
+The index `idx_artifact_ref_expires_at`\.
+
+```csharp
+public const string ArtifactReferenceExpiry = "idx_artifact_ref_expires_at";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.IndexName.ArtifactReferenceWorkflow'></a>
+
+## IndexName\.ArtifactReferenceWorkflow Field
+
+The index `idx_artifact_ref_workflow_id`\.
+
+```csharp
+public const string ArtifactReferenceWorkflow = "idx_artifact_ref_workflow_id";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.IndexName.ArtifactUploadUpdated'></a>
+
+## IndexName\.ArtifactUploadUpdated Field
+
+The index `idx_artifact_upload_updated_at`\.
+
+```csharp
+public const string ArtifactUploadUpdated = "idx_artifact_upload_updated_at";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.IndexName.ArtifactUploadUser'></a>
+
+## IndexName\.ArtifactUploadUser Field
+
+The index `idx_artifact_upload_user_id`\.
+
+```csharp
+public const string ArtifactUploadUser = "idx_artifact_upload_user_id";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.PostgreSQL.Constants.IndexName.EventRecipient'></a>
 
 ## IndexName\.EventRecipient Field
@@ -289,6 +354,19 @@ public const string JobLease = "idx_job_lease";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.PostgreSQL.Constants.IndexName.JobMemo'></a>
+
+## IndexName\.JobMemo Field
+
+The index `idx_job_user_id_memo_key`\.
+
+```csharp
+public const string JobMemo = "idx_job_user_id_memo_key";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.PostgreSQL.Constants.IndexName.JobPackage'></a>
 
 ## IndexName\.JobPackage Field
@@ -336,6 +414,19 @@ The index `idx_job_user_id_created_at`\.
 
 ```csharp
 public const string JobUser = "idx_job_user_id_created_at";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.IndexName.JobWorkflow'></a>
+
+## IndexName\.JobWorkflow Field
+
+The index `idx_job_workflow_id_step_id`\.
+
+```csharp
+public const string JobWorkflow = "idx_job_workflow_id_step_id";
 ```
 
 #### Field Value
@@ -419,6 +510,45 @@ public const string ServiceStopOpen = "idx_service_stop_open";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.PostgreSQL.Constants.IndexName.WorkflowActive'></a>
+
+## IndexName\.WorkflowActive Field
+
+The index `idx_workflow_active`\.
+
+```csharp
+public const string WorkflowActive = "idx_workflow_active";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.IndexName.WorkflowOwner'></a>
+
+## IndexName\.WorkflowOwner Field
+
+The index `idx_workflow_owner_user_id_created_at`\.
+
+```csharp
+public const string WorkflowOwner = "idx_workflow_owner_user_id_created_at";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.IndexName.WorkflowRequest'></a>
+
+## IndexName\.WorkflowRequest Field
+
+The index `idx_workflow_owner_user_id_request_id`\.
+
+```csharp
+public const string WorkflowRequest = "idx_workflow_owner_user_id_request_id";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.PostgreSQL.Constants.TableName'></a>
 
 ## TableName Class
@@ -440,6 +570,45 @@ The alarms of the service that are told to the operator \(17 §3\.6, D92\)\.
 
 ```csharp
 public const string Alarm = "node.alarm";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.TableName.Artifact'></a>
+
+## TableName\.Artifact Field
+
+The stored artifacts, one row for each content, without an owner\.
+
+```csharp
+public const string Artifact = "node.artifact";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.TableName.ArtifactReference'></a>
+
+## TableName\.ArtifactReference Field
+
+What gives an account access to an artifact, one row for each account and artifact\.
+
+```csharp
+public const string ArtifactReference = "node.artifact_ref";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.TableName.ArtifactUpload'></a>
+
+## TableName\.ArtifactUpload Field
+
+The unfinished uploads\.
+
+```csharp
+public const string ArtifactUpload = "node.artifact_upload";
 ```
 
 #### Field Value
@@ -609,6 +778,32 @@ The changed values of settings\.
 
 ```csharp
 public const string Setting = "node.setting";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.TableName.Workflow'></a>
+
+## TableName\.Workflow Field
+
+The workflows\.
+
+```csharp
+public const string Workflow = "node.workflow";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.TableName.WorkflowStep'></a>
+
+## TableName\.WorkflowStep Field
+
+The steps of the workflows\.
+
+```csharp
+public const string WorkflowStep = "node.workflow_step";
 ```
 
 #### Field Value

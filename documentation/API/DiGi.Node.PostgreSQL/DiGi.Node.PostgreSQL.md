@@ -220,6 +220,109 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the command ran, false without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_Artifact(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken)'></a>
+
+## Create\.TableAsync\_Artifact\(this NpgsqlConnection, int, CancellationToken\) Method
+
+Creates the table `node.artifact` where it is missing\. It runs inside the transaction [TablesAsync\(this NpgsqlConnection, int, CancellationToken\)](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Create.TablesAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken) 'DiGi\.Node\.PostgreSQL\.Create\.TablesAsync\(this Npgsql\.NpgsqlConnection, int, System\.Threading\.CancellationToken\)') holds\.
+
+The id names the file of the artifact, so the table takes nothing but 64 lower-case hexadecimal digits.
+
+```csharp
+public static System.Threading.Tasks.Task<bool> TableAsync_Artifact(this Npgsql.NpgsqlConnection? npgsqlConnection, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_Artifact(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_Artifact(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_Artifact(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when the command ran, false without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_ArtifactReference(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken)'></a>
+
+## Create\.TableAsync\_ArtifactReference\(this NpgsqlConnection, int, CancellationToken\) Method
+
+Creates the table `node.artifact_ref` and its indexes where they are missing\. It runs inside the transaction [TablesAsync\(this NpgsqlConnection, int, CancellationToken\)](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Create.TablesAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken) 'DiGi\.Node\.PostgreSQL\.Create\.TablesAsync\(this Npgsql\.NpgsqlConnection, int, System\.Threading\.CancellationToken\)') holds\.
+
+The foreign key keeps an artifact from being deleted while an account still refers to it, also when the reference is made at the same moment.
+
+```csharp
+public static System.Threading.Tasks.Task<bool> TableAsync_ArtifactReference(this Npgsql.NpgsqlConnection? npgsqlConnection, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_ArtifactReference(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_ArtifactReference(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_ArtifactReference(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when the command ran, false without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_ArtifactUpload(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken)'></a>
+
+## Create\.TableAsync\_ArtifactUpload\(this NpgsqlConnection, int, CancellationToken\) Method
+
+Creates the table `node.artifact_upload` and its indexes where they are missing\. It runs inside the transaction [TablesAsync\(this NpgsqlConnection, int, CancellationToken\)](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Create.TablesAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken) 'DiGi\.Node\.PostgreSQL\.Create\.TablesAsync\(this Npgsql\.NpgsqlConnection, int, System\.Threading\.CancellationToken\)') holds\.
+
+```csharp
+public static System.Threading.Tasks.Task<bool> TableAsync_ArtifactUpload(this Npgsql.NpgsqlConnection? npgsqlConnection, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_ArtifactUpload(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_ArtifactUpload(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_ArtifactUpload(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when the command ran, false without a connection\.
+
 <a name='DiGi.Node.PostgreSQL.Create.TableAsync_Event(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken)'></a>
 
 ## Create\.TableAsync\_Event\(this NpgsqlConnection, int, CancellationToken\) Method
@@ -642,6 +745,72 @@ The open connection\.
 The timeout of the command in seconds\.
 
 <a name='DiGi.Node.PostgreSQL.Create.TableAsync_Setting(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when the command ran, false without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_Workflow(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken)'></a>
+
+## Create\.TableAsync\_Workflow\(this NpgsqlConnection, int, CancellationToken\) Method
+
+Creates the table `node.workflow` and its indexes where they are missing\. It runs inside the transaction [TablesAsync\(this NpgsqlConnection, int, CancellationToken\)](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Create.TablesAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken) 'DiGi\.Node\.PostgreSQL\.Create\.TablesAsync\(this Npgsql\.NpgsqlConnection, int, System\.Threading\.CancellationToken\)') holds\.
+
+```csharp
+public static System.Threading.Tasks.Task<bool> TableAsync_Workflow(this Npgsql.NpgsqlConnection? npgsqlConnection, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_Workflow(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_Workflow(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_Workflow(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when the command ran, false without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_WorkflowStep(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken)'></a>
+
+## Create\.TableAsync\_WorkflowStep\(this NpgsqlConnection, int, CancellationToken\) Method
+
+Creates the table `node.workflow_step` where it is missing\. It runs inside the transaction [TablesAsync\(this NpgsqlConnection, int, CancellationToken\)](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Create.TablesAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken) 'DiGi\.Node\.PostgreSQL\.Create\.TablesAsync\(this Npgsql\.NpgsqlConnection, int, System\.Threading\.CancellationToken\)') holds\.
+
+```csharp
+public static System.Threading.Tasks.Task<bool> TableAsync_WorkflowStep(this Npgsql.NpgsqlConnection? npgsqlConnection, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_WorkflowStep(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_WorkflowStep(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Create.TableAsync_WorkflowStep(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -2307,7 +2476,7 @@ What became of the request, and the number of events written\.
 
 Brings node\_main in line with the accounts that exist \(05 §1\.2\)\. Run it once a day\.
 
-The e-mail copies of existing accounts are refreshed, by the account id only. A missing account is marked; after seven days its machines are revoked where it was the last owner, its grants are revoked and its unfinished jobs are canceled. One run later its remaining data is deleted, so no row carries its id. An account that is back is unmarked. When the directory cannot be read, nothing changes.
+The e-mail copies of existing accounts are refreshed, by the account id only. A missing account is marked; after seven days its machines are revoked where it was the last owner, its grants are revoked its unfinished jobs and workflows are canceled and its artifact references expire. One run later its remaining data is deleted, so no row carries its id. An account that is back is unmarked. When the directory cannot be read, nothing changes.
 
 ```csharp
 public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeReconcileResult?> ReconcileNodeAccountsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, DiGi.Node.Interfaces.IUserDirectory? userDirectory, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));

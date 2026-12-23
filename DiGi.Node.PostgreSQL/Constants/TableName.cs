@@ -74,5 +74,30 @@ namespace DiGi.Node.PostgreSQL.Constants
         /// The alarms of the service that are told to the operator (17 §3.6, D92).
         /// </summary>
         public const string Alarm = "node.alarm";
+
+        /// <summary>
+        /// The stored artifacts, one row for each content, without an owner.
+        /// </summary>
+        public const string Artifact = "node.artifact";
+
+        /// <summary>
+        /// What gives an account access to an artifact, one row for each account and artifact.
+        /// </summary>
+        public const string ArtifactReference = "node.artifact_ref";
+
+        /// <summary>
+        /// The unfinished uploads.
+        /// </summary>
+        public const string ArtifactUpload = "node.artifact_upload";
+
+        /// <summary>
+        /// The workflows.
+        /// </summary>
+        public const string Workflow = "node.workflow";
+
+        /// <summary>
+        /// The steps of the workflows.
+        /// </summary>
+        public const string WorkflowStep = "node.workflow_step";
     }
 }

@@ -408,16 +408,21 @@ server.gis.epw           (location → EPW artifact)
 - "Split by county part" (P4) is the map itself.
 
 ## 10. Database
-New tables in schema `node` ([05](05%20-%20Database.md)); every enum starts with `Undefined = 0` (D16).
+Tables in schema `node` ([05](05%20-%20Database.md)), built in `DiGi.Node.PostgreSQL` (DiGi-Organization/DiGi.Node#10); every enum starts with `Undefined = 0` (D16).
 
 | Table | Key columns |
 |---|---|
 | `node.artifact` | `sha256` (PK, the id of §4.1), `kind` (`Undefined = 0`, `Object = 1`, `File = 2`), `type_names text[]`, `element_count`, `stored_sha256`, `stored_bytes`, `content_bytes`, `created_at` (the blob; no owner) |
-| `node.artifact_upload` | `id uuid` (PK), `user_id`, `job_id NULL`, `claim_id NULL`, `output_name NULL`, `kind`, `sha256` (as promised), `parts jsonb` (number, size, unpacked size, hash), `updated_at` (an unfinished upload, §4.2); indexes `(user_id)` and `(updated_at)` |
-| `node.artifact_ref` | `owner_user_id` (no FK; the reconciliation sweep expires a deleted account's references, [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)) + `sha256` (PK together), `media_type NULL`, `file_name NULL`, `workflow_id NULL`, `role` (`Input`/`Intermediate`/`Output`), `expires_at`, `pinned` |
-| `node.workflow` | `id`, `owner_user_id` (with the e-mail copy), `request_id NULL` (unique per owner), `definition_hash`, `definition jsonb`, `status` (`NodeWorkflowStatus`, with `AwaitingApproval` for a model's request, D115), `reserved_bytes`, `created_by`, `access_token_id`, `permission`, `allowed_node_ids` (all four as in `node.job`), `created_at`, `finished_at` |
-| `node.workflow_step` | `workflow_id`, `step_id`, `package_hash`, `status`, `memo_key`, `failed_count`, `total_count` |
+| `node.artifact_upload` | `id uuid` (PK), `user_id`, `job_id NULL`, `claim_id NULL`, `output_name NULL`, `kind`, `sha256` (as promised), `media_type NULL`, `file_name NULL` (for the reference the commit makes), `parts jsonb` (number, size, unpacked size, hash), `updated_at` (an unfinished upload, §4.2); indexes `(user_id)` and `(updated_at)` |
+| `node.artifact_ref` | `owner_user_id` (no FK; the reconciliation sweep expires a deleted account's references, [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)) + `sha256` (PK together), `media_type NULL`, `file_name NULL`, `workflow_id NULL`, `role` (`NodeArtifactRole`: `Input = 1`, `Intermediate = 2`, `Output = 3`), `expires_at NULL`, `pinned` |
+| `node.workflow` | `id`, `owner_user_id` (with the e-mail copy), `request_id NULL` (unique per owner), `definition_hash`, `definition jsonb`, `parameters jsonb NULL` (the values of this run; the definition holds only their schema, §5.1), `target` and `node_id NULL` (as in `node.job`; the jobs of a later step need them), `status` (`NodeWorkflowStatus`: `Running = 3`, `AwaitingApproval = 6` for a model's request, D115, `Succeeded = 10`, `Failed = 11`, `Canceled = 12`), `reason` (`NodeJobReason`, why it ended), `reserved_bytes`, `created_by`, `access_token_id`, `permission`, `allowed_node_ids` (all four as in `node.job`), `created_at`, `finished_at` |
+| `node.workflow_step` | `workflow_id` + `step_id` (PK together; a step goes with its workflow), `package_hash NULL` (a server step has none), `status` (`NodeWorkflowStepStatus`: `Waiting = 1`, `Running = 3`, `Succeeded = 10`, `Failed = 11`, `Canceled = 12`), `memo_key NULL`, `failed_count`, `total_count NULL` (unknown before the step expands) |
 | `node.job` (changed) | adds `workflow_id NULL`, `step_id NULL`, `memo_key NULL`, `input_artifacts text[]`, `output_artifacts text[]` |
+
+- **The numbers of the two statuses are those of `NodeJobStatus`,** so `status < 10` means "not ended" in all three tables.
+- **`sha256` names a file,** so `node.artifact` and `node.artifact_upload` take only 64 lower-case hexadecimal digits (`CHECK`).
+- **`node.artifact_ref.sha256` is a foreign key,** so a blob's row cannot be deleted while an account refers to it, also when the reference is made while the sweep runs.
+- **`workflow_id` in `node.job` and `node.artifact_ref` has no foreign key,** because jobs and pinned outputs have retention periods of their own.
 
 A reference's `expires_at` is set when its workflow reaches a terminal state; the retention sweep in `NodeSweepService`
 (D26) deletes expired references and then blobs with no reference left.

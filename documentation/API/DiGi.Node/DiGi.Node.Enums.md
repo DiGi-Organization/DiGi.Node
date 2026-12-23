@@ -61,6 +61,41 @@ A JSON array of DiGi objects\.
 
 Any bytes, with a media type and a file name\.
 
+<a name='DiGi.Node.Enums.NodeArtifactRole'></a>
+
+## NodeArtifactRole Enum
+
+What an artifact is to the account that holds a reference to it\. It decides how long the reference is kept\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeArtifactRole
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeArtifactRole.Undefined'></a>
+
+`Undefined` 0
+
+Never stored\.
+
+<a name='DiGi.Node.Enums.NodeArtifactRole.Input'></a>
+
+`Input` 1
+
+Uploaded by the account\.
+
+<a name='DiGi.Node.Enums.NodeArtifactRole.Intermediate'></a>
+
+`Intermediate` 2
+
+Made by a step for another step\.
+
+<a name='DiGi.Node.Enums.NodeArtifactRole.Output'></a>
+
+`Output` 3
+
+A result of the workflow\.
+
 <a name='DiGi.Node.Enums.NodeBusyReason'></a>
 
 ## NodeBusyReason Enum
@@ -1306,6 +1341,100 @@ The output of a step that runs once: `step.output`\.
 `AllStepOutputs` 4
 
 The outputs of all jobs of a mapped step: `step.output[*]`\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowStatus'></a>
+
+## NodeWorkflowStatus Enum
+
+The status of a workflow\. A value has the number of the same status in [NodeJobStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobStatus 'DiGi\.Node\.Enums\.NodeJobStatus'), so terminal values are 10 and above there too\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeWorkflowStatus
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeWorkflowStatus.Undefined'></a>
+
+`Undefined` 0
+
+Never stored\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowStatus.Running'></a>
+
+`Running` 3
+
+Its steps are being worked on, also while its jobs wait for a machine\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowStatus.AwaitingApproval'></a>
+
+`AwaitingApproval` 6
+
+The request of an AI model waits for the answer of the user; no step has started and no job exists\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowStatus.Succeeded'></a>
+
+`Succeeded` 10
+
+Finished, also with failed elements within the limit of its failure policy\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowStatus.Failed'></a>
+
+`Failed` 11
+
+Ended by a failed step, a limit or its deadline\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowStatus.Canceled'></a>
+
+`Canceled` 12
+
+Ended by a requested cancellation\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowStepStatus'></a>
+
+## NodeWorkflowStepStatus Enum
+
+The status of one step of a workflow\. A value has the number of the same status in [NodeJobStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobStatus 'DiGi\.Node\.Enums\.NodeJobStatus'), so terminal values are 10 and above there too\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeWorkflowStepStatus
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeWorkflowStepStatus.Undefined'></a>
+
+`Undefined` 0
+
+Never stored\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowStepStatus.Waiting'></a>
+
+`Waiting` 1
+
+Not all of its inputs exist yet\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowStepStatus.Running'></a>
+
+`Running` 3
+
+Its jobs were created, or the server runs it\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowStepStatus.Succeeded'></a>
+
+`Succeeded` 10
+
+Finished, also with failed elements within the limit of its failure policy\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowStepStatus.Failed'></a>
+
+`Failed` 11
+
+More elements failed than its failure policy allows, or it could not be started\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowStepStatus.Canceled'></a>
+
+`Canceled` 12
+
+Never finished, because the workflow ended before it\.
 
 <a name='DiGi.Node.Enums.PackageKind'></a>
 

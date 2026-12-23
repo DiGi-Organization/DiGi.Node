@@ -38,6 +38,11 @@ namespace DiGi.Node.PostgreSQL
                 Constants.TableName.ServiceStop,
                 Constants.TableName.OrphanedAccount,
                 Constants.TableName.Alarm,
+                Constants.TableName.Artifact,
+                Constants.TableName.ArtifactReference,
+                Constants.TableName.ArtifactUpload,
+                Constants.TableName.Workflow,
+                Constants.TableName.WorkflowStep,
                 "node." + Constants.IndexName.NodeUser,
                 "node." + Constants.IndexName.NodeAccessUser,
                 "node." + Constants.IndexName.NodeAccessNode,
@@ -62,6 +67,16 @@ namespace DiGi.Node.PostgreSQL
                 "node." + Constants.IndexName.ServiceStopOpen,
                 "node." + Constants.IndexName.AlarmOpen,
                 "node." + Constants.IndexName.AlarmRaised,
+                "node." + Constants.IndexName.JobWorkflow,
+                "node." + Constants.IndexName.JobMemo,
+                "node." + Constants.IndexName.ArtifactReferenceArtifact,
+                "node." + Constants.IndexName.ArtifactReferenceWorkflow,
+                "node." + Constants.IndexName.ArtifactReferenceExpiry,
+                "node." + Constants.IndexName.ArtifactUploadUser,
+                "node." + Constants.IndexName.ArtifactUploadUpdated,
+                "node." + Constants.IndexName.WorkflowOwner,
+                "node." + Constants.IndexName.WorkflowRequest,
+                "node." + Constants.IndexName.WorkflowActive,
             ];
 
             bool isComplete;
@@ -77,7 +92,7 @@ namespace DiGi.Node.PostgreSQL
             // database. Only when both reads say complete is nothing written.
             if (isComplete)
             {
-                await using (NpgsqlCommand npgsqlCommand = new("SELECT (SELECT count(*) FROM information_schema.columns WHERE (table_schema, table_name, column_name) IN (('node', 'pairing', 'hardware'), ('node', 'package', 'manifest_bytes'))) = 2;", npgsqlConnection))
+                await using (NpgsqlCommand npgsqlCommand = new("SELECT (SELECT count(*) FROM information_schema.columns WHERE (table_schema, table_name, column_name) IN (('node', 'pairing', 'hardware'), ('node', 'package', 'manifest_bytes'), ('node', 'job', 'step_id'), ('node', 'job', 'memo_key'), ('node', 'job', 'input_artifacts'), ('node', 'job', 'output_artifacts'))) = 6;", npgsqlConnection))
                 {
                     npgsqlCommand.CommandTimeout = commandTimeout;
                     isComplete = await npgsqlCommand.ExecuteScalarAsync(cancellationToken) is true;
@@ -164,6 +179,31 @@ namespace DiGi.Node.PostgreSQL
             }
 
             if (!await npgsqlConnection.TableAsync_Alarm(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_Artifact(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_ArtifactReference(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_ArtifactUpload(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_Workflow(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_WorkflowStep(commandTimeout, cancellationToken))
             {
                 return false;
             }

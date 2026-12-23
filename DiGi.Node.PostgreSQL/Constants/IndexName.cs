@@ -124,5 +124,55 @@ namespace DiGi.Node.PostgreSQL.Constants
         /// The index <c>idx_alarm_raised</c>.
         /// </summary>
         public const string AlarmRaised = "idx_alarm_raised";
+
+        /// <summary>
+        /// The index <c>idx_job_workflow_id_step_id</c>.
+        /// </summary>
+        public const string JobWorkflow = "idx_job_workflow_id_step_id";
+
+        /// <summary>
+        /// The index <c>idx_job_user_id_memo_key</c>.
+        /// </summary>
+        public const string JobMemo = "idx_job_user_id_memo_key";
+
+        /// <summary>
+        /// The index <c>idx_artifact_ref_sha256</c>.
+        /// </summary>
+        public const string ArtifactReferenceArtifact = "idx_artifact_ref_sha256";
+
+        /// <summary>
+        /// The index <c>idx_artifact_ref_workflow_id</c>.
+        /// </summary>
+        public const string ArtifactReferenceWorkflow = "idx_artifact_ref_workflow_id";
+
+        /// <summary>
+        /// The index <c>idx_artifact_ref_expires_at</c>.
+        /// </summary>
+        public const string ArtifactReferenceExpiry = "idx_artifact_ref_expires_at";
+
+        /// <summary>
+        /// The index <c>idx_artifact_upload_user_id</c>.
+        /// </summary>
+        public const string ArtifactUploadUser = "idx_artifact_upload_user_id";
+
+        /// <summary>
+        /// The index <c>idx_artifact_upload_updated_at</c>.
+        /// </summary>
+        public const string ArtifactUploadUpdated = "idx_artifact_upload_updated_at";
+
+        /// <summary>
+        /// The index <c>idx_workflow_owner_user_id_created_at</c>.
+        /// </summary>
+        public const string WorkflowOwner = "idx_workflow_owner_user_id_created_at";
+
+        /// <summary>
+        /// The index <c>idx_workflow_owner_user_id_request_id</c>.
+        /// </summary>
+        public const string WorkflowRequest = "idx_workflow_owner_user_id_request_id";
+
+        /// <summary>
+        /// The index <c>idx_workflow_active</c>.
+        /// </summary>
+        public const string WorkflowActive = "idx_workflow_active";
     }
 }
