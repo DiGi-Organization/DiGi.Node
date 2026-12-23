@@ -18,7 +18,7 @@ namespace DiGi.Node
         /// <param name="stream">The uncompressed content from its start, which is left open. A failure to read it is thrown, because it says nothing about the content.</param>
         /// <param name="nodeArtifactKind">What the artifact holds. It is a part of the id.</param>
         /// <param name="typeNames">The full names of the types an element may have. Null or empty allows none.</param>
-        /// <param name="typeNames_Closure">The full names of the types that may stand inside an element besides those of the elements, or null for no others.</param>
+        /// <param name="typeNames_Closure">The full names of the types that may stand inside an element besides those of the elements, or null for no others. A generic type is allowed when its definition and every argument are.</param>
         /// <param name="maxContentBytes">The most bytes that are read.</param>
         /// <param name="maxElementCount">The most elements an artifact of objects may have.</param>
         /// <param name="cancellationToken">The cancellation token, asked before each read.</param>
@@ -101,20 +101,19 @@ namespace DiGi.Node
                             isTypeNext = false;
                             string? typeName = jsonTokenType == JsonTokenType.String ? utf8JsonReader.GetString() : null;
 
-                            // The name of the assembly after the comma is not compared: the reader looks a type up in the files of its own package only.
-                            int index = typeName?.IndexOf(',') ?? -1;
-                            typeName = index < 0 ? typeName : typeName!.Substring(0, index);
+                            // The names of the assemblies are not compared: the reader looks a type up in the files of its own package only.
+                            List<string>? typeNames_Parts = TypeNames(typeName);
 
                             // The array and the object itself are open, so two entries mean an element.
                             bool isElement = stack.Count == 2;
-                            if (typeName is null || !(isElement ? typeNames_Element : typeNames_All).Contains(typeName))
+                            if (typeNames_Parts is null || !(isElement ? typeNames_Element : typeNames_All).Contains(typeNames_Parts[0]) || !typeNames_Parts.Skip(1).All(typeNames_All.Contains))
                             {
                                 return new Classes.NodeArtifactContentResult(isElement ? "An element has a type that is not allowed" : "An object inside an element has a type that is not allowed", null, contentBytes, null, null);
                             }
 
                             if (isElement)
                             {
-                                typeNames_Found.Add(typeName);
+                                typeNames_Found.Add(typeNames_Parts[0]);
                             }
 
                             continue;

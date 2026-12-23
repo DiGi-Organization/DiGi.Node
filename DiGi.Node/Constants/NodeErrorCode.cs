@@ -89,5 +89,30 @@ namespace DiGi.Node.Constants
         /// A limit of 04 §8 was reached (429); the answer carries <c>Retry-After</c>.
         /// </summary>
         public const string RateLimited = "RateLimited";
+
+        /// <summary>
+        /// The server is short of space for artifacts (503, 18 §4.6). An output of a job carries <c>Retry-After</c> and stays on the machine until then.
+        /// </summary>
+        public const string StorageFull = "StorageFull";
+
+        /// <summary>
+        /// The folder of the artifacts is not configured or cannot be read or written (503).
+        /// </summary>
+        public const string ArtifactsUnavailable = "ArtifactsUnavailable";
+
+        /// <summary>
+        /// The upload does not fit into the stored files the account may have (409, 18 §4.3). A job ends with the same reason.
+        /// </summary>
+        public const string QuotaExceeded = "QuotaExceeded";
+
+        /// <summary>
+        /// The outputs of the job are larger than its package says (409, 18 §3.2). The job ends with the same reason.
+        /// </summary>
+        public const string OutputLimitExceeded = "OutputLimitExceeded";
+
+        /// <summary>
+        /// The artifact is known, but its file is gone from the server (410, 05 §1.3).
+        /// </summary>
+        public const string FileMissing = "FileMissing";
     }
 }

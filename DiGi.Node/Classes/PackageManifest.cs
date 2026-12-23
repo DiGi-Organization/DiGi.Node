@@ -73,6 +73,9 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(Tools))]
         private readonly List<string>? tools;
 
+        [JsonInclude, JsonPropertyName(nameof(TypeNames))]
+        private readonly List<string>? typeNames;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="PackageManifest"/> class.
         /// </summary>
@@ -96,6 +99,7 @@ namespace DiGi.Node.Classes
         /// <param name="packagePorts_Input">The inputs of a step, or null.</param>
         /// <param name="packagePorts_Output">The outputs of a step, or null.</param>
         /// <param name="tools">The tool packages a step needs, each as name@version, or null.</param>
+        /// <param name="typeNames">The full names of the types that may stand inside the objects a step gives, written by the packaging step from the assemblies of the package, or null.</param>
         public PackageManifest(
             string? name,
             string? version,
@@ -116,7 +120,8 @@ namespace DiGi.Node.Classes
             int? solverVersion = null,
             IEnumerable<PackagePort>? packagePorts_Input = null,
             IEnumerable<PackagePort>? packagePorts_Output = null,
-            IEnumerable<string>? tools = null)
+            IEnumerable<string>? tools = null,
+            IEnumerable<string>? typeNames = null)
             : base()
         {
             this.name = name;
@@ -139,6 +144,7 @@ namespace DiGi.Node.Classes
             inputs = Core.Query.CloneAndFilterNulls(packagePorts_Input);
             outputs = Core.Query.CloneAndFilterNulls(packagePorts_Output);
             this.tools = tools is null ? null : [.. tools];
+            this.typeNames = typeNames is null ? null : [.. typeNames];
         }
 
         /// <summary>
@@ -170,6 +176,7 @@ namespace DiGi.Node.Classes
                 inputs = Core.Query.CloneAndFilterNulls(packageManifest.inputs);
                 outputs = Core.Query.CloneAndFilterNulls(packageManifest.outputs);
                 tools = packageManifest.tools is null ? null : [.. packageManifest.tools];
+                typeNames = packageManifest.typeNames is null ? null : [.. packageManifest.typeNames];
             }
         }
 
@@ -301,5 +308,11 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public List<string>? Tools => tools is null ? null : [.. tools];
+
+        /// <summary>
+        /// Gets the full names of the types that may stand inside the objects a step gives (18 §4.4). The server checks an upload against these names and never loads the package. A generic type stands there as its definition, and its arguments as names of their own. Null allows only the types the outputs name.
+        /// </summary>
+        [JsonIgnore]
+        public List<string>? TypeNames => typeNames is null ? null : [.. typeNames];
     }
 }

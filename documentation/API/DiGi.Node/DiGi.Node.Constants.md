@@ -289,6 +289,19 @@ public static readonly TimeSpan AnyMachineAge;
 #### Field Value
 [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
+<a name='DiGi.Node.Constants.Duration.ArtifactUpload'></a>
+
+## Duration\.ArtifactUpload Field
+
+How long an unfinished upload of an artifact is kept after its last part \(18 §4\.2\)\.
+
+```csharp
+public static readonly TimeSpan ArtifactUpload;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
 <a name='DiGi.Node.Constants.Duration.Checkpoint'></a>
 
 ## Duration\.Checkpoint Field
@@ -744,6 +757,45 @@ public const int ArtifactFileNameLength = 255;
 #### Field Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+<a name='DiGi.Node.Constants.Limit.ArtifactPartBytes'></a>
+
+## Limit\.ArtifactPartBytes Field
+
+The largest size of one part of an upload, compressed: 64 MiB, below what the proxy lets through \(18 §4\.2\)\.
+
+```csharp
+public const int ArtifactPartBytes = 67108864;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.ArtifactParts'></a>
+
+## Limit\.ArtifactParts Field
+
+The largest number of parts of one upload\. The parts of a slow link are small, but each costs a file\.
+
+```csharp
+public const int ArtifactParts = 1000;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.ArtifactStoredBytes'></a>
+
+## Limit\.ArtifactStoredBytes Field
+
+The largest size of an artifact as it is stored, compressed: 256 MiB \(18 §4\.1\)\.
+
+```csharp
+public const long ArtifactStoredBytes = 268435456;
+```
+
+#### Field Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
 <a name='DiGi.Node.Constants.Limit.ArtifactTokenBytes'></a>
 
 ## Limit\.ArtifactTokenBytes Field
@@ -752,6 +804,32 @@ The largest size of a single text or number inside an artifact of objects in byt
 
 ```csharp
 public const int ArtifactTokenBytes = 67108864;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.ArtifactUploadBytes'></a>
+
+## Limit\.ArtifactUploadBytes Field
+
+What the unfinished uploads of an account may take together, compressed: 2 GiB \(18 §4\.2\)\.
+
+```csharp
+public const long ArtifactUploadBytes = 2147483648;
+```
+
+#### Field Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.Constants.Limit.ArtifactUploads'></a>
+
+## Limit\.ArtifactUploads Field
+
+The number of unfinished uploads an account may have \(18 §4\.2\)\.
+
+```csharp
+public const int ArtifactUploads = 20;
 ```
 
 #### Field Value
@@ -795,6 +873,19 @@ public const int ErrorMessageBytes = 4096;
 
 #### Field Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.GigabyteBytes'></a>
+
+## Limit\.GigabyteBytes Field
+
+The number of bytes the settings in GB count as one\.
+
+```csharp
+public const long GigabyteBytes = 1073741824;
+```
+
+#### Field Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 <a name='DiGi.Node.Constants.Limit.InputJsonBytes'></a>
 
@@ -1030,6 +1121,19 @@ public static class NodeErrorCode
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeErrorCode
 ### Fields
 
+<a name='DiGi.Node.Constants.NodeErrorCode.ArtifactsUnavailable'></a>
+
+## NodeErrorCode\.ArtifactsUnavailable Field
+
+The folder of the artifacts is not configured or cannot be read or written \(503\)\.
+
+```csharp
+public const string ArtifactsUnavailable = "ArtifactsUnavailable";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.NodeErrorCode.AuthorizationPending'></a>
 
 ## NodeErrorCode\.AuthorizationPending Field
@@ -1077,6 +1181,19 @@ The pairing code is no longer valid \(400, the spelling of RFC 8628\)\.
 
 ```csharp
 public const string ExpiredToken = "expired_token";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.FileMissing'></a>
+
+## NodeErrorCode\.FileMissing Field
+
+The artifact is known, but its file is gone from the server \(410, 05 §1\.3\)\.
+
+```csharp
+public const string FileMissing = "FileMissing";
 ```
 
 #### Field Value
@@ -1160,6 +1277,19 @@ public const string NotFound = "NotFound";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Constants.NodeErrorCode.OutputLimitExceeded'></a>
+
+## NodeErrorCode\.OutputLimitExceeded Field
+
+The outputs of the job are larger than its package says \(409, 18 §3\.2\)\. The job ends with the same reason\.
+
+```csharp
+public const string OutputLimitExceeded = "OutputLimitExceeded";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.NodeErrorCode.PackageDisabled'></a>
 
 ## NodeErrorCode\.PackageDisabled Field
@@ -1181,6 +1311,19 @@ The body is over its limit \(413\)\.
 
 ```csharp
 public const string PayloadTooLarge = "PayloadTooLarge";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.QuotaExceeded'></a>
+
+## NodeErrorCode\.QuotaExceeded Field
+
+The upload does not fit into the stored files the account may have \(409, 18 §4\.3\)\. A job ends with the same reason\.
+
+```csharp
+public const string QuotaExceeded = "QuotaExceeded";
 ```
 
 #### Field Value
@@ -1233,6 +1376,19 @@ The pairing token is polled too often \(400, the spelling of RFC 8628\)\.
 
 ```csharp
 public const string SlowDown = "slow_down";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.StorageFull'></a>
+
+## NodeErrorCode\.StorageFull Field
+
+The server is short of space for artifacts \(503, 18 §4\.6\)\. An output of a job carries `Retry-After` and stays on the machine until then\.
+
+```csharp
+public const string StorageFull = "StorageFull";
 ```
 
 #### Field Value

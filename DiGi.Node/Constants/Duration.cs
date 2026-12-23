@@ -133,6 +133,11 @@ namespace DiGi.Node.Constants
         public static readonly TimeSpan SweepStall = TimeSpan.FromMinutes(15);
 
         /// <summary>
+        /// How long an unfinished upload of an artifact is kept after its last part (18 §4.2).
+        /// </summary>
+        public static readonly TimeSpan ArtifactUpload = TimeSpan.FromHours(24);
+
+        /// <summary>
         /// The pause between two passes of the daily work: account reconciliation, unused machines and retention.
         /// </summary>
         public static readonly TimeSpan DailySweep = TimeSpan.FromDays(1);

@@ -1301,6 +1301,41 @@ The machine claims nothing more right now: it says it is busy, or it installs an
 
 The machine can take a job, also while it runs others with room left\.
 
+<a name='DiGi.Node.Enums.NodeStorageState'></a>
+
+## NodeStorageState Enum
+
+How much room the server has left for artifacts \(18 §4\.6\)\.
+
+```csharp
+public enum NodeStorageState
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeStorageState.Undefined'></a>
+
+`Undefined` 0
+
+It could not be measured; nothing is taken\.
+
+<a name='DiGi.Node.Enums.NodeStorageState.Available'></a>
+
+`Available` 1
+
+There is room\.
+
+<a name='DiGi.Node.Enums.NodeStorageState.Limited'></a>
+
+`Limited` 2
+
+Over the limit for all accounts or below the free space that always stays: no new workflow and no upload of a user; running workflows go on\.
+
+<a name='DiGi.Node.Enums.NodeStorageState.Full'></a>
+
+`Full` 3
+
+Below half of the free space that always stays: outputs of jobs are refused, too\.
+
 <a name='DiGi.Node.Enums.NodeWorkflowBindingKind'></a>
 
 ## NodeWorkflowBindingKind Enum

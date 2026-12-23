@@ -347,6 +347,27 @@ The trust level of the package\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the capability is allowed; otherwise, false\.
 
+<a name='DiGi.Node.Query.IsMediaType(string)'></a>
+
+## Query\.IsMediaType\(string\) Method
+
+Determines whether a text is a media type without parameters, such as `text/csv`\. It becomes a header of a download, so nothing else is taken\.
+
+```csharp
+public static bool IsMediaType(string? mediaType);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsMediaType(string).mediaType'></a>
+
+`mediaType` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The text\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True for a type and a subtype of letters, digits and the signs of RFC 6838, together at most 127 characters; otherwise, false\.
+
 <a name='DiGi.Node.Query.IsNodeAlarmData(thisSystem.Text.Json.Nodes.JsonObject)'></a>
 
 ## Query\.IsNodeAlarmData\(this JsonObject\) Method
@@ -465,6 +486,27 @@ The name, compared with its case\.
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True for a file of a release; otherwise, false\.
+
+<a name='DiGi.Node.Query.IsSha256(string)'></a>
+
+## Query\.IsSha256\(string\) Method
+
+Determines whether a text is a SHA\-256 as the protocol writes it\. The id of an artifact names a file on the server, so nothing else may reach a path\.
+
+```csharp
+public static bool IsSha256(string? sha256);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsSha256(string).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The text\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True for 64 lower\-case hexadecimal digits; otherwise, false\.
 
 <a name='DiGi.Node.Query.IsSignatureValid(thisDiGi.Node.Classes.PackageKey,byte[],DiGi.Node.Classes.PackageSignature)'></a>
 
@@ -792,7 +834,7 @@ The full names of the types an element may have\. Null or empty allows none\.
 
 `typeNames_Closure` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
-The full names of the types that may stand inside an element besides those of the elements, or null for no others\.
+The full names of the types that may stand inside an element besides those of the elements, or null for no others\. A generic type is allowed when its definition and every argument are\.
 
 <a name='DiGi.Node.Query.NodeArtifactContentResult(System.IO.Stream,DiGi.Node.Enums.NodeArtifactKind,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,long,int,System.Threading.CancellationToken).maxContentBytes'></a>
 
@@ -1500,6 +1542,57 @@ The current time\.
 [NodeStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus 'DiGi\.Node\.Enums\.NodeStatus')  
 The status, or [Undefined](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus.Undefined 'DiGi\.Node\.Enums\.NodeStatus\.Undefined') when there is no machine\.
 
+<a name='DiGi.Node.Query.NodeStorageState(long,long,long,long,long,long)'></a>
+
+## Query\.NodeStorageState\(long, long, long, long, long, long\) Method
+
+Gets how much room the server has left for artifacts \(18 §4\.6, D88\)\.
+
+```csharp
+public static DiGi.Node.Enums.NodeStorageState NodeStorageState(long usedBytes, long freeBytes, long diskBytes, long totalGB, long floorGB, long floorPercent);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeStorageState(long,long,long,long,long,long).usedBytes'></a>
+
+`usedBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+All stored artifacts and unfinished uploads together\.
+
+<a name='DiGi.Node.Query.NodeStorageState(long,long,long,long,long,long).freeBytes'></a>
+
+`freeBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The free space of the disk of the artifact folder\.
+
+<a name='DiGi.Node.Query.NodeStorageState(long,long,long,long,long,long).diskBytes'></a>
+
+`diskBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The size of that disk\.
+
+<a name='DiGi.Node.Query.NodeStorageState(long,long,long,long,long,long).totalGB'></a>
+
+`totalGB` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The limit for all accounts together, `artifacts.totalGB`\.
+
+<a name='DiGi.Node.Query.NodeStorageState(long,long,long,long,long,long).floorGB'></a>
+
+`floorGB` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The free space that always stays, `artifacts.floorGB`\.
+
+<a name='DiGi.Node.Query.NodeStorageState(long,long,long,long,long,long).floorPercent'></a>
+
+`floorPercent` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The same as a share of the disk, `artifacts.floorPercent`; the larger one counts\.
+
+#### Returns
+[NodeStorageState](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStorageState 'DiGi\.Node\.Enums\.NodeStorageState')  
+The state\. What lies exactly on a limit is still within it\.
+
 <a name='DiGi.Node.Query.NodeWorkflowErrors(thisDiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_)'></a>
 
 ## Query\.NodeWorkflowErrors\(this NodeWorkflow, IEnumerable\<PackageManifest\>\) Method
@@ -1877,6 +1970,29 @@ The challenge of the server\.
 [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
 The UTF\-8 bytes of the text, or null when a part is missing or holds a line break\.
 
+<a name='DiGi.Node.Query.SerializableTypeNames(thisSystem.Collections.Generic.IEnumerable_System.Reflection.Assembly_)'></a>
+
+## Query\.SerializableTypeNames\(this IEnumerable\<Assembly\>\) Method
+
+Gets the names that go into the type list of a manifest \(18 §4\.4\): the public serializable types of the given assemblies and the simple types that may be arguments of a generic one\.
+
+For the packaging step and for the list of `server.upload`. The server itself never calls it, because it loads no package.
+
+```csharp
+public static System.Collections.Generic.List<string>? SerializableTypeNames(this System.Collections.Generic.IEnumerable<System.Reflection.Assembly>? assemblies);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.SerializableTypeNames(thisSystem.Collections.Generic.IEnumerable_System.Reflection.Assembly_).assemblies'></a>
+
+`assemblies` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Reflection\.Assembly](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.assembly 'System\.Reflection\.Assembly')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The DiGi assemblies of the package\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The full names in ordinal order, each once; a generic type as its definition\. Null without assemblies\.
+
 <a name='DiGi.Node.Query.SessionSignatureBytes(System.Guid,string)'></a>
 
 ## Query\.SessionSignatureBytes\(Guid, string\) Method
@@ -2004,3 +2120,26 @@ The id of the event\.
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True for a cursor; false for null and for any other text\.
+
+<a name='DiGi.Node.Query.TypeNames(string)'></a>
+
+## Query\.TypeNames\(string\) Method
+
+Splits a type name as DiGi\.Core writes it into the full names it consists of: the type itself, which is the definition for a generic type, and then every argument, also those of an argument\.
+
+The names of the assemblies are left out. The text is only read; no type is looked up. It is read without recursion, so a hostile name cannot exhaust the stack.
+
+```csharp
+public static System.Collections.Generic.List<string>? TypeNames(string? typeName);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.TypeNames(string).typeName'></a>
+
+`typeName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The type name, for example `A.B`1[[A.C,Assembly]],Assembly`\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The names, the type itself first, or null when the text is not such a name\.

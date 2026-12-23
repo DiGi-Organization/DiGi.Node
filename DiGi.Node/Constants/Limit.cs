@@ -124,5 +124,35 @@ namespace DiGi.Node.Constants
         /// The largest size of a single text or number inside an artifact of objects in bytes: 64 MiB. It bounds the memory the check of an upload takes.
         /// </summary>
         public const int ArtifactTokenBytes = 64 * 1024 * 1024;
+
+        /// <summary>
+        /// The largest size of an artifact as it is stored, compressed: 256 MiB (18 §4.1).
+        /// </summary>
+        public const long ArtifactStoredBytes = 256L * 1024L * 1024L;
+
+        /// <summary>
+        /// The largest size of one part of an upload, compressed: 64 MiB, below what the proxy lets through (18 §4.2).
+        /// </summary>
+        public const int ArtifactPartBytes = 64 * 1024 * 1024;
+
+        /// <summary>
+        /// The largest number of parts of one upload. The parts of a slow link are small, but each costs a file.
+        /// </summary>
+        public const int ArtifactParts = 1000;
+
+        /// <summary>
+        /// The number of unfinished uploads an account may have (18 §4.2).
+        /// </summary>
+        public const int ArtifactUploads = 20;
+
+        /// <summary>
+        /// What the unfinished uploads of an account may take together, compressed: 2 GiB (18 §4.2).
+        /// </summary>
+        public const long ArtifactUploadBytes = 2L * 1024L * 1024L * 1024L;
+
+        /// <summary>
+        /// The number of bytes the settings in GB count as one.
+        /// </summary>
+        public const long GigabyteBytes = 1024L * 1024L * 1024L;
     }
 }

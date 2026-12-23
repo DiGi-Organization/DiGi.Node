@@ -87,9 +87,9 @@ namespace DiGi.Node
                 return "More than one process does not work in the sandbox Lpac";
             }
 
-            if (packageManifest.Kind != Enums.PackageKind.Step && (packageManifest.Inputs is not null || packageManifest.Outputs is not null || packageManifest.Tools is not null))
+            if (packageManifest.Kind != Enums.PackageKind.Step && (packageManifest.Inputs is not null || packageManifest.Outputs is not null || packageManifest.Tools is not null || packageManifest.TypeNames is not null))
             {
-                return "Only a step has inputs, outputs and tools";
+                return "Only a step has inputs, outputs, tools and type names";
             }
 
             foreach (List<PackagePort>? packagePorts in new[] { packageManifest.Inputs, packageManifest.Outputs })
@@ -112,6 +112,11 @@ namespace DiGi.Node
             if (packageManifest.Tools?.Any(x => x?.Split('@') is not { Length: 2 } parts || parts.Any(string.IsNullOrWhiteSpace)) == true)
             {
                 return "A tool is not named as name@version";
+            }
+
+            if (packageManifest.TypeNames is { } typeNames && (typeNames.Any(x => TypeNames(x) is not { Count: 1 } parts || !string.Equals(parts[0], x, StringComparison.Ordinal)) || typeNames.Distinct(StringComparer.Ordinal).Count() != typeNames.Count))
+            {
+                return "A type name is missing, listed twice or not a plain full name";
             }
 
             List<PackageFile> packageFiles = packageManifest.Files ?? [];
