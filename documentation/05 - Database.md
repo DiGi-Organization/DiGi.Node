@@ -46,10 +46,12 @@ account is deleted, and no transaction spans both databases. Five rules replace 
   account's job rows (with input, result, checkpoint, log lines and claim history), its workflows, and its user packages with
   their C# source and stored ZIP (`content` and the file at `content_path`). A fact checks that no row in `node.*` carries the id afterwards.
 - **A missing id that reappears** (a restore of the user database) is unmarked.
-- **Claim-time and session check:** a claim, a new session and a key rotation check the job's creator and the node's
-  owner through `IUserDirectory`, without a cache. A deleted owner's node is refused (`401`, `NodeOwnerDeleted`), and
-  a deleted creator's job is skipped. The worst case is a claim already in flight when the account is
-  deleted.
+- **Claim-time and session check:** a claim and a new session check accounts through `IUserDirectory`, without a
+  cache. A claim checks the node's owners and the job's creator, a new session the node's owners. A node whose owner
+  accounts are all gone is refused a session (`401`, `NodeOwnerDeleted`) and is given no job, and a deleted creator's
+  job is skipped. No other route checks, key rotation included: a session opened before the deletion stays usable
+  until it expires (15 minutes, [04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)). For new work the worst case
+  is a claim already in flight when the account is deleted.
 
 ### 1.3 Backup and restore: later, prepared now (D89)
 Backups are **not part of the current work**. They are a future task, due before the official release with external users ([12](12%20-%20Roadmap.md#later-backups-d89)).

@@ -169,8 +169,9 @@ The node key never leaves the machine; what travels is a short-lived bearer toke
 3. The session token is `digi_node_` + 32 random bytes Base64url, the format of `digi_pat_`
    (`Coding - WebAPI Access Tokens.md` §2). Only its SHA-256 is stored (`node.node_session`), with `expires_at`. It is
    kept **in memory only** by the tray, never on disk, so a backup or a copied data folder holds nothing usable.
-   Every request checks the session's node for `revoked_at`, so deleting a machine ends its sessions at once. An
-   owner's deleted account ends them at the next session check
+   Every request checks the session's node for `revoked_at`, so deleting a machine ends its sessions at once. Deleting
+   an owner's account ends none: an open session lasts until it expires. When no owner account is left, the next
+   `POST node/session` is refused and a claim gives the node no job
    ([05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)).
 4. The tray asks for a new session after 12 minutes, or at once after a 401. Both the control and the data channel
    ([16 §8.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#81-two-channels)) use the same token. A session request is two
