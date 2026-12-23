@@ -45,7 +45,7 @@ available → restart".
 5. `PackNode.ps1`.
 6. **The owner** connects the drive of the current key, runs `SignNodeRelease.ps1` and removes the drive. If this release drops the key that signed the server key list, the owner first signs that list anew with the next key (D155).
 7. Install the signed `Setup.exe` over the previous version on a test machine; the self-check passes.
-8. Upload in this order: packages and installer, `release-index.json`, `release.json`. The last one makes the server tell every tray.
+8. `Deploy.ps1 -NodeRelease`, then `PublishNodeRelease.ps1` on the server. It checks every file first and copies `release.json` last, which makes the server tell every tray.
 9. Keep a backup of `releases\stable`. The next delta is made from it.
 
 **When a key is replaced,** the release that drops it is signed with the other key of the release before. A tray that skipped that release knows neither of the two
@@ -76,7 +76,7 @@ What that means:
 - **Signing does not remove the warning at once.** SmartScreen reputation builds over weeks and hundreds of clean
   installs, and EV certificates no longer bypass it. Start signing a few weeks before any wide release.
 - Then sign `Setup.exe`, `DiGi.Node.UI.exe`, `DiGi.Node.Worker.exe` and `Update.exe` with a timestamp from
-  `PublishNodePackage.ps1` (`vpk --azureTrustedSignFile`).
+  `PackNode.ps1` (`vpk --azureTrustedSignFile`).
 
 ## 4. Release feed (where updates come from)
 | Option | Pros | Cons |
