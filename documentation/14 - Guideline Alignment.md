@@ -98,9 +98,9 @@ Every other entry of the guideline index, checked on 2026-12-18. If the work rea
 |---|---|
 | `Coding - References.md` | Nodes, jobs and packages are keyed by `uuid` and SHA-256, not by `IReference`. Building references are compared inside the engine and the sink, whose repositories follow it (2.1, 2.2) |
 | `Coding - Geometry.md` | DiGi.Node computes no geometry. The solar engine does, in its own repository |
-| `Coding - ComputeSharp.md` | No shader is written here. A `gpu` package brings its own, in its own repository |
+| `Coding - ComputeSharp.md` (guideline of `DiGi.ComputeSharp`) | No shader is written here. A `gpu` package brings its own, in its own repository |
 | `Coding - Grasshopper.md` | No Grasshopper components; a client for it is only an idea ([26 §3](26%20-%20Future%20Ideas.md#3-grasshopper-revit-and-dynamo-as-clients)) |
-| `Coding - Task Prompts and Settings.md` | It covers the `*OptionsWindow` prompts of the GIS tray. The node's run form is generated on the web page from a parameter schema |
+| `Coding - Task Prompts and Settings.md` (guideline of `DiGi.GIS.PostgreSQL.UI`) | It covers the `*OptionsWindow` prompts of the GIS tray. The node's run form is generated on the web page from a parameter schema |
 | `Coding - WebAPI GLTF.md` | No 3D view. The map of results is 2D and reuses `typology-map.js` ([25 §5](25%20-%20Runs%20and%20Results.md#5-results-on-the-map-d129)) |
 | `Coding - YOLO.md`, `Coding - Laya.md` | No model is trained or shipped. A later Year Built package would follow the first in its own repository |
 | `GitHub - Workspace Setup.md` | DiGi.Node is cloned next to its siblings like any repository; nothing in the design depends on more |
