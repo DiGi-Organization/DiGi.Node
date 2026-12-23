@@ -209,7 +209,7 @@ DiGi Node runs on **Windows 11, 64-bit, in a version that still gets security up
 
 | Case | What happens |
 |---|---|
-| Windows 10 or older | The installer refuses: "DiGi Node needs Windows 11". The tray makes the same check at every start, so a copied folder does not run either. **Today only the second half works:** Velopack 1.2.161 does not compare the build number, so its installer accepts Windows 10 (D148) |
+| Windows 10 or older | The installer refuses: "DiGi Node needs Windows 11". The tray makes the same check at every start, so a copied folder does not run either. **Today only the second half works:** Velopack 1.2.161 does not compare the build number, so its installer accepts Windows 10 (D148, [DiGi.Node#32](https://github.com/DiGi-Organization/DiGi.Node/issues/32)) |
 | A Windows 11 build below `minimumWindowsBuild` | The machine stays paired and visible as "Windows too old" and gets no jobs. The tray says which version is needed |
 | The last Windows quality update is older than 60 days | A warning in the tray and on the machine row. Jobs still run |
 
