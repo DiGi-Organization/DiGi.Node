@@ -5048,6 +5048,33 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeWaitingJobResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeWaitingJobResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeWaitingJobResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The answer of the database operation, or its answer without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWaitingWorkflowResultsAsync(int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeWaitingWorkflowResultsAsync\(int, CancellationToken\) Method
+
+Reads the running workflows of which no job is on a machine\. See [NodeWaitingWorkflowResultsAsync\(this NpgsqlConnection, int, CancellationToken\)](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Query.NodeWaitingWorkflowResultsAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken) 'DiGi\.Node\.PostgreSQL\.Query\.NodeWaitingWorkflowResultsAsync\(this Npgsql\.NpgsqlConnection, int, System\.Threading\.CancellationToken\)')\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult>?> NodeWaitingWorkflowResultsAsync(int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWaitingWorkflowResultsAsync(int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWaitingWorkflowResultsAsync(int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeWaitingWorkflowResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeWaitingWorkflowResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer of the database operation, or its answer without a connection\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowDetailsResultAsync(System.Guid,int,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.NodeWorkflowDetailsResultAsync\(Guid, int, int, CancellationToken\) Method
@@ -6118,6 +6145,39 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeSettingChangeResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeSettingChangeResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeSettingChangeResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the change\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeStuckWorkflowsAsync(System.Collections.Generic.IEnumerable_System.Guid_,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.SetNodeStuckWorkflowsAsync\(IEnumerable\<Guid\>, int, CancellationToken\) Method
+
+Stores which workflows cannot go on now and tells about those that are stuck\. See [SetNodeStuckWorkflowsAsync\(this NpgsqlConnection, IEnumerable&lt;Guid&gt;, int, CancellationToken\)](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Modify.SetNodeStuckWorkflowsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_System.Guid_,int,System.Threading.CancellationToken) 'DiGi\.Node\.PostgreSQL\.Modify\.SetNodeStuckWorkflowsAsync\(this Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<System\.Guid\>, int, System\.Threading\.CancellationToken\)')\.
+
+```csharp
+public System.Threading.Tasks.Task<int> SetNodeStuckWorkflowsAsync(System.Collections.Generic.IEnumerable<System.Guid>? workflowIds, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeStuckWorkflowsAsync(System.Collections.Generic.IEnumerable_System.Guid_,int,System.Threading.CancellationToken).workflowIds'></a>
+
+`workflowIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+Every workflow that cannot go on now\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeStuckWorkflowsAsync(System.Collections.Generic.IEnumerable_System.Guid_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeStuckWorkflowsAsync(System.Collections.Generic.IEnumerable_System.Guid_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer of the database operation, or its answer without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.StartNodeJobAsync(System.Guid,System.Guid,System.Guid,int,System.Threading.CancellationToken)'></a>
 
@@ -7711,6 +7771,145 @@ public System.DateTimeOffset WaitingSince { get; }
 #### Property Value
 [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult'></a>
+
+## NodeWaitingWorkflowResult Class
+
+A running workflow that has jobs left and none on a machine, to be checked for a machine that can start one\.
+
+```csharp
+public class NodeWaitingWorkflowResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeWaitingWorkflowResult
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult.NodeWaitingWorkflowResult(System.Guid,int,System.Collections.Generic.List_System.Guid_,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_)'></a>
+
+## NodeWaitingWorkflowResult\(Guid, int, List\<Guid\>, NodeJobTarget, Nullable\<Guid\>, List\<Guid\>\) Constructor
+
+Initializes a new instance of the [NodeWaitingWorkflowResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeWaitingWorkflowResult') class\.
+
+```csharp
+public NodeWaitingWorkflowResult(System.Guid workflowId, int userId, System.Collections.Generic.List<System.Guid> packageIds, DiGi.Node.Enums.NodeJobTarget target, System.Nullable<System.Guid> nodeId, System.Collections.Generic.List<System.Guid>? allowedNodeIds);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult.NodeWaitingWorkflowResult(System.Guid,int,System.Collections.Generic.List_System.Guid_,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_).workflowId'></a>
+
+`workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult.NodeWaitingWorkflowResult(System.Guid,int,System.Collections.Generic.List_System.Guid_,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account that owns it\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult.NodeWaitingWorkflowResult(System.Guid,int,System.Collections.Generic.List_System.Guid_,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_).packageIds'></a>
+
+`packageIds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The scripts of its queued jobs, each once; empty when every job left waits for its own machine to come back\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult.NodeWaitingWorkflowResult(System.Guid,int,System.Collections.Generic.List_System.Guid_,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_).target'></a>
+
+`target` [DiGi\.Node\.Enums\.NodeJobTarget](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobtarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+The choice of machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult.NodeWaitingWorkflowResult(System.Guid,int,System.Collections.Generic.List_System.Guid_,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The named machine, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult.NodeWaitingWorkflowResult(System.Guid,int,System.Collections.Generic.List_System.Guid_,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_).allowedNodeIds'></a>
+
+`allowedNodeIds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The machines it may run on, or null for any\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult.AllowedNodeIds'></a>
+
+## NodeWaitingWorkflowResult\.AllowedNodeIds Property
+
+Gets the machines the workflow may run on, or null for any\.
+
+```csharp
+public System.Collections.Generic.List<System.Guid>? AllowedNodeIds { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult.NodeId'></a>
+
+## NodeWaitingWorkflowResult\.NodeId Property
+
+Gets the named machine, or null\.
+
+```csharp
+public System.Nullable<System.Guid> NodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult.PackageIds'></a>
+
+## NodeWaitingWorkflowResult\.PackageIds Property
+
+Gets the scripts of the queued jobs, each once\. It is empty when every job left waits for its own machine to come back\.
+
+```csharp
+public System.Collections.Generic.List<System.Guid> PackageIds { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult.Target'></a>
+
+## NodeWaitingWorkflowResult\.Target Property
+
+Gets the choice of machine\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobTarget Target { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Enums\.NodeJobTarget](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobtarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult.UserId'></a>
+
+## NodeWaitingWorkflowResult\.UserId Property
+
+Gets the account that owns the workflow\.
+
+```csharp
+public int UserId { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult.WorkflowId'></a>
+
+## NodeWaitingWorkflowResult\.WorkflowId Property
+
+Gets the workflow\.
+
+```csharp
+public System.Guid WorkflowId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowAdvanceResult'></a>
 
 ## NodeWorkflowAdvanceResult Class
@@ -8002,40 +8201,46 @@ public class NodeWorkflowExpandResult
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeWorkflowExpandResult
 ### Constructors
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowExpandResult.NodeWorkflowExpandResult(DiGi.Node.Enums.NodeJobReason,int,string,bool)'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowExpandResult.NodeWorkflowExpandResult(DiGi.Node.Enums.NodeJobReason,int,string,bool,System.Nullable_long_)'></a>
 
-## NodeWorkflowExpandResult\(NodeJobReason, int, string, bool\) Constructor
+## NodeWorkflowExpandResult\(NodeJobReason, int, string, bool, Nullable\<long\>\) Constructor
 
 Initializes a new instance of the [NodeWorkflowExpandResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeWorkflowExpandResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowExpandResult') class\.
 
 ```csharp
-public NodeWorkflowExpandResult(DiGi.Node.Enums.NodeJobReason nodeJobReason, int jobCount=0, string? collectionSha256=null, bool hasHeadStart=false);
+public NodeWorkflowExpandResult(DiGi.Node.Enums.NodeJobReason nodeJobReason, int jobCount=0, string? collectionSha256=null, bool hasHeadStart=false, System.Nullable<long> refusedJobCount=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowExpandResult.NodeWorkflowExpandResult(DiGi.Node.Enums.NodeJobReason,int,string,bool).nodeJobReason'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowExpandResult.NodeWorkflowExpandResult(DiGi.Node.Enums.NodeJobReason,int,string,bool,System.Nullable_long_).nodeJobReason'></a>
 
 `nodeJobReason` [DiGi\.Node\.Enums\.NodeJobReason](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobreason 'DiGi\.Node\.Enums\.NodeJobReason')
 
 Why the workflow must fail, or Undefined\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowExpandResult.NodeWorkflowExpandResult(DiGi.Node.Enums.NodeJobReason,int,string,bool).jobCount'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowExpandResult.NodeWorkflowExpandResult(DiGi.Node.Enums.NodeJobReason,int,string,bool,System.Nullable_long_).jobCount'></a>
 
 `jobCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of jobs that now wait for a machine\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowExpandResult.NodeWorkflowExpandResult(DiGi.Node.Enums.NodeJobReason,int,string,bool).collectionSha256'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowExpandResult.NodeWorkflowExpandResult(DiGi.Node.Enums.NodeJobReason,int,string,bool,System.Nullable_long_).collectionSha256'></a>
 
 `collectionSha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The collection to take apart first, or null\. Nothing was stored then\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowExpandResult.NodeWorkflowExpandResult(DiGi.Node.Enums.NodeJobReason,int,string,bool).hasHeadStart'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowExpandResult.NodeWorkflowExpandResult(DiGi.Node.Enums.NodeJobReason,int,string,bool,System.Nullable_long_).hasHeadStart'></a>
 
 `hasHeadStart` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 True when one machine may take the new job before the others\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowExpandResult.NodeWorkflowExpandResult(DiGi.Node.Enums.NodeJobReason,int,string,bool,System.Nullable_long_).refusedJobCount'></a>
+
+`refusedJobCount` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The number of jobs the step would have made when that was too many, or null\.
 ### Properties
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowExpandResult.CollectionSha256'></a>
@@ -8089,6 +8294,19 @@ public DiGi.Node.Enums.NodeJobReason Reason { get; }
 
 #### Property Value
 [DiGi\.Node\.Enums\.NodeJobReason](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobreason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowExpandResult.RefusedJobCount'></a>
+
+## NodeWorkflowExpandResult\.RefusedJobCount Property
+
+Gets the number of jobs the step would have made when that was too many, or null\.
+
+```csharp
+public System.Nullable<long> RefusedJobCount { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowFiles'></a>
 

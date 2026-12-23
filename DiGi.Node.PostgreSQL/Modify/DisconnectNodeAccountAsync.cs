@@ -168,6 +168,7 @@ namespace DiGi.Node.PostgreSQL
 
             await npgsqlConnection.InsertNodeEventAsync(nodeUser, NodeEventType.AccountDisconnected, NodeEventSeverity.Security, NodeEventActor.Operator, data, commandTimeout, cancellationToken);
             await npgsqlTransaction.CommitAsync(cancellationToken);
+            await npgsqlConnection.StopNodeWorkflowsAsync(userId: nodeUser.UserId, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
 
             Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "{Method}: account {UserId} is disconnected, {NodeCount} machines removed, {JobCount} jobs ended; reason {Reason}", nameof(DisconnectNodeAccountAsync), nodeUser.UserId, nodes.Count, jobIds.Count, reason!);
 

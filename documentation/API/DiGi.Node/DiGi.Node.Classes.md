@@ -3201,82 +3201,88 @@ public NodeEvent(DiGi.Node.Classes.NodeEvent? nodeEvent);
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string)'></a>
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_)'></a>
 
-## NodeEvent\(Guid, NodeEventType, NodeEventSeverity, NodeEventActor, Nullable\<Guid\>, Nullable\<Guid\>, string, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, string\) Constructor
+## NodeEvent\(Guid, NodeEventType, NodeEventSeverity, NodeEventActor, Nullable\<Guid\>, Nullable\<Guid\>, string, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, string, Nullable\<Guid\>\) Constructor
 
 Initializes a new instance of the [NodeEvent](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEvent 'DiGi\.Node\.Classes\.NodeEvent') class\.
 
 ```csharp
-public NodeEvent(System.Guid id, DiGi.Node.Enums.NodeEventType type, DiGi.Node.Enums.NodeEventSeverity severity, DiGi.Node.Enums.NodeEventActor actor, System.Nullable<System.Guid> nodeId, System.Nullable<System.Guid> jobId, string? dataJson, System.Nullable<System.DateTimeOffset> createdAt, System.Nullable<System.DateTimeOffset> readAt, System.Nullable<System.DateTimeOffset> resolvedAt, string? text);
+public NodeEvent(System.Guid id, DiGi.Node.Enums.NodeEventType type, DiGi.Node.Enums.NodeEventSeverity severity, DiGi.Node.Enums.NodeEventActor actor, System.Nullable<System.Guid> nodeId, System.Nullable<System.Guid> jobId, string? dataJson, System.Nullable<System.DateTimeOffset> createdAt, System.Nullable<System.DateTimeOffset> readAt, System.Nullable<System.DateTimeOffset> resolvedAt, string? text, System.Nullable<System.Guid> workflowId=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).id'></a>
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).id'></a>
 
 `id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The id of the event\.
 
-<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).type'></a>
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).type'></a>
 
 `type` [NodeEventType](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventType 'DiGi\.Node\.Enums\.NodeEventType')
 
 What happened\.
 
-<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).severity'></a>
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).severity'></a>
 
 `severity` [NodeEventSeverity](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventSeverity 'DiGi\.Node\.Enums\.NodeEventSeverity')
 
 How important it is\.
 
-<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).actor'></a>
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).actor'></a>
 
 `actor` [NodeEventActor](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventActor 'DiGi\.Node\.Enums\.NodeEventActor')
 
 Who did it\.
 
-<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).nodeId'></a>
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).nodeId'></a>
 
 `nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The machine concerned, or null when it is unknown\.
 
-<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).jobId'></a>
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).jobId'></a>
 
 `jobId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The job concerned, or null when it is unknown\.
 
-<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).dataJson'></a>
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).dataJson'></a>
 
 `dataJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The values of the event, or null when there are none\.
 
-<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).createdAt'></a>
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).createdAt'></a>
 
 `createdAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time it happened, or null when it is unknown\.
 
-<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).readAt'></a>
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).readAt'></a>
 
 `readAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time it was read, or null when it is unknown\.
 
-<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).resolvedAt'></a>
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).resolvedAt'></a>
 
 `resolvedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time a decision was resolved, or null when it is unknown\.
 
-<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string).text'></a>
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).text'></a>
 
 `text` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The sentence about the event, or null when there is none\.
+
+<a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Guid,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).workflowId'></a>
+
+`workflowId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The workflow concerned, or null when there is none\.
 
 <a name='DiGi.Node.Classes.NodeEvent.NodeEvent(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -3438,6 +3444,19 @@ public DiGi.Node.Enums.NodeEventType Type { get; }
 
 #### Property Value
 [NodeEventType](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeEventType 'DiGi\.Node\.Enums\.NodeEventType')
+
+<a name='DiGi.Node.Classes.NodeEvent.WorkflowId'></a>
+
+## NodeEvent\.WorkflowId Property
+
+Gets the workflow concerned, or null when there is none\.
+
+```csharp
+public System.Nullable<System.Guid> WorkflowId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Node.Classes.NodeEventReadRequest'></a>
 

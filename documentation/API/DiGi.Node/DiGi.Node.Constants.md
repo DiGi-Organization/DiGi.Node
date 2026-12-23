@@ -614,6 +614,19 @@ public static readonly TimeSpan UnusedKey;
 #### Field Value
 [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
+<a name='DiGi.Node.Constants.Duration.WorkflowStuck'></a>
+
+## Duration\.WorkflowStuck Field
+
+How long no job of a workflow can run or start before its owner is told that it is stuck \(17 §3\.5\)\.
+
+```csharp
+public static readonly TimeSpan WorkflowStuck;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
 <a name='DiGi.Node.Constants.FileName'></a>
 
 ## FileName Class

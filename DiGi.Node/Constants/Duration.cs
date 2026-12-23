@@ -128,6 +128,11 @@ namespace DiGi.Node.Constants
         public static readonly TimeSpan SweepInterval = TimeSpan.FromSeconds(60);
 
         /// <summary>
+        /// How long no job of a workflow can run or start before its owner is told that it is stuck (17 §3.5).
+        /// </summary>
+        public static readonly TimeSpan WorkflowStuck = TimeSpan.FromMinutes(10);
+
+        /// <summary>
         /// The time without a finished pass after which the operator is told that the timer stands (17 §3.6).
         /// </summary>
         public static readonly TimeSpan SweepStall = TimeSpan.FromMinutes(15);

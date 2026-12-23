@@ -43,6 +43,11 @@ namespace DiGi.Node
                 case NodeEventType.JobDeletionUpcoming:
                 case NodeEventType.JobCannotStart:
                 case NodeEventType.JobWaitingLong:
+                case NodeEventType.WorkflowStarted:
+                case NodeEventType.WorkflowSucceeded:
+                case NodeEventType.WorkflowFailed:
+                case NodeEventType.WorkflowCanceled:
+                case NodeEventType.WorkflowStuck:
                     return Enums.NodeEventCategory.Jobs;
 
                 case NodeEventType.JobInterrupted:

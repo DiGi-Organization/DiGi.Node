@@ -44,6 +44,9 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(Text))]
         private readonly string? text;
 
+        [JsonInclude, JsonPropertyName(nameof(WorkflowId))]
+        private readonly Guid? workflowId;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeEvent"/> class.
         /// </summary>
@@ -58,6 +61,7 @@ namespace DiGi.Node.Classes
         /// <param name="readAt">The time it was read, or null when it is unknown.</param>
         /// <param name="resolvedAt">The time a decision was resolved, or null when it is unknown.</param>
         /// <param name="text">The sentence about the event, or null when there is none.</param>
+        /// <param name="workflowId">The workflow concerned, or null when there is none.</param>
         public NodeEvent(
             Guid id,
             NodeEventType type,
@@ -69,7 +73,8 @@ namespace DiGi.Node.Classes
             DateTimeOffset? createdAt,
             DateTimeOffset? readAt,
             DateTimeOffset? resolvedAt,
-            string? text)
+            string? text,
+            Guid? workflowId = null)
             : base()
         {
             this.id = id;
@@ -83,6 +88,7 @@ namespace DiGi.Node.Classes
             this.readAt = readAt;
             this.resolvedAt = resolvedAt;
             this.text = text;
+            this.workflowId = workflowId;
         }
 
         /// <summary>
@@ -105,6 +111,7 @@ namespace DiGi.Node.Classes
                 readAt = nodeEvent.readAt;
                 resolvedAt = nodeEvent.resolvedAt;
                 text = nodeEvent.text;
+                workflowId = nodeEvent.workflowId;
             }
         }
 
@@ -182,5 +189,11 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public string? Text => text;
+
+        /// <summary>
+        /// Gets the workflow concerned, or null when there is none.
+        /// </summary>
+        [JsonIgnore]
+        public Guid? WorkflowId => workflowId;
     }
 }

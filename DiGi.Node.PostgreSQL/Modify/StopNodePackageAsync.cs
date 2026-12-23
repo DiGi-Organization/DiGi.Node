@@ -93,6 +93,7 @@ namespace DiGi.Node.PostgreSQL
 
             await npgsqlConnection.InsertNodeJobEventAsync(ids, NodeEventType.JobCanceled, NodeEventSeverity.Warning, NodeEventActor.System, commandTimeout, cancellationToken);
             await npgsqlTransaction.CommitAsync(cancellationToken);
+            await npgsqlConnection.StopNodeWorkflowsAsync(packageId, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
 
             Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "{Method}: package {PackageId} is stopped, {Count} jobs ended; reason {Reason}", nameof(StopNodePackageAsync), packageId, ids.Count, reason!);
 

@@ -207,5 +207,30 @@ namespace DiGi.Node.Enums
         /// Something is wrong with the service; told to the operator only.
         /// </summary>
         [Description("Operator alarm")] OperatorAlarm = 39,
+
+        /// <summary>
+        /// A workflow was started.
+        /// </summary>
+        [Description("Workflow started")] WorkflowStarted = 40,
+
+        /// <summary>
+        /// A workflow finished; the elements that failed within its limit are counted.
+        /// </summary>
+        [Description("Workflow finished")] WorkflowSucceeded = 41,
+
+        /// <summary>
+        /// A workflow failed.
+        /// </summary>
+        [Description("Workflow failed")] WorkflowFailed = 42,
+
+        /// <summary>
+        /// A workflow was cancelled, not by its owner.
+        /// </summary>
+        [Description("Workflow cancelled")] WorkflowCanceled = 43,
+
+        /// <summary>
+        /// For ten minutes no job of a workflow has been on a machine, and no machine could start one.
+        /// </summary>
+        [Description("Workflow stuck")] WorkflowStuck = 44,
     }
 }

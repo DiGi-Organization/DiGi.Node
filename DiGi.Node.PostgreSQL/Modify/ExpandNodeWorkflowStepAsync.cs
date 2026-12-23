@@ -96,7 +96,7 @@ namespace DiGi.Node.PostgreSQL
             if (jobCount > nodeSettingResults.First(x => x.Key == "workflows.maxJobsPerStep").Value)
             {
                 Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "{Method}: step {StepId} of workflow {WorkflowId} would make {JobCount} jobs", nameof(ExpandNodeWorkflowStepAsync), stepId, nodeWorkflowRun.Id, jobCount);
-                return new NodeWorkflowExpandResult(NodeJobReason.FanOutLimitExceeded);
+                return new NodeWorkflowExpandResult(NodeJobReason.FanOutLimitExceeded, refusedJobCount: jobCount);
             }
 
             List<NodeArtifactItem> nodeArtifactItems_Element = [];

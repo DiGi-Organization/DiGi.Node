@@ -571,6 +571,36 @@ The operator disconnected every machine of the account\.
 
 Something is wrong with the service; told to the operator only\.
 
+<a name='DiGi.Node.Enums.NodeEventType.WorkflowStarted'></a>
+
+`WorkflowStarted` 40
+
+A workflow was started\.
+
+<a name='DiGi.Node.Enums.NodeEventType.WorkflowSucceeded'></a>
+
+`WorkflowSucceeded` 41
+
+A workflow finished; the elements that failed within its limit are counted\.
+
+<a name='DiGi.Node.Enums.NodeEventType.WorkflowFailed'></a>
+
+`WorkflowFailed` 42
+
+A workflow failed\.
+
+<a name='DiGi.Node.Enums.NodeEventType.WorkflowCanceled'></a>
+
+`WorkflowCanceled` 43
+
+A workflow was cancelled, not by its owner\.
+
+<a name='DiGi.Node.Enums.NodeEventType.WorkflowStuck'></a>
+
+`WorkflowStuck` 44
+
+For ten minutes no job of a workflow has been on a machine, and no machine could start one\.
+
 <a name='DiGi.Node.Enums.NodeFit'></a>
 
 ## NodeFit Enum

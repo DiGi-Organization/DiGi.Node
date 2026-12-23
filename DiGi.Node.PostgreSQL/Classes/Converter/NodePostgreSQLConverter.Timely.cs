@@ -126,6 +126,43 @@ namespace DiGi.Node.PostgreSQL.Classes
         }
 
         /// <summary>
+        /// Reads the running workflows of which no job is on a machine. See <see cref="Query.NodeWaitingWorkflowResultsAsync"/>.
+        /// </summary>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The answer of the database operation, or its answer without a connection.</returns>
+        public async Task<List<NodeWaitingWorkflowResult>?> NodeWaitingWorkflowResultsAsync(int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.NodeWaitingWorkflowResultsAsync(commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Stores which workflows cannot go on now and tells about those that are stuck. See <see cref="Modify.SetNodeStuckWorkflowsAsync"/>.
+        /// </summary>
+        /// <param name="workflowIds">Every workflow that cannot go on now.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The answer of the database operation, or its answer without a connection.</returns>
+        public async Task<int> SetNodeStuckWorkflowsAsync(IEnumerable<Guid>? workflowIds, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return -1;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.SetNodeStuckWorkflowsAsync(workflowIds, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
         /// Reads the events no mail sender has taken yet. See <see cref="Query.NodePendingMailEventsAsync"/>.
         /// </summary>
         /// <param name="limit">The most rows read.</param>

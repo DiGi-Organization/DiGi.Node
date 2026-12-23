@@ -49,7 +49,23 @@ namespace DiGi.Node.PostgreSQL
             }
 
             List<NodeSettingResult>? nodeSettingResults = await npgsqlConnection.NodeSettingResultsAsync(userId, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
-            if (nodeSettingResults is null || await npgsqlConnection.IsNodeServiceStoppedAsync(commandTimeout, cancellationToken) != false)
+            if (nodeSettingResults is null)
+            {
+                return new NodeWorkflowAdvanceResult(NodeWorkflowStatus.Undefined);
+            }
+
+            // The stop cancels the workflow itself; this one it did not reach. It ends while everything is stopped, too.
+            await using (NpgsqlCommand npgsqlCommand = new($"SELECT EXISTS (SELECT 1 FROM {Constants.TableName.Job} WHERE workflow_id = @id AND status = 12 AND reason = {(int)NodeJobReason.StoppedByOperator});", npgsqlConnection))
+            {
+                npgsqlCommand.CommandTimeout = commandTimeout;
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("id", NpgsqlDbType.Uuid) { Value = workflowId });
+                if (await npgsqlCommand.ExecuteScalarAsync(cancellationToken) is true)
+                {
+                    return await EndAsync(NodeWorkflowStatus.Canceled, NodeJobReason.StoppedByOperator);
+                }
+            }
+
+            if (await npgsqlConnection.IsNodeServiceStoppedAsync(commandTimeout, cancellationToken) != false)
             {
                 return new NodeWorkflowAdvanceResult(NodeWorkflowStatus.Undefined);
             }
@@ -92,6 +108,7 @@ namespace DiGi.Node.PostgreSQL
                 {
                     NodeWorkflowStepState nodeWorkflowStepState = nodeWorkflowStepStates[nodeWorkflowStep.Id!];
                     NodeJobReason nodeJobReason = NodeJobReason.Undefined;
+                    long? refusedJobCount = null;
 
                     if (nodeWorkflowStepState.Status == NodeWorkflowStepStatus.Running)
                     {
@@ -120,6 +137,7 @@ namespace DiGi.Node.PostgreSQL
                             cancellationToken);
 
                         nodeJobReason = nodeWorkflowExpandResult.Reason;
+                        refusedJobCount = nodeWorkflowExpandResult.RefusedJobCount;
                         jobCount += nodeWorkflowExpandResult.JobCount;
                         hasHeadStart |= nodeWorkflowExpandResult.HasHeadStart;
                         collectionSha256 ??= nodeWorkflowExpandResult.CollectionSha256;
@@ -129,7 +147,7 @@ namespace DiGi.Node.PostgreSQL
                     if (nodeJobReason != NodeJobReason.Undefined)
                     {
                         await StepAsync(nodeWorkflowStepState, NodeWorkflowStepStatus.Failed);
-                        return await EndAsync(NodeWorkflowStatus.Failed, nodeJobReason);
+                        return await EndAsync(NodeWorkflowStatus.Failed, nodeJobReason, refusedJobCount);
                     }
                 }
 
@@ -151,9 +169,9 @@ namespace DiGi.Node.PostgreSQL
 
             return new NodeWorkflowAdvanceResult(NodeWorkflowStatus.Running, NodeJobReason.Undefined, jobCount, null, collectionSha256, hasHeadStart);
 
-            async Task<NodeWorkflowAdvanceResult> EndAsync(NodeWorkflowStatus nodeWorkflowStatus_End, NodeJobReason nodeJobReason_End)
+            async Task<NodeWorkflowAdvanceResult> EndAsync(NodeWorkflowStatus nodeWorkflowStatus_End, NodeJobReason nodeJobReason_End, long? refusedJobCount_End = null)
             {
-                NodeWorkflowAdvanceResult result = await npgsqlConnection.EndNodeWorkflowAsync(nodeWorkflowRun, nodeWorkflowStatus_End, nodeJobReason_End, nodeSettingResults, commandTimeout, cancellationToken);
+                NodeWorkflowAdvanceResult result = await npgsqlConnection.EndNodeWorkflowAsync(nodeWorkflowRun, nodeWorkflowStatus_End, nodeJobReason_End, nodeSettingResults, refusedJobCount_End, commandTimeout, cancellationToken);
                 await npgsqlTransaction.CommitAsync(cancellationToken);
 
                 return result;

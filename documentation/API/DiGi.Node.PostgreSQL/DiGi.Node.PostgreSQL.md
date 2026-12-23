@@ -60,7 +60,7 @@ The upload, or null when there is no reader\.
 
 ## Create\.NodeEvent\(this NpgsqlDataReader, bool\) Method
 
-Builds the contract [DiGi\.Node\.Classes\.NodeEvent](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeevent 'DiGi\.Node\.Classes\.NodeEvent') from the current row of a select of `node.event` with the columns `id`, `type`, `severity`, `actor`, `node_id`, `job_id`, `data_text` \(the data as text\), `created_at`, `read_at` and `resolved_at`\. The sentence is rendered from the type and the data by [DiGi\.Node\.Query\.NodeEventText\(DiGi\.Node\.Enums\.NodeEventType,System\.String,DiGi\.Node\.Enums\.NodeEventActor\)](https://learn.microsoft.com/en-us/dotnet/api/digi.node.query.nodeeventtext#digi-node-query-nodeeventtext(digi-node-enums-nodeeventtype-system-string-digi-node-enums-nodeeventactor) 'DiGi\.Node\.Query\.NodeEventText\(DiGi\.Node\.Enums\.NodeEventType,System\.String,DiGi\.Node\.Enums\.NodeEventActor\)')\.
+Builds the contract [DiGi\.Node\.Classes\.NodeEvent](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeevent 'DiGi\.Node\.Classes\.NodeEvent') from the current row of a select of `node.event` with the columns `id`, `type`, `severity`, `actor`, `node_id`, `job_id`, `workflow_id`, `data_text` \(the data as text\), `created_at`, `read_at` and `resolved_at`\. The sentence is rendered from the type and the data by [DiGi\.Node\.Query\.NodeEventText\(DiGi\.Node\.Enums\.NodeEventType,System\.String,DiGi\.Node\.Enums\.NodeEventActor\)](https://learn.microsoft.com/en-us/dotnet/api/digi.node.query.nodeeventtext#digi-node-query-nodeeventtext(digi-node-enums-nodeeventtype-system-string-digi-node-enums-nodeeventactor) 'DiGi\.Node\.Query\.NodeEventText\(DiGi\.Node\.Enums\.NodeEventType,System\.String,DiGi\.Node\.Enums\.NodeEventActor\)')\.
 
 ```csharp
 public static DiGi.Node.Classes.NodeEvent? NodeEvent(this Npgsql.NpgsqlDataReader? npgsqlDataReader, bool forMachine=false);
@@ -1884,56 +1884,64 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeDisconnectResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeDisconnectResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeDisconnectResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the request, the numbers of machines and jobs it ended, and the machines to wake\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,int,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,System.Nullable_long_,int,System.Threading.CancellationToken)'></a>
 
-## Modify\.EndNodeWorkflowAsync\(this NpgsqlConnection, NodeWorkflowRun, NodeWorkflowStatus, NodeJobReason, List\<NodeSettingResult\>, int, CancellationToken\) Method
+## Modify\.EndNodeWorkflowAsync\(this NpgsqlConnection, NodeWorkflowRun, NodeWorkflowStatus, NodeJobReason, List\<NodeSettingResult\>, Nullable\<long\>, int, CancellationToken\) Method
 
 Ends a running workflow \(18 §5\.5\): its unfinished jobs and steps are cancelled, its result is marked, its artifacts get the date they are kept until, and its reserved storage is free again\.
+
+Its owner is told in the same transaction, unless the owner cancelled it (17 §3.5).
 
 Call it inside a transaction that holds the lock of the account and the row of the workflow.
 
 ```csharp
-public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeWorkflowAdvanceResult> EndNodeWorkflowAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun? nodeWorkflowRun, DiGi.Node.Enums.NodeWorkflowStatus nodeWorkflowStatus, DiGi.Node.Enums.NodeJobReason nodeJobReason, System.Collections.Generic.List<DiGi.Node.Classes.NodeSettingResult>? nodeSettingResults, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeWorkflowAdvanceResult> EndNodeWorkflowAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun? nodeWorkflowRun, DiGi.Node.Enums.NodeWorkflowStatus nodeWorkflowStatus, DiGi.Node.Enums.NodeJobReason nodeJobReason, System.Collections.Generic.List<DiGi.Node.Classes.NodeSettingResult>? nodeSettingResults, System.Nullable<long> refusedJobCount=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,System.Nullable_long_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
 
 `npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
 
 The open connection, inside a transaction\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,int,System.Threading.CancellationToken).nodeWorkflowRun'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,System.Nullable_long_,int,System.Threading.CancellationToken).nodeWorkflowRun'></a>
 
 `nodeWorkflowRun` [NodeWorkflowRun](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun 'DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowRun')
 
 The run\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,int,System.Threading.CancellationToken).nodeWorkflowStatus'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,System.Nullable_long_,int,System.Threading.CancellationToken).nodeWorkflowStatus'></a>
 
 `nodeWorkflowStatus` [DiGi\.Node\.Enums\.NodeWorkflowStatus](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodeworkflowstatus 'DiGi\.Node\.Enums\.NodeWorkflowStatus')
 
 How it ended\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,int,System.Threading.CancellationToken).nodeJobReason'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,System.Nullable_long_,int,System.Threading.CancellationToken).nodeJobReason'></a>
 
 `nodeJobReason` [DiGi\.Node\.Enums\.NodeJobReason](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobreason 'DiGi\.Node\.Enums\.NodeJobReason')
 
 Why it ended\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,int,System.Threading.CancellationToken).nodeSettingResults'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,System.Nullable_long_,int,System.Threading.CancellationToken).nodeSettingResults'></a>
 
 `nodeSettingResults` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeSettingResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingresult 'DiGi\.Node\.Classes\.NodeSettingResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
 The settings, for the time artifacts are kept\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,int,System.Threading.CancellationToken).commandTimeout'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,System.Nullable_long_,int,System.Threading.CancellationToken).refusedJobCount'></a>
+
+`refusedJobCount` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The number of jobs a step would have made when that was too many, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,System.Nullable_long_,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The timeout of a command in seconds\.
 
-<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,int,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.PostgreSQL.Modify.EndNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,System.Nullable_long_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -2856,6 +2864,69 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeWorkflowInsertResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeWorkflowInsertResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowInsertResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What happened, and the workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodeWorkflowEventAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_System.Guid_,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.InsertNodeWorkflowEventAsync\(this NpgsqlConnection, IEnumerable\<Guid\>, NodeEventType, NodeEventSeverity, NodeEventActor, JsonObject, int, CancellationToken\) Method
+
+Records one event for the owner of each workflow, with the name and version of its definition \(17 §3\.5\)\. It is called inside the transaction of the change it records\.
+
+```csharp
+public static System.Threading.Tasks.Task<int> InsertNodeWorkflowEventAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Collections.Generic.IEnumerable<System.Guid>? workflowIds, DiGi.Node.Enums.NodeEventType nodeEventType, DiGi.Node.Enums.NodeEventSeverity nodeEventSeverity, DiGi.Node.Enums.NodeEventActor nodeEventActor, System.Text.Json.Nodes.JsonObject? data=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodeWorkflowEventAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_System.Guid_,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodeWorkflowEventAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_System.Guid_,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken).workflowIds'></a>
+
+`workflowIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The workflows\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodeWorkflowEventAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_System.Guid_,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken).nodeEventType'></a>
+
+`nodeEventType` [DiGi\.Node\.Enums\.NodeEventType](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodeeventtype 'DiGi\.Node\.Enums\.NodeEventType')
+
+What happened\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodeWorkflowEventAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_System.Guid_,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken).nodeEventSeverity'></a>
+
+`nodeEventSeverity` [DiGi\.Node\.Enums\.NodeEventSeverity](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodeeventseverity 'DiGi\.Node\.Enums\.NodeEventSeverity')
+
+How loudly it is told\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodeWorkflowEventAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_System.Guid_,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken).nodeEventActor'></a>
+
+`nodeEventActor` [DiGi\.Node\.Enums\.NodeEventActor](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodeeventactor 'DiGi\.Node\.Enums\.NodeEventActor')
+
+Who caused it\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodeWorkflowEventAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_System.Guid_,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken).data'></a>
+
+`data` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+Further values of the message: names, counts and reasons, never a secret, an input or a result; or null\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodeWorkflowEventAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_System.Guid_,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.InsertNodeWorkflowEventAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_System.Guid_,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The number of events written, or \-1 without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Modify.LapseNodePendingKeysAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken)'></a>
 
@@ -4050,6 +4121,45 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeSettingChangeResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeSettingChangeResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeSettingChangeResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the change\.
 
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeStuckWorkflowsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_System.Guid_,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.SetNodeStuckWorkflowsAsync\(this NpgsqlConnection, IEnumerable\<Guid\>, int, CancellationToken\) Method
+
+Stores which running workflows cannot go on now, and tells the owner of each that has been so for ten minutes \(17 §3\.5\): once, and again only after a machine took one of its jobs in between\.
+
+```csharp
+public static System.Threading.Tasks.Task<int> SetNodeStuckWorkflowsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Collections.Generic.IEnumerable<System.Guid>? workflowIds, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeStuckWorkflowsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_System.Guid_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, outside a transaction\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeStuckWorkflowsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_System.Guid_,int,System.Threading.CancellationToken).workflowIds'></a>
+
+`workflowIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+Every workflow that cannot go on now\. The time of all others starts anew\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeStuckWorkflowsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_System.Guid_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.SetNodeStuckWorkflowsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_System.Guid_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The number of events written, or \-1 without a connection\.
+
 <a name='DiGi.Node.PostgreSQL.Modify.StartNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,System.Guid,int,System.Threading.CancellationToken)'></a>
 
 ## Modify\.StartNodeJobAsync\(this NpgsqlConnection, Guid, Guid, Guid, int, CancellationToken\) Method
@@ -4186,6 +4296,53 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeStopResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStopResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStopResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the request, and the number of jobs it ended\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodeWorkflowsAsync(thisNpgsql.NpgsqlConnection,System.Nullable_System.Guid_,System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.StopNodeWorkflowsAsync\(this NpgsqlConnection, Nullable\<Guid\>, Nullable\<int\>, int, CancellationToken\) Method
+
+Cancels each running workflow that a stop of the operator hit \(04 §5\.1, §5\.2\): one of its jobs was stopped, it still needs the stopped script, or it belongs to the disconnected account\.
+
+Call it after the stop is committed. Each workflow has a transaction of its own, which takes the locks in the usual order; [AdvanceNodeWorkflowAsync\(this NpgsqlConnection, Guid, NodeWorkflowFiles, Func&lt;PackageManifest,NodeJobTarget,List&lt;Guid&gt;&gt;, Nullable&lt;int&gt;, int, CancellationToken\)](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Modify.AdvanceNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,System.Guid,DiGi.Node.PostgreSQL.Classes.NodeWorkflowFiles,System.Func_DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Collections.Generic.List_System.Guid__,System.Nullable_int_,int,System.Threading.CancellationToken) 'DiGi\.Node\.PostgreSQL\.Modify\.AdvanceNodeWorkflowAsync\(this Npgsql\.NpgsqlConnection, System\.Guid, DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowFiles, System\.Func\<DiGi\.Node\.Classes\.PackageManifest,DiGi\.Node\.Enums\.NodeJobTarget,System\.Collections\.Generic\.List\<System\.Guid\>\>, System\.Nullable\<int\>, int, System\.Threading\.CancellationToken\)') cancels one that a failure in between left.
+
+```csharp
+public static System.Threading.Tasks.Task<int> StopNodeWorkflowsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Nullable<System.Guid> packageId=null, System.Nullable<int> userId=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodeWorkflowsAsync(thisNpgsql.NpgsqlConnection,System.Nullable_System.Guid_,System.Nullable_int_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, outside a transaction\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodeWorkflowsAsync(thisNpgsql.NpgsqlConnection,System.Nullable_System.Guid_,System.Nullable_int_,int,System.Threading.CancellationToken).packageId'></a>
+
+`packageId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The stopped script, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodeWorkflowsAsync(thisNpgsql.NpgsqlConnection,System.Nullable_System.Guid_,System.Nullable_int_,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The disconnected account, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodeWorkflowsAsync(thisNpgsql.NpgsqlConnection,System.Nullable_System.Guid_,System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.StopNodeWorkflowsAsync(thisNpgsql.NpgsqlConnection,System.Nullable_System.Guid_,System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The number of workflows cancelled, or \-1 without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Modify.SweepNodeJobsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,int,System.Threading.CancellationToken)'></a>
 
@@ -7007,6 +7164,39 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeWaitingJobResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeWaitingJobResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeWaitingJobResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The jobs, or null without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeWaitingWorkflowResultsAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeWaitingWorkflowResultsAsync\(this NpgsqlConnection, int, CancellationToken\) Method
+
+Reads the running workflows that have jobs left of which none is on a machine now \(17 §3\.5\)\. The caller decides whether a machine could start one\.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult>?> NodeWaitingWorkflowResultsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeWaitingWorkflowResultsAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeWaitingWorkflowResultsAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeWaitingWorkflowResultsAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeWaitingWorkflowResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeWaitingWorkflowResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeWaitingWorkflowResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The workflows, or null without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Query.NodeWorkflowDetailsResultAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken)'></a>
 

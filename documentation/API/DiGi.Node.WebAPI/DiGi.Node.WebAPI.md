@@ -448,6 +448,51 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The number of events written, or \-1 without a database or readable settings\.
 
+<a name='DiGi.Node.WebAPI.Modify.InsertNodeWorkflowStuckEventsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Threading.CancellationToken)'></a>
+
+## Modify\.InsertNodeWorkflowStuckEventsAsync\(this NodePostgreSQLConverter, NodeServiceState, NodeHeartbeatSignal, TimeProvider, CancellationToken\) Method
+
+Tells the owner of each running workflow that has been stuck for ten minutes: none of its jobs is on a machine and no machine could start one \(17 §3\.5\)\. It is told once, until the workflow moves again\.
+
+```csharp
+public static System.Threading.Tasks.Task<int> InsertNodeWorkflowStuckEventsAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, System.TimeProvider timeProvider, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Modify.InsertNodeWorkflowStuckEventsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Modify.InsertNodeWorkflowStuckEventsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Threading.CancellationToken).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Modify.InsertNodeWorkflowStuckEventsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Threading.CancellationToken).nodeHeartbeatSignal'></a>
+
+`nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
+
+The held heartbeats, to read which machines are connected\.
+
+<a name='DiGi.Node.WebAPI.Modify.InsertNodeWorkflowStuckEventsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Threading.CancellationToken).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock\.
+
+<a name='DiGi.Node.WebAPI.Modify.InsertNodeWorkflowStuckEventsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The number of events written, or \-1 without a database or readable settings\.
+
 <a name='DiGi.Node.WebAPI.Modify.JoinNodeArtifactPartsAsync(System.Collections.Generic.IEnumerable_string_,string,System.Threading.CancellationToken)'></a>
 
 ## Modify\.JoinNodeArtifactPartsAsync\(IEnumerable\<string\>, string, CancellationToken\) Method
@@ -644,7 +689,7 @@ The part, or why it was refused\.
 
 Runs one pass of the timer \(17 §7\.2\): old script versions, the sweeps of 05 §4 for everybody, lapsed keys and the events only time causes, the pending mail, the running workflows, once a day the account reconciliation, unused machines and retention, and the unfinished uploads\.
 
-Only one pass runs at a time, also across hosts. While the node features are off only the daily work and the clean-up of uploads run. In the startup grace no lease and no window ends and no machine is told about. While everything is stopped nobody is told that a job cannot start or waits.
+Only one pass runs at a time, also across hosts. While the node features are off only the daily work and the clean-up of uploads run. In the startup grace no lease and no window ends and no machine is told about. While everything is stopped nobody is told that a job cannot start or waits, or that a workflow is stuck.
 
 ```csharp
 public static System.Threading.Tasks.Task<bool> RunNodeSweepAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeSweepState nodeSweepState, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, DiGi.Node.Interfaces.INodeMailSender nodeMailSender, DiGi.Node.Interfaces.IUserDirectory? userDirectory, System.TimeProvider timeProvider, DiGi.Node.WebAPI.Classes.NodeArtifactDisk? nodeArtifactDisk=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
@@ -966,6 +1011,69 @@ The upload, or null for the folder of all uploads\.
 #### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The path\.
+
+<a name='DiGi.Node.WebAPI.Query.CanStartNodePackage(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset)'></a>
+
+## Query\.CanStartNodePackage\(this IEnumerable\<NodeUserMachineResult\>, PackageManifest, NodeJobTarget, Nullable\<Guid\>, List\<Guid\>, NodeStatusOptions, NodeHeartbeatSignal, DateTimeOffset\) Method
+
+Tells whether one of the machines could start a script: it is one the choice of machine names, the script is allowed on it and fits it, and it is not offline, paused or below the minimum version or Windows build\. A busy machine counts, because its job waits for its turn\.
+
+```csharp
+public static bool CanStartNodePackage(this System.Collections.Generic.IEnumerable<DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult> nodeUserMachineResults, DiGi.Node.Classes.PackageManifest? packageManifest, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, System.Collections.Generic.List<System.Guid>? allowedNodeIds, DiGi.Node.Classes.NodeStatusOptions nodeStatusOptions, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, System.DateTimeOffset dateTimeOffset);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.CanStartNodePackage(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset).nodeUserMachineResults'></a>
+
+`nodeUserMachineResults` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Node\.PostgreSQL\.Classes\.NodeUserMachineResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeusermachineresult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeUserMachineResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The machines the account can use\.
+
+<a name='DiGi.Node.WebAPI.Query.CanStartNodePackage(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset).packageManifest'></a>
+
+`packageManifest` [DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')
+
+The manifest of the script\.
+
+<a name='DiGi.Node.WebAPI.Query.CanStartNodePackage(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset).nodeJobTarget'></a>
+
+`nodeJobTarget` [DiGi\.Node\.Enums\.NodeJobTarget](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobtarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+The choice of machine\.
+
+<a name='DiGi.Node.WebAPI.Query.CanStartNodePackage(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The named machine, or null\.
+
+<a name='DiGi.Node.WebAPI.Query.CanStartNodePackage(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset).allowedNodeIds'></a>
+
+`allowedNodeIds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The machines the job may run on, or null for any\.
+
+<a name='DiGi.Node.WebAPI.Query.CanStartNodePackage(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset).nodeStatusOptions'></a>
+
+`nodeStatusOptions` [DiGi\.Node\.Classes\.NodeStatusOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodestatusoptions 'DiGi\.Node\.Classes\.NodeStatusOptions')
+
+What the status of a machine depends on\.
+
+<a name='DiGi.Node.WebAPI.Query.CanStartNodePackage(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset).nodeHeartbeatSignal'></a>
+
+`nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
+
+The held heartbeats, to read which machines are connected\.
+
+<a name='DiGi.Node.WebAPI.Query.CanStartNodePackage(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.List_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset).dateTimeOffset'></a>
+
+`dateTimeOffset` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The time now\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when a machine could start it\.
 
 <a name='DiGi.Node.WebAPI.Query.ConfigurationJsonObject(string,System.Type)'></a>
 

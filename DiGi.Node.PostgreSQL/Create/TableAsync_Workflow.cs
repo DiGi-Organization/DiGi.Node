@@ -40,10 +40,11 @@ namespace DiGi.Node.PostgreSQL
                     permission jsonb,
                     allowed_node_ids uuid[],
                     created_at timestamptz NOT NULL DEFAULT now(),
-                    finished_at timestamptz
+                    finished_at timestamptz,
+                    stuck_since timestamptz
                 );
 
-                ALTER TABLE {Constants.TableName.Workflow} ADD COLUMN IF NOT EXISTS input_artifacts text[];
+                ALTER TABLE {Constants.TableName.Workflow} ADD COLUMN IF NOT EXISTS input_artifacts text[], ADD COLUMN IF NOT EXISTS stuck_since timestamptz;
                 CREATE INDEX IF NOT EXISTS {Constants.IndexName.WorkflowOwner} ON {Constants.TableName.Workflow} (owner_user_id, created_at DESC);
 
                 CREATE UNIQUE INDEX IF NOT EXISTS {Constants.IndexName.WorkflowRequest} ON {Constants.TableName.Workflow} (owner_user_id, request_id) WHERE request_id IS NOT NULL;

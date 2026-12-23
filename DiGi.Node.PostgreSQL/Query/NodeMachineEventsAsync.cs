@@ -34,7 +34,7 @@ namespace DiGi.Node.PostgreSQL
             // One statement, so the events, the end of the page and the newest serial come from the same snapshot. A row without an id is the answer for no event.
             string commandText = $@"
                 WITH written AS (
-                    SELECT e.id, e.type, e.severity, e.actor, e.node_id, e.job_id, e.created_at, e.data::text AS data_text, (extract(epoch FROM e.created_at) * 1000000)::bigint AS serial
+                    SELECT e.id, e.type, e.severity, e.actor, e.node_id, e.job_id, e.workflow_id, e.created_at, e.data::text AS data_text, (extract(epoch FROM e.created_at) * 1000000)::bigint AS serial
                     FROM {Constants.TableName.Event} e
                     WHERE e.node_id = @node_id
                         AND EXISTS (SELECT 1 FROM {Constants.TableName.NodeAccess} a WHERE a.node_id = e.node_id AND a.user_id = e.recipient_user_id AND a.role = 1 AND a.accepted_at IS NOT NULL AND a.revoked_at IS NULL)
@@ -52,7 +52,7 @@ namespace DiGi.Node.PostgreSQL
                     SELECT COALESCE((SELECT max((extract(epoch FROM created_at) * 1000000)::bigint) FROM {Constants.TableName.Event} WHERE node_id = @node_id), 0) AS newest,
                         EXISTS (SELECT 1 FROM base WHERE serial > (SELECT serial FROM bound)) AS more
                 )
-                SELECT p.id, p.type, p.severity, p.actor, p.node_id, p.job_id, p.data_text, p.created_at, NULL::timestamptz AS read_at, NULL::timestamptz AS resolved_at, m.newest, m.more
+                SELECT p.id, p.type, p.severity, p.actor, p.node_id, p.job_id, p.workflow_id, p.data_text, p.created_at, NULL::timestamptz AS read_at, NULL::timestamptz AS resolved_at, m.newest, m.more
                 FROM meta m
                 LEFT JOIN (SELECT * FROM base WHERE serial <= (SELECT serial FROM bound)) p ON true
                 ORDER BY p.serial, p.id;";

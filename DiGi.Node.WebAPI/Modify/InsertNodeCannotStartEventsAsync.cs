@@ -81,17 +81,7 @@ namespace DiGi.Node.WebAPI
                         continue;
                     }
 
-                    PackageManifest? packageManifest = nodePackage.Manifest;
-
-                    bool canStart = nodeUserMachineResults.Any(x =>
-                        (nodeWaitingJobResult.Target != NodeJobTarget.Node || x.Node.Id == nodeWaitingJobResult.NodeId)
-                        && (nodeWaitingJobResult.Target != NodeJobTarget.OwnNodes || x.Role == NodeAccessRole.Owner)
-                        && (nodeWaitingJobResult.AllowedNodeIds is null || nodeWaitingJobResult.AllowedNodeIds.Contains(x.Node.Id))
-                        && x.IsNodePackageAllowed(packageManifest)
-                        && x.NodeFitResult(packageManifest).NodeFit != NodeFit.DoesNotFit
-                        && DiGi.Node.Query.NodeStatus(x.Node, x.NodeJobs, nodeStatusOptions, nodeHeartbeatSignal.IsHeld(x.Node.Id), dateTimeOffset) is NodeStatus.Available or NodeStatus.Busy or NodeStatus.BusyConnectionDelayed or NodeStatus.CheckingConnection);
-
-                    if (!canStart)
+                    if (!nodeUserMachineResults.CanStartNodePackage(nodePackage.Manifest, nodeWaitingJobResult.Target, nodeWaitingJobResult.NodeId, nodeWaitingJobResult.AllowedNodeIds, nodeStatusOptions, nodeHeartbeatSignal, dateTimeOffset))
                     {
                         ids.Add(nodeWaitingJobResult.JobId);
                     }

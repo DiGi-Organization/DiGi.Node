@@ -125,6 +125,14 @@ namespace DiGi.Node.PostgreSQL
                 await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
             }
 
+            NodeEventActor nodeEventActor = nodeWorkflowRun.CreatedBy switch
+            {
+                NodeJobCreator.Assistant => NodeEventActor.Assistant,
+                NodeJobCreator.AccessToken => NodeEventActor.AccessToken,
+                _ => NodeEventActor.User,
+            };
+
+            await npgsqlConnection.InsertNodeWorkflowEventAsync([nodeWorkflowRun.Id], NodeEventType.WorkflowStarted, nodeWorkflowRun.CreatedBy == NodeJobCreator.AccessToken ? NodeEventSeverity.Notice : NodeEventSeverity.Info, nodeEventActor, null, commandTimeout, cancellationToken);
             await npgsqlTransaction.CommitAsync(cancellationToken);
 
             return new NodeWorkflowInsertResult(NodeInsertOutcome.Inserted, nodeWorkflowRun.Id);

@@ -13,7 +13,7 @@ namespace DiGi.Node.WebAPI
     {
         /// <summary>
         /// Runs one pass of the timer (17 §7.2): old script versions, the sweeps of 05 §4 for everybody, lapsed keys and the events only time causes, the pending mail, the running workflows, once a day the account reconciliation, unused machines and retention, and the unfinished uploads.
-        /// <para>Only one pass runs at a time, also across hosts. While the node features are off only the daily work and the clean-up of uploads run. In the startup grace no lease and no window ends and no machine is told about. While everything is stopped nobody is told that a job cannot start or waits.</para>
+        /// <para>Only one pass runs at a time, also across hosts. While the node features are off only the daily work and the clean-up of uploads run. In the startup grace no lease and no window ends and no machine is told about. While everything is stopped nobody is told that a job cannot start or waits, or that a workflow is stuck.</para>
         /// </summary>
         /// <param name="nodePostgreSQLConverter">The database of the service.</param>
         /// <param name="nodeServiceState">The settings of the running service.</param>
@@ -94,6 +94,12 @@ namespace DiGi.Node.WebAPI
                         // One workflow that cannot go on must not hold up the others.
                         Serilog.Modify.Log(exception, "{Method}: workflow {WorkflowId} could not be advanced", nameof(RunNodeSweepAsync), workflowId);
                     }
+                }
+
+                // After the workflows went on, so one that has just made new jobs is seen with them.
+                if (await nodePostgreSQLConverter.IsNodeServiceStoppedAsync(cancellationToken: cancellationToken) == false)
+                {
+                    await nodePostgreSQLConverter.InsertNodeWorkflowStuckEventsAsync(nodeServiceState, nodeHeartbeatSignal, timeProvider, cancellationToken);
                 }
 
                 await nodePostgreSQLConverter.ReleaseNodeWorkflowArtifactsAsync(nodeSettingResults, cancellationToken: cancellationToken);

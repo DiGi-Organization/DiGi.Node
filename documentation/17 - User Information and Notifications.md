@@ -126,18 +126,25 @@ messages and none that says it is done.
 | Event | Who is told | Severity | Actions offered |
 |---|---|---|---|
 | A workflow was started, by you, by the **AI Assistant** after your confirmation, or by a **token** (its name) | C | Info; **Notice** when started by a token | Open workflow · Cancel |
-| A workflow **finished**, with the summary of its final step and the elements that failed within its limit ("48 of 50 variants, 2 failed"; D101) | C | Notice; Warning when elements failed | Result · Open workflow · Run the missing ones again |
+| A workflow **finished**, with the elements that failed within its limit ("48 of 50 elements succeeded, 2 failed"; D101) | C | Notice; Warning when elements failed | Result · Open workflow · Run the missing ones again |
 | A workflow **failed**, with the step, the reason in plain words, what to try, and the results kept as outputs when too many elements failed (D101) | C | Warning | Open workflow · Run again |
 | A workflow is **stuck**: for 10 minutes none of its jobs has been running and none could start (no machine that fits is available, or every one left waits for its machine). Once, until it moves again | C | Warning | Choose another machine · Cancel |
 | A **trial** finished, with the estimate for the whole run ([25 §3](25%20-%20Runs%20and%20Results.md#3-estimate-and-trial-run-d127), D127) | C | Notice; Warning when an element failed | Run everything · Open workflow |
 | An **exploration** finished, with the number of variants and the best one ([25 §8](25%20-%20Runs%20and%20Results.md#8-design-explorer-d132), D132) | C | Notice | Open the variants |
-| A workflow was **cancelled**, not by you | C | Notice | Run again |
+| A workflow was **cancelled**, not by you: the operator stopped one of its jobs, a script it needs or the account ([04 §5.1](04%20-%20Node%20Protocol.md#51-stop-now-d93)) | C | Notice | Run again |
 | A member's workflow first used your machine | O (tray at the machine; web feed) | Info | Open "Jobs on this machine" |
 
 **Its jobs write no events of their own**, neither from §3.3 nor the started and ended rows of §3.2. Their starts, interruptions, moves and ends are
 in the claim history (`node.job_claim`) and shown in the workflow's details. Three things are still told per job, because
 somebody has to act on them or know about them: an approval that is waiting (at a machine, or for an AI model), a security event, and a disputed
 result. A run of a single script that the server executes as a one-step workflow counts as a job and follows §3.3.
+
+**Built (DiGi.Node#10):** started, finished, failed, stuck and cancelled (`NodeEventType` 40 to 44), each with the name and version of the workflow in `data`, and the feed carries `WorkflowId`.
+- **Finished** tells the counts and not the summary of the final step: that summary is a result, and an event never holds one (§7.1). It is in the workflow's details.
+- **Failed** names the step, how many of its elements failed and of what most of them did, or how many jobs it would have made and how many are allowed.
+- **Stuck** is measured by the timer (§7.2), which keeps in `node.workflow.stuck_since` since when no job is on a machine and none could start. The time starts anew when a machine that could take a job is there. After the
+  warning the workflow "moved" only when a machine took one of its jobs, so a machine that comes and goes does not repeat it.
+- Your own cancellation, and the end of the workflows of a deleted account, write no event.
 
 ### 3.6 Operator alarms (D92)
 What is wrong with the service itself is told to the operator in the normal bell, under a category of its own, "Operator". The receivers are the accounts in

@@ -47,6 +47,10 @@ namespace DiGi.Node
             string job = packageName is null ? "A job" : $"Job '{packageName}{(packageVersion is null ? string.Empty : " " + packageVersion)}'";
             string job_Inline = packageName is null ? "a job" : $"job '{packageName}{(packageVersion is null ? string.Empty : " " + packageVersion)}'";
 
+            string? workflowName = jsonObject.NodeEventDataText("workflowName");
+            string? workflowVersion = jsonObject.NodeEventDataText("workflowVersion");
+            string workflow = workflowName is null ? "A workflow" : $"Workflow '{workflowName}{(workflowVersion is null ? string.Empty : " " + workflowVersion)}'";
+
             string by = nodeEventActor switch
             {
                 NodeEventActor.User => " by you",
@@ -55,53 +59,9 @@ namespace DiGi.Node
                 _ => string.Empty,
             };
 
-            // Why a job ended, in plain words; the data holds the NodeJobReason as a number or as its name.
-            NodeJobReason nodeJobReason = NodeJobReason.Undefined;
-            if (jsonObject.NodeEventDataText("reason") is string reasonText && !Enum.TryParse(reasonText, true, out nodeJobReason))
-            {
-                nodeJobReason = NodeJobReason.Undefined;
-            }
-
-            string? reason = nodeJobReason switch
-            {
-                NodeJobReason.User => "you cancelled it",
-                NodeJobReason.NodeOwner => "the machine's owner cancelled it",
-                NodeJobReason.AtMachine => "it was cancelled at the machine",
-                NodeJobReason.AccessRevoked => "access to the machine was revoked",
-                NodeJobReason.NodeDeleted => "its machine was removed",
-                NodeJobReason.LeaseExpired => "the machine stopped answering",
-                NodeJobReason.Shutdown => "the machine was shut down",
-                NodeJobReason.Sleep => "the machine went to sleep",
-                NodeJobReason.NodeExit => "the tray application was closed",
-                NodeJobReason.Update => "the machine was being updated",
-                NodeJobReason.CompletedElsewhere => "it was finished on another machine",
-                NodeJobReason.Timeout => "it ran out of time",
-                NodeJobReason.Crash => "the script stopped unexpectedly",
-                NodeJobReason.PackageRejected => "the machine did not accept the script",
-                NodeJobReason.LowMemory => "the machine ran low on memory",
-                NodeJobReason.UserActive => "somebody was using the machine",
-                NodeJobReason.HandedBack => "it was handed back to the queue",
-                NodeJobReason.ApprovalDenied => "the approval was denied",
-                NodeJobReason.ApprovalExpired => "the approval was not given in time",
-                NodeJobReason.AiPaused => "AI models are paused for your account",
-                NodeJobReason.AccountDeleted => "the account was deleted",
-                NodeJobReason.PackageDisabled => "its script was withdrawn",
-                NodeJobReason.GpuUnavailable => "the graphics processor was not available",
-                NodeJobReason.OutputMismatch => "the output did not match the declared one",
-                NodeJobReason.OutputLimitExceeded => "the output was over its limit",
-                NodeJobReason.QuotaExceeded => "a quota was exceeded",
-                NodeJobReason.StoppedByOperator => "the operator stopped it",
-                NodeJobReason.OnBattery => "the machine runs on battery",
-                NodeJobReason.NeverStarted => "it never started",
-                NodeJobReason.MemoryLimit => "it needed more memory than its limit",
-                NodeJobReason.FanOutLimitExceeded => "a step would have made more jobs than allowed",
-                NodeJobReason.DeadlineExceeded => "it did not end before its deadline",
-                NodeJobReason.StepFailed => "too many elements of a step failed",
-                NodeJobReason.EmptyCollection => "a step had nothing to run over",
-                NodeJobReason.ArtifactMissing => "a file it needs is gone from the server",
-                _ => null,
-            };
-
+            // Why it ended, in plain words; the data holds the NodeJobReason as a number or as its name.
+            NodeJobReason nodeJobReason = Reason(jsonObject, "reason");
+            string? reason = ReasonText(nodeJobReason);
             string because = reason is null ? string.Empty : $": {reason}";
 
             // A date of the data, written as year-month-day.
@@ -110,6 +70,9 @@ namespace DiGi.Node
             {
                 date = dateTimeOffset.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
             }
+
+            long failedCount = Count("failedCount");
+            long totalCount = Count("totalCount");
 
             string toVersion = version is null ? string.Empty : $" to version {version}";
 
@@ -246,8 +209,98 @@ namespace DiGi.Node
                 case NodeEventType.OperatorAlarm:
                     return jsonObject.NodeEventDataText("alarm") is string alarm ? $"Operator alarm: {alarm}." : "Operator alarm.";
 
+                case NodeEventType.WorkflowStarted:
+                    return $"{workflow} was started{by}.";
+
+                case NodeEventType.WorkflowSucceeded:
+                    return failedCount > 0 && totalCount >= failedCount ? $"{workflow} finished: {totalCount - failedCount} of {totalCount} elements succeeded, {failedCount} failed." : $"{workflow} finished.";
+
+                case NodeEventType.WorkflowFailed:
+                    string step = jsonObject.NodeEventDataText("stepId") is string stepId ? $" at step '{stepId}'" : string.Empty;
+                    string? cause = ReasonText(Reason(jsonObject, "cause"));
+                    string? detail = nodeJobReason switch
+                    {
+                        NodeJobReason.StepFailed when totalCount > 1 && failedCount > 0 => $"{failedCount} of {totalCount} elements failed{(cause is null ? string.Empty : $", most often because {cause}")}",
+                        NodeJobReason.StepFailed when totalCount == 1 => cause ?? "its script failed",
+                        NodeJobReason.FanOutLimitExceeded when jsonObject.NodeEventDataText("jobCount") is string jobCount && jsonObject.NodeEventDataText("limit") is string limit => $"it would have made {jobCount} jobs, and {limit} are allowed",
+                        _ => reason,
+                    };
+
+                    // What to try, for the reasons the owner can do something about.
+                    string advice = nodeJobReason switch
+                    {
+                        NodeJobReason.StepFailed => " Open the workflow to see what failed.",
+                        NodeJobReason.FanOutLimitExceeded => " Start it with fewer elements.",
+                        NodeJobReason.DeadlineExceeded => " Start it with fewer elements, or on more machines.",
+                        NodeJobReason.EmptyCollection => " Check what it was started with.",
+                        NodeJobReason.QuotaExceeded => " The stored files of your account need more space than they may take.",
+                        NodeJobReason.ArtifactMissing => " Upload the file again and start it again.",
+                        _ => string.Empty,
+                    };
+                    string kept = jsonObject.NodeEventDataText("hasOutputs") == "true" ? " The finished results were kept." : string.Empty;
+                    return $"{workflow} failed{step}{(detail is null ? string.Empty : $": {detail}")}.{kept}{advice}";
+
+                case NodeEventType.WorkflowCanceled:
+                    return $"{workflow} was cancelled{because}.";
+
+                case NodeEventType.WorkflowStuck:
+                    return $"{workflow} is stuck: for 10 minutes no machine that fits could go on with its jobs.";
+
                 default:
                     return "Something happened.";
+            }
+
+            long Count(string key)
+            {
+                return long.TryParse(jsonObject.NodeEventDataText(key), NumberStyles.None, CultureInfo.InvariantCulture, out long count_Value) ? count_Value : 0;
+            }
+
+            static NodeJobReason Reason(JsonObject? jsonObject_Values, string key)
+            {
+                return Enum.TryParse(jsonObject_Values.NodeEventDataText(key), true, out NodeJobReason nodeJobReason_Value) ? nodeJobReason_Value : NodeJobReason.Undefined;
+            }
+
+            static string? ReasonText(NodeJobReason nodeJobReason_Text)
+            {
+                return nodeJobReason_Text switch
+                {
+                    NodeJobReason.User => "you cancelled it",
+                    NodeJobReason.NodeOwner => "the machine's owner cancelled it",
+                    NodeJobReason.AtMachine => "it was cancelled at the machine",
+                    NodeJobReason.AccessRevoked => "access to the machine was revoked",
+                    NodeJobReason.NodeDeleted => "its machine was removed",
+                    NodeJobReason.LeaseExpired => "the machine stopped answering",
+                    NodeJobReason.Shutdown => "the machine was shut down",
+                    NodeJobReason.Sleep => "the machine went to sleep",
+                    NodeJobReason.NodeExit => "the tray application was closed",
+                    NodeJobReason.Update => "the machine was being updated",
+                    NodeJobReason.CompletedElsewhere => "it was finished on another machine",
+                    NodeJobReason.Timeout => "it ran out of time",
+                    NodeJobReason.Crash => "the script stopped unexpectedly",
+                    NodeJobReason.PackageRejected => "the machine did not accept the script",
+                    NodeJobReason.LowMemory => "the machine ran low on memory",
+                    NodeJobReason.UserActive => "somebody was using the machine",
+                    NodeJobReason.HandedBack => "it was handed back to the queue",
+                    NodeJobReason.ApprovalDenied => "the approval was denied",
+                    NodeJobReason.ApprovalExpired => "the approval was not given in time",
+                    NodeJobReason.AiPaused => "AI models are paused for your account",
+                    NodeJobReason.AccountDeleted => "the account was deleted",
+                    NodeJobReason.PackageDisabled => "its script was withdrawn",
+                    NodeJobReason.GpuUnavailable => "the graphics processor was not available",
+                    NodeJobReason.OutputMismatch => "the output did not match the declared one",
+                    NodeJobReason.OutputLimitExceeded => "the output was over its limit",
+                    NodeJobReason.QuotaExceeded => "a quota was exceeded",
+                    NodeJobReason.StoppedByOperator => "the operator stopped it",
+                    NodeJobReason.OnBattery => "the machine runs on battery",
+                    NodeJobReason.NeverStarted => "it never started",
+                    NodeJobReason.MemoryLimit => "it needed more memory than its limit",
+                    NodeJobReason.FanOutLimitExceeded => "a step would have made more jobs than allowed",
+                    NodeJobReason.DeadlineExceeded => "it did not end before its deadline",
+                    NodeJobReason.StepFailed => "too many elements of a step failed",
+                    NodeJobReason.EmptyCollection => "a step had nothing to run over",
+                    NodeJobReason.ArtifactMissing => "a file it needs is gone from the server",
+                    _ => null,
+                };
             }
 
             static string FromTo(JsonObject? jsonObject_Values)

@@ -43,7 +43,7 @@ namespace DiGi.Node.PostgreSQL
             }
 
             List<NodeSettingResult>? nodeSettingResults = await npgsqlConnection.NodeSettingResultsAsync(userId, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
-            NodeWorkflowAdvanceResult nodeWorkflowAdvanceResult = await npgsqlConnection.EndNodeWorkflowAsync(nodeWorkflowRun, NodeWorkflowStatus.Canceled, NodeJobReason.User, nodeSettingResults, commandTimeout, cancellationToken);
+            NodeWorkflowAdvanceResult nodeWorkflowAdvanceResult = await npgsqlConnection.EndNodeWorkflowAsync(nodeWorkflowRun, NodeWorkflowStatus.Canceled, NodeJobReason.User, nodeSettingResults, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
             if (nodeWorkflowAdvanceResult.Status == NodeWorkflowStatus.Undefined)
             {
                 return (NodeTransitionOutcome.Undefined, null);

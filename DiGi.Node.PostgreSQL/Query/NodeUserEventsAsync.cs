@@ -74,7 +74,7 @@ namespace DiGi.Node.PostgreSQL
             }
 
             string commandText = $@"
-                SELECT id, type, severity, actor, node_id, job_id, data::text AS data_text, created_at, read_at, resolved_at
+                SELECT id, type, severity, actor, node_id, job_id, workflow_id, data::text AS data_text, created_at, read_at, resolved_at
                 FROM {Constants.TableName.Event}
                 WHERE recipient_user_id = @user_id
                     AND (@after IS NULL OR (extract(epoch FROM created_at) * 1000000)::bigint > @after)
