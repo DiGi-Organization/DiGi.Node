@@ -184,7 +184,7 @@ meanwhile; nothing is deleted on the word of a damaged one.
 `DiGi.Node.Data\outbox\<jobId>.json` holds a final transition the server has not confirmed yet: `complete` (with the result),
 `fail`, `canceled` or the `abandon` of a hand back (which so survives a restart), plus the `claimId` and, for a step, the hashes of its output files, which are moved to
 `DiGi.Node.Data\outbox\<jobId>\` first and deleted once the `complete` is confirmed. The worker's result is written to the outbox **before** the first `complete`
-post, and before a progress request still on its way is waited for. The tray retries it with backoff (§8.2) until it gets a 200
+post, and before a progress request still on its way is waited for. An upload keeps its place in `outbox\<jobId>\upload.json`, so it goes on after a restart with the parts the server already has. The tray retries it with backoff (§8.2) until it gets a 200
 that names the job (any other 2xx, such as the page of a captive portal, is not an answer and the entry stays), or a definitive
 400/404/409/413, which it logs at Warning and keeps in `DiGi.Node.Data\outbox\rejected\` for 7 days for diagnostics (D136).
 
@@ -193,16 +193,32 @@ or held by another node. In the last case the other node's next renewal answers 
 `CompletedElsewhere`. A repeated `complete` for a job that is already `Succeeded` through the same claim answers 200
 (E10).
 
-**Output files after the lease has ended (D20).** The job token uploads a step's outputs only while the lease is alive, so a job that
-finished offline could report its result and not deliver its files. The tray then asks for a **delivery token**:
+**Output files (D20, D158).** The job token works only while the lease is alive and changes with every progress post, so a job that
+finished offline could report its result and not deliver its files. The tray therefore asks for a **delivery token** for every upload:
 `POST node/jobs/{id}/deliver { claimId }`, with its session token. It is valid for 15 minutes, can be asked for again, and only
 uploads the declared outputs of that claim, as the job's creator: it reads nothing, writes no shared data and cannot claim
 ([04 §4.2](04%20-%20Node%20Protocol.md#42-the-job-token)). Only the node that made the claim can ask for it, so no user has to be signed in, on a shared machine either. The server issues it while a `complete` of
 that claim would be accepted and the job's account still has access to the node. Every output is uploaded before the
 `complete` is posted, so a job never becomes `Succeeded` with a file missing.
 
+What the tray does with the answers during an upload:
+
+| Answer | What the tray does |
+|---|---|
+| No network, 5xx, 429, another unexpected status | Tries again with backoff (§8.2) for as long as it takes, and says so in the log after 10 tries |
+| 401 | Asks for a new delivery token |
+| 404 or 409 for the delivery token | The server takes no result of this claim any more: the entry goes to `outbox\rejected\` |
+| 400, 409 or 413 for an output | Sends it again, three times at most, a refused part under the same upload, because the parts of a new one would count towards the limit too. Then the job ends `Failed` |
+| 404 for an upload | The server deleted it: the output is uploaded again from its first part |
+| 409 `OutputLimitExceeded` or `QuotaExceeded` | The job ends `Failed` with that reason |
+
+- **The server may have deleted an output already sent.** It keeps the outputs of an ended job for 24 hours. When the first commit is older
+  than 12 hours, the tray sends the commits again before the `complete`: the server answers 404 for what is gone, and only that is uploaded again.
+- **`complete` answered with `Failed`** (`OutputMismatch`) is logged at Warning, and the files go to `outbox\rejected\`.
+- **Refused outputs** are deleted before their 7 days when their disk space is needed.
+
 **The server is short of space (D88, [18 §4.6](18%20-%20Workflows%20and%20Artifacts.md#46-limits-for-the-whole-server-d88)).** An upload answered with 503 `StorageFull` is tried again after its
-`Retry-After`, and the files stay in the outbox. The tray keeps renewing the lease meanwhile, so finished work is not given to another
+`Retry-After`, and the files stay in the outbox. The tray keeps renewing the lease every 20 s during every upload, so finished work is not given to another
 machine and done twice.
 
 **A late result of an expired job is accepted for 7 days (D20).** A job may finish on Friday without a network and the PC stay off until

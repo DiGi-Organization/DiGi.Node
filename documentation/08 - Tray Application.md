@@ -131,7 +131,7 @@ queue instead, after a confirmation; it is disabled for a script that cannot be 
 | `OwnerJobsFirst` | `true` | The owners' queued jobs (co-owners included, D53) are claimed before members', and no new member job starts while an owner's job for this machine waits for room (D54, [15 §5](15%20-%20Shared%20Nodes.md#5-scheduling)). Sent in the heartbeat |
 | `RunOnBattery` | `false` | Off: no new jobs on battery (§5.1, D94). On: jobs run on battery, except those of a package with `allowOnBattery: false`. Shown only on a machine with a battery. Sent in the heartbeat |
 | `StopOnBatteryPercent` | 30 | The battery level at which a running job is interrupted (§5.1). Shown only on a machine with a battery |
-| `KeepAwakeWhileRunning` | `true` | `SetThreadExecutionState` stops idle sleep while a job runs **and the machine is plugged in** ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
+| `KeepAwakeWhileRunning` | `true` | `SetThreadExecutionState` stops idle sleep while a job runs or its outputs are being uploaded **and the machine is plugged in** ([16 §6.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#63-shutdown-sleep-and-exit-e2-e3-e5)) |
 | `UpdateWhenIdle` | `false` | Install a downloaded update by itself as soon as no job runs, no result waits, nothing is measured or paired and every window of DiGi Node is closed ([09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)). Off: the user clicks "Update and restart" |
 | `QuietWhileWorking` | `false` | "Quiet while I work": no toasts except Security and Decisions ([17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)) |
 | `LogDays` | 14 | How long the tray keeps its log files (§7) |
@@ -179,7 +179,7 @@ never "on battery".
 | Job supervisor | event-driven | outbox and journal first (§8) → claim → fetch the manifest and missing files → verify → first-run confirmation if needed → create the job's AppContainer profile → start the worker → relay progress, checkpoints and logs (throttled) → result to the outbox → complete, fail or canceled → delete the profile and the job folder |
 | Session | after 12 min, or at once after a 401 | Challenge → sign with the node key → new 15-minute session token ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)); every 30 days the two-phase key rotation, signed by the old and the new key (04 §2.1 rule 6, [04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-need-the-node-key)). Control channel |
 | Lease renewal | every 20 s while a job runs | Control channel, never behind a data transfer; resume after a gap ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)) |
-| Outbox | on start, on reconnect, then with backoff | Delivers final transitions the server has not confirmed ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
+| Outbox | on start, on reconnect, then with backoff | Delivers final transitions the server has not confirmed, and before a `complete` the outputs of its step, two requests at a time. The activity says "Sending results to DiGi." While the waiting outputs fill `MaxDataDiskGiB`, the tray takes no job. An upload goes on after a restart, so it does not hold back an update ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)) |
 | Broker (not built until a package needs it, D5) | per worker request | Allowlist check → HTTP to the fixed base URI with the job token → response back to the worker ([06 §3.1](06%20-%20Script%20Execution%20and%20Packages.md#31-the-broker)) |
 | Specification | at start, after resume from sleep, every 10 min | Collect the machine specification without WMI or admin rights; send it with the next heartbeat only when its hash changed ([04 §3.1](04%20-%20Node%20Protocol.md#31-machine-specification)). Benchmark on a relevant change and every 30 days, within the machine budget, never during a job or on battery; **Measure again** next to the speed in the window (D60, [04 §3.2](04%20-%20Node%20Protocol.md#32-benchmark)) |
 | Update check | at start, then every 4 h | Velopack `CheckForUpdatesAsync` → `DownloadUpdatesAsync` in the background → signature, hash and version checks → banner ([09 §5](09%20-%20Installer%20and%20Updates.md#5-the-update-flow-in-the-tray)) |
@@ -217,7 +217,7 @@ The full rules are in [16](16%20-%20Interruptions%20and%20Slow%20Networks.md). I
   another machine took it after 10 minutes, which only an idempotent package allows (D59). A job that may not run again
   expires at a hand back, and the question says so. Cancel ends it `Canceled`.
 - **Sleep:** `abandon` with `workerAlive: true` before the machine sleeps; on resume, `resume` with the same frozen
-  worker, which simply continues. Idle sleep is prevented while a job runs (`KeepAwakeWhileRunning`).
+  worker, which simply continues. Idle sleep is prevented while a job runs or an upload moves on (`KeepAwakeWhileRunning`); an upload without progress for 10 minutes no longer counts.
 - **Windows shutdown:** `ShutdownBlockReasonCreate` names the running job on Windows' shutdown screen without blocking.
   Once Windows confirms the end: `abandon` (reason `Shutdown`), then the worker is killed with the Job Object. A shutdown
   that another application cancels leaves the tray and its jobs running (D135).
@@ -229,7 +229,7 @@ The full rules are in [16](16%20-%20Interruptions%20and%20Slow%20Networks.md). I
   the job continues. If the job meanwhile went to another node, the tray gets 409 and stops the worker.
 
 ## 9. Not built yet (DiGi-Organization/DiGi.Node#7)
-The worker, its sandbox, the benchmark and the local log are built (DiGi-Organization/DiGi.Node#8). The two public release keys are compiled in since
+The worker, its sandbox, the benchmark and the local log are built (DiGi-Organization/DiGi.Node#8), and so are steps with their inputs and outputs (DiGi-Organization/DiGi.Node#11). The two public release keys are compiled in since
 2026-12-23. **No package runs yet all the same:** none is signed with a release key, and the tray refuses every other one ([07 §5](07%20-%20Security.md#5-signing-and-key-management)).
 These parts of this document wait for another issue.
 
@@ -237,7 +237,7 @@ These parts of this document wait for another issue.
 |---|---|
 | The first-run confirmation, with the server key list ([07 §5](07%20-%20Security.md#5-signing-and-key-management)). Until then every user package is `PackageRejected` (D141) | stage 2, user scripts |
 | The check of taking turns with two Windows accounts | by hand, with the first package that runs |
-| Outputs: uploads, the delivery token, `StorageFull`, the artifact cache and its sweep | DiGi-Organization/DiGi.Node#11 |
+| Tool packages: a step that names one is `PackageRejected`; only the folder `tools\` is there | phase 3 ([18 §6](18%20-%20Workflows%20and%20Artifacts.md#6-tool-packages)) |
 | `AcceptSharedJobs`, `AutoApproveOwnScripts`, the list of members | DiGi-Organization/DiGi.Node#19 |
 | The broker | when a package first needs it (D5) |
 

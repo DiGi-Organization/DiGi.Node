@@ -461,7 +461,7 @@ The machine list shows how busy each machine is right now, as a bar from 0 to 10
 - Why not the node's session token: a session token can claim jobs; a job token cannot. Why not the user's session: nodes
   run unattended for hours. The token is the "act as the user, never more" rule (`Coding - AI Assistant.md` §1) applied
   to one job. On a shared node it acts as the **job owner** (the member), never as the node owner.
-- **The delivery token** (D20) uploads the outputs of a job that finished while its lease was gone. `POST node/jobs/{id}/deliver`
+- **The delivery token** (D20, D158) uploads the outputs of a finished job, whether its lease is alive or gone. `POST node/jobs/{id}/deliver`
   is called by the tray with its **node session**, never with a user's session, so it works the same on a shared machine.
   The token is `digi_job_` + 32 random bytes of its own, its hash on the job row, bound to the claim that asked, valid 15 minutes, and a
   new one replaces the old. It acts as the job's creator and does one thing: it uploads and commits the output artifacts that the package's manifest

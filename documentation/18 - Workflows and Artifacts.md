@@ -56,7 +56,7 @@ to the server.
 
 | Member | Meaning |
 |---|---|
-| `INodeStep.ExecuteAsync(INodeStepContext context)` → `NodeStepResult` | The entry point. `NodeStepResult` is a plain class of the runtime with `Succeeded(summaryJson)` and `Failed(message)` (D156). When it says succeeded, the worker compares the outputs with the manifest: a missing output, or a number that breaks its `count`, makes the job `Failed` with `OutputMismatch`. Outputs of a failed step are not uploaded |
+| `INodeStep.ExecuteAsync(INodeStepContext context)` → `NodeStepResult` | The entry point. `NodeStepResult` is a plain class of the runtime with `Succeeded(summaryJson)` and `Failed(message)` (D156). When it says succeeded, the tray compares the outputs with the manifest: a missing output, or a number that breaks its `count`, makes the job `Failed` with `OutputMismatch`. Outputs of a failed step are not uploaded |
 | `INodeStepContext.Inputs` | Named inputs (`INodeStepInput`): each a list of artifact handles (`INodeStepArtifact`) with `ExpectedCount` and `ActualCount` (§5.2). A handle opens the stream of a file, or reads objects through the step's type allowlist (§4.4); an artifact of objects gives no stream, so the allowlist has no way around it |
 | `INodeStepContext.ParametersJson` | The step's parameters, validated against the manifest's JSON Schema |
 | `INodeStepContext.AddOutputAsync(string name, object value, CancellationToken)` and `AddOutputFileAsync(string name, string path, CancellationToken)` | Outputs, only under names the manifest declares; any other name throws, and so does a second object under a name with `count: "one"`. The value must be an `ISerializableObject` of the package's own DiGi.Core; the runtime references nothing, so the worker checks it and not the compiler (D156) |
@@ -118,10 +118,11 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
 - **File artifacts:** any bytes (an EPW, an IDF, a CSV), stored gzip, with a media type and a file name. Both belong to the account's reference (§10),
   not to the shared blob, so no account sees how another one named the same file.
 - **A file name is a label, never a path.** The server accepts 1–255 characters without `/`, `\`, `:`, control characters, a trailing dot or space, or a
-  Windows device name, and refuses others with 400. The worker never uses it to write: `SingleFileAsync` puts the content at
-  `inputs\<input name>\<index>` plus an extension of at most 8 letters or digits, inside the job folder. Input and output names come from the manifest
+  Windows device name, and refuses others with 400. It is never used to write: the tray puts the content at
+  `inputs\<number of the input>\<index>` plus an extension of at most 8 letters or digits, inside the job folder, and `SingleFileAsync` gives that path. The
+  number is the place of the input in the manifest, because two names may differ by their case only or be a device name of Windows. Input and output names come from the manifest
   (`[a-z][a-zA-Z0-9]*`).
-- **Limits** (server constants, sent to nodes): 256 MiB per artifact compressed, 1 GiB decompressed, 1,000,000 elements
+- **Limits** (constants of `DiGi.Node`, the same on the server and the node): 256 MiB per artifact compressed, 1 GiB decompressed, 1,000,000 elements
   per object artifact. How an upload is held to them: §4.2.
 
 ### 4.2 Storage and transfer
@@ -158,8 +159,8 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
 - **No existence oracle:** an upload of bytes the server already holds is still received and hashed in full before the
   reference is created, so an upload never reveals that another account stored the same data.
 - A job token may download only the job's input artifacts and upload only its declared outputs, and only while its claim
-  is alive ([04 §4.2](04%20-%20Node%20Protocol.md#42-the-job-token)). Outputs of a step that finished offline are uploaded later with a delivery
-  token ([16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)).
+  is alive ([04 §4.2](04%20-%20Node%20Protocol.md#42-the-job-token)). The tray uploads the outputs with a delivery
+  token, during the lease and after it (D158, [16 §6.1](16%20-%20Interruptions%20and%20Slow%20Networks.md#61-local-journal-and-outbox)).
 - Shared nodes: a member's artifacts reach the owner's disk while the job runs; the job folder is deleted afterwards and
   the cache keeps only hashes the owner's own jobs may use again. T24 in [07](07%20-%20Security.md) already accepts
   that the owner of the machine can read a running member's data.
@@ -185,9 +186,9 @@ An object artifact carries `_type` names from the network: unsafe deserializatio
    A **generic type** is allowed when its definition and every argument are, at any depth. The names inside come from `typeNames` of the manifest (§3.2, D157). A server step declares its types in §7, as a package does in its manifest. `server.upload` has no producer to
    trust, so it accepts only the fixed list in its row (`BuildingModel`, `EPWFile`, and files as `text/csv`, `text/plain` or `application/json`); the types inside them are a
    file in the server's release (`Resources/ServerUploadTypeNames.txt`), and a fact compares it with the assemblies.
-2. On **load**, the worker (not package code) deserializes; the runtime holds only the interfaces (D156). A top-level element must be one of
-   the consuming step's declared input types; **every nested `_type`** in the graph must resolve to an
-   `ISerializableObject` in an assembly of the step's signed closure, or loading stops before any object is constructed.
+2. On **load**, the tray makes the same check of the text before the worker gets the file (D159): a top-level element must be one of
+   the consuming step's declared input types, and **every nested `_type`** must be in `typeNames` of its signed manifest, or the job ends
+   `PackageRejected` and no object is constructed. The worker (not package code) then deserializes; the runtime holds only the interfaces (D156).
    A step that parses artifact bytes itself is refused by the package analysis. A **server step** that reads an artifact (a sink) follows the same
    rule with its own declared input types and the assemblies of the server release.
 3. A binding in a workflow is valid only if the producer's output types are a subset of the consumer's input types; the
