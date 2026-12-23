@@ -129,7 +129,7 @@ Reports of **security holes** do not go there, but to GitHub's private vulnerabi
 | 5 | Owner | Copy the files to the server |
 | 6 | Preparer | Check what the server offers, and keep a backup |
 
-Run the commands in the `Scripts` folder of `DiGi.Maintenance`.
+Run the commands in the `Scripts` folder of `DiGi.Node`.
 
 ### 1. Ask for the release
 The version must be higher than the last one. An installed DiGi Node never goes back to an older version.
@@ -140,7 +140,7 @@ The version must be higher than the last one. An installed DiGi Node never goes 
 3. Build everything:
 
    ```powershell
-   pwsh -NoProfile -ExecutionPolicy Bypass -File ".\BuildAll.ps1" -Summary
+   pwsh -NoProfile -ExecutionPolicy Bypass -File "..\..\DiGi.Maintenance\Scripts\BuildAll.ps1" -Summary
    ```
 
 4. Pack:
@@ -178,7 +178,7 @@ Install the signed `DiGi.Node-win-Setup.exe` over the previous version on the te
 1. On the build computer, put the signed release into the synchronized software folder. This builds nothing and leaves the service alone:
 
    ```powershell
-   pwsh -NoProfile -ExecutionPolicy Bypass -File ".\Deploy.ps1" -NodeRelease
+   pwsh -NoProfile -ExecutionPolicy Bypass -File "..\..\DiGi.Maintenance\Scripts\Deploy.ps1" -NodeRelease
    ```
 
 2. Wait until the folder is synchronized to the server.
@@ -213,4 +213,4 @@ The script takes the release folder from `Node.json`. It checks every file befor
 
 ## More
 - The full checklist and the reasons: [09 - Installer and Updates, §2.1](../09%20-%20Installer%20and%20Updates.md#21-release-checklist)
-- The scripts: [DiGi.Maintenance/Scripts/README.md](https://github.com/DiGi-Organization/DiGi.Maintenance/blob/main/Scripts/README.md)
+- The scripts: [Scripts/README.md](../../Scripts/README.md)

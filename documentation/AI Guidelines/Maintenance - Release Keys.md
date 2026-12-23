@@ -32,7 +32,7 @@ The key names are examples. A name has small letters, digits and hyphens; the ye
 6. Wait until the encryption has finished.
 
 ## 2. Make the key
-1. Open PowerShell in the `Scripts` folder of `DiGi.Maintenance`.
+1. Open PowerShell in the `Scripts` folder of `DiGi.Node`.
 2. Run this with the letter of your stick:
 
    ```powershell

@@ -22,7 +22,7 @@ available → restart".
   runtime in the app folder; there is no prerequisite and no `--framework` argument to `vpk pack`. Measured on a minimal
   WPF app: 132 MB, 244 files, **56.9 MB compressed**, the size of the first download (framework-dependent: 1 MB, but
   the Desktop Runtime is a machine-wide install that needs admin).
-- **As built (DiGi-Organization/DiGi.Node#8):** `DiGi.Maintenance/Scripts/PublishNode.ps1` writes the folder `DiGi.Node.UI\publish`: the tray, the worker and the package of the
+- **As built (DiGi-Organization/DiGi.Node#8):** `DiGi.Node/Scripts/PublishNode.ps1` writes the folder `DiGi.Node.UI\publish`: the tray, the worker and the package of the
   self-check with .NET 10.0.16, 272 files, 180 MiB (75 MB as a ZIP without the symbols). The build output `bin` stays framework-dependent.
 - **We patch the runtime.** The release checklist requires the latest 10.0.x servicing release; a .NET security
   fix leads to a release under the rules of §5.1 (D91), which the owner approves. A Velopack
@@ -31,7 +31,7 @@ available → restart".
   --channel stable` produces `DiGi.Node-stable-Setup.exe`, the full `.nupkg`, the delta `.nupkg` and `releases.stable.json`. The release script copies the
   installer to `DiGi.Node-win-Setup.exe`, the name the download page links to (D147).
 - **Measured in a trial (2026-12-22, Velopack 1.2.161):** `Setup.exe` 87.2 MB, full package 79.6 MB, delta 97 KB when only our own code changed.
-- **As built ([DiGi.Node#9](https://github.com/DiGi-Organization/DiGi.Node/issues/9)):** `PackNode.ps1` in `DiGi.Maintenance/Scripts` packs into `DiGi.Node.UI\releases\stable`,
+- **As built ([DiGi.Node#9](https://github.com/DiGi-Organization/DiGi.Node/issues/9)):** `PackNode.ps1` in `DiGi.Node/Scripts` packs into `DiGi.Node.UI\releases\stable`,
   `SignNodeRelease.ps1` signs. `vpk` refuses a program that does not start Velopack first in `Main`. A trial (`-Trial`) has its own package id and trusts only a trial
   key compiled in by a build property; the signing script never signs one as a release.
 - Version = the repository version branch / `Directory.Build.props` (`Major.Minor.Build`), consistent with
