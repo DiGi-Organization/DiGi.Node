@@ -36,7 +36,7 @@ The key names are examples. A name has small letters, digits and hyphens; the ye
 2. Run this with the letter of your stick:
 
    ```powershell
-   pwsh -NoProfile -ExecutionPolicy Bypass -File ".\NewNodeReleaseKey.ps1" -KeyId "release-2027-a" -Directory "E:\"
+   pwsh -NoProfile -ExecutionPolicy Bypass -File ".\NewNodeReleaseKey.ps1" -KeyId "release-2027-a" -Directory E:\
    ```
 
 3. Type the key passphrase twice. Nothing is shown while you type.
@@ -65,7 +65,7 @@ Nothing is made when it stops. An existing key is never overwritten.
 
 | Message | What to do |
 |---|---|
-| `There is no folder …` | Check the letter of the stick, and that it is unlocked |
+| `There is no folder …` | Check the letter of the stick in File Explorer, and that it is unlocked. A card reader can show several letters, some for empty slots. Write the drive without quotation marks, `E:\` |
 | `… is a drive of this computer` | Use the letter of the USB stick, not of a drive that holds Windows or the repositories |
 | `BitLocker does not protect …` | Finish step 1. Only if another program encrypts the stick, add `-DriveIsEncrypted` |
 | `… exists already` | This stick already has a key of that name |
