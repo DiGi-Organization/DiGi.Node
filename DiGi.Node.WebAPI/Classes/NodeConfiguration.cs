@@ -37,6 +37,9 @@ namespace DiGi.Node.WebAPI.Classes
         [JsonInclude, JsonPropertyName(nameof(SolverVersion))]
         private readonly int? solverVersion;
 
+        [JsonInclude, JsonPropertyName(nameof(ArtifactsDirectory))]
+        private readonly string? artifactsDirectory;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeConfiguration"/> class.
         /// </summary>
@@ -49,6 +52,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="nextMinimumVersionAt">The date and time the minimum version is raised at.</param>
         /// <param name="releasesDirectory">The folder of the published releases, absolute or relative to the folder of the extension.</param>
         /// <param name="solverVersion">The solver version the server checks results with, or null to leave the solver versions alone.</param>
+        /// <param name="artifactsDirectory">The folder of the artifacts, absolute or relative to the folder of the extension, or null to take and give none.</param>
         public NodeConfiguration(
             bool enabled,
             IEnumerable<int>? operatorUserIds,
@@ -58,7 +62,8 @@ namespace DiGi.Node.WebAPI.Classes
             string? nextMinimumVersion,
             DateTimeOffset? nextMinimumVersionAt,
             string? releasesDirectory,
-            int? solverVersion = null)
+            int? solverVersion = null,
+            string? artifactsDirectory = null)
             : base()
         {
             this.enabled = enabled;
@@ -70,6 +75,7 @@ namespace DiGi.Node.WebAPI.Classes
             this.nextMinimumVersionAt = nextMinimumVersionAt;
             this.releasesDirectory = releasesDirectory;
             this.solverVersion = solverVersion;
+            this.artifactsDirectory = artifactsDirectory;
         }
 
         /// <summary>
@@ -90,6 +96,7 @@ namespace DiGi.Node.WebAPI.Classes
                 nextMinimumVersionAt = nodeConfiguration.nextMinimumVersionAt;
                 releasesDirectory = nodeConfiguration.releasesDirectory;
                 solverVersion = nodeConfiguration.solverVersion;
+                artifactsDirectory = nodeConfiguration.artifactsDirectory;
             }
         }
 
@@ -155,5 +162,11 @@ namespace DiGi.Node.WebAPI.Classes
         /// </summary>
         [JsonIgnore]
         public int? SolverVersion => solverVersion;
+
+        /// <summary>
+        /// Gets the folder of the artifacts, absolute or relative to the folder of the extension, or null to take and give none (18 §4.2). It belongs outside the folder of the service, which a deployment replaces.
+        /// </summary>
+        [JsonIgnore]
+        public string? ArtifactsDirectory => artifactsDirectory;
     }
 }

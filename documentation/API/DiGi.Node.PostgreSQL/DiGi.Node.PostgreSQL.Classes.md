@@ -129,6 +129,707 @@ public DiGi.Node.PostgreSQL.Enums.NodeApproveOutcome Outcome { get; }
 #### Property Value
 [NodeApproveOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeApproveOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeApproveOutcome')
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactCommitResult'></a>
+
+## NodeArtifactCommitResult Class
+
+The answer to the commit of an upload\.
+
+```csharp
+public class NodeArtifactCommitResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeArtifactCommitResult
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactCommitResult.NodeArtifactCommitResult(DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome,DiGi.Node.Classes.NodeArtifactResult)'></a>
+
+## NodeArtifactCommitResult\(NodeArtifactOutcome, NodeArtifactResult\) Constructor
+
+Initializes a new instance of the [NodeArtifactCommitResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactCommitResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactCommitResult') class\.
+
+```csharp
+public NodeArtifactCommitResult(DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome nodeArtifactOutcome, DiGi.Node.Classes.NodeArtifactResult? nodeArtifactResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactCommitResult.NodeArtifactCommitResult(DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome,DiGi.Node.Classes.NodeArtifactResult).nodeArtifactOutcome'></a>
+
+`nodeArtifactOutcome` [NodeArtifactOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeArtifactOutcome')
+
+What became of it\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactCommitResult.NodeArtifactCommitResult(DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome,DiGi.Node.Classes.NodeArtifactResult).nodeArtifactResult'></a>
+
+`nodeArtifactResult` [DiGi\.Node\.Classes\.NodeArtifactResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeartifactresult 'DiGi\.Node\.Classes\.NodeArtifactResult')
+
+The artifact, or null\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactCommitResult.NodeArtifact'></a>
+
+## NodeArtifactCommitResult\.NodeArtifact Property
+
+Gets the artifact, or null\.
+
+```csharp
+public DiGi.Node.Classes.NodeArtifactResult? NodeArtifact { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Classes\.NodeArtifactResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeartifactresult 'DiGi\.Node\.Classes\.NodeArtifactResult')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactCommitResult.Outcome'></a>
+
+## NodeArtifactCommitResult\.Outcome Property
+
+Gets what became of it\.
+
+```csharp
+public DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome Outcome { get; }
+```
+
+#### Property Value
+[NodeArtifactOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeArtifactOutcome')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactFile'></a>
+
+## NodeArtifactFile Class
+
+A stored artifact as a caller may download it\.
+
+```csharp
+public class NodeArtifactFile
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeArtifactFile
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactFile.NodeArtifactFile(string,string,string)'></a>
+
+## NodeArtifactFile\(string, string, string\) Constructor
+
+Initializes a new instance of the [NodeArtifactFile](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactFile 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactFile') class\.
+
+```csharp
+public NodeArtifactFile(string sha256, string storedSha256, string? fileName);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactFile.NodeArtifactFile(string,string,string).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the artifact, which names its file\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactFile.NodeArtifactFile(string,string,string).storedSha256'></a>
+
+`storedSha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the stored file\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactFile.NodeArtifactFile(string,string,string).fileName'></a>
+
+`fileName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name the account gave the file, or null\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactFile.FileName'></a>
+
+## NodeArtifactFile\.FileName Property
+
+Gets the name the account gave the file, or null\.
+
+```csharp
+public string? FileName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactFile.Sha256'></a>
+
+## NodeArtifactFile\.Sha256 Property
+
+Gets the id of the artifact, which names its file\.
+
+```csharp
+public string Sha256 { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactFile.StoredSha256'></a>
+
+## NodeArtifactFile\.StoredSha256 Property
+
+Gets the SHA\-256 of the stored file\.
+
+```csharp
+public string StoredSha256 { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactJob'></a>
+
+## NodeArtifactJob Class
+
+The job a job token or a delivery token acts for at the artifact routes\.
+
+```csharp
+public class NodeArtifactJob
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeArtifactJob
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactJob.NodeArtifactJob(System.Guid,int,System.Guid,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest)'></a>
+
+## NodeArtifactJob\(Guid, int, Guid, Nullable\<Guid\>, PackageManifest\) Constructor
+
+Initializes a new instance of the [NodeArtifactJob](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactJob 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactJob') class\.
+
+```csharp
+public NodeArtifactJob(System.Guid jobId, int userId, System.Guid claimId, System.Nullable<System.Guid> workflowId, DiGi.Node.Classes.PackageManifest? packageManifest);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactJob.NodeArtifactJob(System.Guid,int,System.Guid,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactJob.NodeArtifactJob(System.Guid,int,System.Guid,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account that created it and that its outputs belong to\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactJob.NodeArtifactJob(System.Guid,int,System.Guid,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest).claimId'></a>
+
+`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The claim the token belongs to\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactJob.NodeArtifactJob(System.Guid,int,System.Guid,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest).workflowId'></a>
+
+`workflowId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The workflow of the job, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactJob.NodeArtifactJob(System.Guid,int,System.Guid,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest).packageManifest'></a>
+
+`packageManifest` [DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')
+
+The manifest of its package, with the declared outputs\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactJob.ClaimId'></a>
+
+## NodeArtifactJob\.ClaimId Property
+
+Gets the claim the token belongs to\.
+
+```csharp
+public System.Guid ClaimId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactJob.JobId'></a>
+
+## NodeArtifactJob\.JobId Property
+
+Gets the job\.
+
+```csharp
+public System.Guid JobId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactJob.PackageManifest'></a>
+
+## NodeArtifactJob\.PackageManifest Property
+
+Gets the manifest of its package, with the declared outputs\.
+
+```csharp
+public DiGi.Node.Classes.PackageManifest? PackageManifest { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactJob.UserId'></a>
+
+## NodeArtifactJob\.UserId Property
+
+Gets the account that created it and that its outputs belong to\.
+
+```csharp
+public int UserId { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactJob.WorkflowId'></a>
+
+## NodeArtifactJob\.WorkflowId Property
+
+Gets the workflow of the job, or null\.
+
+```csharp
+public System.Nullable<System.Guid> WorkflowId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactPart'></a>
+
+## NodeArtifactPart Class
+
+One received part of an upload\.
+
+```csharp
+public class NodeArtifactPart
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeArtifactPart
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactPart.NodeArtifactPart(int,long,long,string)'></a>
+
+## NodeArtifactPart\(int, long, long, string\) Constructor
+
+Initializes a new instance of the [NodeArtifactPart](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactPart 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactPart') class\.
+
+```csharp
+public NodeArtifactPart(int number, long storedBytes, long contentBytes, string? sha256);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactPart.NodeArtifactPart(int,long,long,string).number'></a>
+
+`number` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of the part; the parts are joined in the order of their numbers\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactPart.NodeArtifactPart(int,long,long,string).storedBytes'></a>
+
+`storedBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+Its size as sent, compressed\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactPart.NodeArtifactPart(int,long,long,string).contentBytes'></a>
+
+`contentBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+Its uncompressed size\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactPart.NodeArtifactPart(int,long,long,string).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the part as sent\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactPart.ContentBytes'></a>
+
+## NodeArtifactPart\.ContentBytes Property
+
+Gets its uncompressed size\.
+
+```csharp
+public long ContentBytes { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactPart.Number'></a>
+
+## NodeArtifactPart\.Number Property
+
+Gets the number of the part; the parts are joined in the order of their numbers\.
+
+```csharp
+public int Number { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactPart.Sha256'></a>
+
+## NodeArtifactPart\.Sha256 Property
+
+Gets the SHA\-256 of the part as sent\.
+
+```csharp
+public string? Sha256 { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactPart.StoredBytes'></a>
+
+## NodeArtifactPart\.StoredBytes Property
+
+Gets its size as sent, compressed\.
+
+```csharp
+public long StoredBytes { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload'></a>
+
+## NodeArtifactUpload Class
+
+An upload of an artifact: what was promised and which parts are there\.
+
+```csharp
+public class NodeArtifactUpload
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeArtifactUpload
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.NodeArtifactUpload(System.Guid,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeArtifactKind,string,System.Collections.Generic.List_DiGi.Node.PostgreSQL.Classes.NodeArtifactPart_,bool)'></a>
+
+## NodeArtifactUpload\(Guid, int, Nullable\<Guid\>, Nullable\<Guid\>, string, string, string, NodeArtifactKind, string, List\<NodeArtifactPart\>, bool\) Constructor
+
+Initializes a new instance of the [NodeArtifactUpload](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactUpload') class\.
+
+```csharp
+public NodeArtifactUpload(System.Guid id, int userId, System.Nullable<System.Guid> jobId, System.Nullable<System.Guid> claimId, string? outputName, string? mediaType, string? fileName, DiGi.Node.Enums.NodeArtifactKind kind, string sha256, System.Collections.Generic.List<DiGi.Node.PostgreSQL.Classes.NodeArtifactPart> parts, bool isCommitted);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.NodeArtifactUpload(System.Guid,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeArtifactKind,string,System.Collections.Generic.List_DiGi.Node.PostgreSQL.Classes.NodeArtifactPart_,bool).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the upload\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.NodeArtifactUpload(System.Guid,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeArtifactKind,string,System.Collections.Generic.List_DiGi.Node.PostgreSQL.Classes.NodeArtifactPart_,bool).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account it counts for\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.NodeArtifactUpload(System.Guid,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeArtifactKind,string,System.Collections.Generic.List_DiGi.Node.PostgreSQL.Classes.NodeArtifactPart_,bool).jobId'></a>
+
+`jobId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The job whose output it is, or null for an upload of a user\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.NodeArtifactUpload(System.Guid,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeArtifactKind,string,System.Collections.Generic.List_DiGi.Node.PostgreSQL.Classes.NodeArtifactPart_,bool).claimId'></a>
+
+`claimId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The claim that made the output, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.NodeArtifactUpload(System.Guid,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeArtifactKind,string,System.Collections.Generic.List_DiGi.Node.PostgreSQL.Classes.NodeArtifactPart_,bool).outputName'></a>
+
+`outputName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The declared output, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.NodeArtifactUpload(System.Guid,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeArtifactKind,string,System.Collections.Generic.List_DiGi.Node.PostgreSQL.Classes.NodeArtifactPart_,bool).mediaType'></a>
+
+`mediaType` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The media type of a file, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.NodeArtifactUpload(System.Guid,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeArtifactKind,string,System.Collections.Generic.List_DiGi.Node.PostgreSQL.Classes.NodeArtifactPart_,bool).fileName'></a>
+
+`fileName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the file, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.NodeArtifactUpload(System.Guid,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeArtifactKind,string,System.Collections.Generic.List_DiGi.Node.PostgreSQL.Classes.NodeArtifactPart_,bool).kind'></a>
+
+`kind` [DiGi\.Node\.Enums\.NodeArtifactKind](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodeartifactkind 'DiGi\.Node\.Enums\.NodeArtifactKind')
+
+What the artifact holds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.NodeArtifactUpload(System.Guid,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeArtifactKind,string,System.Collections.Generic.List_DiGi.Node.PostgreSQL.Classes.NodeArtifactPart_,bool).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The promised id of the artifact\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.NodeArtifactUpload(System.Guid,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeArtifactKind,string,System.Collections.Generic.List_DiGi.Node.PostgreSQL.Classes.NodeArtifactPart_,bool).parts'></a>
+
+`parts` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeArtifactPart](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactPart 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactPart')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The received parts in the order of their numbers\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.NodeArtifactUpload(System.Guid,int,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeArtifactKind,string,System.Collections.Generic.List_DiGi.Node.PostgreSQL.Classes.NodeArtifactPart_,bool).isCommitted'></a>
+
+`isCommitted` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether it was committed; its parts are gone then\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.ClaimId'></a>
+
+## NodeArtifactUpload\.ClaimId Property
+
+Gets the claim that made the output, or null\.
+
+```csharp
+public System.Nullable<System.Guid> ClaimId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.FileName'></a>
+
+## NodeArtifactUpload\.FileName Property
+
+Gets the name of the file, or null\.
+
+```csharp
+public string? FileName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.Id'></a>
+
+## NodeArtifactUpload\.Id Property
+
+Gets the id of the upload\.
+
+```csharp
+public System.Guid Id { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.IsCommitted'></a>
+
+## NodeArtifactUpload\.IsCommitted Property
+
+Gets the answer whether it was committed; its parts are gone then\.
+
+```csharp
+public bool IsCommitted { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.JobId'></a>
+
+## NodeArtifactUpload\.JobId Property
+
+Gets the job whose output it is, or null for an upload of a user\.
+
+```csharp
+public System.Nullable<System.Guid> JobId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.Kind'></a>
+
+## NodeArtifactUpload\.Kind Property
+
+Gets what the artifact holds\.
+
+```csharp
+public DiGi.Node.Enums.NodeArtifactKind Kind { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Enums\.NodeArtifactKind](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodeartifactkind 'DiGi\.Node\.Enums\.NodeArtifactKind')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.MediaType'></a>
+
+## NodeArtifactUpload\.MediaType Property
+
+Gets the media type of a file, or null\.
+
+```csharp
+public string? MediaType { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.OutputName'></a>
+
+## NodeArtifactUpload\.OutputName Property
+
+Gets the declared output, or null\.
+
+```csharp
+public string? OutputName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.Parts'></a>
+
+## NodeArtifactUpload\.Parts Property
+
+Gets the received parts in the order of their numbers\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.PostgreSQL.Classes.NodeArtifactPart> Parts { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeArtifactPart](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactPart 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactPart')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.Sha256'></a>
+
+## NodeArtifactUpload\.Sha256 Property
+
+Gets the promised id of the artifact\.
+
+```csharp
+public string Sha256 { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload.UserId'></a>
+
+## NodeArtifactUpload\.UserId Property
+
+Gets the account it counts for\.
+
+```csharp
+public int UserId { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUsage'></a>
+
+## NodeArtifactUsage Class
+
+What an account has stored \(18 §4\.3\)\.
+
+```csharp
+public class NodeArtifactUsage
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeArtifactUsage
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUsage.NodeArtifactUsage(long,long,long,int)'></a>
+
+## NodeArtifactUsage\(long, long, long, int\) Constructor
+
+Initializes a new instance of the [NodeArtifactUsage](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactUsage 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactUsage') class\.
+
+```csharp
+public NodeArtifactUsage(long referenceBytes, long uploadBytes, long reservedBytes, int uploadCount);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUsage.NodeArtifactUsage(long,long,long,int).referenceBytes'></a>
+
+`referenceBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The artifacts it can use, each counted once\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUsage.NodeArtifactUsage(long,long,long,int).uploadBytes'></a>
+
+`uploadBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The received parts of its unfinished uploads\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUsage.NodeArtifactUsage(long,long,long,int).reservedBytes'></a>
+
+`reservedBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+What its running workflows may still store\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUsage.NodeArtifactUsage(long,long,long,int).uploadCount'></a>
+
+`uploadCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of its unfinished uploads\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUsage.ReferenceBytes'></a>
+
+## NodeArtifactUsage\.ReferenceBytes Property
+
+Gets the artifacts it can use, each counted once\.
+
+```csharp
+public long ReferenceBytes { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUsage.ReservedBytes'></a>
+
+## NodeArtifactUsage\.ReservedBytes Property
+
+Gets what its running workflows may still store\.
+
+```csharp
+public long ReservedBytes { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUsage.UploadBytes'></a>
+
+## NodeArtifactUsage\.UploadBytes Property
+
+Gets the received parts of its unfinished uploads\.
+
+```csharp
+public long UploadBytes { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeArtifactUsage.UploadCount'></a>
+
+## NodeArtifactUsage\.UploadCount Property
+
+Gets the number of its unfinished uploads\.
+
+```csharp
+public int UploadCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodeClaimResult'></a>
 
 ## NodeClaimResult Class
@@ -1000,6 +1701,95 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The number of alarms that were ended, 0 or 1; \-1 without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CommitNodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeArtifactContentResult,string,long,System.Func_bool,bool_,DiGi.Node.Enums.NodeArtifactRole,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.CommitNodeArtifactUploadAsync\(Guid, int, Nullable\<Guid\>, NodeArtifactContentResult, string, long, Func\<bool,bool\>, NodeArtifactRole, Nullable\<Guid\>, Nullable\<DateTimeOffset\>, int, CancellationToken\) Method
+
+Makes an uploaded artifact visible: its file, its row and the reference of the account, all or none \(18 §4\.2\)\. The caller has checked the content\.
+
+Bytes the server already holds keep their first file, unless that file is gone. The answer does not say which it was, so it tells nothing about other accounts (18 §4.3).
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeArtifactCommitResult> CommitNodeArtifactUploadAsync(System.Guid uploadId, int userId, System.Nullable<System.Guid> claimId, DiGi.Node.Classes.NodeArtifactContentResult? nodeArtifactContentResult, string? storedSha256, long storedBytes, System.Func<bool,bool>? func_Place, DiGi.Node.Enums.NodeArtifactRole nodeArtifactRole, System.Nullable<System.Guid> workflowId, System.Nullable<System.DateTimeOffset> expiresAt, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CommitNodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeArtifactContentResult,string,long,System.Func_bool,bool_,DiGi.Node.Enums.NodeArtifactRole,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).uploadId'></a>
+
+`uploadId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The upload\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CommitNodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeArtifactContentResult,string,long,System.Func_bool,bool_,DiGi.Node.Enums.NodeArtifactRole,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account that gets the reference\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CommitNodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeArtifactContentResult,string,long,System.Func_bool,bool_,DiGi.Node.Enums.NodeArtifactRole,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).claimId'></a>
+
+`claimId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The claim whose output it is, or null for an upload of the user\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CommitNodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeArtifactContentResult,string,long,System.Func_bool,bool_,DiGi.Node.Enums.NodeArtifactRole,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).nodeArtifactContentResult'></a>
+
+`nodeArtifactContentResult` [DiGi\.Node\.Classes\.NodeArtifactContentResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeartifactcontentresult 'DiGi\.Node\.Classes\.NodeArtifactContentResult')
+
+What the check of the content found; its id must be the promised one\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CommitNodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeArtifactContentResult,string,long,System.Func_bool,bool_,DiGi.Node.Enums.NodeArtifactRole,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).storedSha256'></a>
+
+`storedSha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the joined file\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CommitNodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeArtifactContentResult,string,long,System.Func_bool,bool_,DiGi.Node.Enums.NodeArtifactRole,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).storedBytes'></a>
+
+`storedBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The size of the joined file\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CommitNodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeArtifactContentResult,string,long,System.Func_bool,bool_,DiGi.Node.Enums.NodeArtifactRole,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).func_Place'></a>
+
+`func_Place` [System\.Func&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')
+
+Puts the joined file in its place\. It is told whether the artifact has a row, and then may leave a file that is there; it answers whether it placed its own\. It runs under the lock of the artifact\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CommitNodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeArtifactContentResult,string,long,System.Func_bool,bool_,DiGi.Node.Enums.NodeArtifactRole,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).nodeArtifactRole'></a>
+
+`nodeArtifactRole` [DiGi\.Node\.Enums\.NodeArtifactRole](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodeartifactrole 'DiGi\.Node\.Enums\.NodeArtifactRole')
+
+What the artifact is for the account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CommitNodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeArtifactContentResult,string,long,System.Func_bool,bool_,DiGi.Node.Enums.NodeArtifactRole,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).workflowId'></a>
+
+`workflowId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The workflow that made it, whose end decides how long it is kept, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CommitNodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeArtifactContentResult,string,long,System.Func_bool,bool_,DiGi.Node.Enums.NodeArtifactRole,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).expiresAt'></a>
+
+`expiresAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+When the reference ends, or null while its workflow runs\. An existing reference is never shortened\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CommitNodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeArtifactContentResult,string,long,System.Func_bool,bool_,DiGi.Node.Enums.NodeArtifactRole,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CommitNodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeArtifactContentResult,string,long,System.Func_bool,bool_,DiGi.Node.Enums.NodeArtifactRole,System.Nullable_System.Guid_,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeArtifactCommitResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactCommitResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactCommitResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of it, with the artifact when it is visible\. An upload that was committed before gives the same answer again\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.CompleteNodeJobAsync\(Guid, Guid, Guid, string, string, NodeJobMeasures, int, CancellationToken\) Method
@@ -1133,6 +1923,35 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the tables exist, false without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DeleteExpiredNodeArtifactUploadsAsync(int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.DeleteExpiredNodeArtifactUploadsAsync\(int, CancellationToken\) Method
+
+Deletes the uploads nobody finishes any more \(18 §4\.2\): unfinished ones 24 hours after their last part or as soon as their job has ended, and committed ones after 24 hours, those of a job not before it has ended\.
+
+An `Expired` job still takes a late result (D20), so its uploads wait for the 24 hours.
+
+```csharp
+public System.Threading.Tasks.Task<int> DeleteExpiredNodeArtifactUploadsAsync(int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DeleteExpiredNodeArtifactUploadsAsync(int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DeleteExpiredNodeArtifactUploadsAsync(int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The number of deleted rows; 0 without a connection\. Their files are deleted by the caller, who asks which uploads still exist\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DeleteExpiredNodeDataAsync(int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.DeleteExpiredNodeDataAsync\(int, CancellationToken\) Method
@@ -1159,6 +1978,39 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeRetentionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeRetentionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeRetentionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What was deleted, or null when the settings could not be read\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DeleteNodeArtifactUploadAsync(System.Guid,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.DeleteNodeArtifactUploadAsync\(Guid, int, CancellationToken\) Method
+
+Deletes an unfinished upload whose content was refused\. Its files are deleted by the caller\.
+
+```csharp
+public System.Threading.Tasks.Task<bool> DeleteNodeArtifactUploadAsync(System.Guid uploadId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DeleteNodeArtifactUploadAsync(System.Guid,int,System.Threading.CancellationToken).uploadId'></a>
+
+`uploadId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The upload, which the caller has checked to be its own\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DeleteNodeArtifactUploadAsync(System.Guid,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DeleteNodeArtifactUploadAsync(System.Guid,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when it was deleted; false when it is gone or committed, or without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DeleteNodePairingAsync(string,int,System.Threading.CancellationToken)'></a>
 
@@ -1297,6 +2149,39 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeDisconnectResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeDisconnectResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeDisconnectResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the request, the numbers of machines and jobs it ended, and the machines to wake\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ExistingNodeArtifactUploadIdsAsync(System.Collections.Generic.IEnumerable_System.Guid_,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.ExistingNodeArtifactUploadIdsAsync\(IEnumerable\<Guid\>, int, CancellationToken\) Method
+
+Gets which of the given uploads still exist unfinished, so the folders of the others can be deleted\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<System.Guid>?> ExistingNodeArtifactUploadIdsAsync(System.Collections.Generic.IEnumerable<System.Guid>? uploadIds, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ExistingNodeArtifactUploadIdsAsync(System.Collections.Generic.IEnumerable_System.Guid_,int,System.Threading.CancellationToken).uploadIds'></a>
+
+`uploadIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The uploads\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ExistingNodeArtifactUploadIdsAsync(System.Collections.Generic.IEnumerable_System.Guid_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ExistingNodeArtifactUploadIdsAsync(System.Collections.Generic.IEnumerable_System.Guid_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The unfinished ones among them, or null without a connection; the caller then deletes nothing\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.FailNodeJobAsync(System.Guid,System.Guid,System.Guid,DiGi.Node.Enums.NodeJobReason,string,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken)'></a>
 
@@ -1546,6 +2431,51 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the history of the job holds that claim of that machine; false when not, or without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeArtifactUploadAsync(DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload,long,bool,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.InsertNodeArtifactUploadAsync\(NodeArtifactUpload, long, bool, int, CancellationToken\) Method
+
+Starts an upload of an artifact, while the account has room for it \(18 §4\.2, §4\.3\)\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome> InsertNodeArtifactUploadAsync(DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload? nodeArtifactUpload, long quotaBytes, bool isReserved=false, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeArtifactUploadAsync(DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload,long,bool,int,System.Threading.CancellationToken).nodeArtifactUpload'></a>
+
+`nodeArtifactUpload` [NodeArtifactUpload](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactUpload')
+
+The upload; its parts are not read\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeArtifactUploadAsync(DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload,long,bool,int,System.Threading.CancellationToken).quotaBytes'></a>
+
+`quotaBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+What the account may have stored \(`artifacts.quotaGB`\)\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeArtifactUploadAsync(DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload,long,bool,int,System.Threading.CancellationToken).isReserved'></a>
+
+`isReserved` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the workflow of the job reserved the space, so the reservations of the account do not count again\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeArtifactUploadAsync(DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload,long,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeArtifactUploadAsync(DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload,long,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeArtifactOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeArtifactOutcome')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of it\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeAsync(DiGi.Node.Classes.Node,string,int,System.Threading.CancellationToken)'></a>
 
@@ -2239,6 +3169,197 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeAlarm](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodealarm 'DiGi\.Node\.Classes\.NodeAlarm')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The alarms, the newest raised first; null without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactBytesAsync(int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeArtifactBytesAsync\(int, CancellationToken\) Method
+
+Gets the size of all stored artifacts and unfinished uploads of all accounts together \(18 §4\.6\)\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<long>> NodeArtifactBytesAsync(int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactBytesAsync(int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactBytesAsync(int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The size in bytes, or null without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactFileAsync(string,int,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeArtifactFileAsync\(string, int, int, CancellationToken\) Method
+
+Gets an artifact an account may download: one it has a reference of its own for \(18 §4\.3\)\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeArtifactFile?> NodeArtifactFileAsync(string? sha256, int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactFileAsync(string,int,int,System.Threading.CancellationToken).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the artifact\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactFileAsync(string,int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactFileAsync(string,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactFileAsync(string,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeArtifactFile](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactFile 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactFile')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The artifact, or null when the account has no reference for it or its time is over, whether or not the artifact exists; null without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactJobAsync(System.Guid,string,bool,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeArtifactJobAsync\(Guid, string, bool, int, CancellationToken\) Method
+
+Gets the job a token acts for at the artifact routes \(04 §4\.2\)\.
+
+A job token counts only while the job is claimed or running, its lease is alive and its creator has access to the machine. A delivery token counts where it is allowed, for the claim it was issued to.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeArtifactJob?> NodeArtifactJobAsync(System.Guid jobId, string? tokenHash, bool isDeliveryAllowed, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactJobAsync(System.Guid,string,bool,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job of the route\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactJobAsync(System.Guid,string,bool,int,System.Threading.CancellationToken).tokenHash'></a>
+
+`tokenHash` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the token\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactJobAsync(System.Guid,string,bool,int,System.Threading.CancellationToken).isDeliveryAllowed'></a>
+
+`isDeliveryAllowed` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether a delivery token counts too, as for an upload\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactJobAsync(System.Guid,string,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactJobAsync(System.Guid,string,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeArtifactJob](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactJob 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The job, or null when the token does not count for it or without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactResultAsync(string,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeArtifactResultAsync\(string, int, CancellationToken\) Method
+
+Gets what is known of a stored artifact\. It does not ask whose it is, so the caller has checked that before\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.Classes.NodeArtifactResult?> NodeArtifactResultAsync(string? sha256, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactResultAsync(string,int,System.Threading.CancellationToken).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the artifact\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactResultAsync(string,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactResultAsync(string,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeArtifactResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeartifactresult 'DiGi\.Node\.Classes\.NodeArtifactResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The artifact, or null when it is not stored or without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeArtifactUploadAsync\(Guid, int, Nullable\<Guid\>, int, CancellationToken\) Method
+
+Gets an upload of an account, or of one claim of a job\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload?> NodeArtifactUploadAsync(System.Guid uploadId, int userId, System.Nullable<System.Guid> claimId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).uploadId'></a>
+
+`uploadId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The upload\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).claimId'></a>
+
+`claimId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The claim whose output it must be, or null for an upload of the user\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeArtifactUploadAsync(System.Guid,int,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeArtifactUpload](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactUpload')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The upload, or null when it does not exist for the account and the claim, or without a connection\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAsync(System.Guid,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.NodeAsync\(Guid, int, CancellationToken\) Method
@@ -2337,6 +3458,45 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeEventSummaryResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeeventsummaryresult 'DiGi\.Node\.Classes\.NodeEventSummaryResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The summary; null without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeJobArtifactFileAsync(string,System.Guid,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeJobArtifactFileAsync\(string, Guid, int, CancellationToken\) Method
+
+Gets an input artifact of a job, which is all a job token may download \(18 §4\.3\)\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeArtifactFile?> NodeJobArtifactFileAsync(string? sha256, System.Guid jobId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeJobArtifactFileAsync(string,System.Guid,int,System.Threading.CancellationToken).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the artifact\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeJobArtifactFileAsync(string,System.Guid,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job of the token\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeJobArtifactFileAsync(string,System.Guid,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeJobArtifactFileAsync(string,System.Guid,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeArtifactFile](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactFile 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactFile')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The artifact, or null when it is no input of the job, whether or not it exists; null without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeJobAsync(System.Guid,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken)'></a>
 
@@ -3476,6 +4636,51 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeWaitingJobResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeWaitingJobResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeWaitingJobResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The answer of the database operation, or its answer without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.PinNodeArtifactAsync(string,int,bool,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.PinNodeArtifactAsync\(string, int, bool, int, CancellationToken\) Method
+
+Keeps an artifact of an account until it is released, or releases it \(18 §4\.3\)\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<bool>> PinNodeArtifactAsync(string? sha256, int userId, bool pinned, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.PinNodeArtifactAsync(string,int,bool,int,System.Threading.CancellationToken).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the artifact\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.PinNodeArtifactAsync(string,int,bool,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.PinNodeArtifactAsync(string,int,bool,int,System.Threading.CancellationToken).pinned'></a>
+
+`pinned` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether it is kept\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.PinNodeArtifactAsync(string,int,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.PinNodeArtifactAsync(string,int,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when the account has the artifact; false when it does not, or its time is over; null without a connection\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.RaiseNodeAlarmAsync(string,DiGi.Node.Enums.NodeEventSeverity,System.Text.Json.Nodes.JsonObject,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeUser_,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.RaiseNodeAlarmAsync\(string, NodeEventSeverity, JsonObject, IEnumerable\<NodeUser\>, int, CancellationToken\) Method
@@ -3841,6 +5046,83 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The number of machines disconnected, or \-1 without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeArtifactPartAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,System.Action,long,bool,System.Nullable_long_,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.SetNodeArtifactPartAsync\(Guid, int, Nullable\<Guid\>, NodeArtifactPart, Action, long, bool, Nullable\<long\>, int, CancellationToken\) Method
+
+Records a received part of an upload, while it stays within the limits\. A part with the same number is replaced, so a part sent twice is kept once\.
+
+The limits are counted again here, under the lock of the account, because several parts may arrive at once.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome> SetNodeArtifactPartAsync(System.Guid uploadId, int userId, System.Nullable<System.Guid> claimId, DiGi.Node.PostgreSQL.Classes.NodeArtifactPart? nodeArtifactPart, System.Action? action_Place, long quotaBytes, bool isReserved=false, System.Nullable<long> outputBytes=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeArtifactPartAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,System.Action,long,bool,System.Nullable_long_,int,System.Threading.CancellationToken).uploadId'></a>
+
+`uploadId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The upload\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeArtifactPartAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,System.Action,long,bool,System.Nullable_long_,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeArtifactPartAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,System.Action,long,bool,System.Nullable_long_,int,System.Threading.CancellationToken).claimId'></a>
+
+`claimId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The claim whose output it is, or null for an upload of the user\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeArtifactPartAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,System.Action,long,bool,System.Nullable_long_,int,System.Threading.CancellationToken).nodeArtifactPart'></a>
+
+`nodeArtifactPart` [NodeArtifactPart](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactPart 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactPart')
+
+The part\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeArtifactPartAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,System.Action,long,bool,System.Nullable_long_,int,System.Threading.CancellationToken).action_Place'></a>
+
+`action_Place` [System\.Action](https://learn.microsoft.com/en-us/dotnet/api/system.action 'System\.Action')
+
+Puts the received file in its place\. It runs last, while the row is held, so the file and the row belong together; when it throws, nothing is recorded\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeArtifactPartAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,System.Action,long,bool,System.Nullable_long_,int,System.Threading.CancellationToken).quotaBytes'></a>
+
+`quotaBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+What the account may have stored \(`artifacts.quotaGB`\)\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeArtifactPartAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,System.Action,long,bool,System.Nullable_long_,int,System.Threading.CancellationToken).isReserved'></a>
+
+`isReserved` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the workflow of the job reserved the space, so the reservations of the account do not count again\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeArtifactPartAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,System.Action,long,bool,System.Nullable_long_,int,System.Threading.CancellationToken).outputBytes'></a>
+
+`outputBytes` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The most all outputs of the job may take together, or null for an upload of a user\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeArtifactPartAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,System.Action,long,bool,System.Nullable_long_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeArtifactPartAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,System.Action,long,bool,System.Nullable_long_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeArtifactOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeArtifactOutcome')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of it\. Only [Done](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome.Done 'DiGi\.Node\.PostgreSQL\.Enums\.NodeArtifactOutcome\.Done') has put the file in its place\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeConsentAsync(System.Guid,DiGi.Node.Classes.NodeConsent,int,System.Threading.CancellationToken)'></a>
 

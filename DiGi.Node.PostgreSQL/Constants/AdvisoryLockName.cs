@@ -21,6 +21,11 @@ namespace DiGi.Node.PostgreSQL.Constants
         public const string Account = "digi_node.account";
 
         /// <summary>
+        /// Held, together with the id of the artifact, while its file is put in place or taken away, so the file and its row always belong together (18 §4.2).
+        /// </summary>
+        public const string Artifact = "digi_node.artifact";
+
+        /// <summary>
         /// Held for the length of a timer pass, so only one host sweeps at a time (17 §7.2).
         /// </summary>
         public const string Sweep = "digi_node.sweep";

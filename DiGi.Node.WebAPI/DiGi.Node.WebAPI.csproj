@@ -32,6 +32,11 @@
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- The types server.upload takes (18 §7). Written from the assemblies by a fact of DiGi.Node.WebAPI.xUnit, which fails when it is out of date. -->
+    <EmbeddedResource Include="Resources\ServerUploadTypeNames.txt" LogicalName="DiGi.Node.WebAPI.Resources.ServerUploadTypeNames.txt" />
+  </ItemGroup>
+
   <!-- The committed defaults first, the real files of the deployment over them. Reports are not runtime inputs and
        never reach the output, which is deployed as a whole. -->
   <Target Name="CopyFiles" AfterTargets="Build">

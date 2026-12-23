@@ -92,7 +92,7 @@ namespace DiGi.Node.PostgreSQL
             // database. Only when both reads say complete is nothing written.
             if (isComplete)
             {
-                await using (NpgsqlCommand npgsqlCommand = new("SELECT (SELECT count(*) FROM information_schema.columns WHERE (table_schema, table_name, column_name) IN (('node', 'pairing', 'hardware'), ('node', 'package', 'manifest_bytes'), ('node', 'job', 'step_id'), ('node', 'job', 'memo_key'), ('node', 'job', 'input_artifacts'), ('node', 'job', 'output_artifacts'))) = 6;", npgsqlConnection))
+                await using (NpgsqlCommand npgsqlCommand = new("SELECT (SELECT count(*) FROM information_schema.columns WHERE (table_schema, table_name, column_name) IN (('node', 'pairing', 'hardware'), ('node', 'package', 'manifest_bytes'), ('node', 'job', 'step_id'), ('node', 'job', 'memo_key'), ('node', 'job', 'input_artifacts'), ('node', 'job', 'output_artifacts'), ('node', 'artifact_upload', 'committed_at'))) = 7;", npgsqlConnection))
                 {
                     npgsqlCommand.CommandTimeout = commandTimeout;
                     isComplete = await npgsqlCommand.ExecuteScalarAsync(cancellationToken) is true;

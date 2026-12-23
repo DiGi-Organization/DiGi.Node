@@ -850,6 +850,795 @@ The token that cancels the request\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 200 with a [DiGi\.Node\.Classes\.NodeAdminActionResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminactionresult 'DiGi\.Node\.Classes\.NodeAdminActionResult') that counts the jobs ended; 400 for an invalid body or a missing, blank or too long reason; 401 without the operator key; 404 for a package that does not exist; 503 when the database does not answer\.
 
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactDisk'></a>
+
+## NodeArtifactDisk Class
+
+Measures the disk of the artifact folder \(18 §4\.6\)\. A host may register its own, for example for a folder on a network drive\.
+
+```csharp
+public class NodeArtifactDisk
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeArtifactDisk
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactDisk.Space(string)'></a>
+
+## NodeArtifactDisk\.Space\(string\) Method
+
+Gets the free space and the size of the disk a folder lies on\.
+
+```csharp
+public virtual System.Nullable<(long FreeBytes,long TotalBytes)> Space(string directory);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactDisk.Space(string).directory'></a>
+
+`directory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The full path of the folder, which need not exist yet\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+Both in bytes, or null when they cannot be read; nothing is stored then\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartReceipt'></a>
+
+## NodeArtifactPartReceipt Class
+
+What became of the body of a part\.
+
+```csharp
+public class NodeArtifactPartReceipt
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeArtifactPartReceipt
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartReceipt.NodeArtifactPartReceipt(DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,string,bool)'></a>
+
+## NodeArtifactPartReceipt\(NodeArtifactPart, string, bool\) Constructor
+
+Initializes a new instance of the [NodeArtifactPartReceipt](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartReceipt 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartReceipt') class\.
+
+```csharp
+public NodeArtifactPartReceipt(DiGi.Node.PostgreSQL.Classes.NodeArtifactPart? nodeArtifactPart, string? message=null, bool isTooLarge=false);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartReceipt.NodeArtifactPartReceipt(DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,string,bool).nodeArtifactPart'></a>
+
+`nodeArtifactPart` [DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactPart](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeartifactpart 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactPart')
+
+The part, or null when it was refused\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartReceipt.NodeArtifactPartReceipt(DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,string,bool).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Why it was refused, or null\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartReceipt.NodeArtifactPartReceipt(DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,string,bool).isTooLarge'></a>
+
+`isTooLarge` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether it was refused for its size\.
+### Properties
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartReceipt.IsTooLarge'></a>
+
+## NodeArtifactPartReceipt\.IsTooLarge Property
+
+Gets the answer whether it was refused for its size\.
+
+```csharp
+public bool IsTooLarge { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartReceipt.Message'></a>
+
+## NodeArtifactPartReceipt\.Message Property
+
+Gets why it was refused, or null\.
+
+```csharp
+public string? Message { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartReceipt.NodeArtifactPart'></a>
+
+## NodeArtifactPartReceipt\.NodeArtifactPart Property
+
+Gets the part, or null when it was refused\.
+
+```csharp
+public DiGi.Node.PostgreSQL.Classes.NodeArtifactPart? NodeArtifactPart { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactPart](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeartifactpart 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactPart')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream'></a>
+
+## NodeArtifactPartStream Class
+
+Passes the body of a part through to its reader and on the way writes it to a file, counts it and hashes it, so a part is received, stored and unpacked in one pass without being kept in memory \(18 §4\.2\)\.
+
+```csharp
+public sealed class NodeArtifactPartStream : System.IO.Stream
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [System\.MarshalByRefObject](https://learn.microsoft.com/en-us/dotnet/api/system.marshalbyrefobject 'System\.MarshalByRefObject') → [System\.IO\.Stream](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream 'System\.IO\.Stream') → NodeArtifactPartStream
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.NodeArtifactPartStream(System.IO.Stream,System.IO.Stream,long)'></a>
+
+## NodeArtifactPartStream\(Stream, Stream, long\) Constructor
+
+Initializes a new instance of the [NodeArtifactPartStream](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream') class\.
+
+```csharp
+public NodeArtifactPartStream(System.IO.Stream stream_Source, System.IO.Stream stream_Target, long maxBytes);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.NodeArtifactPartStream(System.IO.Stream,System.IO.Stream,long).stream_Source'></a>
+
+`stream_Source` [System\.IO\.Stream](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream 'System\.IO\.Stream')
+
+The body, which is left open\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.NodeArtifactPartStream(System.IO.Stream,System.IO.Stream,long).stream_Target'></a>
+
+`stream_Target` [System\.IO\.Stream](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream 'System\.IO\.Stream')
+
+The file, which is left open\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.NodeArtifactPartStream(System.IO.Stream,System.IO.Stream,long).maxBytes'></a>
+
+`maxBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The most bytes that are taken\.
+### Properties
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.CanRead'></a>
+
+## NodeArtifactPartStream\.CanRead Property
+
+When overridden in a derived class, gets a value indicating whether the current stream supports reading\.
+
+```csharp
+public override bool CanRead { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.CanSeek'></a>
+
+## NodeArtifactPartStream\.CanSeek Property
+
+When overridden in a derived class, gets a value indicating whether the current stream supports seeking\.
+
+```csharp
+public override bool CanSeek { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.CanWrite'></a>
+
+## NodeArtifactPartStream\.CanWrite Property
+
+When overridden in a derived class, gets a value indicating whether the current stream supports writing\.
+
+```csharp
+public override bool CanWrite { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Count'></a>
+
+## NodeArtifactPartStream\.Count Property
+
+Gets the number of bytes that passed\.
+
+```csharp
+public long Count { get; private set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.IsTooLarge'></a>
+
+## NodeArtifactPartStream\.IsTooLarge Property
+
+Gets the answer whether there was more than allowed; reading ends there\.
+
+```csharp
+public bool IsTooLarge { get; private set; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.LastBytes'></a>
+
+## NodeArtifactPartStream\.LastBytes Property
+
+Gets the last four bytes as a number\. In a complete gzip stream they are its uncompressed size \(RFC 1952 §2\.3\.1\)\.
+
+```csharp
+public uint LastBytes { get; }
+```
+
+#### Property Value
+[System\.UInt32](https://learn.microsoft.com/en-us/dotnet/api/system.uint32 'System\.UInt32')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Length'></a>
+
+## NodeArtifactPartStream\.Length Property
+
+When overridden in a derived class, gets the length in bytes of the stream\.
+
+```csharp
+public override long Length { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+#### Exceptions
+
+[System\.NotSupportedException](https://learn.microsoft.com/en-us/dotnet/api/system.notsupportedexception 'System\.NotSupportedException')  
+A class derived from [Stream](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/Stream 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/Stream') does not support seeking\.
+
+[System\.ObjectDisposedException](https://learn.microsoft.com/en-us/dotnet/api/system.objectdisposedexception 'System\.ObjectDisposedException')  
+Methods were called after the stream was closed\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Position'></a>
+
+## NodeArtifactPartStream\.Position Property
+
+When overridden in a derived class, gets or sets the position within the current stream\.
+
+```csharp
+public override long Position { get; set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+#### Exceptions
+
+[System\.IO\.IOException](https://learn.microsoft.com/en-us/dotnet/api/system.io.ioexception 'System\.IO\.IOException')  
+An I/O error occurs\.
+
+[System\.NotSupportedException](https://learn.microsoft.com/en-us/dotnet/api/system.notsupportedexception 'System\.NotSupportedException')  
+The stream does not support seeking\.
+
+[System\.ObjectDisposedException](https://learn.microsoft.com/en-us/dotnet/api/system.objectdisposedexception 'System\.ObjectDisposedException')  
+Methods were called after the stream was closed\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Dispose(bool)'></a>
+
+## NodeArtifactPartStream\.Dispose\(bool\) Method
+
+Releases the unmanaged resources used by the [System\.IO\.Stream](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream 'System\.IO\.Stream') and optionally releases the managed resources\.
+
+```csharp
+protected override void Dispose(bool disposing);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Dispose(bool).disposing'></a>
+
+`disposing` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+[true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') to release both managed and unmanaged resources; [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') to release only unmanaged resources\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Flush()'></a>
+
+## NodeArtifactPartStream\.Flush\(\) Method
+
+When overridden in a derived class, clears all buffers for this stream and causes any buffered data to be written to the underlying device\.
+
+```csharp
+public override void Flush();
+```
+
+#### Exceptions
+
+[System\.IO\.IOException](https://learn.microsoft.com/en-us/dotnet/api/system.io.ioexception 'System\.IO\.IOException')  
+An I/O error occurs\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Read(byte[],int,int)'></a>
+
+## NodeArtifactPartStream\.Read\(byte\[\], int, int\) Method
+
+When overridden in a derived class, reads a sequence of bytes from the current stream and advances the position within the stream by the number of bytes read\.
+
+```csharp
+public override int Read(byte[] buffer, int offset, int count);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Read(byte[],int,int).buffer'></a>
+
+`buffer` [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+An array of bytes\. When this method returns, the buffer contains the specified byte array with the values between [offset](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Read(byte[],int,int).offset 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Read\(byte\[\], int, int\)\.offset') and \([offset](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Read(byte[],int,int).offset 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Read\(byte\[\], int, int\)\.offset') \+ [count](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Read(byte[],int,int).count 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Read\(byte\[\], int, int\)\.count') \- 1\) replaced by the bytes read from the current source\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Read(byte[],int,int).offset'></a>
+
+`offset` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The zero\-based byte offset in [buffer](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Read(byte[],int,int).buffer 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Read\(byte\[\], int, int\)\.buffer') at which to begin storing the data read from the current stream\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Read(byte[],int,int).count'></a>
+
+`count` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The maximum number of bytes to be read from the current stream\.
+
+#### Returns
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')  
+The total number of bytes read into the buffer\. This can be less than the number of bytes requested if that many bytes are not currently available, or zero \(0\) if the end of the stream has been reached\.
+
+#### Exceptions
+
+[System\.ArgumentException](https://learn.microsoft.com/en-us/dotnet/api/system.argumentexception 'System\.ArgumentException')  
+The sum of [offset](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Read(byte[],int,int).offset 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Read\(byte\[\], int, int\)\.offset') and [count](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Read(byte[],int,int).count 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Read\(byte\[\], int, int\)\.count') is larger than the buffer length\.
+
+[System\.ArgumentNullException](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception 'System\.ArgumentNullException')  
+[buffer](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Read(byte[],int,int).buffer 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Read\(byte\[\], int, int\)\.buffer') is [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null')\.
+
+[System\.ArgumentOutOfRangeException](https://learn.microsoft.com/en-us/dotnet/api/system.argumentoutofrangeexception 'System\.ArgumentOutOfRangeException')  
+[offset](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Read(byte[],int,int).offset 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Read\(byte\[\], int, int\)\.offset') or [count](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Read(byte[],int,int).count 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Read\(byte\[\], int, int\)\.count') is negative\.
+
+[System\.IO\.IOException](https://learn.microsoft.com/en-us/dotnet/api/system.io.ioexception 'System\.IO\.IOException')  
+An I/O error occurs\.
+
+[System\.NotSupportedException](https://learn.microsoft.com/en-us/dotnet/api/system.notsupportedexception 'System\.NotSupportedException')  
+The stream does not support reading\.
+
+[System\.ObjectDisposedException](https://learn.microsoft.com/en-us/dotnet/api/system.objectdisposedexception 'System\.ObjectDisposedException')  
+Methods were called after the stream was closed\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.ReadAsync(byte[],int,int,System.Threading.CancellationToken)'></a>
+
+## NodeArtifactPartStream\.ReadAsync\(byte\[\], int, int, CancellationToken\) Method
+
+Asynchronously reads a sequence of bytes from the current stream, advances the position within the stream by the number of bytes read, and monitors cancellation requests\.
+
+```csharp
+public override System.Threading.Tasks.Task<int> ReadAsync(byte[] buffer, int offset, int count, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.ReadAsync(byte[],int,int,System.Threading.CancellationToken).buffer'></a>
+
+`buffer` [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The buffer to write the data into\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.ReadAsync(byte[],int,int,System.Threading.CancellationToken).offset'></a>
+
+`offset` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The byte offset in [buffer](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.ReadAsync(byte[],int,int,System.Threading.CancellationToken).buffer 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.ReadAsync\(byte\[\], int, int, System\.Threading\.CancellationToken\)\.buffer') at which to begin writing data from the stream\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.ReadAsync(byte[],int,int,System.Threading.CancellationToken).count'></a>
+
+`count` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The maximum number of bytes to read\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.ReadAsync(byte[],int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\. The default value is [System\.Threading\.CancellationToken\.None](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none 'System\.Threading\.CancellationToken\.None')\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous read operation\. The value of the TResult parameter contains the total number of bytes read into the buffer\. The result value can be less than the number of bytes requested if the number of bytes currently available is less than the requested number, or it can be 0 \(zero\) if the end of the stream has been reached\.
+
+#### Exceptions
+
+[System\.ArgumentNullException](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception 'System\.ArgumentNullException')  
+[buffer](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.ReadAsync(byte[],int,int,System.Threading.CancellationToken).buffer 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.ReadAsync\(byte\[\], int, int, System\.Threading\.CancellationToken\)\.buffer') is [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null')\.
+
+[System\.ArgumentOutOfRangeException](https://learn.microsoft.com/en-us/dotnet/api/system.argumentoutofrangeexception 'System\.ArgumentOutOfRangeException')  
+[offset](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.ReadAsync(byte[],int,int,System.Threading.CancellationToken).offset 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.ReadAsync\(byte\[\], int, int, System\.Threading\.CancellationToken\)\.offset') or [count](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.ReadAsync(byte[],int,int,System.Threading.CancellationToken).count 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.ReadAsync\(byte\[\], int, int, System\.Threading\.CancellationToken\)\.count') is negative\.
+
+[System\.ArgumentException](https://learn.microsoft.com/en-us/dotnet/api/system.argumentexception 'System\.ArgumentException')  
+The sum of [offset](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.ReadAsync(byte[],int,int,System.Threading.CancellationToken).offset 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.ReadAsync\(byte\[\], int, int, System\.Threading\.CancellationToken\)\.offset') and [count](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.ReadAsync(byte[],int,int,System.Threading.CancellationToken).count 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.ReadAsync\(byte\[\], int, int, System\.Threading\.CancellationToken\)\.count') is larger than the buffer length\.
+
+[System\.NotSupportedException](https://learn.microsoft.com/en-us/dotnet/api/system.notsupportedexception 'System\.NotSupportedException')  
+The stream does not support reading\.
+
+[System\.ObjectDisposedException](https://learn.microsoft.com/en-us/dotnet/api/system.objectdisposedexception 'System\.ObjectDisposedException')  
+The stream has been disposed\.
+
+[System\.InvalidOperationException](https://learn.microsoft.com/en-us/dotnet/api/system.invalidoperationexception 'System\.InvalidOperationException')  
+The stream is currently in use by a previous read operation\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Seek(long,System.IO.SeekOrigin)'></a>
+
+## NodeArtifactPartStream\.Seek\(long, SeekOrigin\) Method
+
+When overridden in a derived class, sets the position within the current stream\.
+
+```csharp
+public override long Seek(long offset, System.IO.SeekOrigin origin);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Seek(long,System.IO.SeekOrigin).offset'></a>
+
+`offset` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+A byte offset relative to the [origin](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Seek(long,System.IO.SeekOrigin).origin 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Seek\(long, System\.IO\.SeekOrigin\)\.origin') parameter\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Seek(long,System.IO.SeekOrigin).origin'></a>
+
+`origin` [System\.IO\.SeekOrigin](https://learn.microsoft.com/en-us/dotnet/api/system.io.seekorigin 'System\.IO\.SeekOrigin')
+
+A value of type [System\.IO\.SeekOrigin](https://learn.microsoft.com/en-us/dotnet/api/system.io.seekorigin 'System\.IO\.SeekOrigin') indicating the reference point used to obtain the new position\.
+
+#### Returns
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')  
+The new position within the current stream\.
+
+#### Exceptions
+
+[System\.IO\.IOException](https://learn.microsoft.com/en-us/dotnet/api/system.io.ioexception 'System\.IO\.IOException')  
+An I/O error occurs\.
+
+[System\.NotSupportedException](https://learn.microsoft.com/en-us/dotnet/api/system.notsupportedexception 'System\.NotSupportedException')  
+The stream does not support seeking, such as if the stream is constructed from a pipe or console output\.
+
+[System\.ObjectDisposedException](https://learn.microsoft.com/en-us/dotnet/api/system.objectdisposedexception 'System\.ObjectDisposedException')  
+Methods were called after the stream was closed\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.SetLength(long)'></a>
+
+## NodeArtifactPartStream\.SetLength\(long\) Method
+
+When overridden in a derived class, sets the length of the current stream\.
+
+```csharp
+public override void SetLength(long value);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.SetLength(long).value'></a>
+
+`value` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The desired length of the current stream in bytes\.
+
+#### Exceptions
+
+[System\.IO\.IOException](https://learn.microsoft.com/en-us/dotnet/api/system.io.ioexception 'System\.IO\.IOException')  
+An I/O error occurs\.
+
+[System\.NotSupportedException](https://learn.microsoft.com/en-us/dotnet/api/system.notsupportedexception 'System\.NotSupportedException')  
+The stream does not support both writing and seeking, such as if the stream is constructed from a pipe or console output\.
+
+[System\.ObjectDisposedException](https://learn.microsoft.com/en-us/dotnet/api/system.objectdisposedexception 'System\.ObjectDisposedException')  
+Methods were called after the stream was closed\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Sha256()'></a>
+
+## NodeArtifactPartStream\.Sha256\(\) Method
+
+Gets the SHA\-256 of the bytes that passed\. It ends the hash, so it is asked once\.
+
+```csharp
+public string Sha256();
+```
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The hash as lower\-case hexadecimal digits\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Write(byte[],int,int)'></a>
+
+## NodeArtifactPartStream\.Write\(byte\[\], int, int\) Method
+
+When overridden in a derived class, writes a sequence of bytes to the current stream and advances the current position within this stream by the number of bytes written\.
+
+```csharp
+public override void Write(byte[] buffer, int offset, int count);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Write(byte[],int,int).buffer'></a>
+
+`buffer` [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+An array of bytes\. This method copies [count](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Write(byte[],int,int).count 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Write\(byte\[\], int, int\)\.count') bytes from [buffer](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Write(byte[],int,int).buffer 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Write\(byte\[\], int, int\)\.buffer') to the current stream\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Write(byte[],int,int).offset'></a>
+
+`offset` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The zero\-based byte offset in [buffer](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Write(byte[],int,int).buffer 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Write\(byte\[\], int, int\)\.buffer') at which to begin copying bytes to the current stream\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Write(byte[],int,int).count'></a>
+
+`count` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of bytes to be written to the current stream\.
+
+#### Exceptions
+
+[System\.ArgumentException](https://learn.microsoft.com/en-us/dotnet/api/system.argumentexception 'System\.ArgumentException')  
+The sum of [offset](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Write(byte[],int,int).offset 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Write\(byte\[\], int, int\)\.offset') and [count](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Write(byte[],int,int).count 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Write\(byte\[\], int, int\)\.count') is greater than the buffer length\.
+
+[System\.ArgumentNullException](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception 'System\.ArgumentNullException')  
+[buffer](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Write(byte[],int,int).buffer 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Write\(byte\[\], int, int\)\.buffer') is [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null')\.
+
+[System\.ArgumentOutOfRangeException](https://learn.microsoft.com/en-us/dotnet/api/system.argumentoutofrangeexception 'System\.ArgumentOutOfRangeException')  
+[offset](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Write(byte[],int,int).offset 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Write\(byte\[\], int, int\)\.offset') or [count](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartStream.Write(byte[],int,int).count 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartStream\.Write\(byte\[\], int, int\)\.count') is negative\.
+
+[System\.IO\.IOException](https://learn.microsoft.com/en-us/dotnet/api/system.io.ioexception 'System\.IO\.IOException')  
+An I/O error occured, such as the specified file cannot be found\.
+
+[System\.NotSupportedException](https://learn.microsoft.com/en-us/dotnet/api/system.notsupportedexception 'System\.NotSupportedException')  
+The stream does not support writing\.
+
+[System\.ObjectDisposedException](https://learn.microsoft.com/en-us/dotnet/api/system.objectdisposedexception 'System\.ObjectDisposedException')  
+[System\.IO\.Stream\.Write\(System\.Byte\[\],System\.Int32,System\.Int32\)](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream.write#system-io-stream-write(system-byte[]-system-int32-system-int32) 'System\.IO\.Stream\.Write\(System\.Byte\[\],System\.Int32,System\.Int32\)') was called after the stream was closed\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase'></a>
+
+## NodeArtifactsControllerBase Class
+
+What the artifact routes of a user and those of a job have in common \(18 §4\.2, §5\.6\): the upload in parts, its commit and the download\. Who may call them, and what may be uploaded, is decided by the two controllers\.
+
+```csharp
+public abstract class NodeArtifactsControllerBase : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeArtifactsControllerBase
+
+Derived  
+↳ [NodeJobArtifactsController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeJobArtifactsController 'DiGi\.Node\.WebAPI\.Classes\.NodeJobArtifactsController')  
+↳ [NodeUserArtifactsController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeUserArtifactsController 'DiGi\.Node\.WebAPI\.Classes\.NodeUserArtifactsController')
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.NodeArtifactsControllerBase(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider)'></a>
+
+## NodeArtifactsControllerBase\(NodeServiceState, NodePostgreSQLConverter, NodeArtifactDisk, TimeProvider\) Constructor
+
+Initializes a new instance of the [NodeArtifactsControllerBase](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactsControllerBase') class\.
+
+```csharp
+protected NodeArtifactsControllerBase(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeArtifactDisk nodeArtifactDisk, System.TimeProvider timeProvider);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.NodeArtifactsControllerBase(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.NodeArtifactsControllerBase(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.NodeArtifactsControllerBase(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider).nodeArtifactDisk'></a>
+
+`nodeArtifactDisk` [NodeArtifactDisk](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactDisk 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactDisk')
+
+The measure of the disk the artifacts lie on\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.NodeArtifactsControllerBase(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock\.
+### Properties
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.NodePostgreSQLConverter'></a>
+
+## NodeArtifactsControllerBase\.NodePostgreSQLConverter Property
+
+Gets the database of the service\.
+
+```csharp
+protected DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter NodePostgreSQLConverter { protected get; }
+```
+
+#### Property Value
+[DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.NodeServiceState'></a>
+
+## NodeArtifactsControllerBase\.NodeServiceState Property
+
+Gets the settings of the running service\.
+
+```csharp
+protected DiGi.Node.WebAPI.Classes.NodeServiceState NodeServiceState { protected get; }
+```
+
+#### Property Value
+[NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.Download(DiGi.Node.PostgreSQL.Classes.NodeArtifactFile)'></a>
+
+## NodeArtifactsControllerBase\.Download\(NodeArtifactFile\) Method
+
+Gives the stored file of an artifact, or the part a `Range` asks for\. It is a gzip file, whatever the artifact is\.
+
+```csharp
+protected Microsoft.AspNetCore.Mvc.IActionResult Download(DiGi.Node.PostgreSQL.Classes.NodeArtifactFile? nodeArtifactFile);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.Download(DiGi.Node.PostgreSQL.Classes.NodeArtifactFile).nodeArtifactFile'></a>
+
+`nodeArtifactFile` [DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactFile](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeartifactfile 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactFile')
+
+The artifact the caller may read, or null\.
+
+#### Returns
+[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')  
+200 or 206 with the file; 404 for null; 410 when the file is gone from the disk; 503 when it cannot be opened or no folder is configured\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.ReceivePartAsync(System.Guid,string,int,DiGi.Node.PostgreSQL.Classes.NodeArtifactJob,System.Threading.CancellationToken)'></a>
+
+## NodeArtifactsControllerBase\.ReceivePartAsync\(Guid, string, int, NodeArtifactJob, CancellationToken\) Method
+
+Receives one part of an upload\.
+
+```csharp
+protected System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ReceivePartAsync(System.Guid uploadId, string? number, int userId, DiGi.Node.PostgreSQL.Classes.NodeArtifactJob? nodeArtifactJob, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.ReceivePartAsync(System.Guid,string,int,DiGi.Node.PostgreSQL.Classes.NodeArtifactJob,System.Threading.CancellationToken).uploadId'></a>
+
+`uploadId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The upload\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.ReceivePartAsync(System.Guid,string,int,DiGi.Node.PostgreSQL.Classes.NodeArtifactJob,System.Threading.CancellationToken).number'></a>
+
+`number` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The number of the part, as text of the route\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.ReceivePartAsync(System.Guid,string,int,DiGi.Node.PostgreSQL.Classes.NodeArtifactJob,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account of the upload\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.ReceivePartAsync(System.Guid,string,int,DiGi.Node.PostgreSQL.Classes.NodeArtifactJob,System.Threading.CancellationToken).nodeArtifactJob'></a>
+
+`nodeArtifactJob` [DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeartifactjob 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactJob')
+
+The job whose output it is, or null for an upload of the user\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.ReceivePartAsync(System.Guid,string,int,DiGi.Node.PostgreSQL.Classes.NodeArtifactJob,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+204 when the part is kept, or the refusal\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.StartUploadAsync(DiGi.Node.Classes.NodeArtifactUploadRequest,int,DiGi.Node.PostgreSQL.Classes.NodeArtifactJob,System.Threading.CancellationToken)'></a>
+
+## NodeArtifactsControllerBase\.StartUploadAsync\(NodeArtifactUploadRequest, int, NodeArtifactJob, CancellationToken\) Method
+
+Starts an upload\.
+
+```csharp
+protected System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> StartUploadAsync(DiGi.Node.Classes.NodeArtifactUploadRequest nodeArtifactUploadRequest, int userId, DiGi.Node.PostgreSQL.Classes.NodeArtifactJob? nodeArtifactJob, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.StartUploadAsync(DiGi.Node.Classes.NodeArtifactUploadRequest,int,DiGi.Node.PostgreSQL.Classes.NodeArtifactJob,System.Threading.CancellationToken).nodeArtifactUploadRequest'></a>
+
+`nodeArtifactUploadRequest` [DiGi\.Node\.Classes\.NodeArtifactUploadRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeartifactuploadrequest 'DiGi\.Node\.Classes\.NodeArtifactUploadRequest')
+
+The checked request\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.StartUploadAsync(DiGi.Node.Classes.NodeArtifactUploadRequest,int,DiGi.Node.PostgreSQL.Classes.NodeArtifactJob,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account the upload counts for\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.StartUploadAsync(DiGi.Node.Classes.NodeArtifactUploadRequest,int,DiGi.Node.PostgreSQL.Classes.NodeArtifactJob,System.Threading.CancellationToken).nodeArtifactJob'></a>
+
+`nodeArtifactJob` [DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeartifactjob 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactJob')
+
+The job whose output it is, or null for an upload of the user\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.StartUploadAsync(DiGi.Node.Classes.NodeArtifactUploadRequest,int,DiGi.Node.PostgreSQL.Classes.NodeArtifactJob,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeArtifactUploadResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeartifactuploadresult 'DiGi\.Node\.Classes\.NodeArtifactUploadResult'), or the refusal\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.Unavailable(string)'></a>
+
+## NodeArtifactsControllerBase\.Unavailable\(string\) Method
+
+Answers that the database or the folder of the artifacts does not answer now\.
+
+```csharp
+protected static Microsoft.AspNetCore.Mvc.IActionResult Unavailable(string? code=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.Unavailable(string).code'></a>
+
+`code` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The code of the answer, or null for the folder\.
+
+#### Returns
+[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')  
+503 with `Retry-After`\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.UploadRequest(System.Text.Json.Nodes.JsonObject,string)'></a>
+
+## NodeArtifactsControllerBase\.UploadRequest\(JsonObject, string\) Method
+
+Reads the request that starts an upload and checks what both kinds of upload ask of it\.
+
+```csharp
+protected DiGi.Node.Classes.NodeArtifactUploadRequest? UploadRequest(System.Text.Json.Nodes.JsonObject? jsonObject, out string? message);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.UploadRequest(System.Text.Json.Nodes.JsonObject,string).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body as it arrived\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase.UploadRequest(System.Text.Json.Nodes.JsonObject,string).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The rule it breaks, or null\.
+
+#### Returns
+[DiGi\.Node\.Classes\.NodeArtifactUploadRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeartifactuploadrequest 'DiGi\.Node\.Classes\.NodeArtifactUploadRequest')  
+The request, or null when it breaks a rule\.
+
 <a name='DiGi.Node.WebAPI.Classes.NodeConfiguration'></a>
 
 ## NodeConfiguration Class
@@ -865,70 +1654,76 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 Implements [INodeWebAPISerializableObject](DiGi.Node.WebAPI.Interfaces.md#DiGi.Node.WebAPI.Interfaces.INodeWebAPISerializableObject 'DiGi\.Node\.WebAPI\.Interfaces\.INodeWebAPISerializableObject'), [INodeWebAPIObject](DiGi.Node.WebAPI.Interfaces.md#DiGi.Node.WebAPI.Interfaces.INodeWebAPIObject 'DiGi\.Node\.WebAPI\.Interfaces\.INodeWebAPIObject'), [DiGi\.Node\.Interfaces\.INodeObject](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.inodeobject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Node\.Interfaces\.INodeSerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.inodeserializableobject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
 ### Constructors
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_)'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_,string)'></a>
 
-## NodeConfiguration\(bool, IEnumerable\<int\>, string, Nullable\<int\>, string, string, Nullable\<DateTimeOffset\>, string, Nullable\<int\>\) Constructor
+## NodeConfiguration\(bool, IEnumerable\<int\>, string, Nullable\<int\>, string, string, Nullable\<DateTimeOffset\>, string, Nullable\<int\>, string\) Constructor
 
 Initializes a new instance of the [NodeConfiguration](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeConfiguration 'DiGi\.Node\.WebAPI\.Classes\.NodeConfiguration') class\.
 
 ```csharp
-public NodeConfiguration(bool enabled, System.Collections.Generic.IEnumerable<int>? operatorUserIds, string? problemReportAddress, System.Nullable<int> minimumWindowsBuild, string? minimumVersion, string? nextMinimumVersion, System.Nullable<System.DateTimeOffset> nextMinimumVersionAt, string? releasesDirectory, System.Nullable<int> solverVersion=null);
+public NodeConfiguration(bool enabled, System.Collections.Generic.IEnumerable<int>? operatorUserIds, string? problemReportAddress, System.Nullable<int> minimumWindowsBuild, string? minimumVersion, string? nextMinimumVersion, System.Nullable<System.DateTimeOffset> nextMinimumVersionAt, string? releasesDirectory, System.Nullable<int> solverVersion=null, string? artifactsDirectory=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).enabled'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_,string).enabled'></a>
 
 `enabled` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 The kill switch; false switches every node feature off\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).operatorUserIds'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_,string).operatorUserIds'></a>
 
 `operatorUserIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The account ids that receive operator alarms\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).problemReportAddress'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_,string).problemReportAddress'></a>
 
 `problemReportAddress` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The address problems are reported to\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).minimumWindowsBuild'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_,string).minimumWindowsBuild'></a>
 
 `minimumWindowsBuild` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The minimum Windows build the node runs on\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).minimumVersion'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_,string).minimumVersion'></a>
 
 `minimumVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The minimum version of the node that is still supported\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).nextMinimumVersion'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_,string).nextMinimumVersion'></a>
 
 `nextMinimumVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The version the minimum version is raised to\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).nextMinimumVersionAt'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_,string).nextMinimumVersionAt'></a>
 
 `nextMinimumVersionAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The date and time the minimum version is raised at\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).releasesDirectory'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_,string).releasesDirectory'></a>
 
 `releasesDirectory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The folder of the published releases, absolute or relative to the folder of the extension\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_).solverVersion'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_,string).solverVersion'></a>
 
 `solverVersion` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The solver version the server checks results with, or null to leave the solver versions alone\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(bool,System.Collections.Generic.IEnumerable_int_,string,System.Nullable_int_,string,string,System.Nullable_System.DateTimeOffset_,string,System.Nullable_int_,string).artifactsDirectory'></a>
+
+`artifactsDirectory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the artifacts, absolute or relative to the folder of the extension, or null to take and give none\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.NodeConfiguration(DiGi.Node.WebAPI.Classes.NodeConfiguration)'></a>
 
@@ -964,6 +1759,19 @@ public NodeConfiguration(System.Text.Json.Nodes.JsonObject? jsonObject);
 
 The JSON object to read\.
 ### Properties
+
+<a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.ArtifactsDirectory'></a>
+
+## NodeConfiguration\.ArtifactsDirectory Property
+
+Gets the folder of the artifacts, absolute or relative to the folder of the extension, or null to take and give none \(18 §4\.2\)\. It belongs outside the folder of the service, which a deployment replaces\.
+
+```csharp
+public string? ArtifactsDirectory { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 <a name='DiGi.Node.WebAPI.Classes.NodeConfiguration.Enabled'></a>
 
@@ -1437,6 +2245,195 @@ Wakes every held heartbeat: a new minimum version, a stop of everything or a ser
 ```csharp
 public void WakeAll();
 ```
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController'></a>
+
+## NodeJobArtifactsController Class
+
+The files of a job \(`node/jobs/{id}/artifacts`, 18 §5\.6\): it downloads its inputs and uploads its declared outputs, and nothing else\.
+
+They accept the token of the job (04 §4.2), never the session of a machine or of a user. The uploads take a delivery token too, for a job that finished while its lease was gone. The kill switch does not stop them, because a job that runs may finish.
+
+```csharp
+public class NodeJobArtifactsController : DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → [NodeArtifactsControllerBase](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactsControllerBase') → NodeJobArtifactsController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.NodeJobArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider)'></a>
+
+## NodeJobArtifactsController\(NodeServiceState, NodePostgreSQLConverter, NodeArtifactDisk, TimeProvider\) Constructor
+
+Initializes a new instance of the [NodeJobArtifactsController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeJobArtifactsController 'DiGi\.Node\.WebAPI\.Classes\.NodeJobArtifactsController') class\.
+
+```csharp
+public NodeJobArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeArtifactDisk nodeArtifactDisk, System.TimeProvider timeProvider);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.NodeJobArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.NodeJobArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.NodeJobArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider).nodeArtifactDisk'></a>
+
+`nodeArtifactDisk` [NodeArtifactDisk](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactDisk 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactDisk')
+
+The measure of the disk the artifacts lie on\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.NodeJobArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock of the service\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.CommitAsync(System.Guid,System.Guid,System.Threading.CancellationToken)'></a>
+
+## NodeJobArtifactsController\.CommitAsync\(Guid, Guid, CancellationToken\) Method
+
+Ends the upload of an output: checks the whole content against the promised id, the types of the declared output and the type list of the package\. No object is made and no package is loaded for the check\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> CommitAsync(System.Guid id, System.Guid uploadId, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.CommitAsync(System.Guid,System.Guid,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.CommitAsync(System.Guid,System.Guid,System.Threading.CancellationToken).uploadId'></a>
+
+`uploadId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The upload\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.CommitAsync(System.Guid,System.Guid,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeArtifactResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeartifactresult 'DiGi\.Node\.Classes\.NodeArtifactResult'), also when it is asked again; 400 when the content is refused, which deletes the upload; 401 without a token of this job; 404 for an upload of another claim; 409 when a part is missing; 503 as for the start\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.GetAsync(System.Guid,string,System.Threading.CancellationToken)'></a>
+
+## NodeJobArtifactsController\.GetAsync\(Guid, string, CancellationToken\) Method
+
+Downloads an input of the job as a gzip file\. A part of it can be asked for with `Range`\. Only the job token counts here, not a delivery token\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetAsync(System.Guid id, string? sha256, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.GetAsync(System.Guid,string,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.GetAsync(System.Guid,string,System.Threading.CancellationToken).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the artifact\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.GetAsync(System.Guid,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 or 206 with the file; 401 without a token of this job; 404 for an artifact that is no input of it, whether or not it exists; 410 when the file is gone from the server; 503 when it cannot be read\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.PartAsync(System.Guid,System.Guid,string,System.Threading.CancellationToken)'></a>
+
+## NodeJobArtifactsController\.PartAsync\(Guid, Guid, string, CancellationToken\) Method
+
+Takes one part of an output: the raw bytes of one complete gzip stream of at most 64 MiB\. Parts may come in any order, and a part sent again replaces the first\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> PartAsync(System.Guid id, System.Guid uploadId, string? number, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.PartAsync(System.Guid,System.Guid,string,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.PartAsync(System.Guid,System.Guid,string,System.Threading.CancellationToken).uploadId'></a>
+
+`uploadId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The upload\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.PartAsync(System.Guid,System.Guid,string,System.Threading.CancellationToken).number'></a>
+
+`number` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The number of the part, from 1\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.PartAsync(System.Guid,System.Guid,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+204 when the part is kept; 400 when it is no complete gzip stream; 401 without a token of this job; 404 for an upload of another claim; 409 when it is committed, the quota is reached or the outputs are larger than the package says \(`OutputLimitExceeded`\); 413 over a limit; 429 when the unfinished uploads are too large together; 503 as for the start\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.StartAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeJobArtifactsController\.StartAsync\(Guid, JsonObject, CancellationToken\) Method
+
+Starts the upload of an output of the job, named as in the manifest of its package\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> StartAsync(System.Guid id, System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.StartAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.StartAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+A [DiGi\.Node\.Classes\.NodeArtifactUploadRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeartifactuploadrequest 'DiGi\.Node\.Classes\.NodeArtifactUploadRequest') with its `OutputName`\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeJobArtifactsController.StartAsync(System.Guid,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeArtifactUploadResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeartifactuploadresult 'DiGi\.Node\.Classes\.NodeArtifactUploadResult'); 400 for an output the package does not declare, or another kind or media type; 401 without a token of this job; 409 `QuotaExceeded`; 429 with too many unfinished uploads; 503 when the server is short of space \(`StorageFull`\) or the database does not answer\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeJobsController'></a>
 
@@ -3538,6 +4535,249 @@ public System.DateTimeOffset StartedAt { get; }
 
 #### Property Value
 [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController'></a>
+
+## NodeUserArtifactsController Class
+
+The artifacts of a signed\-in account \(`node/user/artifacts`, 18 §5\.6\): upload, download and keep\.
+
+They accept a user session only; every token is refused, for the download too (04 §6.1). An artifact of another account is answered 404, as one that does not exist.
+
+```csharp
+public class NodeUserArtifactsController : DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → [NodeArtifactsControllerBase](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactsControllerBase 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactsControllerBase') → NodeUserArtifactsController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.NodeUserArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore)'></a>
+
+## NodeUserArtifactsController\(NodeServiceState, NodePostgreSQLConverter, NodeArtifactDisk, TimeProvider, IUserDirectory, SecurityKeyManager, TokenRevocationStore, SessionValidityStore\) Constructor
+
+Initializes a new instance of the [NodeUserArtifactsController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeUserArtifactsController 'DiGi\.Node\.WebAPI\.Classes\.NodeUserArtifactsController') class\.
+
+```csharp
+public NodeUserArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeArtifactDisk nodeArtifactDisk, System.TimeProvider timeProvider, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null, DiGi.WebAPI.Classes.SessionValidityStore? sessionValidityStore=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.NodeUserArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.NodeUserArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.NodeUserArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore).nodeArtifactDisk'></a>
+
+`nodeArtifactDisk` [NodeArtifactDisk](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactDisk 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactDisk')
+
+The measure of the disk the artifacts lie on\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.NodeUserArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.NodeUserArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The accounts of the platform; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.NodeUserArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore).securityKeyManager'></a>
+
+`securityKeyManager` [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager')
+
+The keys the user sessions are signed with; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.NodeUserArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore).tokenRevocationStore'></a>
+
+`tokenRevocationStore` [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore')
+
+The revoked user sessions; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.NodeUserArtifactsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.TimeProvider,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore).sessionValidityStore'></a>
+
+`sessionValidityStore` [DiGi\.WebAPI\.Classes\.SessionValidityStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.sessionvaliditystore 'DiGi\.WebAPI\.Classes\.SessionValidityStore')
+
+The time from which the sessions of an account are valid; null on a host without the user extension\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.CommitAsync(System.Guid,System.Threading.CancellationToken)'></a>
+
+## NodeUserArtifactsController\.CommitAsync\(Guid, CancellationToken\) Method
+
+Ends an upload: checks the whole content against the promised id and the allowed types and makes the artifact usable\. No object is made for the check\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> CommitAsync(System.Guid uploadId, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.CommitAsync(System.Guid,System.Threading.CancellationToken).uploadId'></a>
+
+`uploadId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The upload\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.CommitAsync(System.Guid,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeArtifactResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeartifactresult 'DiGi\.Node\.Classes\.NodeArtifactResult'), also when it is asked again; 400 when the content is refused, which deletes the upload; 401 without a session; 404 for an unknown upload; 409 when a part is missing; 503 as for the start\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.GetAsync(string,System.Threading.CancellationToken)'></a>
+
+## NodeUserArtifactsController\.GetAsync\(string, CancellationToken\) Method
+
+Downloads an artifact of the caller as a gzip file\. A part of it can be asked for with `Range`\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetAsync(string? sha256, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.GetAsync(string,System.Threading.CancellationToken).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the artifact\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.GetAsync(string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 or 206 with the file; 401 without a session; 404 for an artifact the caller has no reference for, whether or not it exists; 410 when the file is gone from the server; 503 when the service is off or cannot read it\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.PartAsync(System.Guid,string,System.Threading.CancellationToken)'></a>
+
+## NodeUserArtifactsController\.PartAsync\(Guid, string, CancellationToken\) Method
+
+Takes one part of an upload: the raw bytes of one complete gzip stream of at most 64 MiB\. Parts may come in any order, and a part sent again replaces the first\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> PartAsync(System.Guid uploadId, string? number, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.PartAsync(System.Guid,string,System.Threading.CancellationToken).uploadId'></a>
+
+`uploadId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The upload\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.PartAsync(System.Guid,string,System.Threading.CancellationToken).number'></a>
+
+`number` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The number of the part, from 1\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.PartAsync(System.Guid,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+204 when the part is kept; 400 when it is no complete gzip stream; 401 without a session; 404 for an unknown upload; 409 when it is committed or the quota is reached; 413 over a limit; 429 when the unfinished uploads are too large together; 503 as for the start\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.PinAsync(string,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeUserArtifactsController\.PinAsync\(string, JsonObject, CancellationToken\) Method
+
+Keeps an artifact of the caller beyond its retention, or releases it \(18 §4\.3\)\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> PinAsync(string? sha256, System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.PinAsync(string,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the artifact\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.PinAsync(string,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+A [DiGi\.Node\.Classes\.NodeArtifactPinRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeartifactpinrequest 'DiGi\.Node\.Classes\.NodeArtifactPinRequest')\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.PinAsync(string,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+204 when it is done; 400 for another body; 401 without a session; 404 for an artifact the caller has no reference for; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.StartAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## NodeUserArtifactsController\.StartAsync\(JsonObject, CancellationToken\) Method
+
+Starts an upload: a DiGi object of the types of [ServerUpload](DiGi.Node.WebAPI.Constants.md#DiGi.Node.WebAPI.Constants.ServerUpload 'DiGi\.Node\.WebAPI\.Constants\.ServerUpload') or a file of its media types \(`server.upload`, 18 §7\)\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> StartAsync(System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.StartAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+A [DiGi\.Node\.Classes\.NodeArtifactUploadRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeartifactuploadrequest 'DiGi\.Node\.Classes\.NodeArtifactUploadRequest')\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.StartAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeArtifactUploadResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeartifactuploadresult 'DiGi\.Node\.Classes\.NodeArtifactUploadResult'); 400 for a request that is not allowed; 401 without a session; 409 `QuotaExceeded`; 429 with too many unfinished uploads; 503 when the service is off, short of space \(`StorageFull`\) or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.UserAsync(System.Threading.CancellationToken)'></a>
+
+## NodeUserArtifactsController\.UserAsync\(CancellationToken\) Method
+
+Resolves the caller from the user session alone and asks whether the service is on\.
+
+```csharp
+private System.Threading.Tasks.Task<(DiGi.Node.Classes.NodeUser? NodeUser,Microsoft.AspNetCore.Mvc.IActionResult? Refusal)> UserAsync(System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserArtifactsController.UserAsync(System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The account, or the answer to send instead\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController'></a>
 

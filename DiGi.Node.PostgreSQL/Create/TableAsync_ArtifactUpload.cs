@@ -32,8 +32,11 @@ namespace DiGi.Node.PostgreSQL
                     kind smallint NOT NULL,
                     sha256 text NOT NULL CHECK (sha256 ~ '^[0-9a-f]{{64}}$'),
                     parts jsonb NOT NULL DEFAULT '[]',
-                    updated_at timestamptz NOT NULL DEFAULT now()
+                    updated_at timestamptz NOT NULL DEFAULT now(),
+                    committed_at timestamptz
                 );
+
+                ALTER TABLE {Constants.TableName.ArtifactUpload} ADD COLUMN IF NOT EXISTS committed_at timestamptz;
 
                 CREATE INDEX IF NOT EXISTS {Constants.IndexName.ArtifactUploadUser} ON {Constants.TableName.ArtifactUpload} (user_id);
 

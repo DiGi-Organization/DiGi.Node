@@ -45,6 +45,9 @@ namespace DiGi.Node.WebAPI
             serviceCollection.TryAddSingleton(new NodeHeartbeatSignal());
             serviceCollection.TryAddSingleton(serviceProvider => new NodeSettingCache(serviceProvider.GetRequiredService<TimeProvider>()));
 
+            // The measure of the disk the artifacts lie on (18 §4.6).
+            serviceCollection.TryAddSingleton(new NodeArtifactDisk());
+
             // The timer of the sweeps and timely events (D26). Phase 1 sends no mail (D40).
             serviceCollection.TryAddSingleton<INodeMailSender, NodeNullMailSender>();
             serviceCollection.TryAddSingleton(serviceProvider => new NodeSweepState(serviceProvider.GetRequiredService<TimeProvider>()));

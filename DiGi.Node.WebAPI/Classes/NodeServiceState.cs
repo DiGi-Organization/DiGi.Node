@@ -145,7 +145,8 @@ namespace DiGi.Node.WebAPI.Classes
                         nextMinimumVersion_Valid,
                         nextMinimumVersionAt_Valid,
                         nodeConfiguration_Temp.ReleasesDirectory,
-                        nodeConfiguration_Temp.SolverVersion);
+                        nodeConfiguration_Temp.SolverVersion,
+                        nodeConfiguration_Temp.ArtifactsDirectory);
 
                     if (nodeConfiguration is not null && !nodeConfiguration.Enabled && nodeConfiguration_Temp.Enabled)
                     {

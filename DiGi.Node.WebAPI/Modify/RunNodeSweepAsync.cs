@@ -1,4 +1,4 @@
-﻿using DiGi.Node.Classes;
+using DiGi.Node.Classes;
 using DiGi.Node.Interfaces;
 using DiGi.Node.PostgreSQL.Classes;
 using DiGi.Node.WebAPI.Classes;
@@ -12,8 +12,8 @@ namespace DiGi.Node.WebAPI
     public static partial class Modify
     {
         /// <summary>
-        /// Runs one pass of the timer (17 §7.2): old script versions, the sweeps of 05 §4 for everybody, lapsed keys and the events only time causes, the pending mail, and once a day the account reconciliation, unused machines and retention.
-        /// <para>Only one pass runs at a time, also across hosts. While the node features are off only the daily work runs. In the startup grace no lease and no window ends and no machine is told about. While everything is stopped nobody is told that a job cannot start or waits.</para>
+        /// Runs one pass of the timer (17 §7.2): old script versions, the sweeps of 05 §4 for everybody, lapsed keys and the events only time causes, the pending mail, once a day the account reconciliation, unused machines and retention, and the unfinished uploads.
+        /// <para>Only one pass runs at a time, also across hosts. While the node features are off only the daily work and the clean-up of uploads run. In the startup grace no lease and no window ends and no machine is told about. While everything is stopped nobody is told that a job cannot start or waits.</para>
         /// </summary>
         /// <param name="nodePostgreSQLConverter">The database of the service.</param>
         /// <param name="nodeServiceState">The settings of the running service.</param>
@@ -89,6 +89,9 @@ namespace DiGi.Node.WebAPI
                 await nodePostgreSQLConverter.DeleteExpiredNodeDataAsync(cancellationToken: cancellationToken);
                 nodeSweepState.LastDailyAt = dateTimeOffset;
             }
+
+            // After the reconciliation, so the files of an account it deleted go in the same pass.
+            await nodePostgreSQLConverter.SweepNodeArtifactUploadsAsync(Query.ArtifactsDirectory(nodeServiceState.Directory, nodeConfiguration.ArtifactsDirectory), cancellationToken);
 
             // The first pass also ends an alarm left open before a restart.
             bool isStalled = nodeSweepState.LastCompletedAt is null || nodeSweepState.IsNodeSweepStalled(dateTimeOffset);

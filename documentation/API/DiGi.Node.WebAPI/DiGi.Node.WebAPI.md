@@ -324,6 +324,33 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when an open alarm was ended; false when there was none or it could not be ended\.
 
+<a name='DiGi.Node.WebAPI.Modify.DeleteNodeArtifactUploadDirectory(string,System.Guid)'></a>
+
+## Modify\.DeleteNodeArtifactUploadDirectory\(string, Guid\) Method
+
+Deletes the folder of an upload with everything in it\. What cannot be deleted now is left to the sweep\.
+
+```csharp
+public static bool DeleteNodeArtifactUploadDirectory(string directory, System.Guid uploadId);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Modify.DeleteNodeArtifactUploadDirectory(string,System.Guid).directory'></a>
+
+`directory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the artifacts\.
+
+<a name='DiGi.Node.WebAPI.Modify.DeleteNodeArtifactUploadDirectory(string,System.Guid).uploadId'></a>
+
+`uploadId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The upload\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the folder is gone\.
+
 <a name='DiGi.Node.WebAPI.Modify.InitializeAsync(thisMicrosoft.Extensions.DependencyInjection.IServiceCollection)'></a>
 
 ## Modify\.InitializeAsync\(this IServiceCollection\) Method
@@ -394,6 +421,39 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The number of events written, or \-1 without a database or readable settings\.
 
+<a name='DiGi.Node.WebAPI.Modify.JoinNodeArtifactPartsAsync(System.Collections.Generic.IEnumerable_string_,string,System.Threading.CancellationToken)'></a>
+
+## Modify\.JoinNodeArtifactPartsAsync\(IEnumerable\<string\>, string, CancellationToken\) Method
+
+Joins the parts of an upload into one file\. Joined gzip streams are a gzip file again \(RFC 1952 §2\.2\)\.
+
+```csharp
+public static System.Threading.Tasks.Task<(string StoredSha256,long StoredBytes)> JoinNodeArtifactPartsAsync(System.Collections.Generic.IEnumerable<string> paths, string path, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Modify.JoinNodeArtifactPartsAsync(System.Collections.Generic.IEnumerable_string_,string,System.Threading.CancellationToken).paths'></a>
+
+`paths` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The files of the parts in their order\.
+
+<a name='DiGi.Node.WebAPI.Modify.JoinNodeArtifactPartsAsync(System.Collections.Generic.IEnumerable_string_,string,System.Threading.CancellationToken).path'></a>
+
+`path` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The file to write, which must not exist\.
+
+<a name='DiGi.Node.WebAPI.Modify.JoinNodeArtifactPartsAsync(System.Collections.Generic.IEnumerable_string_,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The SHA\-256 and the size of the joined file\.
+
 <a name='DiGi.Node.WebAPI.Modify.RaiseNodeOperatorAlarmAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory,System.Collections.Generic.IEnumerable_int_,string,DiGi.Node.Enums.NodeEventSeverity,System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
 
 ## Modify\.RaiseNodeOperatorAlarmAsync\(this NodePostgreSQLConverter, IUserDirectory, IEnumerable\<int\>, string, NodeEventSeverity, JsonObject, CancellationToken\) Method
@@ -453,13 +513,66 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the alarm was raised now; false when it is open already, when its data is not allowed, or when it could not be written\.
 
+<a name='DiGi.Node.WebAPI.Modify.ReceiveNodeArtifactPartAsync(thisSystem.IO.Stream,string,int,long,long,System.Threading.CancellationToken)'></a>
+
+## Modify\.ReceiveNodeArtifactPartAsync\(this Stream, string, int, long, long, CancellationToken\) Method
+
+Receives one part of an upload into a file and unpacks it on the way through one small buffer, keeping none of the unpacked bytes \(18 §4\.2\)\. It stops at the first limit it passes, so a gzip bomb takes no more than its compressed size\.
+
+A part must be one complete gzip stream. .NET reads a stream that is cut off without an error, so the size at its end is compared with what was unpacked.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.WebAPI.Classes.NodeArtifactPartReceipt> ReceiveNodeArtifactPartAsync(this System.IO.Stream stream, string path, int number, long maxStoredBytes, long maxContentBytes, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Modify.ReceiveNodeArtifactPartAsync(thisSystem.IO.Stream,string,int,long,long,System.Threading.CancellationToken).stream'></a>
+
+`stream` [System\.IO\.Stream](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream 'System\.IO\.Stream')
+
+The body of the request\.
+
+<a name='DiGi.Node.WebAPI.Modify.ReceiveNodeArtifactPartAsync(thisSystem.IO.Stream,string,int,long,long,System.Threading.CancellationToken).path'></a>
+
+`path` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The file to write, which must not exist\. The caller deletes it when the part is refused\.
+
+<a name='DiGi.Node.WebAPI.Modify.ReceiveNodeArtifactPartAsync(thisSystem.IO.Stream,string,int,long,long,System.Threading.CancellationToken).number'></a>
+
+`number` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of the part\.
+
+<a name='DiGi.Node.WebAPI.Modify.ReceiveNodeArtifactPartAsync(thisSystem.IO.Stream,string,int,long,long,System.Threading.CancellationToken).maxStoredBytes'></a>
+
+`maxStoredBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The most compressed bytes that are taken\.
+
+<a name='DiGi.Node.WebAPI.Modify.ReceiveNodeArtifactPartAsync(thisSystem.IO.Stream,string,int,long,long,System.Threading.CancellationToken).maxContentBytes'></a>
+
+`maxContentBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The most unpacked bytes that are taken\.
+
+<a name='DiGi.Node.WebAPI.Modify.ReceiveNodeArtifactPartAsync(thisSystem.IO.Stream,string,int,long,long,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeArtifactPartReceipt](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartReceipt 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartReceipt')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The part, or why it was refused\.
+
 <a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,System.Threading.CancellationToken)'></a>
 
 ## Modify\.RunNodeSweepAsync\(this NodePostgreSQLConverter, NodeServiceState, NodeSweepState, NodeHeartbeatSignal, INodeMailSender, IUserDirectory, TimeProvider, CancellationToken\) Method
 
-Runs one pass of the timer \(17 §7\.2\): old script versions, the sweeps of 05 §4 for everybody, lapsed keys and the events only time causes, the pending mail, and once a day the account reconciliation, unused machines and retention\.
+Runs one pass of the timer \(17 §7\.2\): old script versions, the sweeps of 05 §4 for everybody, lapsed keys and the events only time causes, the pending mail, once a day the account reconciliation, unused machines and retention, and the unfinished uploads\.
 
-Only one pass runs at a time, also across hosts. While the node features are off only the daily work runs. In the startup grace no lease and no window ends and no machine is told about. While everything is stopped nobody is told that a job cannot start or waits.
+Only one pass runs at a time, also across hosts. While the node features are off only the daily work and the clean-up of uploads run. In the startup grace no lease and no window ends and no machine is told about. While everything is stopped nobody is told that a job cannot start or waits.
 
 ```csharp
 public static System.Threading.Tasks.Task<bool> RunNodeSweepAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeSweepState nodeSweepState, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, DiGi.Node.Interfaces.INodeMailSender nodeMailSender, DiGi.Node.Interfaces.IUserDirectory? userDirectory, System.TimeProvider timeProvider, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
@@ -518,6 +631,39 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the pass finished; false when another pass runs or the database is not available\.
 
+<a name='DiGi.Node.WebAPI.Modify.SweepNodeArtifactUploadsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,string,System.Threading.CancellationToken)'></a>
+
+## Modify\.SweepNodeArtifactUploadsAsync\(this NodePostgreSQLConverter, string, CancellationToken\) Method
+
+Deletes the uploads nobody finishes any more, and then every folder of an upload that has no unfinished row: of those just deleted, of a deleted account \(05 §1\.2\) and what a stopped server left behind \(18 §4\.2\)\.
+
+```csharp
+public static System.Threading.Tasks.Task<int> SweepNodeArtifactUploadsAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, string? directory, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Modify.SweepNodeArtifactUploadsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,string,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Modify.SweepNodeArtifactUploadsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,string,System.Threading.CancellationToken).directory'></a>
+
+`directory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the artifacts, or null when none is configured; the rows are deleted then, too\.
+
+<a name='DiGi.Node.WebAPI.Modify.SweepNodeArtifactUploadsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The number of deleted folders; none when the rows could not be read\.
+
 <a name='DiGi.Node.WebAPI.Modify.WakeAfterAsync(thisDiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.Collections.Generic.IReadOnlyList_System.Guid_,System.TimeSpan,System.TimeProvider,System.Threading.CancellationToken)'></a>
 
 ## Modify\.WakeAfterAsync\(this NodeHeartbeatSignal, IReadOnlyList\<Guid\>, TimeSpan, TimeProvider, CancellationToken\) Method
@@ -575,6 +721,87 @@ public static class Query
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Query
 ### Methods
+
+<a name='DiGi.Node.WebAPI.Query.ArtifactPath(string,string)'></a>
+
+## Query\.ArtifactPath\(string, string\) Method
+
+Gets the path of the file of an artifact: its id, in a folder of the first two digits \(18 §4\.2\)\.
+
+```csharp
+public static string? ArtifactPath(string? directory, string? sha256);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.ArtifactPath(string,string).directory'></a>
+
+`directory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the artifacts\.
+
+<a name='DiGi.Node.WebAPI.Query.ArtifactPath(string,string).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the artifact\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The path, or null without a folder or for a text that is no id\. No other text of a request ever reaches a path\.
+
+<a name='DiGi.Node.WebAPI.Query.ArtifactsDirectory(string,string)'></a>
+
+## Query\.ArtifactsDirectory\(string, string\) Method
+
+Gets the full path of the folder of the artifacts\. A relative folder is resolved against the folder of the extension\.
+
+```csharp
+public static string? ArtifactsDirectory(string? directory, string? artifactsDirectory);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.ArtifactsDirectory(string,string).directory'></a>
+
+`directory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the extension, or null for the current folder\.
+
+<a name='DiGi.Node.WebAPI.Query.ArtifactsDirectory(string,string).artifactsDirectory'></a>
+
+`artifactsDirectory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the artifacts, from `Node.json`\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The full path, or null when no folder is configured\.
+
+<a name='DiGi.Node.WebAPI.Query.ArtifactUploadDirectory(string,System.Nullable_System.Guid_)'></a>
+
+## Query\.ArtifactUploadDirectory\(string, Nullable\<Guid\>\) Method
+
+Gets the folder that holds the parts of an unfinished upload\.
+
+```csharp
+public static string ArtifactUploadDirectory(string directory, System.Nullable<System.Guid> uploadId=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.ArtifactUploadDirectory(string,System.Nullable_System.Guid_).directory'></a>
+
+`directory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the artifacts\.
+
+<a name='DiGi.Node.WebAPI.Query.ArtifactUploadDirectory(string,System.Nullable_System.Guid_).uploadId'></a>
+
+`uploadId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The upload, or null for the folder of all uploads\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The path\.
 
 <a name='DiGi.Node.WebAPI.Query.ConfigurationJsonObject(string,System.Type)'></a>
 
@@ -1288,6 +1515,20 @@ The member that holds JSON text of its own, where line breaks and tabs are part 
 #### Returns
 [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')  
 The rebuilt body, empty for a null body; null when the body does not fit the contract\.
+
+<a name='DiGi.Node.WebAPI.Query.ServerUploadTypeNames()'></a>
+
+## Query\.ServerUploadTypeNames\(\) Method
+
+Gets the names of the types that may stand inside an object a user uploads \(`server.upload`, 18 §7\)\. They are a fixed list of this release, because the server does not load the libraries of the models\.
+
+```csharp
+public static System.Collections.Generic.List<string> ServerUploadTypeNames();
+```
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The full names; empty when the list is missing, so that nothing is allowed\.
 
 <a name='DiGi.Node.WebAPI.Query.SessionTokenHash(string)'></a>
 

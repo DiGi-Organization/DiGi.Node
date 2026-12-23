@@ -67,7 +67,7 @@ There is no `HttpClient` on `INodeStepContext`: a step has no network at all, no
 
 ### 3.2 Manifest additions
 The file uses the format of [06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package) (PascalCase, enums as numbers); the sample below shows the design names.
-`Inputs` and `Outputs` are lists of `PackagePort` with a `Name`, and `Tools` is a list of texts. All three are left out when a package has none, so the packages signed before them still verify.
+`Inputs` and `Outputs` are lists of `PackagePort` with a `Name`, and `Tools` and `TypeNames` are lists of texts. All four are left out when a package has none, so the packages signed before them still verify.
 
 ```json
 {
@@ -77,6 +77,7 @@ The file uses the format of [06 §2](06%20-%20Script%20Execution%20and%20Package
                "weather": { "types": ["DiGi.EPW.Classes.EPWFile"], "count": "one" } },
   "outputs": { "result": { "types": ["DiGi.EnergyPlus.Classes.EnergyPlusResult"], "count": "one" } },
   "tools": ["energyplus@26.2"],
+  "typeNames": ["DiGi.Analytical.Building.Classes.BuildingModel", "DiGi.Core.Relation.Classes.RelationListCluster`1", "System.Double", "..."],
   "resources": { "threads": { "min": 1, "preferred": 1 }, "processes": 8 },
   "execution": { "idempotent": true, "deterministic": true, "maxAttempts": 5, "checkpoints": false },
   "requirements": { "minimum": { "logicalProcessors": 1, "memoryMiB": 2048, "freeDiskGiB": 1 } },
@@ -86,6 +87,9 @@ The file uses the format of [06 §2](06%20-%20Script%20Execution%20and%20Package
 - `kind`: `step` (this document), `task` (the broker-based `INodeTask` of [06](06%20-%20Script%20Execution%20and%20Packages.md), §3.3), `library`, `tool`.
 - `inputs` and `outputs` name the artifacts and the **full type names allowed** in each (§4.4). `count` is `one` (exactly one) or `many` (any number,
   zero included). A port for files says `"kind": "File"` with the allowed `mediaTypes` instead of `types`.
+- `typeNames` (a step only) lists every serializable type of the package's assemblies: the types that may stand **inside** an element of an output (§4.4, D157). Full
+  names without an assembly, a generic type as its definition, each once. The packaging step writes the list with `Query.SerializableTypeNames`, so the signature
+  covers it and the server never has to load a file of the package. Without the list only the output types themselves may stand inside.
 - `limits.outputMiB` (required for a step) is the most all outputs of one job may take together, compressed. The server reserves quota with it
   (§4.3) and refuses the part that exceeds it: the job ends `Failed` with `OutputLimitExceeded`.
 - `deterministic: true` allows memoisation (§5.4). A step that reads the clock, uses randomness without a seed from its
@@ -122,21 +126,23 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
 
 ### 4.2 Storage and transfer
 - Blobs live on the API server's disk under a content-addressed folder (`artifacts/<aa>/<sha256>.gz`), with a row per
-  artifact in `node.artifact` (§10). The storage location is a key in the extension's `*.conf`, never a path in a
-  repository.
+  artifact in `node.artifact` (§10). The folder is the key `ArtifactsDirectory` in `Node.json`, relative to the folder of the extension or absolute.
+  Without it the server takes and gives no artifact: 503 `ArtifactsUnavailable`.
 - Download and upload use the **data channel** with `Range` resume and stall timeouts, exactly like package files
   ([16 §8.4](16%20-%20Interruptions%20and%20Slow%20Networks.md#84-packages-on-a-slow-link)). Blobs are already gzip, so
   no response compression is needed for them.
 - **Uploads go in parts of at most 64 MiB** (`PUT …/parts/{n}`, then a commit that checks the whole hash), because
   Cloudflare's Free plan refuses any request body above 100 MB with its own 413 ([16 §8.7](16%20-%20Interruptions%20and%20Slow%20Networks.md#87-the-proxies-cloudflare-free-plan-and-nginx)). A part that fails
   is sent again; parts already stored are kept.
-- **Every part is a gzip stream of its own** (a gzip file may consist of several, RFC 1952 §2.2), so the server can unpack each part alone, in any order.
+- **Every part is one complete gzip stream of its own** (a gzip file may consist of several, RFC 1952 §2.2), so the server can unpack each part alone, in any order.
+  A part that is cut off, or followed by other bytes, is refused with 400: the size in its last 4 bytes must be the unpacked size, because .NET reads such a stream without an error.
   While it receives a part it unpacks it as a stream through one small buffer (64 KiB), counts the bytes and keeps none of them. It aborts and deletes the part when it passes 64 MiB
   compressed, or when all parts of the upload together pass the limits of §4.1. **A gzip bomb therefore never reaches a worker, and on the server's disk
   it takes at most its compressed size.** The commit reads the parts once more in order, checks the id and the types (§4.4), and only then makes the
   artifact visible.
 - **Unfinished uploads** (`node.artifact_upload`, §10) count against the account's quota, at most 2 GiB and 20 uploads per account, and are deleted
-  24 hours after their last part.
+  24 hours after their last part. A refused commit (wrong hash, forbidden type) deletes its upload at once. The row of a committed output stays until its job ends, so the
+  `complete` can check the outputs by name; its folder is deleted at the commit.
 - Nodes cache downloaded artifacts by hash in `%LOCALAPPDATA%\DiGi.Node.Data\artifacts\`, with an LRU size cap (a local
   setting, `ArtifactCacheGiB`, default 5 GB, which is a part of the 50 GB that `MaxDataDiskGiB` allows for all caches and job folders together, [08 §5](08%20-%20Tray%20Application.md#5-local-settings)). Fifty variants that share one EPW download it once per machine.
 - **No node-to-node transfer:** every artifact passes through the server. Nodes sit behind NAT, and a direct link would
@@ -156,7 +162,7 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
   the cache keeps only hashes the owner's own jobs may use again. T24 in [07](07%20-%20Security.md) already accepts
   that the owner of the machine can read a running member's data.
 - **Retention** (settings, [24 §2.3](24%20-%20Settings.md#23-how-long-data-is-kept); per reference): intermediate artifacts 7 days after their workflow reaches any
-  terminal state (finished, failed or cancelled); final outputs 90 days; a user can pin an output, and the record of its job or workflow then stays
+  terminal state (finished, failed or cancelled); final outputs and files the user uploads 90 days (a file uploaded again keeps the later date); a user can pin an output, and the record of its job or workflow then stays
   as long as the pin ([05 §5](05%20-%20Database.md#5-retention), D95). A blob is deleted when
   its last reference expires.
 - **Quota** per account, default 20 GB (a setting, [24 §2.2](24%20-%20Settings.md#22-storage-and-server-load)), counted over the account's references (each hash once, pinned ones included).
@@ -169,9 +175,11 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
 An object artifact carries `_type` names from the network: unsafe deserialization (T9) if the reader trusts them.
 1. On **upload** the server streams the JSON and refuses the artifact unless each top-level element's `_type` is in the
    producing step's declared output types, and every nested `_type` is a type name the producer's closure declares. The scan reads `_type` as
-   **text**: the server never resolves a type from it and **never constructs an object** to check an upload. A `_type` that is not the first property of
-   its object, or appears twice, is refused. A server step declares its types in §7, as a package does in its manifest. `server.upload` has no producer to
-   trust, so it accepts only the fixed list in its row.
+   **text**: the server never resolves a type from it and **never constructs an object** to check an upload. An element without a `_type`, or an object with two, is
+   refused. The `_type` may stand at any place of its object, because DiGi.Core writes it behind the fields of some base classes.
+   A **generic type** is allowed when its definition and every argument are, at any depth. The names inside come from `typeNames` of the manifest (§3.2, D157). A server step declares its types in §7, as a package does in its manifest. `server.upload` has no producer to
+   trust, so it accepts only the fixed list in its row (`BuildingModel`, `EPWFile`, and files as `text/csv`, `text/plain` or `application/json`); the types inside them are a
+   file in the server's release (`Resources/ServerUploadTypeNames.txt`), and a fact compares it with the assemblies.
 2. On **load**, the worker (not package code) deserializes; the runtime holds only the interfaces (D156). A top-level element must be one of
    the consuming step's declared input types; **every nested `_type`** in the graph must resolve to an
    `ISerializableObject` in an assembly of the step's signed closure, or loading stops before any object is constructed.
@@ -308,6 +316,19 @@ Node-facing, with the **job token**: `GET node/jobs/{id}/artifacts/{sha256}` (an
 part and commit routes below it (a declared output, by its name). The upload routes accept a **delivery token** too
 ([04 §4.2](04%20-%20Node%20Protocol.md#42-the-job-token)); the download does not.
 
+| Answer | When |
+|---|---|
+| 200 `NodeArtifactUploadResult` (start), 204 (part, pin), 200 `NodeArtifactResult` (commit) | Done. A part may be sent again until the commit, and a commit may be repeated with the same answer |
+| 200, 206 or 304 (download) | The gzip file (`application/gzip`, `<file name>.gz` or `<sha256>.gz`, always an attachment), with `ETag` = `stored_sha256` and `Range` |
+| 400 `InvalidRequest` | A request, a part or a content that breaks a rule; the content also deletes its upload |
+| 404 `NotFound` | Not there, or not the caller's: the same answer for both |
+| 409 `Conflict`, `QuotaExceeded`, `OutputLimitExceeded` | A part is missing or the upload is committed; the account's quota (§4.3); `limits.outputMiB` of the package (§3.2) |
+| 410 `FileMissing` | The row is there but the file is gone from the disk ([05 §1.3](05%20-%20Database.md#13-backup-and-restore-later-prepared-now-d89)). An upload of the same content brings it back |
+| 413 `PayloadTooLarge`, 429 `RateLimited` | A size of §4.1 or §4.2; too many unfinished uploads |
+| 503 `StorageFull`, `ArtifactsUnavailable` | §4.6; no folder is configured or it does not answer |
+
+The kill switch and the emergency stop close the user routes. The routes of a job stay open, so running jobs can finish.
+
 ## 6. Tool packages
 A tool package is a signed set of native files that steps declare by name and version.
 
@@ -413,7 +434,7 @@ Tables in schema `node` ([05](05%20-%20Database.md)), built in `DiGi.Node.Postgr
 | Table | Key columns |
 |---|---|
 | `node.artifact` | `sha256` (PK, the id of §4.1), `kind` (`Undefined = 0`, `Object = 1`, `File = 2`), `type_names text[]`, `element_count`, `stored_sha256`, `stored_bytes`, `content_bytes`, `created_at` (the blob; no owner) |
-| `node.artifact_upload` | `id uuid` (PK), `user_id`, `job_id NULL`, `claim_id NULL`, `output_name NULL`, `kind`, `sha256` (as promised), `media_type NULL`, `file_name NULL` (for the reference the commit makes), `parts jsonb` (number, size, unpacked size, hash), `updated_at` (an unfinished upload, §4.2); indexes `(user_id)` and `(updated_at)` |
+| `node.artifact_upload` | `id uuid` (PK), `user_id`, `job_id NULL`, `claim_id NULL`, `output_name NULL`, `kind`, `sha256` (as promised), `media_type NULL`, `file_name NULL` (for the reference the commit makes), `parts jsonb` (number, size, unpacked size, hash), `updated_at`, `committed_at NULL` (§4.2); indexes `(user_id)` and `(updated_at)` |
 | `node.artifact_ref` | `owner_user_id` (no FK; the reconciliation sweep expires a deleted account's references, [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)) + `sha256` (PK together), `media_type NULL`, `file_name NULL`, `workflow_id NULL`, `role` (`NodeArtifactRole`: `Input = 1`, `Intermediate = 2`, `Output = 3`), `expires_at NULL`, `pinned` |
 | `node.workflow` | `id`, `owner_user_id` (with the e-mail copy), `request_id NULL` (unique per owner), `definition_hash`, `definition jsonb`, `parameters jsonb NULL` (the values of this run; the definition holds only their schema, §5.1), `target` and `node_id NULL` (as in `node.job`; the jobs of a later step need them), `status` (`NodeWorkflowStatus`: `Running = 3`, `AwaitingApproval = 6` for a model's request, D115, `Succeeded = 10`, `Failed = 11`, `Canceled = 12`), `reason` (`NodeJobReason`, why it ended), `reserved_bytes`, `created_by`, `access_token_id`, `permission`, `allowed_node_ids` (all four as in `node.job`), `created_at`, `finished_at` |
 | `node.workflow_step` | `workflow_id` + `step_id` (PK together; a step goes with its workflow), `package_hash NULL` (a server step has none), `status` (`NodeWorkflowStepStatus`: `Waiting = 1`, `Running = 3`, `Succeeded = 10`, `Failed = 11`, `Canceled = 12`), `memo_key NULL`, `failed_count`, `total_count NULL` (unknown before the step expands) |

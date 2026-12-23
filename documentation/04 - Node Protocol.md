@@ -46,7 +46,7 @@ hand. Where this document and the classes differ, the classes are right.
 - **Counters of §8 per hour or minute,** the code lookups and the pairing lockout live in the memory of the one host process, so a restart starts them again.
 - **Publishing and releases:** the release public key is configuration, committed empty, so publishing is refused until the owner sets it. Without
   `release.json` in `ReleasesDirectory`, `GET node/releases/current` answers 404.
-- **Not built yet:** sharing (access, invitations, hand back from the web), `node/user/ai/…`, approve and deny, models, setups, estimates, workflows, artifacts and the script routes.
+- **Not built yet:** sharing (access, invitations, hand back from the web), `node/user/ai/…`, approve and deny, models, setups, estimates, workflows and the script routes.
 - **Known limits:** a `canceled` that arrives after the job has returned to `Queued` answers 409 and its activity is not stored; the kill switch does not refuse `resume` of a job the
   machine already holds; the event feed pages forward only (`after`).
 

@@ -50,8 +50,8 @@ namespace DiGi.Node
 
             JsonReaderState jsonReaderState = default;
 
-            // One entry for each open array or object: whether it is an object, and whether it has had a member.
-            Stack<(bool IsObject, bool HasMember)> stack = new();
+            // One entry for each open array or object: whether it has had its type.
+            Stack<bool> stack = new();
             bool isTypeNext = false;
             bool isRoot = true;
 
@@ -92,7 +92,7 @@ namespace DiGi.Node
                             }
 
                             isRoot = false;
-                            stack.Push((false, false));
+                            stack.Push(false);
                             continue;
                         }
 
@@ -122,21 +122,17 @@ namespace DiGi.Node
                         switch (jsonTokenType)
                         {
                             case JsonTokenType.PropertyName:
-                                bool isFirst = !stack.Pop().HasMember;
-                                stack.Push((true, true));
+                                // The type may stand after other members: DiGi.Core writes it behind the fields of some base classes, and reads it wherever it is.
                                 if (utf8JsonReader.ValueTextEquals(Core.Constants.Serialization.PropertyName.Type))
                                 {
-                                    // This refuses a second one too, which another reader could prefer to the first.
-                                    if (!isFirst)
+                                    // Another reader could prefer the second one to the first.
+                                    if (stack.Pop())
                                     {
-                                        return new Classes.NodeArtifactContentResult("The type of an object is not its first member, or is given twice", null, contentBytes, null, null);
+                                        return new Classes.NodeArtifactContentResult("The type of an object is given twice", null, contentBytes, null, null);
                                     }
 
+                                    stack.Push(true);
                                     isTypeNext = true;
-                                }
-                                else if (isFirst && stack.Count == 2)
-                                {
-                                    return new Classes.NodeArtifactContentResult("An element does not start with its type", null, contentBytes, null, null);
                                 }
 
                                 break;
@@ -146,9 +142,9 @@ namespace DiGi.Node
                                 break;
 
                             case JsonTokenType.EndObject:
-                                if (!stack.Pop().HasMember && stack.Count == 1)
+                                if (!stack.Pop() && stack.Count == 1)
                                 {
-                                    return new Classes.NodeArtifactContentResult("An element does not start with its type", null, contentBytes, null, null);
+                                    return new Classes.NodeArtifactContentResult("An element has no type", null, contentBytes, null, null);
                                 }
 
                                 break;
@@ -170,7 +166,7 @@ namespace DiGi.Node
 
                                 if (jsonTokenType is JsonTokenType.StartObject or JsonTokenType.StartArray)
                                 {
-                                    stack.Push((jsonTokenType == JsonTokenType.StartObject, false));
+                                    stack.Push(false);
                                 }
 
                                 break;

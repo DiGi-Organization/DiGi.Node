@@ -29,6 +29,19 @@ public const string Account = "digi_node.account";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.PostgreSQL.Constants.AdvisoryLockName.Artifact'></a>
+
+## AdvisoryLockName\.Artifact Field
+
+Held, together with the id of the artifact, while its file is put in place or taken away, so the file and its row always belong together \(18 §4\.2\)\.
+
+```csharp
+public const string Artifact = "digi_node.artifact";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.PostgreSQL.Constants.AdvisoryLockName.Schema'></a>
 
 ## AdvisoryLockName\.Schema Field

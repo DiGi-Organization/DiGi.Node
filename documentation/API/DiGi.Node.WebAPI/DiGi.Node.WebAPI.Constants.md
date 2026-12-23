@@ -68,6 +68,32 @@ public const int RuntimeApiMaximum = 1;
 #### Field Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+<a name='DiGi.Node.WebAPI.Constants.DirectoryName'></a>
+
+## DirectoryName Class
+
+The names of the folders the service makes\.
+
+```csharp
+public static class DirectoryName
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → DirectoryName
+### Fields
+
+<a name='DiGi.Node.WebAPI.Constants.DirectoryName.Uploads'></a>
+
+## DirectoryName\.Uploads Field
+
+The folder of the unfinished uploads inside the folder of the artifacts\. The folders beside it have two hexadecimal digits, so the names never meet\.
+
+```csharp
+public const string Uploads = "uploads";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.WebAPI.Constants.FileName'></a>
 
 ## FileName Class
@@ -132,3 +158,42 @@ public const string NodeRelease = "release.json";
 
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.WebAPI.Constants.ServerUpload'></a>
+
+## ServerUpload Class
+
+What a user may upload \(`server.upload`, 18 §7\)\. Everything else is refused\.
+
+```csharp
+public static class ServerUpload
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → ServerUpload
+### Fields
+
+<a name='DiGi.Node.WebAPI.Constants.ServerUpload.MediaTypes'></a>
+
+## ServerUpload\.MediaTypes Field
+
+The media types an uploaded file may have\.
+
+```csharp
+public static readonly string[] MediaTypes;
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+<a name='DiGi.Node.WebAPI.Constants.ServerUpload.TypeNames'></a>
+
+## ServerUpload\.TypeNames Field
+
+The full names of the types an uploaded object may have\.
+
+```csharp
+public static readonly string[] TypeNames;
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')

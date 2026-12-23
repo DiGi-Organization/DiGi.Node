@@ -56,6 +56,65 @@ The public key is already registered to a machine\.
 
 The pairing was approved and the machine exists\.
 
+<a name='DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome'></a>
+
+## NodeArtifactOutcome Enum
+
+What became of a step of an upload of an artifact\.
+
+```csharp
+public enum NodeArtifactOutcome
+```
+### Fields
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome.Undefined'></a>
+
+`Undefined` 0
+
+Nothing was tried: there is no connection\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome.Done'></a>
+
+`Done` 1
+
+It was done, or had been done before\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome.NotFound'></a>
+
+`NotFound` 2
+
+The upload does not exist for this account or this claim\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome.Conflict'></a>
+
+`Conflict` 3
+
+The upload is committed already and takes no more parts\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome.TooLarge'></a>
+
+`TooLarge` 4
+
+The parts together are larger than an artifact may be\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome.LimitReached'></a>
+
+`LimitReached` 5
+
+The account has too many unfinished uploads, or they are too large together\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome.QuotaExceeded'></a>
+
+`QuotaExceeded` 6
+
+The upload does not fit into the stored files the account may have\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeArtifactOutcome.OutputLimitExceeded'></a>
+
+`OutputLimitExceeded` 7
+
+The outputs of the job are larger than its package says\.
+
 <a name='DiGi.Node.PostgreSQL.Enums.NodeClaimOutcome'></a>
 
 ## NodeClaimOutcome Enum
