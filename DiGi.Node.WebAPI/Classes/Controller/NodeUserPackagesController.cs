@@ -87,8 +87,13 @@ namespace DiGi.Node.WebAPI.Classes
         [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
         public async Task<IActionResult> GetAsync(CancellationToken cancellationToken = default)
         {
-            NodeUser? nodeUser = await UserAsync(cancellationToken);
-            if (nodeUser is null)
+            NodeUserResult? nodeUserResult = await UserAsync(cancellationToken);
+            if (nodeUserResult is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+            }
+
+            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to see the scripts.");
             }
@@ -122,8 +127,13 @@ namespace DiGi.Node.WebAPI.Classes
         [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
         public async Task<IActionResult> GetFitAsync(Guid id, CancellationToken cancellationToken = default)
         {
-            NodeUser? nodeUser = await UserAsync(cancellationToken);
-            if (nodeUser is null)
+            NodeUserResult? nodeUserResult = await UserAsync(cancellationToken);
+            if (nodeUserResult is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+            }
+
+            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to see your machines.");
             }
@@ -168,13 +178,18 @@ namespace DiGi.Node.WebAPI.Classes
         /// Resolves the caller from a session or a token of the scope <c>node.read</c>, failing closed (04 §6.1).
         /// </summary>
         /// <param name="cancellationToken">The cancellation token.</param>
-        /// <returns>The account, or null when there is no such credential - or no user extension to ask.</returns>
-        private async Task<NodeUser?> UserAsync(CancellationToken cancellationToken)
+        /// <returns>The answer, holding no account when there is no such credential; null when the accounts cannot be read or there is no user extension to ask.</returns>
+        private async Task<NodeUserResult?> UserAsync(CancellationToken cancellationToken)
         {
-            string? email = await Query.UserEmailAsync(securityKeyManager, tokenRevocationStore, accessTokenValidator, Request.Headers.Authorization, DiGi.WebAPI.Constants.AccessTokenScope.NodeRead, cancellationToken);
-            if (email is null || userDirectory is null)
+            if (userDirectory is null)
             {
                 return null;
+            }
+
+            string? email = await Query.UserEmailAsync(securityKeyManager, tokenRevocationStore, accessTokenValidator, Request.Headers.Authorization, DiGi.WebAPI.Constants.AccessTokenScope.NodeRead, cancellationToken);
+            if (email is null)
+            {
+                return new NodeUserResult((NodeUser?)null);
             }
 
             return await userDirectory.TryGetUserAsync(email, cancellationToken: cancellationToken);

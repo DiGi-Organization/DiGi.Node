@@ -16,8 +16,8 @@ namespace DiGi.Node.Interfaces
         /// <param name="email">The email.</param>
         /// <param name="commandTimeout">The timeout of a database command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        /// <returns>The account, or null when there is no such account or it could not be read.</returns>
-        Task<NodeUser?> TryGetUserAsync(string? email, int commandTimeout = 30, CancellationToken cancellationToken = default);
+        /// <returns>The answer, holding no account when there is no such account; null when the accounts could not be read, which says nothing about any account.</returns>
+        Task<NodeUserResult?> TryGetUserAsync(string? email, int commandTimeout = 30, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Gets the account with an identifier.
@@ -25,8 +25,8 @@ namespace DiGi.Node.Interfaces
         /// <param name="userId">The identifier of the account.</param>
         /// <param name="commandTimeout">The timeout of a database command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        /// <returns>The account, or null when there is no such account or it could not be read.</returns>
-        Task<NodeUser?> TryGetUserAsync(int userId, int commandTimeout = 30, CancellationToken cancellationToken = default);
+        /// <returns>The answer, holding no account when there is no such account; null when the accounts could not be read, which says nothing about any account.</returns>
+        Task<NodeUserResult?> TryGetUserAsync(int userId, int commandTimeout = 30, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Gets those of the identifiers that belong to an existing account. This is the only answer from which an account is taken to be gone.

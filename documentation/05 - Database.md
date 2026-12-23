@@ -27,6 +27,10 @@ account is deleted, and no transaction spans both databases. Five rules replace 
   `TryGetUserAsync(email)`, `TryGetUserAsync(userId)`, `ExistingUserIdsAsync(userIds)`, `IsSharedDataWriterAsync(userId)` (D99, [07 §6.1](07%20-%20Security.md#61-who-may-write-shared-data-d99)). DiGi.Node never holds the
   User connection file. Both extensions run in one WindowsService process, so the boundary is the code structure and
   the two database roles, not a process boundary.
+- **A failed read is never a missing account.** `TryGetUserAsync` answers `null` when the accounts cannot be read, and a
+  `NodeUserResult` with no `NodeUser` when there is no such account. `ExistingUserIdsAsync` does the same with `null` and
+  an empty list. A `node/user/` route answers `503` `DatabaseUnavailable` for the first - a missing directory included -
+  and `401` for the second, so a database fault is not taken for a spent session.
 - **Operations that touch both databases tolerate a missing account.** Inviting a member checks the account exists,
   then writes the grant; if the account vanishes in between, the grant is an orphan the sweep removes. No
   cross-database transaction is attempted.

@@ -22,7 +22,7 @@ namespace DiGi.Node.PostgreSQL.Classes
 
         private readonly Stopwatch stopwatch = Stopwatch.StartNew();
 
-        private readonly ConcurrentDictionary<int, (NodeUser? NodeUser, TimeSpan At)> nodeUsers = new();
+        private readonly ConcurrentDictionary<int, (NodeUser NodeUser, TimeSpan At)> nodeUsers = new();
 
         private readonly ConcurrentDictionary<string, (NodeUser NodeUser, TimeSpan At)> nodeUsers_Email = new(StringComparer.Ordinal);
 
@@ -115,23 +115,23 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="email">The e-mail address.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        /// <returns>The account, or null when there is none or it could not be read.</returns>
-        public async Task<NodeUser?> TryGetUserAsync(string? email, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        /// <returns>The answer, holding no account when there is none; null when the accounts could not be read.</returns>
+        public async Task<NodeUserResult?> TryGetUserAsync(string? email, int commandTimeout = 30, CancellationToken cancellationToken = default)
         {
             if (email is null)
             {
-                return null;
+                return new NodeUserResult((NodeUser?)null);
             }
 
             if (nodeUsers_Email.TryGetValue(email, out (NodeUser NodeUser, TimeSpan At) entry) && stopwatch.Elapsed - entry.At < duration)
             {
-                return entry.NodeUser;
+                return new NodeUserResult(entry.NodeUser);
             }
 
-            NodeUser? result = await userDirectory.TryGetUserAsync(email, commandTimeout, cancellationToken);
-            if (result is not null)
+            NodeUserResult? result = await userDirectory.TryGetUserAsync(email, commandTimeout, cancellationToken);
+            if (result?.NodeUser is NodeUser nodeUser)
             {
-                nodeUsers_Email[email] = (result, stopwatch.Elapsed);
+                nodeUsers_Email[email] = (nodeUser, stopwatch.Elapsed);
             }
 
             return result;
@@ -143,18 +143,18 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="userId">The id.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        /// <returns>The account, or null when there is none or it could not be read.</returns>
-        public async Task<NodeUser?> TryGetUserAsync(int userId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        /// <returns>The answer, holding no account when there is none; null when the accounts could not be read.</returns>
+        public async Task<NodeUserResult?> TryGetUserAsync(int userId, int commandTimeout = 30, CancellationToken cancellationToken = default)
         {
-            if (nodeUsers.TryGetValue(userId, out (NodeUser? NodeUser, TimeSpan At) entry) && stopwatch.Elapsed - entry.At < duration)
+            if (nodeUsers.TryGetValue(userId, out (NodeUser NodeUser, TimeSpan At) entry) && stopwatch.Elapsed - entry.At < duration)
             {
-                return entry.NodeUser;
+                return new NodeUserResult(entry.NodeUser);
             }
 
-            NodeUser? result = await userDirectory.TryGetUserAsync(userId, commandTimeout, cancellationToken);
-            if (result is not null)
+            NodeUserResult? result = await userDirectory.TryGetUserAsync(userId, commandTimeout, cancellationToken);
+            if (result?.NodeUser is NodeUser nodeUser)
             {
-                nodeUsers[userId] = (result, stopwatch.Elapsed);
+                nodeUsers[userId] = (nodeUser, stopwatch.Elapsed);
             }
 
             return result;

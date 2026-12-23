@@ -72,8 +72,13 @@ namespace DiGi.Node.WebAPI.Classes
         [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
         public async Task<IActionResult> GetAsync(CancellationToken cancellationToken = default)
         {
-            NodeUser? nodeUser = await UserAsync(cancellationToken);
-            if (nodeUser is null)
+            NodeUserResult? nodeUserResult = await UserAsync(cancellationToken);
+            if (nodeUserResult is null)
+            {
+                return Unavailable();
+            }
+
+            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to see your notification preferences.");
             }
@@ -109,8 +114,13 @@ namespace DiGi.Node.WebAPI.Classes
         [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
         public async Task<IActionResult> PostAsync([FromBody] JsonObject? jsonObject, CancellationToken cancellationToken = default)
         {
-            NodeUser? nodeUser = await UserAsync(cancellationToken);
-            if (nodeUser is null)
+            NodeUserResult? nodeUserResult = await UserAsync(cancellationToken);
+            if (nodeUserResult is null)
+            {
+                return Unavailable();
+            }
+
+            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to change your notification preferences.");
             }
@@ -187,13 +197,18 @@ namespace DiGi.Node.WebAPI.Classes
         /// Resolves the caller from the user session alone, failing closed (04 §6).
         /// </summary>
         /// <param name="cancellationToken">The cancellation token.</param>
-        /// <returns>The account, or null when there is no session for an existing account - or no user extension to ask.</returns>
-        private async Task<NodeUser?> UserAsync(CancellationToken cancellationToken)
+        /// <returns>The answer, holding no account when there is no session for an existing account; null when the accounts cannot be read or there is no user extension to ask.</returns>
+        private async Task<NodeUserResult?> UserAsync(CancellationToken cancellationToken)
         {
-            string? email = Query.UserEmail(securityKeyManager, tokenRevocationStore, Request.Headers.Authorization);
-            if (email is null || userDirectory is null)
+            if (userDirectory is null)
             {
                 return null;
+            }
+
+            string? email = Query.UserEmail(securityKeyManager, tokenRevocationStore, Request.Headers.Authorization);
+            if (email is null)
+            {
+                return new NodeUserResult((NodeUser?)null);
             }
 
             return await userDirectory.TryGetUserAsync(email, cancellationToken: cancellationToken);

@@ -187,16 +187,15 @@ namespace DiGi.Node.WebAPI.Classes
                 return (null, Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds));
             }
 
-            NodeUser? nodeUser = await userDirectory.TryGetUserAsync(userId, cancellationToken: cancellationToken);
-            if (nodeUser is not null)
+            // An account that cannot be found is told apart from accounts that cannot be read.
+            NodeUserResult? nodeUserResult = await userDirectory.TryGetUserAsync(userId, cancellationToken: cancellationToken);
+            if (nodeUserResult is null)
             {
-                return (nodeUser, null);
+                return (null, Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds));
             }
 
-            // An account that cannot be found is told apart from accounts that cannot be read.
-            List<int>? userIds = await userDirectory.ExistingUserIdsAsync([userId], cancellationToken: cancellationToken);
-            return userIds is null
-                ? (null, Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds))
+            return nodeUserResult.NodeUser is NodeUser nodeUser
+                ? (nodeUser, null)
                 : (null, Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such account."));
         }
 

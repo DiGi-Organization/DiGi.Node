@@ -3709,7 +3709,7 @@ The token that cancels the request\.
 Resolves the caller of a read from a session or a token of the scope `node.read`, failing closed \(04 §6\.1\), and tells which of the two it was\.
 
 ```csharp
-private System.Threading.Tasks.Task<(DiGi.Node.Classes.NodeUser? NodeUser,bool IsSession)> ReaderAsync(System.Threading.CancellationToken cancellationToken);
+private System.Threading.Tasks.Task<(DiGi.Node.Classes.NodeUserResult? NodeUserResult,bool IsSession)> ReaderAsync(System.Threading.CancellationToken cancellationToken);
 ```
 #### Parameters
 
@@ -3720,8 +3720,8 @@ private System.Threading.Tasks.Task<(DiGi.Node.Classes.NodeUser? NodeUser,bool I
 The cancellation token\.
 
 #### Returns
-[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-The account and whether it came from a user session; no account when there is no such credential \- or no user extension to ask\.
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[DiGi\.Node\.Classes\.NodeUserResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuserresult 'DiGi\.Node\.Classes\.NodeUserResult')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer of the account read and whether the credential was a user session\. The answer holds no account when there is no such credential; it is null when the accounts cannot be read or there is no user extension to ask\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserEventsController.SummaryAsync(System.Threading.CancellationToken)'></a>
 
@@ -3751,7 +3751,7 @@ The token that cancels the request\.
 Resolves the caller of a route that takes the user session alone, failing closed \(04 §6\)\.
 
 ```csharp
-private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(System.Threading.CancellationToken cancellationToken);
+private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUserResult?> UserAsync(System.Threading.CancellationToken cancellationToken);
 ```
 #### Parameters
 
@@ -3762,8 +3762,8 @@ private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(Syste
 The cancellation token\.
 
 #### Returns
-[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-The account, or null when there is no session for an existing account \- or no user extension to ask\.
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUserResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuserresult 'DiGi\.Node\.Classes\.NodeUserResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer, holding no account when there is no session for an existing account; null when the accounts cannot be read or there is no user extension to ask\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController'></a>
 
@@ -4015,7 +4015,7 @@ The token that cancels the request\.
 Resolves the caller of a read from a session or a token of the scope `node.read`, failing closed \(04 §6\.1\)\.
 
 ```csharp
-private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> ReaderAsync(System.Threading.CancellationToken cancellationToken);
+private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUserResult?> ReaderAsync(System.Threading.CancellationToken cancellationToken);
 ```
 #### Parameters
 
@@ -4026,8 +4026,8 @@ private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> ReaderAsync(Sys
 The cancellation token\.
 
 #### Returns
-[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-The account, or null when there is no such credential \- or no user extension to ask\.
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUserResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuserresult 'DiGi\.Node\.Classes\.NodeUserResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer, holding no account when there is no such credential; null when the accounts cannot be read or there is no user extension to ask\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.RequestNodeJobCreator()'></a>
 
@@ -4084,7 +4084,7 @@ The token that cancels the request\.
 Resolves the caller of a write from the user session alone, failing closed \(04 §6\)\.
 
 ```csharp
-private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(System.Threading.CancellationToken cancellationToken);
+private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUserResult?> UserAsync(System.Threading.CancellationToken cancellationToken);
 ```
 #### Parameters
 
@@ -4095,8 +4095,8 @@ private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(Syste
 The cancellation token\.
 
 #### Returns
-[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-The account, or null when there is no session for an existing account \- or no user extension to ask\.
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUserResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuserresult 'DiGi\.Node\.Classes\.NodeUserResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer, holding no account when there is no session for an existing account; null when the accounts cannot be read or there is no user extension to ask\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.Wake(System.Collections.Generic.List_System.Guid_,System.Nullable_System.Guid_)'></a>
 
@@ -4253,7 +4253,7 @@ The token that cancels the request\.
 Resolves the caller from a session or a token of the scope `node.read`, failing closed \(04 §6\.1\)\.
 
 ```csharp
-private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(System.Threading.CancellationToken cancellationToken);
+private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUserResult?> UserAsync(System.Threading.CancellationToken cancellationToken);
 ```
 #### Parameters
 
@@ -4264,8 +4264,8 @@ private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(Syste
 The cancellation token\.
 
 #### Returns
-[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-The account, or null when there is no such credential \- or no user extension to ask\.
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUserResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuserresult 'DiGi\.Node\.Classes\.NodeUserResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer, holding no account when there is no such credential; null when the accounts cannot be read or there is no user extension to ask\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController'></a>
 
@@ -4397,7 +4397,7 @@ The token that cancels the request\.
 Resolves the caller of a route of this controller from the user session, failing closed \(04 §6\)\.
 
 ```csharp
-private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(System.Threading.CancellationToken cancellationToken);
+private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUserResult?> UserAsync(System.Threading.CancellationToken cancellationToken);
 ```
 #### Parameters
 
@@ -4408,8 +4408,8 @@ private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(Syste
 The cancellation token\.
 
 #### Returns
-[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-The account, or null when there is no session for an existing account \- or no user extension to ask\.
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUserResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuserresult 'DiGi\.Node\.Classes\.NodeUserResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer, holding no account when there is no session for an existing account; null when the accounts cannot be read or there is no user extension to ask\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserNotificationsController'></a>
 
@@ -4546,7 +4546,7 @@ The token that cancels the request\.
 Resolves the caller from the user session alone, failing closed \(04 §6\)\.
 
 ```csharp
-private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(System.Threading.CancellationToken cancellationToken);
+private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUserResult?> UserAsync(System.Threading.CancellationToken cancellationToken);
 ```
 #### Parameters
 
@@ -4557,8 +4557,8 @@ private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(Syste
 The cancellation token\.
 
 #### Returns
-[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-The account, or null when there is no session for an existing account \- or no user extension to ask\.
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUserResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuserresult 'DiGi\.Node\.Classes\.NodeUserResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer, holding no account when there is no session for an existing account; null when the accounts cannot be read or there is no user extension to ask\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserPackagesController'></a>
 
@@ -4696,7 +4696,7 @@ The token that cancels the request\.
 Resolves the caller from a session or a token of the scope `node.read`, failing closed \(04 §6\.1\)\.
 
 ```csharp
-private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(System.Threading.CancellationToken cancellationToken);
+private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUserResult?> UserAsync(System.Threading.CancellationToken cancellationToken);
 ```
 #### Parameters
 
@@ -4707,8 +4707,8 @@ private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(Syste
 The cancellation token\.
 
 #### Returns
-[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-The account, or null when there is no such credential \- or no user extension to ask\.
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUserResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuserresult 'DiGi\.Node\.Classes\.NodeUserResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer, holding no account when there is no such credential; null when the accounts cannot be read or there is no user extension to ask\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserPairingsController'></a>
 
@@ -4912,7 +4912,7 @@ The cancellation token\.
 Resolves the caller of a route of this controller from the user session, failing closed \(04 §6\)\.
 
 ```csharp
-private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(System.Threading.CancellationToken cancellationToken);
+private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUserResult?> UserAsync(System.Threading.CancellationToken cancellationToken);
 ```
 #### Parameters
 
@@ -4923,8 +4923,8 @@ private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(Syste
 The cancellation token\.
 
 #### Returns
-[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-The account, or null when there is no session for an existing account \- or no user extension to ask\.
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUserResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuserresult 'DiGi\.Node\.Classes\.NodeUserResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer, holding no account when there is no session for an existing account; null when the accounts cannot be read or there is no user extension to ask\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserSettingsController'></a>
 
@@ -5058,7 +5058,7 @@ The refusal, or null for a request without the header\.
 Resolves the caller of a route of this controller from the user session, failing closed \(04 §6\)\. A personal access token is not a session and finds no account\.
 
 ```csharp
-private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(System.Threading.CancellationToken cancellationToken);
+private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUserResult?> UserAsync(System.Threading.CancellationToken cancellationToken);
 ```
 #### Parameters
 
@@ -5069,5 +5069,5 @@ private System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> UserAsync(Syste
 The cancellation token\.
 
 #### Returns
-[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-The account, or null when there is no session for an existing account \- or no user extension to ask\.
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUserResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuserresult 'DiGi\.Node\.Classes\.NodeUserResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer, holding no account when there is no session for an existing account; null when the accounts cannot be read or there is no user extension to ask\.

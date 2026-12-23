@@ -72,7 +72,7 @@ namespace DiGi.Node.PostgreSQL
 
             foreach (int userId in userIds_Existing)
             {
-                if ((await userDirectory.TryGetUserAsync(userId, commandTimeout, cancellationToken))?.Email is not string email)
+                if ((await userDirectory.TryGetUserAsync(userId, commandTimeout, cancellationToken))?.NodeUser?.Email is not string email)
                 {
                     continue;
                 }

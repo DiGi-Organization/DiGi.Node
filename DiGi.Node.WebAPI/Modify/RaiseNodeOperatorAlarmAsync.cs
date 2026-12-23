@@ -38,10 +38,10 @@ namespace DiGi.Node.WebAPI
                 List<NodeUser> nodeUsers = [];
                 foreach (int userId in (operatorUserIds ?? []).Distinct())
                 {
-                    NodeUser? nodeUser = userDirectory is null ? null : await userDirectory.TryGetUserAsync(userId, cancellationToken: cancellationToken);
+                    NodeUserResult? nodeUserResult = userDirectory is null ? null : await userDirectory.TryGetUserAsync(userId, cancellationToken: cancellationToken);
 
                     // An account that cannot be read still gets its event: the copy of its address is for display only.
-                    nodeUsers.Add(nodeUser ?? new NodeUser(userId, null));
+                    nodeUsers.Add(nodeUserResult?.NodeUser ?? new NodeUser(userId, null));
                 }
 
                 NodeAlarmRaiseResult nodeAlarmRaiseResult = await nodePostgreSQLConverter.RaiseNodeAlarmAsync(key, nodeEventSeverity, data, nodeUsers, cancellationToken: cancellationToken);

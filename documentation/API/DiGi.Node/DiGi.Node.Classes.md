@@ -13604,6 +13604,86 @@ public int UserId { get; }
 #### Property Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+<a name='DiGi.Node.Classes.NodeUserResult'></a>
+
+## NodeUserResult Class
+
+The answer of a read of one account that was made: the account, or none when there is no such account\. A read that could not be made has no result at all\.
+
+```csharp
+public class NodeUserResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeUserResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeUserResult.NodeUserResult(DiGi.Node.Classes.NodeUser)'></a>
+
+## NodeUserResult\(NodeUser\) Constructor
+
+Initializes a new instance of the [NodeUserResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUserResult 'DiGi\.Node\.Classes\.NodeUserResult') class\.
+
+```csharp
+public NodeUserResult(DiGi.Node.Classes.NodeUser? nodeUser);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeUserResult.NodeUserResult(DiGi.Node.Classes.NodeUser).nodeUser'></a>
+
+`nodeUser` [NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser')
+
+The account that was found, or null when there is no such account\.
+
+<a name='DiGi.Node.Classes.NodeUserResult.NodeUserResult(DiGi.Node.Classes.NodeUserResult)'></a>
+
+## NodeUserResult\(NodeUserResult\) Constructor
+
+Initializes a new instance of the [NodeUserResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUserResult 'DiGi\.Node\.Classes\.NodeUserResult') class as a copy of another instance\.
+
+```csharp
+public NodeUserResult(DiGi.Node.Classes.NodeUserResult? nodeUserResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeUserResult.NodeUserResult(DiGi.Node.Classes.NodeUserResult).nodeUserResult'></a>
+
+`nodeUserResult` [NodeUserResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUserResult 'DiGi\.Node\.Classes\.NodeUserResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeUserResult.NodeUserResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeUserResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeUserResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUserResult 'DiGi\.Node\.Classes\.NodeUserResult') class from its JSON representation\.
+
+```csharp
+public NodeUserResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeUserResult.NodeUserResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeUserResult.NodeUser'></a>
+
+## NodeUserResult\.NodeUser Property
+
+Gets the account, or null when there is no such account\.
+
+```csharp
+public DiGi.Node.Classes.NodeUser? NodeUser { get; }
+```
+
+#### Property Value
+[NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser')
+
 <a name='DiGi.Node.Classes.NodeUserSettingRequest'></a>
 
 ## NodeUserSettingRequest Class

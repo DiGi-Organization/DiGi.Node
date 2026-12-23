@@ -145,6 +145,7 @@ Derived
 ↳ [NodeStatusOptions](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeStatusOptions 'DiGi\.Node\.Classes\.NodeStatusOptions')  
 ↳ [NodeTaskResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeTaskResult 'DiGi\.Node\.Classes\.NodeTaskResult')  
 ↳ [NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser')  
+↳ [NodeUserResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUserResult 'DiGi\.Node\.Classes\.NodeUserResult')  
 ↳ [NodeUserSettingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUserSettingRequest 'DiGi\.Node\.Classes\.NodeUserSettingRequest')  
 ↳ [PackageEntryPoint](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageEntryPoint 'DiGi\.Node\.Classes\.PackageEntryPoint')  
 ↳ [PackageExecution](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageExecution 'DiGi\.Node\.Classes\.PackageExecution')  
@@ -259,6 +260,7 @@ Derived
 ↳ [NodeStatusOptions](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeStatusOptions 'DiGi\.Node\.Classes\.NodeStatusOptions')  
 ↳ [NodeTaskResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeTaskResult 'DiGi\.Node\.Classes\.NodeTaskResult')  
 ↳ [NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser')  
+↳ [NodeUserResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUserResult 'DiGi\.Node\.Classes\.NodeUserResult')  
 ↳ [NodeUserSettingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUserSettingRequest 'DiGi\.Node\.Classes\.NodeUserSettingRequest')  
 ↳ [PackageEntryPoint](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageEntryPoint 'DiGi\.Node\.Classes\.PackageEntryPoint')  
 ↳ [PackageExecution](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageExecution 'DiGi\.Node\.Classes\.PackageExecution')  
@@ -358,7 +360,7 @@ True when the account may; false when it may not, does not exist or could not be
 Gets the account with an identifier\.
 
 ```csharp
-System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> TryGetUserAsync(int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUserResult?> TryGetUserAsync(int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
@@ -381,8 +383,8 @@ The timeout of a database command in seconds\.
 The cancellation token\.
 
 #### Returns
-[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-The account, or null when there is no such account or it could not be read\.
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeUserResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUserResult 'DiGi\.Node\.Classes\.NodeUserResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer, holding no account when there is no such account; null when the accounts could not be read, which says nothing about any account\.
 
 <a name='DiGi.Node.Interfaces.IUserDirectory.TryGetUserAsync(string,int,System.Threading.CancellationToken)'></a>
 
@@ -391,7 +393,7 @@ The account, or null when there is no such account or it could not be read\.
 Gets the account with an email\.
 
 ```csharp
-System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUser?> TryGetUserAsync(string? email, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+System.Threading.Tasks.Task<DiGi.Node.Classes.NodeUserResult?> TryGetUserAsync(string? email, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
@@ -414,5 +416,5 @@ The timeout of a database command in seconds\.
 The cancellation token\.
 
 #### Returns
-[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-The account, or null when there is no such account or it could not be read\.
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeUserResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUserResult 'DiGi\.Node\.Classes\.NodeUserResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The answer, holding no account when there is no such account; null when the accounts could not be read, which says nothing about any account\.
