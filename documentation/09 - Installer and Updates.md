@@ -244,7 +244,8 @@ looks for `--silent` (D151). If Windows does not tell it, the hook asks.
 **What stays:** Velopack's own log files in `%LOCALAPPDATA%\velopack\` (paths of the program and versions, nothing of the account). `Update.exe` still writes to them after the hook has ended, so the hook cannot delete them.
 
 **A trial build has names of its own** (D152): `DiGi.Node.Trial` instead of `DiGi.Node` at the start of the data folder, the registry values, the node keys, the shared Windows objects and
-the sandbox profiles. So installing and uninstalling a trial never touches the real program beside it.
+the sandbox profiles. So installing and uninstalling a trial never touches the real program beside it. With `-TrialServer` it also talks to a development server
+([16 §10](16%20-%20Interruptions%20and%20Slow%20Networks.md#10-facts-and-gate-checks)).
 
 **Tried on 2026-12-22** with an installed trial (Velopack 1.2.161): a repair over the running tray kept the data; an uninstall ended the tray, asked within 1 s and answered itself after 30 s;
 a silent one took 1 s. Both left no program folder, data folder, `Run` value or notification identity. The trial was not paired: that the server revokes the machine is checked by a fact against the real routes.

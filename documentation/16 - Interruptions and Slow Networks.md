@@ -450,6 +450,16 @@ results are recorded in the phase-1 gate issue ([12](12%20-%20Roadmap.md), issue
 One **measurement** is recorded with them and blocks nothing: after a Windows Update restart with nobody at the PC, whether Windows signs the
 user back in, the tray starts behind the lock screen, and the job resumes (D56).
 
+**The tray for these checks** is a trial build ([09 §7](09%20-%20Installer%20and%20Updates.md#7-uninstall)) made with `PackNode.ps1 -Trial -TrialServer <address>`: it talks to that
+development server, `http://localhost:<port>/` or a private IPv4 address. A normal build always talks to the address compiled into it, and the script refuses the option for a release. In such a trial:
+- The connection is not encrypted: only a test database, on a network you trust.
+- The self-check still tests the real server's address, as in a release, so the computer needs the internet.
+- **Connect** opens the pairing page of the real site, which does not know the code. Approve it on the development server (`POST node/user/pairings/approve`).
+- Start it from Windows or a normal terminal. Started by a packaged desktop app, it inherits that app's redirected `%LOCALAPPDATA%`; a junction there cannot be read even outside the sandbox, so the
+  self-check fails and the machine takes no jobs.
+
+**Tried on 2026-12-23** on one computer: paired with a development server, the self-check passed, and a canary job was downloaded, run and completed.
+
 ## Sources
 - Microsoft Learn: *SetThreadExecutionState*, *ShutdownBlockReasonCreate*, *WM_QUERYENDSESSION*,
   *SystemEvents.PowerModeChanged*, *DeleteAppContainerProfile*, *ReplaceFile*.
