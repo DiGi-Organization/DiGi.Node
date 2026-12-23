@@ -172,7 +172,7 @@ An object artifact carries `_type` names from the network: unsafe deserializatio
    **text**: the server never resolves a type from it and **never constructs an object** to check an upload. A `_type` that is not the first property of
    its object, or appears twice, is refused. A server step declares its types in §7, as a package does in its manifest. `server.upload` has no producer to
    trust, so it accepts only the fixed list in its row.
-2. On **load** in the worker, `DiGi.Node.Runtime` (not package code) deserializes. A top-level element must be one of
+2. On **load**, the worker (not package code) deserializes; the runtime holds only the interfaces (D156). A top-level element must be one of
    the consuming step's declared input types; **every nested `_type`** in the graph must resolve to an
    `ISerializableObject` in an assembly of the step's signed closure, or loading stops before any object is constructed.
    A step that parses artifact bytes itself is refused by the package analysis. A **server step** that reads an artifact (a sink) follows the same
