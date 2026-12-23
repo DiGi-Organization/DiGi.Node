@@ -409,6 +409,13 @@ DiGi projects reference each other through `HintPath`, which **drops transitive 
 3. The pipeline hashes the files, writes `manifest.json`, signs it with the release key (connected only for the signing), and
    uploads with `POST node/admin/packages` (`key` header, `Coding - WebAPI Simple Authorization.md`).
 
+**As built, points 1 and 2 ([DiGi.Maintenance#24](https://github.com/DiGi-Organization/DiGi.Maintenance/issues/24)):** `PublishNodePackage.ps1` and `CheckNodePackage.ps1` in `DiGi.Maintenance/Scripts`.
+- `NodePackage.json` beside the project holds the manifest without the version (the project's), the files and their hashes (the build's). An unknown field is refused.
+- The `.deps.json` is compared with the output and not shipped, because the worker does not read it. Debug and documentation files are left out too.
+- A file that is no library is refused: the worker hands a package only its libraries. Data is an embedded resource or an input.
+- A reference counts as resolved by .NET only when the installed `Microsoft.NETCore.App` 10.0.x has it in that version or a higher one.
+- The same commit with the same libraries gives the same ZIP, so publishing it again is the same package.
+
 **`POST node/admin/packages`** was the first route under `node/admin/`; the operator routes ([04](04%20-%20Node%20Protocol.md#operator-routes-d92), D92) share its key and its configuration. All of them follow that guideline in full:
 - **Deny by default.** The key comes from `[FromHeader(Name = "key")]`, never the query. A missing or unreadable configuration, `Enabled = false`, a blank configured
   key and a blank or wrong supplied key each answer **401**, and one fact covers each, next to the one that accepts.
