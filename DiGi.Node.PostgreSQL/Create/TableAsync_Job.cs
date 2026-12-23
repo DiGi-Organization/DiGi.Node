@@ -78,6 +78,10 @@ namespace DiGi.Node.PostgreSQL
                     memo_key text,
                     input_artifacts text[],
                     output_artifacts text[],
+                    outputs jsonb,
+                    element_index integer,
+                    element_count integer NOT NULL DEFAULT 1,
+                    reused_at timestamptz,
                     CHECK ((preferred_node_id IS NULL) = (preferred_until IS NULL))
                 );
 
@@ -85,7 +89,11 @@ namespace DiGi.Node.PostgreSQL
                     ADD COLUMN IF NOT EXISTS step_id text,
                     ADD COLUMN IF NOT EXISTS memo_key text,
                     ADD COLUMN IF NOT EXISTS input_artifacts text[],
-                    ADD COLUMN IF NOT EXISTS output_artifacts text[];
+                    ADD COLUMN IF NOT EXISTS output_artifacts text[],
+                    ADD COLUMN IF NOT EXISTS outputs jsonb,
+                    ADD COLUMN IF NOT EXISTS element_index integer,
+                    ADD COLUMN IF NOT EXISTS element_count integer NOT NULL DEFAULT 1,
+                    ADD COLUMN IF NOT EXISTS reused_at timestamptz;
 
                 CREATE INDEX IF NOT EXISTS {Constants.IndexName.JobUser} ON {Constants.TableName.Job} (user_id, created_at DESC);
 

@@ -108,8 +108,8 @@ namespace DiGi.Node.PostgreSQL
 
             string commandText_Check = $@"
                 SELECT
-                    (SELECT count(*) FROM {Constants.TableName.Job} WHERE user_id = @user_id AND status < 10),
-                    (SELECT count(*) FROM {Constants.TableName.Job} WHERE user_id = @user_id AND created_at > now() - interval '1 hour'),
+                    {DiGi.Node.PostgreSQL.Query.NodeActiveCountCondition()},
+                    {DiGi.Node.PostgreSQL.Query.NodeHourCountCondition()},
                     EXISTS (SELECT 1 FROM {Constants.TableName.Package} WHERE id = @package_id AND disabled_at IS NULL AND (owner_user_id IS NULL OR owner_user_id = @user_id)),
                     EXISTS (SELECT 1 FROM {Constants.TableName.Package} WHERE id = @package_id AND (@memory_limit_mib IS NULL OR @memory_limit_mib <= COALESCE(memory_max_mib, memory_limit_mib))),
                     @node_id IS NULL OR EXISTS (SELECT 1 FROM {Constants.TableName.NodeAccess} a JOIN {Constants.TableName.Node} n ON n.id = a.node_id
@@ -168,30 +168,7 @@ namespace DiGi.Node.PostgreSQL
                 await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
             }
 
-            // The head start of D57: the first ranked machine the claim itself would give this job to, asked with the
-            // claim's own conditions while the job is still invisible to everybody else.
-            Guid? preferredNodeId = null;
-            if (preferredNodeIds is not null)
-            {
-                foreach (Guid candidateNodeId in preferredNodeIds)
-                {
-                    if (await DiGi.Node.PostgreSQL.Query.HasClaimableNodeJobAsync(npgsqlConnection, candidateNodeId, minimumWindowsBuild, nodeJob.Id, commandTimeout, cancellationToken) == true)
-                    {
-                        preferredNodeId = candidateNodeId;
-                        break;
-                    }
-                }
-            }
-
-            if (preferredNodeId is Guid nodeId_Preferred)
-            {
-                await using NpgsqlCommand npgsqlCommand = new($"UPDATE {Constants.TableName.Job} SET preferred_node_id = @preferred_node_id, preferred_until = now() + @head_start WHERE id = @id;", npgsqlConnection, npgsqlTransaction);
-                npgsqlCommand.CommandTimeout = commandTimeout;
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("id", NpgsqlDbType.Uuid) { Value = nodeJob.Id });
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("preferred_node_id", NpgsqlDbType.Uuid) { Value = nodeId_Preferred });
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("head_start", NpgsqlDbType.Interval) { Value = DiGi.Node.Constants.Duration.HeadStart });
-                await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
-            }
+            Guid? preferredNodeId = await npgsqlConnection.SetNodeJobPreferredNodeAsync(nodeJob.Id, preferredNodeIds, minimumWindowsBuild, commandTimeout, cancellationToken);
 
             NodeEventActor nodeEventActor = nodeJobCreator switch
             {

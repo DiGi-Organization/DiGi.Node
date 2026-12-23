@@ -39,5 +39,10 @@ namespace DiGi.Node.Constants
         /// The list of server keys, signed with a release key.
         /// </summary>
         public const string KeyList = "digi-node-keys";
+
+        /// <summary>
+        /// The definition of a system workflow, signed with a release key.
+        /// </summary>
+        public const string Workflow = "digi-node-workflow";
     }
 }

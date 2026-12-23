@@ -8,5 +8,6 @@
   "NextMinimumVersionAt": null,
   "ReleasesDirectory": null,
   "SolverVersion": null,
-  "ArtifactsDirectory": null
+  "ArtifactsDirectory": null,
+  "WorkflowsDirectory": null
 }

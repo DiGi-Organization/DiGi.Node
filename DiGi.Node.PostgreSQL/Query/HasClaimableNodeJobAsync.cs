@@ -20,10 +20,11 @@ namespace DiGi.Node.PostgreSQL
         /// <param name="nodeId">The identifier of the machine.</param>
         /// <param name="minimumWindowsBuild">The oldest Windows build that may run jobs, or null for no minimum.</param>
         /// <param name="jobId">The one job to ask about, for the head start of D57 (04 §3.4); null asks about every queued job.</param>
+        /// <param name="isStepAllowed">False while the disk of the artifacts is nearly full: no job of a step is given out then (18 §4.6).</param>
         /// <param name="commandTimeout">The timeout of the command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>True when a job could be claimed now, false when none could (a machine that is gone or not ready included); null when the answer is unknown: the table is missing or without a connection.</returns>
-        public static async Task<bool?> HasClaimableNodeJobAsync(this NpgsqlConnection? npgsqlConnection, Guid nodeId, int? minimumWindowsBuild, Guid? jobId = null, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public static async Task<bool?> HasClaimableNodeJobAsync(this NpgsqlConnection? npgsqlConnection, Guid nodeId, int? minimumWindowsBuild, Guid? jobId = null, bool isStepAllowed = true, int commandTimeout = 30, CancellationToken cancellationToken = default)
         {
             if (npgsqlConnection is null)
             {
@@ -148,6 +149,7 @@ namespace DiGi.Node.PostgreSQL
                     npgsqlCommand.Parameters.Add(new NpgsqlParameter("any_machine_age", NpgsqlDbType.Interval) { Value = DiGi.Node.Constants.Duration.AnyMachineAge });
                     npgsqlCommand.Parameters.Add(new NpgsqlParameter("hand_back_hold", NpgsqlDbType.Interval) { Value = DiGi.Node.Constants.Duration.HandBackHold });
                     npgsqlCommand.Parameters.Add(new NpgsqlParameter("runtime_api", NpgsqlDbType.Integer) { Value = runtimeApi });
+                    npgsqlCommand.Parameters.Add(new NpgsqlParameter("step_allowed", NpgsqlDbType.Boolean) { Value = isStepAllowed });
                     npgsqlCommand.Parameters.Add(new NpgsqlParameter("usable_processors", NpgsqlDbType.Integer) { Value = node["logical_processors"] is int logicalProcessors && node["max_cpu_percent"] is short maxCpuPercent ? (int)((long)logicalProcessors * maxCpuPercent / 100) : DBNull.Value });
                     npgsqlCommand.Parameters.Add(new NpgsqlParameter("memory_mib", NpgsqlDbType.Integer) { Value = node["memory_mib"] });
                     npgsqlCommand.Parameters.Add(new NpgsqlParameter("free_disk_gib", NpgsqlDbType.Integer) { Value = node["free_disk_gib"] });

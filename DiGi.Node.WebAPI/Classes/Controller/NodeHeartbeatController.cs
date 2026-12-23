@@ -272,7 +272,7 @@ namespace DiGi.Node.WebAPI.Classes
                 code = DiGi.Node.Constants.NodeErrorCode.UpdateRequired;
             }
 
-            bool jobAvailable = code is null && await nodePostgreSQLConverter.HasClaimableNodeJobAsync(nodeId, nodeConfiguration.MinimumWindowsBuild, cancellationToken: cancellationToken) == true;
+            bool jobAvailable = code is null && await nodePostgreSQLConverter.HasClaimableNodeJobAsync(nodeId, nodeConfiguration.MinimumWindowsBuild, nodeServiceState.StorageState != DiGi.Node.Enums.NodeStorageState.Full, cancellationToken: cancellationToken) == true;
 
             List<NodeJobCancellation>? nodeJobCancellations = await nodePostgreSQLConverter.NodeJobCancellationsAsync(nodeId, nodeHeldJobs, cancellationToken: cancellationToken);
             if (nodeJobCancellations is null)

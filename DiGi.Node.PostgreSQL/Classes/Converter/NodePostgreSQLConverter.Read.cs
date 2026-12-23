@@ -274,10 +274,11 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// </summary>
         /// <param name="nodeId">The identifier of the machine.</param>
         /// <param name="minimumWindowsBuild">The oldest Windows build that may run jobs, or null for no minimum.</param>
+        /// <param name="isStepAllowed">False while the disk of the artifacts is nearly full: no job of a step is given out then (18 §4.6).</param>
         /// <param name="commandTimeout">The timeout of the command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>True when a job could be claimed now, false when none could (a machine that is gone or not ready included); null when the answer is unknown: the table is missing or without a connection.</returns>
-        public async Task<bool?> HasClaimableNodeJobAsync(Guid nodeId, int? minimumWindowsBuild, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public async Task<bool?> HasClaimableNodeJobAsync(Guid nodeId, int? minimumWindowsBuild, bool isStepAllowed = true, int commandTimeout = 30, CancellationToken cancellationToken = default)
         {
             await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
             if (npgsqlConnection is null)
@@ -286,7 +287,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await DiGi.Node.PostgreSQL.Query.HasClaimableNodeJobAsync(npgsqlConnection, nodeId, minimumWindowsBuild, null, commandTimeout, cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.HasClaimableNodeJobAsync(npgsqlConnection, nodeId, minimumWindowsBuild, null, isStepAllowed, commandTimeout, cancellationToken);
         }
 
         /// <summary>

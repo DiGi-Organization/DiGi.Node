@@ -40,6 +40,9 @@ namespace DiGi.Node.WebAPI.Classes
         [JsonInclude, JsonPropertyName(nameof(ArtifactsDirectory))]
         private readonly string? artifactsDirectory;
 
+        [JsonInclude, JsonPropertyName(nameof(WorkflowsDirectory))]
+        private readonly string? workflowsDirectory;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeConfiguration"/> class.
         /// </summary>
@@ -53,6 +56,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="releasesDirectory">The folder of the published releases, absolute or relative to the folder of the extension.</param>
         /// <param name="solverVersion">The solver version the server checks results with, or null to leave the solver versions alone.</param>
         /// <param name="artifactsDirectory">The folder of the artifacts, absolute or relative to the folder of the extension, or null to take and give none.</param>
+        /// <param name="workflowsDirectory">The folder of the signed workflow definitions, absolute or relative to the folder of the extension, or null to offer none.</param>
         public NodeConfiguration(
             bool enabled,
             IEnumerable<int>? operatorUserIds,
@@ -63,7 +67,8 @@ namespace DiGi.Node.WebAPI.Classes
             DateTimeOffset? nextMinimumVersionAt,
             string? releasesDirectory,
             int? solverVersion = null,
-            string? artifactsDirectory = null)
+            string? artifactsDirectory = null,
+            string? workflowsDirectory = null)
             : base()
         {
             this.enabled = enabled;
@@ -76,6 +81,7 @@ namespace DiGi.Node.WebAPI.Classes
             this.releasesDirectory = releasesDirectory;
             this.solverVersion = solverVersion;
             this.artifactsDirectory = artifactsDirectory;
+            this.workflowsDirectory = workflowsDirectory;
         }
 
         /// <summary>
@@ -97,6 +103,7 @@ namespace DiGi.Node.WebAPI.Classes
                 releasesDirectory = nodeConfiguration.releasesDirectory;
                 solverVersion = nodeConfiguration.solverVersion;
                 artifactsDirectory = nodeConfiguration.artifactsDirectory;
+                workflowsDirectory = nodeConfiguration.workflowsDirectory;
             }
         }
 
@@ -168,5 +175,11 @@ namespace DiGi.Node.WebAPI.Classes
         /// </summary>
         [JsonIgnore]
         public string? ArtifactsDirectory => artifactsDirectory;
+
+        /// <summary>
+        /// Gets the folder of the signed workflow definitions, absolute or relative to the folder of the extension, or null to offer none (18 §5.6).
+        /// </summary>
+        [JsonIgnore]
+        public string? WorkflowsDirectory => workflowsDirectory;
     }
 }

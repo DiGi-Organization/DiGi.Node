@@ -233,6 +233,12 @@ The machine or the package does not exist for this account\.
 
 The request is not complete or not allowed\.
 
+<a name='DiGi.Node.PostgreSQL.Enums.NodeInsertOutcome.QuotaExceeded'></a>
+
+`QuotaExceeded` 8
+
+The stored files of the account would exceed their limit\.
+
 <a name='DiGi.Node.PostgreSQL.Enums.NodeSettingChangeOutcome'></a>
 
 ## NodeSettingChangeOutcome Enum

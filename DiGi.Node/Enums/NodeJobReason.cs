@@ -162,5 +162,30 @@ namespace DiGi.Node.Enums
         /// The job needed more than its own memory limit.
         /// </summary>
         [Description("Memory limit")] MemoryLimit = 30,
+
+        /// <summary>
+        /// The step of the workflow would make more jobs than allowed.
+        /// </summary>
+        [Description("Fan-out limit exceeded")] FanOutLimitExceeded = 31,
+
+        /// <summary>
+        /// The workflow did not end before its deadline.
+        /// </summary>
+        [Description("Deadline exceeded")] DeadlineExceeded = 32,
+
+        /// <summary>
+        /// More elements of a step failed than the workflow allows.
+        /// </summary>
+        [Description("Step failed")] StepFailed = 33,
+
+        /// <summary>
+        /// The collection a step runs over was empty.
+        /// </summary>
+        [Description("Empty collection")] EmptyCollection = 34,
+
+        /// <summary>
+        /// The file of an artifact is gone from the server.
+        /// </summary>
+        [Description("Artifact missing")] ArtifactMissing = 35,
     }
 }

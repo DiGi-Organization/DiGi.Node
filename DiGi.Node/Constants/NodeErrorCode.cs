@@ -114,5 +114,10 @@ namespace DiGi.Node.Constants
         /// The artifact is known, but its file is gone from the server (410, 05 §1.3).
         /// </summary>
         public const string FileMissing = "FileMissing";
+
+        /// <summary>
+        /// A step of the workflow would make more jobs than allowed (400, 18 §5.3).
+        /// </summary>
+        public const string FanOutLimitExceeded = "FanOutLimitExceeded";
     }
 }

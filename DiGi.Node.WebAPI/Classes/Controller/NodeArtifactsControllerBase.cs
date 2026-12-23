@@ -373,17 +373,17 @@ namespace DiGi.Node.WebAPI.Classes
             }
 
             List<NodeSettingResult>? nodeSettingResults = await nodePostgreSQLConverter.NodeSettingResultsAsync(userId, cancellationToken: cancellationToken);
-            if (nodeSettingResults is null || await nodePostgreSQLConverter.NodeArtifactBytesAsync(cancellationToken: cancellationToken) is not long usedBytes)
+            if (nodeSettingResults is null)
             {
                 return (null, 0, null, Unavailable(DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable));
             }
 
-            if (nodeArtifactDisk.Space(directory) is not (long freeBytes, long totalBytes))
+            NodeStorageState nodeStorageState = await nodePostgreSQLConverter.MeasureNodeStorageAsync(nodeServiceState, nodeArtifactDisk, nodeSettingResults, cancellationToken);
+            if (nodeStorageState == NodeStorageState.Undefined)
             {
                 return (null, 0, null, Unavailable());
             }
 
-            NodeStorageState nodeStorageState = DiGi.Node.Query.NodeStorageState(usedBytes, freeBytes, totalBytes, Setting(nodeSettingResults, "artifacts.totalGB", 100), Setting(nodeSettingResults, "artifacts.floorGB", 50), Setting(nodeSettingResults, "artifacts.floorPercent", 10));
             if (nodeStorageState != NodeStorageState.Available && !(isJob && nodeStorageState == NodeStorageState.Limited))
             {
                 Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "{Type}: an upload was refused, the storage is {State}.", GetType().Name, nodeStorageState.ToString());

@@ -12,7 +12,7 @@ namespace DiGi.Node.WebAPI
     public static partial class Modify
     {
         /// <summary>
-        /// Runs one pass of the timer (17 §7.2): old script versions, the sweeps of 05 §4 for everybody, lapsed keys and the events only time causes, the pending mail, once a day the account reconciliation, unused machines and retention, and the unfinished uploads.
+        /// Runs one pass of the timer (17 §7.2): old script versions, the sweeps of 05 §4 for everybody, lapsed keys and the events only time causes, the pending mail, the running workflows, once a day the account reconciliation, unused machines and retention, and the unfinished uploads.
         /// <para>Only one pass runs at a time, also across hosts. While the node features are off only the daily work and the clean-up of uploads run. In the startup grace no lease and no window ends and no machine is told about. While everything is stopped nobody is told that a job cannot start or waits.</para>
         /// </summary>
         /// <param name="nodePostgreSQLConverter">The database of the service.</param>
@@ -22,6 +22,7 @@ namespace DiGi.Node.WebAPI
         /// <param name="nodeMailSender">The seam to the mail queue.</param>
         /// <param name="userDirectory">The accounts of the platform, or null; without it no account is reconciled.</param>
         /// <param name="timeProvider">The clock.</param>
+        /// <param name="nodeArtifactDisk">The measure of the disk the artifacts lie on, or null to leave the state of the storage as it is.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>True when the pass finished; false when another pass runs or the database is not available.</returns>
         public static async Task<bool> RunNodeSweepAsync(
@@ -32,6 +33,7 @@ namespace DiGi.Node.WebAPI
             INodeMailSender nodeMailSender,
             IUserDirectory? userDirectory,
             TimeProvider timeProvider,
+            NodeArtifactDisk? nodeArtifactDisk = null,
             CancellationToken cancellationToken = default)
         {
             // Read first: switching the service on again restarts the grace.
@@ -69,6 +71,32 @@ namespace DiGi.Node.WebAPI
                     await nodePostgreSQLConverter.InsertNodeLongWaitingJobEventsAsync(cancellationToken: cancellationToken);
                     await nodePostgreSQLConverter.InsertNodeCannotStartEventsAsync(nodeServiceState, nodeHeartbeatSignal, timeProvider, cancellationToken);
                 }
+
+                List<NodeSettingResult>? nodeSettingResults = await nodePostgreSQLConverter.NodeSettingResultsAsync(null, cancellationToken: cancellationToken);
+                if (nodeArtifactDisk is not null)
+                {
+                    await nodePostgreSQLConverter.MeasureNodeStorageAsync(nodeServiceState, nodeArtifactDisk, nodeSettingResults, cancellationToken);
+                }
+
+                // Whatever a signal did not bring forward: a job that expired, a stop that ended, a restart of the service.
+                foreach (Guid workflowId in await nodePostgreSQLConverter.ActiveNodeWorkflowIdsAsync(cancellationToken: cancellationToken) ?? [])
+                {
+                    try
+                    {
+                        await nodePostgreSQLConverter.RunNodeWorkflowAsync(nodeServiceState, nodeHeartbeatSignal, timeProvider, workflowId, cancellationToken);
+                    }
+                    catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                    {
+                        throw;
+                    }
+                    catch (Exception exception)
+                    {
+                        // One workflow that cannot go on must not hold up the others.
+                        Serilog.Modify.Log(exception, "{Method}: workflow {WorkflowId} could not be advanced", nameof(RunNodeSweepAsync), workflowId);
+                    }
+                }
+
+                await nodePostgreSQLConverter.ReleaseNodeWorkflowArtifactsAsync(nodeSettingResults, cancellationToken: cancellationToken);
 
                 List<(NodeUser NodeUser, List<NodeEvent> NodeEvents)>? pending = await nodePostgreSQLConverter.NodePendingMailEventsAsync(cancellationToken: cancellationToken);
                 foreach ((NodeUser nodeUser, List<NodeEvent> nodeEvents) in pending ?? [])

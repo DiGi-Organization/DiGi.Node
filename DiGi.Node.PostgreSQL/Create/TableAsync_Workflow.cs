@@ -29,6 +29,7 @@ namespace DiGi.Node.PostgreSQL
                     definition_hash text NOT NULL,
                     definition jsonb NOT NULL,
                     parameters jsonb,
+                    input_artifacts text[],
                     target smallint NOT NULL,
                     node_id uuid,
                     status smallint NOT NULL,
@@ -42,6 +43,7 @@ namespace DiGi.Node.PostgreSQL
                     finished_at timestamptz
                 );
 
+                ALTER TABLE {Constants.TableName.Workflow} ADD COLUMN IF NOT EXISTS input_artifacts text[];
                 CREATE INDEX IF NOT EXISTS {Constants.IndexName.WorkflowOwner} ON {Constants.TableName.Workflow} (owner_user_id, created_at DESC);
 
                 CREATE UNIQUE INDEX IF NOT EXISTS {Constants.IndexName.WorkflowRequest} ON {Constants.TableName.Workflow} (owner_user_id, request_id) WHERE request_id IS NOT NULL;

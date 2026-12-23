@@ -81,6 +81,19 @@ public static class DirectoryName
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → DirectoryName
 ### Fields
 
+<a name='DiGi.Node.WebAPI.Constants.DirectoryName.SplitPrefix'></a>
+
+## DirectoryName\.SplitPrefix Field
+
+The beginning of the name of a folder, beside those of the uploads, in which a collection is taken apart\.
+
+```csharp
+public const string SplitPrefix = "split-";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.WebAPI.Constants.DirectoryName.Uploads'></a>
 
 ## DirectoryName\.Uploads Field

@@ -1186,6 +1186,19 @@ public const string ExpiredToken = "expired_token";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Constants.NodeErrorCode.FanOutLimitExceeded'></a>
+
+## NodeErrorCode\.FanOutLimitExceeded Field
+
+A step of the workflow would make more jobs than allowed \(400, 18 §5\.3\)\.
+
+```csharp
+public const string FanOutLimitExceeded = "FanOutLimitExceeded";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.NodeErrorCode.FileMissing'></a>
 
 ## NodeErrorCode\.FileMissing Field
@@ -1545,6 +1558,19 @@ Asking for a session\.
 
 ```csharp
 public const string Session = "digi-node-session";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.SignaturePurpose.Workflow'></a>
+
+## SignaturePurpose\.Workflow Field
+
+The definition of a system workflow, signed with a release key\.
+
+```csharp
+public const string Workflow = "digi-node-workflow";
 ```
 
 #### Field Value

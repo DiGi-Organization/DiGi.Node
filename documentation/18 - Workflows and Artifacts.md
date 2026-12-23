@@ -238,14 +238,21 @@ the Nodes tab; users choose one and fill in its parameters. User-composed workfl
 
 In the code (`NodeWorkflow`) the definition holds the JSON Schema of the parameters and not their values, because it is signed once and the values come with each
 request (§5.6). `inputs` and `failurePolicy` are lists whose entries carry the name or the step id. `Query.NodeWorkflowErrors` checks a definition; what is bound to
-a parameter is known only at the start, so its type is checked there.
+a parameter is known only at the start, so its type is checked there. A parameter that names artifacts holds one id as a text, or several as a list; the prefix `sha256:` may be left out.
+A text `$params.name` anywhere in the `parameters` of a step becomes the value as it was written. When that value was not given, the member is left out, and the schema of the package decides whether it may be missing.
+
+The definitions lie in the folder `WorkflowsDirectory` of `Node.json` (relative to the folder of the extension, or absolute), one `NodeSignedContent` per `*.json`, signed for the purpose `digi-node-workflow`.
+A file that is damaged, signed by another key or for another purpose, or repeats a name and version is logged and left out, and so is a definition whose packages are unknown or do not fit together. Without the folder
+no workflow is offered. The script that signs a definition comes with the first definition.
 
 ### 5.2 Map and reduce
 - **`map`** fans a step out over the elements of a collection artifact: one job per `batchSize` elements.
 - **Map elements are artifacts.** When the server expands a map, it splits the collection into one artifact per
   element (content-addressed), and a job's input is the ordered list of its batch's element hashes, so it downloads only its own elements. There is no batch
   artifact, so a different `batchSize` never changes what a memoised element is (§5.4).
-- **An empty map** fails the workflow, unless the step declares `allowEmpty: true` (then its reduce receives an empty list).
+- **How a collection is split:** the server streams it and writes each element exactly as it stands in the text, inside a list of its own, so the id of an element (§4.1) follows from its bytes alone.
+  The files are written to a folder `split-…` below the uploads first; the sweep deletes one that a crash left after a day. A collection whose file is gone or damaged ends the workflow with `ArtifactMissing`.
+- **An empty map** fails the workflow (`EmptyCollection`), unless the step declares `allowEmpty: true` (then its reduce receives an empty list).
 - **Reduce** is any step whose input binds `step.output[*]`: it becomes ready when every mapped job is in a terminal
   state. Its input carries `ExpectedCount` and `ActualCount`, and the results page shows both, so a reduce over fewer
   elements is never silent.
@@ -258,7 +265,10 @@ a parameter is known only at the start, so its type is checked there.
   in the same transaction that records the input, together with the events. The user is told about the workflow as a whole, not about each of its jobs ([17 §3.5](17%20-%20User%20Information%20and%20Notifications.md#35-workflows), D25).
 - From then on a job is an ordinary job: claim, lease, renewal, `Interrupted`, resume, checkpoints and the outbox all
   apply unchanged ([04](04%20-%20Node%20Protocol.md), [16](16%20-%20Interruptions%20and%20Slow%20Networks.md)). Its
-  `inputJson` carries the artifact hashes and the parameters; completion carries the output hashes.
+  `inputJson` is a `NodeStepRequest`: `ParametersJson`, and for each input its `Name`, `Kind`, `ExpectedCount`, `ActualCount` (both count elements) and `Sha256s`, for files also `FileNames` and `MediaTypes`.
+  The server knows the outputs from the commits of the claim (§4.2), so the completion does not repeat them. When a declared output is missing, or a `count: "one"` output came twice, the job ends `Failed` with `OutputMismatch`.
+- **What moves a workflow forward:** its start and the end of each of its jobs signal a background service, which expands every step that is ready. A signal can be lost with the process, so the timer of `NodeSweepService` visits
+  all running workflows too. Every step forward holds a lock on the row of the workflow, so doing it twice changes nothing.
 - **Limits (D87, [04 §8](04%20-%20Node%20Protocol.md#8-limits-enforced-in-code-not-by-prompt)).** A workflow counts as **one** job in the limits of its account and of an AI model; the jobs it
   creates do not count. Its own limits are 5 running workflows per account and **2,000 jobs per mapped step**, both
   settings ([24 §2](24%20-%20Settings.md#2-for-the-superuser)); the second default is set again from the P0 figures. When the number follows from the parameters, a larger workflow is refused
@@ -276,7 +286,8 @@ For a step whose manifest says `deterministic: true`, the server computes
 `memoKey = SHA-256(package hash, tool hashes, canonical parameters, input artifact hashes in input-name order)`.
 If a finished job with the same `memoKey` exists for the same account and its outputs are still stored, the server
 reuses its outputs instead of creating a job, and the job list shows "Reused from <date>". The lookup and the renewal of
-the reused outputs' `expires_at` happen in one transaction, so the retention sweep cannot delete them in between.
+the reused outputs' `expires_at` happen in one transaction, so the retention sweep cannot delete them in between. "Still stored" includes the files: a result whose file is gone from the disk is computed again.
+The reused result is a job row that ended at once, with `reused_at` set to the time the result was first made.
 Numbers in the parameters count as they are written (`1` and `1.0` give two keys), so a difference in writing costs a run and never gives a wrong result.
 Memoisation never crosses accounts: a cache hit would tell one user what another user computed. The key needs no
 separate library or serializer version: the package hash covers the step's closure and its declared types.
@@ -287,7 +298,7 @@ separate library or serializer version: the package hash covers the step's closu
   - **Within the limit** the next step gets the good elements, and the workflow ends as finished with a warning that counts the failed ones.
   - **Beyond it** the cause is probably general, so the workflow fails at once, its waiting jobs are cancelled and no sink runs. The results that are
     already there become final outputs of the workflow (90 days), so finished work is not lost.
-  - The details list every failed element with its reason in plain words (for a tile also its buildings).
+  - The details list the failed elements with their reason in plain words (for a tile also its buildings), at most 200 per step. Real failures come before the jobs that were cancelled because of them.
 - **Run the missing ones again** starts a new run of the same workflow. A source with `skipExisting` leaves out what is stored, and memoisation (§5.4) reuses what is
   not stored but finished.
 - **Deadline:** every workflow has a wall-clock limit (default 7 days, a setting). At the deadline the server
@@ -318,13 +329,15 @@ part and commit routes below it (a declared output, by its name). The upload rou
 
 | Answer | When |
 |---|---|
+| 200 `NodeWorkflowDefinitionsResult`, `NodeWorkflowStateResult` (start, cancel), `NodeWorkflowsResult`, `NodeWorkflowDetailsResult` | Done. A start is answered before the first job exists. Another start with the same `requestId` gives the same workflow |
 | 200 `NodeArtifactUploadResult` (start), 204 (part, pin), 200 `NodeArtifactResult` (commit) | Done. A part may be sent again until the commit, and a commit may be repeated with the same answer |
 | 200, 206 or 304 (download) | The gzip file (`application/gzip`, `<file name>.gz` or `<sha256>.gz`, always an attachment), with `ETag` = `stored_sha256` and `Range` |
 | 400 `InvalidRequest` | A request, a part or a content that breaks a rule; the content also deletes its upload |
 | 404 `NotFound` | Not there, or not the caller's: the same answer for both |
-| 409 `Conflict`, `QuotaExceeded`, `OutputLimitExceeded` | A part is missing or the upload is committed; the account's quota (§4.3); `limits.outputMiB` of the package (§3.2) |
+| 409 `FanOutLimitExceeded` | More jobs than a mapped step may have (§5.3) |
+| 409 `Conflict`, `QuotaExceeded`, `OutputLimitExceeded` | A part is missing or the upload is committed, the `requestId` was used for another request, or the workflow to cancel has ended; the account's quota (§4.3); `limits.outputMiB` of the package (§3.2) |
 | 410 `FileMissing` | The row is there but the file is gone from the disk ([05 §1.3](05%20-%20Database.md#13-backup-and-restore-later-prepared-now-d89)). An upload of the same content brings it back |
-| 413 `PayloadTooLarge`, 429 `RateLimited` | A size of §4.1 or §4.2; too many unfinished uploads |
+| 413 `PayloadTooLarge`, 429 `RateLimited` | A size of §4.1 or §4.2; too many unfinished uploads, or too many running workflows (§5.3) |
 | 503 `StorageFull`, `ArtifactsUnavailable` | §4.6; no folder is configured or it does not answer |
 
 The kill switch and the emergency stop close the user routes. The routes of a job stay open, so running jobs can finish.
@@ -436,16 +449,16 @@ Tables in schema `node` ([05](05%20-%20Database.md)), built in `DiGi.Node.Postgr
 | `node.artifact` | `sha256` (PK, the id of §4.1), `kind` (`Undefined = 0`, `Object = 1`, `File = 2`), `type_names text[]`, `element_count`, `stored_sha256`, `stored_bytes`, `content_bytes`, `created_at` (the blob; no owner) |
 | `node.artifact_upload` | `id uuid` (PK), `user_id`, `job_id NULL`, `claim_id NULL`, `output_name NULL`, `kind`, `sha256` (as promised), `media_type NULL`, `file_name NULL` (for the reference the commit makes), `parts jsonb` (number, size, unpacked size, hash), `updated_at`, `committed_at NULL` (§4.2); indexes `(user_id)` and `(updated_at)` |
 | `node.artifact_ref` | `owner_user_id` (no FK; the reconciliation sweep expires a deleted account's references, [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)) + `sha256` (PK together), `media_type NULL`, `file_name NULL`, `workflow_id NULL`, `role` (`NodeArtifactRole`: `Input = 1`, `Intermediate = 2`, `Output = 3`), `expires_at NULL`, `pinned` |
-| `node.workflow` | `id`, `owner_user_id` (with the e-mail copy), `request_id NULL` (unique per owner), `definition_hash`, `definition jsonb`, `parameters jsonb NULL` (the values of this run; the definition holds only their schema, §5.1), `target` and `node_id NULL` (as in `node.job`; the jobs of a later step need them), `status` (`NodeWorkflowStatus`: `Running = 3`, `AwaitingApproval = 6` for a model's request, D115, `Succeeded = 10`, `Failed = 11`, `Canceled = 12`), `reason` (`NodeJobReason`, why it ended), `reserved_bytes`, `created_by`, `access_token_id`, `permission`, `allowed_node_ids` (all four as in `node.job`), `created_at`, `finished_at` |
+| `node.workflow` | `id`, `owner_user_id` (with the e-mail copy), `request_id NULL` (unique per owner), `definition_hash`, `definition jsonb`, `parameters jsonb NULL` (the values of this run; the definition holds only their schema, §5.1), `target` and `node_id NULL` (as in `node.job`; the jobs of a later step need them), `status` (`NodeWorkflowStatus`: `Running = 3`, `AwaitingApproval = 6` for a model's request, D115, `Succeeded = 10`, `Failed = 11`, `Canceled = 12`), `reason` (`NodeJobReason`, why it ended), `reserved_bytes`, `input_artifacts text[]` (what the parameters name, so it stays while the workflow runs), `created_by`, `access_token_id`, `permission`, `allowed_node_ids` (all four as in `node.job`), `created_at`, `finished_at` |
 | `node.workflow_step` | `workflow_id` + `step_id` (PK together; a step goes with its workflow), `package_hash NULL` (a server step has none), `status` (`NodeWorkflowStepStatus`: `Waiting = 1`, `Running = 3`, `Succeeded = 10`, `Failed = 11`, `Canceled = 12`), `memo_key NULL`, `failed_count`, `total_count NULL` (unknown before the step expands) |
-| `node.job` (changed) | adds `workflow_id NULL`, `step_id NULL`, `memo_key NULL`, `input_artifacts text[]`, `output_artifacts text[]` |
+| `node.job` (changed) | adds `workflow_id NULL`, `step_id NULL`, `memo_key NULL`, `input_artifacts text[]`, `output_artifacts text[]`, `outputs jsonb` (the hashes by the name of the output), `element_index NULL` and `element_count` (the first element of the job and how many it has), `reused_at NULL` (§5.4) |
 
 - **The numbers of the two statuses are those of `NodeJobStatus`,** so `status < 10` means "not ended" in all three tables.
 - **`sha256` names a file,** so `node.artifact` and `node.artifact_upload` take only 64 lower-case hexadecimal digits (`CHECK`).
 - **`node.artifact_ref.sha256` is a foreign key,** so a blob's row cannot be deleted while an account refers to it, also when the reference is made while the sweep runs.
 - **`workflow_id` in `node.job` and `node.artifact_ref` has no foreign key,** because jobs and pinned outputs have retention periods of their own.
 
-A reference's `expires_at` is set when its workflow reaches a terminal state; the retention sweep in `NodeSweepService`
+A reference has no `expires_at` while a running workflow of its account uses it, and gets one when the workflow reaches a terminal state; the retention sweep in `NodeSweepService`
 (D26) deletes expired references and then blobs with no reference left.
 
 ## 11. Limitations

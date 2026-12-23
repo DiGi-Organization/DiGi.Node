@@ -13944,6 +13944,299 @@ public int StartGraceSeconds { get; set; }
 #### Property Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+<a name='DiGi.Node.Classes.NodeStepRequest'></a>
+
+## NodeStepRequest Class
+
+The input of a job that runs a step: its parameters and, for each input, the ids of its artifacts\. The server makes it; the machine downloads the artifacts with the token of the job\.
+
+```csharp
+public class NodeStepRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeStepRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeStepRequest.NodeStepRequest(DiGi.Node.Classes.NodeStepRequest)'></a>
+
+## NodeStepRequest\(NodeStepRequest\) Constructor
+
+Initializes a new instance of the [NodeStepRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeStepRequest 'DiGi\.Node\.Classes\.NodeStepRequest') class as a copy of another instance\.
+
+```csharp
+public NodeStepRequest(DiGi.Node.Classes.NodeStepRequest? nodeStepRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeStepRequest.NodeStepRequest(DiGi.Node.Classes.NodeStepRequest).nodeStepRequest'></a>
+
+`nodeStepRequest` [NodeStepRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeStepRequest 'DiGi\.Node\.Classes\.NodeStepRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeStepRequest.NodeStepRequest(string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeStepRequestInput_)'></a>
+
+## NodeStepRequest\(string, IEnumerable\<NodeStepRequestInput\>\) Constructor
+
+Initializes a new instance of the [NodeStepRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeStepRequest 'DiGi\.Node\.Classes\.NodeStepRequest') class\.
+
+```csharp
+public NodeStepRequest(string? parametersJson, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeStepRequestInput>? nodeStepRequestInputs);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeStepRequest.NodeStepRequest(string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeStepRequestInput_).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The parameters of the step as JSON text, checked against the schema of its manifest\.
+
+<a name='DiGi.Node.Classes.NodeStepRequest.NodeStepRequest(string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeStepRequestInput_).nodeStepRequestInputs'></a>
+
+`nodeStepRequestInputs` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeStepRequestInput](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeStepRequestInput 'DiGi\.Node\.Classes\.NodeStepRequestInput')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The inputs of the step\.
+
+<a name='DiGi.Node.Classes.NodeStepRequest.NodeStepRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeStepRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeStepRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeStepRequest 'DiGi\.Node\.Classes\.NodeStepRequest') class from its JSON representation\.
+
+```csharp
+public NodeStepRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeStepRequest.NodeStepRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeStepRequest.Inputs'></a>
+
+## NodeStepRequest\.Inputs Property
+
+Gets the inputs of the step\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeStepRequestInput>? Inputs { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeStepRequestInput](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeStepRequestInput 'DiGi\.Node\.Classes\.NodeStepRequestInput')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeStepRequest.ParametersJson'></a>
+
+## NodeStepRequest\.ParametersJson Property
+
+Gets the parameters of the step as JSON text, checked against the schema of its manifest\.
+
+```csharp
+public string? ParametersJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput'></a>
+
+## NodeStepRequestInput Class
+
+One input of a job that runs a step\. The lists run in parallel: the same place in each belongs to the same artifact\.
+
+```csharp
+public class NodeStepRequestInput : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeStepRequestInput
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.NodeStepRequestInput(DiGi.Node.Classes.NodeStepRequestInput)'></a>
+
+## NodeStepRequestInput\(NodeStepRequestInput\) Constructor
+
+Initializes a new instance of the [NodeStepRequestInput](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeStepRequestInput 'DiGi\.Node\.Classes\.NodeStepRequestInput') class as a copy of another instance\.
+
+```csharp
+public NodeStepRequestInput(DiGi.Node.Classes.NodeStepRequestInput? nodeStepRequestInput);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.NodeStepRequestInput(DiGi.Node.Classes.NodeStepRequestInput).nodeStepRequestInput'></a>
+
+`nodeStepRequestInput` [NodeStepRequestInput](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeStepRequestInput 'DiGi\.Node\.Classes\.NodeStepRequestInput')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.NodeStepRequestInput(string,DiGi.Node.Enums.NodeArtifactKind,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_)'></a>
+
+## NodeStepRequestInput\(string, NodeArtifactKind, int, int, IEnumerable\<string\>, IEnumerable\<string\>, IEnumerable\<string\>\) Constructor
+
+Initializes a new instance of the [NodeStepRequestInput](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeStepRequestInput 'DiGi\.Node\.Classes\.NodeStepRequestInput') class\.
+
+```csharp
+public NodeStepRequestInput(string? name, DiGi.Node.Enums.NodeArtifactKind nodeArtifactKind, int expectedCount, int actualCount, System.Collections.Generic.IEnumerable<string>? sha256s, System.Collections.Generic.IEnumerable<string>? fileNames, System.Collections.Generic.IEnumerable<string>? mediaTypes);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.NodeStepRequestInput(string,DiGi.Node.Enums.NodeArtifactKind,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the input in the manifest of the package\.
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.NodeStepRequestInput(string,DiGi.Node.Enums.NodeArtifactKind,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).nodeArtifactKind'></a>
+
+`nodeArtifactKind` [NodeArtifactKind](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeArtifactKind 'DiGi\.Node\.Enums\.NodeArtifactKind')
+
+The kind of the artifacts\.
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.NodeStepRequestInput(string,DiGi.Node.Enums.NodeArtifactKind,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).expectedCount'></a>
+
+`expectedCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of elements there should be\.
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.NodeStepRequestInput(string,DiGi.Node.Enums.NodeArtifactKind,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).actualCount'></a>
+
+`actualCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of elements there are\. It is lower when elements of a mapped step failed within the limit of the workflow\.
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.NodeStepRequestInput(string,DiGi.Node.Enums.NodeArtifactKind,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).sha256s'></a>
+
+`sha256s` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The ids of the artifacts, in their order\.
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.NodeStepRequestInput(string,DiGi.Node.Enums.NodeArtifactKind,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).fileNames'></a>
+
+`fileNames` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The file names, empty where a file has none, or null for objects\.
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.NodeStepRequestInput(string,DiGi.Node.Enums.NodeArtifactKind,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).mediaTypes'></a>
+
+`mediaTypes` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The media types, or null for objects\.
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.NodeStepRequestInput(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeStepRequestInput\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeStepRequestInput](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeStepRequestInput 'DiGi\.Node\.Classes\.NodeStepRequestInput') class from its JSON representation\.
+
+```csharp
+public NodeStepRequestInput(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.NodeStepRequestInput(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.ActualCount'></a>
+
+## NodeStepRequestInput\.ActualCount Property
+
+Gets the number of elements there are\. It is lower when elements of a mapped step failed within the limit of the workflow\.
+
+```csharp
+public int ActualCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.ExpectedCount'></a>
+
+## NodeStepRequestInput\.ExpectedCount Property
+
+Gets the number of elements there should be\.
+
+```csharp
+public int ExpectedCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.FileNames'></a>
+
+## NodeStepRequestInput\.FileNames Property
+
+Gets the file names, empty where a file has none, or null for objects\.
+
+```csharp
+public System.Collections.Generic.List<string>? FileNames { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.Kind'></a>
+
+## NodeStepRequestInput\.Kind Property
+
+Gets the kind of the artifacts\.
+
+```csharp
+public DiGi.Node.Enums.NodeArtifactKind Kind { get; }
+```
+
+#### Property Value
+[NodeArtifactKind](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeArtifactKind 'DiGi\.Node\.Enums\.NodeArtifactKind')
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.MediaTypes'></a>
+
+## NodeStepRequestInput\.MediaTypes Property
+
+Gets the media types, or null for objects\.
+
+```csharp
+public System.Collections.Generic.List<string>? MediaTypes { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.Name'></a>
+
+## NodeStepRequestInput\.Name Property
+
+Gets the name of the input in the manifest of the package\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeStepRequestInput.Sha256s'></a>
+
+## NodeStepRequestInput\.Sha256s Property
+
+Gets the ids of the artifacts, in their order\.
+
+```csharp
+public System.Collections.Generic.List<string>? Sha256s { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
 <a name='DiGi.Node.Classes.NodeTaskResult'></a>
 
 ## NodeTaskResult Class
@@ -14704,6 +14997,398 @@ public string? StepId { get; }
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest'></a>
+
+## NodeWorkflowCreateRequest Class
+
+Starts a workflow\.
+
+```csharp
+public class NodeWorkflowCreateRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeWorkflowCreateRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(DiGi.Node.Classes.NodeWorkflowCreateRequest)'></a>
+
+## NodeWorkflowCreateRequest\(NodeWorkflowCreateRequest\) Constructor
+
+Initializes a new instance of the [NodeWorkflowCreateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowCreateRequest 'DiGi\.Node\.Classes\.NodeWorkflowCreateRequest') class as a copy of another instance\.
+
+```csharp
+public NodeWorkflowCreateRequest(DiGi.Node.Classes.NodeWorkflowCreateRequest? nodeWorkflowCreateRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(DiGi.Node.Classes.NodeWorkflowCreateRequest).nodeWorkflowCreateRequest'></a>
+
+`nodeWorkflowCreateRequest` [NodeWorkflowCreateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowCreateRequest 'DiGi\.Node\.Classes\.NodeWorkflowCreateRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid)'></a>
+
+## NodeWorkflowCreateRequest\(string, string, string, NodeJobTarget, Nullable\<Guid\>, Guid\) Constructor
+
+Initializes a new instance of the [NodeWorkflowCreateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowCreateRequest 'DiGi\.Node\.Classes\.NodeWorkflowCreateRequest') class\.
+
+```csharp
+public NodeWorkflowCreateRequest(string? name, string? version, string? parametersJson, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, System.Guid requestId);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the workflow\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the workflow\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The values of its parameters as a JSON object\. An artifact is given by its id, several as an array of ids\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid).nodeJobTarget'></a>
+
+`nodeJobTarget` [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+Which machines may run its jobs\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine, when the target is one machine\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid).requestId'></a>
+
+`requestId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+An id of the request; a repeat answers the workflow it already created\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeWorkflowCreateRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeWorkflowCreateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowCreateRequest 'DiGi\.Node\.Classes\.NodeWorkflowCreateRequest') class from its JSON representation\.
+
+```csharp
+public NodeWorkflowCreateRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.Name'></a>
+
+## NodeWorkflowCreateRequest\.Name Property
+
+Gets the name of the workflow\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeId'></a>
+
+## NodeWorkflowCreateRequest\.NodeId Property
+
+Gets the machine, when the target is one machine\.
+
+```csharp
+public System.Nullable<System.Guid> NodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.ParametersJson'></a>
+
+## NodeWorkflowCreateRequest\.ParametersJson Property
+
+Gets the values of its parameters as a JSON object\. An artifact is given by its id, several as an array of ids\.
+
+```csharp
+public string? ParametersJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.RequestId'></a>
+
+## NodeWorkflowCreateRequest\.RequestId Property
+
+Gets an id of the request; a repeat answers the workflow it already created\.
+
+```csharp
+public System.Guid RequestId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.Target'></a>
+
+## NodeWorkflowCreateRequest\.Target Property
+
+Gets which machines may run its jobs\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobTarget Target { get; }
+```
+
+#### Property Value
+[NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.Version'></a>
+
+## NodeWorkflowCreateRequest\.Version Property
+
+Gets the version of the workflow\.
+
+```csharp
+public string? Version { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult'></a>
+
+## NodeWorkflowDefinitionsResult Class
+
+The system workflows the caller can start, each with the JSON Schema of its parameters\.
+
+```csharp
+public class NodeWorkflowDefinitionsResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeWorkflowDefinitionsResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.NodeWorkflowDefinitionsResult(DiGi.Node.Classes.NodeWorkflowDefinitionsResult)'></a>
+
+## NodeWorkflowDefinitionsResult\(NodeWorkflowDefinitionsResult\) Constructor
+
+Initializes a new instance of the [NodeWorkflowDefinitionsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowDefinitionsResult 'DiGi\.Node\.Classes\.NodeWorkflowDefinitionsResult') class as a copy of another instance\.
+
+```csharp
+public NodeWorkflowDefinitionsResult(DiGi.Node.Classes.NodeWorkflowDefinitionsResult? nodeWorkflowDefinitionsResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.NodeWorkflowDefinitionsResult(DiGi.Node.Classes.NodeWorkflowDefinitionsResult).nodeWorkflowDefinitionsResult'></a>
+
+`nodeWorkflowDefinitionsResult` [NodeWorkflowDefinitionsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowDefinitionsResult 'DiGi\.Node\.Classes\.NodeWorkflowDefinitionsResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.NodeWorkflowDefinitionsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflow_)'></a>
+
+## NodeWorkflowDefinitionsResult\(IEnumerable\<NodeWorkflow\>\) Constructor
+
+Initializes a new instance of the [NodeWorkflowDefinitionsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowDefinitionsResult 'DiGi\.Node\.Classes\.NodeWorkflowDefinitionsResult') class\.
+
+```csharp
+public NodeWorkflowDefinitionsResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeWorkflow>? nodeWorkflows);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.NodeWorkflowDefinitionsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflow_).nodeWorkflows'></a>
+
+`nodeWorkflows` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflow 'DiGi\.Node\.Classes\.NodeWorkflow')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The definitions\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.NodeWorkflowDefinitionsResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeWorkflowDefinitionsResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeWorkflowDefinitionsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowDefinitionsResult 'DiGi\.Node\.Classes\.NodeWorkflowDefinitionsResult') class from its JSON representation\.
+
+```csharp
+public NodeWorkflowDefinitionsResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.NodeWorkflowDefinitionsResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.NodeWorkflows'></a>
+
+## NodeWorkflowDefinitionsResult\.NodeWorkflows Property
+
+Gets the definitions\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeWorkflow>? NodeWorkflows { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflow 'DiGi\.Node\.Classes\.NodeWorkflow')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowDetailsResult'></a>
+
+## NodeWorkflowDetailsResult Class
+
+One workflow with its steps and its result\.
+
+```csharp
+public class NodeWorkflowDetailsResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeWorkflowDetailsResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeWorkflowDetailsResult.NodeWorkflowDetailsResult(DiGi.Node.Classes.NodeWorkflowDetailsResult)'></a>
+
+## NodeWorkflowDetailsResult\(NodeWorkflowDetailsResult\) Constructor
+
+Initializes a new instance of the [NodeWorkflowDetailsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowDetailsResult 'DiGi\.Node\.Classes\.NodeWorkflowDetailsResult') class as a copy of another instance\.
+
+```csharp
+public NodeWorkflowDetailsResult(DiGi.Node.Classes.NodeWorkflowDetailsResult? nodeWorkflowDetailsResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowDetailsResult.NodeWorkflowDetailsResult(DiGi.Node.Classes.NodeWorkflowDetailsResult).nodeWorkflowDetailsResult'></a>
+
+`nodeWorkflowDetailsResult` [NodeWorkflowDetailsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowDetailsResult 'DiGi\.Node\.Classes\.NodeWorkflowDetailsResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowDetailsResult.NodeWorkflowDetailsResult(DiGi.Node.Classes.NodeWorkflowResult,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowStepResult_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowOutputResult_)'></a>
+
+## NodeWorkflowDetailsResult\(NodeWorkflowResult, string, IEnumerable\<NodeWorkflowStepResult\>, IEnumerable\<NodeWorkflowOutputResult\>\) Constructor
+
+Initializes a new instance of the [NodeWorkflowDetailsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowDetailsResult 'DiGi\.Node\.Classes\.NodeWorkflowDetailsResult') class\.
+
+```csharp
+public NodeWorkflowDetailsResult(DiGi.Node.Classes.NodeWorkflowResult? nodeWorkflowResult, string? parametersJson, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeWorkflowStepResult>? nodeWorkflowStepResults, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeWorkflowOutputResult>? nodeWorkflowOutputResults);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowDetailsResult.NodeWorkflowDetailsResult(DiGi.Node.Classes.NodeWorkflowResult,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowStepResult_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowOutputResult_).nodeWorkflowResult'></a>
+
+`nodeWorkflowResult` [NodeWorkflowResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowResult 'DiGi\.Node\.Classes\.NodeWorkflowResult')
+
+The workflow\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowDetailsResult.NodeWorkflowDetailsResult(DiGi.Node.Classes.NodeWorkflowResult,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowStepResult_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowOutputResult_).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The values of its parameters\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowDetailsResult.NodeWorkflowDetailsResult(DiGi.Node.Classes.NodeWorkflowResult,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowStepResult_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowOutputResult_).nodeWorkflowStepResults'></a>
+
+`nodeWorkflowStepResults` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeWorkflowStepResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStepResult 'DiGi\.Node\.Classes\.NodeWorkflowStepResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+Its steps, in the order of the definition\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowDetailsResult.NodeWorkflowDetailsResult(DiGi.Node.Classes.NodeWorkflowResult,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowStepResult_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowOutputResult_).nodeWorkflowOutputResults'></a>
+
+`nodeWorkflowOutputResults` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeWorkflowOutputResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowOutputResult 'DiGi\.Node\.Classes\.NodeWorkflowOutputResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The artifacts of its result, at most 2,000, empty before it ends\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowDetailsResult.NodeWorkflowDetailsResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeWorkflowDetailsResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeWorkflowDetailsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowDetailsResult 'DiGi\.Node\.Classes\.NodeWorkflowDetailsResult') class from its JSON representation\.
+
+```csharp
+public NodeWorkflowDetailsResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowDetailsResult.NodeWorkflowDetailsResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflowDetailsResult.NodeWorkflow'></a>
+
+## NodeWorkflowDetailsResult\.NodeWorkflow Property
+
+Gets the workflow\.
+
+```csharp
+public DiGi.Node.Classes.NodeWorkflowResult? NodeWorkflow { get; }
+```
+
+#### Property Value
+[NodeWorkflowResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowResult 'DiGi\.Node\.Classes\.NodeWorkflowResult')
+
+<a name='DiGi.Node.Classes.NodeWorkflowDetailsResult.Outputs'></a>
+
+## NodeWorkflowDetailsResult\.Outputs Property
+
+Gets the artifacts of its result, at most 2,000, empty before it ends\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeWorkflowOutputResult>? Outputs { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeWorkflowOutputResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowOutputResult 'DiGi\.Node\.Classes\.NodeWorkflowOutputResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowDetailsResult.ParametersJson'></a>
+
+## NodeWorkflowDetailsResult\.ParametersJson Property
+
+Gets the values of its parameters\.
+
+```csharp
+public string? ParametersJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowDetailsResult.Steps'></a>
+
+## NodeWorkflowDetailsResult\.Steps Property
+
+Gets its steps, in the order of the definition\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeWorkflowStepResult>? Steps { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeWorkflowStepResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStepResult 'DiGi\.Node\.Classes\.NodeWorkflowStepResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
 <a name='DiGi.Node.Classes.NodeWorkflowFailurePolicy'></a>
 
 ## NodeWorkflowFailurePolicy Class
@@ -14821,6 +15506,162 @@ public string? StepId { get; }
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult'></a>
+
+## NodeWorkflowFailureResult Class
+
+A job of a mapped step that did not succeed\.
+
+```csharp
+public class NodeWorkflowFailureResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeWorkflowFailureResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult.NodeWorkflowFailureResult(DiGi.Node.Classes.NodeWorkflowFailureResult)'></a>
+
+## NodeWorkflowFailureResult\(NodeWorkflowFailureResult\) Constructor
+
+Initializes a new instance of the [NodeWorkflowFailureResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowFailureResult 'DiGi\.Node\.Classes\.NodeWorkflowFailureResult') class as a copy of another instance\.
+
+```csharp
+public NodeWorkflowFailureResult(DiGi.Node.Classes.NodeWorkflowFailureResult? nodeWorkflowFailureResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult.NodeWorkflowFailureResult(DiGi.Node.Classes.NodeWorkflowFailureResult).nodeWorkflowFailureResult'></a>
+
+`nodeWorkflowFailureResult` [NodeWorkflowFailureResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowFailureResult 'DiGi\.Node\.Classes\.NodeWorkflowFailureResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult.NodeWorkflowFailureResult(System.Guid,System.Nullable_int_,int,DiGi.Node.Enums.NodeJobReason,string)'></a>
+
+## NodeWorkflowFailureResult\(Guid, Nullable\<int\>, int, NodeJobReason, string\) Constructor
+
+Initializes a new instance of the [NodeWorkflowFailureResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowFailureResult 'DiGi\.Node\.Classes\.NodeWorkflowFailureResult') class\.
+
+```csharp
+public NodeWorkflowFailureResult(System.Guid jobId, System.Nullable<int> elementIndex, int elementCount, DiGi.Node.Enums.NodeJobReason nodeJobReason, string? message);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult.NodeWorkflowFailureResult(System.Guid,System.Nullable_int_,int,DiGi.Node.Enums.NodeJobReason,string).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult.NodeWorkflowFailureResult(System.Guid,System.Nullable_int_,int,DiGi.Node.Enums.NodeJobReason,string).elementIndex'></a>
+
+`elementIndex` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The place of its first element in the collection of the map, counted from zero, or null for a step without a map\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult.NodeWorkflowFailureResult(System.Guid,System.Nullable_int_,int,DiGi.Node.Enums.NodeJobReason,string).elementCount'></a>
+
+`elementCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of its elements\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult.NodeWorkflowFailureResult(System.Guid,System.Nullable_int_,int,DiGi.Node.Enums.NodeJobReason,string).nodeJobReason'></a>
+
+`nodeJobReason` [NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+Why it ended\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult.NodeWorkflowFailureResult(System.Guid,System.Nullable_int_,int,DiGi.Node.Enums.NodeJobReason,string).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The message of the error, or null\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult.NodeWorkflowFailureResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeWorkflowFailureResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeWorkflowFailureResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowFailureResult 'DiGi\.Node\.Classes\.NodeWorkflowFailureResult') class from its JSON representation\.
+
+```csharp
+public NodeWorkflowFailureResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult.NodeWorkflowFailureResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult.ElementCount'></a>
+
+## NodeWorkflowFailureResult\.ElementCount Property
+
+Gets the number of its elements\.
+
+```csharp
+public int ElementCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult.ElementIndex'></a>
+
+## NodeWorkflowFailureResult\.ElementIndex Property
+
+Gets the place of its first element in the collection of the map, counted from zero, or null for a step without a map\.
+
+```csharp
+public System.Nullable<int> ElementIndex { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult.JobId'></a>
+
+## NodeWorkflowFailureResult\.JobId Property
+
+Gets the job\.
+
+```csharp
+public System.Guid JobId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult.Message'></a>
+
+## NodeWorkflowFailureResult\.Message Property
+
+Gets the message of the error, or null\.
+
+```csharp
+public string? Message { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailureResult.Reason'></a>
+
+## NodeWorkflowFailureResult\.Reason Property
+
+Gets why it ended\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobReason Reason { get; }
+```
+
+#### Property Value
+[NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
 
 <a name='DiGi.Node.Classes.NodeWorkflowInput'></a>
 
@@ -15020,6 +15861,649 @@ public string? Over { get; }
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult'></a>
+
+## NodeWorkflowOutputResult Class
+
+One artifact of the result of a workflow\.
+
+```csharp
+public class NodeWorkflowOutputResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeWorkflowOutputResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(DiGi.Node.Classes.NodeWorkflowOutputResult)'></a>
+
+## NodeWorkflowOutputResult\(NodeWorkflowOutputResult\) Constructor
+
+Initializes a new instance of the [NodeWorkflowOutputResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowOutputResult 'DiGi\.Node\.Classes\.NodeWorkflowOutputResult') class as a copy of another instance\.
+
+```csharp
+public NodeWorkflowOutputResult(DiGi.Node.Classes.NodeWorkflowOutputResult? nodeWorkflowOutputResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(DiGi.Node.Classes.NodeWorkflowOutputResult).nodeWorkflowOutputResult'></a>
+
+`nodeWorkflowOutputResult` [NodeWorkflowOutputResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowOutputResult 'DiGi\.Node\.Classes\.NodeWorkflowOutputResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string)'></a>
+
+## NodeWorkflowOutputResult\(string, string, string, string, string\) Constructor
+
+Initializes a new instance of the [NodeWorkflowOutputResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowOutputResult 'DiGi\.Node\.Classes\.NodeWorkflowOutputResult') class\.
+
+```csharp
+public NodeWorkflowOutputResult(string? stepId, string? name, string? sha256, string? fileName, string? mediaType);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string).stepId'></a>
+
+`stepId` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The step that made it\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the output in the manifest of the package\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the artifact\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string).fileName'></a>
+
+`fileName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The file name of an artifact that is a file, or null\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string).mediaType'></a>
+
+`mediaType` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The media type of an artifact that is a file, or null\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeWorkflowOutputResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeWorkflowOutputResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowOutputResult 'DiGi\.Node\.Classes\.NodeWorkflowOutputResult') class from its JSON representation\.
+
+```csharp
+public NodeWorkflowOutputResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.FileName'></a>
+
+## NodeWorkflowOutputResult\.FileName Property
+
+Gets the file name of an artifact that is a file, or null\.
+
+```csharp
+public string? FileName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.MediaType'></a>
+
+## NodeWorkflowOutputResult\.MediaType Property
+
+Gets the media type of an artifact that is a file, or null\.
+
+```csharp
+public string? MediaType { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.Name'></a>
+
+## NodeWorkflowOutputResult\.Name Property
+
+Gets the name of the output in the manifest of the package\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.Sha256'></a>
+
+## NodeWorkflowOutputResult\.Sha256 Property
+
+Gets the id of the artifact\.
+
+```csharp
+public string? Sha256 { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.StepId'></a>
+
+## NodeWorkflowOutputResult\.StepId Property
+
+Gets the step that made it\.
+
+```csharp
+public string? StepId { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult'></a>
+
+## NodeWorkflowResult Class
+
+One workflow of the caller\.
+
+```csharp
+public class NodeWorkflowResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeWorkflowResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(DiGi.Node.Classes.NodeWorkflowResult)'></a>
+
+## NodeWorkflowResult\(NodeWorkflowResult\) Constructor
+
+Initializes a new instance of the [NodeWorkflowResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowResult 'DiGi\.Node\.Classes\.NodeWorkflowResult') class as a copy of another instance\.
+
+```csharp
+public NodeWorkflowResult(DiGi.Node.Classes.NodeWorkflowResult? nodeWorkflowResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(DiGi.Node.Classes.NodeWorkflowResult).nodeWorkflowResult'></a>
+
+`nodeWorkflowResult` [NodeWorkflowResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowResult 'DiGi\.Node\.Classes\.NodeWorkflowResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_)'></a>
+
+## NodeWorkflowResult\(Guid, string, string, NodeWorkflowStatus, NodeJobReason, NodeJobTarget, Nullable\<Guid\>, int, int, int, DateTimeOffset, Nullable\<DateTimeOffset\>\) Constructor
+
+Initializes a new instance of the [NodeWorkflowResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowResult 'DiGi\.Node\.Classes\.NodeWorkflowResult') class\.
+
+```csharp
+public NodeWorkflowResult(System.Guid id, string? name, string? version, DiGi.Node.Enums.NodeWorkflowStatus nodeWorkflowStatus, DiGi.Node.Enums.NodeJobReason nodeJobReason, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, int stepCount, int endedStepCount, int failedCount, System.DateTimeOffset createdAt, System.Nullable<System.DateTimeOffset> finishedAt);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the workflow\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the workflow\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the workflow\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).nodeWorkflowStatus'></a>
+
+`nodeWorkflowStatus` [NodeWorkflowStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeWorkflowStatus 'DiGi\.Node\.Enums\.NodeWorkflowStatus')
+
+The status of the workflow\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).nodeJobReason'></a>
+
+`nodeJobReason` [NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+Why it ended\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).nodeJobTarget'></a>
+
+`nodeJobTarget` [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+Which machines may run its jobs\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine, when the target is one machine\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).stepCount'></a>
+
+`stepCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of its steps\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).endedStepCount'></a>
+
+`endedStepCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of its steps that ended\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).failedCount'></a>
+
+`failedCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of elements that failed\. A workflow that succeeded with some has a warning\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).createdAt'></a>
+
+`createdAt` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+When it was started\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).finishedAt'></a>
+
+`finishedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+When it ended, or null while it runs\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeWorkflowResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeWorkflowResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowResult 'DiGi\.Node\.Classes\.NodeWorkflowResult') class from its JSON representation\.
+
+```csharp
+public NodeWorkflowResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.CreatedAt'></a>
+
+## NodeWorkflowResult\.CreatedAt Property
+
+Gets when it was started\.
+
+```csharp
+public System.DateTimeOffset CreatedAt { get; }
+```
+
+#### Property Value
+[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.EndedStepCount'></a>
+
+## NodeWorkflowResult\.EndedStepCount Property
+
+Gets the number of its steps that ended\.
+
+```csharp
+public int EndedStepCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.FailedCount'></a>
+
+## NodeWorkflowResult\.FailedCount Property
+
+Gets the number of elements that failed\. A workflow that succeeded with some has a warning\.
+
+```csharp
+public int FailedCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.FinishedAt'></a>
+
+## NodeWorkflowResult\.FinishedAt Property
+
+Gets when it ended, or null while it runs\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> FinishedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.Id'></a>
+
+## NodeWorkflowResult\.Id Property
+
+Gets the id of the workflow\.
+
+```csharp
+public System.Guid Id { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.Name'></a>
+
+## NodeWorkflowResult\.Name Property
+
+Gets the name of the workflow\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeId'></a>
+
+## NodeWorkflowResult\.NodeId Property
+
+Gets the machine, when the target is one machine\.
+
+```csharp
+public System.Nullable<System.Guid> NodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.Reason'></a>
+
+## NodeWorkflowResult\.Reason Property
+
+Gets why it ended\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobReason Reason { get; }
+```
+
+#### Property Value
+[NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.Status'></a>
+
+## NodeWorkflowResult\.Status Property
+
+Gets the status of the workflow\.
+
+```csharp
+public DiGi.Node.Enums.NodeWorkflowStatus Status { get; }
+```
+
+#### Property Value
+[NodeWorkflowStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeWorkflowStatus 'DiGi\.Node\.Enums\.NodeWorkflowStatus')
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.StepCount'></a>
+
+## NodeWorkflowResult\.StepCount Property
+
+Gets the number of its steps\.
+
+```csharp
+public int StepCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.Target'></a>
+
+## NodeWorkflowResult\.Target Property
+
+Gets which machines may run its jobs\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobTarget Target { get; }
+```
+
+#### Property Value
+[NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.Version'></a>
+
+## NodeWorkflowResult\.Version Property
+
+Gets the version of the workflow\.
+
+```csharp
+public string? Version { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowsResult'></a>
+
+## NodeWorkflowsResult Class
+
+The workflows of the caller\.
+
+```csharp
+public class NodeWorkflowsResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeWorkflowsResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeWorkflowsResult.NodeWorkflowsResult(DiGi.Node.Classes.NodeWorkflowsResult)'></a>
+
+## NodeWorkflowsResult\(NodeWorkflowsResult\) Constructor
+
+Initializes a new instance of the [NodeWorkflowsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowsResult 'DiGi\.Node\.Classes\.NodeWorkflowsResult') class as a copy of another instance\.
+
+```csharp
+public NodeWorkflowsResult(DiGi.Node.Classes.NodeWorkflowsResult? nodeWorkflowsResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowsResult.NodeWorkflowsResult(DiGi.Node.Classes.NodeWorkflowsResult).nodeWorkflowsResult'></a>
+
+`nodeWorkflowsResult` [NodeWorkflowsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowsResult 'DiGi\.Node\.Classes\.NodeWorkflowsResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowsResult.NodeWorkflowsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowResult_)'></a>
+
+## NodeWorkflowsResult\(IEnumerable\<NodeWorkflowResult\>\) Constructor
+
+Initializes a new instance of the [NodeWorkflowsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowsResult 'DiGi\.Node\.Classes\.NodeWorkflowsResult') class\.
+
+```csharp
+public NodeWorkflowsResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeWorkflowResult>? nodeWorkflows);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowsResult.NodeWorkflowsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowResult_).nodeWorkflows'></a>
+
+`nodeWorkflows` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeWorkflowResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowResult 'DiGi\.Node\.Classes\.NodeWorkflowResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The workflows, the newest first\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowsResult.NodeWorkflowsResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeWorkflowsResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeWorkflowsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowsResult 'DiGi\.Node\.Classes\.NodeWorkflowsResult') class from its JSON representation\.
+
+```csharp
+public NodeWorkflowsResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowsResult.NodeWorkflowsResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflowsResult.NodeWorkflows'></a>
+
+## NodeWorkflowsResult\.NodeWorkflows Property
+
+Gets the workflows, the newest first\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeWorkflowResult>? NodeWorkflows { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeWorkflowResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowResult 'DiGi\.Node\.Classes\.NodeWorkflowResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStateResult'></a>
+
+## NodeWorkflowStateResult Class
+
+The state of a workflow after a change\.
+
+```csharp
+public class NodeWorkflowStateResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeWorkflowStateResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeWorkflowStateResult.NodeWorkflowStateResult(DiGi.Node.Classes.NodeWorkflowStateResult)'></a>
+
+## NodeWorkflowStateResult\(NodeWorkflowStateResult\) Constructor
+
+Initializes a new instance of the [NodeWorkflowStateResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStateResult 'DiGi\.Node\.Classes\.NodeWorkflowStateResult') class as a copy of another instance\.
+
+```csharp
+public NodeWorkflowStateResult(DiGi.Node.Classes.NodeWorkflowStateResult? nodeWorkflowStateResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowStateResult.NodeWorkflowStateResult(DiGi.Node.Classes.NodeWorkflowStateResult).nodeWorkflowStateResult'></a>
+
+`nodeWorkflowStateResult` [NodeWorkflowStateResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStateResult 'DiGi\.Node\.Classes\.NodeWorkflowStateResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStateResult.NodeWorkflowStateResult(System.Guid,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason)'></a>
+
+## NodeWorkflowStateResult\(Guid, NodeWorkflowStatus, NodeJobReason\) Constructor
+
+Initializes a new instance of the [NodeWorkflowStateResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStateResult 'DiGi\.Node\.Classes\.NodeWorkflowStateResult') class\.
+
+```csharp
+public NodeWorkflowStateResult(System.Guid id, DiGi.Node.Enums.NodeWorkflowStatus nodeWorkflowStatus, DiGi.Node.Enums.NodeJobReason nodeJobReason);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowStateResult.NodeWorkflowStateResult(System.Guid,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The id of the workflow\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStateResult.NodeWorkflowStateResult(System.Guid,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason).nodeWorkflowStatus'></a>
+
+`nodeWorkflowStatus` [NodeWorkflowStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeWorkflowStatus 'DiGi\.Node\.Enums\.NodeWorkflowStatus')
+
+The status of the workflow\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStateResult.NodeWorkflowStateResult(System.Guid,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason).nodeJobReason'></a>
+
+`nodeJobReason` [NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+Why it ended\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStateResult.NodeWorkflowStateResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeWorkflowStateResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeWorkflowStateResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStateResult 'DiGi\.Node\.Classes\.NodeWorkflowStateResult') class from its JSON representation\.
+
+```csharp
+public NodeWorkflowStateResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowStateResult.NodeWorkflowStateResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflowStateResult.Id'></a>
+
+## NodeWorkflowStateResult\.Id Property
+
+Gets the id of the workflow\.
+
+```csharp
+public System.Guid Id { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStateResult.Reason'></a>
+
+## NodeWorkflowStateResult\.Reason Property
+
+Gets why it ended\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobReason Reason { get; }
+```
+
+#### Property Value
+[NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStateResult.Status'></a>
+
+## NodeWorkflowStateResult\.Status Property
+
+Gets the status of the workflow\.
+
+```csharp
+public DiGi.Node.Enums.NodeWorkflowStatus Status { get; }
+```
+
+#### Property Value
+[NodeWorkflowStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeWorkflowStatus 'DiGi\.Node\.Enums\.NodeWorkflowStatus')
+
 <a name='DiGi.Node.Classes.NodeWorkflowStep'></a>
 
 ## NodeWorkflowStep Class
@@ -15213,6 +16697,295 @@ public string? ParametersJson { get; }
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult'></a>
+
+## NodeWorkflowStepResult Class
+
+One step of a workflow with the counts of its elements\. A step without a map has one element\.
+
+```csharp
+public class NodeWorkflowStepResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeWorkflowStepResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(DiGi.Node.Classes.NodeWorkflowStepResult)'></a>
+
+## NodeWorkflowStepResult\(NodeWorkflowStepResult\) Constructor
+
+Initializes a new instance of the [NodeWorkflowStepResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStepResult 'DiGi\.Node\.Classes\.NodeWorkflowStepResult') class as a copy of another instance\.
+
+```csharp
+public NodeWorkflowStepResult(DiGi.Node.Classes.NodeWorkflowStepResult? nodeWorkflowStepResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(DiGi.Node.Classes.NodeWorkflowStepResult).nodeWorkflowStepResult'></a>
+
+`nodeWorkflowStepResult` [NodeWorkflowStepResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStepResult 'DiGi\.Node\.Classes\.NodeWorkflowStepResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_)'></a>
+
+## NodeWorkflowStepResult\(string, string, string, NodeWorkflowStepStatus, Nullable\<int\>, int, int, int, int, int, Nullable\<DateTimeOffset\>, IEnumerable\<NodeWorkflowFailureResult\>\) Constructor
+
+Initializes a new instance of the [NodeWorkflowStepResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStepResult 'DiGi\.Node\.Classes\.NodeWorkflowStepResult') class\.
+
+```csharp
+public NodeWorkflowStepResult(string? stepId, string? packageName, string? packageVersion, DiGi.Node.Enums.NodeWorkflowStepStatus nodeWorkflowStepStatus, System.Nullable<int> totalCount, int waitingCount, int runningCount, int succeededCount, int failedCount, int reusedCount, System.Nullable<System.DateTimeOffset> reusedFrom, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeWorkflowFailureResult>? failures);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).stepId'></a>
+
+`stepId` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the step\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).packageName'></a>
+
+`packageName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of its package\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).packageVersion'></a>
+
+`packageVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of its package\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).nodeWorkflowStepStatus'></a>
+
+`nodeWorkflowStepStatus` [NodeWorkflowStepStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeWorkflowStepStatus 'DiGi\.Node\.Enums\.NodeWorkflowStepStatus')
+
+The status of the step\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).totalCount'></a>
+
+`totalCount` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The number of its elements, or null before it is known\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).waitingCount'></a>
+
+`waitingCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of elements that wait for a machine\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).runningCount'></a>
+
+`runningCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of elements a machine works on\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).succeededCount'></a>
+
+`succeededCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of elements that succeeded\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).failedCount'></a>
+
+`failedCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of elements that did not succeed\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).reusedCount'></a>
+
+`reusedCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of elements whose result an earlier run had made already\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).reusedFrom'></a>
+
+`reusedFrom` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+When the oldest of the reused results was made, or null\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).failures'></a>
+
+`failures` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeWorkflowFailureResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowFailureResult 'DiGi\.Node\.Classes\.NodeWorkflowFailureResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The jobs that did not succeed, at most 200\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeWorkflowStepResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeWorkflowStepResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStepResult 'DiGi\.Node\.Classes\.NodeWorkflowStepResult') class from its JSON representation\.
+
+```csharp
+public NodeWorkflowStepResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.FailedCount'></a>
+
+## NodeWorkflowStepResult\.FailedCount Property
+
+Gets the number of elements that did not succeed\.
+
+```csharp
+public int FailedCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.Failures'></a>
+
+## NodeWorkflowStepResult\.Failures Property
+
+Gets the jobs that did not succeed, at most 200\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeWorkflowFailureResult>? Failures { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeWorkflowFailureResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowFailureResult 'DiGi\.Node\.Classes\.NodeWorkflowFailureResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.PackageName'></a>
+
+## NodeWorkflowStepResult\.PackageName Property
+
+Gets the name of its package\.
+
+```csharp
+public string? PackageName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.PackageVersion'></a>
+
+## NodeWorkflowStepResult\.PackageVersion Property
+
+Gets the version of its package\.
+
+```csharp
+public string? PackageVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.ReusedCount'></a>
+
+## NodeWorkflowStepResult\.ReusedCount Property
+
+Gets the number of elements whose result an earlier run had made already\.
+
+```csharp
+public int ReusedCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.ReusedFrom'></a>
+
+## NodeWorkflowStepResult\.ReusedFrom Property
+
+Gets when the oldest of the reused results was made, or null\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> ReusedFrom { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.RunningCount'></a>
+
+## NodeWorkflowStepResult\.RunningCount Property
+
+Gets the number of elements a machine works on\.
+
+```csharp
+public int RunningCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.Status'></a>
+
+## NodeWorkflowStepResult\.Status Property
+
+Gets the status of the step\.
+
+```csharp
+public DiGi.Node.Enums.NodeWorkflowStepStatus Status { get; }
+```
+
+#### Property Value
+[NodeWorkflowStepStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeWorkflowStepStatus 'DiGi\.Node\.Enums\.NodeWorkflowStepStatus')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.StepId'></a>
+
+## NodeWorkflowStepResult\.StepId Property
+
+Gets the id of the step\.
+
+```csharp
+public string? StepId { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.SucceededCount'></a>
+
+## NodeWorkflowStepResult\.SucceededCount Property
+
+Gets the number of elements that succeeded\.
+
+```csharp
+public int SucceededCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.TotalCount'></a>
+
+## NodeWorkflowStepResult\.TotalCount Property
+
+Gets the number of its elements, or null before it is known\.
+
+```csharp
+public System.Nullable<int> TotalCount { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.WaitingCount'></a>
+
+## NodeWorkflowStepResult\.WaitingCount Property
+
+Gets the number of elements that wait for a machine\.
+
+```csharp
+public int WaitingCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 <a name='DiGi.Node.Classes.PackageEntryPoint'></a>
 

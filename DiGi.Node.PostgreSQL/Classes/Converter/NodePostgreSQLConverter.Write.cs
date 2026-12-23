@@ -181,10 +181,19 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="userDirectory">The directory of the accounts.</param>
         /// <param name="minimumWindowsBuild">The oldest Windows build that may run jobs.</param>
         /// <param name="nodeStartupGrace">The grace after a start of the server, or null for none.</param>
+        /// <param name="isStepAllowed">False while the disk of the artifacts is nearly full: no job of a step is given out then (18 §4.6).</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What became of the claim, and the job when one was given.</returns>
-        public async Task<NodeClaimResult> ClaimNodeJobAsync(Guid nodeId, string? jobTokenHash, DiGi.Node.Interfaces.IUserDirectory? userDirectory, int minimumWindowsBuild, NodeStartupGrace? nodeStartupGrace = null, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public async Task<NodeClaimResult> ClaimNodeJobAsync(
+            Guid nodeId,
+            string? jobTokenHash,
+            DiGi.Node.Interfaces.IUserDirectory? userDirectory,
+            int minimumWindowsBuild,
+            NodeStartupGrace? nodeStartupGrace = null,
+            bool isStepAllowed = true,
+            int commandTimeout = 30,
+            CancellationToken cancellationToken = default)
         {
             await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
             if (npgsqlConnection is null)
@@ -193,7 +202,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await npgsqlConnection.ClaimNodeJobAsync(nodeId, jobTokenHash, userDirectory, minimumWindowsBuild, nodeStartupGrace, commandTimeout, cancellationToken);
+            return await npgsqlConnection.ClaimNodeJobAsync(nodeId, jobTokenHash, userDirectory, minimumWindowsBuild, nodeStartupGrace, isStepAllowed, commandTimeout, cancellationToken);
         }
 
         /// <summary>

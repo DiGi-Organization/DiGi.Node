@@ -31,6 +31,8 @@ namespace DiGi.Node.WebAPI.Classes
 
         private readonly NodeHeartbeatSignal nodeHeartbeatSignal;
 
+        private readonly NodeWorkflowSignal nodeWorkflowSignal;
+
         private readonly IUserDirectory? userDirectory;
 
         private readonly TimeProvider timeProvider;
@@ -41,13 +43,15 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="nodeServiceState">The settings of the running service.</param>
         /// <param name="nodePostgreSQLConverter">The database of the service.</param>
         /// <param name="nodeHeartbeatSignal">The signal that wakes held heartbeats when a job returns to the queue.</param>
+        /// <param name="nodeWorkflowSignal">The signal that a job ended, so its workflow goes on.</param>
         /// <param name="userDirectory">The accounts of the platform; null on a host without the user extension, and the claim then gives out nothing.</param>
         /// <param name="timeProvider">The clock.</param>
-        public NodeJobsController(NodeServiceState nodeServiceState, NodePostgreSQLConverter nodePostgreSQLConverter, NodeHeartbeatSignal nodeHeartbeatSignal, IUserDirectory? userDirectory = null, TimeProvider? timeProvider = null)
+        public NodeJobsController(NodeServiceState nodeServiceState, NodePostgreSQLConverter nodePostgreSQLConverter, NodeHeartbeatSignal nodeHeartbeatSignal, NodeWorkflowSignal nodeWorkflowSignal, IUserDirectory? userDirectory = null, TimeProvider? timeProvider = null)
         {
             this.nodeServiceState = nodeServiceState;
             this.nodePostgreSQLConverter = nodePostgreSQLConverter;
             this.nodeHeartbeatSignal = nodeHeartbeatSignal;
+            this.nodeWorkflowSignal = nodeWorkflowSignal;
             this.userDirectory = userDirectory;
             this.timeProvider = timeProvider ?? TimeProvider.System;
         }
@@ -94,7 +98,7 @@ namespace DiGi.Node.WebAPI.Classes
             int resumeLimitSeconds = checked(Setting(nodeSettingResults, "jobs.resumeLimitHours", 24) * 3600);
 
             string jobToken = Create.NodeJobToken();
-            NodeClaimResult nodeClaimResult = await nodePostgreSQLConverter.ClaimNodeJobAsync(nodeSessionIdentity.Node.Id, Query.JobTokenHash(jobToken), userDirectory, nodeServiceState.NodeConfiguration.MinimumWindowsBuild ?? 0, nodeServiceState.NodeStartupGrace, cancellationToken: cancellationToken);
+            NodeClaimResult nodeClaimResult = await nodePostgreSQLConverter.ClaimNodeJobAsync(nodeSessionIdentity.Node.Id, Query.JobTokenHash(jobToken), userDirectory, nodeServiceState.NodeConfiguration.MinimumWindowsBuild ?? 0, nodeServiceState.NodeStartupGrace, nodeServiceState.StorageState != NodeStorageState.Full, cancellationToken: cancellationToken);
             if (nodeClaimResult.Outcome == NodeClaimOutcome.Undefined)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
@@ -602,6 +606,11 @@ namespace DiGi.Node.WebAPI.Classes
                     if (nodeTransitionResult.NodeJob is not NodeJob nodeJob)
                     {
                         return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+                    }
+
+                    if ((int)nodeJob.Status >= 10)
+                    {
+                        nodeWorkflowSignal.SignalJob(nodeJob.Id);
                     }
 
                     return Content(Core.Convert.ToSystem_String(new NodeJobStateResult(nodeJob.Id, nodeJob.Status, nodeJob.Reason))!, "application/json");

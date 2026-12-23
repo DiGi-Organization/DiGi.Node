@@ -31,8 +31,8 @@ namespace DiGi.Node.PostgreSQL
                         FROM {Constants.TableName.NodeAccess} a
                         JOIN {Constants.TableName.Node} n ON n.id = a.node_id
                         WHERE a.user_id = @user_id AND a.role = 1 AND a.accepted_at IS NOT NULL AND a.revoked_at IS NULL AND n.revoked_at IS NULL),
-                    (SELECT count(*) FROM {Constants.TableName.Job} WHERE user_id = @user_id AND status < 10),
-                    (SELECT count(*) FROM {Constants.TableName.Job} WHERE user_id = @user_id AND created_at > now() - interval '1 hour');";
+                    {NodeActiveCountCondition()},
+                    {NodeHourCountCondition()};";
 
             await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);
             npgsqlCommand.CommandTimeout = commandTimeout;

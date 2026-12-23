@@ -30,6 +30,24 @@ namespace DiGi.Node.WebAPI
             List<Guid> uploadIds = [];
             foreach (string path in Directory.EnumerateDirectories(directory_Uploads))
             {
+                // Taking a collection apart ends within minutes; what is a day old was left by a stopped server.
+                if (Path.GetFileName(path).StartsWith(Constants.DirectoryName.SplitPrefix, StringComparison.Ordinal))
+                {
+                    if (Directory.GetCreationTimeUtc(path) < DateTime.UtcNow.AddDays(-1))
+                    {
+                        try
+                        {
+                            Directory.Delete(path, true);
+                        }
+                        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+                        {
+                            Serilog.Modify.Log(exception, "{Method}: {Path} could not be deleted", nameof(SweepNodeArtifactUploadsAsync), path);
+                        }
+                    }
+
+                    continue;
+                }
+
                 if (Guid.TryParseExact(Path.GetFileName(path), "N", out Guid uploadId))
                 {
                     uploadIds.Add(uploadId);

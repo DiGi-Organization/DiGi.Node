@@ -53,6 +53,10 @@ namespace DiGi.Node.WebAPI
             serviceCollection.TryAddSingleton(serviceProvider => new NodeSweepState(serviceProvider.GetRequiredService<TimeProvider>()));
             serviceCollection.AddHostedService<NodeSweepService>();
 
+            // Workflows go on as soon as one of their jobs ended; the timer brings forward what a restart lost.
+            serviceCollection.TryAddSingleton(new NodeWorkflowSignal());
+            serviceCollection.AddHostedService<NodeWorkflowService>();
+
             NodePostgreSQLConverter? nodePostgreSQLConverter = PostgreSQL.Create.NodePostgreSQLConverterManager(directory_Extension)?.GetPostgreSQLConverters<INodePostgreSQLConverter>()?.OfType<NodePostgreSQLConverter>().FirstOrDefault();
             if (nodePostgreSQLConverter is null)
             {

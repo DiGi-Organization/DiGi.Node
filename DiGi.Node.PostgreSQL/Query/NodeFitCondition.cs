@@ -15,6 +15,7 @@ namespace DiGi.Node.PostgreSQL
             return $@"(j.allowed_node_ids IS NULL OR @node_id = ANY (j.allowed_node_ids))
                 AND (j.handed_back_at IS NULL OR j.handed_back_node_id IS DISTINCT FROM @node_id OR j.handed_back_at < now() - @hand_back_hold)
                 AND p.runtime_api <= @runtime_api
+                AND (@step_allowed OR COALESCE((p.manifest ->> 'Kind')::integer, 0) <> {(int)DiGi.Node.Enums.PackageKind.Step})
                 AND (p.trust = 1 OR a.role = 1 OR a.allow_user_packages)
                 AND (NOT p.requires_write OR a.allow_write)
                 AND (a.role = 1 OR NOT COALESCE(p.manifest -> 'Capabilities' ? '{DiGi.Node.Constants.Capability.FilesReadUserPicked}', false))

@@ -94,6 +94,11 @@ namespace DiGi.Node
                 NodeJobReason.OnBattery => "the machine runs on battery",
                 NodeJobReason.NeverStarted => "it never started",
                 NodeJobReason.MemoryLimit => "it needed more memory than its limit",
+                NodeJobReason.FanOutLimitExceeded => "a step would have made more jobs than allowed",
+                NodeJobReason.DeadlineExceeded => "it did not end before its deadline",
+                NodeJobReason.StepFailed => "too many elements of a step failed",
+                NodeJobReason.EmptyCollection => "a step had nothing to run over",
+                NodeJobReason.ArtifactMissing => "a file it needs is gone from the server",
                 _ => null,
             };
 

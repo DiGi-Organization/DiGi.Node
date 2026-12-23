@@ -1593,6 +1593,33 @@ The same as a share of the disk, `artifacts.floorPercent`; the larger one counts
 [NodeStorageState](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStorageState 'DiGi\.Node\.Enums\.NodeStorageState')  
 The state\. What lies exactly on a limit is still within it\.
 
+<a name='DiGi.Node.Query.NodeWorkflowArtifactIds(string,string)'></a>
+
+## Query\.NodeWorkflowArtifactIds\(string, string\) Method
+
+Reads the ids of the artifacts a parameter of a workflow names: one id as a text, or several as an array of texts\. An id may begin with "sha256:"\.
+
+```csharp
+public static System.Collections.Generic.List<string>? NodeWorkflowArtifactIds(string? parametersJson, string? name);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeWorkflowArtifactIds(string,string).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The values of the parameters as a JSON object\.
+
+<a name='DiGi.Node.Query.NodeWorkflowArtifactIds(string,string).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the parameter\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The ids in their order, or null when the parameter is missing or holds anything else\.
+
 <a name='DiGi.Node.Query.NodeWorkflowErrors(thisDiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_)'></a>
 
 ## Query\.NodeWorkflowErrors\(this NodeWorkflow, IEnumerable\<PackageManifest\>\) Method
@@ -1621,6 +1648,110 @@ The manifests of the packages and the server steps the workflow may use\. A step
 #### Returns
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 The problems as short English sentences, each with the id of its step; an empty list means the definition is valid\.
+
+<a name='DiGi.Node.Query.NodeWorkflowFinalStepIds(thisDiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IEnumerable_string_)'></a>
+
+## Query\.NodeWorkflowFinalStepIds\(this NodeWorkflow, IEnumerable\<string\>\) Method
+
+Gets the steps whose outputs are the result of a workflow: those no other step takes an output of\.
+
+```csharp
+public static System.Collections.Generic.List<string> NodeWorkflowFinalStepIds(this DiGi.Node.Classes.NodeWorkflow? nodeWorkflow, System.Collections.Generic.IEnumerable<string>? stepIds_Unfinished=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeWorkflowFinalStepIds(thisDiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IEnumerable_string_).nodeWorkflow'></a>
+
+`nodeWorkflow` [NodeWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflow 'DiGi\.Node\.Classes\.NodeWorkflow')
+
+The definition of the workflow\.
+
+<a name='DiGi.Node.Query.NodeWorkflowFinalStepIds(thisDiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IEnumerable_string_).stepIds_Unfinished'></a>
+
+`stepIds_Unfinished` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The steps that did not finish, or null\. What such a step takes counts as a result too, so finished work of a failed workflow is not lost\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The ids of the steps, in the order of the definition\.
+
+<a name='DiGi.Node.Query.NodeWorkflowInputArtifactIds(thisDiGi.Node.Classes.NodeWorkflow,string)'></a>
+
+## Query\.NodeWorkflowInputArtifactIds\(this NodeWorkflow, string\) Method
+
+Gets the ids of the artifacts a workflow is started with: those named by the parameters that an input or a map of a step is bound to\.
+
+```csharp
+public static System.Collections.Generic.List<string> NodeWorkflowInputArtifactIds(this DiGi.Node.Classes.NodeWorkflow? nodeWorkflow, string? parametersJson);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeWorkflowInputArtifactIds(thisDiGi.Node.Classes.NodeWorkflow,string).nodeWorkflow'></a>
+
+`nodeWorkflow` [NodeWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflow 'DiGi\.Node\.Classes\.NodeWorkflow')
+
+The definition of the workflow\.
+
+<a name='DiGi.Node.Query.NodeWorkflowInputArtifactIds(thisDiGi.Node.Classes.NodeWorkflow,string).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The values of the parameters\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The ids, each once\. A parameter that holds no id gives none\.
+
+<a name='DiGi.Node.Query.NodeWorkflowProducerIds(thisDiGi.Node.Classes.NodeWorkflowStep)'></a>
+
+## Query\.NodeWorkflowProducerIds\(this NodeWorkflowStep\) Method
+
+Gets the steps a step of a workflow takes an output of, through its inputs or its map\. It is ready when all of them ended\.
+
+```csharp
+public static System.Collections.Generic.List<string> NodeWorkflowProducerIds(this DiGi.Node.Classes.NodeWorkflowStep? nodeWorkflowStep);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeWorkflowProducerIds(thisDiGi.Node.Classes.NodeWorkflowStep).nodeWorkflowStep'></a>
+
+`nodeWorkflowStep` [NodeWorkflowStep](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStep 'DiGi\.Node\.Classes\.NodeWorkflowStep')
+
+The step\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The ids of the steps, each once\.
+
+<a name='DiGi.Node.Query.NodeWorkflowStepParametersJson(string,string)'></a>
+
+## Query\.NodeWorkflowStepParametersJson\(string, string\) Method
+
+Puts the parameters of a workflow into the parameters of one of its steps: a text "$params\.name" anywhere in them becomes the value of that parameter, as it was written\.
+
+A member whose parameter was not given is left out, so the schema of the package decides whether it may be missing; inside an array the value is null.
+
+```csharp
+public static string? NodeWorkflowStepParametersJson(string? stepParametersJson, string? parametersJson);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeWorkflowStepParametersJson(string,string).stepParametersJson'></a>
+
+`stepParametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The parameters of the step in the definition, or null for none\.
+
+<a name='DiGi.Node.Query.NodeWorkflowStepParametersJson(string,string).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The values of the parameters of the workflow, or null for none\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The parameters of the step as a JSON object, or null when one of the two texts is not a JSON object\.
 
 <a name='DiGi.Node.Query.PackageVerificationResult(byte[],DiGi.Node.Classes.PackageSignature,System.IO.Stream,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,DiGi.Node.Classes.PackageKeyList,int,System.DateTimeOffset)'></a>
 

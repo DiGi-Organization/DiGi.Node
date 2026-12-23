@@ -5,7 +5,10 @@ using DiGi.Node.PostgreSQL.Enums;
 using Npgsql;
 using NpgsqlTypes;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -99,7 +102,7 @@ namespace DiGi.Node.PostgreSQL
                 isRecent = !npgsqlDataReader.IsDBNull(1) && npgsqlDataReader.GetBoolean(1);
             }
 
-            if (nodeJob.Status == NodeJobStatus.Succeeded && nodeJob.ClaimId == claimId)
+            if ((nodeJob.Status == NodeJobStatus.Succeeded || (nodeJob.Status == NodeJobStatus.Failed && nodeJob.Reason == NodeJobReason.OutputMismatch)) && nodeJob.ClaimId == claimId)
             {
                 return new NodeTransitionResult(NodeTransitionOutcome.Repeated, nodeJob);
             }
@@ -127,15 +130,26 @@ namespace DiGi.Node.PostgreSQL
                 return new NodeTransitionResult(NodeTransitionOutcome.Conflict, nodeJob);
             }
 
+            // A step that left out an output, or gave two where one belongs, did not do its work, whatever its result says (18 §3.1).
+            (Dictionary<string, List<string>>? outputs, string? message) = await npgsqlConnection.NodeJobOutputsAsync(jobId, claimId, commandTimeout, cancellationToken);
+            NodeJobStatus nodeJobStatus = message is null ? NodeJobStatus.Succeeded : NodeJobStatus.Failed;
+            NodeJobReason nodeJobReason = message is null ? NodeJobReason.Undefined : NodeJobReason.OutputMismatch;
+
             string commandText = $@"
                 UPDATE {Constants.TableName.Job} SET
-                    status = 10, reason = 0, claim_id = @claim_id, claimed_node_id = @node_id, result = @result, activity_summary = COALESCE(@activity, activity_summary),
+                    status = @status, reason = @reason, claim_id = @claim_id, claimed_node_id = @node_id, result = @result, activity_summary = COALESCE(@activity, activity_summary),
+                    outputs = @outputs, output_artifacts = @output_artifacts, error_message = COALESCE(@error_message, error_message),
                     finished_at = now(), finished_late = @finished_late, interrupted_at = NULL, job_token_hash = NULL,
                     delivery_token_hash = NULL, delivery_token_claim_id = NULL, delivery_token_expires_at = NULL
                 WHERE id = @id;
 
                 UPDATE {Constants.TableName.JobClaim} SET ended_at = now(), end_status = 12, reason = @completed_elsewhere
-                WHERE job_id = @id AND id <> @claim_id AND ended_at IS NULL;";
+                WHERE job_id = @id AND id <> @claim_id AND ended_at IS NULL;
+
+                -- What a running workflow uses is kept until it ends.
+                UPDATE {Constants.TableName.ArtifactReference} r SET expires_at = NULL
+                FROM {Constants.TableName.Job} j JOIN {Constants.TableName.Workflow} w ON w.id = j.workflow_id AND w.status < 10
+                WHERE j.id = @id AND r.owner_user_id = j.user_id AND r.sha256 = ANY (@output_artifacts);";
 
             await using (NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection, npgsqlTransaction))
             {
@@ -146,12 +160,17 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("result", NpgsqlDbType.Jsonb) { Value = resultJson });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("activity", NpgsqlDbType.Jsonb) { Value = (object?)activityJson ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("finished_late", NpgsqlDbType.Boolean) { Value = isLate });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("status", NpgsqlDbType.Smallint) { Value = (short)nodeJobStatus });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("reason", NpgsqlDbType.Smallint) { Value = (short)nodeJobReason });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("error_message", NpgsqlDbType.Text) { Value = (object?)message ?? DBNull.Value });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("outputs", NpgsqlDbType.Jsonb) { Value = outputs is null ? DBNull.Value : JsonSerializer.Serialize(outputs) });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("output_artifacts", NpgsqlDbType.Array | NpgsqlDbType.Text) { Value = outputs is null ? DBNull.Value : outputs.Values.SelectMany(x => x).Distinct(StringComparer.Ordinal).ToArray() });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("completed_elsewhere", NpgsqlDbType.Smallint) { Value = (short)NodeJobReason.CompletedElsewhere });
                 await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
             }
 
-            await npgsqlConnection.UpdateNodeJobClaimEndAsync(claimId, NodeJobStatus.Succeeded, NodeJobReason.Undefined, nodeJobMeasures, commandTimeout, cancellationToken);
-            await npgsqlConnection.InsertNodeJobEventAsync([jobId], isLate ? NodeEventType.JobFinishedLate : NodeEventType.JobSucceeded, NodeEventSeverity.Notice, NodeEventActor.Node, commandTimeout, cancellationToken);
+            await npgsqlConnection.UpdateNodeJobClaimEndAsync(claimId, nodeJobStatus, nodeJobReason, nodeJobMeasures, commandTimeout, cancellationToken);
+            await npgsqlConnection.InsertNodeJobEventAsync([jobId], message is not null ? NodeEventType.JobFailed : isLate ? NodeEventType.JobFinishedLate : NodeEventType.JobSucceeded, message is null ? NodeEventSeverity.Notice : NodeEventSeverity.Warning, NodeEventActor.Node, commandTimeout, cancellationToken);
 
             NodeJob? nodeJob_Result = await npgsqlConnection.NodeJobForUpdateAsync(jobId, commandTimeout, cancellationToken);
             await npgsqlTransaction.CommitAsync(cancellationToken);

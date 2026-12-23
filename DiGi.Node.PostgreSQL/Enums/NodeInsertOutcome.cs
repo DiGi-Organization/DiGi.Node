@@ -44,5 +44,10 @@ namespace DiGi.Node.PostgreSQL.Enums
         /// The request is not complete or not allowed.
         /// </summary>
         Invalid = 7,
+
+        /// <summary>
+        /// The stored files of the account would exceed their limit.
+        /// </summary>
+        QuotaExceeded = 8,
     }
 }

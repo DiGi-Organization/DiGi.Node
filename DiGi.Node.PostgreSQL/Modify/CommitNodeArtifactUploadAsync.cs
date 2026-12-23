@@ -75,7 +75,7 @@ namespace DiGi.Node.PostgreSQL
                 return new NodeArtifactCommitResult(NodeArtifactOutcome.Conflict, null);
             }
 
-            await using (NpgsqlCommand npgsqlCommand = new("SELECT pg_advisory_xact_lock(hashtext(@artifact), hashtext(@sha256));", npgsqlConnection, npgsqlTransaction))
+            await using (NpgsqlCommand npgsqlCommand = new("SELECT pg_advisory_xact_lock(hashtext(@artifact), hashtext(left(@sha256, 2)));", npgsqlConnection, npgsqlTransaction))
             {
                 npgsqlCommand.CommandTimeout = commandTimeout;
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("artifact", NpgsqlDbType.Text) { Value = Constants.AdvisoryLockName.Artifact });

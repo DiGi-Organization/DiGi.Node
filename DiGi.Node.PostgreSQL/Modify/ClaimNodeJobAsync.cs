@@ -24,6 +24,7 @@ namespace DiGi.Node.PostgreSQL
         /// <param name="userDirectory">The directory of the accounts.</param>
         /// <param name="minimumWindowsBuild">The oldest Windows build that may run jobs.</param>
         /// <param name="nodeStartupGrace">The grace after a start of the server, or null for none.</param>
+        /// <param name="isStepAllowed">False while the disk of the artifacts is nearly full: no job of a step is given out then (18 §4.6).</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What became of the claim, and the job when one was given.</returns>
@@ -34,6 +35,7 @@ namespace DiGi.Node.PostgreSQL
             IUserDirectory? userDirectory,
             int minimumWindowsBuild,
             NodeStartupGrace? nodeStartupGrace = null,
+            bool isStepAllowed = true,
             int commandTimeout = 30,
             CancellationToken cancellationToken = default)
         {
@@ -230,6 +232,7 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("any_machine_age", NpgsqlDbType.Interval) { Value = DiGi.Node.Constants.Duration.AnyMachineAge });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("hand_back_hold", NpgsqlDbType.Interval) { Value = DiGi.Node.Constants.Duration.HandBackHold });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("runtime_api", NpgsqlDbType.Integer) { Value = runtimeApi });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("step_allowed", NpgsqlDbType.Boolean) { Value = isStepAllowed });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("usable_processors", NpgsqlDbType.Integer) { Value = node["logical_processors"] is int logicalProcessors && node["max_cpu_percent"] is short maxCpuPercent ? (int)((long)logicalProcessors * maxCpuPercent / 100) : DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("memory_mib", NpgsqlDbType.Integer) { Value = node["memory_mib"] });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("free_disk_gib", NpgsqlDbType.Integer) { Value = node["free_disk_gib"] });

@@ -33,6 +33,8 @@ namespace DiGi.Node.WebAPI.Classes
 
         private readonly NodeHeartbeatSignal nodeHeartbeatSignal;
 
+        private readonly NodeWorkflowSignal nodeWorkflowSignal;
+
         private readonly TimeProvider timeProvider;
 
         private readonly IUserDirectory? userDirectory;
@@ -51,6 +53,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="nodeServiceState">The settings of the running service.</param>
         /// <param name="nodePostgreSQLConverter">The database of the service.</param>
         /// <param name="nodeHeartbeatSignal">The held heartbeats, woken when a job arrives or is cancelled.</param>
+        /// <param name="nodeWorkflowSignal">The signal that a job ended, so its workflow goes on.</param>
         /// <param name="timeProvider">The clock of the service.</param>
         /// <param name="userDirectory">The accounts of the platform; null on a host without the user extension.</param>
         /// <param name="securityKeyManager">The keys the user sessions are signed with; null on a host without the user extension.</param>
@@ -61,6 +64,7 @@ namespace DiGi.Node.WebAPI.Classes
             NodeServiceState nodeServiceState,
             NodePostgreSQLConverter nodePostgreSQLConverter,
             NodeHeartbeatSignal nodeHeartbeatSignal,
+            NodeWorkflowSignal nodeWorkflowSignal,
             TimeProvider timeProvider,
             IUserDirectory? userDirectory = null,
             DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager = null,
@@ -71,6 +75,7 @@ namespace DiGi.Node.WebAPI.Classes
             this.nodeServiceState = nodeServiceState;
             this.nodePostgreSQLConverter = nodePostgreSQLConverter;
             this.nodeHeartbeatSignal = nodeHeartbeatSignal;
+            this.nodeWorkflowSignal = nodeWorkflowSignal;
             this.timeProvider = timeProvider;
             this.userDirectory = userDirectory;
             this.securityKeyManager = securityKeyManager;
@@ -315,6 +320,11 @@ namespace DiGi.Node.WebAPI.Classes
                 nodeHeartbeatSignal.Wake(claimedNodeId);
             }
 
+            if ((int)nodeJob.Status >= 10)
+            {
+                nodeWorkflowSignal.SignalJob(nodeJob.Id);
+            }
+
             return Content(Core.Convert.ToSystem_String(new NodeJobStateResult(nodeJob.Id, nodeJob.Status, nodeJob.Reason))!, "application/json");
         }
 
@@ -524,13 +534,7 @@ namespace DiGi.Node.WebAPI.Classes
                 if (nodeJobTarget != NodeJobTarget.Node)
                 {
                     DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
-                    NodeStatusOptions nodeStatusOptions = nodeServiceState.NodeStatusOptions(nodeSettingResults, dateTimeOffset);
-
-                    preferredNodeIds = [.. nodeUserMachineResults_Possible
-                        .Select(x => (Machine: x, Status: DiGi.Node.Query.NodeStatus(x.Node, x.NodeJobs, nodeStatusOptions, nodeHeartbeatSignal.IsHeld(x.Node.Id), dateTimeOffset), x.NodeFitResult(packageManifest).NodeFit))
-                        .Where(x => x.Status == NodeStatus.Available && x.NodeFit is NodeFit.Fits or NodeFit.BelowRecommended)
-                        .OrderBy(x => DiGi.Node.Query.NodeRankKey(x.NodeFit, x.Status, x.Machine.IsDefault, x.Machine.Role == NodeAccessRole.Owner, x.Machine.QueuedJobs, x.Machine.Node.Specification?.Benchmark?.MultiThread))
-                        .Select(x => x.Machine.Node.Id)];
+                    preferredNodeIds = nodeUserMachineResults_Possible.PreferredNodeIds(packageManifest, nodeJobTarget, nodeServiceState.NodeStatusOptions(nodeSettingResults, dateTimeOffset), nodeHeartbeatSignal, dateTimeOffset);
                 }
             }
 

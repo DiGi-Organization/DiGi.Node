@@ -838,6 +838,36 @@ The job waited too long for a machine\.
 
 The job needed more than its own memory limit\.
 
+<a name='DiGi.Node.Enums.NodeJobReason.FanOutLimitExceeded'></a>
+
+`FanOutLimitExceeded` 31
+
+The step of the workflow would make more jobs than allowed\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.DeadlineExceeded'></a>
+
+`DeadlineExceeded` 32
+
+The workflow did not end before its deadline\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.StepFailed'></a>
+
+`StepFailed` 33
+
+More elements of a step failed than the workflow allows\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.EmptyCollection'></a>
+
+`EmptyCollection` 34
+
+The collection a step runs over was empty\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.ArtifactMissing'></a>
+
+`ArtifactMissing` 35
+
+The file of an artifact is gone from the server\.
+
 <a name='DiGi.Node.Enums.NodeJobStatus'></a>
 
 ## NodeJobStatus Enum

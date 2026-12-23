@@ -63,6 +63,11 @@ namespace DiGi.Node.WebAPI.Classes
         public NodeStartupGrace NodeStartupGrace { get; }
 
         /// <summary>
+        /// Gets or sets how much room the disk of the artifacts had when it was last measured, by an upload, a start of a workflow or the timer. Undefined before the first time.
+        /// </summary>
+        public NodeStorageState StorageState { get; set; }
+
+        /// <summary>
         /// Gets the settings as the file holds them now. A missing or unreadable file answers settings that switch the service off.
         /// </summary>
         public NodeConfiguration NodeConfiguration
@@ -146,7 +151,8 @@ namespace DiGi.Node.WebAPI.Classes
                         nextMinimumVersionAt_Valid,
                         nodeConfiguration_Temp.ReleasesDirectory,
                         nodeConfiguration_Temp.SolverVersion,
-                        nodeConfiguration_Temp.ArtifactsDirectory);
+                        nodeConfiguration_Temp.ArtifactsDirectory,
+                        nodeConfiguration_Temp.WorkflowsDirectory);
 
                     if (nodeConfiguration is not null && !nodeConfiguration.Enabled && nodeConfiguration_Temp.Enabled)
                     {
