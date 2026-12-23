@@ -143,6 +143,16 @@ namespace DiGi.Node.Constants
         public static readonly TimeSpan ArtifactUpload = TimeSpan.FromHours(24);
 
         /// <summary>
+        /// The longest time the check of one upload of a user may take (<c>server.upload</c>, 18 §7).
+        /// </summary>
+        public static readonly TimeSpan ServerUpload = TimeSpan.FromMinutes(10);
+
+        /// <summary>
+        /// How long the answer about an upload is kept for a request that asks again (18 §7).
+        /// </summary>
+        public static readonly TimeSpan ServerStepAnswer = TimeSpan.FromMinutes(10);
+
+        /// <summary>
         /// The pause between two passes of the daily work: account reconciliation, unused machines and retention.
         /// </summary>
         public static readonly TimeSpan DailySweep = TimeSpan.FromDays(1);

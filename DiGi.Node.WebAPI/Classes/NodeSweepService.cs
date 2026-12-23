@@ -18,6 +18,7 @@ namespace DiGi.Node.WebAPI.Classes
         private readonly NodeHeartbeatSignal nodeHeartbeatSignal;
         private readonly INodeMailSender nodeMailSender;
         private readonly TimeProvider timeProvider;
+        private readonly NodeServerStepQueue nodeServerStepQueue;
         private readonly NodeArtifactDisk nodeArtifactDisk;
         private readonly IUserDirectory? userDirectory;
 
@@ -30,6 +31,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="nodeHeartbeatSignal">The held heartbeats, to read which machines are connected.</param>
         /// <param name="nodeMailSender">The seam to the mail queue.</param>
         /// <param name="timeProvider">The clock.</param>
+        /// <param name="nodeServerStepQueue">Where the steps wait that the server itself runs.</param>
         /// <param name="nodeArtifactDisk">The measure of the disk the artifacts lie on.</param>
         /// <param name="userDirectory">The accounts of the platform; null on a host without the user extension.</param>
         public NodeSweepService(
@@ -39,6 +41,7 @@ namespace DiGi.Node.WebAPI.Classes
             NodeHeartbeatSignal nodeHeartbeatSignal,
             INodeMailSender nodeMailSender,
             TimeProvider timeProvider,
+            NodeServerStepQueue nodeServerStepQueue,
             NodeArtifactDisk nodeArtifactDisk,
             IUserDirectory? userDirectory = null)
         {
@@ -48,6 +51,7 @@ namespace DiGi.Node.WebAPI.Classes
             this.nodeHeartbeatSignal = nodeHeartbeatSignal;
             this.nodeMailSender = nodeMailSender;
             this.timeProvider = timeProvider;
+            this.nodeServerStepQueue = nodeServerStepQueue;
             this.nodeArtifactDisk = nodeArtifactDisk;
             this.userDirectory = userDirectory;
         }
@@ -67,7 +71,7 @@ namespace DiGi.Node.WebAPI.Classes
             {
                 try
                 {
-                    await nodePostgreSQLConverter.RunNodeSweepAsync(nodeServiceState, nodeSweepState, nodeHeartbeatSignal, nodeMailSender, userDirectory, timeProvider, nodeArtifactDisk, stoppingToken);
+                    await nodePostgreSQLConverter.RunNodeSweepAsync(nodeServiceState, nodeSweepState, nodeHeartbeatSignal, nodeMailSender, userDirectory, timeProvider, nodeServerStepQueue, nodeArtifactDisk, stoppingToken);
                 }
                 catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
                 {

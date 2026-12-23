@@ -94,7 +94,7 @@ Choices made while building where this document left room or two of its rules me
 - **`node.job.workflow_id`** exists already (nullable), because the claim order and the sweep read it; its other workflow columns and the workflow tables came with #10. An existing
   database gets them the next time the server checks the schema: that check names the added columns too.
 - **A deleted account's workflows and artifacts** (§1.2): with its jobs, its unfinished workflows and their steps end `Canceled` and its references lose their pin and expire;
-  the next run deletes the rows. The blobs stay until the retention sweep finds them without a reference.
+  the next run deletes the rows. The retention sweep then deletes the files without a reference.
 - **An unreadable user database is not "no accounts":** `IUserDirectory.ExistingUserIdsAsync` answers `null`, and nothing is marked or deleted.
 - **E-mail copies** are refreshed by the account id only, never compared.
 
@@ -103,6 +103,9 @@ Choices made while building where this document left room or two of its rules me
 - **Every pass, while `Enabled` is `true`:** disable old system packages ([06 §5.1](06%20-%20Script%20Execution%20and%20Packages.md#51-how-long-old-versions-stay-usable-d102)), move the jobs (§4), let unconfirmed keys lapse,
   write the events about a silent or returning machine (not during the grace after a start), then the events about waiting jobs (not while a "Stop now" is active), then e-mail.
 - **Once a day, also while the kill switch is off:** the reconciliation (§1.2), keys unused for 90 days, and retention (§5), alarms over for more than 90 days included.
+- **Artifacts:** expired references and the files nobody holds go in every pass, whatever the kill switch says. Once a day the dates are worked out again from the periods
+  as they are now, and files without a row are deleted ([18 §4.3](18%20-%20Workflows%20and%20Artifacts.md#43-ownership-access-and-retention)). The pass gives a waiting server step back to the queue after a restart ([18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)).
+- **Records:** a workflow is deleted as a whole with its jobs, and the notice 7 days before is only about single jobs. Nothing is announced for a job kept by a pinned output.
 - **E-mail goes through `INodeMailSender`,** and only a sender that sends nothing is registered: no mail leaves until a host registers a real one.
 - **A stalled sweep** (no pass for 15 minutes) raises the alarm `sweep.stalled` from the event routes a page asks, because a stopped service cannot report itself.
 - **A busy machine counts as able to start** a job, so "cannot start" is said only when no machine could take it even when free.

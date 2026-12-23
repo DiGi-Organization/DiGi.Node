@@ -30,11 +30,15 @@ namespace DiGi.Node.PostgreSQL
 
             string commandText = $@"
                 SELECT j.step_id, o.key AS name, s.sha256, r.file_name, r.media_type
-                FROM {Constants.TableName.Job} j
+                FROM (
+                    SELECT step_id, user_id, element_index, id, outputs FROM {Constants.TableName.Job}
+                    WHERE workflow_id = @workflow_id AND step_id = ANY (@step_ids) AND status = 10
+                    UNION ALL
+                    SELECT p.step_id, w.owner_user_id, NULL, NULL, p.outputs FROM {Constants.TableName.WorkflowStep} p JOIN {Constants.TableName.Workflow} w ON w.id = p.workflow_id
+                    WHERE p.workflow_id = @workflow_id AND p.step_id = ANY (@step_ids) AND p.outputs IS NOT NULL) j
                 CROSS JOIN LATERAL jsonb_each(j.outputs) o
                 CROSS JOIN LATERAL jsonb_array_elements_text(o.value) WITH ORDINALITY s(sha256, number)
                 LEFT JOIN {Constants.TableName.ArtifactReference} r ON r.owner_user_id = j.user_id AND r.sha256 = s.sha256
-                WHERE j.workflow_id = @workflow_id AND j.step_id = ANY (@step_ids) AND j.status = 10
                 ORDER BY array_position(@step_ids, j.step_id), j.element_index NULLS FIRST, j.id, o.key, s.number
                 LIMIT @count;";
 

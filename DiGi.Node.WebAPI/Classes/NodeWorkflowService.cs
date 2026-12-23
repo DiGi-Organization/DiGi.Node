@@ -16,6 +16,7 @@ namespace DiGi.Node.WebAPI.Classes
         private readonly NodeHeartbeatSignal nodeHeartbeatSignal;
         private readonly NodeWorkflowSignal nodeWorkflowSignal;
         private readonly TimeProvider timeProvider;
+        private readonly NodeServerStepQueue nodeServerStepQueue;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeWorkflowService"/> class.
@@ -25,13 +26,15 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="nodeHeartbeatSignal">The held heartbeats, woken when jobs were made or cancelled.</param>
         /// <param name="nodeWorkflowSignal">The notes about workflows that may go on.</param>
         /// <param name="timeProvider">The clock.</param>
-        public NodeWorkflowService(NodePostgreSQLConverter nodePostgreSQLConverter, NodeServiceState nodeServiceState, NodeHeartbeatSignal nodeHeartbeatSignal, NodeWorkflowSignal nodeWorkflowSignal, TimeProvider timeProvider)
+        /// <param name="nodeServerStepQueue">Where the steps wait that the server itself runs.</param>
+        public NodeWorkflowService(NodePostgreSQLConverter nodePostgreSQLConverter, NodeServiceState nodeServiceState, NodeHeartbeatSignal nodeHeartbeatSignal, NodeWorkflowSignal nodeWorkflowSignal, TimeProvider timeProvider, NodeServerStepQueue nodeServerStepQueue)
         {
             this.nodePostgreSQLConverter = nodePostgreSQLConverter;
             this.nodeServiceState = nodeServiceState;
             this.nodeHeartbeatSignal = nodeHeartbeatSignal;
             this.nodeWorkflowSignal = nodeWorkflowSignal;
             this.timeProvider = timeProvider;
+            this.nodeServerStepQueue = nodeServerStepQueue;
         }
 
         /// <summary>
@@ -50,7 +53,7 @@ namespace DiGi.Node.WebAPI.Classes
                     Guid? workflowId = isJob ? await nodePostgreSQLConverter.NodeJobWorkflowIdAsync(id, cancellationToken: stoppingToken) : id;
                     if (workflowId is not null)
                     {
-                        await nodePostgreSQLConverter.RunNodeWorkflowAsync(nodeServiceState, nodeHeartbeatSignal, timeProvider, workflowId.Value, stoppingToken);
+                        await nodePostgreSQLConverter.RunNodeWorkflowAsync(nodeServiceState, nodeHeartbeatSignal, nodeServerStepQueue, timeProvider, workflowId.Value, stoppingToken);
                     }
                 }
                 catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)

@@ -63,6 +63,11 @@ namespace DiGi.Node.PostgreSQL
 
             int jobCount = 0;
             int noticeCount = 0;
+            int workflowCount = 0;
+
+            // A pinned output keeps the record it came from (D95), but not its log.
+            string pinned = $"SELECT 1 FROM {Constants.TableName.ArtifactReference} r WHERE r.pinned AND r.owner_user_id";
+            string pinned_Job = $"EXISTS ({pinned} = j.user_id AND r.sha256 = ANY (j.output_artifacts))";
             foreach ((int? userId, long days) in periods)
             {
                 string condition = userId is null ? "NOT (j.user_id = ANY (@user_ids))" : "j.user_id = @user_id";
@@ -72,6 +77,7 @@ namespace DiGi.Node.PostgreSQL
                     SELECT j.id FROM {Constants.TableName.Job} j
                     WHERE j.status >= 10 AND j.workflow_id IS NULL AND {condition}
                       AND j.finished_at < now() - @notice_age AND j.finished_at >= now() - @age
+                      AND NOT {pinned_Job}
                       AND NOT EXISTS (SELECT 1 FROM {Constants.TableName.Event} e WHERE e.job_id = j.id AND e.type = 15);";
 
                 await using (NpgsqlCommand npgsqlCommand = new(commandText_Notice, npgsqlConnection))
@@ -91,14 +97,33 @@ namespace DiGi.Node.PostgreSQL
 
                 noticeCount += await npgsqlConnection.InsertNodeJobEventAsync(ids_Notice, NodeEventType.JobDeletionUpcoming, NodeEventSeverity.Info, NodeEventActor.System, commandTimeout, cancellationToken);
 
-                string commandText_Job = $"DELETE FROM {Constants.TableName.Job} j WHERE j.status >= 10 AND j.finished_at < now() - @age AND {condition};";
-                await using (NpgsqlCommand npgsqlCommand = new(commandText_Job, npgsqlConnection))
+                // A workflow goes as a whole: its jobs have no use without it, and it none without them.
+                string condition_Workflow = userId is null ? "NOT (w.owner_user_id = ANY (@user_ids))" : "w.owner_user_id = @user_id";
+                string commandText_Job = $"DELETE FROM {Constants.TableName.Job} j WHERE j.status >= 10 AND j.workflow_id IS NULL AND j.finished_at < now() - @age AND {condition} AND NOT {pinned_Job};";
+                string commandText_Workflow = $@"
+                    WITH ended AS (
+                        SELECT w.id FROM {Constants.TableName.Workflow} w
+                        WHERE w.status >= 10 AND w.finished_at < now() - @age AND {condition_Workflow}
+                          AND NOT EXISTS (SELECT 1 FROM {Constants.TableName.Job} j WHERE j.workflow_id = w.id AND (j.status < 10 OR {pinned_Job}))
+                          AND NOT EXISTS ({pinned} = w.owner_user_id AND r.workflow_id = w.id)
+                          AND NOT EXISTS (
+                            {pinned} = w.owner_user_id AND r.sha256 IN (
+                                SELECT jsonb_array_elements_text(o.value) FROM {Constants.TableName.WorkflowStep} s CROSS JOIN LATERAL jsonb_each(s.outputs) o WHERE s.workflow_id = w.id))
+                        FOR UPDATE),
+                    jobs AS (DELETE FROM {Constants.TableName.Job} j USING ended e WHERE j.workflow_id = e.id)
+                    DELETE FROM {Constants.TableName.Workflow} w USING ended e WHERE w.id = e.id;";
+                string commandText_Log = $"DELETE FROM {Constants.TableName.JobLog} l USING {Constants.TableName.Job} j WHERE j.id = l.job_id AND j.status >= 10 AND j.finished_at < now() - @age AND {condition};";
+
+                foreach (string commandText in new[] { commandText_Job, commandText_Workflow, commandText_Log })
                 {
+                    await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);
                     npgsqlCommand.CommandTimeout = commandTimeout;
                     npgsqlCommand.Parameters.Add(new NpgsqlParameter("user_ids", NpgsqlDbType.Array | NpgsqlDbType.Integer) { Value = userIds.ToArray() });
                     npgsqlCommand.Parameters.Add(new NpgsqlParameter("user_id", NpgsqlDbType.Integer) { Value = userId ?? 0 });
                     npgsqlCommand.Parameters.Add(new NpgsqlParameter("age", NpgsqlDbType.Interval) { Value = TimeSpan.FromDays(days) });
-                    jobCount += await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
+                    int count = await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
+                    jobCount += commandText == commandText_Job ? count : 0;
+                    workflowCount += commandText == commandText_Workflow ? count : 0;
                 }
             }
 
@@ -158,7 +183,7 @@ namespace DiGi.Node.PostgreSQL
                 }
             }
 
-            return new NodeRetentionResult(jobCount, noticeCount, counts[0], counts[2], counts[1], contentPaths.Count, counts[3], counts[4], counts[5]);
+            return new NodeRetentionResult(jobCount, noticeCount, counts[0], counts[2], counts[1], contentPaths.Count, counts[3], counts[4], counts[5], workflowCount);
         }
     }
 }

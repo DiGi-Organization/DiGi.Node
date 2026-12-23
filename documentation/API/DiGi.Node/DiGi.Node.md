@@ -487,6 +487,27 @@ The name, compared with its case\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True for a file of a release; otherwise, false\.
 
+<a name='DiGi.Node.Query.IsServerStepName(string)'></a>
+
+## Query\.IsServerStepName\(string\) Method
+
+Tells whether a name belongs to a step that the server itself runs \(18 §7\)\.
+
+```csharp
+public static bool IsServerStepName(string? name);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsServerStepName(string).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of a package or step\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True for the name of a server step, whether or not this release has it\.
+
 <a name='DiGi.Node.Query.IsSha256(string)'></a>
 
 ## Query\.IsSha256\(string\) Method

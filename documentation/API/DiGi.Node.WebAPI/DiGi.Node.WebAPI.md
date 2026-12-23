@@ -683,68 +683,74 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeArtifactPartReceipt](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactPartReceipt 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactPartReceipt')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The part, or why it was refused\.
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken)'></a>
 
-## Modify\.RunNodeSweepAsync\(this NodePostgreSQLConverter, NodeServiceState, NodeSweepState, NodeHeartbeatSignal, INodeMailSender, IUserDirectory, TimeProvider, NodeArtifactDisk, CancellationToken\) Method
+## Modify\.RunNodeSweepAsync\(this NodePostgreSQLConverter, NodeServiceState, NodeSweepState, NodeHeartbeatSignal, INodeMailSender, IUserDirectory, TimeProvider, NodeServerStepQueue, NodeArtifactDisk, CancellationToken\) Method
 
 Runs one pass of the timer \(17 §7\.2\): old script versions, the sweeps of 05 §4 for everybody, lapsed keys and the events only time causes, the pending mail, the running workflows, once a day the account reconciliation, unused machines and retention, and the unfinished uploads\.
 
 Only one pass runs at a time, also across hosts. While the node features are off only the daily work and the clean-up of uploads run. In the startup grace no lease and no window ends and no machine is told about. While everything is stopped nobody is told that a job cannot start or waits, or that a workflow is stuck.
 
 ```csharp
-public static System.Threading.Tasks.Task<bool> RunNodeSweepAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeSweepState nodeSweepState, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, DiGi.Node.Interfaces.INodeMailSender nodeMailSender, DiGi.Node.Interfaces.IUserDirectory? userDirectory, System.TimeProvider timeProvider, DiGi.Node.WebAPI.Classes.NodeArtifactDisk? nodeArtifactDisk=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public static System.Threading.Tasks.Task<bool> RunNodeSweepAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeSweepState nodeSweepState, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, DiGi.Node.Interfaces.INodeMailSender nodeMailSender, DiGi.Node.Interfaces.IUserDirectory? userDirectory, System.TimeProvider timeProvider, DiGi.Node.WebAPI.Classes.NodeServerStepQueue nodeServerStepQueue, DiGi.Node.WebAPI.Classes.NodeArtifactDisk? nodeArtifactDisk=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
 
 `nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
 
 The database of the service\.
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).nodeServiceState'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).nodeServiceState'></a>
 
 `nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
 
 The settings of the running service\.
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).nodeSweepState'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).nodeSweepState'></a>
 
 `nodeSweepState` [NodeSweepState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSweepState 'DiGi\.Node\.WebAPI\.Classes\.NodeSweepState')
 
 Where the times of the passes are kept\.
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).nodeHeartbeatSignal'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).nodeHeartbeatSignal'></a>
 
 `nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
 
 The held heartbeats, to read which machines are connected\.
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).nodeMailSender'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).nodeMailSender'></a>
 
 `nodeMailSender` [DiGi\.Node\.Interfaces\.INodeMailSender](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.inodemailsender 'DiGi\.Node\.Interfaces\.INodeMailSender')
 
 The seam to the mail queue\.
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).userDirectory'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).userDirectory'></a>
 
 `userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
 
 The accounts of the platform, or null; without it no account is reconciled\.
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).timeProvider'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).timeProvider'></a>
 
 `timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
 
 The clock\.
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).nodeArtifactDisk'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).nodeServerStepQueue'></a>
+
+`nodeServerStepQueue` [NodeServerStepQueue](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServerStepQueue 'DiGi\.Node\.WebAPI\.Classes\.NodeServerStepQueue')
+
+Where the steps wait that the server itself runs\.
+
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).nodeArtifactDisk'></a>
 
 `nodeArtifactDisk` [NodeArtifactDisk](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactDisk 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactDisk')
 
 The measure of the disk the artifacts lie on, or null to leave the state of the storage as it is\.
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeSweepAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeSweepState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.Interfaces.INodeMailSender,DiGi.Node.Interfaces.IUserDirectory,System.TimeProvider,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -754,48 +760,54 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the pass finished; false when another pass runs or the database is not available\.
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeWorkflowAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Guid,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeWorkflowAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,System.TimeProvider,System.Guid,System.Threading.CancellationToken)'></a>
 
-## Modify\.RunNodeWorkflowAsync\(this NodePostgreSQLConverter, NodeServiceState, NodeHeartbeatSignal, TimeProvider, Guid, CancellationToken\) Method
+## Modify\.RunNodeWorkflowAsync\(this NodePostgreSQLConverter, NodeServiceState, NodeHeartbeatSignal, NodeServerStepQueue, TimeProvider, Guid, CancellationToken\) Method
 
 Brings one workflow as far as it can go now \(18 §5\.3\): it takes the collections apart that its steps run over, lets the database make the jobs, and wakes the machines that may take or must stop them\.
 
 ```csharp
-public static System.Threading.Tasks.Task<DiGi.Node.Enums.NodeWorkflowStatus> RunNodeWorkflowAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, System.TimeProvider timeProvider, System.Guid workflowId, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public static System.Threading.Tasks.Task<DiGi.Node.Enums.NodeWorkflowStatus> RunNodeWorkflowAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, DiGi.Node.WebAPI.Classes.NodeServerStepQueue nodeServerStepQueue, System.TimeProvider timeProvider, System.Guid workflowId, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeWorkflowAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Guid,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeWorkflowAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,System.TimeProvider,System.Guid,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
 
 `nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
 
 The database of the service\.
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeWorkflowAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Guid,System.Threading.CancellationToken).nodeServiceState'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeWorkflowAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,System.TimeProvider,System.Guid,System.Threading.CancellationToken).nodeServiceState'></a>
 
 `nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
 
 The settings of the running service\.
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeWorkflowAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Guid,System.Threading.CancellationToken).nodeHeartbeatSignal'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeWorkflowAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,System.TimeProvider,System.Guid,System.Threading.CancellationToken).nodeHeartbeatSignal'></a>
 
 `nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
 
 The held heartbeats\.
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeWorkflowAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Guid,System.Threading.CancellationToken).timeProvider'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeWorkflowAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,System.TimeProvider,System.Guid,System.Threading.CancellationToken).nodeServerStepQueue'></a>
+
+`nodeServerStepQueue` [NodeServerStepQueue](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServerStepQueue 'DiGi\.Node\.WebAPI\.Classes\.NodeServerStepQueue')
+
+Where the steps wait that the server itself runs\.
+
+<a name='DiGi.Node.WebAPI.Modify.RunNodeWorkflowAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,System.TimeProvider,System.Guid,System.Threading.CancellationToken).timeProvider'></a>
 
 `timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
 
 The clock\.
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeWorkflowAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Guid,System.Threading.CancellationToken).workflowId'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeWorkflowAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,System.TimeProvider,System.Guid,System.Threading.CancellationToken).workflowId'></a>
 
 `workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The workflow\.
 
-<a name='DiGi.Node.WebAPI.Modify.RunNodeWorkflowAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider,System.Guid,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.WebAPI.Modify.RunNodeWorkflowAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,System.TimeProvider,System.Guid,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -839,6 +851,45 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowElement](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeworkflowelement 'DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowElement')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The elements in their order, equal ones each time; null when the file is gone or cannot be read as a collection\.
+
+<a name='DiGi.Node.WebAPI.Modify.SweepNodeArtifactsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,string,bool,System.Threading.CancellationToken)'></a>
+
+## Modify\.SweepNodeArtifactsAsync\(this NodePostgreSQLConverter, string, bool, CancellationToken\) Method
+
+Deletes the artifacts whose time is over: first the hold of each account, then the files nobody holds any more \(18 §4\.3\)\. Nothing goes before its time, also when space is short\.
+
+```csharp
+public static System.Threading.Tasks.Task<int> SweepNodeArtifactsAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, string? directory, bool isFull, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Modify.SweepNodeArtifactsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,string,bool,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Modify.SweepNodeArtifactsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,string,bool,System.Threading.CancellationToken).directory'></a>
+
+`directory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the artifacts, or null when none is configured; no file and no artifact is deleted then\.
+
+<a name='DiGi.Node.WebAPI.Modify.SweepNodeArtifactsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,string,bool,System.Threading.CancellationToken).isFull'></a>
+
+`isFull` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True for the daily work: every date is reckoned anew and every folder is looked through, also for files without a row\.
+
+<a name='DiGi.Node.WebAPI.Modify.SweepNodeArtifactsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,string,bool,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The number of artifacts deleted\.
 
 <a name='DiGi.Node.WebAPI.Modify.SweepNodeArtifactUploadsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,string,System.Threading.CancellationToken)'></a>
 
@@ -1705,36 +1756,42 @@ The time the announced minimum version is judged against\.
 [DiGi\.Node\.Classes\.NodeStatusOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodestatusoptions 'DiGi\.Node\.Classes\.NodeStatusOptions')  
 The values\.
 
-<a name='DiGi.Node.WebAPI.Query.NodeWorkflowDefinitionsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.WebAPI.Query.NodeWorkflowDefinitionsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,System.Threading.CancellationToken)'></a>
 
-## Query\.NodeWorkflowDefinitionsAsync\(this NodePostgreSQLConverter, NodeServiceState, NodeAdminConfiguration, CancellationToken\) Method
+## Query\.NodeWorkflowDefinitionsAsync\(this NodePostgreSQLConverter, NodeServiceState, NodeAdminConfiguration, IEnumerable\<PackageManifest\>, CancellationToken\) Method
 
 Gets the workflows that can be started now: signed, without a mistake against the packages of their steps, and with none of these packages disabled \(18 §5\.6\)\. The others are logged and left out\.
 
 ```csharp
-public static System.Threading.Tasks.Task<System.Collections.Generic.List<(DiGi.Node.Classes.NodeWorkflow NodeWorkflow,string Sha256,System.Collections.Generic.Dictionary<string,DiGi.Node.Classes.NodePackage> NodePackages)>?> NodeWorkflowDefinitionsAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeAdminConfiguration nodeAdminConfiguration, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public static System.Threading.Tasks.Task<System.Collections.Generic.List<(DiGi.Node.Classes.NodeWorkflow NodeWorkflow,string Sha256,System.Collections.Generic.Dictionary<string,DiGi.Node.Classes.NodePackage> NodePackages)>?> NodeWorkflowDefinitionsAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeAdminConfiguration nodeAdminConfiguration, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackageManifest> packageManifests_ServerStep, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Query.NodeWorkflowDefinitionsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+<a name='DiGi.Node.WebAPI.Query.NodeWorkflowDefinitionsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
 
 `nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
 
 The database of the service\.
 
-<a name='DiGi.Node.WebAPI.Query.NodeWorkflowDefinitionsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Threading.CancellationToken).nodeServiceState'></a>
+<a name='DiGi.Node.WebAPI.Query.NodeWorkflowDefinitionsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,System.Threading.CancellationToken).nodeServiceState'></a>
 
 `nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
 
 The settings of the running service\.
 
-<a name='DiGi.Node.WebAPI.Query.NodeWorkflowDefinitionsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Threading.CancellationToken).nodeAdminConfiguration'></a>
+<a name='DiGi.Node.WebAPI.Query.NodeWorkflowDefinitionsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,System.Threading.CancellationToken).nodeAdminConfiguration'></a>
 
 `nodeAdminConfiguration` [NodeAdminConfiguration](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeAdminConfiguration 'DiGi\.Node\.WebAPI\.Classes\.NodeAdminConfiguration')
 
 The release keys the service trusts\.
 
-<a name='DiGi.Node.WebAPI.Query.NodeWorkflowDefinitionsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.WebAPI.Query.NodeWorkflowDefinitionsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,System.Threading.CancellationToken).packageManifests_ServerStep'></a>
+
+`packageManifests_ServerStep` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The steps the server itself runs \(18 §7\)\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeWorkflowDefinitionsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 

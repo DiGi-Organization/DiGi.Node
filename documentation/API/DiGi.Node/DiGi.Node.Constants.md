@@ -42,6 +42,19 @@ public const string PairingBudget = "pairing.budget";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Constants.AlarmKey.ServerStepFailed'></a>
+
+## AlarmKey\.ServerStepFailed Field
+
+The same server step failed three times in a row\. The name of the step follows\. Severity Warning\.
+
+```csharp
+public const string ServerStepFailed = "serverStep.failed";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.AlarmKey.SweepStalled'></a>
 
 ## AlarmKey\.SweepStalled Field
@@ -505,6 +518,32 @@ The time from a change that shortens a retention period to its start, in which i
 
 ```csharp
 public static readonly TimeSpan RetentionDelay;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.ServerStepAnswer'></a>
+
+## Duration\.ServerStepAnswer Field
+
+How long the answer about an upload is kept for a request that asks again \(18 §7\)\.
+
+```csharp
+public static readonly TimeSpan ServerStepAnswer;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.ServerUpload'></a>
+
+## Duration\.ServerUpload Field
+
+The longest time the check of one upload of a user may take \(`server.upload`, 18 §7\)\.
+
+```csharp
+public static readonly TimeSpan ServerUpload;
 ```
 
 #### Field Value
@@ -1467,6 +1506,58 @@ The installer of the newest release\. The name stays the same for every version,
 
 ```csharp
 public const string Setup = "DiGi.Node-win-Setup.exe";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.ServerStep'></a>
+
+## ServerStep Class
+
+The names of the steps that the server itself runs \(18 §7\)\. They are part of a server release and no packages\.
+
+```csharp
+public static class ServerStep
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → ServerStep
+### Fields
+
+<a name='DiGi.Node.Constants.ServerStep.Prefix'></a>
+
+## ServerStep\.Prefix Field
+
+How the name of every server step begins\. No package may use it\.
+
+```csharp
+public const string Prefix = "server.";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.ServerStep.Result'></a>
+
+## ServerStep\.Result Field
+
+Marks what it is given as the result of the workflow\.
+
+```csharp
+public const string Result = "server.result";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.ServerStep.Upload'></a>
+
+## ServerStep\.Upload Field
+
+Turns what a user uploads into an artifact\. It is no step of a workflow: a workflow takes the artifact through a parameter\.
+
+```csharp
+public const string Upload = "server.upload";
 ```
 
 #### Field Value

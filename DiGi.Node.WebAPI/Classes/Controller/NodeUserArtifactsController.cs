@@ -5,6 +5,7 @@ using DiGi.Node.PostgreSQL.Classes;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
 using System.Threading;
@@ -22,6 +23,10 @@ namespace DiGi.Node.WebAPI.Classes
     [Route("node/user/artifacts")]
     public class NodeUserArtifactsController : NodeArtifactsControllerBase
     {
+        private readonly NodePostgreSQLConverter nodePostgreSQLConverter;
+
+        private readonly NodeServerStepQueue nodeServerStepQueue;
+
         private readonly IUserDirectory? userDirectory;
 
         private readonly DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager;
@@ -37,6 +42,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="nodePostgreSQLConverter">The database of the service.</param>
         /// <param name="nodeArtifactDisk">The measure of the disk the artifacts lie on.</param>
         /// <param name="timeProvider">The clock of the service.</param>
+        /// <param name="nodeServerStepQueue">Where the check of an upload waits for its turn.</param>
         /// <param name="userDirectory">The accounts of the platform; null on a host without the user extension.</param>
         /// <param name="securityKeyManager">The keys the user sessions are signed with; null on a host without the user extension.</param>
         /// <param name="tokenRevocationStore">The revoked user sessions; null on a host without the user extension.</param>
@@ -46,12 +52,15 @@ namespace DiGi.Node.WebAPI.Classes
             NodePostgreSQLConverter nodePostgreSQLConverter,
             NodeArtifactDisk nodeArtifactDisk,
             TimeProvider timeProvider,
+            NodeServerStepQueue nodeServerStepQueue,
             IUserDirectory? userDirectory = null,
             DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager = null,
             DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore = null,
             DiGi.WebAPI.Classes.SessionValidityStore? sessionValidityStore = null)
             : base(nodeServiceState, nodePostgreSQLConverter, nodeArtifactDisk, timeProvider)
         {
+            this.nodePostgreSQLConverter = nodePostgreSQLConverter;
+            this.nodeServerStepQueue = nodeServerStepQueue;
             this.userDirectory = userDirectory;
             this.securityKeyManager = securityKeyManager;
             this.tokenRevocationStore = tokenRevocationStore;
@@ -125,13 +134,16 @@ namespace DiGi.Node.WebAPI.Classes
 
         /// <summary>
         /// Ends an upload: checks the whole content against the promised id and the allowed types and makes the artifact usable. No object is made for the check.
+        /// <para>The check is the server step <c>server.upload</c>, so it waits for its turn and goes on when the caller leaves (18 §7). Whoever gets 202 asks again and gets the same answer.</para>
         /// </summary>
         /// <param name="uploadId">The upload.</param>
         /// <param name="cancellationToken">The token that cancels the request.</param>
-        /// <returns>200 with a <see cref="NodeArtifactResult"/>, also when it is asked again; 400 when the content is refused, which deletes the upload; 401 without a session; 404 for an unknown upload; 409 when a part is missing; 503 as for the start.</returns>
+        /// <returns>200 with a <see cref="NodeArtifactResult"/>, also when it is asked again; 202 with a <see cref="NodeArtifactUploadResult"/> and <c>Retry-After</c> while it still waits or runs; 400 when the content is refused, which deletes the upload; 401 without a session; 404 for an unknown upload; 409 when a part is missing; 429 when too many server steps of the account wait; 503 as for the start.</returns>
         [HttpPost("uploads/{uploadId:guid}/commit", Name = $"{nameof(NodeUserArtifactsController)}_{nameof(CommitAsync)}")]
         [ApiExplorerSettings(IgnoreApi = false)]
         [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status202Accepted)]
+        [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -145,7 +157,39 @@ namespace DiGi.Node.WebAPI.Classes
                 return refusal!;
             }
 
-            return await CommitUploadAsync(uploadId, nodeUser.UserId, null, _ => (Constants.ServerUpload.TypeNames, Query.ServerUploadTypeNames()), cancellationToken);
+            if (nodeServerStepQueue.Find(uploadId.ToString("N"), nodeUser.UserId) is not NodeServerStepItem nodeServerStepItem)
+            {
+                (IActionResult? answer, _, _, _) = await CommitAnswerAsync(uploadId, nodeUser.UserId, null, cancellationToken);
+                if (answer is not null)
+                {
+                    return answer;
+                }
+
+                List<NodeSettingResult>? nodeSettingResults = await nodePostgreSQLConverter.NodeSettingResultsAsync(null, cancellationToken: cancellationToken);
+                if (nodeSettingResults is null)
+                {
+                    return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+                }
+
+                NodeServerStepItem nodeServerStepItem_New = new(nodeUser.UserId, uploadId, x => CommitUploadAsync(uploadId, nodeUser.UserId, null, _ => (Constants.ServerUpload.TypeNames, Query.ServerUploadTypeNames()), x));
+                if (nodeServerStepQueue.Enqueue(nodeServerStepItem_New, nodeSettingResults.First(x => x.Key == "steps.maxWaiting").Value) is not NodeServerStepItem nodeServerStepItem_Waiting)
+                {
+                    return Create.NodeErrorContentResult(StatusCodes.Status429TooManyRequests, DiGi.Node.Constants.NodeErrorCode.RateLimited, "Too many uploads and server steps of this account wait already. Try again later.", retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+                }
+
+                nodeServerStepItem = nodeServerStepItem_Waiting;
+            }
+
+            Task<IActionResult?> task = nodeServerStepItem.Completion.Task;
+            if (await Task.WhenAny(task, Task.Delay(nodeServerStepQueue.AnswerTimeout, cancellationToken)) != task)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                Response.Headers.RetryAfter = Constants.Default.RetryAfterSeconds.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                return new ContentResult() { StatusCode = StatusCodes.Status202Accepted, ContentType = "application/json", Content = Core.Convert.ToSystem_String(new NodeArtifactUploadResult(uploadId)) };
+            }
+
+            nodeServerStepQueue.Forget(nodeServerStepItem);
+            return (await task)!;
         }
 
         /// <summary>

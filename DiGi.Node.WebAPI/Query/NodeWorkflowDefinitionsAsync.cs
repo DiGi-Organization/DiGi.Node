@@ -18,9 +18,10 @@ namespace DiGi.Node.WebAPI
         /// <param name="nodePostgreSQLConverter">The database of the service.</param>
         /// <param name="nodeServiceState">The settings of the running service.</param>
         /// <param name="nodeAdminConfiguration">The release keys the service trusts.</param>
+        /// <param name="packageManifests_ServerStep">The steps the server itself runs (18 §7).</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>The definitions, each with the SHA-256 of its signed text and the package of each step by the id of the step; null when the database does not answer.</returns>
-        public static async Task<List<(NodeWorkflow NodeWorkflow, string Sha256, Dictionary<string, NodePackage> NodePackages)>?> NodeWorkflowDefinitionsAsync(this NodePostgreSQLConverter nodePostgreSQLConverter, NodeServiceState nodeServiceState, NodeAdminConfiguration nodeAdminConfiguration, CancellationToken cancellationToken = default)
+        public static async Task<List<(NodeWorkflow NodeWorkflow, string Sha256, Dictionary<string, NodePackage> NodePackages)>?> NodeWorkflowDefinitionsAsync(this NodePostgreSQLConverter nodePostgreSQLConverter, NodeServiceState nodeServiceState, NodeAdminConfiguration nodeAdminConfiguration, IEnumerable<PackageManifest> packageManifests_ServerStep, CancellationToken cancellationToken = default)
         {
             string? directory = nodeServiceState.NodeConfiguration.WorkflowsDirectory is not string workflowsDirectory || string.IsNullOrWhiteSpace(workflowsDirectory)
                 ? null
@@ -39,7 +40,8 @@ namespace DiGi.Node.WebAPI
                 return null;
             }
 
-            nodePackages.RemoveAll(x => x.DisabledAt is not null || x.Manifest is null || x.Sha256 is null);
+            nodePackages.RemoveAll(x => x.DisabledAt is not null || x.Manifest is null || x.Sha256 is null || DiGi.Node.Query.IsServerStepName(x.Manifest.Name));
+            nodePackages.AddRange(packageManifests_ServerStep.Select(x => new NodePackage(Guid.Empty, $"{x.Name}@{x.Version}", x, null, null)));
             foreach ((NodeWorkflow nodeWorkflow, string sha256) in definitions)
             {
                 List<string> errors = nodeWorkflow.NodeWorkflowErrors(nodePackages.Select(x => x.Manifest!));

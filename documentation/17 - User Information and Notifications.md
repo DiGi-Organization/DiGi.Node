@@ -153,7 +153,7 @@ What is wrong with the service itself is told to the operator in the normal bell
 | Event | Severity |
 |---|---|
 | The free space is below the floor, or the artifacts are over their total ([18 §4.6](18%20-%20Workflows%20and%20Artifacts.md#46-limits-for-the-whole-server-d88)); again below half the floor | Warning |
-| The same server step failed three times in a row | Warning |
+| The same server step failed three times in a row; over when it succeeds | Warning |
 | `NodeSweepService` has not finished a run for 15 minutes | Warning |
 | Unusually many pairing attempts: the global budget is used up ([07 §2](07%20-%20Security.md#2-threats-and-mitigations) T4) | Security |
 | A machine got its third dispute within 30 days; only the operator can clear it ([07 §6](07%20-%20Security.md#6-result-integrity)) | Decision |

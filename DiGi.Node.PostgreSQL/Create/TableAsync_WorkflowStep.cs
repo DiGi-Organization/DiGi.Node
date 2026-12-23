@@ -29,8 +29,11 @@ namespace DiGi.Node.PostgreSQL
                     memo_key text,
                     failed_count integer NOT NULL DEFAULT 0,
                     total_count integer,
+                    outputs jsonb,
                     PRIMARY KEY (workflow_id, step_id)
-                );";
+                );
+
+                ALTER TABLE {Constants.TableName.WorkflowStep} ADD COLUMN IF NOT EXISTS outputs jsonb;";
 
             await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);
             npgsqlCommand.CommandTimeout = commandTimeout;

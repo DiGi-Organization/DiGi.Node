@@ -37,9 +37,13 @@ namespace DiGi.Node.PostgreSQL
                     UNION
                     SELECT w.owner_user_id, unnest(COALESCE(j.input_artifacts, '{{}}') || COALESCE(j.output_artifacts, '{{}}')) AS sha256
                     FROM {Constants.TableName.Workflow} w JOIN {Constants.TableName.Job} j ON j.workflow_id = w.id
+                    WHERE w.status < 10 AND (@user_id IS NULL OR w.owner_user_id = @user_id)
+                    UNION
+                    SELECT w.owner_user_id, jsonb_array_elements_text(o.value) AS sha256
+                    FROM {Constants.TableName.Workflow} w JOIN {Constants.TableName.WorkflowStep} s ON s.workflow_id = w.id CROSS JOIN LATERAL jsonb_each(s.outputs) o
                     WHERE w.status < 10 AND (@user_id IS NULL OR w.owner_user_id = @user_id))
                 UPDATE {Constants.TableName.ArtifactReference} r
-                SET expires_at = now() + CASE WHEN r.role = {(int)NodeArtifactRole.Intermediate} THEN @intermediate ELSE @output END
+                SET released_at = now(), expires_at = now() + CASE WHEN r.role = {(int)NodeArtifactRole.Intermediate} THEN @intermediate ELSE @output END
                 WHERE r.expires_at IS NULL AND (@user_id IS NULL OR r.owner_user_id = @user_id)
                   AND NOT EXISTS (SELECT 1 FROM busy b WHERE b.owner_user_id = r.owner_user_id AND b.sha256 = r.sha256)
                   AND NOT EXISTS (SELECT 1 FROM {Constants.TableName.Workflow} w WHERE w.id = r.workflow_id AND w.status < 10);";

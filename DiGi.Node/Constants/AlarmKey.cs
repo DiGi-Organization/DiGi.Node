@@ -19,5 +19,10 @@ namespace DiGi.Node.Constants
         /// The timer of the sweeps and timely events has not finished a run for too long.
         /// </summary>
         public const string SweepStalled = "sweep.stalled";
+
+        /// <summary>
+        /// The same server step failed three times in a row. The name of the step follows. Severity Warning.
+        /// </summary>
+        public const string ServerStepFailed = "serverStep.failed";
     }
 }

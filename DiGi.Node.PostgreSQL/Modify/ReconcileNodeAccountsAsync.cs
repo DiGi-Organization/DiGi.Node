@@ -177,7 +177,7 @@ namespace DiGi.Node.PostgreSQL
                     UPDATE {Constants.TableName.Workflow} SET status = 12, reason = 20, finished_at = now(), reserved_bytes = 0
                     WHERE owner_user_id = ANY (@user_ids) AND status < 10;
 
-                    UPDATE {Constants.TableName.ArtifactReference} SET expires_at = now(), pinned = false WHERE owner_user_id = ANY (@user_ids);
+                    UPDATE {Constants.TableName.ArtifactReference} SET expires_at = now(), released_at = NULL, pinned = false WHERE owner_user_id = ANY (@user_ids);
 
                     DELETE FROM {Constants.TableName.Event} WHERE recipient_user_id = ANY (@user_ids);
                     DELETE FROM {Constants.TableName.NotificationPreference} WHERE user_id = ANY (@user_ids);

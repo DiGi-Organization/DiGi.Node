@@ -105,15 +105,17 @@ namespace DiGi.Node.PostgreSQL
             }
 
             // A reference that is still in use keeps its role and its workflow; only the time and the names follow the newest upload.
+            // An intermediate artifact that the user uploads is wanted for longer than its workflow, so it is one no more.
             string commandText = $@"
-                INSERT INTO {Constants.TableName.ArtifactReference} AS r (owner_user_id, sha256, media_type, file_name, workflow_id, role, expires_at)
-                VALUES (@user_id, @sha256, @media_type, @file_name, @workflow_id, @role, @expires_at)
+                INSERT INTO {Constants.TableName.ArtifactReference} AS r (owner_user_id, sha256, media_type, file_name, workflow_id, role, expires_at, released_at)
+                VALUES (@user_id, @sha256, @media_type, @file_name, @workflow_id, @role, @expires_at, CASE WHEN @expires_at IS NULL THEN NULL ELSE now() END)
                 ON CONFLICT (owner_user_id, sha256) DO UPDATE SET
                     media_type = COALESCE(excluded.media_type, r.media_type),
                     file_name = COALESCE(excluded.file_name, r.file_name),
                     workflow_id = CASE WHEN r.expires_at <= now() AND NOT r.pinned THEN excluded.workflow_id ELSE COALESCE(r.workflow_id, excluded.workflow_id) END,
-                    role = CASE WHEN r.expires_at <= now() AND NOT r.pinned THEN excluded.role ELSE r.role END,
-                    expires_at = CASE WHEN r.expires_at IS NULL OR excluded.expires_at IS NULL THEN NULL ELSE GREATEST(r.expires_at, excluded.expires_at) END;
+                    role = CASE WHEN (r.expires_at <= now() AND NOT r.pinned) OR (r.role = {(int)NodeArtifactRole.Intermediate} AND excluded.role = {(int)NodeArtifactRole.Input}) THEN excluded.role ELSE r.role END,
+                    expires_at = CASE WHEN r.expires_at IS NULL OR excluded.expires_at IS NULL THEN NULL ELSE GREATEST(r.expires_at, excluded.expires_at) END,
+                    released_at = COALESCE(excluded.released_at, r.released_at);
 
                 UPDATE {Constants.TableName.ArtifactUpload} SET committed_at = now(), updated_at = now(), parts = '[]' WHERE id = @id;";
 

@@ -8,7 +8,7 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeRetentionResult"/> class.
         /// </summary>
-        /// <param name="jobCount">The finished jobs deleted, with their logs and claim history.</param>
+        /// <param name="jobCount">The finished jobs outside workflows deleted, with their logs and claim history.</param>
         /// <param name="noticeCount">The jobs whose creators were told that they will be deleted.</param>
         /// <param name="eventCount">The events deleted.</param>
         /// <param name="nodeCount">The revoked machines deleted.</param>
@@ -17,6 +17,7 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="sessionCount">The expired sessions deleted.</param>
         /// <param name="pairingCount">The finished pairings deleted.</param>
         /// <param name="alarmCount">The operator alarms deleted.</param>
+        /// <param name="workflowCount">The finished workflows deleted, with their jobs.</param>
         public NodeRetentionResult(
             int jobCount,
             int noticeCount,
@@ -26,7 +27,8 @@ namespace DiGi.Node.PostgreSQL.Classes
             int packageCount,
             int sessionCount,
             int pairingCount,
-            int alarmCount)
+            int alarmCount,
+            int workflowCount)
         {
             JobCount = jobCount;
             NoticeCount = noticeCount;
@@ -37,6 +39,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             SessionCount = sessionCount;
             PairingCount = pairingCount;
             AlarmCount = alarmCount;
+            WorkflowCount = workflowCount;
         }
 
         /// <summary>
@@ -55,7 +58,7 @@ namespace DiGi.Node.PostgreSQL.Classes
         public int EventCount { get; }
 
         /// <summary>
-        /// Gets the finished jobs deleted, with their logs and claim history.
+        /// Gets the finished jobs outside workflows deleted, with their logs and claim history.
         /// </summary>
         public int JobCount { get; }
 
@@ -83,5 +86,10 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// Gets the expired sessions deleted.
         /// </summary>
         public int SessionCount { get; }
+
+        /// <summary>
+        /// Gets the finished workflows deleted, with their jobs.
+        /// </summary>
+        public int WorkflowCount { get; }
     }
 }

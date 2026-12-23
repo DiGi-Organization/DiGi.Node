@@ -22,6 +22,7 @@ namespace DiGi.Node.WebAPI
         /// <param name="nodeMailSender">The seam to the mail queue.</param>
         /// <param name="userDirectory">The accounts of the platform, or null; without it no account is reconciled.</param>
         /// <param name="timeProvider">The clock.</param>
+        /// <param name="nodeServerStepQueue">Where the steps wait that the server itself runs.</param>
         /// <param name="nodeArtifactDisk">The measure of the disk the artifacts lie on, or null to leave the state of the storage as it is.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>True when the pass finished; false when another pass runs or the database is not available.</returns>
@@ -33,6 +34,7 @@ namespace DiGi.Node.WebAPI
             INodeMailSender nodeMailSender,
             IUserDirectory? userDirectory,
             TimeProvider timeProvider,
+            NodeServerStepQueue nodeServerStepQueue,
             NodeArtifactDisk? nodeArtifactDisk = null,
             CancellationToken cancellationToken = default)
         {
@@ -83,7 +85,7 @@ namespace DiGi.Node.WebAPI
                 {
                     try
                     {
-                        await nodePostgreSQLConverter.RunNodeWorkflowAsync(nodeServiceState, nodeHeartbeatSignal, timeProvider, workflowId, cancellationToken);
+                        await nodePostgreSQLConverter.RunNodeWorkflowAsync(nodeServiceState, nodeHeartbeatSignal, nodeServerStepQueue, timeProvider, workflowId, cancellationToken);
                     }
                     catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
                     {
@@ -115,17 +117,23 @@ namespace DiGi.Node.WebAPI
                 }
             }
 
+            string? directory_Artifacts = Query.ArtifactsDirectory(nodeServiceState.Directory, nodeConfiguration.ArtifactsDirectory);
             DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
-            if (nodeSweepState.LastDailyAt is not DateTimeOffset lastDailyAt || dateTimeOffset - lastDailyAt >= DiGi.Node.Constants.Duration.DailySweep)
+            bool isDaily = nodeSweepState.LastDailyAt is not DateTimeOffset lastDailyAt || dateTimeOffset - lastDailyAt >= DiGi.Node.Constants.Duration.DailySweep;
+            if (isDaily)
             {
                 await nodePostgreSQLConverter.ReconcileNodeAccountsAsync(userDirectory, cancellationToken: cancellationToken);
                 await nodePostgreSQLConverter.RevokeUnusedNodeKeysAsync(cancellationToken: cancellationToken);
                 await nodePostgreSQLConverter.DeleteExpiredNodeDataAsync(cancellationToken: cancellationToken);
-                nodeSweepState.LastDailyAt = dateTimeOffset;
             }
 
             // After the reconciliation, so the files of an account it deleted go in the same pass.
-            await nodePostgreSQLConverter.SweepNodeArtifactUploadsAsync(Query.ArtifactsDirectory(nodeServiceState.Directory, nodeConfiguration.ArtifactsDirectory), cancellationToken);
+            await nodePostgreSQLConverter.SweepNodeArtifactUploadsAsync(directory_Artifacts, cancellationToken);
+            await nodePostgreSQLConverter.SweepNodeArtifactsAsync(directory_Artifacts, isDaily, cancellationToken);
+            if (isDaily)
+            {
+                nodeSweepState.LastDailyAt = dateTimeOffset;
+            }
 
             // The first pass also ends an alarm left open before a restart.
             bool isStalled = nodeSweepState.LastCompletedAt is null || nodeSweepState.IsNodeSweepStalled(dateTimeOffset);

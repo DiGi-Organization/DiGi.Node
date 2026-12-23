@@ -77,7 +77,9 @@ namespace DiGi.Node.PostgreSQL
             string commandText_Output = $@"
                 UPDATE {Constants.TableName.ArtifactReference} r SET role = {(int)NodeArtifactRole.Output}
                 WHERE r.owner_user_id = @user_id AND r.sha256 IN (
-                    SELECT unnest(output_artifacts) FROM {Constants.TableName.Job} WHERE workflow_id = @id AND step_id = ANY (@step_ids) AND status = 10);";
+                    SELECT unnest(output_artifacts) FROM {Constants.TableName.Job} WHERE workflow_id = @id AND step_id = ANY (@step_ids) AND status = 10
+                    UNION
+                    SELECT jsonb_array_elements_text(o.value) FROM {Constants.TableName.WorkflowStep} s CROSS JOIN LATERAL jsonb_each(s.outputs) o WHERE s.workflow_id = @id AND s.step_id = ANY (@step_ids));";
 
             int outputCount;
             await using (NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection))

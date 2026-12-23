@@ -38,6 +38,8 @@ namespace DiGi.Node.WebAPI.Classes
 
         private readonly NodeWorkflowSignal nodeWorkflowSignal;
 
+        private readonly NodeServerStepQueue nodeServerStepQueue;
+
         private readonly IUserDirectory? userDirectory;
 
         private readonly DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager;
@@ -57,6 +59,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="nodeArtifactDisk">The measure of the disk the artifacts lie on.</param>
         /// <param name="nodeHeartbeatSignal">The held heartbeats, woken when a job is cancelled.</param>
         /// <param name="nodeWorkflowSignal">The signal that starts the work on a new workflow.</param>
+        /// <param name="nodeServerStepQueue">The steps the server itself runs.</param>
         /// <param name="userDirectory">The accounts of the platform; null on a host without the user extension.</param>
         /// <param name="securityKeyManager">The keys the user sessions are signed with; null on a host without the user extension.</param>
         /// <param name="tokenRevocationStore">The revoked user sessions; null on a host without the user extension.</param>
@@ -69,6 +72,7 @@ namespace DiGi.Node.WebAPI.Classes
             NodeArtifactDisk nodeArtifactDisk,
             NodeHeartbeatSignal nodeHeartbeatSignal,
             NodeWorkflowSignal nodeWorkflowSignal,
+            NodeServerStepQueue nodeServerStepQueue,
             IUserDirectory? userDirectory = null,
             DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager = null,
             DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore = null,
@@ -81,6 +85,7 @@ namespace DiGi.Node.WebAPI.Classes
             this.nodeArtifactDisk = nodeArtifactDisk;
             this.nodeHeartbeatSignal = nodeHeartbeatSignal;
             this.nodeWorkflowSignal = nodeWorkflowSignal;
+            this.nodeServerStepQueue = nodeServerStepQueue;
             this.userDirectory = userDirectory;
             this.securityKeyManager = securityKeyManager;
             this.tokenRevocationStore = tokenRevocationStore;
@@ -117,7 +122,7 @@ namespace DiGi.Node.WebAPI.Classes
                 return nodeErrorContentResult;
             }
 
-            List<(NodeWorkflow NodeWorkflow, string Sha256, Dictionary<string, NodePackage> NodePackages)>? definitions = await nodePostgreSQLConverter.NodeWorkflowDefinitionsAsync(nodeServiceState, nodeAdminConfiguration, cancellationToken);
+            List<(NodeWorkflow NodeWorkflow, string Sha256, Dictionary<string, NodePackage> NodePackages)>? definitions = await nodePostgreSQLConverter.NodeWorkflowDefinitionsAsync(nodeServiceState, nodeAdminConfiguration, nodeServerStepQueue.NodeServerSteps.Select(x => x.PackageManifest), cancellationToken);
             if (definitions is null)
             {
                 return Unavailable();
@@ -215,7 +220,7 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, nodeStorageState == NodeStorageState.Undefined ? DiGi.Node.Constants.NodeErrorCode.ArtifactsUnavailable : DiGi.Node.Constants.NodeErrorCode.StorageFull, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
             }
 
-            List<(NodeWorkflow NodeWorkflow, string Sha256, Dictionary<string, NodePackage> NodePackages)>? definitions = await nodePostgreSQLConverter.NodeWorkflowDefinitionsAsync(nodeServiceState, nodeAdminConfiguration, cancellationToken);
+            List<(NodeWorkflow NodeWorkflow, string Sha256, Dictionary<string, NodePackage> NodePackages)>? definitions = await nodePostgreSQLConverter.NodeWorkflowDefinitionsAsync(nodeServiceState, nodeAdminConfiguration, nodeServerStepQueue.NodeServerSteps.Select(x => x.PackageManifest), cancellationToken);
             if (definitions is null)
             {
                 return Unavailable();
@@ -272,7 +277,8 @@ namespace DiGi.Node.WebAPI.Classes
                     return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such machine.");
                 }
 
-                foreach (PackageManifest packageManifest in packageManifests.Values)
+                // The steps of the server run on no machine.
+                foreach (PackageManifest packageManifest in packageManifests.Values.Where(x => !DiGi.Node.Query.IsServerStepName(x.Name)))
                 {
                     NodeFitResult nodeFitResult = nodeUserMachineResult.NodeFitResult(packageManifest);
                     if (nodeFitResult.NodeFit == NodeFit.DoesNotFit)

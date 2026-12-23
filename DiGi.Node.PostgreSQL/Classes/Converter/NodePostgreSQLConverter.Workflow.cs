@@ -41,10 +41,18 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="nodeWorkflowFiles">The files of the artifacts.</param>
         /// <param name="func_PreferredNodeIds">Ranks the machines for the head start of a single job, or null for none.</param>
         /// <param name="minimumWindowsBuild">The oldest Windows build that may run jobs, or null for no minimum.</param>
+        /// <param name="packageManifests_ServerStep">The steps this server itself can run (18 §7), or null for none.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What changed.</returns>
-        public async Task<NodeWorkflowAdvanceResult> AdvanceNodeWorkflowAsync(Guid workflowId, NodeWorkflowFiles? nodeWorkflowFiles, Func<PackageManifest?, NodeJobTarget, List<Guid>>? func_PreferredNodeIds, int? minimumWindowsBuild, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public async Task<NodeWorkflowAdvanceResult> AdvanceNodeWorkflowAsync(
+            Guid workflowId,
+            NodeWorkflowFiles? nodeWorkflowFiles,
+            Func<PackageManifest?, NodeJobTarget, List<Guid>>? func_PreferredNodeIds,
+            int? minimumWindowsBuild,
+            IEnumerable<PackageManifest>? packageManifests_ServerStep = null,
+            int commandTimeout = 30,
+            CancellationToken cancellationToken = default)
         {
             await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
             if (npgsqlConnection is null)
@@ -53,7 +61,68 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await DiGi.Node.PostgreSQL.Modify.AdvanceNodeWorkflowAsync(npgsqlConnection, workflowId, nodeWorkflowFiles, func_PreferredNodeIds, minimumWindowsBuild, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
+            return await DiGi.Node.PostgreSQL.Modify.AdvanceNodeWorkflowAsync(npgsqlConnection, workflowId, nodeWorkflowFiles, func_PreferredNodeIds, minimumWindowsBuild, packageManifests_ServerStep, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
+        }
+
+        /// <summary>
+        /// Marks a step of a workflow that the server runs as running, and reads what it works on (18 §7).
+        /// </summary>
+        /// <param name="workflowId">The workflow.</param>
+        /// <param name="stepId">The step.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The step, or null when it must not run now or without a connection.</returns>
+        public async Task<NodeServerStepStartResult?> StartNodeServerStepAsync(Guid workflowId, string stepId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Modify.StartNodeServerStepAsync(npgsqlConnection, workflowId, stepId, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Stores how a step ended that the server ran (18 §7). A step that failed fails its workflow.
+        /// </summary>
+        /// <param name="workflowId">The workflow.</param>
+        /// <param name="stepId">The step.</param>
+        /// <param name="nodeJobReason">Why it failed, or Undefined when it succeeded.</param>
+        /// <param name="outputs">The ids of the artifacts of each output. Null without a reason means that the step was stopped and waits again.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The status of the workflow, or Undefined when nothing was stored.</returns>
+        public async Task<NodeWorkflowAdvanceResult> CompleteNodeServerStepAsync(Guid workflowId, string stepId, NodeJobReason nodeJobReason, IReadOnlyDictionary<string, List<string>>? outputs, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return new NodeWorkflowAdvanceResult(NodeWorkflowStatus.Undefined);
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Modify.CompleteNodeServerStepAsync(npgsqlConnection, workflowId, stepId, nodeJobReason, outputs, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Tells whether the server may go on with a step of a workflow: the workflow has not ended and not everything is stopped.
+        /// </summary>
+        /// <param name="workflowId">The workflow.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The answer, or null when it is not known.</returns>
+        public async Task<bool?> IsNodeWorkflowActiveAsync(Guid workflowId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.IsNodeWorkflowActiveAsync(npgsqlConnection, workflowId, commandTimeout, cancellationToken);
         }
 
         /// <summary>

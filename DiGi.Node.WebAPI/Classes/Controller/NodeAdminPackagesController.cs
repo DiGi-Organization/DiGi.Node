@@ -131,6 +131,11 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, packageVerificationResult.Message);
             }
 
+            if (DiGi.Node.Query.IsServerStepName(packageManifest.Name))
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, $"Names that begin with {DiGi.Node.Constants.ServerStep.Prefix} belong to the steps of the server.");
+            }
+
             string sha256 = System.Convert.ToHexStringLower(SHA256.HashData(bytes_Package));
             byte[] signature = System.Convert.FromBase64String(packageSignature.Value!);
 

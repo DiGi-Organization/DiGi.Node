@@ -70,6 +70,11 @@ namespace DiGi.Node
                     continue;
                 }
 
+                if (nodeWorkflowStep.Map is not null && IsServerStepName(packageManifest.Name))
+                {
+                    result.Add($"Step '{id}': a server step runs once and takes no map.");
+                }
+
                 dictionary_Manifest[id!] = packageManifest;
             }
 

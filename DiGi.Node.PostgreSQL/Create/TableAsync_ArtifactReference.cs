@@ -31,8 +31,11 @@ namespace DiGi.Node.PostgreSQL
                     role smallint NOT NULL,
                     expires_at timestamptz,
                     pinned boolean NOT NULL DEFAULT false,
+                    released_at timestamptz,
                     PRIMARY KEY (owner_user_id, sha256)
                 );
+
+                ALTER TABLE {Constants.TableName.ArtifactReference} ADD COLUMN IF NOT EXISTS released_at timestamptz;
 
                 CREATE INDEX IF NOT EXISTS {Constants.IndexName.ArtifactReferenceArtifact} ON {Constants.TableName.ArtifactReference} (sha256);
 

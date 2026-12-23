@@ -307,5 +307,45 @@ namespace DiGi.Node.PostgreSQL.Classes
             await npgsqlConnection.OpenAsync(cancellationToken);
             return await DiGi.Node.PostgreSQL.Modify.DeleteExpiredNodeArtifactUploadsAsync(npgsqlConnection, commandTimeout, cancellationToken);
         }
+
+        /// <summary>
+        /// Ends the hold of accounts on artifacts whose time is over (18 §4.3). Pinned ones stay.
+        /// </summary>
+        /// <param name="isFull">True to reckon every date anew, false for those only that seem to be over.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The ids of the artifacts an account no longer holds, or null when nothing could be done.</returns>
+        public async Task<List<string>?> DeleteExpiredNodeArtifactReferencesAsync(bool isFull = true, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Modify.DeleteExpiredNodeArtifactReferencesAsync(npgsqlConnection, isFull, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
+        /// Deletes the artifacts of one folder that no account holds any more, each file with its row, and files that have no row (18 §4.3).
+        /// </summary>
+        /// <param name="prefix">The first two digits of the ids, the name of the folder.</param>
+        /// <param name="sha256s_File">The ids of files found in the folder, to look for those without a row; or null.</param>
+        /// <param name="func_Delete">Deletes the file of an artifact and answers whether it is gone.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The number of artifacts deleted, or null when nothing could be done.</returns>
+        public async Task<int?> DeleteNodeArtifactsAsync(string? prefix, IEnumerable<string>? sha256s_File, Func<string, bool>? func_Delete, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Modify.DeleteNodeArtifactsAsync(npgsqlConnection, prefix, sha256s_File, func_Delete, commandTimeout, cancellationToken);
+        }
     }
 }

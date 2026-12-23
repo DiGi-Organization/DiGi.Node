@@ -3,6 +3,76 @@
 ## DiGi\.Node\.WebAPI\.Interfaces Namespace
 ### Interfaces
 
+<a name='DiGi.Node.WebAPI.Interfaces.INodeServerStep'></a>
+
+## INodeServerStep Interface
+
+A step of a workflow that the server itself runs \(18 §7\)\. It is code of a server release, not a package\. Register it as a singleton of this interface\.
+
+One runs at a time on the whole server. It may be stopped and started again, so running it twice must not change more than running it once.
+
+```csharp
+public interface INodeServerStep
+```
+
+Derived  
+↳ [NodeResultServerStep](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeResultServerStep 'DiGi\.Node\.WebAPI\.Classes\.NodeResultServerStep')
+### Properties
+
+<a name='DiGi.Node.WebAPI.Interfaces.INodeServerStep.PackageManifest'></a>
+
+## INodeServerStep\.PackageManifest Property
+
+Gets its name, which begins with `server.`, its version, its inputs and its outputs, declared as a package declares them\. An input without a kind takes everything\.
+
+```csharp
+DiGi.Node.Classes.PackageManifest PackageManifest { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')
+
+<a name='DiGi.Node.WebAPI.Interfaces.INodeServerStep.Timeout'></a>
+
+## INodeServerStep\.Timeout Property
+
+Gets the longest time one run may take\.
+
+```csharp
+System.TimeSpan Timeout { get; }
+```
+
+#### Property Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+### Methods
+
+<a name='DiGi.Node.WebAPI.Interfaces.INodeServerStep.ExecuteAsync(DiGi.Node.WebAPI.Classes.NodeServerStepContext,System.Threading.CancellationToken)'></a>
+
+## INodeServerStep\.ExecuteAsync\(NodeServerStepContext, CancellationToken\) Method
+
+Runs the step\. It starts on the threads that hold the processor limit of server steps, and what it awaits returns to them unless it says `ConfigureAwait(false)`; parallel work must use [System\.Threading\.Tasks\.TaskScheduler\.Current](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskscheduler.current 'System\.Threading\.Tasks\.TaskScheduler\.Current')\. It must never block on a task\.
+
+```csharp
+System.Threading.Tasks.Task<DiGi.Node.WebAPI.Classes.NodeServerStepResult> ExecuteAsync(DiGi.Node.WebAPI.Classes.NodeServerStepContext nodeServerStepContext, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Interfaces.INodeServerStep.ExecuteAsync(DiGi.Node.WebAPI.Classes.NodeServerStepContext,System.Threading.CancellationToken).nodeServerStepContext'></a>
+
+`nodeServerStepContext` [NodeServerStepContext](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServerStepContext 'DiGi\.Node\.WebAPI\.Classes\.NodeServerStepContext')
+
+What it works on\.
+
+<a name='DiGi.Node.WebAPI.Interfaces.INodeServerStep.ExecuteAsync(DiGi.Node.WebAPI.Classes.NodeServerStepContext,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+Says that the time is over, or that the workflow or the service was stopped\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeServerStepResult](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServerStepResult 'DiGi\.Node\.WebAPI\.Classes\.NodeServerStepResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The outputs, or why it failed\.
+
 <a name='DiGi.Node.WebAPI.Interfaces.INodeWebAPIObject'></a>
 
 ## INodeWebAPIObject Interface

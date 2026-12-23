@@ -19,11 +19,12 @@ namespace DiGi.Node.WebAPI
         /// <param name="nodePostgreSQLConverter">The database of the service.</param>
         /// <param name="nodeServiceState">The settings of the running service.</param>
         /// <param name="nodeHeartbeatSignal">The held heartbeats.</param>
+        /// <param name="nodeServerStepQueue">Where the steps wait that the server itself runs.</param>
         /// <param name="timeProvider">The clock.</param>
         /// <param name="workflowId">The workflow.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>The status of the workflow after it; Undefined when nothing could be done, for example while the service is off.</returns>
-        public static async Task<NodeWorkflowStatus> RunNodeWorkflowAsync(this NodePostgreSQLConverter nodePostgreSQLConverter, NodeServiceState nodeServiceState, NodeHeartbeatSignal nodeHeartbeatSignal, TimeProvider timeProvider, Guid workflowId, CancellationToken cancellationToken = default)
+        public static async Task<NodeWorkflowStatus> RunNodeWorkflowAsync(this NodePostgreSQLConverter nodePostgreSQLConverter, NodeServiceState nodeServiceState, NodeHeartbeatSignal nodeHeartbeatSignal, NodeServerStepQueue nodeServerStepQueue, TimeProvider timeProvider, Guid workflowId, CancellationToken cancellationToken = default)
         {
             NodeConfiguration nodeConfiguration = nodeServiceState.NodeConfiguration;
 
@@ -69,11 +70,18 @@ namespace DiGi.Node.WebAPI
                         nodeWorkflowFiles,
                         (packageManifest, nodeJobTarget) => nodeUserMachineResults.PreferredNodeIds(packageManifest, nodeJobTarget, nodeStatusOptions, nodeHeartbeatSignal, dateTimeOffset),
                         nodeConfiguration.MinimumWindowsBuild,
+                        nodeServerStepQueue.NodeServerSteps.Select(x => x.PackageManifest),
                         cancellationToken: cancellationToken);
 
                     foreach (Guid nodeId in nodeWorkflowAdvanceResult.NodeIds ?? [])
                     {
                         nodeHeartbeatSignal.Wake(nodeId);
+                    }
+
+                    foreach ((string stepId, string packageKey) in nodeWorkflowAdvanceResult.ServerSteps)
+                    {
+                        // With too many of the account waiting it stays in the database, and the timer brings it again.
+                        nodeServerStepQueue.Enqueue(new NodeServerStepItem(userId, workflowId, stepId, packageKey), nodeSettingResults.First(x => x.Key == "steps.maxWaiting").Value);
                     }
 
                     if (nodeWorkflowAdvanceResult.JobCount > 0)

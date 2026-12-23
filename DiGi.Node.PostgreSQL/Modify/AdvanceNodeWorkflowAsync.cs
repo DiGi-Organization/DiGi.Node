@@ -22,10 +22,19 @@ namespace DiGi.Node.PostgreSQL
         /// <param name="nodeWorkflowFiles">The files of the artifacts.</param>
         /// <param name="func_PreferredNodeIds">Ranks the machines of the account for the head start of a single job, or null for none.</param>
         /// <param name="minimumWindowsBuild">The oldest Windows build that may run jobs, or null for no minimum.</param>
+        /// <param name="packageManifests_ServerStep">The steps this server itself can run (18 §7), or null for none. The answer names those that are ready.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What changed. The status is Undefined when nothing could be done, for example while the service is stopped.</returns>
-        public static async Task<NodeWorkflowAdvanceResult> AdvanceNodeWorkflowAsync(this NpgsqlConnection? npgsqlConnection, Guid workflowId, NodeWorkflowFiles? nodeWorkflowFiles, Func<PackageManifest?, NodeJobTarget, List<Guid>>? func_PreferredNodeIds = null, int? minimumWindowsBuild = null, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public static async Task<NodeWorkflowAdvanceResult> AdvanceNodeWorkflowAsync(
+            this NpgsqlConnection? npgsqlConnection,
+            Guid workflowId,
+            NodeWorkflowFiles? nodeWorkflowFiles,
+            Func<PackageManifest?, NodeJobTarget, List<Guid>>? func_PreferredNodeIds = null,
+            int? minimumWindowsBuild = null,
+            IEnumerable<PackageManifest>? packageManifests_ServerStep = null,
+            int commandTimeout = 30,
+            CancellationToken cancellationToken = default)
         {
             if (npgsqlConnection is null || nodeWorkflowFiles is null || !await npgsqlConnection.TablesAsync(commandTimeout, cancellationToken))
             {
@@ -79,9 +88,15 @@ namespace DiGi.Node.PostgreSQL
             Dictionary<string, NodeWorkflowStepState> nodeWorkflowStepStates = await npgsqlConnection.NodeWorkflowStepStatesAsync(workflowId, commandTimeout, cancellationToken) ?? [];
             List<NodePackage> nodePackages = await npgsqlConnection.NodeSystemPackagesAsync(nodeWorkflowStepStates.Values.Select(x => x.PackageSha256).OfType<string>(), commandTimeout, cancellationToken) ?? [];
             Dictionary<string, NodePackage> dictionary_Package = new(StringComparer.Ordinal);
+            HashSet<string> stepIds_Server = new(StringComparer.Ordinal);
             foreach (NodeWorkflowStepState nodeWorkflowStepState in nodeWorkflowStepStates.Values)
             {
-                if (nodePackages.Find(x => x.Sha256 == nodeWorkflowStepState.PackageSha256) is NodePackage nodePackage && nodePackage.Manifest is not null)
+                if (packageManifests_ServerStep?.FirstOrDefault(x => $"{x.Name}@{x.Version}" == nodeWorkflowStepState.PackageSha256) is PackageManifest packageManifest_ServerStep)
+                {
+                    stepIds_Server.Add(nodeWorkflowStepState.StepId);
+                    dictionary_Package[nodeWorkflowStepState.StepId] = new NodePackage(Guid.Empty, nodeWorkflowStepState.PackageSha256, packageManifest_ServerStep, null, null);
+                }
+                else if (nodePackages.Find(x => x.Sha256 == nodeWorkflowStepState.PackageSha256) is NodePackage nodePackage && nodePackage.Manifest is not null)
                 {
                     dictionary_Package[nodeWorkflowStepState.StepId] = nodePackage;
                 }
@@ -98,6 +113,7 @@ namespace DiGi.Node.PostgreSQL
 
             int jobCount = 0;
             bool hasHeadStart = false;
+            Dictionary<string, string> serverSteps = new(StringComparer.Ordinal);
             string? collectionSha256 = null;
             bool isChanged = true;
             while (isChanged)
@@ -109,8 +125,17 @@ namespace DiGi.Node.PostgreSQL
                     NodeWorkflowStepState nodeWorkflowStepState = nodeWorkflowStepStates[nodeWorkflowStep.Id!];
                     NodeJobReason nodeJobReason = NodeJobReason.Undefined;
                     long? refusedJobCount = null;
+                    bool isReady = nodeWorkflowStep.NodeWorkflowProducerIds().TrueForAll(x => nodeWorkflowStepStates.TryGetValue(x, out NodeWorkflowStepState? nodeWorkflowStepState_Producer) && nodeWorkflowStepState_Producer.Status == NodeWorkflowStepStatus.Succeeded);
 
-                    if (nodeWorkflowStepState.Status == NodeWorkflowStepStatus.Running)
+                    if (stepIds_Server.Contains(nodeWorkflowStep.Id!))
+                    {
+                        // Also one that is running: after a restart of the server it has to start again, and its queue knows the one that is there.
+                        if (isReady && (int)nodeWorkflowStepState.Status < 10)
+                        {
+                            serverSteps[nodeWorkflowStep.Id!] = nodeWorkflowStepState.PackageSha256!;
+                        }
+                    }
+                    else if (nodeWorkflowStepState.Status == NodeWorkflowStepStatus.Running)
                     {
                         int maxFailedCount = nodeWorkflowRun.NodeWorkflow.FailurePolicies?.Find(x => x.StepId == nodeWorkflowStep.Id).MaxFailedCount(nodeWorkflowStepState.TotalCount ?? 0) ?? 0;
                         if (nodeWorkflowStepState.FailedCount > maxFailedCount)
@@ -123,7 +148,7 @@ namespace DiGi.Node.PostgreSQL
                             isChanged = true;
                         }
                     }
-                    else if (nodeWorkflowStepState.Status == NodeWorkflowStepStatus.Waiting && nodeWorkflowStep.NodeWorkflowProducerIds().TrueForAll(x => nodeWorkflowStepStates.TryGetValue(x, out NodeWorkflowStepState? nodeWorkflowStepState_Producer) && nodeWorkflowStepState_Producer.Status == NodeWorkflowStepStatus.Succeeded))
+                    else if (nodeWorkflowStepState.Status == NodeWorkflowStepStatus.Waiting && isReady)
                     {
                         NodeWorkflowExpandResult nodeWorkflowExpandResult = await npgsqlConnection.ExpandNodeWorkflowStepAsync(
                             nodeWorkflowRun,
@@ -167,7 +192,7 @@ namespace DiGi.Node.PostgreSQL
 
             await npgsqlTransaction.CommitAsync(cancellationToken);
 
-            return new NodeWorkflowAdvanceResult(NodeWorkflowStatus.Running, NodeJobReason.Undefined, jobCount, null, collectionSha256, hasHeadStart);
+            return new NodeWorkflowAdvanceResult(NodeWorkflowStatus.Running, NodeJobReason.Undefined, jobCount, null, collectionSha256, hasHeadStart, serverSteps);
 
             async Task<NodeWorkflowAdvanceResult> EndAsync(NodeWorkflowStatus nodeWorkflowStatus_End, NodeJobReason nodeJobReason_End, long? refusedJobCount_End = null)
             {

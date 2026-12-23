@@ -81,15 +81,16 @@ namespace DiGi.Node.PostgreSQL
                         continue;
                     }
 
-                    if (nodeArtifactItems_Input.Exists(x => x.Kind != packagePort.Kind))
+                    if (packagePort.Kind != NodeArtifactKind.Undefined && nodeArtifactItems_Input.Exists(x => x.Kind != packagePort.Kind))
                     {
                         result.Add($"{label} must name {(packagePort.Kind == NodeArtifactKind.File ? "files" : "objects")}.");
                         continue;
                     }
 
-                    bool isAllowed = packagePort.Kind == NodeArtifactKind.File
+                    // An input without a kind, which only a server step may have, takes everything.
+                    bool isAllowed = packagePort.Kind == NodeArtifactKind.Undefined || (packagePort.Kind == NodeArtifactKind.File
                         ? nodeArtifactItems_Input.TrueForAll(x => packagePort.MediaTypes?.Contains(x.MediaType!, StringComparer.OrdinalIgnoreCase) == true)
-                        : nodeArtifactItems_Input.TrueForAll(x => x.TypeNames?.All(y => packagePort.Types?.Contains(y, StringComparer.Ordinal) == true) != false);
+                        : nodeArtifactItems_Input.TrueForAll(x => x.TypeNames?.All(y => packagePort.Types?.Contains(y, StringComparer.Ordinal) == true) != false));
                     if (!isAllowed)
                     {
                         result.Add($"{label} names an artifact of a type that the input '{packagePort.Name}' does not take.");

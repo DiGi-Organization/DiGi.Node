@@ -140,6 +140,8 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
   compressed, or when all parts of the upload together pass the limits of §4.1. **A gzip bomb therefore never reaches a worker, and on the server's disk
   it takes at most its compressed size.** The commit reads the parts once more in order, checks the id and the types (§4.4), and only then makes the
   artifact visible.
+- **The commit of a user is work of the server step queue** (`server.upload`, §7), because it unpacks up to 1 GiB: the route waits up to 60 seconds for its turn and its answer, then says
+  202 with `Retry-After`. The check goes on without the caller, and the same commit asked again gives the answer; one that nobody fetched is kept for 10 minutes. The outputs of jobs are checked at once.
 - **Unfinished uploads** (`node.artifact_upload`, §10) count against the account's quota, at most 2 GiB and 20 uploads per account, and are deleted
   24 hours after their last part. A refused commit (wrong hash, forbidden type) deletes its upload at once. The row of a committed output stays until its job ends, so the
   `complete` can check the outputs by name; its folder is deleted at the commit.
@@ -162,9 +164,12 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
   the cache keeps only hashes the owner's own jobs may use again. T24 in [07](07%20-%20Security.md) already accepts
   that the owner of the machine can read a running member's data.
 - **Retention** (settings, [24 §2.3](24%20-%20Settings.md#23-how-long-data-is-kept); per reference): intermediate artifacts 7 days after their workflow reaches any
-  terminal state (finished, failed or cancelled); final outputs and files the user uploads 90 days (a file uploaded again keeps the later date); a user can pin an output, and the record of its job or workflow then stays
+  terminal state (finished, failed or cancelled); final outputs and files the user uploads 90 days (a file uploaded again keeps the later date, and an intermediate one that its user uploads becomes an upload); a user can pin an output, and the record of its job or workflow then stays
   as long as the pin ([05 §5](05%20-%20Database.md#5-retention), D95). A blob is deleted when
   its last reference expires.
+- **As built:** the reference keeps the time it was released (`released_at`), and the sweep counts the period from there, so a changed period also counts for what is stored already. It
+  deletes nothing of an account whose settings cannot be read. The file goes first and its row after it, under the same lock a commit of the same content takes; a file that cannot be deleted keeps its row for the
+  next run. Once a day the sweep also deletes files in the artifact folder that have no row.
 - **Quota** per account, default 20 GB (a setting, [24 §2.2](24%20-%20Settings.md#22-storage-and-server-load)), counted over the account's references (each hash once, pinned ones included).
   Sizes are compressed. At submission the server reserves an upper bound (fan-out × the step's `limits.outputMiB`, kept in
   `node.workflow.reserved_bytes` and released when the workflow ends) and refuses a workflow that cannot fit. A fan-out that is known only
@@ -332,13 +337,14 @@ part and commit routes below it (a declared output, by its name). The upload rou
 |---|---|
 | 200 `NodeWorkflowDefinitionsResult`, `NodeWorkflowStateResult` (start, cancel), `NodeWorkflowsResult`, `NodeWorkflowDetailsResult` | Done. A start is answered before the first job exists. Another start with the same `requestId` gives the same workflow |
 | 200 `NodeArtifactUploadResult` (start), 204 (part, pin), 200 `NodeArtifactResult` (commit) | Done. A part may be sent again until the commit, and a commit may be repeated with the same answer |
+| 202 `NodeArtifactUploadResult` with `Retry-After` (commit of a user) | The check still waits or runs (§4.2). Send the same commit again |
 | 200, 206 or 304 (download) | The gzip file (`application/gzip`, `<file name>.gz` or `<sha256>.gz`, always an attachment), with `ETag` = `stored_sha256` and `Range` |
 | 400 `InvalidRequest` | A request, a part or a content that breaks a rule; the content also deletes its upload |
 | 404 `NotFound` | Not there, or not the caller's: the same answer for both |
 | 409 `FanOutLimitExceeded` | More jobs than a mapped step may have (§5.3) |
 | 409 `Conflict`, `QuotaExceeded`, `OutputLimitExceeded` | A part is missing or the upload is committed, the `requestId` was used for another request, or the workflow to cancel has ended; the account's quota (§4.3); `limits.outputMiB` of the package (§3.2) |
 | 410 `FileMissing` | The row is there but the file is gone from the disk ([05 §1.3](05%20-%20Database.md#13-backup-and-restore-later-prepared-now-d89)). An upload of the same content brings it back |
-| 413 `PayloadTooLarge`, 429 `RateLimited` | A size of §4.1 or §4.2; too many unfinished uploads, or too many running workflows (§5.3) |
+| 413 `PayloadTooLarge`, 429 `RateLimited` | A size of §4.1 or §4.2; too many unfinished uploads, too many running workflows (§5.3), or more than `steps.maxWaiting` waiting commits (§7) |
 | 503 `StorageFull`, `ArtifactsUnavailable` | §4.6; no folder is configured or it does not answer |
 
 The kill switch and the emergency stop close the user routes. The routes of a job stay open, so running jobs can finish.
@@ -383,6 +389,15 @@ its manifest, and the same checks use them (§4.4, the binding check of rule 3 i
   **3 h 00 m** at 25 % against 2 h 01 m unthrottled — **1.49×, not 4×** — while a real source or sink step is a fraction
   of a full solve ([11 §5.2](11%20-%20Pilot%20-%20Solar%20Radiation.md#52-the-time-a-server-step-takes-for-a-county-part-at-25-d88)).
   They stay in the extension: the database server does not become a node (Q11, D41).
+
+**Built (DiGi.Node#10):** the queue with `server.upload` and `server.result`. The GIS steps are DiGi.Node#15; each implements `INodeServerStep` and is registered in the extension.
+- **A server step makes no job.** The engine says it is ready, the queue runs it, and its outputs are kept in `node.workflow_step.outputs`. It runs once, so it takes no `map` and is refused with one.
+- **`server.upload` is the commit of the upload routes** (§4.2), not a step a workflow can name: a workflow takes the uploaded artifact through its parameters. A definition that names it is not offered.
+- **The names `server.*` belong to the server:** publishing a package under one is refused with 400. Its `package_hash` in the database is `<name>@<version>`.
+- **The queue is in memory.** After a restart the timer finds a step that was waiting or running and starts it from the beginning, so a step must be repeatable.
+- **At most `steps.maxWaiting` per account:** a commit over it gets 429; a workflow's step waits in the database until there is room.
+- **It stops within seconds** when its workflow is cancelled or at "Stop now, everything"; after the stop is lifted it starts again. A step that takes longer than its own timeout ends its workflow with `Timeout`.
+- **`steps.cpuPercent` is a number of threads,** at least one, of priority `BelowNormal`. It covers work a step starts on its own scheduler (`TaskScheduler.Current`), not threads that a library makes by itself.
 
 ## 8. Example: EnergyPlus variants
 The `simulate` step, sketched (the real signatures of `ToEnergyPlus_String` take more inputs: climate, typology, the
@@ -449,9 +464,9 @@ Tables in schema `node` ([05](05%20-%20Database.md)), built in `DiGi.Node.Postgr
 |---|---|
 | `node.artifact` | `sha256` (PK, the id of §4.1), `kind` (`Undefined = 0`, `Object = 1`, `File = 2`), `type_names text[]`, `element_count`, `stored_sha256`, `stored_bytes`, `content_bytes`, `created_at` (the blob; no owner) |
 | `node.artifact_upload` | `id uuid` (PK), `user_id`, `job_id NULL`, `claim_id NULL`, `output_name NULL`, `kind`, `sha256` (as promised), `media_type NULL`, `file_name NULL` (for the reference the commit makes), `parts jsonb` (number, size, unpacked size, hash), `updated_at`, `committed_at NULL` (§4.2); indexes `(user_id)` and `(updated_at)` |
-| `node.artifact_ref` | `owner_user_id` (no FK; the reconciliation sweep expires a deleted account's references, [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)) + `sha256` (PK together), `media_type NULL`, `file_name NULL`, `workflow_id NULL`, `role` (`NodeArtifactRole`: `Input = 1`, `Intermediate = 2`, `Output = 3`), `expires_at NULL`, `pinned` |
+| `node.artifact_ref` | `owner_user_id` (no FK; the reconciliation sweep expires a deleted account's references, [05 §1.2](05%20-%20Database.md#12-deleted-accounts-the-reconciliation-sweep)) + `sha256` (PK together), `media_type NULL`, `file_name NULL`, `workflow_id NULL`, `role` (`NodeArtifactRole`: `Input = 1`, `Intermediate = 2`, `Output = 3`), `released_at NULL` (from when its time counts, §4.3), `expires_at NULL`, `pinned` |
 | `node.workflow` | `id`, `owner_user_id` (with the e-mail copy), `request_id NULL` (unique per owner), `definition_hash`, `definition jsonb`, `parameters jsonb NULL` (the values of this run; the definition holds only their schema, §5.1), `target` and `node_id NULL` (as in `node.job`; the jobs of a later step need them), `status` (`NodeWorkflowStatus`: `Running = 3`, `AwaitingApproval = 6` for a model's request, D115, `Succeeded = 10`, `Failed = 11`, `Canceled = 12`), `reason` (`NodeJobReason`, why it ended), `reserved_bytes`, `input_artifacts text[]` (what the parameters name, so it stays while the workflow runs), `created_by`, `access_token_id`, `permission`, `allowed_node_ids` (all four as in `node.job`), `created_at`, `finished_at`, `stuck_since NULL` ([17 §3.5](17%20-%20User%20Information%20and%20Notifications.md#35-workflows)) |
-| `node.workflow_step` | `workflow_id` + `step_id` (PK together; a step goes with its workflow), `package_hash NULL` (a server step has none), `status` (`NodeWorkflowStepStatus`: `Waiting = 1`, `Running = 3`, `Succeeded = 10`, `Failed = 11`, `Canceled = 12`), `memo_key NULL`, `failed_count`, `total_count NULL` (unknown before the step expands) |
+| `node.workflow_step` | `workflow_id` + `step_id` (PK together; a step goes with its workflow), `package_hash NULL` (a server step: `<name>@<version>`), `outputs jsonb NULL` (what a server step gave, by the name of the output), `status` (`NodeWorkflowStepStatus`: `Waiting = 1`, `Running = 3`, `Succeeded = 10`, `Failed = 11`, `Canceled = 12`), `memo_key NULL`, `failed_count`, `total_count NULL` (unknown before the step expands) |
 | `node.job` (changed) | adds `workflow_id NULL`, `step_id NULL`, `memo_key NULL`, `input_artifacts text[]`, `output_artifacts text[]`, `outputs jsonb` (the hashes by the name of the output), `element_index NULL` and `element_count` (the first element of the job and how many it has), `reused_at NULL` (§5.4) |
 
 - **The numbers of the two statuses are those of `NodeJobStatus`,** so `status < 10` means "not ended" in all three tables.

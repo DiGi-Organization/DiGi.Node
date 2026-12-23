@@ -31,13 +31,13 @@ namespace DiGi.Node.PostgreSQL
                     count(j.id) FILTER (WHERE j.status < 10)::integer AS active_jobs,
                     COALESCE(sum(j.element_count) FILTER (WHERE j.status IN (1, 5, 6)), 0)::integer AS waiting_count,
                     COALESCE(sum(j.element_count) FILTER (WHERE j.status IN (2, 3, 4)), 0)::integer AS running_count,
-                    COALESCE(sum(j.element_count) FILTER (WHERE j.status = 10), 0)::integer AS succeeded_count,
+                    (COALESCE(sum(j.element_count) FILTER (WHERE j.status = 10), 0) + CASE WHEN s.outputs IS NULL THEN 0 ELSE 1 END)::integer AS succeeded_count,
                     COALESCE(sum(j.element_count) FILTER (WHERE j.status > 10), 0)::integer AS failed_count,
                     COALESCE(sum(j.element_count) FILTER (WHERE j.reused_at IS NOT NULL), 0)::integer AS reused_count,
                     min(j.reused_at) AS reused_from
                 FROM {Constants.TableName.WorkflowStep} s LEFT JOIN {Constants.TableName.Job} j ON j.workflow_id = s.workflow_id AND j.step_id = s.step_id
                 WHERE s.workflow_id = @workflow_id
-                GROUP BY s.step_id, s.package_hash, s.status, s.total_count;";
+                GROUP BY s.step_id, s.package_hash, s.status, s.total_count, s.outputs;";
 
             await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);
             npgsqlCommand.CommandTimeout = commandTimeout;

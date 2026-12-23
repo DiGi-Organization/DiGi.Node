@@ -2,6 +2,7 @@ using DiGi.Node.Interfaces;
 using DiGi.Node.PostgreSQL.Classes;
 using DiGi.Node.PostgreSQL.Interfaces;
 using DiGi.Node.WebAPI.Classes;
+using DiGi.Node.WebAPI.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using System;
@@ -56,6 +57,11 @@ namespace DiGi.Node.WebAPI
             // Workflows go on as soon as one of their jobs ended; the timer brings forward what a restart lost.
             serviceCollection.TryAddSingleton(new NodeWorkflowSignal());
             serviceCollection.AddHostedService<NodeWorkflowService>();
+
+            // The steps the server itself runs, one at a time (18 §7, D88). An extension may add its own.
+            serviceCollection.AddSingleton<INodeServerStep, NodeResultServerStep>();
+            serviceCollection.TryAddSingleton(serviceProvider => new NodeServerStepQueue(serviceProvider.GetServices<INodeServerStep>(), serviceProvider.GetRequiredService<TimeProvider>()));
+            serviceCollection.AddHostedService<NodeServerStepService>();
 
             NodePostgreSQLConverter? nodePostgreSQLConverter = PostgreSQL.Create.NodePostgreSQLConverterManager(directory_Extension)?.GetPostgreSQLConverters<INodePostgreSQLConverter>()?.OfType<NodePostgreSQLConverter>().FirstOrDefault();
             if (nodePostgreSQLConverter is null)

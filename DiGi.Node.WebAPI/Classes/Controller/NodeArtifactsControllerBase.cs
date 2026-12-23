@@ -210,7 +210,43 @@ namespace DiGi.Node.WebAPI.Classes
         }
 
         /// <summary>
-        /// Checks the whole content of an upload and makes the artifact visible.
+        /// Gives the answer to a commit as far as it needs no look at the content.
+        /// </summary>
+        /// <param name="uploadId">The upload.</param>
+        /// <param name="userId">The account of the upload.</param>
+        /// <param name="nodeArtifactJob">The job whose output it is, or null for an upload of the user.</param>
+        /// <param name="cancellationToken">The token that cancels the request.</param>
+        /// <returns>The answer, or null with the upload, the folder of the artifacts and the settings when the content has to be checked.</returns>
+        protected async Task<(IActionResult? Answer, NodeArtifactUpload? NodeArtifactUpload, string Directory, List<NodeSettingResult>? NodeSettingResults)> CommitAnswerAsync(Guid uploadId, int userId, NodeArtifactJob? nodeArtifactJob, CancellationToken cancellationToken)
+        {
+            (string? directory, _, List<NodeSettingResult>? nodeSettingResults, IActionResult? refusal) = await StorageAsync(userId, nodeArtifactJob is not null, cancellationToken);
+            if (refusal is not null || directory is null)
+            {
+                return (refusal ?? Unavailable(), null, string.Empty, null);
+            }
+
+            if (await nodePostgreSQLConverter.NodeArtifactUploadAsync(uploadId, userId, nodeArtifactJob?.ClaimId, cancellationToken: cancellationToken) is not NodeArtifactUpload nodeArtifactUpload)
+            {
+                return (Refusal(NodeArtifactOutcome.NotFound)!, null, directory, null);
+            }
+
+            if (nodeArtifactUpload.IsCommitted)
+            {
+                // The answer to the first commit was lost on the way.
+                NodeArtifactResult? nodeArtifactResult = await nodePostgreSQLConverter.NodeArtifactResultAsync(nodeArtifactUpload.Sha256, cancellationToken: cancellationToken);
+                return (nodeArtifactResult is null ? Refusal(NodeArtifactOutcome.NotFound)! : Content(Core.Convert.ToSystem_String(nodeArtifactResult)!, "application/json"), null, directory, null);
+            }
+
+            if (nodeArtifactUpload.Parts.Count == 0 || nodeArtifactUpload.Parts[^1].Number != nodeArtifactUpload.Parts.Count)
+            {
+                return (Create.NodeErrorContentResult(StatusCodes.Status409Conflict, DiGi.Node.Constants.NodeErrorCode.Conflict, "A part is missing."), null, directory, null);
+            }
+
+            return (null, nodeArtifactUpload, directory, nodeSettingResults);
+        }
+
+        /// <summary>
+        /// Checks the whole content of an upload and makes the artifact visible. It reads nothing of the request, so it may also run after it.
         /// </summary>
         /// <param name="uploadId">The upload.</param>
         /// <param name="userId">The account of the upload.</param>
@@ -220,27 +256,10 @@ namespace DiGi.Node.WebAPI.Classes
         /// <returns>200 with a <see cref="NodeArtifactResult"/>, or the refusal. An upload whose content is refused is deleted.</returns>
         protected async Task<IActionResult> CommitUploadAsync(Guid uploadId, int userId, NodeArtifactJob? nodeArtifactJob, Func<NodeArtifactUpload, (IEnumerable<string>? TypeNames, IEnumerable<string>? TypeNames_Closure)> func_TypeNames, CancellationToken cancellationToken)
         {
-            (string? directory, _, List<NodeSettingResult>? nodeSettingResults, IActionResult? refusal) = await StorageAsync(userId, nodeArtifactJob is not null, cancellationToken);
-            if (refusal is not null || directory is null)
+            (IActionResult? answer, NodeArtifactUpload? nodeArtifactUpload, string directory, List<NodeSettingResult>? nodeSettingResults) = await CommitAnswerAsync(uploadId, userId, nodeArtifactJob, cancellationToken);
+            if (nodeArtifactUpload is null)
             {
-                return refusal ?? Unavailable();
-            }
-
-            if (await nodePostgreSQLConverter.NodeArtifactUploadAsync(uploadId, userId, nodeArtifactJob?.ClaimId, cancellationToken: cancellationToken) is not NodeArtifactUpload nodeArtifactUpload)
-            {
-                return Refusal(NodeArtifactOutcome.NotFound)!;
-            }
-
-            if (nodeArtifactUpload.IsCommitted)
-            {
-                // The answer to the first commit was lost on the way.
-                NodeArtifactResult? nodeArtifactResult_Committed = await nodePostgreSQLConverter.NodeArtifactResultAsync(nodeArtifactUpload.Sha256, cancellationToken: cancellationToken);
-                return nodeArtifactResult_Committed is null ? Refusal(NodeArtifactOutcome.NotFound)! : Content(Core.Convert.ToSystem_String(nodeArtifactResult_Committed)!, "application/json");
-            }
-
-            if (nodeArtifactUpload.Parts.Count == 0 || nodeArtifactUpload.Parts[^1].Number != nodeArtifactUpload.Parts.Count)
-            {
-                return Create.NodeErrorContentResult(StatusCodes.Status409Conflict, DiGi.Node.Constants.NodeErrorCode.Conflict, "A part is missing.");
+                return answer!;
             }
 
             string directory_Upload = Query.ArtifactUploadDirectory(directory, uploadId);
@@ -250,14 +269,18 @@ namespace DiGi.Node.WebAPI.Classes
                 (string storedSha256, long storedBytes) = await Modify.JoinNodeArtifactPartsAsync(nodeArtifactUpload.Parts.Select(x => PartPath(directory_Upload, x.Number)), path_Joined, cancellationToken);
 
                 (IEnumerable<string>? typeNames, IEnumerable<string>? typeNames_Closure) = func_TypeNames(nodeArtifactUpload);
-                NodeArtifactContentResult nodeArtifactContentResult = await Task.Run(
+
+                // On the threads of the server step for an upload of a user (18 §7), else on those of every request.
+                NodeArtifactContentResult nodeArtifactContentResult = await Task.Factory.StartNew(
                     () =>
                     {
                         using FileStream fileStream = new(path_Joined, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, FileOptions.SequentialScan);
                         using GZipStream gZipStream = new(fileStream, CompressionMode.Decompress);
                         return DiGi.Node.Query.NodeArtifactContentResult(gZipStream, nodeArtifactUpload.Kind, typeNames, typeNames_Closure, cancellationToken: cancellationToken);
                     },
-                    cancellationToken);
+                    cancellationToken,
+                    TaskCreationOptions.DenyChildAttach,
+                    TaskScheduler.Current);
 
                 string? message = nodeArtifactContentResult.Message ?? (string.Equals(nodeArtifactContentResult.Sha256, nodeArtifactUpload.Sha256, StringComparison.Ordinal) ? null : "The content does not have the promised SHA-256");
                 if (message is not null)
