@@ -6628,22 +6628,28 @@ The revoked user sessions; null on a host without the user extension\.
 The time from which the sessions of an account are valid; null on a host without the user extension\.
 ### Methods
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserNotificationsController.Answer(System.Collections.Generic.List_DiGi.Node.Classes.NodeNotificationPreference_)'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNotificationsController.Answer(System.Collections.Generic.List_DiGi.Node.Classes.NodeNotificationPreference_,bool)'></a>
 
-## NodeUserNotificationsController\.Answer\(List\<NodeNotificationPreference\>\) Method
+## NodeUserNotificationsController\.Answer\(List\<NodeNotificationPreference\>, bool\) Method
 
-Answers the preferences as the contract can carry them: a category or a channel this version has no name for stays in the database but is not sent, because the contract would show it as Undefined\.
+Answers the preferences as the contract can carry them for the account: a category or a channel this version has no name for stays in the database but is not sent, because the contract would show it as Undefined, and the Operator category is sent only to an account the settings name as an operator \(17 §6, D92\)\.
 
 ```csharp
-private Microsoft.AspNetCore.Mvc.ContentResult Answer(System.Collections.Generic.List<DiGi.Node.Classes.NodeNotificationPreference> nodeNotificationPreferences);
+private Microsoft.AspNetCore.Mvc.ContentResult Answer(System.Collections.Generic.List<DiGi.Node.Classes.NodeNotificationPreference> nodeNotificationPreferences, bool isOperator);
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserNotificationsController.Answer(System.Collections.Generic.List_DiGi.Node.Classes.NodeNotificationPreference_).nodeNotificationPreferences'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNotificationsController.Answer(System.Collections.Generic.List_DiGi.Node.Classes.NodeNotificationPreference_,bool).nodeNotificationPreferences'></a>
 
 `nodeNotificationPreferences` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeNotificationPreference](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodenotificationpreference 'DiGi\.Node\.Classes\.NodeNotificationPreference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
 The preferences that count for the account\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNotificationsController.Answer(System.Collections.Generic.List_DiGi.Node.Classes.NodeNotificationPreference_,bool).isOperator'></a>
+
+`isOperator` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether the account is one of the operators of `Node.json`\.
 
 #### Returns
 [Microsoft\.AspNetCore\.Mvc\.ContentResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.contentresult 'Microsoft\.AspNetCore\.Mvc\.ContentResult')  
@@ -6668,7 +6674,28 @@ The token that cancels the request\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-200 with a [DiGi\.Node\.Classes\.NodeNotificationPreferenceSet](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodenotificationpreferenceset 'DiGi\.Node\.Classes\.NodeNotificationPreferenceSet'), one preference per category; 401 without a session; 503 when the service is off or the database does not answer\.
+200 with a [DiGi\.Node\.Classes\.NodeNotificationPreferenceSet](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodenotificationpreferenceset 'DiGi\.Node\.Classes\.NodeNotificationPreferenceSet'), one preference per category, the Operator one only for an account in `OperatorUserIds` \(17 §6, D92\); 401 without a session; 503 when the service is off or the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNotificationsController.IsOperator(DiGi.Node.Classes.NodeUser)'></a>
+
+## NodeUserNotificationsController\.IsOperator\(NodeUser\) Method
+
+Tells whether the account is one the settings name as an operator \(17 §6, D92\): only those are shown the Operator category\.
+
+```csharp
+private bool IsOperator(DiGi.Node.Classes.NodeUser nodeUser);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNotificationsController.IsOperator(DiGi.Node.Classes.NodeUser).nodeUser'></a>
+
+`nodeUser` [DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')
+
+The account that asked\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when `OperatorUserIds` of `Node.json` holds its id; a file without the list names nobody\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserNotificationsController.PostAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
 
@@ -6677,6 +6704,8 @@ The token that cancels the request\.
 Stores where the categories given go; the categories not given keep what they had \(04 §6\)\.
 
 Security keeps its channels whatever is sent; a channel stored earlier that this version has no name for stays (D63).
+
+The Operator category is stored for any account but answered only to an account in `OperatorUserIds` (17 §6, D92).
 
 ```csharp
 public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> PostAsync(System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
@@ -6697,7 +6726,7 @@ The token that cancels the request\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-200 with the [DiGi\.Node\.Classes\.NodeNotificationPreferenceSet](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodenotificationpreferenceset 'DiGi\.Node\.Classes\.NodeNotificationPreferenceSet') after the change; 400 without a JSON content type, for a body that does not match, for an unknown category or channel, a category given twice or too many; 401 without a session; 503 when the service is off or the database does not answer\.
+200 with the [DiGi\.Node\.Classes\.NodeNotificationPreferenceSet](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodenotificationpreferenceset 'DiGi\.Node\.Classes\.NodeNotificationPreferenceSet') after the change, the Operator one only for an account in `OperatorUserIds` \(17 §6, D92\); 400 without a JSON content type, for a body that does not match, for an unknown category or channel, a category given twice or too many; 401 without a session; 503 when the service is off or the database does not answer\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserNotificationsController.UserAsync(System.Threading.CancellationToken)'></a>
 

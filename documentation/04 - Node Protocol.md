@@ -37,7 +37,7 @@ hand. Where this document and the classes differ, the classes are right.
 - **Heartbeat:** the answer names each cancel with its reason in `NodeJobCancellations`, and `Code` says why nothing is handed out. The request also carries `RuntimeApi`,
   which the claim compares with the manifest (§7).
 - **`fail`, `canceled`, `abandon`:** the reason is a `NodeJobReason` number. The broker's summary is `ActivityJson`, JSON text, on `complete`, `fail` and `canceled`.
-- **Notification preferences:** `NodeNotificationPreferenceSet`, one entry per category with its channels, read and written whole.
+- **Notification preferences:** `NodeNotificationPreferenceSet`, one entry per category the account is shown (the `Operator` category only for an account in `OperatorUserIds`, [17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)) with its channels, read and written whole.
 - **Publish** (`POST node/admin/packages`): `{ Signature, Content }`, `Content` being the ZIP in Base64. The signed manifest is inside the ZIP.
   `GET node/packages/{sha256}/manifest` answers `{ Manifest, Signature }`.
 - **Run again** (`rerun`): `{ PackageId?, RequestId? }`. A repeated `RequestId` returns the job it already made.

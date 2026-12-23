@@ -69,7 +69,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// Gives where each category of events goes: the stored choices over the defaults of 17 §6, with the channels that cannot be muted on.
         /// </summary>
         /// <param name="cancellationToken">The token that cancels the request.</param>
-        /// <returns>200 with a <see cref="NodeNotificationPreferenceSet"/>, one preference per category; 401 without a session; 503 when the service is off or the database does not answer.</returns>
+        /// <returns>200 with a <see cref="NodeNotificationPreferenceSet"/>, one preference per category, the Operator one only for an account in <c>OperatorUserIds</c> (17 §6, D92); 401 without a session; 503 when the service is off or the database does not answer.</returns>
         [HttpGet("", Name = $"{nameof(NodeUserNotificationsController)}_{nameof(GetAsync)}")]
         [ApiExplorerSettings(IgnoreApi = false)]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -100,16 +100,17 @@ namespace DiGi.Node.WebAPI.Classes
                 return Unavailable();
             }
 
-            return Answer(nodeNotificationPreferences);
+            return Answer(nodeNotificationPreferences, IsOperator(nodeUser));
         }
 
         /// <summary>
         /// Stores where the categories given go; the categories not given keep what they had (04 §6).
         /// <para>Security keeps its channels whatever is sent; a channel stored earlier that this version has no name for stays (D63).</para>
+        /// <para>The Operator category is stored for any account but answered only to an account in <c>OperatorUserIds</c> (17 §6, D92).</para>
         /// </summary>
         /// <param name="jsonObject">A <see cref="NodeNotificationPreferenceSet"/>, at most 32 categories of at most 16 channels each; a channel is its number.</param>
         /// <param name="cancellationToken">The token that cancels the request.</param>
-        /// <returns>200 with the <see cref="NodeNotificationPreferenceSet"/> after the change; 400 without a JSON content type, for a body that does not match, for an unknown category or channel, a category given twice or too many; 401 without a session; 503 when the service is off or the database does not answer.</returns>
+        /// <returns>200 with the <see cref="NodeNotificationPreferenceSet"/> after the change, the Operator one only for an account in <c>OperatorUserIds</c> (17 §6, D92); 400 without a JSON content type, for a body that does not match, for an unknown category or channel, a category given twice or too many; 401 without a session; 503 when the service is off or the database does not answer.</returns>
         [HttpPost("", Name = $"{nameof(NodeUserNotificationsController)}_{nameof(PostAsync)}")]
         [ApiExplorerSettings(IgnoreApi = false)]
         [RequestSizeLimit(DiGi.Node.Constants.Limit.InputJsonBytes)]
@@ -176,7 +177,7 @@ namespace DiGi.Node.WebAPI.Classes
                 return Unavailable();
             }
 
-            return Answer(nodeNotificationPreferences);
+            return Answer(nodeNotificationPreferences, IsOperator(nodeUser));
         }
 
         private static NodeErrorContentResult Unavailable()
@@ -185,17 +186,28 @@ namespace DiGi.Node.WebAPI.Classes
         }
 
         /// <summary>
-        /// Answers the preferences as the contract can carry them: a category or a channel this version has no name for stays in the database but is not sent, because the contract would show it as Undefined.
+        /// Answers the preferences as the contract can carry them for the account: a category or a channel this version has no name for stays in the database but is not sent, because the contract would show it as Undefined, and the Operator category is sent only to an account the settings name as an operator (17 §6, D92).
         /// </summary>
         /// <param name="nodeNotificationPreferences">The preferences that count for the account.</param>
+        /// <param name="isOperator">Whether the account is one of the operators of <c>Node.json</c>.</param>
         /// <returns>The answer, 200 with a <see cref="NodeNotificationPreferenceSet"/>.</returns>
-        private ContentResult Answer(List<NodeNotificationPreference> nodeNotificationPreferences)
+        private ContentResult Answer(List<NodeNotificationPreference> nodeNotificationPreferences, bool isOperator)
         {
             List<NodeNotificationPreference> nodeNotificationPreferences_Known = [.. nodeNotificationPreferences
-                .Where(x => Enum.IsDefined(x.Category) && x.Category != NodeEventCategory.Undefined)
+                .Where(x => Enum.IsDefined(x.Category) && x.Category != NodeEventCategory.Undefined && (isOperator || x.Category != NodeEventCategory.Operator))
                 .Select(x => new NodeNotificationPreference(x.Category, (x.Channels ?? []).Where(y => Enum.IsDefined(y) && y != NodeNotificationChannel.Undefined)))];
 
             return Content(Core.Convert.ToSystem_String(new NodeNotificationPreferenceSet(nodeNotificationPreferences_Known))!, "application/json");
+        }
+
+        /// <summary>
+        /// Tells whether the account is one the settings name as an operator (17 §6, D92): only those are shown the Operator category.
+        /// </summary>
+        /// <param name="nodeUser">The account that asked.</param>
+        /// <returns>True when <c>OperatorUserIds</c> of <c>Node.json</c> holds its id; a file without the list names nobody.</returns>
+        private bool IsOperator(NodeUser nodeUser)
+        {
+            return nodeServiceState.NodeConfiguration.OperatorUserIds?.Contains(nodeUser.UserId) == true;
         }
 
         /// <summary>
