@@ -416,6 +416,8 @@ DiGi projects reference each other through `HintPath`, which **drops transitive 
 - A reference counts as resolved by .NET only when the installed `Microsoft.NETCore.App` 10.0.x has it in that version or a higher one.
 - The same commit with the same libraries gives the same ZIP, so publishing it again is the same package.
 
+**As built, point 3:** `SignNodePackage.ps1` and `UploadNodePackage.ps1`, two steps, so the drive with the release key is removed before anything is sent. The signature lies beside the ZIP as `<package>.signature.json`. Both run `Query.PackageVerificationResult`, so what a node would refuse is never uploaded.
+
 **`POST node/admin/packages`** was the first route under `node/admin/`; the operator routes ([04](04%20-%20Node%20Protocol.md#operator-routes-d92), D92) share its key and its configuration. All of them follow that guideline in full:
 - **Deny by default.** The key comes from `[FromHeader(Name = "key")]`, never the query. A missing or unreadable configuration, `Enabled = false`, a blank configured
   key and a blank or wrong supplied key each answer **401**, and one fact covers each, next to the one that accepts.
