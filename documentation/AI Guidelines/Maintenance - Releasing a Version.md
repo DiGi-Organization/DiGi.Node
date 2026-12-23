@@ -9,7 +9,7 @@ What the owner needs and does to release a new version of DiGi Node. A release i
 - **.NET 10 got a security fix.** DiGi Node carries its own copy of .NET, which Windows does not update. In a trial such an update was 8.3 MB for each computer.
 
 ## Once, before the first release
-1. Make the two release keys: [DiGi Node - Release Keys](DiGi%20Node%20-%20Release%20Keys.md).
+1. Make the two release keys: [Maintenance - Release Keys](Maintenance%20-%20Release%20Keys.md).
 2. Build both public keys into the program: in `DiGi.Node.UI\DiGi.Node.UI\Query\ReleasePackageKeys.cs` replace the `TODO [NodeReleaseKey]` line and the `return [];` below it with the two printed lines, and commit:
 
    ```csharp

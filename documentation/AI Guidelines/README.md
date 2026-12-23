@@ -6,8 +6,8 @@ root); the workspace guidelines apply here in full. Open a file only when its ro
 
 | File | Read when |
 |------|-----------|
-| [DiGi Node - Releasing a Version.md](DiGi%20Node%20-%20Releasing%20a%20Version.md) | Preparing, packing, signing or publishing a release of DiGi Node, or changing `Node.json` on the server (`Enabled`, `ReleasesDirectory`, `MinimumWindowsBuild`, `OperatorUserIds`, `ProblemReportAddress`) - only on the owner's request, only the owner signs. |
-| [DiGi Node - Release Keys.md](DiGi%20Node%20-%20Release%20Keys.md) | Anything about the two release keys: making, storing, building in or replacing one - by the owner's hand only, never by an agent, a build or a server. |
+| [Maintenance - Releasing a Version.md](Maintenance%20-%20Releasing%20a%20Version.md) | Preparing, packing, signing or publishing a release of DiGi Node, or changing `Node.json` on the server (`Enabled`, `ReleasesDirectory`, `MinimumWindowsBuild`, `OperatorUserIds`, `ProblemReportAddress`) - only on the owner's request, only the owner signs. |
+| [Maintenance - Release Keys.md](Maintenance%20-%20Release%20Keys.md) | Anything about the two release keys: making, storing, building in or replacing one - by the owner's hand only, never by an agent, a build or a server. |
 
 Both files are public: never add a passphrase, a password, a recovery key, a server address or login, the content of a
 `.pem` file, or where a stick is kept.
