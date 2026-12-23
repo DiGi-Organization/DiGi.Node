@@ -50,7 +50,7 @@ namespace DiGi.Node.WebAPI
             serviceCollection.TryAddSingleton(serviceProvider => new NodeSweepState(serviceProvider.GetRequiredService<TimeProvider>()));
             serviceCollection.AddHostedService<NodeSweepService>();
 
-            NodePostgreSQLConverter? nodePostgreSQLConverter = PostgreSQL.Create.NodePostgreSQLConverterManager()?.GetPostgreSQLConverters<INodePostgreSQLConverter>()?.OfType<NodePostgreSQLConverter>().FirstOrDefault();
+            NodePostgreSQLConverter? nodePostgreSQLConverter = PostgreSQL.Create.NodePostgreSQLConverterManager(directory_Extension)?.GetPostgreSQLConverters<INodePostgreSQLConverter>()?.OfType<NodePostgreSQLConverter>().FirstOrDefault();
             if (nodePostgreSQLConverter is null)
             {
                 // A controller is activated per request, so without a registration every route would answer 500. A

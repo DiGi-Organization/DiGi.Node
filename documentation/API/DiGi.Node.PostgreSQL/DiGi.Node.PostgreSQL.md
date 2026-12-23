@@ -162,19 +162,28 @@ The reader positioned on the row, or null\.
 [DiGi\.Node\.Classes\.NodePairing](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepairing 'DiGi\.Node\.Classes\.NodePairing')  
 The contract of the current row, or null without a reader\.
 
-<a name='DiGi.Node.PostgreSQL.Create.NodePostgreSQLConverterManager()'></a>
+<a name='DiGi.Node.PostgreSQL.Create.NodePostgreSQLConverterManager(string)'></a>
 
-## Create\.NodePostgreSQLConverterManager\(\) Method
+## Create\.NodePostgreSQLConverterManager\(string\) Method
 
-Creates the converter manager from the connection file beside this assembly\.
+Creates the converter manager from the connection file in [directory](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Create.NodePostgreSQLConverterManager(string).directory 'DiGi\.Node\.PostgreSQL\.Create\.NodePostgreSQLConverterManager\(string\)\.directory'), or in the folder of this assembly when none is given\.
+
+A WebAPI extension passes its own folder. The service host loads every extension into one load context, so a shared assembly is loaded once, from the first extension folder that ships it - which need not be the folder that holds the configuration (DiGi-Organization/DiGi.User.WebAPI#12).
 
 ```csharp
-public static DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverterManager? NodePostgreSQLConverterManager();
+public static DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverterManager? NodePostgreSQLConverterManager(string? directory=null);
 ```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Create.NodePostgreSQLConverterManager(string).directory'></a>
+
+`directory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The directory that holds the connection file; null uses the directory of this assembly\.
 
 #### Returns
 [NodePostgreSQLConverterManager](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverterManager 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverterManager')  
-The manager, holding no converter without the file; null when the folder of the assembly is not known\.
+The manager, holding no converter without the file; null when the directory does not exist\.
 
 <a name='DiGi.Node.PostgreSQL.Create.TableAsync_Alarm(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken)'></a>
 
