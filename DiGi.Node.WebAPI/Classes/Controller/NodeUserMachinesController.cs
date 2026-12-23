@@ -39,6 +39,8 @@ namespace DiGi.Node.WebAPI.Classes
 
         private readonly DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore;
 
+        private readonly DiGi.WebAPI.Classes.SessionValidityStore? sessionValidityStore;
+
         private readonly DiGi.WebAPI.Interfaces.IAccessTokenValidator? accessTokenValidator;
 
         /// <summary>
@@ -52,6 +54,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="userDirectory">The accounts of the platform; null on a host without the user extension.</param>
         /// <param name="securityKeyManager">The keys the user sessions are signed with; null on a host without the user extension.</param>
         /// <param name="tokenRevocationStore">The revoked user sessions; null on a host without the user extension.</param>
+        /// <param name="sessionValidityStore">The time from which the sessions of an account are valid; null on a host without the user extension.</param>
         /// <param name="accessTokenValidator">The personal access tokens; null on a host without the user extension.</param>
         public NodeUserMachinesController(
             NodeServiceState nodeServiceState,
@@ -62,6 +65,7 @@ namespace DiGi.Node.WebAPI.Classes
             IUserDirectory? userDirectory = null,
             DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager = null,
             DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore = null,
+            DiGi.WebAPI.Classes.SessionValidityStore? sessionValidityStore = null,
             DiGi.WebAPI.Interfaces.IAccessTokenValidator? accessTokenValidator = null)
         {
             this.nodeServiceState = nodeServiceState;
@@ -72,6 +76,7 @@ namespace DiGi.Node.WebAPI.Classes
             this.userDirectory = userDirectory;
             this.securityKeyManager = securityKeyManager;
             this.tokenRevocationStore = tokenRevocationStore;
+            this.sessionValidityStore = sessionValidityStore;
             this.accessTokenValidator = accessTokenValidator;
         }
 
@@ -174,7 +179,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// Resolves the caller from a session or a token of the scope <c>node.read</c>, failing closed (04 §6.1).
         /// </summary>
         /// <param name="cancellationToken">The cancellation token.</param>
-        /// <returns>The answer, holding no account when there is no such credential; null when the accounts cannot be read or there is no user extension to ask.</returns>
+        /// <returns>The answer, holding no account when there is no such credential; null when the account or the validity of its session cannot be read, or there is no user extension to ask.</returns>
         private async Task<NodeUserResult?> UserAsync(CancellationToken cancellationToken)
         {
             if (userDirectory is null)
@@ -182,7 +187,12 @@ namespace DiGi.Node.WebAPI.Classes
                 return null;
             }
 
-            string? email = await Query.UserEmailAsync(securityKeyManager, tokenRevocationStore, accessTokenValidator, Request.Headers.Authorization, DiGi.WebAPI.Constants.AccessTokenScope.NodeRead, cancellationToken);
+            (string? email, _, bool isUnavailable) = await Query.UserEmailAsync(securityKeyManager, tokenRevocationStore, sessionValidityStore, accessTokenValidator, Request.Headers.Authorization, DiGi.WebAPI.Constants.AccessTokenScope.NodeRead, cancellationToken);
+            if (isUnavailable)
+            {
+                return null;
+            }
+
             if (email is null)
             {
                 return new NodeUserResult((NodeUser?)null);

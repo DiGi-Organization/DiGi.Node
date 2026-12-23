@@ -180,7 +180,7 @@ A notification link only opens a page. Every action there needs the normal sign-
 | Sign-in page | "Forgot password?" | DiGi.User.WebAPI.UI, both hosts |
 | Settings → Account | **Change password** (asks for the current one), address state with **Confirm** and "We can't reach…", token-expiry mail | DiGi.User.WebAPI.UI |
 | Password page | One page for set and reset, shared by both hosts | DiGi.User.WebAPI.UI |
-| Session check | `users.sessions_valid_from`: a token issued earlier is refused. The JWT pipeline and `DiGi.GIS.WebAPI`'s own `Query.GetUserEmail` check it through one shared store, loaded at start, so a restart forgets nothing | DiGi.WebAPI, DiGi.User.WebAPI, DiGi.GIS.WebAPI |
+| Session check | `users.sessions_valid_from`: a session whose user signed in with the password earlier is refused (`auth_time`; `iat` for a token without it), so refreshing it does not bring it back. The JWT pipeline, `DiGi.GIS.WebAPI`'s own user check and the `node/user/` routes of DiGi.Node check it through one shared store, which reads the value from the database and keeps it for at most 60 s, so a restart forgets nothing | DiGi.WebAPI, DiGi.User.WebAPI, DiGi.GIS.WebAPI, DiGi.Node |
 | Access tokens | Created and expiring messages | DiGi.User.WebAPI |
 | Node events | The **E-mail** column of the preferences becomes active | DiGi.Node.WebAPI, DiGi.User.WebAPI.UI |
 | Invitation to a machine | The invited account gets a mail with a link to Settings → Nodes; accepting still needs a fresh sign-in | DiGi.Node.WebAPI |
