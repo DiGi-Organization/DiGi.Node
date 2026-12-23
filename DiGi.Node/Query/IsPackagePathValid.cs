@@ -1,4 +1,3 @@
-using System;
 using System.Linq;
 
 namespace DiGi.Node
@@ -23,7 +22,6 @@ namespace DiGi.Node
                 return false;
             }
 
-            string[] deviceNames = ["con", "prn", "aux", "nul", "conin$", "conout$"];
             foreach (string segment in segments)
             {
                 // An empty segment, "." and ".." all end here too: the last character may not be a dot.
@@ -37,15 +35,7 @@ namespace DiGi.Node
                     return false;
                 }
 
-                // Windows ignores an extension behind a device name, and spaces before it: "nul .txt" is still the device.
-                string name = segment.Split('.')[0].TrimEnd(' ');
-                if (deviceNames.Contains(name, StringComparer.OrdinalIgnoreCase))
-                {
-                    return false;
-                }
-
-                // com0-com9 and lpt0-lpt9, and the superscript digits Windows treats the same way.
-                if (name.Length == 4 && (name.StartsWith("com", StringComparison.OrdinalIgnoreCase) || name.StartsWith("lpt", StringComparison.OrdinalIgnoreCase)) && name[3] is (>= '0' and <= '9') or '\u00B9' or '\u00B2' or '\u00B3')
+                if (IsWindowsDeviceName(segment))
                 {
                     return false;
                 }

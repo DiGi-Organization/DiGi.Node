@@ -104,5 +104,25 @@ namespace DiGi.Node.Constants
         /// The number of failed session signatures of one machine within <see cref="Duration.SessionFailureWindow"/>, after which an event is raised for its owners (04 §2.5). The machine itself is never locked out.
         /// </summary>
         public const int SessionSignatureFailuresBeforeEvent = 10;
+
+        /// <summary>
+        /// The largest size of the uncompressed content of an artifact in bytes: 1 GiB (18 §4.1).
+        /// </summary>
+        public const long ArtifactContentBytes = 1024L * 1024L * 1024L;
+
+        /// <summary>
+        /// The largest number of elements of an artifact of objects (18 §4.1).
+        /// </summary>
+        public const int ArtifactElements = 1000000;
+
+        /// <summary>
+        /// The largest number of characters of the file name of an artifact (18 §4.1).
+        /// </summary>
+        public const int ArtifactFileNameLength = 255;
+
+        /// <summary>
+        /// The largest size of a single text or number inside an artifact of objects in bytes: 64 MiB. It bounds the memory the check of an upload takes.
+        /// </summary>
+        public const int ArtifactTokenBytes = 64 * 1024 * 1024;
     }
 }

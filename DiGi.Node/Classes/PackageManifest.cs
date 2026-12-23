@@ -64,6 +64,15 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(SolverVersion))]
         private readonly int? solverVersion;
 
+        [JsonInclude, JsonPropertyName(nameof(Inputs))]
+        private readonly List<PackagePort>? inputs;
+
+        [JsonInclude, JsonPropertyName(nameof(Outputs))]
+        private readonly List<PackagePort>? outputs;
+
+        [JsonInclude, JsonPropertyName(nameof(Tools))]
+        private readonly List<string>? tools;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="PackageManifest"/> class.
         /// </summary>
@@ -84,6 +93,9 @@ namespace DiGi.Node.Classes
         /// <param name="packageResources">The reserved resources.</param>
         /// <param name="packageLimits">The limits.</param>
         /// <param name="solverVersion">The version of the solver whose results a server step checks, or null for a package no step checks.</param>
+        /// <param name="packagePorts_Input">The inputs of a step, or null.</param>
+        /// <param name="packagePorts_Output">The outputs of a step, or null.</param>
+        /// <param name="tools">The tool packages a step needs, each as name@version, or null.</param>
         public PackageManifest(
             string? name,
             string? version,
@@ -101,7 +113,10 @@ namespace DiGi.Node.Classes
             PackageRequirements? packageRequirements,
             PackageResources? packageResources,
             PackageLimits? packageLimits,
-            int? solverVersion = null)
+            int? solverVersion = null,
+            IEnumerable<PackagePort>? packagePorts_Input = null,
+            IEnumerable<PackagePort>? packagePorts_Output = null,
+            IEnumerable<string>? tools = null)
             : base()
         {
             this.name = name;
@@ -121,6 +136,9 @@ namespace DiGi.Node.Classes
             resources = Core.Query.Clone(packageResources);
             limits = Core.Query.Clone(packageLimits);
             this.solverVersion = solverVersion;
+            inputs = Core.Query.CloneAndFilterNulls(packagePorts_Input);
+            outputs = Core.Query.CloneAndFilterNulls(packagePorts_Output);
+            this.tools = tools is null ? null : [.. tools];
         }
 
         /// <summary>
@@ -149,6 +167,9 @@ namespace DiGi.Node.Classes
                 resources = Core.Query.Clone(packageManifest.resources);
                 limits = Core.Query.Clone(packageManifest.limits);
                 solverVersion = packageManifest.solverVersion;
+                inputs = Core.Query.CloneAndFilterNulls(packageManifest.inputs);
+                outputs = Core.Query.CloneAndFilterNulls(packageManifest.outputs);
+                tools = packageManifest.tools is null ? null : [.. packageManifest.tools];
             }
         }
 
@@ -262,5 +283,23 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public int? SolverVersion => solverVersion;
+
+        /// <summary>
+        /// Gets the inputs of a step, or null (18 §3.2).
+        /// </summary>
+        [JsonIgnore]
+        public List<PackagePort>? Inputs => Core.Query.CloneAndFilterNulls(inputs);
+
+        /// <summary>
+        /// Gets the outputs of a step, or null (18 §3.2).
+        /// </summary>
+        [JsonIgnore]
+        public List<PackagePort>? Outputs => Core.Query.CloneAndFilterNulls(outputs);
+
+        /// <summary>
+        /// Gets the tool packages a step needs, each as name@version, or null (18 §6).
+        /// </summary>
+        [JsonIgnore]
+        public List<string>? Tools => tools is null ? null : [.. tools];
     }
 }

@@ -52,14 +52,14 @@ to the server.
 
 ## 3. Steps
 ### 3.1 The step API
-`DiGi.Node.Runtime` (`netstandard2.0`, BCL only, [03](03%20-%20Architecture.md)) gains:
+`DiGi.Node.Runtime` (`netstandard2.0`, BCL only, [03](03%20-%20Architecture.md)) gains (built, DiGi-Organization/DiGi.Node#10):
 
 | Member | Meaning |
 |---|---|
-| `INodeStep.ExecuteAsync(INodeStepContext context)` → `NodeStepResult` | The entry point. `NodeStepResult` ends in `Result` (wire type). When it says succeeded, the worker compares the outputs with the manifest: a missing output, or a number that breaks its `count`, makes the job `Failed` with `OutputMismatch`. Outputs of a failed step are not uploaded |
-| `INodeStepContext.Inputs` | Named inputs: each a list of artifact handles. A handle opens a stream or deserializes to `ISerializableObject` through the step's type allowlist (§4.4) |
+| `INodeStep.ExecuteAsync(INodeStepContext context)` → `NodeStepResult` | The entry point. `NodeStepResult` is a plain class of the runtime with `Succeeded(summaryJson)` and `Failed(message)` (D156). When it says succeeded, the worker compares the outputs with the manifest: a missing output, or a number that breaks its `count`, makes the job `Failed` with `OutputMismatch`. Outputs of a failed step are not uploaded |
+| `INodeStepContext.Inputs` | Named inputs (`INodeStepInput`): each a list of artifact handles (`INodeStepArtifact`) with `ExpectedCount` and `ActualCount` (§5.2). A handle opens the stream of a file, or reads objects through the step's type allowlist (§4.4); an artifact of objects gives no stream, so the allowlist has no way around it |
 | `INodeStepContext.ParametersJson` | The step's parameters, validated against the manifest's JSON Schema |
-| `INodeStepContext.AddOutputAsync(string name, ISerializableObject value, CancellationToken)` and `AddOutputFileAsync(string name, string path, CancellationToken)` | Outputs, only under names the manifest declares; any other name throws, and so does a second object under a name with `count: "one"` |
+| `INodeStepContext.AddOutputAsync(string name, object value, CancellationToken)` and `AddOutputFileAsync(string name, string path, CancellationToken)` | Outputs, only under names the manifest declares; any other name throws, and so does a second object under a name with `count: "one"`. The value must be an `ISerializableObject` of the package's own DiGi.Core; the runtime references nothing, so the worker checks it and not the compiler (D156) |
 | `INodeStepContext.ToolDirectory(string toolName)` | The read-only folder of a declared tool package (§6) |
 | `INodeStepContext.ScratchDirectory`, `Report`, `Log`, `CancellationToken`, `CheckpointJson`/`SaveCheckpointAsync` | As in `INodeJobContext` ([06 §3](06%20-%20Script%20Execution%20and%20Packages.md#3-the-worker-process)). A step's checkpoint must be complete in itself ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)) |
 
@@ -67,7 +67,7 @@ There is no `HttpClient` on `INodeStepContext`: a step has no network at all, no
 
 ### 3.2 Manifest additions
 The file uses the format of [06 §2](06%20-%20Script%20Execution%20and%20Packages.md#2-the-package) (PascalCase, enums as numbers); the sample below shows the design names.
-`inputs`, `outputs` and `tools` are not in `PackageManifest` yet; they come with the steps.
+`Inputs` and `Outputs` are lists of `PackagePort` with a `Name`, and `Tools` is a list of texts. All three are left out when a package has none, so the packages signed before them still verify.
 
 ```json
 {
@@ -228,6 +228,10 @@ the Nodes tab; users choose one and fill in its parameters. User-composed workfl
 }
 ```
 
+In the code (`NodeWorkflow`) the definition holds the JSON Schema of the parameters and not their values, because it is signed once and the values come with each
+request (§5.6). `inputs` and `failurePolicy` are lists whose entries carry the name or the step id. `Query.NodeWorkflowErrors` checks a definition; what is bound to
+a parameter is known only at the start, so its type is checked there.
+
 ### 5.2 Map and reduce
 - **`map`** fans a step out over the elements of a collection artifact: one job per `batchSize` elements.
 - **Map elements are artifacts.** When the server expands a map, it splits the collection into one artifact per
@@ -235,7 +239,7 @@ the Nodes tab; users choose one and fill in its parameters. User-composed workfl
   artifact, so a different `batchSize` never changes what a memoised element is (§5.4).
 - **An empty map** fails the workflow, unless the step declares `allowEmpty: true` (then its reduce receives an empty list).
 - **Reduce** is any step whose input binds `step.output[*]`: it becomes ready when every mapped job is in a terminal
-  state. Its context carries `ExpectedCount` and `ActualCount`, and the results page shows both, so a reduce over fewer
+  state. Its input carries `ExpectedCount` and `ActualCount`, and the results page shows both, so a reduce over fewer
   elements is never silent.
 - **Stage 1 has no loops and no conditions.** The graph is static and acyclic, checked at submission (§9).
 - **Later (D132):** `repeat`, a block that the server unrolls at most a fixed number of times, for a search in rounds ([25 §8](25%20-%20Runs%20and%20Results.md#8-design-explorer-d132)). The graph stays without circles.
@@ -265,6 +269,7 @@ For a step whose manifest says `deterministic: true`, the server computes
 If a finished job with the same `memoKey` exists for the same account and its outputs are still stored, the server
 reuses its outputs instead of creating a job, and the job list shows "Reused from <date>". The lookup and the renewal of
 the reused outputs' `expires_at` happen in one transaction, so the retention sweep cannot delete them in between.
+Numbers in the parameters count as they are written (`1` and `1.0` give two keys), so a difference in writing costs a run and never gives a wrong result.
 Memoisation never crosses accounts: a cache hit would tell one user what another user computed. The key needs no
 separate library or serializer version: the package hash covers the step's closure and its declared types.
 

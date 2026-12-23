@@ -705,6 +705,58 @@ public static class Limit
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Limit
 ### Fields
 
+<a name='DiGi.Node.Constants.Limit.ArtifactContentBytes'></a>
+
+## Limit\.ArtifactContentBytes Field
+
+The largest size of the uncompressed content of an artifact in bytes: 1 GiB \(18 §4\.1\)\.
+
+```csharp
+public const long ArtifactContentBytes = 1073741824;
+```
+
+#### Field Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.Constants.Limit.ArtifactElements'></a>
+
+## Limit\.ArtifactElements Field
+
+The largest number of elements of an artifact of objects \(18 §4\.1\)\.
+
+```csharp
+public const int ArtifactElements = 1000000;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.ArtifactFileNameLength'></a>
+
+## Limit\.ArtifactFileNameLength Field
+
+The largest number of characters of the file name of an artifact \(18 §4\.1\)\.
+
+```csharp
+public const int ArtifactFileNameLength = 255;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.ArtifactTokenBytes'></a>
+
+## Limit\.ArtifactTokenBytes Field
+
+The largest size of a single text or number inside an artifact of objects in bytes: 64 MiB\. It bounds the memory the check of an upload takes\.
+
+```csharp
+public const int ArtifactTokenBytes = 67108864;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Node.Constants.Limit.CheckpointJsonBytes'></a>
 
 ## Limit\.CheckpointJsonBytes Field

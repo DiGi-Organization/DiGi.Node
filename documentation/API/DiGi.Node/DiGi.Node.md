@@ -119,6 +119,27 @@ public static System.Collections.Generic.List<DiGi.Node.Classes.NodeSettingDefin
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeSettingDefinition](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingDefinition 'DiGi\.Node\.Classes\.NodeSettingDefinition')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 The settings of the operator, the free choices of a user and the settings at the machine, in the order the documents list them\.
 
+<a name='DiGi.Node.Create.NodeWorkflowBinding(string)'></a>
+
+## Create\.NodeWorkflowBinding\(string\) Method
+
+Takes the text of a binding apart: `$params.name`, `$item`, `step.output` or `step.output[*]` \(18 §5\.1\)\.
+
+```csharp
+public static DiGi.Node.Classes.NodeWorkflowBinding? NodeWorkflowBinding(string? binding);
+```
+#### Parameters
+
+<a name='DiGi.Node.Create.NodeWorkflowBinding(string).binding'></a>
+
+`binding` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The text\.
+
+#### Returns
+[NodeWorkflowBinding](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowBinding 'DiGi\.Node\.Classes\.NodeWorkflowBinding')  
+The binding, or null when the text has none of the four forms\.
+
 <a name='DiGi.Node.Create.PackageResources(DiGi.Node.Classes.PackageResources)'></a>
 
 ## Create\.PackageResources\(PackageResources\) Method
@@ -276,6 +297,27 @@ The derived status of the machine\.
 [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
 The load, or null when it is unknown or the status means that the last value is old\.
 
+<a name='DiGi.Node.Query.IsArtifactFileName(string)'></a>
+
+## Query\.IsArtifactFileName\(string\) Method
+
+Determines whether a text may be the file name of an artifact \(18 §4\.1\)\. The name is a label and never a path, but it must be harmless where somebody uses it as one\.
+
+```csharp
+public static bool IsArtifactFileName(string? fileName);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsArtifactFileName(string).fileName'></a>
+
+`fileName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The file name\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True for 1 to 255 characters without a slash, backslash, colon, control character or dot or space at the end, that are no device of Windows; otherwise, false\.
+
 <a name='DiGi.Node.Query.IsCapabilityAllowed(string,DiGi.Node.Enums.PackageTrust)'></a>
 
 ## Query\.IsCapabilityAllowed\(string, PackageTrust\) Method
@@ -381,6 +423,27 @@ The path from the manifest\.
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the path is safe; otherwise, false\.
+
+<a name='DiGi.Node.Query.IsPortName(string)'></a>
+
+## Query\.IsPortName\(string\) Method
+
+Determines whether a text may name an input or output of a step, a step or a parameter of a workflow: a small letter, then letters and digits of ASCII\. A name is a folder on the machine and a part of a binding, so nothing else is allowed\.
+
+```csharp
+public static bool IsPortName(string? name);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsPortName(string).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the name is allowed; otherwise, false\.
 
 <a name='DiGi.Node.Query.IsReleaseFileName(string)'></a>
 
@@ -517,6 +580,27 @@ The minimum version, or null when there is none\. One that cannot be read suppor
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the version is supported; otherwise, false\.
 
+<a name='DiGi.Node.Query.IsWindowsDeviceName(string)'></a>
+
+## Query\.IsWindowsDeviceName\(string\) Method
+
+Determines whether Windows reads a file name as a device, such as `nul` or `com1`, also with an extension or with spaces before it\.
+
+```csharp
+public static bool IsWindowsDeviceName(string? fileName);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsWindowsDeviceName(string).fileName'></a>
+
+`fileName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The file name, without a folder\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the name is a device; otherwise, false\.
+
 <a name='DiGi.Node.Query.KeyListSignatureBytes(byte[])'></a>
 
 ## Query\.KeyListSignatureBytes\(byte\[\]\) Method
@@ -623,6 +707,33 @@ The trust level of the package\.
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')  
 The number of claims; 0 for an unknown trust level\.
 
+<a name='DiGi.Node.Query.MaxFailedCount(thisDiGi.Node.Classes.NodeWorkflowFailurePolicy,int)'></a>
+
+## Query\.MaxFailedCount\(this NodeWorkflowFailurePolicy, int\) Method
+
+Gets the number of elements of a mapped step that may fail before the workflow fails \(D101\)\. A share is rounded down, but allows at least one element\.
+
+```csharp
+public static int MaxFailedCount(this DiGi.Node.Classes.NodeWorkflowFailurePolicy? nodeWorkflowFailurePolicy, int elementCount);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.MaxFailedCount(thisDiGi.Node.Classes.NodeWorkflowFailurePolicy,int).nodeWorkflowFailurePolicy'></a>
+
+`nodeWorkflowFailurePolicy` [NodeWorkflowFailurePolicy](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowFailurePolicy 'DiGi\.Node\.Classes\.NodeWorkflowFailurePolicy')
+
+The policy of the step, or null for none\.
+
+<a name='DiGi.Node.Query.MaxFailedCount(thisDiGi.Node.Classes.NodeWorkflowFailurePolicy,int).elementCount'></a>
+
+`elementCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of elements of the step\.
+
+#### Returns
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')  
+The number; 0 without a policy and for a policy that sets both limits or one out of range\.
+
 <a name='DiGi.Node.Query.MemberView(thisDiGi.Node.Classes.Node)'></a>
 
 ## Query\.MemberView\(this Node\) Method
@@ -645,6 +756,65 @@ The machine as the server holds it\.
 #### Returns
 [Node](DiGi.Node.Classes.md#DiGi.Node.Classes.Node 'DiGi\.Node\.Classes\.Node')  
 The reduced copy, or null for null\.
+
+<a name='DiGi.Node.Query.NodeArtifactContentResult(System.IO.Stream,DiGi.Node.Enums.NodeArtifactKind,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,long,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeArtifactContentResult\(Stream, NodeArtifactKind, IEnumerable\<string\>, IEnumerable\<string\>, long, int, CancellationToken\) Method
+
+Reads the whole uncompressed content of an artifact once and gets its id, its size and the types of its elements, or the first rule it breaks \(18 §4\.1, §4\.4\)\.
+
+The names of the types are read as text. No type is looked up and no object is made, so checking a hostile upload runs none of its code. The content is not kept: only a token that is longer than the buffer makes the buffer grow, up to a fixed limit.
+
+```csharp
+public static DiGi.Node.Classes.NodeArtifactContentResult NodeArtifactContentResult(System.IO.Stream? stream, DiGi.Node.Enums.NodeArtifactKind nodeArtifactKind, System.Collections.Generic.IEnumerable<string>? typeNames, System.Collections.Generic.IEnumerable<string>? typeNames_Closure, long maxContentBytes=1073741824L, int maxElementCount=1000000, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeArtifactContentResult(System.IO.Stream,DiGi.Node.Enums.NodeArtifactKind,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,long,int,System.Threading.CancellationToken).stream'></a>
+
+`stream` [System\.IO\.Stream](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream 'System\.IO\.Stream')
+
+The uncompressed content from its start, which is left open\. A failure to read it is thrown, because it says nothing about the content\.
+
+<a name='DiGi.Node.Query.NodeArtifactContentResult(System.IO.Stream,DiGi.Node.Enums.NodeArtifactKind,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,long,int,System.Threading.CancellationToken).nodeArtifactKind'></a>
+
+`nodeArtifactKind` [NodeArtifactKind](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeArtifactKind 'DiGi\.Node\.Enums\.NodeArtifactKind')
+
+What the artifact holds\. It is a part of the id\.
+
+<a name='DiGi.Node.Query.NodeArtifactContentResult(System.IO.Stream,DiGi.Node.Enums.NodeArtifactKind,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,long,int,System.Threading.CancellationToken).typeNames'></a>
+
+`typeNames` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The full names of the types an element may have\. Null or empty allows none\.
+
+<a name='DiGi.Node.Query.NodeArtifactContentResult(System.IO.Stream,DiGi.Node.Enums.NodeArtifactKind,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,long,int,System.Threading.CancellationToken).typeNames_Closure'></a>
+
+`typeNames_Closure` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The full names of the types that may stand inside an element besides those of the elements, or null for no others\.
+
+<a name='DiGi.Node.Query.NodeArtifactContentResult(System.IO.Stream,DiGi.Node.Enums.NodeArtifactKind,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,long,int,System.Threading.CancellationToken).maxContentBytes'></a>
+
+`maxContentBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The most bytes that are read\.
+
+<a name='DiGi.Node.Query.NodeArtifactContentResult(System.IO.Stream,DiGi.Node.Enums.NodeArtifactKind,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,long,int,System.Threading.CancellationToken).maxElementCount'></a>
+
+`maxElementCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The most elements an artifact of objects may have\.
+
+<a name='DiGi.Node.Query.NodeArtifactContentResult(System.IO.Stream,DiGi.Node.Enums.NodeArtifactKind,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,long,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token, asked before each read\.
+
+#### Returns
+[NodeArtifactContentResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeArtifactContentResult 'DiGi\.Node\.Classes\.NodeArtifactContentResult')  
+What was found; its message is null only when the content keeps every rule\.
 
 <a name='DiGi.Node.Query.NodeEventCategory(DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity)'></a>
 
@@ -887,6 +1057,33 @@ The measured download speed in kbit/s, or null when it is not measured\.
 [NodeFitResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeFitResult 'DiGi\.Node\.Classes\.NodeFitResult')  
 The verdict with every unmet value, minimums first\.
 
+<a name='DiGi.Node.Query.NodeJobCount(int,System.Nullable_int_)'></a>
+
+## Query\.NodeJobCount\(int, Nullable\<int\>\) Method
+
+Gets the number of jobs a mapped step needs: one for each full or partial batch of elements\. The caller compares it with `workflows.maxJobsPerStep` \(D87\)\.
+
+```csharp
+public static System.Nullable<int> NodeJobCount(int elementCount, System.Nullable<int> batchSize);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeJobCount(int,System.Nullable_int_).elementCount'></a>
+
+`elementCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of elements\.
+
+<a name='DiGi.Node.Query.NodeJobCount(int,System.Nullable_int_).batchSize'></a>
+
+`batchSize` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The number of elements one job takes, or null for one\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+The number of jobs, or null when a number is out of range\.
+
 <a name='DiGi.Node.Query.NodeJobStatus(thisDiGi.Node.Classes.NodeJob,System.DateTimeOffset,int,System.Nullable_System.DateTimeOffset_)'></a>
 
 ## Query\.NodeJobStatus\(this NodeJob, DateTimeOffset, int, Nullable\<DateTimeOffset\>\) Method
@@ -946,6 +1143,47 @@ The load in percent\.
 #### Returns
 [NodeLoadLevel](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeLoadLevel 'DiGi\.Node\.Enums\.NodeLoadLevel')  
 Low below 60 %, elevated below 85 %, otherwise high; [Undefined](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeLoadLevel.Undefined 'DiGi\.Node\.Enums\.NodeLoadLevel\.Undefined') when the load is missing or outside 0\-100\.
+
+<a name='DiGi.Node.Query.NodeMemoKey(string,System.Collections.Generic.IEnumerable_string_,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.IReadOnlyList_string__)'></a>
+
+## Query\.NodeMemoKey\(string, IEnumerable\<string\>, string, IReadOnlyDictionary\<string,IReadOnlyList\<string\>\>\) Method
+
+Gets the key under which the outputs of a deterministic step are found again \(18 §5\.4\): the SHA\-256 over the package, its tools, the parameters in canonical form and the inputs by name\. The caller looks it up for one account only\.
+
+Two texts of the same parameters give one key when they differ in white space or in the order of members. Numbers count as they are written, so 1 and 1.0 give two keys: the step then runs once more, and never gets a wrong result.
+
+```csharp
+public static string? NodeMemoKey(string? packageSha256, System.Collections.Generic.IEnumerable<string>? toolSha256s, string? parametersJson, System.Collections.Generic.IReadOnlyDictionary<string,System.Collections.Generic.IReadOnlyList<string>>? inputs);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeMemoKey(string,System.Collections.Generic.IEnumerable_string_,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.IReadOnlyList_string__).packageSha256'></a>
+
+`packageSha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the package\.
+
+<a name='DiGi.Node.Query.NodeMemoKey(string,System.Collections.Generic.IEnumerable_string_,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.IReadOnlyList_string__).toolSha256s'></a>
+
+`toolSha256s` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The SHA\-256 of each tool package, or null for none\. Their order does not count\.
+
+<a name='DiGi.Node.Query.NodeMemoKey(string,System.Collections.Generic.IEnumerable_string_,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.IReadOnlyList_string__).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The parameters of the step as JSON text, or null for none\.
+
+<a name='DiGi.Node.Query.NodeMemoKey(string,System.Collections.Generic.IEnumerable_string_,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.IReadOnlyList_string__).inputs'></a>
+
+`inputs` [System\.Collections\.Generic\.IReadOnlyDictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')
+
+The ids of the artifacts of each input, in their order, or null for none\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The key as lower\-case hexadecimal, or null when a part is missing or cannot be read\. A step without a key always runs\.
 
 <a name='DiGi.Node.Query.NodeNotificationChannels(DiGi.Node.Enums.NodeEventCategory)'></a>
 
@@ -1262,6 +1500,35 @@ The current time\.
 [NodeStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus 'DiGi\.Node\.Enums\.NodeStatus')  
 The status, or [Undefined](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus.Undefined 'DiGi\.Node\.Enums\.NodeStatus\.Undefined') when there is no machine\.
 
+<a name='DiGi.Node.Query.NodeWorkflowErrors(thisDiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_)'></a>
+
+## Query\.NodeWorkflowErrors\(this NodeWorkflow, IEnumerable\<PackageManifest\>\) Method
+
+Checks the definition of a workflow against the manifests of its packages \(18 §5\): the steps and their packages, every binding with its types, the maps, the failure limits, and that the graph has no circle\.
+
+What a parameter holds is known only when somebody starts the workflow. The types of an artifact bound through `$params`, and whether it is a collection, are therefore checked there, with [PortRejectionMessage\(this PackagePort, PackagePort\)](DiGi.Node.md#DiGi.Node.Query.PortRejectionMessage(thisDiGi.Node.Classes.PackagePort,DiGi.Node.Classes.PackagePort) 'DiGi\.Node\.Query\.PortRejectionMessage\(this DiGi\.Node\.Classes\.PackagePort, DiGi\.Node\.Classes\.PackagePort\)').
+
+```csharp
+public static System.Collections.Generic.List<string> NodeWorkflowErrors(this DiGi.Node.Classes.NodeWorkflow? nodeWorkflow, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackageManifest>? packageManifests);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeWorkflowErrors(thisDiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_).nodeWorkflow'></a>
+
+`nodeWorkflow` [NodeWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflow 'DiGi\.Node\.Classes\.NodeWorkflow')
+
+The workflow\.
+
+<a name='DiGi.Node.Query.NodeWorkflowErrors(thisDiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_).packageManifests'></a>
+
+`packageManifests` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[PackageManifest](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageManifest 'DiGi\.Node\.Classes\.PackageManifest')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The manifests of the packages and the server steps the workflow may use\. A step whose package is not among them is refused\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The problems as short English sentences, each with the id of its step; an empty list means the definition is valid\.
+
 <a name='DiGi.Node.Query.PackageVerificationResult(byte[],DiGi.Node.Classes.PackageSignature,System.IO.Stream,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageKey_,DiGi.Node.Classes.PackageKeyList,int,System.DateTimeOffset)'></a>
 
 ## Query\.PackageVerificationResult\(byte\[\], PackageSignature, Stream, IEnumerable\<PackageKey\>, PackageKeyList, int, DateTimeOffset\) Method
@@ -1370,6 +1637,54 @@ The parameter schema of the package as JSON text\.
 #### Returns
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 The problems with the input; an empty list means the input is valid\.
+
+<a name='DiGi.Node.Query.PortRejectionMessage(thisDiGi.Node.Classes.PackagePort)'></a>
+
+## Query\.PortRejectionMessage\(this PackagePort\) Method
+
+Gets the first rule an input or output of a package breaks\.
+
+```csharp
+public static string? PortRejectionMessage(this DiGi.Node.Classes.PackagePort? packagePort);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.PortRejectionMessage(thisDiGi.Node.Classes.PackagePort).packagePort'></a>
+
+`packagePort` [PackagePort](DiGi.Node.Classes.md#DiGi.Node.Classes.PackagePort 'DiGi\.Node\.Classes\.PackagePort')
+
+The port from the manifest\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The broken rule, or null when the port keeps them all\.
+
+<a name='DiGi.Node.Query.PortRejectionMessage(thisDiGi.Node.Classes.PackagePort,DiGi.Node.Classes.PackagePort)'></a>
+
+## Query\.PortRejectionMessage\(this PackagePort, PackagePort\) Method
+
+Gets the reason why the artifacts of an output may not go into an input: another kind, or a type the input does not allow\. The counts are not compared, because a map or a reduce changes them\.
+
+```csharp
+public static string? PortRejectionMessage(this DiGi.Node.Classes.PackagePort? packagePort_Output, DiGi.Node.Classes.PackagePort? packagePort_Input);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.PortRejectionMessage(thisDiGi.Node.Classes.PackagePort,DiGi.Node.Classes.PackagePort).packagePort_Output'></a>
+
+`packagePort_Output` [PackagePort](DiGi.Node.Classes.md#DiGi.Node.Classes.PackagePort 'DiGi\.Node\.Classes\.PackagePort')
+
+The output that gives the artifacts\.
+
+<a name='DiGi.Node.Query.PortRejectionMessage(thisDiGi.Node.Classes.PackagePort,DiGi.Node.Classes.PackagePort).packagePort_Input'></a>
+
+`packagePort_Input` [PackagePort](DiGi.Node.Classes.md#DiGi.Node.Classes.PackagePort 'DiGi\.Node\.Classes\.PackagePort')
+
+The input that takes them\. Only the input of a server step may allow every type, by naming none\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The reason, or null when every type of the output is allowed in the input\.
 
 <a name='DiGi.Node.Query.PurposeSignatureBytes(string,byte[])'></a>
 

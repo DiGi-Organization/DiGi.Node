@@ -32,6 +32,35 @@ One of the equal owners of the machine\.
 
 An invited account that may run its own jobs on the machine\.
 
+<a name='DiGi.Node.Enums.NodeArtifactKind'></a>
+
+## NodeArtifactKind Enum
+
+What an artifact holds\. It is a part of the id of the artifact\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeArtifactKind
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeArtifactKind.Undefined'></a>
+
+`Undefined` 0
+
+Not declared; refused\.
+
+<a name='DiGi.Node.Enums.NodeArtifactKind.Object'></a>
+
+`Object` 1
+
+A JSON array of DiGi objects\.
+
+<a name='DiGi.Node.Enums.NodeArtifactKind.File'></a>
+
+`File` 2
+
+Any bytes, with a media type and a file name\.
+
 <a name='DiGi.Node.Enums.NodeBusyReason'></a>
 
 ## NodeBusyReason Enum
@@ -1237,6 +1266,47 @@ The machine claims nothing more right now: it says it is busy, or it installs an
 
 The machine can take a job, also while it runs others with room left\.
 
+<a name='DiGi.Node.Enums.NodeWorkflowBindingKind'></a>
+
+## NodeWorkflowBindingKind Enum
+
+What a binding of a workflow points to\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeWorkflowBindingKind
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeWorkflowBindingKind.Undefined'></a>
+
+`Undefined` 0
+
+Not known\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowBindingKind.Parameter'></a>
+
+`Parameter` 1
+
+A parameter of the workflow: `$params.name`\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowBindingKind.Item'></a>
+
+`Item` 2
+
+The elements one job of a map takes: `$item`\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowBindingKind.StepOutput'></a>
+
+`StepOutput` 3
+
+The output of a step that runs once: `step.output`\.
+
+<a name='DiGi.Node.Enums.NodeWorkflowBindingKind.AllStepOutputs'></a>
+
+`AllStepOutputs` 4
+
+The outputs of all jobs of a mapped step: `step.output[*]`\.
+
 <a name='DiGi.Node.Enums.PackageKind'></a>
 
 ## PackageKind Enum
@@ -1277,6 +1347,35 @@ Files other packages depend on; it has no entry point\.
 `Tool` 4
 
 Native files a step declares; it has no entry point\.
+
+<a name='DiGi.Node.Enums.PackagePortCount'></a>
+
+## PackagePortCount Enum
+
+How many objects or files a port of a step takes or gives\. Values are added, never renumbered\.
+
+```csharp
+public enum PackagePortCount
+```
+### Fields
+
+<a name='DiGi.Node.Enums.PackagePortCount.Undefined'></a>
+
+`Undefined` 0
+
+Not declared; refused\.
+
+<a name='DiGi.Node.Enums.PackagePortCount.One'></a>
+
+`One` 1
+
+Exactly one\.
+
+<a name='DiGi.Node.Enums.PackagePortCount.Many'></a>
+
+`Many` 2
+
+Any number, zero included: a collection\.
 
 <a name='DiGi.Node.Enums.PackageTrust'></a>
 

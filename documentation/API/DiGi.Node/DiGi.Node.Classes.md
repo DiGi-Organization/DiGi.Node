@@ -1985,6 +1985,162 @@ public System.Collections.Generic.List<DiGi.Node.Classes.NodeAlarm>? NodeAlarms 
 #### Property Value
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeAlarm](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarm 'DiGi\.Node\.Classes\.NodeAlarm')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
+<a name='DiGi.Node.Classes.NodeArtifactContentResult'></a>
+
+## NodeArtifactContentResult Class
+
+What reading the whole content of an artifact found \(18 §4\.1, §4\.4\)\.
+
+```csharp
+public class NodeArtifactContentResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeArtifactContentResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeArtifactContentResult.NodeArtifactContentResult(DiGi.Node.Classes.NodeArtifactContentResult)'></a>
+
+## NodeArtifactContentResult\(NodeArtifactContentResult\) Constructor
+
+Initializes a new instance of the [NodeArtifactContentResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeArtifactContentResult 'DiGi\.Node\.Classes\.NodeArtifactContentResult') class as a copy of another instance\.
+
+```csharp
+public NodeArtifactContentResult(DiGi.Node.Classes.NodeArtifactContentResult? nodeArtifactContentResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeArtifactContentResult.NodeArtifactContentResult(DiGi.Node.Classes.NodeArtifactContentResult).nodeArtifactContentResult'></a>
+
+`nodeArtifactContentResult` [NodeArtifactContentResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeArtifactContentResult 'DiGi\.Node\.Classes\.NodeArtifactContentResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeArtifactContentResult.NodeArtifactContentResult(string,string,long,System.Nullable_int_,System.Collections.Generic.IEnumerable_string_)'></a>
+
+## NodeArtifactContentResult\(string, string, long, Nullable\<int\>, IEnumerable\<string\>\) Constructor
+
+Initializes a new instance of the [NodeArtifactContentResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeArtifactContentResult 'DiGi\.Node\.Classes\.NodeArtifactContentResult') class\.
+
+```csharp
+public NodeArtifactContentResult(string? message, string? sha256, long contentBytes, System.Nullable<int> elementCount, System.Collections.Generic.IEnumerable<string>? typeNames);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeArtifactContentResult.NodeArtifactContentResult(string,string,long,System.Nullable_int_,System.Collections.Generic.IEnumerable_string_).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The first rule the content breaks, or null when it keeps them all\.
+
+<a name='DiGi.Node.Classes.NodeArtifactContentResult.NodeArtifactContentResult(string,string,long,System.Nullable_int_,System.Collections.Generic.IEnumerable_string_).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the artifact as lower\-case hexadecimal, or null for a refused content\.
+
+<a name='DiGi.Node.Classes.NodeArtifactContentResult.NodeArtifactContentResult(string,string,long,System.Nullable_int_,System.Collections.Generic.IEnumerable_string_).contentBytes'></a>
+
+`contentBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The size of the uncompressed content that was read\.
+
+<a name='DiGi.Node.Classes.NodeArtifactContentResult.NodeArtifactContentResult(string,string,long,System.Nullable_int_,System.Collections.Generic.IEnumerable_string_).elementCount'></a>
+
+`elementCount` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The number of elements of an artifact of objects; null for a file and for a refused content\.
+
+<a name='DiGi.Node.Classes.NodeArtifactContentResult.NodeArtifactContentResult(string,string,long,System.Nullable_int_,System.Collections.Generic.IEnumerable_string_).typeNames'></a>
+
+`typeNames` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The full type names of the elements, each once and in ordinal order; null for a file and for a refused content\.
+
+<a name='DiGi.Node.Classes.NodeArtifactContentResult.NodeArtifactContentResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeArtifactContentResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeArtifactContentResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeArtifactContentResult 'DiGi\.Node\.Classes\.NodeArtifactContentResult') class from its JSON representation\.
+
+```csharp
+public NodeArtifactContentResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeArtifactContentResult.NodeArtifactContentResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeArtifactContentResult.ContentBytes'></a>
+
+## NodeArtifactContentResult\.ContentBytes Property
+
+Gets the size of the uncompressed content that was read\.
+
+```csharp
+public long ContentBytes { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.Classes.NodeArtifactContentResult.ElementCount'></a>
+
+## NodeArtifactContentResult\.ElementCount Property
+
+Gets the number of elements of an artifact of objects; null for a file and for a refused content\.
+
+```csharp
+public System.Nullable<int> ElementCount { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeArtifactContentResult.Message'></a>
+
+## NodeArtifactContentResult\.Message Property
+
+Gets the first rule the content breaks, or null when it keeps them all\.
+
+```csharp
+public string? Message { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeArtifactContentResult.Sha256'></a>
+
+## NodeArtifactContentResult\.Sha256 Property
+
+Gets the id of the artifact as lower\-case hexadecimal, or null for a refused content\.
+
+```csharp
+public string? Sha256 { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeArtifactContentResult.TypeNames'></a>
+
+## NodeArtifactContentResult\.TypeNames Property
+
+Gets the full type names of the elements, each once and in ordinal order; null for a file and for a refused content\.
+
+```csharp
+public System.Collections.Generic.List<string>? TypeNames { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
 <a name='DiGi.Node.Classes.NodeBudget'></a>
 
 ## NodeBudget Class
@@ -13783,6 +13939,790 @@ public System.Nullable<long> Value { get; }
 #### Property Value
 [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
+<a name='DiGi.Node.Classes.NodeWorkflow'></a>
+
+## NodeWorkflow Class
+
+The definition of a workflow: a graph of steps without circles \(18 §5\.1\)\. It holds no values of a run; those come with the request that starts it\.
+
+```csharp
+public class NodeWorkflow : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeWorkflow
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeWorkflow.NodeWorkflow(DiGi.Node.Classes.NodeWorkflow)'></a>
+
+## NodeWorkflow\(NodeWorkflow\) Constructor
+
+Initializes a new instance of the [NodeWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflow 'DiGi\.Node\.Classes\.NodeWorkflow') class as a copy of another instance\.
+
+```csharp
+public NodeWorkflow(DiGi.Node.Classes.NodeWorkflow? nodeWorkflow);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflow.NodeWorkflow(DiGi.Node.Classes.NodeWorkflow).nodeWorkflow'></a>
+
+`nodeWorkflow` [NodeWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflow 'DiGi\.Node\.Classes\.NodeWorkflow')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeWorkflow.NodeWorkflow(string,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowStep_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailurePolicy_)'></a>
+
+## NodeWorkflow\(string, string, string, IEnumerable\<NodeWorkflowStep\>, IEnumerable\<NodeWorkflowFailurePolicy\>\) Constructor
+
+Initializes a new instance of the [NodeWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflow 'DiGi\.Node\.Classes\.NodeWorkflow') class\.
+
+```csharp
+public NodeWorkflow(string? name, string? version, string? parametersJson, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeWorkflowStep>? nodeWorkflowSteps, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeWorkflowFailurePolicy>? nodeWorkflowFailurePolicies);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflow.NodeWorkflow(string,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowStep_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailurePolicy_).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the workflow\.
+
+<a name='DiGi.Node.Classes.NodeWorkflow.NodeWorkflow(string,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowStep_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailurePolicy_).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the workflow\.
+
+<a name='DiGi.Node.Classes.NodeWorkflow.NodeWorkflow(string,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowStep_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailurePolicy_).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The JSON Schema of the parameters as text\. It is text because a JSON object member is lost in a round trip\.
+
+<a name='DiGi.Node.Classes.NodeWorkflow.NodeWorkflow(string,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowStep_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailurePolicy_).nodeWorkflowSteps'></a>
+
+`nodeWorkflowSteps` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeWorkflowStep](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStep 'DiGi\.Node\.Classes\.NodeWorkflowStep')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The steps\.
+
+<a name='DiGi.Node.Classes.NodeWorkflow.NodeWorkflow(string,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowStep_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailurePolicy_).nodeWorkflowFailurePolicies'></a>
+
+`nodeWorkflowFailurePolicies` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeWorkflowFailurePolicy](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowFailurePolicy 'DiGi\.Node\.Classes\.NodeWorkflowFailurePolicy')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+How many elements of a mapped step may fail\. A step without an entry allows none\.
+
+<a name='DiGi.Node.Classes.NodeWorkflow.NodeWorkflow(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeWorkflow\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflow 'DiGi\.Node\.Classes\.NodeWorkflow') class from its JSON representation\.
+
+```csharp
+public NodeWorkflow(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflow.NodeWorkflow(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflow.FailurePolicies'></a>
+
+## NodeWorkflow\.FailurePolicies Property
+
+Gets how many elements of a mapped step may fail\. A step without an entry allows none\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeWorkflowFailurePolicy>? FailurePolicies { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeWorkflowFailurePolicy](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowFailurePolicy 'DiGi\.Node\.Classes\.NodeWorkflowFailurePolicy')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflow.Name'></a>
+
+## NodeWorkflow\.Name Property
+
+Gets the name of the workflow\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflow.ParametersJson'></a>
+
+## NodeWorkflow\.ParametersJson Property
+
+Gets the JSON Schema of the parameters as text\. It is text because a JSON object member is lost in a round trip\.
+
+```csharp
+public string? ParametersJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflow.Steps'></a>
+
+## NodeWorkflow\.Steps Property
+
+Gets the steps\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeWorkflowStep>? Steps { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeWorkflowStep](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStep 'DiGi\.Node\.Classes\.NodeWorkflowStep')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflow.Version'></a>
+
+## NodeWorkflow\.Version Property
+
+Gets the version of the workflow\.
+
+```csharp
+public string? Version { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowBinding'></a>
+
+## NodeWorkflowBinding Class
+
+A binding of a workflow, taken apart \(18 §5\.1\)\.
+
+```csharp
+public class NodeWorkflowBinding : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeWorkflowBinding
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeWorkflowBinding.NodeWorkflowBinding(DiGi.Node.Classes.NodeWorkflowBinding)'></a>
+
+## NodeWorkflowBinding\(NodeWorkflowBinding\) Constructor
+
+Initializes a new instance of the [NodeWorkflowBinding](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowBinding 'DiGi\.Node\.Classes\.NodeWorkflowBinding') class as a copy of another instance\.
+
+```csharp
+public NodeWorkflowBinding(DiGi.Node.Classes.NodeWorkflowBinding? nodeWorkflowBinding);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowBinding.NodeWorkflowBinding(DiGi.Node.Classes.NodeWorkflowBinding).nodeWorkflowBinding'></a>
+
+`nodeWorkflowBinding` [NodeWorkflowBinding](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowBinding 'DiGi\.Node\.Classes\.NodeWorkflowBinding')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowBinding.NodeWorkflowBinding(DiGi.Node.Enums.NodeWorkflowBindingKind,string,string)'></a>
+
+## NodeWorkflowBinding\(NodeWorkflowBindingKind, string, string\) Constructor
+
+Initializes a new instance of the [NodeWorkflowBinding](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowBinding 'DiGi\.Node\.Classes\.NodeWorkflowBinding') class\.
+
+```csharp
+public NodeWorkflowBinding(DiGi.Node.Enums.NodeWorkflowBindingKind nodeWorkflowBindingKind, string? stepId, string? name);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowBinding.NodeWorkflowBinding(DiGi.Node.Enums.NodeWorkflowBindingKind,string,string).nodeWorkflowBindingKind'></a>
+
+`nodeWorkflowBindingKind` [NodeWorkflowBindingKind](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeWorkflowBindingKind 'DiGi\.Node\.Enums\.NodeWorkflowBindingKind')
+
+What the binding points to\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowBinding.NodeWorkflowBinding(DiGi.Node.Enums.NodeWorkflowBindingKind,string,string).stepId'></a>
+
+`stepId` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the step whose output is bound, or null\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowBinding.NodeWorkflowBinding(DiGi.Node.Enums.NodeWorkflowBindingKind,string,string).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the parameter or of the output, or null for the element of a map\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowBinding.NodeWorkflowBinding(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeWorkflowBinding\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeWorkflowBinding](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowBinding 'DiGi\.Node\.Classes\.NodeWorkflowBinding') class from its JSON representation\.
+
+```csharp
+public NodeWorkflowBinding(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowBinding.NodeWorkflowBinding(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflowBinding.Kind'></a>
+
+## NodeWorkflowBinding\.Kind Property
+
+Gets what the binding points to\.
+
+```csharp
+public DiGi.Node.Enums.NodeWorkflowBindingKind Kind { get; }
+```
+
+#### Property Value
+[NodeWorkflowBindingKind](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeWorkflowBindingKind 'DiGi\.Node\.Enums\.NodeWorkflowBindingKind')
+
+<a name='DiGi.Node.Classes.NodeWorkflowBinding.Name'></a>
+
+## NodeWorkflowBinding\.Name Property
+
+Gets the name of the parameter or of the output, or null for the element of a map\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowBinding.StepId'></a>
+
+## NodeWorkflowBinding\.StepId Property
+
+Gets the id of the step whose output is bound, or null\.
+
+```csharp
+public string? StepId { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailurePolicy'></a>
+
+## NodeWorkflowFailurePolicy Class
+
+How many elements of a mapped step may fail before the workflow fails \(D101\)\. One of the two limits is set, not both\.
+
+```csharp
+public class NodeWorkflowFailurePolicy : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeWorkflowFailurePolicy
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailurePolicy.NodeWorkflowFailurePolicy(DiGi.Node.Classes.NodeWorkflowFailurePolicy)'></a>
+
+## NodeWorkflowFailurePolicy\(NodeWorkflowFailurePolicy\) Constructor
+
+Initializes a new instance of the [NodeWorkflowFailurePolicy](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowFailurePolicy 'DiGi\.Node\.Classes\.NodeWorkflowFailurePolicy') class as a copy of another instance\.
+
+```csharp
+public NodeWorkflowFailurePolicy(DiGi.Node.Classes.NodeWorkflowFailurePolicy? nodeWorkflowFailurePolicy);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailurePolicy.NodeWorkflowFailurePolicy(DiGi.Node.Classes.NodeWorkflowFailurePolicy).nodeWorkflowFailurePolicy'></a>
+
+`nodeWorkflowFailurePolicy` [NodeWorkflowFailurePolicy](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowFailurePolicy 'DiGi\.Node\.Classes\.NodeWorkflowFailurePolicy')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailurePolicy.NodeWorkflowFailurePolicy(string,System.Nullable_int_,System.Nullable_int_)'></a>
+
+## NodeWorkflowFailurePolicy\(string, Nullable\<int\>, Nullable\<int\>\) Constructor
+
+Initializes a new instance of the [NodeWorkflowFailurePolicy](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowFailurePolicy 'DiGi\.Node\.Classes\.NodeWorkflowFailurePolicy') class\.
+
+```csharp
+public NodeWorkflowFailurePolicy(string? stepId, System.Nullable<int> maxFailed, System.Nullable<int> maxFailedPercent);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailurePolicy.NodeWorkflowFailurePolicy(string,System.Nullable_int_,System.Nullable_int_).stepId'></a>
+
+`stepId` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the mapped step\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailurePolicy.NodeWorkflowFailurePolicy(string,System.Nullable_int_,System.Nullable_int_).maxFailed'></a>
+
+`maxFailed` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The number of elements that may fail, or null\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailurePolicy.NodeWorkflowFailurePolicy(string,System.Nullable_int_,System.Nullable_int_).maxFailedPercent'></a>
+
+`maxFailedPercent` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The share of the elements that may fail in percent, rounded down but at least one element, or null\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailurePolicy.NodeWorkflowFailurePolicy(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeWorkflowFailurePolicy\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeWorkflowFailurePolicy](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowFailurePolicy 'DiGi\.Node\.Classes\.NodeWorkflowFailurePolicy') class from its JSON representation\.
+
+```csharp
+public NodeWorkflowFailurePolicy(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailurePolicy.NodeWorkflowFailurePolicy(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailurePolicy.MaxFailed'></a>
+
+## NodeWorkflowFailurePolicy\.MaxFailed Property
+
+Gets the number of elements that may fail, or null\.
+
+```csharp
+public System.Nullable<int> MaxFailed { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailurePolicy.MaxFailedPercent'></a>
+
+## NodeWorkflowFailurePolicy\.MaxFailedPercent Property
+
+Gets the share of the elements that may fail in percent, rounded down but at least one element, or null\.
+
+```csharp
+public System.Nullable<int> MaxFailedPercent { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowFailurePolicy.StepId'></a>
+
+## NodeWorkflowFailurePolicy\.StepId Property
+
+Gets the id of the mapped step\.
+
+```csharp
+public string? StepId { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowInput'></a>
+
+## NodeWorkflowInput Class
+
+Where one input of a step comes from\.
+
+```csharp
+public class NodeWorkflowInput : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeWorkflowInput
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeWorkflowInput.NodeWorkflowInput(DiGi.Node.Classes.NodeWorkflowInput)'></a>
+
+## NodeWorkflowInput\(NodeWorkflowInput\) Constructor
+
+Initializes a new instance of the [NodeWorkflowInput](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowInput 'DiGi\.Node\.Classes\.NodeWorkflowInput') class as a copy of another instance\.
+
+```csharp
+public NodeWorkflowInput(DiGi.Node.Classes.NodeWorkflowInput? nodeWorkflowInput);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowInput.NodeWorkflowInput(DiGi.Node.Classes.NodeWorkflowInput).nodeWorkflowInput'></a>
+
+`nodeWorkflowInput` [NodeWorkflowInput](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowInput 'DiGi\.Node\.Classes\.NodeWorkflowInput')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowInput.NodeWorkflowInput(string,string)'></a>
+
+## NodeWorkflowInput\(string, string\) Constructor
+
+Initializes a new instance of the [NodeWorkflowInput](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowInput 'DiGi\.Node\.Classes\.NodeWorkflowInput') class\.
+
+```csharp
+public NodeWorkflowInput(string? name, string? binding);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowInput.NodeWorkflowInput(string,string).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the input in the manifest of the package\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowInput.NodeWorkflowInput(string,string).binding'></a>
+
+`binding` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The binding: $params\.name, $item, step\.output or step\.output\[\*\]\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowInput.NodeWorkflowInput(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeWorkflowInput\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeWorkflowInput](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowInput 'DiGi\.Node\.Classes\.NodeWorkflowInput') class from its JSON representation\.
+
+```csharp
+public NodeWorkflowInput(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowInput.NodeWorkflowInput(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflowInput.Binding'></a>
+
+## NodeWorkflowInput\.Binding Property
+
+Gets the binding: $params\.name, $item, step\.output or step\.output\[\*\]\.
+
+```csharp
+public string? Binding { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowInput.Name'></a>
+
+## NodeWorkflowInput\.Name Property
+
+Gets the name of the input in the manifest of the package\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowMap'></a>
+
+## NodeWorkflowMap Class
+
+How a step is spread over the elements of a collection \(18 §5\.2\)\.
+
+```csharp
+public class NodeWorkflowMap : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeWorkflowMap
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeWorkflowMap.NodeWorkflowMap(DiGi.Node.Classes.NodeWorkflowMap)'></a>
+
+## NodeWorkflowMap\(NodeWorkflowMap\) Constructor
+
+Initializes a new instance of the [NodeWorkflowMap](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowMap 'DiGi\.Node\.Classes\.NodeWorkflowMap') class as a copy of another instance\.
+
+```csharp
+public NodeWorkflowMap(DiGi.Node.Classes.NodeWorkflowMap? nodeWorkflowMap);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowMap.NodeWorkflowMap(DiGi.Node.Classes.NodeWorkflowMap).nodeWorkflowMap'></a>
+
+`nodeWorkflowMap` [NodeWorkflowMap](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowMap 'DiGi\.Node\.Classes\.NodeWorkflowMap')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowMap.NodeWorkflowMap(string,System.Nullable_int_)'></a>
+
+## NodeWorkflowMap\(string, Nullable\<int\>\) Constructor
+
+Initializes a new instance of the [NodeWorkflowMap](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowMap 'DiGi\.Node\.Classes\.NodeWorkflowMap') class\.
+
+```csharp
+public NodeWorkflowMap(string? over, System.Nullable<int> batchSize);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowMap.NodeWorkflowMap(string,System.Nullable_int_).over'></a>
+
+`over` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The binding that names the collection\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowMap.NodeWorkflowMap(string,System.Nullable_int_).batchSize'></a>
+
+`batchSize` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The number of elements one job takes\. Null means one\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowMap.NodeWorkflowMap(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeWorkflowMap\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeWorkflowMap](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowMap 'DiGi\.Node\.Classes\.NodeWorkflowMap') class from its JSON representation\.
+
+```csharp
+public NodeWorkflowMap(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowMap.NodeWorkflowMap(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflowMap.BatchSize'></a>
+
+## NodeWorkflowMap\.BatchSize Property
+
+Gets the number of elements one job takes\. Null means one\.
+
+```csharp
+public System.Nullable<int> BatchSize { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowMap.Over'></a>
+
+## NodeWorkflowMap\.Over Property
+
+Gets the binding that names the collection\.
+
+```csharp
+public string? Over { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep'></a>
+
+## NodeWorkflowStep Class
+
+One step of a workflow\.
+
+```csharp
+public class NodeWorkflowStep : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeWorkflowStep
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.NodeWorkflowStep(DiGi.Node.Classes.NodeWorkflowStep)'></a>
+
+## NodeWorkflowStep\(NodeWorkflowStep\) Constructor
+
+Initializes a new instance of the [NodeWorkflowStep](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStep 'DiGi\.Node\.Classes\.NodeWorkflowStep') class as a copy of another instance\.
+
+```csharp
+public NodeWorkflowStep(DiGi.Node.Classes.NodeWorkflowStep? nodeWorkflowStep);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.NodeWorkflowStep(DiGi.Node.Classes.NodeWorkflowStep).nodeWorkflowStep'></a>
+
+`nodeWorkflowStep` [NodeWorkflowStep](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStep 'DiGi\.Node\.Classes\.NodeWorkflowStep')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.NodeWorkflowStep(string,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowInput_,string,DiGi.Node.Classes.NodeWorkflowMap,bool)'></a>
+
+## NodeWorkflowStep\(string, string, string, IEnumerable\<NodeWorkflowInput\>, string, NodeWorkflowMap, bool\) Constructor
+
+Initializes a new instance of the [NodeWorkflowStep](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStep 'DiGi\.Node\.Classes\.NodeWorkflowStep') class\.
+
+```csharp
+public NodeWorkflowStep(string? id, string? packageName, string? packageVersion, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeWorkflowInput>? nodeWorkflowInputs, string? parametersJson, DiGi.Node.Classes.NodeWorkflowMap? nodeWorkflowMap, bool allowEmpty);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.NodeWorkflowStep(string,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowInput_,string,DiGi.Node.Classes.NodeWorkflowMap,bool).id'></a>
+
+`id` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the step, unique in the workflow\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.NodeWorkflowStep(string,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowInput_,string,DiGi.Node.Classes.NodeWorkflowMap,bool).packageName'></a>
+
+`packageName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the package, or of a server step\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.NodeWorkflowStep(string,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowInput_,string,DiGi.Node.Classes.NodeWorkflowMap,bool).packageVersion'></a>
+
+`packageVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the package\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.NodeWorkflowStep(string,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowInput_,string,DiGi.Node.Classes.NodeWorkflowMap,bool).nodeWorkflowInputs'></a>
+
+`nodeWorkflowInputs` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeWorkflowInput](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowInput 'DiGi\.Node\.Classes\.NodeWorkflowInput')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+Where each input comes from\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.NodeWorkflowStep(string,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowInput_,string,DiGi.Node.Classes.NodeWorkflowMap,bool).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The parameters of the step as a JSON object in text form\. A string of the form $params\.name takes the value of that parameter of the workflow\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.NodeWorkflowStep(string,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowInput_,string,DiGi.Node.Classes.NodeWorkflowMap,bool).nodeWorkflowMap'></a>
+
+`nodeWorkflowMap` [NodeWorkflowMap](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowMap 'DiGi\.Node\.Classes\.NodeWorkflowMap')
+
+The collection the step runs over, or null for a step that runs once\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.NodeWorkflowStep(string,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowInput_,string,DiGi.Node.Classes.NodeWorkflowMap,bool).allowEmpty'></a>
+
+`allowEmpty` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether the step may run over an empty collection\. Otherwise an empty one fails the workflow\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.NodeWorkflowStep(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeWorkflowStep\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeWorkflowStep](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStep 'DiGi\.Node\.Classes\.NodeWorkflowStep') class from its JSON representation\.
+
+```csharp
+public NodeWorkflowStep(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.NodeWorkflowStep(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.AllowEmpty'></a>
+
+## NodeWorkflowStep\.AllowEmpty Property
+
+Gets the answer whether the step may run over an empty collection\. Otherwise an empty one fails the workflow\.
+
+```csharp
+public bool AllowEmpty { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.Id'></a>
+
+## NodeWorkflowStep\.Id Property
+
+Gets the id of the step, unique in the workflow\.
+
+```csharp
+public string? Id { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.Inputs'></a>
+
+## NodeWorkflowStep\.Inputs Property
+
+Gets where each input comes from\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeWorkflowInput>? Inputs { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeWorkflowInput](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowInput 'DiGi\.Node\.Classes\.NodeWorkflowInput')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.Map'></a>
+
+## NodeWorkflowStep\.Map Property
+
+Gets the collection the step runs over, or null for a step that runs once\.
+
+```csharp
+public DiGi.Node.Classes.NodeWorkflowMap? Map { get; }
+```
+
+#### Property Value
+[NodeWorkflowMap](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowMap 'DiGi\.Node\.Classes\.NodeWorkflowMap')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.PackageName'></a>
+
+## NodeWorkflowStep\.PackageName Property
+
+Gets the name of the package, or of a server step\.
+
+```csharp
+public string? PackageName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.PackageVersion'></a>
+
+## NodeWorkflowStep\.PackageVersion Property
+
+Gets the version of the package\.
+
+```csharp
+public string? PackageVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStep.ParametersJson'></a>
+
+## NodeWorkflowStep\.ParametersJson Property
+
+Gets the parameters of the step as a JSON object in text form\. A string of the form $params\.name takes the value of that parameter of the workflow\.
+
+```csharp
+public string? ParametersJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Classes.PackageEntryPoint'></a>
 
 ## PackageEntryPoint Class
@@ -14544,118 +15484,136 @@ public PackageManifest(DiGi.Node.Classes.PackageManifest? packageManifest);
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_)'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_)'></a>
 
-## PackageManifest\(string, string, PackageTrust, PackageKind, int, string, IEnumerable\<string\>, PackageEntryPoint, IEnumerable\<string\>, NodeSandboxMode, string, IEnumerable\<PackageFile\>, PackageExecution, PackageRequirements, PackageResources, PackageLimits, Nullable\<int\>\) Constructor
+## PackageManifest\(string, string, PackageTrust, PackageKind, int, string, IEnumerable\<string\>, PackageEntryPoint, IEnumerable\<string\>, NodeSandboxMode, string, IEnumerable\<PackageFile\>, PackageExecution, PackageRequirements, PackageResources, PackageLimits, Nullable\<int\>, IEnumerable\<PackagePort\>, IEnumerable\<PackagePort\>, IEnumerable\<string\>\) Constructor
 
 Initializes a new instance of the [PackageManifest](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageManifest 'DiGi\.Node\.Classes\.PackageManifest') class\.
 
 ```csharp
-public PackageManifest(string? name, string? version, DiGi.Node.Enums.PackageTrust packageTrust, DiGi.Node.Enums.PackageKind packageKind, int runtimeApi, string? targetFramework, System.Collections.Generic.IEnumerable<string>? frameworks, DiGi.Node.Classes.PackageEntryPoint? packageEntryPoint, System.Collections.Generic.IEnumerable<string>? capabilities, DiGi.Node.Enums.NodeSandboxMode nodeSandboxMode, string? parametersJson, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackageFile>? packageFiles, DiGi.Node.Classes.PackageExecution? packageExecution, DiGi.Node.Classes.PackageRequirements? packageRequirements, DiGi.Node.Classes.PackageResources? packageResources, DiGi.Node.Classes.PackageLimits? packageLimits, System.Nullable<int> solverVersion=null);
+public PackageManifest(string? name, string? version, DiGi.Node.Enums.PackageTrust packageTrust, DiGi.Node.Enums.PackageKind packageKind, int runtimeApi, string? targetFramework, System.Collections.Generic.IEnumerable<string>? frameworks, DiGi.Node.Classes.PackageEntryPoint? packageEntryPoint, System.Collections.Generic.IEnumerable<string>? capabilities, DiGi.Node.Enums.NodeSandboxMode nodeSandboxMode, string? parametersJson, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackageFile>? packageFiles, DiGi.Node.Classes.PackageExecution? packageExecution, DiGi.Node.Classes.PackageRequirements? packageRequirements, DiGi.Node.Classes.PackageResources? packageResources, DiGi.Node.Classes.PackageLimits? packageLimits, System.Nullable<int> solverVersion=null, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackagePort>? packagePorts_Input=null, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackagePort>? packagePorts_Output=null, System.Collections.Generic.IEnumerable<string>? tools=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).name'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).name'></a>
 
 `name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name of the package\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).version'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).version'></a>
 
 `version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The version of the package\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).packageTrust'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).packageTrust'></a>
 
 `packageTrust` [PackageTrust](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageTrust 'DiGi\.Node\.Enums\.PackageTrust')
 
 The trust level, which decides the key that must have signed the package\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).packageKind'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).packageKind'></a>
 
 `packageKind` [PackageKind](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageKind 'DiGi\.Node\.Enums\.PackageKind')
 
 The kind of the package\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).runtimeApi'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).runtimeApi'></a>
 
 `runtimeApi` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The runtime API version the package needs\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).targetFramework'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).targetFramework'></a>
 
 `targetFramework` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The target framework\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).frameworks'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).frameworks'></a>
 
 `frameworks` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The shared frameworks the package uses\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).packageEntryPoint'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).packageEntryPoint'></a>
 
 `packageEntryPoint` [PackageEntryPoint](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageEntryPoint 'DiGi\.Node\.Classes\.PackageEntryPoint')
 
 The entry point; required for a step and a task\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).capabilities'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).capabilities'></a>
 
 `capabilities` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The capabilities the package asks for\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).nodeSandboxMode'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).nodeSandboxMode'></a>
 
 `nodeSandboxMode` [NodeSandboxMode](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeSandboxMode 'DiGi\.Node\.Enums\.NodeSandboxMode')
 
 The sandbox the package runs in\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).parametersJson'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).parametersJson'></a>
 
 `parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The JSON Schema of the parameters as text\. It is text because a JSON object member is lost in a round trip\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).packageFiles'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).packageFiles'></a>
 
 `packageFiles` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[PackageFile](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageFile 'DiGi\.Node\.Classes\.PackageFile')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The files of the package\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).packageExecution'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).packageExecution'></a>
 
 `packageExecution` [PackageExecution](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageExecution 'DiGi\.Node\.Classes\.PackageExecution')
 
 The execution rules\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).packageRequirements'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).packageRequirements'></a>
 
 `packageRequirements` [PackageRequirements](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageRequirements 'DiGi\.Node\.Classes\.PackageRequirements')
 
 The machine requirements\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).packageResources'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).packageResources'></a>
 
 `packageResources` [PackageResources](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageResources 'DiGi\.Node\.Classes\.PackageResources')
 
 The reserved resources\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).packageLimits'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).packageLimits'></a>
 
 `packageLimits` [PackageLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageLimits 'DiGi\.Node\.Classes\.PackageLimits')
 
 The limits\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_).solverVersion'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).solverVersion'></a>
 
 `solverVersion` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The version of the solver whose results a server step checks, or null for a package no step checks\.
+
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).packagePorts_Input'></a>
+
+`packagePorts_Input` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[PackagePort](DiGi.Node.Classes.md#DiGi.Node.Classes.PackagePort 'DiGi\.Node\.Classes\.PackagePort')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The inputs of a step, or null\.
+
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).packagePorts_Output'></a>
+
+`packagePorts_Output` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[PackagePort](DiGi.Node.Classes.md#DiGi.Node.Classes.PackagePort 'DiGi\.Node\.Classes\.PackagePort')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The outputs of a step, or null\.
+
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_).tools'></a>
+
+`tools` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The tool packages a step needs, each as name@version, or null\.
 
 <a name='DiGi.Node.Classes.PackageManifest.PackageManifest(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -14740,6 +15698,19 @@ public System.Collections.Generic.List<string>? Frameworks { get; }
 #### Property Value
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
+<a name='DiGi.Node.Classes.PackageManifest.Inputs'></a>
+
+## PackageManifest\.Inputs Property
+
+Gets the inputs of a step, or null \(18 §3\.2\)\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.PackagePort>? Inputs { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[PackagePort](DiGi.Node.Classes.md#DiGi.Node.Classes.PackagePort 'DiGi\.Node\.Classes\.PackagePort')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
 <a name='DiGi.Node.Classes.PackageManifest.Kind'></a>
 
 ## PackageManifest\.Kind Property
@@ -14778,6 +15749,19 @@ public string? Name { get; }
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.PackageManifest.Outputs'></a>
+
+## PackageManifest\.Outputs Property
+
+Gets the outputs of a step, or null \(18 §3\.2\)\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.PackagePort>? Outputs { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[PackagePort](DiGi.Node.Classes.md#DiGi.Node.Classes.PackagePort 'DiGi\.Node\.Classes\.PackagePort')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
 <a name='DiGi.Node.Classes.PackageManifest.ParametersJson'></a>
 
@@ -14870,6 +15854,19 @@ public string? TargetFramework { get; }
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Classes.PackageManifest.Tools'></a>
+
+## PackageManifest\.Tools Property
+
+Gets the tool packages a step needs, each as name@version, or null \(18 §6\)\.
+
+```csharp
+public System.Collections.Generic.List<string>? Tools { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
 <a name='DiGi.Node.Classes.PackageManifest.Trust'></a>
 
 ## PackageManifest\.Trust Property
@@ -14895,6 +15892,162 @@ public string? Version { get; }
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.PackagePort'></a>
+
+## PackagePort Class
+
+One named input or output of a step \(18 §3\.2\)\.
+
+```csharp
+public class PackagePort : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → PackagePort
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.PackagePort.PackagePort(DiGi.Node.Classes.PackagePort)'></a>
+
+## PackagePort\(PackagePort\) Constructor
+
+Initializes a new instance of the [PackagePort](DiGi.Node.Classes.md#DiGi.Node.Classes.PackagePort 'DiGi\.Node\.Classes\.PackagePort') class as a copy of another instance\.
+
+```csharp
+public PackagePort(DiGi.Node.Classes.PackagePort? packagePort);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.PackagePort.PackagePort(DiGi.Node.Classes.PackagePort).packagePort'></a>
+
+`packagePort` [PackagePort](DiGi.Node.Classes.md#DiGi.Node.Classes.PackagePort 'DiGi\.Node\.Classes\.PackagePort')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.PackagePort.PackagePort(string,DiGi.Node.Enums.NodeArtifactKind,DiGi.Node.Enums.PackagePortCount,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_)'></a>
+
+## PackagePort\(string, NodeArtifactKind, PackagePortCount, IEnumerable\<string\>, IEnumerable\<string\>\) Constructor
+
+Initializes a new instance of the [PackagePort](DiGi.Node.Classes.md#DiGi.Node.Classes.PackagePort 'DiGi\.Node\.Classes\.PackagePort') class\.
+
+```csharp
+public PackagePort(string? name, DiGi.Node.Enums.NodeArtifactKind nodeArtifactKind, DiGi.Node.Enums.PackagePortCount packagePortCount, System.Collections.Generic.IEnumerable<string>? types, System.Collections.Generic.IEnumerable<string>? mediaTypes);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.PackagePort.PackagePort(string,DiGi.Node.Enums.NodeArtifactKind,DiGi.Node.Enums.PackagePortCount,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name, unique among the inputs or among the outputs of the package\.
+
+<a name='DiGi.Node.Classes.PackagePort.PackagePort(string,DiGi.Node.Enums.NodeArtifactKind,DiGi.Node.Enums.PackagePortCount,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).nodeArtifactKind'></a>
+
+`nodeArtifactKind` [NodeArtifactKind](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeArtifactKind 'DiGi\.Node\.Enums\.NodeArtifactKind')
+
+What the artifacts of the port hold\.
+
+<a name='DiGi.Node.Classes.PackagePort.PackagePort(string,DiGi.Node.Enums.NodeArtifactKind,DiGi.Node.Enums.PackagePortCount,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).packagePortCount'></a>
+
+`packagePortCount` [PackagePortCount](DiGi.Node.Enums.md#DiGi.Node.Enums.PackagePortCount 'DiGi\.Node\.Enums\.PackagePortCount')
+
+How many objects or files the port takes or gives\.
+
+<a name='DiGi.Node.Classes.PackagePort.PackagePort(string,DiGi.Node.Enums.NodeArtifactKind,DiGi.Node.Enums.PackagePortCount,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).types'></a>
+
+`types` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The full names of the types allowed in a port for objects\. Null for files; at an input of a server step null allows every type\.
+
+<a name='DiGi.Node.Classes.PackagePort.PackagePort(string,DiGi.Node.Enums.NodeArtifactKind,DiGi.Node.Enums.PackagePortCount,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).mediaTypes'></a>
+
+`mediaTypes` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The media types allowed in a port for files\. Null for objects\.
+
+<a name='DiGi.Node.Classes.PackagePort.PackagePort(System.Text.Json.Nodes.JsonObject)'></a>
+
+## PackagePort\(JsonObject\) Constructor
+
+Initializes a new instance of the [PackagePort](DiGi.Node.Classes.md#DiGi.Node.Classes.PackagePort 'DiGi\.Node\.Classes\.PackagePort') class from its JSON representation\.
+
+```csharp
+public PackagePort(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.PackagePort.PackagePort(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.PackagePort.Count'></a>
+
+## PackagePort\.Count Property
+
+Gets how many objects or files the port takes or gives\.
+
+```csharp
+public DiGi.Node.Enums.PackagePortCount Count { get; }
+```
+
+#### Property Value
+[PackagePortCount](DiGi.Node.Enums.md#DiGi.Node.Enums.PackagePortCount 'DiGi\.Node\.Enums\.PackagePortCount')
+
+<a name='DiGi.Node.Classes.PackagePort.Kind'></a>
+
+## PackagePort\.Kind Property
+
+Gets what the artifacts of the port hold\.
+
+```csharp
+public DiGi.Node.Enums.NodeArtifactKind Kind { get; }
+```
+
+#### Property Value
+[NodeArtifactKind](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeArtifactKind 'DiGi\.Node\.Enums\.NodeArtifactKind')
+
+<a name='DiGi.Node.Classes.PackagePort.MediaTypes'></a>
+
+## PackagePort\.MediaTypes Property
+
+Gets the media types allowed in a port for files\. Null for objects\.
+
+```csharp
+public System.Collections.Generic.List<string>? MediaTypes { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.PackagePort.Name'></a>
+
+## PackagePort\.Name Property
+
+Gets the name, unique among the inputs or among the outputs of the package\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.PackagePort.Types'></a>
+
+## PackagePort\.Types Property
+
+Gets the full names of the types allowed in a port for objects\. Null for files; at an input of a server step null allows every type\.
+
+```csharp
+public System.Collections.Generic.List<string>? Types { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
 <a name='DiGi.Node.Classes.PackageRequirements'></a>
 

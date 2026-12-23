@@ -87,6 +87,33 @@ namespace DiGi.Node
                 return "More than one process does not work in the sandbox Lpac";
             }
 
+            if (packageManifest.Kind != Enums.PackageKind.Step && (packageManifest.Inputs is not null || packageManifest.Outputs is not null || packageManifest.Tools is not null))
+            {
+                return "Only a step has inputs, outputs and tools";
+            }
+
+            foreach (List<PackagePort>? packagePorts in new[] { packageManifest.Inputs, packageManifest.Outputs })
+            {
+                HashSet<string> names = new(StringComparer.Ordinal);
+                foreach (PackagePort packagePort in packagePorts ?? [])
+                {
+                    if (packagePort.PortRejectionMessage() is string message)
+                    {
+                        return message;
+                    }
+
+                    if (!names.Add(packagePort.Name!))
+                    {
+                        return "Two inputs or two outputs have the same name";
+                    }
+                }
+            }
+
+            if (packageManifest.Tools?.Any(x => x?.Split('@') is not { Length: 2 } parts || parts.Any(string.IsNullOrWhiteSpace)) == true)
+            {
+                return "A tool is not named as name@version";
+            }
+
             List<PackageFile> packageFiles = packageManifest.Files ?? [];
             HashSet<string> paths = new(StringComparer.OrdinalIgnoreCase);
             foreach (PackageFile packageFile in packageFiles)
