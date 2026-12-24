@@ -978,6 +978,32 @@ public const int LogLineLength = 500;
 #### Field Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+<a name='DiGi.Node.Constants.Limit.MapRows'></a>
+
+## Limit\.MapRows Field
+
+The largest number of rows the map files of one workflow have together \(25 §5\.2\)\.
+
+```csharp
+public const int MapRows = 1000000;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.MapValues'></a>
+
+## Limit\.MapValues Field
+
+The largest number of values a map declares \(25 §5\.2\)\.
+
+```csharp
+public const int MapValues = 10;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Node.Constants.Limit.MaxTake'></a>
 
 ## Limit\.MaxTake Field
@@ -1159,6 +1185,71 @@ public const int UserWallClockMinutes = 60;
 
 #### Field Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.MapColumn'></a>
+
+## MapColumn Class
+
+The columns every map file starts with, before the declared values \(25 §5\.2\)\.
+
+```csharp
+public static class MapColumn
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → MapColumn
+### Fields
+
+<a name='DiGi.Node.Constants.MapColumn.CountyId'></a>
+
+## MapColumn\.CountyId Field
+
+The id of the county part\.
+
+```csharp
+public const string CountyId = "countyId";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.MapColumn.Reference'></a>
+
+## MapColumn\.Reference Field
+
+The reference of the building, unique only within its county part\.
+
+```csharp
+public const string Reference = "reference";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.MediaType'></a>
+
+## MediaType Class
+
+The media types the protocol itself names\.
+
+```csharp
+public static class MediaType
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → MediaType
+### Fields
+
+<a name='DiGi.Node.Constants.MediaType.Csv'></a>
+
+## MediaType\.Csv Field
+
+The type of a map file \(25 §5\.2\)\.
+
+```csharp
+public const string Csv = "text/csv";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 <a name='DiGi.Node.Constants.NodeErrorCode'></a>
 

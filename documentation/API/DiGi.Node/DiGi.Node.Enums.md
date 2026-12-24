@@ -1572,6 +1572,35 @@ Files other packages depend on; it has no entry point\.
 
 Native files a step declares; it has no entry point\.
 
+<a name='DiGi.Node.Enums.PackageMapScale'></a>
+
+## PackageMapScale Enum
+
+How the values of a map are coloured\. Values are added, never renumbered\.
+
+```csharp
+public enum PackageMapScale
+```
+### Fields
+
+<a name='DiGi.Node.Enums.PackageMapScale.Undefined'></a>
+
+`Undefined` 0
+
+Not declared; refused\.
+
+<a name='DiGi.Node.Enums.PackageMapScale.Sequential'></a>
+
+`Sequential` 1
+
+From low to high\.
+
+<a name='DiGi.Node.Enums.PackageMapScale.Diverging'></a>
+
+`Diverging` 2
+
+Away from a middle in both directions, for differences\.
+
 <a name='DiGi.Node.Enums.PackagePortCount'></a>
 
 ## PackagePortCount Enum

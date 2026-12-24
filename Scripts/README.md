@@ -61,7 +61,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ".\PublishNodeRelease.ps1"
 ## Build a package
 `PublishNodePackage.ps1` builds a system package with `dotnet publish`, compares it with its `.deps.json`, runs `CheckNodePackage.ps1` on it, writes the manifest and packs `<repository>\packages\<name>-<version>.zip` (git-ignored). What the project cannot say (kind, entry point, sandbox, limits, …) is in `NodePackage.json` beside the project; an unknown field is refused. The version is the one of the project. The same commit and the same libraries give the same file. Uncommitted changes are refused, except with `-Trial`. Exit codes: 0 packed, 1 a step failed, 2 refused.
 
-A step also has `Inputs` and `Outputs`, lists of ports, and `Tools`, a list of `name@version`. Only a step may have them.
+A step also has `Inputs` and `Outputs`, lists of ports, and `Tools`, a list of `name@version`. Only a step may have them. The same holds for `Map`, the results on a map ([25 §5.2](../documentation/25%20-%20Runs%20and%20Results.md#52-how-it-works)): an `Output` that is one `text/csv` file, and 1 to 10 `Values` with a `Column`, a `Label`, a `Unit` and a `Scale` (`Sequential` or `Diverging`).
 ```json
 "Inputs":  [ { "Name": "weather", "Kind": "Object", "Count": "One", "Types": [ "DiGi.EPW.Classes.EPWFile" ] } ],
 "Outputs": [ { "Name": "report", "Kind": "File", "Count": "Many", "MediaTypes": [ "text/csv" ] } ]

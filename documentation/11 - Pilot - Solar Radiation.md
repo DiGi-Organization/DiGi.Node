@@ -52,6 +52,13 @@ DiGi.Node.Packages.Solar (net10.0 class library)
 
 `CommandTimeout` and other server-only fields are not exposed.
 
+**As built** (DiGi.Node#14)
+- `countyIds`, `skipExisting` and `tileSize` are checked by the step and used by the source, which makes the tiles.
+- A job has one tile, so its progress reads `Tile 1/1, batch b/B`.
+- **The map has one line per building:** the energy of all receiving surfaces over their area, in kWh/m² per year, at the largest radius solved, where the shading is most complete.
+- `failed` counts every building and radius without a result: failed, not solvable, or over the ceiling of caster triangles.
+- `deterministic` is `true`: the clock is read only for `durationSeconds`, which is no output.
+
 **Requirements** ([06 §2.1](06%20-%20Script%20Execution%20and%20Packages.md#21-requirements)): minimum 2 usable threads,
 4 GB memory and 2 GB free disk; recommended 16 threads, 16 GB memory and 20 Mbit/s down. No GPU. The minimums are
 deliberately low so that a laptop can take a small county part; the recommendation and the speed score in the machine

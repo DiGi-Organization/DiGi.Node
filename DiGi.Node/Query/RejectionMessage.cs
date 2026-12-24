@@ -87,9 +87,9 @@ namespace DiGi.Node
                 return "More than one process does not work in the sandbox Lpac";
             }
 
-            if (packageManifest.Kind != Enums.PackageKind.Step && (packageManifest.Inputs is not null || packageManifest.Outputs is not null || packageManifest.Tools is not null || packageManifest.TypeNames is not null))
+            if (packageManifest.Kind != Enums.PackageKind.Step && (packageManifest.Inputs is not null || packageManifest.Outputs is not null || packageManifest.Tools is not null || packageManifest.TypeNames is not null || packageManifest.Map is not null))
             {
-                return "Only a step has inputs, outputs, tools and type names";
+                return "Only a step has inputs, outputs, tools, type names and a map";
             }
 
             foreach (List<PackagePort>? packagePorts in new[] { packageManifest.Inputs, packageManifest.Outputs })
@@ -107,6 +107,11 @@ namespace DiGi.Node
                         return "Two inputs or two outputs have the same name";
                     }
                 }
+            }
+
+            if (packageManifest.Map.MapRejectionMessage(packageManifest.Outputs) is string message_Map)
+            {
+                return message_Map;
             }
 
             if (packageManifest.Tools?.Any(x => x?.Split('@') is not { Length: 2 } parts || parts.Any(string.IsNullOrWhiteSpace)) == true)

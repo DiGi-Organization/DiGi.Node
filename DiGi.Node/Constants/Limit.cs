@@ -151,6 +151,16 @@ namespace DiGi.Node.Constants
         public const long ArtifactUploadBytes = 2L * 1024L * 1024L * 1024L;
 
         /// <summary>
+        /// The largest number of values a map declares (25 §5.2).
+        /// </summary>
+        public const int MapValues = 10;
+
+        /// <summary>
+        /// The largest number of rows the map files of one workflow have together (25 §5.2).
+        /// </summary>
+        public const int MapRows = 1000000;
+
+        /// <summary>
         /// The number of bytes the settings in GB count as one.
         /// </summary>
         public const long GigabyteBytes = 1024L * 1024L * 1024L;

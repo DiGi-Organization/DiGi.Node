@@ -741,6 +741,33 @@ The new public key, Base64 SubjectPublicKeyInfo\.
 [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
 The UTF\-8 bytes of the text, or null when a part is missing or holds a line break\.
 
+<a name='DiGi.Node.Query.MapRejectionMessage(thisDiGi.Node.Classes.PackageMap,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_)'></a>
+
+## Query\.MapRejectionMessage\(this PackageMap, IEnumerable\<PackagePort\>\) Method
+
+Gets the first rule the map of a manifest breaks \(25 §5\.2\)\.
+
+```csharp
+public static string? MapRejectionMessage(this DiGi.Node.Classes.PackageMap? packageMap, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackagePort>? packagePorts_Output);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.MapRejectionMessage(thisDiGi.Node.Classes.PackageMap,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_).packageMap'></a>
+
+`packageMap` [PackageMap](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageMap 'DiGi\.Node\.Classes\.PackageMap')
+
+The map, or null when the package has none\.
+
+<a name='DiGi.Node.Query.MapRejectionMessage(thisDiGi.Node.Classes.PackageMap,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_).packagePorts_Output'></a>
+
+`packagePorts_Output` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[PackagePort](DiGi.Node.Classes.md#DiGi.Node.Classes.PackagePort 'DiGi\.Node\.Classes\.PackagePort')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The outputs of the package\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The broken rule, or null when there is no map or it keeps them all\.
+
 <a name='DiGi.Node.Query.MaxAttempts(thisDiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.PackageTrust)'></a>
 
 ## Query\.MaxAttempts\(this PackageExecution, PackageTrust\) Method

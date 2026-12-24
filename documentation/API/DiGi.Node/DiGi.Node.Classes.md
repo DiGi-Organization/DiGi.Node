@@ -17767,142 +17767,148 @@ public PackageManifest(DiGi.Node.Classes.PackageManifest? packageManifest);
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_)'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap)'></a>
 
-## PackageManifest\(string, string, PackageTrust, PackageKind, int, string, IEnumerable\<string\>, PackageEntryPoint, IEnumerable\<string\>, NodeSandboxMode, string, IEnumerable\<PackageFile\>, PackageExecution, PackageRequirements, PackageResources, PackageLimits, Nullable\<int\>, IEnumerable\<PackagePort\>, IEnumerable\<PackagePort\>, IEnumerable\<string\>, IEnumerable\<string\>\) Constructor
+## PackageManifest\(string, string, PackageTrust, PackageKind, int, string, IEnumerable\<string\>, PackageEntryPoint, IEnumerable\<string\>, NodeSandboxMode, string, IEnumerable\<PackageFile\>, PackageExecution, PackageRequirements, PackageResources, PackageLimits, Nullable\<int\>, IEnumerable\<PackagePort\>, IEnumerable\<PackagePort\>, IEnumerable\<string\>, IEnumerable\<string\>, PackageMap\) Constructor
 
 Initializes a new instance of the [PackageManifest](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageManifest 'DiGi\.Node\.Classes\.PackageManifest') class\.
 
 ```csharp
-public PackageManifest(string? name, string? version, DiGi.Node.Enums.PackageTrust packageTrust, DiGi.Node.Enums.PackageKind packageKind, int runtimeApi, string? targetFramework, System.Collections.Generic.IEnumerable<string>? frameworks, DiGi.Node.Classes.PackageEntryPoint? packageEntryPoint, System.Collections.Generic.IEnumerable<string>? capabilities, DiGi.Node.Enums.NodeSandboxMode nodeSandboxMode, string? parametersJson, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackageFile>? packageFiles, DiGi.Node.Classes.PackageExecution? packageExecution, DiGi.Node.Classes.PackageRequirements? packageRequirements, DiGi.Node.Classes.PackageResources? packageResources, DiGi.Node.Classes.PackageLimits? packageLimits, System.Nullable<int> solverVersion=null, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackagePort>? packagePorts_Input=null, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackagePort>? packagePorts_Output=null, System.Collections.Generic.IEnumerable<string>? tools=null, System.Collections.Generic.IEnumerable<string>? typeNames=null);
+public PackageManifest(string? name, string? version, DiGi.Node.Enums.PackageTrust packageTrust, DiGi.Node.Enums.PackageKind packageKind, int runtimeApi, string? targetFramework, System.Collections.Generic.IEnumerable<string>? frameworks, DiGi.Node.Classes.PackageEntryPoint? packageEntryPoint, System.Collections.Generic.IEnumerable<string>? capabilities, DiGi.Node.Enums.NodeSandboxMode nodeSandboxMode, string? parametersJson, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackageFile>? packageFiles, DiGi.Node.Classes.PackageExecution? packageExecution, DiGi.Node.Classes.PackageRequirements? packageRequirements, DiGi.Node.Classes.PackageResources? packageResources, DiGi.Node.Classes.PackageLimits? packageLimits, System.Nullable<int> solverVersion=null, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackagePort>? packagePorts_Input=null, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackagePort>? packagePorts_Output=null, System.Collections.Generic.IEnumerable<string>? tools=null, System.Collections.Generic.IEnumerable<string>? typeNames=null, DiGi.Node.Classes.PackageMap? packageMap=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).name'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).name'></a>
 
 `name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name of the package\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).version'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).version'></a>
 
 `version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The version of the package\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).packageTrust'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).packageTrust'></a>
 
 `packageTrust` [PackageTrust](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageTrust 'DiGi\.Node\.Enums\.PackageTrust')
 
 The trust level, which decides the key that must have signed the package\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).packageKind'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).packageKind'></a>
 
 `packageKind` [PackageKind](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageKind 'DiGi\.Node\.Enums\.PackageKind')
 
 The kind of the package\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).runtimeApi'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).runtimeApi'></a>
 
 `runtimeApi` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The runtime API version the package needs\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).targetFramework'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).targetFramework'></a>
 
 `targetFramework` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The target framework\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).frameworks'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).frameworks'></a>
 
 `frameworks` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The shared frameworks the package uses\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).packageEntryPoint'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).packageEntryPoint'></a>
 
 `packageEntryPoint` [PackageEntryPoint](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageEntryPoint 'DiGi\.Node\.Classes\.PackageEntryPoint')
 
 The entry point; required for a step and a task\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).capabilities'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).capabilities'></a>
 
 `capabilities` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The capabilities the package asks for\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).nodeSandboxMode'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).nodeSandboxMode'></a>
 
 `nodeSandboxMode` [NodeSandboxMode](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeSandboxMode 'DiGi\.Node\.Enums\.NodeSandboxMode')
 
 The sandbox the package runs in\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).parametersJson'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).parametersJson'></a>
 
 `parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The JSON Schema of the parameters as text\. It is text because a JSON object member is lost in a round trip\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).packageFiles'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).packageFiles'></a>
 
 `packageFiles` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[PackageFile](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageFile 'DiGi\.Node\.Classes\.PackageFile')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The files of the package\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).packageExecution'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).packageExecution'></a>
 
 `packageExecution` [PackageExecution](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageExecution 'DiGi\.Node\.Classes\.PackageExecution')
 
 The execution rules\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).packageRequirements'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).packageRequirements'></a>
 
 `packageRequirements` [PackageRequirements](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageRequirements 'DiGi\.Node\.Classes\.PackageRequirements')
 
 The machine requirements\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).packageResources'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).packageResources'></a>
 
 `packageResources` [PackageResources](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageResources 'DiGi\.Node\.Classes\.PackageResources')
 
 The reserved resources\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).packageLimits'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).packageLimits'></a>
 
 `packageLimits` [PackageLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageLimits 'DiGi\.Node\.Classes\.PackageLimits')
 
 The limits\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).solverVersion'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).solverVersion'></a>
 
 `solverVersion` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The version of the solver whose results a server step checks, or null for a package no step checks\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).packagePorts_Input'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).packagePorts_Input'></a>
 
 `packagePorts_Input` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[PackagePort](DiGi.Node.Classes.md#DiGi.Node.Classes.PackagePort 'DiGi\.Node\.Classes\.PackagePort')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The inputs of a step, or null\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).packagePorts_Output'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).packagePorts_Output'></a>
 
 `packagePorts_Output` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[PackagePort](DiGi.Node.Classes.md#DiGi.Node.Classes.PackagePort 'DiGi\.Node\.Classes\.PackagePort')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The outputs of a step, or null\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).tools'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).tools'></a>
 
 `tools` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The tool packages a step needs, each as name@version, or null\.
 
-<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).typeNames'></a>
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).typeNames'></a>
 
 `typeNames` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The full names of the types that may stand inside the objects a step gives, written by the packaging step from the assemblies of the package, or null\.
+
+<a name='DiGi.Node.Classes.PackageManifest.PackageManifest(string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Enums.PackageKind,int,string,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageEntryPoint,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Enums.NodeSandboxMode,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageFile_,DiGi.Node.Classes.PackageExecution,DiGi.Node.Classes.PackageRequirements,DiGi.Node.Classes.PackageResources,DiGi.Node.Classes.PackageLimits,System.Nullable_int_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackagePort_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.PackageMap).packageMap'></a>
+
+`packageMap` [PackageMap](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageMap 'DiGi\.Node\.Classes\.PackageMap')
+
+The results on a map, or null\.
 
 <a name='DiGi.Node.Classes.PackageManifest.PackageManifest(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -18025,6 +18031,19 @@ public DiGi.Node.Classes.PackageLimits? Limits { get; }
 
 #### Property Value
 [PackageLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageLimits 'DiGi\.Node\.Classes\.PackageLimits')
+
+<a name='DiGi.Node.Classes.PackageManifest.Map'></a>
+
+## PackageManifest\.Map Property
+
+Gets a copy of the results of a step on a map \(25 §5\.2\), or null when the package has none\. Like the other lists of a step it is left out of the JSON then, so a package signed before it still verifies\.
+
+```csharp
+public DiGi.Node.Classes.PackageMap? Map { get; }
+```
+
+#### Property Value
+[PackageMap](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageMap 'DiGi\.Node\.Classes\.PackageMap')
 
 <a name='DiGi.Node.Classes.PackageManifest.Name'></a>
 
@@ -18190,6 +18209,242 @@ Gets the version of the package\.
 
 ```csharp
 public string? Version { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.PackageMap'></a>
+
+## PackageMap Class
+
+The results of a step on a map: the output that holds the file, and what its columns mean \(25 §5\.2\)\.
+
+```csharp
+public class PackageMap : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → PackageMap
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.PackageMap.PackageMap(DiGi.Node.Classes.PackageMap)'></a>
+
+## PackageMap\(PackageMap\) Constructor
+
+Initializes a new instance of the [PackageMap](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageMap 'DiGi\.Node\.Classes\.PackageMap') class\.
+
+```csharp
+public PackageMap(DiGi.Node.Classes.PackageMap? packageMap);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.PackageMap.PackageMap(DiGi.Node.Classes.PackageMap).packageMap'></a>
+
+`packageMap` [PackageMap](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageMap 'DiGi\.Node\.Classes\.PackageMap')
+
+The map to copy\.
+
+<a name='DiGi.Node.Classes.PackageMap.PackageMap(string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageMapValue_)'></a>
+
+## PackageMap\(string, IEnumerable\<PackageMapValue\>\) Constructor
+
+Initializes a new instance of the [PackageMap](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageMap 'DiGi\.Node\.Classes\.PackageMap') class\.
+
+```csharp
+public PackageMap(string? output, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackageMapValue>? packageMapValues);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.PackageMap.PackageMap(string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageMapValue_).output'></a>
+
+`output` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the output that holds the file\.
+
+<a name='DiGi.Node.Classes.PackageMap.PackageMap(string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageMapValue_).packageMapValues'></a>
+
+`packageMapValues` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[PackageMapValue](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageMapValue 'DiGi\.Node\.Classes\.PackageMapValue')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The values of the file, in the order of its columns\.
+
+<a name='DiGi.Node.Classes.PackageMap.PackageMap(System.Text.Json.Nodes.JsonObject)'></a>
+
+## PackageMap\(JsonObject\) Constructor
+
+Initializes a new instance of the [PackageMap](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageMap 'DiGi\.Node\.Classes\.PackageMap') class\.
+
+```csharp
+public PackageMap(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.PackageMap.PackageMap(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object containing the map\.
+### Properties
+
+<a name='DiGi.Node.Classes.PackageMap.Output'></a>
+
+## PackageMap\.Output Property
+
+Gets the name of the output that holds the file\.
+
+```csharp
+public string? Output { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.PackageMap.Values'></a>
+
+## PackageMap\.Values Property
+
+Gets a copy of the values of the file, in the order of its columns\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.PackageMapValue>? Values { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[PackageMapValue](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageMapValue 'DiGi\.Node\.Classes\.PackageMapValue')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.PackageMapValue'></a>
+
+## PackageMapValue Class
+
+One value a step gives for every building on a map \(25 §5\.2\)\.
+
+```csharp
+public class PackageMapValue : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → PackageMapValue
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.PackageMapValue.PackageMapValue(DiGi.Node.Classes.PackageMapValue)'></a>
+
+## PackageMapValue\(PackageMapValue\) Constructor
+
+Initializes a new instance of the [PackageMapValue](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageMapValue 'DiGi\.Node\.Classes\.PackageMapValue') class\.
+
+```csharp
+public PackageMapValue(DiGi.Node.Classes.PackageMapValue? packageMapValue);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.PackageMapValue.PackageMapValue(DiGi.Node.Classes.PackageMapValue).packageMapValue'></a>
+
+`packageMapValue` [PackageMapValue](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageMapValue 'DiGi\.Node\.Classes\.PackageMapValue')
+
+The value to copy\.
+
+<a name='DiGi.Node.Classes.PackageMapValue.PackageMapValue(string,string,string,DiGi.Node.Enums.PackageMapScale)'></a>
+
+## PackageMapValue\(string, string, string, PackageMapScale\) Constructor
+
+Initializes a new instance of the [PackageMapValue](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageMapValue 'DiGi\.Node\.Classes\.PackageMapValue') class\.
+
+```csharp
+public PackageMapValue(string? column, string? label, string? unit, DiGi.Node.Enums.PackageMapScale packageMapScale);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.PackageMapValue.PackageMapValue(string,string,string,DiGi.Node.Enums.PackageMapScale).column'></a>
+
+`column` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The column of the file\.
+
+<a name='DiGi.Node.Classes.PackageMapValue.PackageMapValue(string,string,string,DiGi.Node.Enums.PackageMapScale).label'></a>
+
+`label` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What the user reads\.
+
+<a name='DiGi.Node.Classes.PackageMapValue.PackageMapValue(string,string,string,DiGi.Node.Enums.PackageMapScale).unit'></a>
+
+`unit` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unit, or null for a number without one\.
+
+<a name='DiGi.Node.Classes.PackageMapValue.PackageMapValue(string,string,string,DiGi.Node.Enums.PackageMapScale).packageMapScale'></a>
+
+`packageMapScale` [PackageMapScale](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageMapScale 'DiGi\.Node\.Enums\.PackageMapScale')
+
+How the values are coloured\.
+
+<a name='DiGi.Node.Classes.PackageMapValue.PackageMapValue(System.Text.Json.Nodes.JsonObject)'></a>
+
+## PackageMapValue\(JsonObject\) Constructor
+
+Initializes a new instance of the [PackageMapValue](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageMapValue 'DiGi\.Node\.Classes\.PackageMapValue') class\.
+
+```csharp
+public PackageMapValue(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.PackageMapValue.PackageMapValue(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object containing the value\.
+### Properties
+
+<a name='DiGi.Node.Classes.PackageMapValue.Column'></a>
+
+## PackageMapValue\.Column Property
+
+Gets the column of the file\.
+
+```csharp
+public string? Column { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.PackageMapValue.Label'></a>
+
+## PackageMapValue\.Label Property
+
+Gets what the user reads\.
+
+```csharp
+public string? Label { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.PackageMapValue.Scale'></a>
+
+## PackageMapValue\.Scale Property
+
+Gets how the values are coloured\.
+
+```csharp
+public DiGi.Node.Enums.PackageMapScale Scale { get; }
+```
+
+#### Property Value
+[PackageMapScale](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageMapScale 'DiGi\.Node\.Enums\.PackageMapScale')
+
+<a name='DiGi.Node.Classes.PackageMapValue.Unit'></a>
+
+## PackageMapValue\.Unit Property
+
+Gets the unit, or null for a number without one\.
+
+```csharp
+public string? Unit { get; }
 ```
 
 #### Property Value

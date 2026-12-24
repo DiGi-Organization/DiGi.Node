@@ -158,6 +158,7 @@ While the run goes on, new tiles appear by themselves. A trial and a changed-bui
   { "column": "annualIrradiation", "label": "Solar radiation per year", "unit": "kWh/m²", "scale": "Sequential" } ] }
 ```
 
+- **Built** (DiGi.Node#14): the block is `PackageManifest.Map`. A manifest is refused when the output is not one `text/csv` file, when there are 0 or more than 10 values, or when a value has no label, no scale, or a column that is not a name or is taken. The reading on the server is [DiGi.Node#24](https://github.com/DiGi-Organization/DiGi.Node/issues/24).
 - The file has the columns `countyId`, `reference` and the declared values, at most 10 values and 1,000,000 rows per workflow. The server reads it strictly: numbers in invariant culture, no other column, and only buildings of the job's own input. A line that breaks a rule fails the
   output as `OutputMismatch`.
 - **Key:** `(countyId, reference)`, because a reference is unique only inside a county part (`Coding - GIS Administrative Data.md`).

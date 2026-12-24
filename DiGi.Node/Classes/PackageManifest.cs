@@ -76,6 +76,9 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(TypeNames))]
         private readonly List<string>? typeNames;
 
+        [JsonInclude, JsonPropertyName(nameof(Map))]
+        private readonly PackageMap? map;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="PackageManifest"/> class.
         /// </summary>
@@ -100,6 +103,7 @@ namespace DiGi.Node.Classes
         /// <param name="packagePorts_Output">The outputs of a step, or null.</param>
         /// <param name="tools">The tool packages a step needs, each as name@version, or null.</param>
         /// <param name="typeNames">The full names of the types that may stand inside the objects a step gives, written by the packaging step from the assemblies of the package, or null.</param>
+        /// <param name="packageMap">The results on a map, or null.</param>
         public PackageManifest(
             string? name,
             string? version,
@@ -121,7 +125,8 @@ namespace DiGi.Node.Classes
             IEnumerable<PackagePort>? packagePorts_Input = null,
             IEnumerable<PackagePort>? packagePorts_Output = null,
             IEnumerable<string>? tools = null,
-            IEnumerable<string>? typeNames = null)
+            IEnumerable<string>? typeNames = null,
+            PackageMap? packageMap = null)
             : base()
         {
             this.name = name;
@@ -145,6 +150,7 @@ namespace DiGi.Node.Classes
             outputs = Core.Query.CloneAndFilterNulls(packagePorts_Output);
             this.tools = tools is null ? null : [.. tools];
             this.typeNames = typeNames is null ? null : [.. typeNames];
+            map = Core.Query.Clone(packageMap);
         }
 
         /// <summary>
@@ -177,6 +183,7 @@ namespace DiGi.Node.Classes
                 outputs = Core.Query.CloneAndFilterNulls(packageManifest.outputs);
                 tools = packageManifest.tools is null ? null : [.. packageManifest.tools];
                 typeNames = packageManifest.typeNames is null ? null : [.. packageManifest.typeNames];
+                map = Core.Query.Clone(packageManifest.map);
             }
         }
 
@@ -314,5 +321,11 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public List<string>? TypeNames => typeNames is null ? null : [.. typeNames];
+
+        /// <summary>
+        /// Gets a copy of the results of a step on a map (25 §5.2), or null when the package has none. Like the other lists of a step it is left out of the JSON then, so a package signed before it still verifies.
+        /// </summary>
+        [JsonIgnore]
+        public PackageMap? Map => Core.Query.Clone(map);
     }
 }

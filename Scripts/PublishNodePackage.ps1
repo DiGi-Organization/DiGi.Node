@@ -16,10 +16,11 @@
     Resources, Limits, and optionally RuntimeApi and SolverVersion. An unknown field is refused. The version is the one of
     the project, and the files and their hashes come from the build.
 
-    A step also has Inputs and Outputs, and Tools when it needs any:
+    A step also has Inputs and Outputs, and Tools and a Map when it needs any:
       "Inputs":  [ { "Name": "weather", "Kind": "Object", "Count": "One", "Types": [ "DiGi.EPW.Classes.EPWFile" ] } ],
       "Outputs": [ { "Name": "report", "Kind": "File", "Count": "Many", "MediaTypes": [ "text/csv" ] } ],
-      "Tools":   [ "energyplus@26.2" ]
+      "Tools":   [ "energyplus@26.2" ],
+      "Map":     { "Output": "map", "Values": [ { "Column": "area", "Label": "Area", "Unit": "m2", "Scale": "Sequential" } ] }
     Kind is Object (with Types, full type names) or File (with MediaTypes), Count is One or Many. The type names of the
     manifest are never written by hand: they are the serializable types of the DiGi assemblies in the package. A type of
     an output that is not one of them is refused, because the server would refuse the output when a job runs.
@@ -142,6 +143,37 @@ function Get-PackagePorts {
     return , $packagePorts
 }
 
+function Get-PackageMap {
+    param($Value)
+
+    if ($null -eq $Value) {
+        return $null
+    }
+
+    if ($Value -isnot [System.Collections.IDictionary]) {
+        throw [RefusedException]::new("NodePackage.json: Map is an object.")
+    }
+
+    Assert-Fields $Value "Map" @("Output", "Values")
+    $values_Map = $Value["Values"]
+    if ($values_Map -isnot [array] -or @($values_Map | Where-Object { $_ -isnot [System.Collections.IDictionary] }).Count -gt 0) {
+        throw [RefusedException]::new("NodePackage.json: Values of Map is a list of objects.")
+    }
+
+    $packageMapValues = [System.Collections.Generic.List[DiGi.Node.Classes.PackageMapValue]]::new()
+    foreach ($value_Map in $values_Map) {
+        $name_Value = "the map value '$($value_Map["Column"])'"
+        Assert-Fields $value_Map $name_Value @("Column", "Label", "Unit", "Scale")
+        $packageMapScale = Get-EnumValue ([DiGi.Node.Enums.PackageMapScale]) $value_Map["Scale"] "Scale of $name_Value"
+
+        # Through a variable of no type: an argument of the type text would turn a missing unit into an empty one.
+        $unit = if ($null -eq $value_Map["Unit"]) { [NullString]::Value } else { $value_Map["Unit"] }
+        $packageMapValues.Add([DiGi.Node.Classes.PackageMapValue]::new($value_Map["Column"], $value_Map["Label"], $unit, $packageMapScale))
+    }
+
+    return [DiGi.Node.Classes.PackageMap]::new($Value["Output"], $packageMapValues)
+}
+
 # The serializable types of the DiGi assemblies of the package. They are loaded in a context of their own and from memory:
 # the DiGi.Core of the package never mixes with the one of this script, and no file stays locked.
 function Get-TypeNames {
@@ -248,7 +280,7 @@ try {
         throw [RefusedException]::new("NodePackage.json cannot be read. $($_.Exception.Message)")
     }
 
-    Assert-Fields $description "the package" @("Name", "Kind", "RuntimeApi", "EntryPoint", "Capabilities", "Sandbox", "Parameters", "Execution", "Requirements", "Resources", "Limits", "SolverVersion", "Inputs", "Outputs", "Tools")
+    Assert-Fields $description "the package" @("Name", "Kind", "RuntimeApi", "EntryPoint", "Capabilities", "Sandbox", "Parameters", "Execution", "Requirements", "Resources", "Limits", "SolverVersion", "Inputs", "Outputs", "Tools", "Map")
     if ($description.Name -cnotmatch '\A[a-z0-9]+(\.[a-z0-9]+)+\z') {
         throw [RefusedException]::new("NodePackage.json: Name is lower case with dots, such as digi.solar.buildingradiation.")
     }
@@ -300,8 +332,9 @@ try {
     $packagePorts_Input = Get-PackagePorts $description.Inputs "Inputs"
     $packagePorts_Output = Get-PackagePorts $description.Outputs "Outputs"
     $tools = Get-TextList $description.Tools "Tools"
-    if ($packageKind -ne [DiGi.Node.Enums.PackageKind]::Step -and ($packagePorts_Input -or $packagePorts_Output -or $tools)) {
-        throw [RefusedException]::new("NodePackage.json: only a step has Inputs, Outputs and Tools.")
+    $packageMap = Get-PackageMap $description.Map
+    if ($packageKind -ne [DiGi.Node.Enums.PackageKind]::Step -and ($packagePorts_Input -or $packagePorts_Output -or $tools -or $packageMap)) {
+        throw [RefusedException]::new("NodePackage.json: only a step has Inputs, Outputs, Tools and a Map.")
     }
 
     # --- Build ---
@@ -405,7 +438,7 @@ try {
 
     $parametersJson = if ($description.Parameters) { [System.Text.Json.Nodes.JsonNode]::Parse([System.IO.File]::ReadAllText($path_Description))["Parameters"].ToJsonString() } else { $null }
     $runtimeApi = if ($null -ne $description.RuntimeApi) { $description.RuntimeApi } else { 1 }
-    $packageManifest = [DiGi.Node.Classes.PackageManifest]::new($description.Name, $version, [DiGi.Node.Enums.PackageTrust]::System, $packageKind, $runtimeApi, "net10.0", [string[]]@("Microsoft.NETCore.App"), $packageEntryPoint, [string[]]@($description.Capabilities | Where-Object { $_ }), $nodeSandboxMode, $parametersJson, $packageFiles, $packageExecution, $packageRequirements, $packageResources, $packageLimits, $description.SolverVersion, $packagePorts_Input, $packagePorts_Output, $tools, $typeNames)
+    $packageManifest = [DiGi.Node.Classes.PackageManifest]::new($description.Name, $version, [DiGi.Node.Enums.PackageTrust]::System, $packageKind, $runtimeApi, "net10.0", [string[]]@("Microsoft.NETCore.App"), $packageEntryPoint, [string[]]@($description.Capabilities | Where-Object { $_ }), $nodeSandboxMode, $parametersJson, $packageFiles, $packageExecution, $packageRequirements, $packageResources, $packageLimits, $description.SolverVersion, $packagePorts_Input, $packagePorts_Output, $tools, $typeNames, $packageMap)
 
     $bytes = [DiGi.Node.Convert]::ToSystem_Bytes($packageManifest)
     if ($null -eq $bytes) {
