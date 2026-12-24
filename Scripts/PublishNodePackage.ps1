@@ -16,6 +16,14 @@
     Resources, Limits, and optionally RuntimeApi and SolverVersion. An unknown field is refused. The version is the one of
     the project, and the files and their hashes come from the build.
 
+    A step also has Inputs and Outputs, and Tools when it needs any:
+      "Inputs":  [ { "Name": "weather", "Kind": "Object", "Count": "One", "Types": [ "DiGi.EPW.Classes.EPWFile" ] } ],
+      "Outputs": [ { "Name": "report", "Kind": "File", "Count": "Many", "MediaTypes": [ "text/csv" ] } ],
+      "Tools":   [ "energyplus@26.2" ]
+    Kind is Object (with Types, full type names) or File (with MediaTypes), Count is One or Many. The type names of the
+    manifest are never written by hand: they are the serializable types of the DiGi assemblies in the package. A type of
+    an output that is not one of them is refused, because the server would refuse the output when a job runs.
+
     A version that is published never changes, so uncommitted changes in the repository of the package are refused.
     Exit codes: 0 packed, 1 a step failed, 2 refused.
 
@@ -79,6 +87,101 @@ function Get-EnumValue {
     }
 
     return [System.Enum]::Parse($Type, $Value)
+}
+
+# A list of texts, or null when the field is missing or empty: the manifest leaves out what a package does not have.
+function Get-TextList {
+    param($Value, [string]$Name)
+
+    if ($null -eq $Value) {
+        return $null
+    }
+
+    if ($Value -isnot [array] -or @($Value | Where-Object { $_ -isnot [string] }).Count -gt 0) {
+        throw [RefusedException]::new("NodePackage.json: $Name is a list of texts.")
+    }
+
+    if ($Value.Count -eq 0) {
+        return $null
+    }
+
+    return , [string[]]$Value
+}
+
+function Get-PackagePorts {
+    param($Value, [string]$Name)
+
+    if ($null -eq $Value) {
+        return $null
+    }
+
+    if ($Value -isnot [array] -or @($Value | Where-Object { $_ -isnot [System.Collections.IDictionary] }).Count -gt 0) {
+        throw [RefusedException]::new("NodePackage.json: $Name is a list of objects.")
+    }
+
+    if ($Value.Count -eq 0) {
+        return $null
+    }
+
+    $packagePorts = [System.Collections.Generic.List[DiGi.Node.Classes.PackagePort]]::new()
+    foreach ($port in $Value) {
+        # By index: as a property, Count would be the number of the fields when it is missing.
+        $name_Port = "$Name '$($port["Name"])'"
+        Assert-Fields $port $name_Port @("Name", "Kind", "Count", "Types", "MediaTypes")
+        $nodeArtifactKind = Get-EnumValue ([DiGi.Node.Enums.NodeArtifactKind]) $port["Kind"] "Kind of $name_Port"
+        $packagePortCount = Get-EnumValue ([DiGi.Node.Enums.PackagePortCount]) $port["Count"] "Count of $name_Port"
+        $packagePort = [DiGi.Node.Classes.PackagePort]::new($port["Name"], $nodeArtifactKind, $packagePortCount, (Get-TextList $port["Types"] "Types of $name_Port"), (Get-TextList $port["MediaTypes"] "MediaTypes of $name_Port"))
+        $message = [DiGi.Node.Query]::PortRejectionMessage($packagePort)
+        if ($message) {
+            throw [RefusedException]::new("NodePackage.json: $name_Port is refused: $message.")
+        }
+
+        $packagePorts.Add($packagePort)
+    }
+
+    return , $packagePorts
+}
+
+# The serializable types of the DiGi assemblies of the package. They are loaded in a context of their own and from memory:
+# the DiGi.Core of the package never mixes with the one of this script, and no file stays locked.
+function Get-TypeNames {
+    param([string]$Directory, [string]$RuntimePath)
+
+    Add-Type -IgnoreWarnings -WarningAction SilentlyContinue -TypeDefinition @'
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using System.Runtime.Loader;
+
+public sealed class NodePackageTypeContext : AssemblyLoadContext
+{
+    private readonly Dictionary<string, string> paths;
+
+    public NodePackageTypeContext(Dictionary<string, string> paths) : base("PackageTypes") { this.paths = paths; }
+
+    protected override Assembly Load(AssemblyName assemblyName)
+    {
+        return paths.TryGetValue(assemblyName.Name, out string path) ? LoadFromStream(new MemoryStream(File.ReadAllBytes(path))) : null;
+    }
+}
+'@
+
+    $paths = [System.Collections.Generic.Dictionary[string, string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+    $paths["DiGi.Node.Runtime"] = $RuntimePath
+    $names = foreach ($file in Get-ChildItem -LiteralPath (Join-Path $Directory "lib") -File -Filter "*.dll") {
+        $paths[$file.BaseName] = $file.FullName
+        if ($file.BaseName -like "DiGi.*") {
+            $file.BaseName
+        }
+    }
+
+    $context = [NodePackageTypeContext]::new($paths)
+    $assemblies = [System.Collections.Generic.List[System.Reflection.Assembly]]::new()
+    foreach ($name in $names) {
+        $assemblies.Add($context.LoadFromAssemblyName([System.Reflection.AssemblyName]::new($name)))
+    }
+
+    return , [DiGi.Node.Query]::SerializableTypeNames($assemblies)
 }
 
 function Test-Managed {
@@ -145,7 +248,7 @@ try {
         throw [RefusedException]::new("NodePackage.json cannot be read. $($_.Exception.Message)")
     }
 
-    Assert-Fields $description "the package" @("Name", "Kind", "RuntimeApi", "EntryPoint", "Capabilities", "Sandbox", "Parameters", "Execution", "Requirements", "Resources", "Limits", "SolverVersion")
+    Assert-Fields $description "the package" @("Name", "Kind", "RuntimeApi", "EntryPoint", "Capabilities", "Sandbox", "Parameters", "Execution", "Requirements", "Resources", "Limits", "SolverVersion", "Inputs", "Outputs", "Tools")
     if ($description.Name -cnotmatch '\A[a-z0-9]+(\.[a-z0-9]+)+\z') {
         throw [RefusedException]::new("NodePackage.json: Name is lower case with dots, such as digi.solar.buildingradiation.")
     }
@@ -192,6 +295,13 @@ try {
     if ($description.Limits) {
         Assert-Fields $description.Limits "Limits" @("WallClockMinutes", "MemoryMiB", "MemoryMaxMiB", "OutputMiB")
         $packageLimits = [DiGi.Node.Classes.PackageLimits]::new($description.Limits.WallClockMinutes, $description.Limits.MemoryMiB, $description.Limits.MemoryMaxMiB, $description.Limits.OutputMiB)
+    }
+
+    $packagePorts_Input = Get-PackagePorts $description.Inputs "Inputs"
+    $packagePorts_Output = Get-PackagePorts $description.Outputs "Outputs"
+    $tools = Get-TextList $description.Tools "Tools"
+    if ($packageKind -ne [DiGi.Node.Enums.PackageKind]::Step -and ($packagePorts_Input -or $packagePorts_Output -or $tools)) {
+        throw [RefusedException]::new("NodePackage.json: only a step has Inputs, Outputs and Tools.")
     }
 
     # --- Build ---
@@ -255,7 +365,7 @@ try {
 
     $arguments = @("-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", (Join-Path $PSScriptRoot "CheckNodePackage.ps1"), "-Directory", $directory_Package, "-RuntimePath", (Join-Path $directory_Node "DiGi.Node.Runtime.dll"))
     if ($packageEntryPoint) {
-        $arguments += @("-EntryAssembly", $description.EntryPoint.Assembly, "-EntryType", $description.EntryPoint.Type)
+        $arguments += @("-EntryAssembly", $description.EntryPoint.Assembly, "-EntryType", $description.EntryPoint.Type, "-EntryInterface", $(if ($packageKind -eq [DiGi.Node.Enums.PackageKind]::Step) { "INodeStep" } else { "INodeTask" }))
     }
 
     & ([System.Environment]::ProcessPath) @arguments
@@ -275,9 +385,27 @@ try {
         $packageFiles.Add([DiGi.Node.Classes.PackageFile]::new($relativePath, (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant(), (Get-Item -LiteralPath $path).Length))
     }
 
+    $typeNames = $null
+    if ($packageKind -eq [DiGi.Node.Enums.PackageKind]::Step) {
+        $typeNames = Get-TypeNames $directory_Package (Join-Path $directory_Node "DiGi.Node.Runtime.dll")
+        foreach ($packagePort in $packagePorts_Output) {
+            foreach ($type in $packagePort.Types) {
+                # A generic type is listed as its definition, and its arguments on their own.
+                $parts = [DiGi.Node.Query]::TypeNames($type)
+                if ($null -eq $parts -or ($parts | Where-Object { $typeNames -cnotcontains $_ })) {
+                    throw [RefusedException]::new("NodePackage.json: the type '$type' of the output '$($packagePort.Name)' is no serializable type of the package.")
+                }
+            }
+        }
+
+        if (-not $packagePorts_Output) {
+            Write-Host "  warning: the step has no Outputs, so it can return only its summary" -ForegroundColor Yellow
+        }
+    }
+
     $parametersJson = if ($description.Parameters) { [System.Text.Json.Nodes.JsonNode]::Parse([System.IO.File]::ReadAllText($path_Description))["Parameters"].ToJsonString() } else { $null }
     $runtimeApi = if ($null -ne $description.RuntimeApi) { $description.RuntimeApi } else { 1 }
-    $packageManifest = [DiGi.Node.Classes.PackageManifest]::new($description.Name, $version, [DiGi.Node.Enums.PackageTrust]::System, $packageKind, $runtimeApi, "net10.0", [string[]]@("Microsoft.NETCore.App"), $packageEntryPoint, [string[]]@($description.Capabilities | Where-Object { $_ }), $nodeSandboxMode, $parametersJson, $packageFiles, $packageExecution, $packageRequirements, $packageResources, $packageLimits, $description.SolverVersion)
+    $packageManifest = [DiGi.Node.Classes.PackageManifest]::new($description.Name, $version, [DiGi.Node.Enums.PackageTrust]::System, $packageKind, $runtimeApi, "net10.0", [string[]]@("Microsoft.NETCore.App"), $packageEntryPoint, [string[]]@($description.Capabilities | Where-Object { $_ }), $nodeSandboxMode, $parametersJson, $packageFiles, $packageExecution, $packageRequirements, $packageResources, $packageLimits, $description.SolverVersion, $packagePorts_Input, $packagePorts_Output, $tools, $typeNames)
 
     $bytes = [DiGi.Node.Convert]::ToSystem_Bytes($packageManifest)
     if ($null -eq $bytes) {

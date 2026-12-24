@@ -61,7 +61,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ".\PublishNodeRelease.ps1"
 ## Build a package
 `PublishNodePackage.ps1` builds a system package with `dotnet publish`, compares it with its `.deps.json`, runs `CheckNodePackage.ps1` on it, writes the manifest and packs `<repository>\packages\<name>-<version>.zip` (git-ignored). What the project cannot say (kind, entry point, sandbox, limits, …) is in `NodePackage.json` beside the project; an unknown field is refused. The version is the one of the project. The same commit and the same libraries give the same file. Uncommitted changes are refused, except with `-Trial`. Exit codes: 0 packed, 1 a step failed, 2 refused.
 
-`CheckNodePackage.ps1` is the closure check: every reference of every assembly is in the package or in `Microsoft.NETCore.App`, every assembly loads with all its types, and the entry point can be created. It names an assembly that is missing (the `HintPath` trap) or that belongs to ASP.NET Core or Windows Desktop.
+A step also has `Inputs` and `Outputs`, lists of ports, and `Tools`, a list of `name@version`. Only a step may have them.
+```json
+"Inputs":  [ { "Name": "weather", "Kind": "Object", "Count": "One", "Types": [ "DiGi.EPW.Classes.EPWFile" ] } ],
+"Outputs": [ { "Name": "report", "Kind": "File", "Count": "Many", "MediaTypes": [ "text/csv" ] } ]
+```
+`Kind` is `Object` (with `Types`, full type names) or `File` (with `MediaTypes`), `Count` is `One` or `Many`. The script writes the `TypeNames` of the manifest itself, from the DiGi assemblies in the package. An output type that is not one of them is refused. A step without `Outputs` is packed with a warning.
+
+`CheckNodePackage.ps1` is the closure check: every reference of every assembly is in the package or in `Microsoft.NETCore.App`, every assembly loads with all its types, and the entry point can be created and is an `INodeTask`, or an `INodeStep` for a step. It names an assembly that is missing (the `HintPath` trap) or that belongs to ASP.NET Core or Windows Desktop.
 ```powershell
 # Build the libraries first: they are taken as they are built
 pwsh -NoProfile -ExecutionPolicy Bypass -File ".\PublishNodePackage.ps1" -Project "..\..\DiGi.Node.UI\DiGi.Node.Canary\DiGi.Node.Canary.csproj"

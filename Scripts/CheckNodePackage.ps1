@@ -11,7 +11,7 @@
        Microsoft.WindowsDesktop.App has is named as forbidden: a node has neither.
     2. Every assembly is loaded in a fresh AssemblyLoadContext by the rules of the worker, with all its types. This also
        finds a library of another version that lacks a base type.
-    3. The entry point can be created and is an INodeTask.
+    3. The entry point can be created and is an INodeTask, or an INodeStep for a step.
 
     The names come from the installed frameworks and not from this process, because PowerShell brings WPF and others along.
     A native library that is neither in the package nor in Windows is only a warning: many are named for other systems.
@@ -30,6 +30,9 @@
 
 .PARAMETER EntryType
     The full name of the type of the entry point.
+
+.PARAMETER EntryInterface
+    What the entry point is: INodeTask or INodeStep.
 #>
 param (
     [Parameter(Mandatory = $true)]
@@ -39,7 +42,10 @@ param (
     [string]$RuntimePath,
 
     [string]$EntryAssembly = "",
-    [string]$EntryType = ""
+    [string]$EntryType = "",
+
+    [ValidateSet("INodeTask", "INodeStep")]
+    [string]$EntryInterface = "INodeTask"
 )
 
 $ErrorActionPreference = "Stop"
@@ -85,7 +91,7 @@ public static class NodePackageCheck
         return result;
     }
 
-    public static void Run(string directory, string runtimePath, string entryAssembly, string entryType, Dictionary<string, Version> core, Dictionary<string, Version> web, Dictionary<string, Version> desktop)
+    public static void Run(string directory, string runtimePath, string entryAssembly, string entryType, string entryInterface, Dictionary<string, Version> core, Dictionary<string, Version> web, Dictionary<string, Version> desktop)
     {
         const string runtime = "DiGi.Node.Runtime";
         string lib = Path.Combine(directory, "lib");
@@ -183,9 +189,9 @@ public static class NodePackageCheck
         {
             Errors.Add("The entry point " + entryType + " is not in " + entryAssembly);
         }
-        else if (!contract.GetType(runtime + ".Interfaces.INodeTask", true).IsAssignableFrom(type) || type.IsAbstract || type.GetConstructor(Type.EmptyTypes) == null)
+        else if (!contract.GetType(runtime + ".Interfaces." + entryInterface, true).IsAssignableFrom(type) || type.IsAbstract || type.GetConstructor(Type.EmptyTypes) == null)
         {
-            Errors.Add("The entry point " + entryType + " is no INodeTask with a public constructor without parameters");
+            Errors.Add("The entry point " + entryType + " is no " + entryInterface + " with a public constructor without parameters");
         }
     }
 }
@@ -217,7 +223,7 @@ try {
         , $(if ($frameworks[$_]) { [NodePackageCheck]::Framework($frameworks[$_]) } else { [System.Collections.Generic.Dictionary[string, version]]::new() })
     }
 
-    [NodePackageCheck]::Run((Resolve-Path -LiteralPath $Directory).ProviderPath, (Resolve-Path -LiteralPath $RuntimePath).ProviderPath, $EntryAssembly, $EntryType, $names[0], $names[1], $names[2])
+    [NodePackageCheck]::Run((Resolve-Path -LiteralPath $Directory).ProviderPath, (Resolve-Path -LiteralPath $RuntimePath).ProviderPath, $EntryAssembly, $EntryType, $EntryInterface, $names[0], $names[1], $names[2])
 }
 catch {
     Write-Host "The closure check could not run. $($_.Exception.Message)" -ForegroundColor Red

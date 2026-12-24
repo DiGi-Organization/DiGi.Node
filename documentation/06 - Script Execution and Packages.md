@@ -412,6 +412,7 @@ DiGi projects reference each other through `HintPath`, which **drops transitive 
 
 **As built, points 1 and 2 ([DiGi.Maintenance#24](https://github.com/DiGi-Organization/DiGi.Maintenance/issues/24)):** `PublishNodePackage.ps1` and `CheckNodePackage.ps1` in `DiGi.Node/Scripts`.
 - `NodePackage.json` beside the project holds the manifest without the version (the project's), the files and their hashes (the build's). An unknown field is refused.
+- A step also has `Inputs`, `Outputs` and `Tools` there ([DiGi.Maintenance#28](https://github.com/DiGi-Organization/DiGi.Maintenance/issues/28)). The script writes the `TypeNames` from the DiGi assemblies of the package, loaded in a context of their own, and refuses an output type that is not one of them ([18 §3.2](18%20-%20Workflows%20and%20Artifacts.md#32-manifest-additions)).
 - The `.deps.json` is compared with the output and not shipped, because the worker does not read it. Debug and documentation files are left out too.
 - A file that is no library is refused: the worker hands a package only its libraries. Data is an embedded resource or an input.
 - A reference counts as resolved by .NET only when the installed `Microsoft.NETCore.App` 10.0.x has it in that version or a higher one.
