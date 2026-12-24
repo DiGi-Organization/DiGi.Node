@@ -1,3 +1,4 @@
+using DiGi.GIS.PostgreSQL.Classes;
 using DiGi.Node.Interfaces;
 using DiGi.Node.PostgreSQL.Classes;
 using DiGi.Node.PostgreSQL.Interfaces;
@@ -60,6 +61,23 @@ namespace DiGi.Node.WebAPI
 
             // The steps the server itself runs, one at a time (18 §7, D88). An extension may add its own.
             serviceCollection.AddSingleton<INodeServerStep, NodeResultServerStep>();
+
+            // The steps that read GIS data use the converters the extension gis registered, so this one needs no connection of its own to
+            // that database. Without them the steps end with a reason and everything else goes on.
+            serviceCollection.AddSingleton<INodeServerStep>(serviceProvider => new NodeEPWServerStep(
+                serviceProvider.GetRequiredService<NodePostgreSQLConverter>(),
+                serviceProvider.GetRequiredService<NodeServiceState>(),
+                serviceProvider.GetRequiredService<NodeArtifactDisk>(),
+                serviceProvider.GetService<Building2DPostgreSQLConverter>(),
+                serviceProvider.GetService<EPWFilePostgreSQLConverter>()));
+            serviceCollection.AddSingleton<INodeServerStep>(serviceProvider => new NodeBuildingTilesServerStep(
+                serviceProvider.GetRequiredService<NodePostgreSQLConverter>(),
+                serviceProvider.GetRequiredService<NodeServiceState>(),
+                serviceProvider.GetRequiredService<NodeArtifactDisk>(),
+                serviceProvider.GetService<Building2DPostgreSQLConverter>(),
+                serviceProvider.GetService<BuildingModelPostgreSQLConverter>(),
+                serviceProvider.GetService<BuildingSolarRadiationPostgreSQLConverter>(),
+                serviceProvider.GetService<EPWFilePostgreSQLConverter>()));
             serviceCollection.TryAddSingleton(serviceProvider => new NodeServerStepQueue(serviceProvider.GetServices<INodeServerStep>(), serviceProvider.GetRequiredService<TimeProvider>()));
             serviceCollection.AddHostedService<NodeServerStepService>();
 

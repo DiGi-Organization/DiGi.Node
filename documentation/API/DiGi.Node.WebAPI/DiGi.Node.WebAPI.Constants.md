@@ -3,6 +3,110 @@
 ## DiGi\.Node\.WebAPI\.Constants Namespace
 ### Classes
 
+<a name='DiGi.Node.WebAPI.Constants.BuildingTiles'></a>
+
+## BuildingTiles Class
+
+What the steps `server.gis.buildingtiles` and `server.gis.epw` may be asked for \(11 §2\)\. The defaults are those of the package `digi.solar.buildingradiation`\.
+
+```csharp
+public static class BuildingTiles
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → BuildingTiles
+### Fields
+
+<a name='DiGi.Node.WebAPI.Constants.BuildingTiles.CountyParts'></a>
+
+## BuildingTiles\.CountyParts Field
+
+The most county parts of one step\.
+
+```csharp
+public const int CountyParts = 50;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.WebAPI.Constants.BuildingTiles.DefaultReceiverCount'></a>
+
+## BuildingTiles\.DefaultReceiverCount Field
+
+The most faces a building may have to be solved when nothing else is asked for\.
+
+```csharp
+public const int DefaultReceiverCount = 400;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.WebAPI.Constants.BuildingTiles.DefaultTileSize'></a>
+
+## BuildingTiles\.DefaultTileSize Field
+
+The edge of a tile in m when nothing else is asked for\.
+
+```csharp
+public const int DefaultTileSize = 250;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.WebAPI.Constants.BuildingTiles.MaxTileSize'></a>
+
+## BuildingTiles\.MaxTileSize Field
+
+The largest edge of a tile in m\.
+
+```csharp
+public const int MaxTileSize = 1000;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.WebAPI.Constants.BuildingTiles.MinTileSize'></a>
+
+## BuildingTiles\.MinTileSize Field
+
+The smallest edge of a tile in m\.
+
+```csharp
+public const int MinTileSize = 50;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.WebAPI.Constants.BuildingTiles.Radii'></a>
+
+## BuildingTiles\.Radii Field
+
+The most neighbour radii of one step\.
+
+```csharp
+public const int Radii = 10;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.WebAPI.Constants.BuildingTiles.Radius'></a>
+
+## BuildingTiles\.Radius Field
+
+The largest neighbour radius in m\.
+
+```csharp
+public const int Radius = 500;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Node.WebAPI.Constants.Default'></a>
 
 ## Default Class

@@ -898,6 +898,12 @@ The collection a step runs over was empty\.
 
 The file of an artifact is gone from the server\.
 
+<a name='DiGi.Node.Enums.NodeJobReason.ParametersRefused'></a>
+
+`ParametersRefused` 36
+
+A step of the server cannot run with the parameters it was given\.
+
 <a name='DiGi.Node.Enums.NodeJobStatus'></a>
 
 ## NodeJobStatus Enum

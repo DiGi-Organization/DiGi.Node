@@ -74,6 +74,27 @@ The folder of the file\.
 [NodeAdminConfiguration](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeAdminConfiguration 'DiGi\.Node\.WebAPI\.Classes\.NodeAdminConfiguration')  
 The loaded configuration, or one that denies\.
 
+<a name='DiGi.Node.WebAPI.Create.NodeBuildingTilesParameters(string)'></a>
+
+## Create\.NodeBuildingTilesParameters\(string\) Method
+
+Reads the parameters of the steps `server.gis.buildingtiles` and `server.gis.epw`\. Both take the same ones, so a workflow gives them the same values; the weather step uses the county parts only\.
+
+```csharp
+public static DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters? NodeBuildingTilesParameters(string? parametersJson);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Create.NodeBuildingTilesParameters(string).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The parameters as JSON text: `countyIds` \(1 to 50, each counted once\) and, with a default each, `radii`, `skipExisting`, `buildingCountMax`, `tileSize` and `receiverCountMax`\.
+
+#### Returns
+[NodeBuildingTilesParameters](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters 'DiGi\.Node\.WebAPI\.Classes\.NodeBuildingTilesParameters')  
+The parameters, or null when one is unknown, of another type or out of range, or `countyIds` is missing\.
+
 <a name='DiGi.Node.WebAPI.Create.NodeConfiguration(string)'></a>
 
 ## Create\.NodeConfiguration\(string\) Method
@@ -851,6 +872,70 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowElement](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeworkflowelement 'DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowElement')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The elements in their order, equal ones each time; null when the file is gone or cannot be read as a collection\.
+
+<a name='DiGi.Node.WebAPI.Modify.StoreNodeArtifactAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.Node.WebAPI.Classes.NodeServerStepContext,DiGi.Core.Interfaces.ISerializableObject,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken)'></a>
+
+## Modify\.StoreNodeArtifactAsync\(this NodePostgreSQLConverter, NodeServiceState, NodeArtifactDisk, NodeServerStepContext, ISerializableObject, IEnumerable\<string\>, CancellationToken\) Method
+
+Stores one object that a step of the server made as an artifact of the account \(18 §4\), for a workflow that is running\.
+
+It goes the way of every upload: the quota of the account, the room on the disk, the check of the types and the commit are the same. The same object gives the same artifact, so a step that starts again after a restart stores nothing twice.
+
+```csharp
+public static System.Threading.Tasks.Task<(string? Sha256,DiGi.Node.Enums.NodeJobReason Reason)> StoreNodeArtifactAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeArtifactDisk nodeArtifactDisk, DiGi.Node.WebAPI.Classes.NodeServerStepContext nodeServerStepContext, DiGi.Core.Interfaces.ISerializableObject serializableObject, System.Collections.Generic.IEnumerable<string> typeNames_Closure, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Modify.StoreNodeArtifactAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.Node.WebAPI.Classes.NodeServerStepContext,DiGi.Core.Interfaces.ISerializableObject,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Modify.StoreNodeArtifactAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.Node.WebAPI.Classes.NodeServerStepContext,DiGi.Core.Interfaces.ISerializableObject,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Modify.StoreNodeArtifactAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.Node.WebAPI.Classes.NodeServerStepContext,DiGi.Core.Interfaces.ISerializableObject,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).nodeArtifactDisk'></a>
+
+`nodeArtifactDisk` [NodeArtifactDisk](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactDisk 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactDisk')
+
+The measure of the disk\.
+
+<a name='DiGi.Node.WebAPI.Modify.StoreNodeArtifactAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.Node.WebAPI.Classes.NodeServerStepContext,DiGi.Core.Interfaces.ISerializableObject,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).nodeServerStepContext'></a>
+
+`nodeServerStepContext` [NodeServerStepContext](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServerStepContext 'DiGi\.Node\.WebAPI\.Classes\.NodeServerStepContext')
+
+The step that made the object, for the account and the workflow\.
+
+<a name='DiGi.Node.WebAPI.Modify.StoreNodeArtifactAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.Node.WebAPI.Classes.NodeServerStepContext,DiGi.Core.Interfaces.ISerializableObject,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).serializableObject'></a>
+
+`serializableObject` [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')
+
+The object\.
+
+<a name='DiGi.Node.WebAPI.Modify.StoreNodeArtifactAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.Node.WebAPI.Classes.NodeServerStepContext,DiGi.Core.Interfaces.ISerializableObject,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).typeNames_Closure'></a>
+
+`typeNames_Closure` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The full names of the types that may stand inside the object\.
+
+<a name='DiGi.Node.WebAPI.Modify.StoreNodeArtifactAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.Node.WebAPI.Classes.NodeServerStepContext,DiGi.Core.Interfaces.ISerializableObject,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[DiGi\.Node\.Enums\.NodeJobReason](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobreason 'DiGi\.Node\.Enums\.NodeJobReason')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The id of the artifact, or null with the reason for the end of the workflow\.
+
+#### Exceptions
+
+[System\.InvalidOperationException](https://learn.microsoft.com/en-us/dotnet/api/system.invalidoperationexception 'System\.InvalidOperationException')  
+The artifact could not be stored although the account may store it: no folder or no room on the disk, too many unfinished uploads, or a content that breaks a rule of the artifacts\.
 
 <a name='DiGi.Node.WebAPI.Modify.SweepNodeArtifactsAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,string,bool,System.Threading.CancellationToken)'></a>
 
@@ -1939,7 +2024,7 @@ The rebuilt body, empty for a null body; null when the body does not fit the con
 
 ## Query\.ServerUploadTypeNames\(\) Method
 
-Gets the names of the types that may stand inside an object a user uploads \(`server.upload`, 18 §7\)\. They are a fixed list of this release, because the server does not load the libraries of the models\.
+Gets the names of the types that may stand inside an object a user uploads \(`server.upload`, 18 §7\)\. They are a fixed list of this release, because an upload is checked as text only: the server never makes objects of what a user sends in order to check it\.
 
 ```csharp
 public static System.Collections.Generic.List<string> ServerUploadTypeNames();

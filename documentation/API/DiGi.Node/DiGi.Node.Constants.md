@@ -1615,6 +1615,32 @@ public static class ServerStep
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → ServerStep
 ### Fields
 
+<a name='DiGi.Node.Constants.ServerStep.GISBuildingTiles'></a>
+
+## ServerStep\.GISBuildingTiles Field
+
+Reads the buildings of county parts with everything that can shade them, one artifact for each tile \(18 §7\)\.
+
+```csharp
+public const string GISBuildingTiles = "server.gis.buildingtiles";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.ServerStep.GISEPW'></a>
+
+## ServerStep\.GISEPW Field
+
+Reads the weather file of the station that the buildings of county parts belong to \(18 §7\)\.
+
+```csharp
+public const string GISEPW = "server.gis.epw";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.ServerStep.Prefix'></a>
 
 ## ServerStep\.Prefix Field

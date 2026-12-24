@@ -372,8 +372,8 @@ its manifest, and the same checks use them (§4.4, the binding check of rule 3 i
 | Step | Kind | Input types | Output types | Does |
 |---|---|---|---|---|
 | `server.upload` | source | — (bytes from the user) | A fixed list in the server release: `BuildingModel`, `EPWFile`; or a file of the media types `text/csv`, `text/plain`, `application/json` | Turns a file or a DiGi object the user uploads into an artifact. Anything outside the list is refused with 400 |
-| `server.gis.buildingtiles` | source | — | The tile type of the pilot (defined with the separated solar compute, issue 2.2) | Reads the receiver buildings of a county part with their context radius, by `id` ([Coding - GIS Administrative Data.md](../../DiGi.Maintenance/documentation/AI%20Guidelines/Coding%20-%20GIS%20Administrative%20Data.md)), and writes one artifact per tile |
-| `server.gis.epw` | source | — | `EPWFile` | The EPW file for a location, as an artifact (one per location, shared by every tile) |
+| `server.gis.buildingtiles` | source | — | `BuildingSolarRadiationTile` (`DiGi.GIS.PostgreSQL.Solar`) | Reads the receiver buildings of a county part with their context radius, by `id` ([Coding - GIS Administrative Data.md](../../DiGi.Maintenance/documentation/AI%20Guidelines/Coding%20-%20GIS%20Administrative%20Data.md)), and writes one artifact per tile |
+| `server.gis.epw` | source | — | `EPWFile` | The weather file of the station nearest to the buildings of the county parts, as one artifact shared by every tile |
 | `server.gis.storesolarradiation` | sink | The result type of the solar step (issue 2.4) | The same, as a private output | Validates each result (types, building references that belong to the tile, value ranges, solver version), re-solves a random 2 % per machine on the server and compares, then upserts only for an account that may write shared data ([07 §6.1](07%20-%20Security.md#61-who-may-write-shared-data-d99)); any other account's results become a private output (D38, D99, [07 §6](07%20-%20Security.md#6-result-integrity)) |
 | `server.result` | sink | Any | The same | Marks outputs as the workflow result (no write to shared data) |
 
@@ -391,7 +391,7 @@ its manifest, and the same checks use them (§4.4, the binding check of rule 3 i
   of a full solve ([11 §5.2](11%20-%20Pilot%20-%20Solar%20Radiation.md#52-the-time-a-server-step-takes-for-a-county-part-at-25-d88)).
   They stay in the extension: the database server does not become a node (Q11, D41).
 
-**Built (DiGi.Node#10):** the queue with `server.upload` and `server.result`. The GIS steps are DiGi.Node#15; each implements `INodeServerStep` and is registered in the extension.
+**Built (DiGi.Node#10):** the queue with `server.upload` and `server.result`. Each step implements `INodeServerStep` and is registered in the extension.
 - **A server step makes no job.** The engine says it is ready, the queue runs it, and its outputs are kept in `node.workflow_step.outputs`. It runs once, so it takes no `map` and is refused with one.
 - **`server.upload` is the commit of the upload routes** (§4.2), not a step a workflow can name: a workflow takes the uploaded artifact through its parameters. A definition that names it is not offered.
 - **The names `server.*` belong to the server:** publishing a package under one is refused with 400. Its `package_hash` in the database is `<name>@<version>`.
@@ -399,6 +399,21 @@ its manifest, and the same checks use them (§4.4, the binding check of rule 3 i
 - **At most `steps.maxWaiting` per account:** a commit over it gets 429; a workflow's step waits in the database until there is room.
 - **It stops within seconds** when its workflow is cancelled or at "Stop now, everything"; after the stop is lifted it starts again. A step that takes longer than its own timeout ends its workflow with `Timeout`.
 - **`steps.cpuPercent` is a number of threads,** at least one, of priority `BelowNormal`. It covers work a step starts on its own scheduler (`TaskScheduler.Current`), not threads that a library makes by itself.
+
+**Built (DiGi.Node#15, the two reading steps):** `server.gis.epw` and `server.gis.buildingtiles`. The sink `server.gis.storesolarradiation` is not built yet.
+- **They take the same parameters**, so a workflow gives both the same values: `countyIds` (1–50 county part ids), `radii` (at most 10, each 0–500, default 0, 50 and 100), `skipExisting` (default
+  `true`), `buildingCountMax` (per county part), `tileSize` (50–1000, default 250) and `receiverCountMax` (default 400). Anything unknown, of another type or out of range ends the step with
+  `ParametersRefused`.
+- **One weather station per run.** The solar step takes one weather file, so county parts whose buildings lie nearest to different stations are refused with `ParametersRefused`, never solved with
+  the wrong weather. A large county part can have two stations of its own and cannot run until the solar step takes several weather files.
+- **Tiles that would exceed `workflows.maxJobsPerStep`** end the step with `FanOutLimitExceeded` before any model is read.
+- **Only what is missing:** with `skipExisting` a building and radius already stored for the solver version is left out. When nothing is left, the output is empty and the `map` ends with
+  `EmptyCollection`.
+- **The input hash** of each building and radius ([25 §4](25%20-%20Runs%20and%20Results.md#4-only-what-changed-d128)) is in the tile (`InputHashes`). The sink takes it from the server's own artifact,
+  never from a node.
+- **Permissions:** the GIS routes these steps correspond to are open to everybody, so there is nothing more to check. If one of them is closed, the step needs the same check.
+- **The same data gives the same artifacts:** buildings and neighbours are sorted. The reading follows the rules of `BuildingSolarRadiationSolveTask`, and a fact compares hashes and results of the two.
+- **GIS data** comes from the converters the extension `gis` registers in the same service. Without it the steps fail with `Crash` and everything else works.
 
 ## 8. Example: EnergyPlus variants
 The `simulate` step, sketched (the real signatures of `ToEnergyPlus_String` take more inputs: climate, typology, the
@@ -445,7 +460,7 @@ namespace DiGi.Node.Packages.EnergyPlus.Classes
 ## 9. Example: the solar pilot as a workflow
 ```
 server.gis.buildingtiles (county part → tile artifacts: receivers + context models)
-server.gis.epw           (location → EPW artifact)
+server.gis.epw           (county part → EPW artifact of its weather station)
   → map "digi.solar.buildingradiation" over tiles, batchSize 1  (node, no network, no tool)
   → server.gis.storesolarradiation                               (validate, upsert)
 ```

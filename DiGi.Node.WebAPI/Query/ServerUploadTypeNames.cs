@@ -7,7 +7,7 @@ namespace DiGi.Node.WebAPI
     public static partial class Query
     {
         /// <summary>
-        /// Gets the names of the types that may stand inside an object a user uploads (<c>server.upload</c>, 18 §7). They are a fixed list of this release, because the server does not load the libraries of the models.
+        /// Gets the names of the types that may stand inside an object a user uploads (<c>server.upload</c>, 18 §7). They are a fixed list of this release, because an upload is checked as text only: the server never makes objects of what a user sends in order to check it.
         /// </summary>
         /// <returns>The full names; empty when the list is missing, so that nothing is allowed.</returns>
         public static List<string> ServerUploadTypeNames()

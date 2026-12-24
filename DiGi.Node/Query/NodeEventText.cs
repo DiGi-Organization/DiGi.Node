@@ -232,7 +232,7 @@ namespace DiGi.Node
                         NodeJobReason.StepFailed => " Open the workflow to see what failed.",
                         NodeJobReason.FanOutLimitExceeded => " Start it with fewer elements.",
                         NodeJobReason.DeadlineExceeded => " Start it with fewer elements, or on more machines.",
-                        NodeJobReason.EmptyCollection => " Check what it was started with.",
+                        NodeJobReason.EmptyCollection or NodeJobReason.ParametersRefused => " Check what it was started with.",
                         NodeJobReason.QuotaExceeded => " The stored files of your account need more space than they may take.",
                         NodeJobReason.ArtifactMissing => " Upload the file again and start it again.",
                         _ => string.Empty,
@@ -299,6 +299,7 @@ namespace DiGi.Node
                     NodeJobReason.StepFailed => "too many elements of a step failed",
                     NodeJobReason.EmptyCollection => "a step had nothing to run over",
                     NodeJobReason.ArtifactMissing => "a file it needs is gone from the server",
+                    NodeJobReason.ParametersRefused => "a step cannot run with the values it was given",
                     _ => null,
                 };
             }

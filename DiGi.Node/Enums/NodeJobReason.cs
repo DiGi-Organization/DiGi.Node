@@ -187,5 +187,10 @@ namespace DiGi.Node.Enums
         /// The file of an artifact is gone from the server.
         /// </summary>
         [Description("Artifact missing")] ArtifactMissing = 35,
+
+        /// <summary>
+        /// A step of the server cannot run with the parameters it was given.
+        /// </summary>
+        [Description("Parameters refused")] ParametersRefused = 36,
     }
 }

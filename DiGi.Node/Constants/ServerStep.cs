@@ -6,6 +6,16 @@ namespace DiGi.Node.Constants
     public static class ServerStep
     {
         /// <summary>
+        /// Reads the buildings of county parts with everything that can shade them, one artifact for each tile (18 §7).
+        /// </summary>
+        public const string GISBuildingTiles = "server.gis.buildingtiles";
+
+        /// <summary>
+        /// Reads the weather file of the station that the buildings of county parts belong to (18 §7).
+        /// </summary>
+        public const string GISEPW = "server.gis.epw";
+
+        /// <summary>
         /// How the name of every server step begins. No package may use it.
         /// </summary>
         public const string Prefix = "server.";

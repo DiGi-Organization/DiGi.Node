@@ -30,6 +30,9 @@
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.5" />
     <PackageReference Include="Npgsql" Version="10.0.2" />
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+    <!-- Of DiGi.Solar, which the steps server.gis.* reach by HintPath. The other packages of the GIS libraries come with the extension gis,
+         without which these steps do not run. -->
+    <PackageReference Include="SolarCalculator" Version="3.6.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -58,6 +61,22 @@
   <ItemGroup>
     <Reference Include="DiGi.Core">
       <HintPath>..\..\DiGi.Core\bin\DiGi.Core.dll</HintPath>
+    </Reference>
+    <!-- The steps server.gis.* (18 §7, DiGi.Node#15). DiGi.GIS.PostgreSQL is built before this repository (BuildAll.ps1). -->
+    <Reference Include="DiGi.EPW">
+      <HintPath>..\..\DiGi.EPW\bin\DiGi.EPW.dll</HintPath>
+    </Reference>
+    <Reference Include="DiGi.GIS.Analytical.Solar">
+      <HintPath>..\..\DiGi.GIS.Analytical\bin\DiGi.GIS.Analytical.Solar.dll</HintPath>
+    </Reference>
+    <Reference Include="DiGi.GIS.PostgreSQL">
+      <HintPath>..\..\DiGi.GIS.PostgreSQL\bin\DiGi.GIS.PostgreSQL.dll</HintPath>
+    </Reference>
+    <Reference Include="DiGi.GIS.PostgreSQL.Solar">
+      <HintPath>..\..\DiGi.GIS.PostgreSQL\bin\DiGi.GIS.PostgreSQL.Solar.dll</HintPath>
+    </Reference>
+    <Reference Include="DiGi.Weather">
+      <HintPath>..\..\DiGi.Weather\bin\DiGi.Weather.dll</HintPath>
     </Reference>
     <Reference Include="DiGi.Node">
       <HintPath>..\bin\DiGi.Node.dll</HintPath>
