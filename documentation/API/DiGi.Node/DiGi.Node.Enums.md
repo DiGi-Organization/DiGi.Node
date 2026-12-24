@@ -605,7 +605,7 @@ For ten minutes no job of a workflow has been on a machine, and no machine could
 
 `NodeDisputeCleared` 45
 
-The operator cleared the dispute mark of a machine\.
+An owner or the operator cleared the dispute mark of a machine; the actor of the event says which\.
 
 <a name='DiGi.Node.Enums.NodeFit'></a>
 

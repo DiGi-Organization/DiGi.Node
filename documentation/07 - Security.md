@@ -287,8 +287,10 @@ fields, wrong hour counts and non-finite numbers, not plausible false values. Ac
    machine I can use". The check also catches honest faults: a broken GPU, a bad driver, a bad build.
    - **Evidence:** the event and the machine's details list the buildings that differed, the node's value, the server's value and
      the tolerance, so the owner can see whether the machine or the solver is wrong.
-   - **Clearing:** an owner clears the mark with a fresh session. After the third mark within 30 days only the operator can, because a
-     machine that keeps failing is not repaired by a click.
+   - **Clearing:** an owner clears the mark with a fresh session (`POST node/user/nodes/{id}/dispute/clear`). After the third mark within 30 days only the operator can, because a
+     machine that keeps failing is not repaired by a click. The marks are counted back from the mark in question, not from today, so waiting does not open it to the owner; a mark
+     the operator cleared counts too. A member or another account finds no such machine. **Limit:** a machine that is removed and paired again, or that takes the place of an old
+     one (D118), starts without a mark and without a count.
    - **Nobody else can cause a mark:** only the server's own comparison sets it, never another user's report. While a machine is marked,
      further disagreements are added to the evidence and raise no second event.
 4. The sample is drawn by the server after the batch arrives, so a node cannot know which buildings are checked.

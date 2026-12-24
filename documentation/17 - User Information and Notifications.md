@@ -58,6 +58,7 @@ and cannot be muted.
 | Repeated failed session signatures for a machine ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)) | O | **Security** | Remove the machine |
 | A machine's key was **renewed** by the 30-day rotation ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules) rule 6) | O | Info; **Security** from a new country | This wasn't me (removes the machine) |
 | A machine's results were **disputed**: a server spot check disagreed, the batch was rejected; with the buildings, both values and the tolerance (D38, [07 §6](07%20-%20Security.md#6-result-integrity)) | O, C | Warning | Clear the mark (owner, fresh session); Run again elsewhere |
+| **An owner cleared the dispute mark** of a machine ([07 §6](07%20-%20Security.md#6-result-integrity)) | O | Info | Open machine |
 | The operator **cleared the dispute mark** of a machine ([04](04%20-%20Node%20Protocol.md#operator-routes-d92)) | O | Notice | Open machine |
 | An update is available / **required** (the machine takes no jobs) | O; tray at the machine | Notice / **Decision** | Update on the machine |
 | A machine was updated to a new version | O | Info | — |

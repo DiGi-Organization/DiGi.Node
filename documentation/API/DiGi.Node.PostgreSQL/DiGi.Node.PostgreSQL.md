@@ -1365,7 +1365,7 @@ What became of the claim, and the job when one was given\.
 
 ## Modify\.ClearNodeDisputeAsync\(this NpgsqlConnection, Guid, string, int, CancellationToken\) Method
 
-Clears the dispute mark of a machine for the operator, however often it was marked before, and tells its owners \(07 §6, D92\)\. The mark, the disputed job and the evidence are removed in one step with the events\.
+Clears the dispute mark of a machine for the operator, however often it was marked before, and tells its owners \(07 §6, D92\)\. The mark, the disputed job and the evidence are removed in one step with the events; the time of the mark is kept in the history of the machine\.
 
 ```csharp
 public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome> ClearNodeDisputeAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid nodeId, string? reason, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
@@ -1405,6 +1405,53 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 [Done](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Done 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.Done') when the mark was cleared, [Repeated](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Repeated 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.Repeated') when the machine has none, [NotFound](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.NotFound 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.NotFound') for no machine or a removed one, [Invalid](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Invalid 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.Invalid') without a reason, [Undefined](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Undefined 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.Undefined') without a database\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.ClearNodeDisputeByOwnerAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.ClearNodeDisputeByOwnerAsync\(this NpgsqlConnection, Guid, int, int, CancellationToken\) Method
+
+Clears the dispute mark of a machine for one of its owners and tells the owners \(07 §6\)\. A mark after [DiGi\.Node\.Constants\.Limit\.OwnerClearableDisputes](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.limit.ownerclearabledisputes 'DiGi\.Node\.Constants\.Limit\.OwnerClearableDisputes') cleared marks within [DiGi\.Node\.Constants\.Duration\.DisputeWindow](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.duration.disputewindow 'DiGi\.Node\.Constants\.Duration\.DisputeWindow') before it stays, however late the owner asks: only the operator clears it\.
+
+The row of the machine is locked first, so that a grant that ends at the same moment counts.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome> ClearNodeDisputeByOwnerAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid nodeId, int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.ClearNodeDisputeByOwnerAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, outside a transaction\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.ClearNodeDisputeByOwnerAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.ClearNodeDisputeByOwnerAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account that clears the mark; it must hold an active owner grant on the machine\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.ClearNodeDisputeByOwnerAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.ClearNodeDisputeByOwnerAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+[Done](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Done 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.Done') when the mark was cleared, [Repeated](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Repeated 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.Repeated') when the machine has none, [NotFound](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.NotFound 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.NotFound') for no machine, a removed one or one the account does not own, [Conflict](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Conflict 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.Conflict') for a mark only the operator can clear, [Undefined](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Undefined 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.Undefined') without a database\.
 
 <a name='DiGi.Node.PostgreSQL.Modify.CloseNodeAlarmAsync(thisNpgsql.NpgsqlConnection,string,int,System.Threading.CancellationToken)'></a>
 
@@ -3499,6 +3546,45 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The number of artifacts that got a date, or null when nothing could be done\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.RemoveNodeDisputeMarkAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.RemoveNodeDisputeMarkAsync\(this NpgsqlConnection, Guid, int, CancellationToken\) Method
+
+Removes the dispute mark of a machine with its job and evidence and keeps the time of the mark in `disputed_history`, from which the marks within [DiGi\.Node\.Constants\.Duration\.DisputeWindow](https://learn.microsoft.com/en-us/dotnet/api/digi.node.constants.duration.disputewindow 'DiGi\.Node\.Constants\.Duration\.DisputeWindow') are counted \(07 §6\)\. Times older than that window before this mark are dropped\. It is called inside the transaction that holds the row of the machine\.
+
+```csharp
+public static System.Threading.Tasks.Task<bool> RemoveNodeDisputeMarkAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid nodeId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.RemoveNodeDisputeMarkAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.RemoveNodeDisputeMarkAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.RemoveNodeDisputeMarkAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.RemoveNodeDisputeMarkAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when a mark was removed, false when there is none or no connection\.
 
 <a name='DiGi.Node.PostgreSQL.Modify.RenewNodeJobTokenAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,string,int,System.Threading.CancellationToken)'></a>
 

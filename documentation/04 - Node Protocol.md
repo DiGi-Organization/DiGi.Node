@@ -41,7 +41,7 @@ hand. Where this document and the classes differ, the classes are right.
 - **Publish** (`POST node/admin/packages`): `{ Signature, Content }`, `Content` being the ZIP in Base64. The signed manifest is inside the ZIP.
   `GET node/packages/{sha256}/manifest` answers `{ Manifest, Signature }`.
 - **Run again** (`rerun`): `{ PackageId?, RequestId? }`. A repeated `RequestId` returns the job it already made.
-- **Operator routes:** every route of the table [Operator routes](#operator-routes-d92) exists. Nothing marks a machine as disputed yet: the check of the server and the owner's own clearing are still to be built.
+- **Operator routes:** every route of the table [Operator routes](#operator-routes-d92) exists. Nothing marks a machine as disputed yet: the check of the server is still to be built.
 - **Counters of §8 per hour or minute,** the code lookups and the pairing lockout live in the memory of the one host process, so a restart starts them again.
 - **Publishing and releases:** the release public key is configuration, committed empty, so publishing is refused until the owner sets it. Without
   `release.json` in `ReleasesDirectory`, `GET node/releases/current` answers 404.
@@ -560,6 +560,7 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `GET node/user/models`, `POST node/user/models/{nodeId}/complete` (track M) | Session only. The caller's machines that offer a model for the assistants, and one call of such a model ([23 §5](23%20-%20Own%20AI%20Models.md#5-a-model-on-the-users-own-computer), D109) |
 | `DELETE node/user/nodes?id=` | Remove a machine (§2.3). Any owner, fresh session |
 | `POST node/user/nodes/{id}/default` | `{ isDefault }`: make this the caller's default machine, or stop (D58). Any account with active access to the machine, for itself only; setting one clears the previous one in the same transaction |
+| `POST node/user/nodes/{id}/dispute/clear` `{}` | Clear the dispute mark of the machine ([07 §6](07%20-%20Security.md#6-result-integrity)). Any owner, fresh session. 200 also without a mark; 409 `Conflict` for the third mark within 30 days, which only the operator clears |
 | `GET node/user/nodes/{id}/access` | Owners, members and invitations of a machine. Owners only. This and the six access and invitation routes below come with sharing, later (D103, [12](12%20-%20Roadmap.md#later-shared-machines-d103)) |
 | `POST node/user/nodes/{id}/access` | `{ email, role, allowUserPackages, maxJobMinutes }`: invite a member or a co-owner (`role`: `Member` or `Owner`, D53). Owners only. Always 202, whether or not the address has an account ([15 §3](15%20-%20Shared%20Nodes.md#3-granting-access)) |
 | `POST node/user/nodes/{id}/access/{accessId}/update` | Change a member's options, or its `role` (promote to co-owner, demote an owner; a fresh session; never the last owner). Owners only |

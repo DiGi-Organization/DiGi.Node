@@ -2095,6 +2095,45 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the request\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClearNodeDisputeByOwnerAsync(System.Guid,int,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.ClearNodeDisputeByOwnerAsync\(Guid, int, int, CancellationToken\) Method
+
+Clears the dispute mark of a machine for one of its owners and tells the owners\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome> ClearNodeDisputeByOwnerAsync(System.Guid nodeId, int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClearNodeDisputeByOwnerAsync(System.Guid,int,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClearNodeDisputeByOwnerAsync(System.Guid,int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The owner who clears the mark\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClearNodeDisputeByOwnerAsync(System.Guid,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClearNodeDisputeByOwnerAsync(System.Guid,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the request\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CloseNodeAlarmAsync(string,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.CloseNodeAlarmAsync\(string, int, CancellationToken\) Method

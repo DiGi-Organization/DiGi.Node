@@ -11,7 +11,7 @@ namespace DiGi.Node.PostgreSQL
     public static partial class Modify
     {
         /// <summary>
-        /// Clears the dispute mark of a machine for the operator, however often it was marked before, and tells its owners (07 §6, D92). The mark, the disputed job and the evidence are removed in one step with the events.
+        /// Clears the dispute mark of a machine for the operator, however often it was marked before, and tells its owners (07 §6, D92). The mark, the disputed job and the evidence are removed in one step with the events; the time of the mark is kept in the history of the machine.
         /// </summary>
         /// <param name="npgsqlConnection">The open connection, outside a transaction.</param>
         /// <param name="nodeId">The machine.</param>
@@ -54,13 +54,7 @@ namespace DiGi.Node.PostgreSQL
 
             if (isDisputed)
             {
-                await using (NpgsqlCommand npgsqlCommand = new($"UPDATE {Constants.TableName.Node} SET disputed_at = NULL, disputed_job_id = NULL, disputed_evidence = NULL WHERE id = @id;", npgsqlConnection, npgsqlTransaction))
-                {
-                    npgsqlCommand.CommandTimeout = commandTimeout;
-                    npgsqlCommand.Parameters.Add(new NpgsqlParameter("id", NpgsqlDbType.Uuid) { Value = nodeId });
-                    await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
-                }
-
+                await npgsqlConnection.RemoveNodeDisputeMarkAsync(nodeId, commandTimeout, cancellationToken);
                 await npgsqlConnection.InsertNodeOwnerEventAsync(nodeId, NodeEventType.NodeDisputeCleared, NodeEventSeverity.Notice, NodeEventActor.Operator, commandTimeout, cancellationToken);
             }
 

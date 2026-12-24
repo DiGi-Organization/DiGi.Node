@@ -156,5 +156,10 @@ namespace DiGi.Node.Constants
         /// The pause between two passes of the daily work: account reconciliation, unused machines and retention.
         /// </summary>
         public static readonly TimeSpan DailySweep = TimeSpan.FromDays(1);
+
+        /// <summary>
+        /// The time within which the dispute marks of a machine are counted against <see cref="Limit.OwnerClearableDisputes"/> (07 §6).
+        /// </summary>
+        public static readonly TimeSpan DisputeWindow = TimeSpan.FromDays(30);
     }
 }

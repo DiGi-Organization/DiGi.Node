@@ -234,7 +234,7 @@ namespace DiGi.Node.Enums
         [Description("Workflow stuck")] WorkflowStuck = 44,
 
         /// <summary>
-        /// The operator cleared the dispute mark of a machine.
+        /// An owner or the operator cleared the dispute mark of a machine; the actor of the event says which.
         /// </summary>
         [Description("Dispute mark cleared")] NodeDisputeCleared = 45,
     }

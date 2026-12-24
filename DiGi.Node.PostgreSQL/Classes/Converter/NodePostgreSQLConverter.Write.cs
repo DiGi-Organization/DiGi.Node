@@ -454,6 +454,26 @@ namespace DiGi.Node.PostgreSQL.Classes
         }
 
         /// <summary>
+        /// Clears the dispute mark of a machine for one of its owners and tells the owners.
+        /// </summary>
+        /// <param name="nodeId">The machine.</param>
+        /// <param name="userId">The owner who clears the mark.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>What became of the request.</returns>
+        public async Task<Enums.NodeTransitionOutcome> ClearNodeDisputeByOwnerAsync(Guid nodeId, int userId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return Enums.NodeTransitionOutcome.Undefined;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await npgsqlConnection.ClearNodeDisputeByOwnerAsync(nodeId, userId, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
         /// Makes one machine the default of an account, or takes that back.
         /// <para>The account must hold an active grant on the machine. An account has at most one default machine, so giving one takes the badge from another.</para>
         /// </summary>

@@ -143,6 +143,7 @@ Choices made while building where this document left room or two of its rules me
 | `last_seen_at` | `timestamptz NULL` | |
 | `disputed_at`, `disputed_job_id` | `timestamptz NULL`, `uuid NULL` | Set when a server spot check disagreed with this machine's results (D38); the machine is left out of "any of my machines" and "any machine I can use" until the owner or the operator clears it |
 | `disputed_evidence` | `jsonb NULL` | The buildings that differed, the machine's value, the server's value and the tolerance ([07 §6](07%20-%20Security.md#6-result-integrity)); cleared with the mark |
+| `disputed_history` | `timestamptz[] NULL` | When the earlier marks were set, added by whoever clears a mark; the check that sets a mark writes only `disputed_at`. An owner cannot clear a mark with two or more of these within 30 days before it ([07 §6](07%20-%20Security.md#6-result-integrity)); older times are dropped at the next clearing |
 | `last_ip_country` | `text NULL` | Coarse location only; never the IP itself (privacy) |
 | `created_at`, `revoked_at` | `timestamptz` | |
 

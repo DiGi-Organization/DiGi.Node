@@ -3,6 +3,7 @@ using DiGi.Node.Enums;
 using DiGi.Node.Interfaces;
 using DiGi.Node.PostgreSQL;
 using DiGi.Node.PostgreSQL.Classes;
+using DiGi.Node.PostgreSQL.Enums;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -14,8 +15,8 @@ using System.Threading.Tasks;
 namespace DiGi.Node.WebAPI.Classes
 {
     /// <summary>
-    /// The machines of a signed-in account (<c>node/user/nodes</c>, 04 §2.3, D53, D58): removing one and choosing the account's default machine.
-    /// <para>Session only - a personal access token is refused - and removing a machine needs a session its user signed in to with a password within the last hour (D53). A machine of another account answers 404, never 403 (04 §1).</para>
+    /// The machines of a signed-in account (<c>node/user/nodes</c>, 04 §2.3, D53, D58): removing one, choosing the account's default machine and clearing its dispute mark (07 §6).
+    /// <para>Session only - a personal access token is refused - and removing a machine or clearing its mark needs a session its user signed in to with a password within the last hour (D53). A machine of another account answers 404, never 403 (04 §1).</para>
     /// </summary>
     [ApiController]
     [NodeDatabaseExceptionFilter]
@@ -210,6 +211,84 @@ namespace DiGi.Node.WebAPI.Classes
             }
 
             return Content(Core.Convert.ToSystem_String(new NodeIdResult(id))!, "application/json");
+        }
+
+        /// <summary>
+        /// Clears the dispute mark of a machine of the caller and tells its owners (07 §6): the machine is chosen again by "any of my machines" and "any machine I can use". A machine without a mark answers 200 and nobody is told. The third mark within 30 days only the operator can clear.
+        /// </summary>
+        /// <param name="id">The machine.</param>
+        /// <param name="cancellationToken">The token that cancels the request.</param>
+        /// <returns>200 with a <see cref="NodeIdResult"/>; 400 for a body that is not JSON or without an id; 401 without a session; 403 for a session that is not fresh; 404 for a machine the caller does not own; 409 for a mark only the operator can clear; 503 when the service is off or the database does not answer.</returns>
+        [HttpPost("{id:guid}/dispute/clear", Name = $"{nameof(NodeUserNodesController)}_{nameof(ClearDisputeAsync)}")]
+        [ApiExplorerSettings(IgnoreApi = false)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+        public async Task<IActionResult> ClearDisputeAsync([FromRoute] Guid id, CancellationToken cancellationToken = default)
+        {
+            // Nothing is read from the body; the content type alone keeps a form of another site out.
+            if (!Request.HasJsonContentType())
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
+            }
+
+            NodeUserResult? nodeUserResult = await UserAsync(cancellationToken);
+            if (nodeUserResult is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+            }
+
+            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to clear a dispute mark.");
+            }
+
+            (System.Security.Claims.ClaimsPrincipal? claimsPrincipal, bool isUnavailable) = await Query.UserPrincipalAsync(securityKeyManager, tokenRevocationStore, sessionValidityStore, Request.Headers.Authorization, cancellationToken);
+            if (isUnavailable)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+            }
+
+            if (!DiGi.WebAPI.Query.IsSessionFresh(claimsPrincipal))
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status403Forbidden, DiGi.Node.Constants.NodeErrorCode.SessionNotFresh, "Sign in with your password to clear a dispute mark.");
+            }
+
+            NodeErrorContentResult? nodeErrorContentResult = await nodeServiceState.NodeServiceErrorAsync(nodePostgreSQLConverter, cancellationToken);
+            if (nodeErrorContentResult is not null)
+            {
+                return nodeErrorContentResult;
+            }
+
+            if (id == Guid.Empty)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "id is required.");
+            }
+
+            NodeTransitionOutcome nodeTransitionOutcome = await nodePostgreSQLConverter.ClearNodeDisputeByOwnerAsync(id, nodeUser.UserId, cancellationToken: cancellationToken);
+            switch (nodeTransitionOutcome)
+            {
+                case NodeTransitionOutcome.Done:
+                    // The machine may take jobs for any machine again, so a held heartbeat looks now.
+                    nodeHeartbeatSignal.Wake(id);
+                    return Content(Core.Convert.ToSystem_String(new NodeIdResult(id))!, "application/json");
+
+                case NodeTransitionOutcome.Repeated:
+                    return Content(Core.Convert.ToSystem_String(new NodeIdResult(id))!, "application/json");
+
+                case NodeTransitionOutcome.NotFound:
+                    return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such machine.");
+
+                case NodeTransitionOutcome.Conflict:
+                    return Create.NodeErrorContentResult(StatusCodes.Status409Conflict, DiGi.Node.Constants.NodeErrorCode.Conflict, $"The machine was marked more than {DiGi.Node.Constants.Limit.OwnerClearableDisputes} times within {DiGi.Node.Constants.Duration.DisputeWindow.TotalDays:0} days; only the operator can clear this mark.");
+
+                default:
+                    return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+            }
         }
 
         /// <summary>

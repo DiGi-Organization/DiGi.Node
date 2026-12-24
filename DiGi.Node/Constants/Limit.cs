@@ -164,5 +164,10 @@ namespace DiGi.Node.Constants
         /// The number of bytes the settings in GB count as one.
         /// </summary>
         public const long GigabyteBytes = 1024L * 1024L * 1024L;
+
+        /// <summary>
+        /// The number of dispute marks within <see cref="Duration.DisputeWindow"/> that an owner of a machine may clear; a later mark only the operator can clear (07 §6).
+        /// </summary>
+        public const int OwnerClearableDisputes = 2;
     }
 }

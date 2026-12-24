@@ -341,6 +341,19 @@ public static readonly TimeSpan DailySweep;
 #### Field Value
 [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
+<a name='DiGi.Node.Constants.Duration.DisputeWindow'></a>
+
+## Duration\.DisputeWindow Field
+
+The time within which the dispute marks of a machine are counted against [OwnerClearableDisputes](DiGi.Node.Constants.md#DiGi.Node.Constants.Limit.OwnerClearableDisputes 'DiGi\.Node\.Constants\.Limit\.OwnerClearableDisputes') \(07 §6\)\.
+
+```csharp
+public static readonly TimeSpan DisputeWindow;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
 <a name='DiGi.Node.Constants.Duration.HandBackHold'></a>
 
 ## Duration\.HandBackHold Field
@@ -1012,6 +1025,19 @@ The largest number of items a list answers\.
 
 ```csharp
 public const int MaxTake = 200;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.OwnerClearableDisputes'></a>
+
+## Limit\.OwnerClearableDisputes Field
+
+The number of dispute marks within [DisputeWindow](DiGi.Node.Constants.md#DiGi.Node.Constants.Duration.DisputeWindow 'DiGi\.Node\.Constants\.Duration\.DisputeWindow') that an owner of a machine may clear; a later mark only the operator can clear \(07 §6\)\.
+
+```csharp
+public const int OwnerClearableDisputes = 2;
 ```
 
 #### Field Value

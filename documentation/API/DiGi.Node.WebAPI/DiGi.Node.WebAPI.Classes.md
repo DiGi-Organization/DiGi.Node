@@ -7127,9 +7127,9 @@ The answer, holding no account when there is no such credential; null when the a
 
 ## NodeUserNodesController Class
 
-The machines of a signed\-in account \(`node/user/nodes`, 04 §2\.3, D53, D58\): removing one and choosing the account's default machine\.
+The machines of a signed\-in account \(`node/user/nodes`, 04 §2\.3, D53, D58\): removing one, choosing the account's default machine and clearing its dispute mark \(07 §6\)\.
 
-Session only - a personal access token is refused - and removing a machine needs a session its user signed in to with a password within the last hour (D53). A machine of another account answers 404, never 403 (04 §1).
+Session only - a personal access token is refused - and removing a machine or clearing its mark needs a session its user signed in to with a password within the last hour (D53). A machine of another account answers 404, never 403 (04 §1).
 
 ```csharp
 public class NodeUserNodesController : DiGi.WebAPI.Classes.WebAPIController
@@ -7191,6 +7191,33 @@ The revoked user sessions; null on a host without the user extension\.
 
 The time from which the sessions of an account are valid; null on a host without the user extension\.
 ### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.ClearDisputeAsync(System.Guid,System.Threading.CancellationToken)'></a>
+
+## NodeUserNodesController\.ClearDisputeAsync\(Guid, CancellationToken\) Method
+
+Clears the dispute mark of a machine of the caller and tells its owners \(07 §6\): the machine is chosen again by "any of my machines" and "any machine I can use"\. A machine without a mark answers 200 and nobody is told\. The third mark within 30 days only the operator can clear\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ClearDisputeAsync(System.Guid id, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.ClearDisputeAsync(System.Guid,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.ClearDisputeAsync(System.Guid,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeIdResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeidresult 'DiGi\.Node\.Classes\.NodeIdResult'); 400 for a body that is not JSON or without an id; 401 without a session; 403 for a session that is not fresh; 404 for a machine the caller does not own; 409 for a mark only the operator can clear; 503 when the service is off or the database does not answer\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserNodesController.DeleteAsync(System.Guid,System.Threading.CancellationToken)'></a>
 
