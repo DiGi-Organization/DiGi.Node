@@ -34,31 +34,52 @@
 
 ## 3. Main window
 ```
-┌ DiGi Node ─────────────────────────────────────────────── ─ □ × ┐
-│ ● Available            Studio workstation   [Rename]             │
-│   Account: j…@…uk  ·  Version 0.1.3  ·  Sandbox OK               │
-│   Ryzen 9 7950X · 16C/32T · 64 GB · RTX 5090 32 GB · speed 31,200 │
-│ ┌ Update 0.1.4 is available ───────────────── [Update and restart]┐│
-│ └────────────────────────────────────────────────────────────────┘│
-│ Current job                          for a…@…pl (shared)            │
-│   Solar radiation (digi.solar.buildingradiation 1.0.0)             │
-│   ███████████░░░░░░░░░░░░░  4,210 / 12,000   35 %   01:12:40       │
-│   Tile 41/118, batch 3/7              [Hand back] [Cancel job]     │
-│ Recent jobs                                                        │
-│   ✓ Solar radiation   12,000   2 h 03 m   today 09:14              │
-│   ✗ Verification      failed   0 m 12 s   yesterday  [Details]     │
-│ Shared with: a…@…pl, m…@…com [Allow]  [x] Allow shared jobs        │
-│ Settings: [x] Start with Windows  [ ] Only when idle               │
-│           Max CPU [75 %]  [Pause]  [More settings…] [Diagnostics ▾]│
-└────────────────────────────────────────────────────────────────────┘
+┌ DiGi Node ──────────────────────────────────────────────────────── ─ × ┐
+│ ┌────────────────────────────────────────────────────────────────────┐ │
+│ │ (PC)  Studio workstation                         ✎ Rename  [Pause] │ │
+│ │       ● Busy                                                       │ │
+│ │ ────────────────────────────────────────────────────────────────── │ │
+│ │ Version 0.1.3 · Sandbox OK                                         │ │
+│ │ Ryzen 9 7950X · 16C/32T · 64 GB · RTX 5090 32 GB · speed 31,200    │ │
+│ │ ◔ Measure again                                                    │ │
+│ └────────────────────────────────────────────────────────────────────┘ │
+│ ┌────────────────────────────────────────────────────────────────────┐ │
+│ │ Update 0.1.4 is available                     [Update and restart] │ │
+│ └────────────────────────────────────────────────────────────────────┘ │
+│ ┌────────────────────────────────────────────────────────────────────┐ │
+│ │ Solar radiation (digi.solar.buildingradiation 1.0.0)               │ │
+│ │ for a…@…pl (shared)   Sandbox: AppContainer                        │ │
+│ │ ███████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │ │
+│ │ 4,210 / 12,000 (35 %)                                              │ │
+│ │ Tile 41/118, batch 3/7                    [Hand back] [Cancel job] │ │
+│ └────────────────────────────────────────────────────────────────────┘ │
+│ ┌────────────────────────────────────────────────────────────────────┐ │
+│ │ Activity                                                           │ │
+│ │ ● Job “Solar radiation” started.                                   │ │
+│ │   today 09:14                                                      │ │
+│ │ ● The computer was offline for 14 minutes.                         │ │
+│ │   yesterday 11:20                                                  │ │
+│ └────────────────────────────────────────────────────────────────────┘ │
+│ ┌────────────────────────────────────────────────────────────────────┐ │
+│ │ Settings                                          [More settings…] │ │
+│ │ [x] Start with Windows                                             │ │
+│ │ [ ] Only when idle                                                 │ │
+│ │ Max CPU                                                     [75] % │ │
+│ └────────────────────────────────────────────────────────────────────┘ │
+│    Diagnostics ▾   About this machine's data   Remove this machine…    │
+└────────────────────────────────────────────────────────────────────────┘
 ```
 
-**More settings…** opens a window with every setting of §5, each with its range, its default and **Reset to default**. **Diagnostics** holds the logs folder,
+The windows have the look of the DiGi web pages: `Themes/DiGi.xaml` of DiGi.Node.UI holds the colours of `digi-web.css` and the cards, banners and buttons of the settings pages and
+the GIS Assistant. Each part is a card; the machine and the settings are always there, the others only when they have something to say. What needs attention is a banner: amber for an update, a lost connection or an old Windows,
+red for an error or a failed sandbox check, blue for a notice, green for a resumed job. While a contrast theme of Windows is on, `HighContrast.xaml` replaces the palette; the main window takes a change of it at the next start.
+
+**More settings…** opens a window with every setting of §5, each with its range, its default and an icon that resets it to the default; the icon is active only while the value differs. **Diagnostics** holds the logs folder,
 Copy diagnostics and Report problem (§7). A setting whose effect is not built yet (`AutoApproveOwnScripts`, `AcceptSharedJobs`)
 says so in that window.
 
-**Not in the window yet:** the account line, the list of members and the recent jobs of the sketch. A machine's session has
-no route that gives them; the **Activity** list shows how jobs ended.
+**Not in the window yet, so not in the sketch:** the account this machine belongs to (masked), the members it is shared with, each with **Allow**, beside the switch **Allow shared jobs**, and
+the recent jobs with their result, items, duration, time and **Details**. A machine's session has no route that gives them; the **Activity** list shows how jobs ended.
 
 **As built (DiGi-Organization/DiGi.Node#8):** under the line of the computer is a button that measures the speed (**Measure again** once there is one). It is shown only when the
 sandbox check passed, and says when it waits or measures. A job shows its sandbox under its name. While it is offline, the window and the hover text say how long it goes on; that is
