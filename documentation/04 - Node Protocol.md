@@ -625,6 +625,7 @@ Used by the page "DiGi Node" in the GIS tray. They need the admin `key` header u
 | `GET node/admin/alarms` | The open alarms and those of the last 90 days ([17 §3.6](17%20-%20User%20Information%20and%20Notifications.md#36-operator-alarms-d92)) |
 | `GET node/admin/settings?userId=`, `POST node/admin/settings` `{ key, userId?, value, reason }` | Reads and sets the values for everybody or for one account ([24 §6](24%20-%20Settings.md#6-storage-and-code), D122) |
 | `POST node/admin/nodes/{id}/dispute/clear` `{ reason }` | Clears a dispute mark, the third one included; the owners are told |
+| `GET node/admin/packages` | Every package, the withdrawn ones included: id, name, version, SHA-256, trust, owner, time of publishing, `disabled_at`, `stopped_at`. **No content, manifest, signature or source** |
 | `POST node/admin/packages/{id}/disable` `{ reason }` | Withdraws a package ([05 §2](05%20-%20Database.md#nodepackage)) |
 | `POST node/admin/packages/{id}/stop` `{ reason }` | Stop now, one package (§5.1) |
 | `POST node/admin/stop`, `POST node/admin/resume` `{ reason }` | Stop now, everything (§5.1), and its end |
@@ -635,6 +636,8 @@ Every action is logged with its reason. Facts: a denial per route and per cause;
 - `nodes` lists the machines that were not removed. The evidence is the JSON the check of the server stored.
 - `jobs` answers two lists, jobs and workflows, each at most `take` long. `state` is a job state number; the workflow states share the numbers, so a state
   only a job has gives no workflow.
+- `packages` is the list the page takes the id of a package from: system packages and those of accounts, ordered by name and then the newest first. A stopped package has both
+  times; a withdrawn one only `disabled_at`.
 - `clear` and `disable` repeat with 200. Only a cleared mark tells the owners. After `disable` the running jobs finish and the waiting ones are cancelled by the
   next pass of the sweep.
 

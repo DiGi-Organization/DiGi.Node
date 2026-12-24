@@ -623,7 +623,7 @@ The token that cancels the request\.
 
 ## NodeAdminPackagesController Class
 
-The publishing of system packages \(`POST node/admin/packages`, 06 §7\) and the withdrawal of a package \(`POST node/admin/packages/{id}/disable`\)\.
+The packages of the service for the operator: their list \(`GET node/admin/packages`, 04, operator routes, D92\), the publishing of system packages \(`POST node/admin/packages`, 06 §7\) and the withdrawal of a package \(`POST node/admin/packages/{id}/disable`\)\.
 
 Operator only: the `key` header of `NodeAdmin.json` decides, and a user session, a personal access token, a machine session or a job token opens nothing here. The key is not what makes a package trusted: the route checks the signature of a release key over the exact bytes of `manifest.json`, every file hash and every path, so a stolen operator key uploads nothing a machine would run.
 
@@ -663,6 +663,20 @@ The key of the operator routes and the release keys\.
 
 The clock\.
 ### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminPackagesController.Denied()'></a>
+
+## NodeAdminPackagesController\.Denied\(\) Method
+
+Answers a request without a valid operator key\. The key that was sent is never logged\.
+
+```csharp
+private DiGi.Node.WebAPI.Classes.NodeErrorContentResult Denied();
+```
+
+#### Returns
+[NodeErrorContentResult](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeErrorContentResult 'DiGi\.Node\.WebAPI\.Classes\.NodeErrorContentResult')  
+A 401\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeAdminPackagesController.DisableAsync(System.Guid,System.Text.Json.Nodes.JsonObject,string,System.Threading.CancellationToken)'></a>
 
@@ -704,6 +718,33 @@ The token that cancels the request\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 200 with a [DiGi\.Node\.Classes\.NodeAdminActionResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminactionresult 'DiGi\.Node\.Classes\.NodeAdminActionResult') that counts no job, because none is ended here; 400 without a usable reason; 401 without the operator key; 404 for no such package; 503 when the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminPackagesController.GetAsync(string,System.Threading.CancellationToken)'></a>
+
+## NodeAdminPackagesController\.GetAsync\(string, CancellationToken\) Method
+
+Lists every package: the system packages and those of accounts, the withdrawn ones too, ordered by name and then the newest first\. Each carries its id, name, version, SHA\-256, trust, owner, time of publishing and the times it was withdrawn and stopped, and nothing of the package itself\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetAsync(string? key=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminPackagesController.GetAsync(string,System.Threading.CancellationToken).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The operator key, in the header `key`\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminPackagesController.GetAsync(string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeAdminPackagesResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminpackagesresult 'DiGi\.Node\.Classes\.NodeAdminPackagesResult'); 401 without the operator key; 503 when the database does not answer\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeAdminPackagesController.PostAsync(System.Text.Json.Nodes.JsonObject,string,System.Threading.CancellationToken)'></a>
 

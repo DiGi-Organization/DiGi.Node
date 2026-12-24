@@ -76,6 +76,24 @@ namespace DiGi.Node.PostgreSQL.Classes
         }
 
         /// <summary>
+        /// Reads every package for the operator, the withdrawn ones too, without its content.
+        /// </summary>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The packages ordered by name, the newest first; null without a connection.</returns>
+        public async Task<List<NodeAdminPackage>?> NodeAdminPackagesAsync(int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeAdminPackagesAsync(npgsqlConnection, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
         /// Clears the dispute mark of a machine for the operator and tells its owners.
         /// </summary>
         /// <param name="nodeId">The machine.</param>

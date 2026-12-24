@@ -55,9 +55,11 @@ namespace DiGi.Node.PostgreSQL
                     created_by smallint NOT NULL,
                     created_at timestamptz NOT NULL DEFAULT now(),
                     disabled_at timestamptz,
+                    stopped_at timestamptz,
                     UNIQUE NULLS NOT DISTINCT (name, version, owner_user_id)
                 );
-                ALTER TABLE {Constants.TableName.Package} ADD COLUMN IF NOT EXISTS manifest_bytes bytea;";
+                ALTER TABLE {Constants.TableName.Package} ADD COLUMN IF NOT EXISTS manifest_bytes bytea;
+                ALTER TABLE {Constants.TableName.Package} ADD COLUMN IF NOT EXISTS stopped_at timestamptz;";
 
             await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);
             npgsqlCommand.CommandTimeout = commandTimeout;

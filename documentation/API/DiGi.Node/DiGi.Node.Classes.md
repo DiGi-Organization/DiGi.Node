@@ -2369,6 +2369,318 @@ public System.Collections.Generic.List<DiGi.Node.Classes.NodeAdminNode>? NodeAdm
 #### Property Value
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeAdminNode](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminNode 'DiGi\.Node\.Classes\.NodeAdminNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
+<a name='DiGi.Node.Classes.NodeAdminPackage'></a>
+
+## NodeAdminPackage Class
+
+One node package as the operator sees it \(04, operator routes, D92\): what tells it apart and whether it is still handed out\. It carries nothing of the package itself\.
+
+```csharp
+public class NodeAdminPackage : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeAdminPackage
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(DiGi.Node.Classes.NodeAdminPackage)'></a>
+
+## NodeAdminPackage\(NodeAdminPackage\) Constructor
+
+Initializes a new instance of the [NodeAdminPackage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminPackage 'DiGi\.Node\.Classes\.NodeAdminPackage') class as a copy of another instance\.
+
+```csharp
+public NodeAdminPackage(DiGi.Node.Classes.NodeAdminPackage? nodeAdminPackage);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(DiGi.Node.Classes.NodeAdminPackage).nodeAdminPackage'></a>
+
+`nodeAdminPackage` [NodeAdminPackage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminPackage 'DiGi\.Node\.Classes\.NodeAdminPackage')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_)'></a>
+
+## NodeAdminPackage\(Guid, string, string, string, PackageTrust, NodeUser, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>\) Constructor
+
+Initializes a new instance of the [NodeAdminPackage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminPackage 'DiGi\.Node\.Classes\.NodeAdminPackage') class\.
+
+```csharp
+public NodeAdminPackage(System.Guid id, string? name, string? version, string? sha256, DiGi.Node.Enums.PackageTrust trust, DiGi.Node.Classes.NodeUser? owner, System.Nullable<System.DateTimeOffset> createdAt, System.Nullable<System.DateTimeOffset> disabledAt, System.Nullable<System.DateTimeOffset> stoppedAt);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The package\.
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the package\.
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the package\.
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The SHA\-256 of the package ZIP\.
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).trust'></a>
+
+`trust` [PackageTrust](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageTrust 'DiGi\.Node\.Enums\.PackageTrust')
+
+Who signed the package\.
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).owner'></a>
+
+`owner` [NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser')
+
+The account the package belongs to, or null for a system package\.
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).createdAt'></a>
+
+`createdAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time it was published\.
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).disabledAt'></a>
+
+`disabledAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time it was withdrawn, or null while it is not\.
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).stoppedAt'></a>
+
+`stoppedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the operator stopped it, or null when the operator never did\.
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAdminPackage\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAdminPackage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminPackage 'DiGi\.Node\.Classes\.NodeAdminPackage') class from its JSON representation\.
+
+```csharp
+public NodeAdminPackage(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.CreatedAt'></a>
+
+## NodeAdminPackage\.CreatedAt Property
+
+Gets the time it was published, or null when it is unknown\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> CreatedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.DisabledAt'></a>
+
+## NodeAdminPackage\.DisabledAt Property
+
+Gets the time it was withdrawn, or null while it is not\. A stopped package is withdrawn too\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> DisabledAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.Id'></a>
+
+## NodeAdminPackage\.Id Property
+
+Gets the package\.
+
+```csharp
+public System.Guid Id { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.Name'></a>
+
+## NodeAdminPackage\.Name Property
+
+Gets the name of the package\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.Owner'></a>
+
+## NodeAdminPackage\.Owner Property
+
+Gets the account the package belongs to, or null for a system package\.
+
+```csharp
+public DiGi.Node.Classes.NodeUser? Owner { get; }
+```
+
+#### Property Value
+[NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser')
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.Sha256'></a>
+
+## NodeAdminPackage\.Sha256 Property
+
+Gets the SHA\-256 of the package ZIP, or null when it is unknown\.
+
+```csharp
+public string? Sha256 { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.StoppedAt'></a>
+
+## NodeAdminPackage\.StoppedAt Property
+
+Gets the time the operator stopped it \(04 §5\.1\), or null when the operator never did\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> StoppedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.Trust'></a>
+
+## NodeAdminPackage\.Trust Property
+
+Gets who signed the package\.
+
+```csharp
+public DiGi.Node.Enums.PackageTrust Trust { get; }
+```
+
+#### Property Value
+[PackageTrust](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageTrust 'DiGi\.Node\.Enums\.PackageTrust')
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.Version'></a>
+
+## NodeAdminPackage\.Version Property
+
+Gets the version of the package\.
+
+```csharp
+public string? Version { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminPackagesResult'></a>
+
+## NodeAdminPackagesResult Class
+
+The node packages of the service as the operator sees them\.
+
+```csharp
+public class NodeAdminPackagesResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeAdminPackagesResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAdminPackagesResult.NodeAdminPackagesResult(DiGi.Node.Classes.NodeAdminPackagesResult)'></a>
+
+## NodeAdminPackagesResult\(NodeAdminPackagesResult\) Constructor
+
+Initializes a new instance of the [NodeAdminPackagesResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminPackagesResult 'DiGi\.Node\.Classes\.NodeAdminPackagesResult') class as a copy of another instance\.
+
+```csharp
+public NodeAdminPackagesResult(DiGi.Node.Classes.NodeAdminPackagesResult? nodeAdminPackagesResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminPackagesResult.NodeAdminPackagesResult(DiGi.Node.Classes.NodeAdminPackagesResult).nodeAdminPackagesResult'></a>
+
+`nodeAdminPackagesResult` [NodeAdminPackagesResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminPackagesResult 'DiGi\.Node\.Classes\.NodeAdminPackagesResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeAdminPackagesResult.NodeAdminPackagesResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminPackage_)'></a>
+
+## NodeAdminPackagesResult\(IEnumerable\<NodeAdminPackage\>\) Constructor
+
+Initializes a new instance of the [NodeAdminPackagesResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminPackagesResult 'DiGi\.Node\.Classes\.NodeAdminPackagesResult') class\.
+
+```csharp
+public NodeAdminPackagesResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeAdminPackage>? nodeAdminPackages);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminPackagesResult.NodeAdminPackagesResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminPackage_).nodeAdminPackages'></a>
+
+`nodeAdminPackages` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeAdminPackage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminPackage 'DiGi\.Node\.Classes\.NodeAdminPackage')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The packages\.
+
+<a name='DiGi.Node.Classes.NodeAdminPackagesResult.NodeAdminPackagesResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAdminPackagesResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAdminPackagesResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminPackagesResult 'DiGi\.Node\.Classes\.NodeAdminPackagesResult') class from its JSON representation\.
+
+```csharp
+public NodeAdminPackagesResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminPackagesResult.NodeAdminPackagesResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAdminPackagesResult.NodeAdminPackages'></a>
+
+## NodeAdminPackagesResult\.NodeAdminPackages Property
+
+Gets the packages\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeAdminPackage>? NodeAdminPackages { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeAdminPackage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminPackage 'DiGi\.Node\.Classes\.NodeAdminPackage')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
 <a name='DiGi.Node.Classes.NodeAdminSettingRequest'></a>
 
 ## NodeAdminSettingRequest Class

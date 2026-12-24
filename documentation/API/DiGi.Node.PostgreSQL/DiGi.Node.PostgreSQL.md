@@ -4507,7 +4507,7 @@ The step, or null when it must not run now: the workflow or the step ended, a pr
 
 ## Modify\.StopNodePackageAsync\(this NpgsqlConnection, Guid, string, int, CancellationToken\) Method
 
-"Stop now" of one package \(04 §5\.1, D93\): withdraws it and ends each of its jobs that is not finished, waiting ones included, in one step\. A result of an ended job is refused\.
+"Stop now" of one package \(04 §5\.1, D93\): withdraws it, records the stop \(`stopped_at`, the first one kept\) and ends each of its jobs that is not finished, waiting ones included, in one step\. A result of an ended job is refused\.
 
 ```csharp
 public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeStopResult> StopNodePackageAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid packageId, string? reason, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
@@ -5485,6 +5485,41 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeAdminMachineResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeAdminMachineResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The machines, the oldest first; an empty list when there is none or a table is missing, or null without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeAdminPackagesAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeAdminPackagesAsync\(this NpgsqlConnection, int, CancellationToken\) Method
+
+Reads every package for the operator \(04, operator routes, D92\): the system packages and those of accounts, the withdrawn ones too\. Neither the content of a package nor its manifest, signature or source is read\.
+
+A database that no write has upgraded yet has no column of stops and answers without one: it recorded none.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.Classes.NodeAdminPackage>?> NodeAdminPackagesAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeAdminPackagesAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeAdminPackagesAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeAdminPackagesAsync(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeAdminPackage](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminpackage 'DiGi\.Node\.Classes\.NodeAdminPackage')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The packages ordered by name, then created\_at descending, then id, or an empty list when the table is missing, or null without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Query.NodeAdminWorkflowsAsync(thisNpgsql.NpgsqlConnection,System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_,System.Nullable_System.Guid_,int,int,System.Threading.CancellationToken)'></a>
 

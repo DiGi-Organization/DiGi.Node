@@ -16,7 +16,7 @@ using System.Threading.Tasks;
 namespace DiGi.Node.WebAPI.Classes
 {
     /// <summary>
-    /// The publishing of system packages (<c>POST node/admin/packages</c>, 06 §7) and the withdrawal of a package (<c>POST node/admin/packages/{id}/disable</c>).
+    /// The packages of the service for the operator: their list (<c>GET node/admin/packages</c>, 04, operator routes, D92), the publishing of system packages (<c>POST node/admin/packages</c>, 06 §7) and the withdrawal of a package (<c>POST node/admin/packages/{id}/disable</c>).
     /// <para>Operator only: the <c>key</c> header of <c>NodeAdmin.json</c> decides, and a user session, a personal access token, a machine session or a job token opens nothing here. The key is not what makes a package trusted: the route checks the signature of a release key over the exact bytes of <c>manifest.json</c>, every file hash and every path, so a stolen operator key uploads nothing a machine would run.</para>
     /// </summary>
     [ApiController]
@@ -48,6 +48,30 @@ namespace DiGi.Node.WebAPI.Classes
         }
 
         /// <summary>
+        /// Lists every package: the system packages and those of accounts, the withdrawn ones too, ordered by name and then the newest first. Each carries its id, name, version, SHA-256, trust, owner, time of publishing and the times it was withdrawn and stopped, and nothing of the package itself.
+        /// </summary>
+        /// <param name="key">The operator key, in the header <c>key</c>.</param>
+        /// <param name="cancellationToken">The token that cancels the request.</param>
+        /// <returns>200 with a <see cref="NodeAdminPackagesResult"/>; 401 without the operator key; 503 when the database does not answer.</returns>
+        [HttpGet("", Name = $"{nameof(NodeAdminPackagesController)}_{nameof(GetAsync)}")]
+        [ApiExplorerSettings(IgnoreApi = false)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+        public async Task<IActionResult> GetAsync([FromHeader(Name = "key")] string? key = null, CancellationToken cancellationToken = default)
+        {
+            if (!nodeAdminConfiguration.IsAuthorized(key))
+            {
+                return Denied();
+            }
+
+            List<NodeAdminPackage>? nodeAdminPackages = await nodePostgreSQLConverter.NodeAdminPackagesAsync(cancellationToken: cancellationToken);
+            return nodeAdminPackages is null
+                ? Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds)
+                : Content(Core.Convert.ToSystem_String(new NodeAdminPackagesResult(nodeAdminPackages))!, "application/json");
+        }
+
+        /// <summary>
         /// Publishes a system package: the ZIP, as Base64, and the signature of a release key over the bytes of its <c>manifest.json</c> exactly as they lie in the ZIP (D6). The route checks the size (50 MiB), the signature against the release keys of <c>NodeAdmin.json</c>, the manifest and its canonical form, every file path, size and SHA-256, the runtime API and the capabilities, and stores the ZIP under its SHA-256 with the received manifest bytes.
         /// <para>The same ZIP again answers 200 with the package it already is. A name and version that exist with another ZIP answer 409. Without release keys in the configuration every package is refused.</para>
         /// </summary>
@@ -68,8 +92,7 @@ namespace DiGi.Node.WebAPI.Classes
         {
             if (!nodeAdminConfiguration.IsAuthorized(key))
             {
-                Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "{Type}: a request without a valid operator key was refused.", nameof(NodeAdminPackagesController));
-                return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The operator key is missing or wrong.");
+                return Denied();
             }
 
             if (!Request.HasJsonContentType())
@@ -187,8 +210,7 @@ namespace DiGi.Node.WebAPI.Classes
         {
             if (!nodeAdminConfiguration.IsAuthorized(key))
             {
-                Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "{Type}: a request without a valid operator key was refused.", nameof(NodeAdminPackagesController));
-                return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The operator key is missing or wrong.");
+                return Denied();
             }
 
             if (!Request.HasJsonContentType())
@@ -209,6 +231,16 @@ namespace DiGi.Node.WebAPI.Classes
                 NodeTransitionOutcome.NotFound => Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such package."),
                 _ => Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds),
             };
+        }
+
+        /// <summary>
+        /// Answers a request without a valid operator key. The key that was sent is never logged.
+        /// </summary>
+        /// <returns>A 401.</returns>
+        private NodeErrorContentResult Denied()
+        {
+            Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "{Type}: a request without a valid operator key was refused.", nameof(NodeAdminPackagesController));
+            return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The operator key is missing or wrong.");
         }
 
         /// <summary>

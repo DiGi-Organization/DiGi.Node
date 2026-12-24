@@ -13,7 +13,7 @@ namespace DiGi.Node.PostgreSQL
     public static partial class Modify
     {
         /// <summary>
-        /// "Stop now" of one package (04 §5.1, D93): withdraws it and ends each of its jobs that is not finished, waiting ones included, in one step. A result of an ended job is refused.
+        /// "Stop now" of one package (04 §5.1, D93): withdraws it, records the stop (<c>stopped_at</c>, the first one kept) and ends each of its jobs that is not finished, waiting ones included, in one step. A result of an ended job is refused.
         /// </summary>
         /// <param name="npgsqlConnection">The open connection, outside a transaction.</param>
         /// <param name="packageId">The package.</param>
@@ -48,7 +48,7 @@ namespace DiGi.Node.PostgreSQL
                 await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
             }
 
-            await using (NpgsqlCommand npgsqlCommand = new($"UPDATE {Constants.TableName.Package} SET disabled_at = COALESCE(disabled_at, now()) WHERE id = @id;", npgsqlConnection, npgsqlTransaction))
+            await using (NpgsqlCommand npgsqlCommand = new($"UPDATE {Constants.TableName.Package} SET disabled_at = COALESCE(disabled_at, now()), stopped_at = COALESCE(stopped_at, now()) WHERE id = @id;", npgsqlConnection, npgsqlTransaction))
             {
                 npgsqlCommand.CommandTimeout = commandTimeout;
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("id", NpgsqlDbType.Uuid) { Value = packageId });

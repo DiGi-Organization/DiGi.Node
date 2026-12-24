@@ -90,7 +90,7 @@ Choices made while building where this document left room or two of its rules me
 - **A machine without a specification claims nothing,** like one without a budget, a passed sandbox check or a supported Windows build.
 - **Claim against "Stop now":** a transaction advisory lock, shared in claim, resume and complete and exclusive in a stop, so a stop never misses a job that is being taken.
 - **A stopped job stays stopped:** the stop writes `StoppedByOperator` on its claim row, so a late `complete` of that claim is refused.
-- **A stop of one package** is `package.disabled_at` plus its cancelled jobs; `node.service_stop` holds "everything" only.
+- **A stop of one package** is `package.disabled_at` and `package.stopped_at` plus its cancelled jobs; `node.service_stop` holds "everything" only.
 - **`resume`** also accepts a job still `Claimed` or `Running` with the matching claim id: a machine can restart inside its lease.
 - **The DDL** checks the catalog before `CREATE INDEX` and `ADD COLUMN`, as both lock the table even when they change nothing.
 - **`node.job.workflow_id`** exists already (nullable), because the claim order and the sweep read it; its other workflow columns and the workflow tables came with #10. An existing
@@ -205,6 +205,7 @@ minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5
 | `source` | `text NULL` | C# source of a user package (stage 2/3), kept for audit and re-compilation |
 | `created_by` | `smallint` | `Pipeline`, `User`, `Assistant` (stage 3) |
 | `created_at`, `disabled_at` | `timestamptz` | A disabled package can no longer be queued. Old system versions are disabled by the rules of [06 §5.1](06%20-%20Script%20Execution%20and%20Packages.md#51-how-long-old-versions-stay-usable-d102) (D102). Running jobs finish, unless the operator chooses "Stop now" (D93, [04 §5.1](04%20-%20Node%20Protocol.md#51-stop-now-d93)); queued ones are cancelled by the sweep (§4) |
+| `stopped_at` | `timestamptz NULL` | When the operator first used "Stop now" on this package (D93). The package is withdrawn with it; without this column a stopped package could not be told from a withdrawn one |
 
 ### `node.job`
 | Column | Type | Notes |
