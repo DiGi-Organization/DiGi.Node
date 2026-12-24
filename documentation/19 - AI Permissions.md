@@ -26,7 +26,7 @@ The machine tools of the AI Assistant need a switch per account, **"Assistant ma
 
 - **Who decides:** the **Superuser** for every account. Once organizations exist (track O, out of scope for now, D76), an **Org Admin** decides for the members of their own
   organization, if the Superuser allowed the function there ([22 §4](22%20-%20Organizations%20and%20Permissions.md#4-functions-and-the-permission-rule)). Today there is no admin role below the Superuser, so only the Superuser decides. It is on for their own account first.
-- **Also needed:** the account may use the Assistant at all: the setting "Assistant" per account ([23 §8](23%20-%20Own%20AI%20Models.md#8-who-may-use-an-own-model-d112), D112, issue M2). Until track M builds it, this is `AllowedUserIds` in `Harness.json`. That list means **everyone** when it is empty, so it alone does not protect the
+- **Also needed:** the account may use the Assistant at all: the setting "Assistant" per account ([23 §8](23%20-%20Own%20AI%20Models.md#8-who-may-use-an-own-model-d112), D112, issue M2). It says who may chat, not who may use machines, so it alone does not protect the
   machine tools. Without the switch the tools are not offered to the model, and a call is refused.
 - **`create_node_script`** needs this switch and "May write own scripts" ([06 §4.3](06%20-%20Script%20Execution%20and%20Packages.md#43-who-may-write-scripts-and-the-record-d106)).
 - **The budget** is a limit per account and day for messages and for tokens with DiGi's models. It covers the whole Assistant, because normal chat costs money too. A user's own model has a daily limit of messages instead, and its tokens are not counted against the budget ([23 §7](23%20-%20Own%20AI%20Models.md#7-cost-and-limits)).

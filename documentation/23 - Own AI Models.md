@@ -256,8 +256,8 @@ The assistant's instructions and tool descriptions go to the user's model, so th
   data, names of people who share a machine with the user, and text of their events.
 - **The form says this before the first key is saved,** and the user confirms it: "Your messages and everything the assistant looks up for you go to **Anthropic** under your own contract: GIS data with
   addresses, your machines and jobs, and names of people who share machines with you. DiGi cannot call this data back." The chat panel keeps the short line of §3.
-- **A deviation from the guideline (D120).** `Coding - AI Assistant.md` §9 asks for an allowlist of providers per capability. Here the operator's list of services (`UserProviders`, §4.2) is the only one, and the
-  user chooses within it for all capabilities. The text above replaces the list per capability. Issue M7 changes the guideline. The legal texts come later (D105).
+- **No allowlist of providers per capability (D120).** The operator's list of services (`UserProviders`, §4.2) is the only one, and the
+  user chooses within it for all capabilities. The text above replaces the list per capability. `Coding - AI Assistant.md` §9 records this deviation (issue M7, [DiGi.Maintenance#26](https://github.com/DiGi-Organization/DiGi.Maintenance/issues/26)). The legal texts come later (D105).
 - With way B nothing of the conversation goes to an AI company. It passes DiGi's server, which stores nothing of it and holds the chat in memory as it holds every chat today (§5).
 - DiGi keeps: service, model name, encrypted key, its last four characters, time of adding, last use and last test. All of it is deleted with the connection or the account. The number of messages and tokens per day is kept for 90 days, or until the account is deleted. A row is added to "What DiGi Node collects"
   ([17 §4.1](17%20-%20User%20Information%20and%20Notifications.md#41-what-digi-node-collects-panel)).
