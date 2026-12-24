@@ -16,7 +16,7 @@ using System.Threading.Tasks;
 namespace DiGi.Node.WebAPI.Classes
 {
     /// <summary>
-    /// The publishing of system packages (<c>POST node/admin/packages</c>, 06 §7).
+    /// The publishing of system packages (<c>POST node/admin/packages</c>, 06 §7) and the withdrawal of a package (<c>POST node/admin/packages/{id}/disable</c>).
     /// <para>Operator only: the <c>key</c> header of <c>NodeAdmin.json</c> decides, and a user session, a personal access token, a machine session or a job token opens nothing here. The key is not what makes a package trusted: the route checks the signature of a release key over the exact bytes of <c>manifest.json</c>, every file hash and every path, so a stolen operator key uploads nothing a machine would run.</para>
     /// </summary>
     [ApiController]
@@ -165,6 +165,50 @@ namespace DiGi.Node.WebAPI.Classes
                 default:
                     return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
             }
+        }
+
+        /// <summary>
+        /// Withdraws a package (05, the table <c>node.package</c>): it can no longer be queued or claimed and its waiting jobs are cancelled by the next pass of the sweep, while its running jobs still finish. <c>POST node/admin/packages/{id}/stop</c> is the other way, which ends them too.
+        /// <para>A package that is already withdrawn answers 200.</para>
+        /// </summary>
+        /// <param name="id">The package.</param>
+        /// <param name="jsonObject">The body, a <see cref="NodeReasonRequest"/>.</param>
+        /// <param name="key">The operator key, in the header <c>key</c>.</param>
+        /// <param name="cancellationToken">The token that cancels the request.</param>
+        /// <returns>200 with a <see cref="NodeAdminActionResult"/> that counts no job, because none is ended here; 400 without a usable reason; 401 without the operator key; 404 for no such package; 503 when the database does not answer.</returns>
+        [HttpPost("{id:guid}/disable", Name = $"{nameof(NodeAdminPackagesController)}_{nameof(DisableAsync)}")]
+        [ApiExplorerSettings(IgnoreApi = false)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+        public async Task<IActionResult> DisableAsync([FromRoute] Guid id, [FromBody] JsonObject? jsonObject, [FromHeader(Name = "key")] string? key = null, CancellationToken cancellationToken = default)
+        {
+            if (!nodeAdminConfiguration.IsAuthorized(key))
+            {
+                Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "{Type}: a request without a valid operator key was refused.", nameof(NodeAdminPackagesController));
+                return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The operator key is missing or wrong.");
+            }
+
+            if (!Request.HasJsonContentType())
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
+            }
+
+            string? reason = Query.NodeAdminReasonOfRequest(jsonObject);
+            if (reason is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, $"{nameof(NodeReasonRequest.Reason)} is required, at most {Constants.Default.ReasonMaximumLength} characters, without control characters.");
+            }
+
+            NodeTransitionOutcome nodeTransitionOutcome = await nodePostgreSQLConverter.DisableNodePackageAsync(id, reason, cancellationToken: cancellationToken);
+            return nodeTransitionOutcome switch
+            {
+                NodeTransitionOutcome.Done or NodeTransitionOutcome.Repeated => Content(Core.Convert.ToSystem_String(new NodeAdminActionResult(0, 0))!, "application/json"),
+                NodeTransitionOutcome.NotFound => Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such package."),
+                _ => Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds),
+            };
         }
 
         /// <summary>

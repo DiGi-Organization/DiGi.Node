@@ -209,6 +209,9 @@ namespace DiGi.Node
                 case NodeEventType.OperatorAlarm:
                     return jsonObject.NodeEventDataText("alarm") is string alarm ? $"Operator alarm: {alarm}." : "Operator alarm.";
 
+                case NodeEventType.NodeDisputeCleared:
+                    return $"The operator cleared the dispute mark of {machine_Inline}.";
+
                 case NodeEventType.WorkflowStarted:
                     return $"{workflow} was started{by}.";
 

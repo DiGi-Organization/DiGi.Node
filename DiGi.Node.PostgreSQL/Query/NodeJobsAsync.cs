@@ -30,14 +30,7 @@ namespace DiGi.Node.PostgreSQL
             // A claim whose lease ran out reads as Interrupted, and a cancel request as Canceled or Queued, before the
             // sweep stores it, so a filter reads the stored statuses that can show as the one asked for and keeps only those that do. The queued and running
             // jobs of an account are few, so reading more than asked for before the filter is cheap.
-            short[]? statuses = nodeJobStatus switch
-            {
-                null => null,
-                DiGi.Node.Enums.NodeJobStatus.Interrupted => [(short)DiGi.Node.Enums.NodeJobStatus.Interrupted, (short)DiGi.Node.Enums.NodeJobStatus.Claimed, (short)DiGi.Node.Enums.NodeJobStatus.Running],
-                DiGi.Node.Enums.NodeJobStatus.Queued => [(short)DiGi.Node.Enums.NodeJobStatus.Queued, (short)DiGi.Node.Enums.NodeJobStatus.CancelRequested],
-                DiGi.Node.Enums.NodeJobStatus.Canceled => [(short)DiGi.Node.Enums.NodeJobStatus.Canceled, (short)DiGi.Node.Enums.NodeJobStatus.CancelRequested],
-                DiGi.Node.Enums.NodeJobStatus nodeJobStatus_Temp => [(short)nodeJobStatus_Temp],
-            };
+            short[]? statuses = nodeJobStatus.NodeJobStoredStatuses();
 
             await using NpgsqlCommand npgsqlCommand = new($"SELECT id, user_id, email, package_id, target, node_id, request_id, claimed_node_id, claim_id, NULL::text AS input, memory_limit_mib, status, reason, progress_current, progress_total, progress_message, attempts, NULL::text AS checkpoint, checkpoint_seq, NULL::text AS result, error_type, error_message, claimed_at, interrupted_at, created_at, started_at, finished_at, finished_late, now() AS now FROM {Constants.TableName.Job} WHERE user_id = @user_id AND (@statuses IS NULL OR status = ANY (@statuses)) ORDER BY created_at DESC, id LIMIT @count;", npgsqlConnection);
             npgsqlCommand.CommandTimeout = commandTimeout;

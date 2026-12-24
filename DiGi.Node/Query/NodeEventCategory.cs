@@ -77,6 +77,7 @@ namespace DiGi.Node
                 case NodeEventType.NodeKeyListStale:
                 case NodeEventType.PairingLocked:
                 case NodeEventType.AccountDisconnected:
+                case NodeEventType.NodeDisputeCleared:
                     return Enums.NodeEventCategory.Machines;
 
                 // Limits and retention of the account are told as information; the tray is about the machine.

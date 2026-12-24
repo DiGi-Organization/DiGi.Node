@@ -141,7 +141,8 @@ Choices made while building where this document left room or two of its rules me
 | `accept_shared_jobs` | `boolean NOT NULL DEFAULT false` | The tray's local consent ([15 §3.1](15%20-%20Shared%20Nodes.md#31-consent-at-the-machine)). **Set to `true` only by a consent signed with the node key** ([04 §2.6](04%20-%20Node%20Protocol.md#26-actions-that-need-the-node-key)); the heartbeat can only set it to `false`. Shown to members, never set by the server on its own |
 | `down_kbps`, `rtt_ms` | `int NULL` | Measured by the tray, from the heartbeat ([16 §8.3](16%20-%20Interruptions%20and%20Slow%20Networks.md#83-the-broker-on-a-slow-or-broken-link)) |
 | `last_seen_at` | `timestamptz NULL` | |
-| `disputed_at`, `disputed_job_id` | `timestamptz NULL`, `uuid NULL` | Set when a server spot check disagreed with this machine's results (D38); the machine is left out of "any of my machines" and "any machine I can use" until the owner clears it |
+| `disputed_at`, `disputed_job_id` | `timestamptz NULL`, `uuid NULL` | Set when a server spot check disagreed with this machine's results (D38); the machine is left out of "any of my machines" and "any machine I can use" until the owner or the operator clears it |
+| `disputed_evidence` | `jsonb NULL` | The buildings that differed, the machine's value, the server's value and the tolerance ([07 §6](07%20-%20Security.md#6-result-integrity)); cleared with the mark |
 | `last_ip_country` | `text NULL` | Coarse location only; never the IP itself (privacy) |
 | `created_at`, `revoked_at` | `timestamptz` | |
 

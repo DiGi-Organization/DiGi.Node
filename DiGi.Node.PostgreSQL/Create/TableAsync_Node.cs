@@ -64,10 +64,13 @@ namespace DiGi.Node.PostgreSQL
                     last_seen_at timestamptz,
                     disputed_at timestamptz,
                     disputed_job_id uuid,
+                    disputed_evidence jsonb,
                     last_ip_country text,
                     created_at timestamptz NOT NULL DEFAULT now(),
                     revoked_at timestamptz
                 ) WITH (fillfactor = 70);
+
+                ALTER TABLE {Constants.TableName.Node} ADD COLUMN IF NOT EXISTS disputed_evidence jsonb;
 
                 CREATE INDEX IF NOT EXISTS {Constants.IndexName.NodeUser} ON {Constants.TableName.Node} (user_id);";
 

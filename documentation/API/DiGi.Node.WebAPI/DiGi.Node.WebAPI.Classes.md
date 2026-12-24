@@ -386,11 +386,244 @@ public System.Collections.Generic.List<DiGi.Node.Classes.PackageKey>? ReleaseKey
 #### Property Value
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.PackageKey](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagekey 'DiGi\.Node\.Classes\.PackageKey')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminJobsController'></a>
+
+## NodeAdminJobsController Class
+
+The jobs and workflows of every account for the operator \(`node/admin/jobs`, 04, operator routes, D92\)\. No input, result, log or error message is read, because each of them can quote data\.
+
+Operator only: the `key` header of `NodeAdmin.json` decides, and a user session, a personal access token, a machine session or a job token opens nothing here. The route works while the node features are off and while the service is stopped.
+
+```csharp
+public class NodeAdminJobsController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeAdminJobsController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminJobsController.NodeAdminJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration)'></a>
+
+## NodeAdminJobsController\(NodeServiceState, NodePostgreSQLConverter, NodeAdminConfiguration\) Constructor
+
+Initializes a new instance of the [NodeAdminJobsController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeAdminJobsController 'DiGi\.Node\.WebAPI\.Classes\.NodeAdminJobsController') class\.
+
+```csharp
+public NodeAdminJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeAdminConfiguration nodeAdminConfiguration);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminJobsController.NodeAdminJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminJobsController.NodeAdminJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminJobsController.NodeAdminJobsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration).nodeAdminConfiguration'></a>
+
+`nodeAdminConfiguration` [NodeAdminConfiguration](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeAdminConfiguration 'DiGi\.Node\.WebAPI\.Classes\.NodeAdminConfiguration')
+
+The key of the operator routes\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminJobsController.GetAsync(System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_int_,string,System.Threading.CancellationToken)'></a>
+
+## NodeAdminJobsController\.GetAsync\(Nullable\<int\>, Nullable\<Guid\>, Nullable\<int\>, string, CancellationToken\) Method
+
+Lists the jobs and the workflows of every account, newest first: account, script, machine, state, times and error type\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetAsync(System.Nullable<int> state=null, System.Nullable<System.Guid> nodeId=null, System.Nullable<int> take=null, string? key=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminJobsController.GetAsync(System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_int_,string,System.Threading.CancellationToken).state'></a>
+
+`state` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+Only jobs and workflows in this state, a [DiGi\.Node\.Enums\.NodeJobStatus](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobstatus 'DiGi\.Node\.Enums\.NodeJobStatus') number; the workflow states share the numbers, and a state no workflow has gives none\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminJobsController.GetAsync(System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_int_,string,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+Only jobs and workflows of this machine\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminJobsController.GetAsync(System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_int_,string,System.Threading.CancellationToken).take'></a>
+
+`take` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The largest number of jobs, and of workflows, to return\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminJobsController.GetAsync(System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_int_,string,System.Threading.CancellationToken).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The operator key, in the header `key`\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminJobsController.GetAsync(System.Nullable_int_,System.Nullable_System.Guid_,System.Nullable_int_,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeAdminJobsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminjobsresult 'DiGi\.Node\.Classes\.NodeAdminJobsResult'); 400 for a state that is none; 401 without the operator key; 503 when the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController'></a>
+
+## NodeAdminNodesController Class
+
+The machines of the service for the operator \(`node/admin/nodes`, 04, operator routes, D92\) and the clearing of a dispute mark \(07 §6\)\.
+
+Operator only: the `key` header of `NodeAdmin.json` decides, and a user session, a personal access token, a machine session or a job token opens nothing here. The routes work while the node features are off and while the service is stopped.
+
+```csharp
+public class NodeAdminNodesController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeAdminNodesController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.NodeAdminNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSettingCache,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider)'></a>
+
+## NodeAdminNodesController\(NodeServiceState, NodePostgreSQLConverter, NodeSettingCache, NodeAdminConfiguration, NodeHeartbeatSignal, TimeProvider\) Constructor
+
+Initializes a new instance of the [NodeAdminNodesController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeAdminNodesController 'DiGi\.Node\.WebAPI\.Classes\.NodeAdminNodesController') class\.
+
+```csharp
+public NodeAdminNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeSettingCache nodeSettingCache, DiGi.Node.WebAPI.Classes.NodeAdminConfiguration nodeAdminConfiguration, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, System.TimeProvider timeProvider);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.NodeAdminNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSettingCache,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.NodeAdminNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSettingCache,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.NodeAdminNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSettingCache,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider).nodeSettingCache'></a>
+
+`nodeSettingCache` [NodeSettingCache](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSettingCache 'DiGi\.Node\.WebAPI\.Classes\.NodeSettingCache')
+
+The settings for everybody, kept in memory\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.NodeAdminNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSettingCache,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider).nodeAdminConfiguration'></a>
+
+`nodeAdminConfiguration` [NodeAdminConfiguration](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeAdminConfiguration 'DiGi\.Node\.WebAPI\.Classes\.NodeAdminConfiguration')
+
+The key of the operator routes\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.NodeAdminNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSettingCache,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider).nodeHeartbeatSignal'></a>
+
+`nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
+
+The held heartbeats, which count as hearing from a machine\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.NodeAdminNodesController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeSettingCache,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.TimeProvider).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock of the service\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.ClearDisputeAsync(System.Guid,System.Text.Json.Nodes.JsonObject,string,System.Threading.CancellationToken)'></a>
+
+## NodeAdminNodesController\.ClearDisputeAsync\(Guid, JsonObject, string, CancellationToken\) Method
+
+Clears the dispute mark of a machine, the third one within 30 days included, and tells its owners \(07 §6\)\. A machine without a mark answers 200 and nobody is told\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> ClearDisputeAsync(System.Guid id, System.Text.Json.Nodes.JsonObject? jsonObject, string? key=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.ClearDisputeAsync(System.Guid,System.Text.Json.Nodes.JsonObject,string,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.ClearDisputeAsync(System.Guid,System.Text.Json.Nodes.JsonObject,string,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeReasonRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodereasonrequest 'DiGi\.Node\.Classes\.NodeReasonRequest')\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.ClearDisputeAsync(System.Guid,System.Text.Json.Nodes.JsonObject,string,System.Threading.CancellationToken).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The operator key, in the header `key`\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.ClearDisputeAsync(System.Guid,System.Text.Json.Nodes.JsonObject,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeAdminActionResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminactionresult 'DiGi\.Node\.Classes\.NodeAdminActionResult') whose machine count is 1 when a mark was cleared; 400 without a usable reason; 401 without the operator key; 404 for no machine or a removed one; 503 when the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.Denied()'></a>
+
+## NodeAdminNodesController\.Denied\(\) Method
+
+Answers a request without a valid operator key\. The key that was sent is never logged\.
+
+```csharp
+private DiGi.Node.WebAPI.Classes.NodeErrorContentResult Denied();
+```
+
+#### Returns
+[NodeErrorContentResult](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeErrorContentResult 'DiGi\.Node\.WebAPI\.Classes\.NodeErrorContentResult')  
+A 401\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.GetAsync(string,System.Threading.CancellationToken)'></a>
+
+## NodeAdminNodesController\.GetAsync\(string, CancellationToken\) Method
+
+Lists every machine that was not removed: its name, owners, derived status, tray version, the time it was last heard from, and the dispute mark with its evidence\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetAsync(string? key=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.GetAsync(string,System.Threading.CancellationToken).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The operator key, in the header `key`\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController.GetAsync(string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeAdminNodesResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminnodesresult 'DiGi\.Node\.Classes\.NodeAdminNodesResult'); 401 without the operator key; 503 when the database does not answer\.
+
 <a name='DiGi.Node.WebAPI.Classes.NodeAdminPackagesController'></a>
 
 ## NodeAdminPackagesController Class
 
-The publishing of system packages \(`POST node/admin/packages`, 06 §7\)\.
+The publishing of system packages \(`POST node/admin/packages`, 06 §7\) and the withdrawal of a package \(`POST node/admin/packages/{id}/disable`\)\.
 
 Operator only: the `key` header of `NodeAdmin.json` decides, and a user session, a personal access token, a machine session or a job token opens nothing here. The key is not what makes a package trusted: the route checks the signature of a release key over the exact bytes of `manifest.json`, every file hash and every path, so a stolen operator key uploads nothing a machine would run.
 
@@ -430,6 +663,47 @@ The key of the operator routes and the release keys\.
 
 The clock\.
 ### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminPackagesController.DisableAsync(System.Guid,System.Text.Json.Nodes.JsonObject,string,System.Threading.CancellationToken)'></a>
+
+## NodeAdminPackagesController\.DisableAsync\(Guid, JsonObject, string, CancellationToken\) Method
+
+Withdraws a package \(05, the table `node.package`\): it can no longer be queued or claimed and its waiting jobs are cancelled by the next pass of the sweep, while its running jobs still finish\. `POST node/admin/packages/{id}/stop` is the other way, which ends them too\.
+
+A package that is already withdrawn answers 200.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> DisableAsync(System.Guid id, System.Text.Json.Nodes.JsonObject? jsonObject, string? key=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminPackagesController.DisableAsync(System.Guid,System.Text.Json.Nodes.JsonObject,string,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The package\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminPackagesController.DisableAsync(System.Guid,System.Text.Json.Nodes.JsonObject,string,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The body, a [DiGi\.Node\.Classes\.NodeReasonRequest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodereasonrequest 'DiGi\.Node\.Classes\.NodeReasonRequest')\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminPackagesController.DisableAsync(System.Guid,System.Text.Json.Nodes.JsonObject,string,System.Threading.CancellationToken).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The operator key, in the header `key`\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminPackagesController.DisableAsync(System.Guid,System.Text.Json.Nodes.JsonObject,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeAdminActionResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminactionresult 'DiGi\.Node\.Classes\.NodeAdminActionResult') that counts no job, because none is ended here; 400 without a usable reason; 401 without the operator key; 404 for no such package; 503 when the database does not answer\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeAdminPackagesController.PostAsync(System.Text.Json.Nodes.JsonObject,string,System.Threading.CancellationToken)'></a>
 

@@ -3,6 +3,126 @@
 ## DiGi\.Node\.PostgreSQL\.Classes Namespace
 ### Classes
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult'></a>
+
+## NodeAdminMachineResult Class
+
+One machine with what the operator list is made of: the machine, its owners, the jobs it holds and the evidence of its dispute mark \(04, operator routes, D92\)\.
+
+```csharp
+public class NodeAdminMachineResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeAdminMachineResult
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult.NodeAdminMachineResult(DiGi.Node.Classes.Node,System.Collections.Generic.List_DiGi.Node.Classes.NodeUser_,System.Collections.Generic.List_DiGi.Node.Classes.NodeJob_,System.Nullable_System.Guid_,string)'></a>
+
+## NodeAdminMachineResult\(Node, List\<NodeUser\>, List\<NodeJob\>, Nullable\<Guid\>, string\) Constructor
+
+Initializes a new instance of the [NodeAdminMachineResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeAdminMachineResult') class\.
+
+```csharp
+public NodeAdminMachineResult(DiGi.Node.Classes.Node node, System.Collections.Generic.List<DiGi.Node.Classes.NodeUser>? owners, System.Collections.Generic.List<DiGi.Node.Classes.NodeJob>? nodeJobs, System.Nullable<System.Guid> disputedJobId, string? disputeEvidenceJson);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult.NodeAdminMachineResult(DiGi.Node.Classes.Node,System.Collections.Generic.List_DiGi.Node.Classes.NodeUser_,System.Collections.Generic.List_DiGi.Node.Classes.NodeJob_,System.Nullable_System.Guid_,string).node'></a>
+
+`node` [DiGi\.Node\.Classes\.Node](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.node 'DiGi\.Node\.Classes\.Node')
+
+The machine as the server holds it\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult.NodeAdminMachineResult(DiGi.Node.Classes.Node,System.Collections.Generic.List_DiGi.Node.Classes.NodeUser_,System.Collections.Generic.List_DiGi.Node.Classes.NodeJob_,System.Nullable_System.Guid_,string).owners'></a>
+
+`owners` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The accounts that own the machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult.NodeAdminMachineResult(DiGi.Node.Classes.Node,System.Collections.Generic.List_DiGi.Node.Classes.NodeUser_,System.Collections.Generic.List_DiGi.Node.Classes.NodeJob_,System.Nullable_System.Guid_,string).nodeJobs'></a>
+
+`nodeJobs` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The jobs the machine holds, interrupted ones included, without their input, result and messages\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult.NodeAdminMachineResult(DiGi.Node.Classes.Node,System.Collections.Generic.List_DiGi.Node.Classes.NodeUser_,System.Collections.Generic.List_DiGi.Node.Classes.NodeJob_,System.Nullable_System.Guid_,string).disputedJobId'></a>
+
+`disputedJobId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The job whose result was disputed, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult.NodeAdminMachineResult(DiGi.Node.Classes.Node,System.Collections.Generic.List_DiGi.Node.Classes.NodeUser_,System.Collections.Generic.List_DiGi.Node.Classes.NodeJob_,System.Nullable_System.Guid_,string).disputeEvidenceJson'></a>
+
+`disputeEvidenceJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The evidence of the dispute as JSON, or null\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult.DisputedJobId'></a>
+
+## NodeAdminMachineResult\.DisputedJobId Property
+
+Gets the job whose result was disputed, or null\.
+
+```csharp
+public System.Nullable<System.Guid> DisputedJobId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult.DisputeEvidenceJson'></a>
+
+## NodeAdminMachineResult\.DisputeEvidenceJson Property
+
+Gets the evidence of the dispute as JSON, or null\.
+
+```csharp
+public string? DisputeEvidenceJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult.Node'></a>
+
+## NodeAdminMachineResult\.Node Property
+
+Gets the machine as the server holds it\.
+
+```csharp
+public DiGi.Node.Classes.Node Node { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Classes\.Node](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.node 'DiGi\.Node\.Classes\.Node')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult.NodeJobs'></a>
+
+## NodeAdminMachineResult\.NodeJobs Property
+
+Gets the jobs the machine holds, interrupted ones included\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeJob> NodeJobs { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult.Owners'></a>
+
+## NodeAdminMachineResult\.Owners Property
+
+Gets the accounts that own the machine\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeUser> Owners { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodeAlarmRaiseResult'></a>
 
 ## NodeAlarmRaiseResult Class
@@ -1501,7 +1621,7 @@ public string? PublicKey { get; }
 
 ## NodePostgreSQLConverter Class
 
-The actions of the operator routes that are not a stop of the service: the disconnection of an account and the lookup of a published package \(04 §5\.2, 06 §7\)\. The stops themselves are in the sweep half of this class\.
+The reads and actions of the operator routes that are not a stop of the service: the machine and job lists, the clearing of a dispute, the withdrawal of a package, the disconnection of an account and the lookup of a published package \(04, operator routes; 04 §5\.2, 06 §7\)\. The stops themselves are in the sweep half of this class\.
 
 ```csharp
 public class NodePostgreSQLConverter : DiGi.PostgreSQL.Classes.PostgreSQLConverter<DiGi.Node.Classes.Node>, DiGi.Node.PostgreSQL.Interfaces.INodePostgreSQLConverter, DiGi.PostgreSQL.Interfaces.IPostgreSQLConverter, DiGi.PostgreSQL.Interfaces.IPostgreSQLObject, DiGi.Core.Interfaces.IObject
@@ -1935,6 +2055,45 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeClaimResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeClaimResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeClaimResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the claim, and the job when one was given\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClearNodeDisputeAsync(System.Guid,string,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.ClearNodeDisputeAsync\(Guid, string, int, CancellationToken\) Method
+
+Clears the dispute mark of a machine for the operator and tells its owners\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome> ClearNodeDisputeAsync(System.Guid nodeId, string? reason, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClearNodeDisputeAsync(System.Guid,string,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClearNodeDisputeAsync(System.Guid,string,int,System.Threading.CancellationToken).reason'></a>
+
+`reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Why the operator clears the mark\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClearNodeDisputeAsync(System.Guid,string,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ClearNodeDisputeAsync(System.Guid,string,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the request\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CloseNodeAlarmAsync(string,int,System.Threading.CancellationToken)'></a>
 
@@ -2474,6 +2633,45 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The number of rows removed, or \-1 without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DisableNodePackageAsync(System.Guid,string,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.DisableNodePackageAsync\(Guid, string, int, CancellationToken\) Method
+
+Withdraws a package for the operator; its running jobs finish\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome> DisableNodePackageAsync(System.Guid packageId, string? reason, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DisableNodePackageAsync(System.Guid,string,int,System.Threading.CancellationToken).packageId'></a>
+
+`packageId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The package\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DisableNodePackageAsync(System.Guid,string,int,System.Threading.CancellationToken).reason'></a>
+
+`reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Why the operator withdraws it\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DisableNodePackageAsync(System.Guid,string,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DisableNodePackageAsync(System.Guid,string,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What became of the request\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DisableOutdatedNodePackagesAsync(System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
 
@@ -3616,6 +3814,135 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The serial, 0 when no grant was written yet; null when the table is missing or without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminJobsAsync(System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_System.Guid_,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeAdminJobsAsync\(Nullable\<NodeJobStatus\>, Nullable\<Guid\>, int, Nullable\<DateTimeOffset\>, int, CancellationToken\) Method
+
+Reads the jobs of every account for the operator, newest first\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.Classes.NodeAdminJob>?> NodeAdminJobsAsync(System.Nullable<DiGi.Node.Enums.NodeJobStatus> nodeJobStatus=null, System.Nullable<System.Guid> nodeId=null, int count=100, System.Nullable<System.DateTimeOffset> graceEndsAt=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminJobsAsync(System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_System.Guid_,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).nodeJobStatus'></a>
+
+`nodeJobStatus` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[DiGi\.Node\.Enums\.NodeJobStatus](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobstatus 'DiGi\.Node\.Enums\.NodeJobStatus')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+Only jobs that read as this status, or null for any\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminJobsAsync(System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_System.Guid_,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+Only jobs of this machine, or null for any\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminJobsAsync(System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_System.Guid_,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).count'></a>
+
+`count` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The largest number of jobs to return\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminJobsAsync(System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_System.Guid_,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).graceEndsAt'></a>
+
+`graceEndsAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The end of the grace after a start of the server, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminJobsAsync(System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_System.Guid_,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminJobsAsync(System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_System.Guid_,int,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeAdminJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminjob 'DiGi\.Node\.Classes\.NodeAdminJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The jobs; null without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminMachineResultsAsync(System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeAdminMachineResultsAsync\(Nullable\<DateTimeOffset\>, int, CancellationToken\) Method
+
+Reads every machine that was not removed, for the operator\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult>?> NodeAdminMachineResultsAsync(System.Nullable<System.DateTimeOffset> graceEndsAt=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminMachineResultsAsync(System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).graceEndsAt'></a>
+
+`graceEndsAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The end of the grace after a start of the server, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminMachineResultsAsync(System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminMachineResultsAsync(System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeAdminMachineResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeAdminMachineResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeAdminMachineResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The machines, the oldest first; null without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminWorkflowsAsync(System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_,System.Nullable_System.Guid_,int,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeAdminWorkflowsAsync\(Nullable\<NodeWorkflowStatus\>, Nullable\<Guid\>, int, int, CancellationToken\) Method
+
+Reads the workflows of every account for the operator, newest first\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.Classes.NodeAdminWorkflow>?> NodeAdminWorkflowsAsync(System.Nullable<DiGi.Node.Enums.NodeWorkflowStatus> nodeWorkflowStatus=null, System.Nullable<System.Guid> nodeId=null, int count=100, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminWorkflowsAsync(System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_,System.Nullable_System.Guid_,int,int,System.Threading.CancellationToken).nodeWorkflowStatus'></a>
+
+`nodeWorkflowStatus` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[DiGi\.Node\.Enums\.NodeWorkflowStatus](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodeworkflowstatus 'DiGi\.Node\.Enums\.NodeWorkflowStatus')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+Only workflows in this status, or null for any\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminWorkflowsAsync(System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_,System.Nullable_System.Guid_,int,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+Only workflows of this machine, or null for any\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminWorkflowsAsync(System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_,System.Nullable_System.Guid_,int,int,System.Threading.CancellationToken).count'></a>
+
+`count` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The largest number of workflows to return\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminWorkflowsAsync(System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_,System.Nullable_System.Guid_,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAdminWorkflowsAsync(System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_,System.Nullable_System.Guid_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeAdminWorkflow](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminworkflow 'DiGi\.Node\.Classes\.NodeAdminWorkflow')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The workflows; null without a connection\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAlarmsAsync(int,System.Threading.CancellationToken)'></a>
 

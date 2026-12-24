@@ -601,6 +601,12 @@ A workflow was cancelled, not by its owner\.
 
 For ten minutes no job of a workflow has been on a machine, and no machine could start one\.
 
+<a name='DiGi.Node.Enums.NodeEventType.NodeDisputeCleared'></a>
+
+`NodeDisputeCleared` 45
+
+The operator cleared the dispute mark of a machine\.
+
 <a name='DiGi.Node.Enums.NodeFit'></a>
 
 ## NodeFit Enum

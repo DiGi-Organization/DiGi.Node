@@ -232,5 +232,10 @@ namespace DiGi.Node.Enums
         /// For ten minutes no job of a workflow has been on a machine, and no machine could start one.
         /// </summary>
         [Description("Workflow stuck")] WorkflowStuck = 44,
+
+        /// <summary>
+        /// The operator cleared the dispute mark of a machine.
+        /// </summary>
+        [Description("Dispute mark cleared")] NodeDisputeCleared = 45,
     }
 }

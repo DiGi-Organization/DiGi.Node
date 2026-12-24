@@ -1612,6 +1612,763 @@ public int NodeCount { get; }
 #### Property Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+<a name='DiGi.Node.Classes.NodeAdminJob'></a>
+
+## NodeAdminJob Class
+
+One job as the operator sees it \(04, operator routes, D92\)\. It holds no input, result, log, progress text or error message, because each of them can quote data\.
+
+```csharp
+public class NodeAdminJob : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeAdminJob
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(DiGi.Node.Classes.NodeAdminJob)'></a>
+
+## NodeAdminJob\(NodeAdminJob\) Constructor
+
+Initializes a new instance of the [NodeAdminJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminJob 'DiGi\.Node\.Classes\.NodeAdminJob') class as a copy of another instance\.
+
+```csharp
+public NodeAdminJob(DiGi.Node.Classes.NodeAdminJob? nodeAdminJob);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(DiGi.Node.Classes.NodeAdminJob).nodeAdminJob'></a>
+
+`nodeAdminJob` [NodeAdminJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminJob 'DiGi\.Node\.Classes\.NodeAdminJob')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_)'></a>
+
+## NodeAdminJob\(Guid, int, string, string, string, Nullable\<Guid\>, string, NodeJobStatus, NodeJobReason, string, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<Guid\>\) Constructor
+
+Initializes a new instance of the [NodeAdminJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminJob 'DiGi\.Node\.Classes\.NodeAdminJob') class\.
+
+```csharp
+public NodeAdminJob(System.Guid id, int userId, string? email, string? packageName, string? packageVersion, System.Nullable<System.Guid> nodeId, string? machineName, DiGi.Node.Enums.NodeJobStatus status, DiGi.Node.Enums.NodeJobReason reason, string? errorType, System.Nullable<System.DateTimeOffset> createdAt, System.Nullable<System.DateTimeOffset> claimedAt, System.Nullable<System.DateTimeOffset> startedAt, System.Nullable<System.DateTimeOffset> finishedAt, System.Nullable<System.Guid> workflowId);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The users\.id of the account that queued the job\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_).email'></a>
+
+`email` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The email of that account\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_).packageName'></a>
+
+`packageName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the script\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_).packageVersion'></a>
+
+`packageVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the script\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine that claimed the job, or else the machine it names\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_).machineName'></a>
+
+`machineName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of that machine\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_).status'></a>
+
+`status` [NodeJobStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobStatus 'DiGi\.Node\.Enums\.NodeJobStatus')
+
+The state of the job\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_).reason'></a>
+
+`reason` [NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+Why the job is in that state\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_).errorType'></a>
+
+`errorType` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The type of the error of a failed job\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_).createdAt'></a>
+
+`createdAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the job was queued\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_).claimedAt'></a>
+
+`claimedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the job was claimed\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_).startedAt'></a>
+
+`startedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the job started\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_).finishedAt'></a>
+
+`finishedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the job ended\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_).workflowId'></a>
+
+`workflowId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The workflow the job belongs to\.
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAdminJob\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAdminJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminJob 'DiGi\.Node\.Classes\.NodeAdminJob') class from its JSON representation\.
+
+```csharp
+public NodeAdminJob(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeAdminJob(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAdminJob.ClaimedAt'></a>
+
+## NodeAdminJob\.ClaimedAt Property
+
+Gets the time the job was claimed, or null\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> ClaimedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminJob.CreatedAt'></a>
+
+## NodeAdminJob\.CreatedAt Property
+
+Gets the time the job was queued\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> CreatedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminJob.Email'></a>
+
+## NodeAdminJob\.Email Property
+
+Gets the email of that account\.
+
+```csharp
+public string? Email { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminJob.ErrorType'></a>
+
+## NodeAdminJob\.ErrorType Property
+
+Gets the type of the error of a failed job, or null\.
+
+```csharp
+public string? ErrorType { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminJob.FinishedAt'></a>
+
+## NodeAdminJob\.FinishedAt Property
+
+Gets the time the job ended, or null\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> FinishedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminJob.Id'></a>
+
+## NodeAdminJob\.Id Property
+
+Gets the job\.
+
+```csharp
+public System.Guid Id { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeAdminJob.MachineName'></a>
+
+## NodeAdminJob\.MachineName Property
+
+Gets the name of that machine, or null\.
+
+```csharp
+public string? MachineName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminJob.NodeId'></a>
+
+## NodeAdminJob\.NodeId Property
+
+Gets the machine that claimed the job, or else the machine it names, or null\.
+
+```csharp
+public System.Nullable<System.Guid> NodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminJob.PackageName'></a>
+
+## NodeAdminJob\.PackageName Property
+
+Gets the name of the script\.
+
+```csharp
+public string? PackageName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminJob.PackageVersion'></a>
+
+## NodeAdminJob\.PackageVersion Property
+
+Gets the version of the script\.
+
+```csharp
+public string? PackageVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminJob.Reason'></a>
+
+## NodeAdminJob\.Reason Property
+
+Gets why the job is in that state\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobReason Reason { get; }
+```
+
+#### Property Value
+[NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+<a name='DiGi.Node.Classes.NodeAdminJob.StartedAt'></a>
+
+## NodeAdminJob\.StartedAt Property
+
+Gets the time the job started, or null\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> StartedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminJob.Status'></a>
+
+## NodeAdminJob\.Status Property
+
+Gets the state of the job\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobStatus Status { get; }
+```
+
+#### Property Value
+[NodeJobStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobStatus 'DiGi\.Node\.Enums\.NodeJobStatus')
+
+<a name='DiGi.Node.Classes.NodeAdminJob.UserId'></a>
+
+## NodeAdminJob\.UserId Property
+
+Gets the users\.id of the account that queued the job\.
+
+```csharp
+public int UserId { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeAdminJob.WorkflowId'></a>
+
+## NodeAdminJob\.WorkflowId Property
+
+Gets the workflow the job belongs to, or null\.
+
+```csharp
+public System.Nullable<System.Guid> WorkflowId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminJobsResult'></a>
+
+## NodeAdminJobsResult Class
+
+The jobs and the workflows of the service as the operator sees them\.
+
+```csharp
+public class NodeAdminJobsResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeAdminJobsResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAdminJobsResult.NodeAdminJobsResult(DiGi.Node.Classes.NodeAdminJobsResult)'></a>
+
+## NodeAdminJobsResult\(NodeAdminJobsResult\) Constructor
+
+Initializes a new instance of the [NodeAdminJobsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminJobsResult 'DiGi\.Node\.Classes\.NodeAdminJobsResult') class as a copy of another instance\.
+
+```csharp
+public NodeAdminJobsResult(DiGi.Node.Classes.NodeAdminJobsResult? nodeAdminJobsResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminJobsResult.NodeAdminJobsResult(DiGi.Node.Classes.NodeAdminJobsResult).nodeAdminJobsResult'></a>
+
+`nodeAdminJobsResult` [NodeAdminJobsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminJobsResult 'DiGi\.Node\.Classes\.NodeAdminJobsResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeAdminJobsResult.NodeAdminJobsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminJob_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminWorkflow_)'></a>
+
+## NodeAdminJobsResult\(IEnumerable\<NodeAdminJob\>, IEnumerable\<NodeAdminWorkflow\>\) Constructor
+
+Initializes a new instance of the [NodeAdminJobsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminJobsResult 'DiGi\.Node\.Classes\.NodeAdminJobsResult') class\.
+
+```csharp
+public NodeAdminJobsResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeAdminJob>? nodeAdminJobs, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeAdminWorkflow>? nodeAdminWorkflows);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminJobsResult.NodeAdminJobsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminJob_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminWorkflow_).nodeAdminJobs'></a>
+
+`nodeAdminJobs` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeAdminJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminJob 'DiGi\.Node\.Classes\.NodeAdminJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The jobs, newest first\.
+
+<a name='DiGi.Node.Classes.NodeAdminJobsResult.NodeAdminJobsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminJob_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminWorkflow_).nodeAdminWorkflows'></a>
+
+`nodeAdminWorkflows` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeAdminWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminWorkflow 'DiGi\.Node\.Classes\.NodeAdminWorkflow')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The workflows, newest first\.
+
+<a name='DiGi.Node.Classes.NodeAdminJobsResult.NodeAdminJobsResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAdminJobsResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAdminJobsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminJobsResult 'DiGi\.Node\.Classes\.NodeAdminJobsResult') class from its JSON representation\.
+
+```csharp
+public NodeAdminJobsResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminJobsResult.NodeAdminJobsResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAdminJobsResult.NodeAdminJobs'></a>
+
+## NodeAdminJobsResult\.NodeAdminJobs Property
+
+Gets the jobs, newest first\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeAdminJob>? NodeAdminJobs { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeAdminJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminJob 'DiGi\.Node\.Classes\.NodeAdminJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminJobsResult.NodeAdminWorkflows'></a>
+
+## NodeAdminJobsResult\.NodeAdminWorkflows Property
+
+Gets the workflows, newest first\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeAdminWorkflow>? NodeAdminWorkflows { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeAdminWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminWorkflow 'DiGi\.Node\.Classes\.NodeAdminWorkflow')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminNode'></a>
+
+## NodeAdminNode Class
+
+One machine as the operator sees it \(04, operator routes, D92\): who owns it, whether it can be reached, and the mark of a disputed result with its evidence\.
+
+```csharp
+public class NodeAdminNode : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeAdminNode
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAdminNode.NodeAdminNode(DiGi.Node.Classes.NodeAdminNode)'></a>
+
+## NodeAdminNode\(NodeAdminNode\) Constructor
+
+Initializes a new instance of the [NodeAdminNode](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminNode 'DiGi\.Node\.Classes\.NodeAdminNode') class as a copy of another instance\.
+
+```csharp
+public NodeAdminNode(DiGi.Node.Classes.NodeAdminNode? nodeAdminNode);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminNode.NodeAdminNode(DiGi.Node.Classes.NodeAdminNode).nodeAdminNode'></a>
+
+`nodeAdminNode` [NodeAdminNode](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminNode 'DiGi\.Node\.Classes\.NodeAdminNode')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeAdminNode.NodeAdminNode(System.Guid,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeUser_,DiGi.Node.Enums.NodeStatus,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_,string)'></a>
+
+## NodeAdminNode\(Guid, string, IEnumerable\<NodeUser\>, NodeStatus, string, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<Guid\>, string\) Constructor
+
+Initializes a new instance of the [NodeAdminNode](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminNode 'DiGi\.Node\.Classes\.NodeAdminNode') class\.
+
+```csharp
+public NodeAdminNode(System.Guid id, string? name, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeUser>? owners, DiGi.Node.Enums.NodeStatus status, string? appVersion, System.Nullable<System.DateTimeOffset> lastSeenAt, System.Nullable<System.DateTimeOffset> disputedAt, System.Nullable<System.Guid> disputedJobId, string? disputeEvidenceJson);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminNode.NodeAdminNode(System.Guid,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeUser_,DiGi.Node.Enums.NodeStatus,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_,string).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+<a name='DiGi.Node.Classes.NodeAdminNode.NodeAdminNode(System.Guid,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeUser_,DiGi.Node.Enums.NodeStatus,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_,string).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the machine\.
+
+<a name='DiGi.Node.Classes.NodeAdminNode.NodeAdminNode(System.Guid,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeUser_,DiGi.Node.Enums.NodeStatus,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_,string).owners'></a>
+
+`owners` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The accounts that own the machine\.
+
+<a name='DiGi.Node.Classes.NodeAdminNode.NodeAdminNode(System.Guid,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeUser_,DiGi.Node.Enums.NodeStatus,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_,string).status'></a>
+
+`status` [NodeStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus 'DiGi\.Node\.Enums\.NodeStatus')
+
+The derived status of the machine\.
+
+<a name='DiGi.Node.Classes.NodeAdminNode.NodeAdminNode(System.Guid,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeUser_,DiGi.Node.Enums.NodeStatus,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_,string).appVersion'></a>
+
+`appVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the tray application\.
+
+<a name='DiGi.Node.Classes.NodeAdminNode.NodeAdminNode(System.Guid,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeUser_,DiGi.Node.Enums.NodeStatus,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_,string).lastSeenAt'></a>
+
+`lastSeenAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the machine was last heard from\.
+
+<a name='DiGi.Node.Classes.NodeAdminNode.NodeAdminNode(System.Guid,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeUser_,DiGi.Node.Enums.NodeStatus,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_,string).disputedAt'></a>
+
+`disputedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the machine was marked as disputed\.
+
+<a name='DiGi.Node.Classes.NodeAdminNode.NodeAdminNode(System.Guid,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeUser_,DiGi.Node.Enums.NodeStatus,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_,string).disputedJobId'></a>
+
+`disputedJobId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The job whose result was disputed\.
+
+<a name='DiGi.Node.Classes.NodeAdminNode.NodeAdminNode(System.Guid,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeUser_,DiGi.Node.Enums.NodeStatus,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.Guid_,string).disputeEvidenceJson'></a>
+
+`disputeEvidenceJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The evidence of the dispute as JSON\.
+
+<a name='DiGi.Node.Classes.NodeAdminNode.NodeAdminNode(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAdminNode\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAdminNode](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminNode 'DiGi\.Node\.Classes\.NodeAdminNode') class from its JSON representation\.
+
+```csharp
+public NodeAdminNode(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminNode.NodeAdminNode(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAdminNode.AppVersion'></a>
+
+## NodeAdminNode\.AppVersion Property
+
+Gets the version of the tray application, or null when it is unknown\.
+
+```csharp
+public string? AppVersion { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminNode.DisputedAt'></a>
+
+## NodeAdminNode\.DisputedAt Property
+
+Gets the time the machine was marked as disputed, or null without a mark\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> DisputedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminNode.DisputedJobId'></a>
+
+## NodeAdminNode\.DisputedJobId Property
+
+Gets the job whose result was disputed, or null\.
+
+```csharp
+public System.Nullable<System.Guid> DisputedJobId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminNode.DisputeEvidenceJson'></a>
+
+## NodeAdminNode\.DisputeEvidenceJson Property
+
+Gets the evidence of the dispute as JSON: the buildings that differed, the values of the machine and of the server, and the tolerance; null without evidence\.
+
+```csharp
+public string? DisputeEvidenceJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminNode.Id'></a>
+
+## NodeAdminNode\.Id Property
+
+Gets the machine\.
+
+```csharp
+public System.Guid Id { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeAdminNode.LastSeenAt'></a>
+
+## NodeAdminNode\.LastSeenAt Property
+
+Gets the time the machine was last heard from, or null when it never was\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> LastSeenAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminNode.Name'></a>
+
+## NodeAdminNode\.Name Property
+
+Gets the name of the machine\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminNode.Owners'></a>
+
+## NodeAdminNode\.Owners Property
+
+Gets the accounts that own the machine\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeUser>? Owners { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminNode.Status'></a>
+
+## NodeAdminNode\.Status Property
+
+Gets the derived status of the machine\.
+
+```csharp
+public DiGi.Node.Enums.NodeStatus Status { get; }
+```
+
+#### Property Value
+[NodeStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStatus 'DiGi\.Node\.Enums\.NodeStatus')
+
+<a name='DiGi.Node.Classes.NodeAdminNodesResult'></a>
+
+## NodeAdminNodesResult Class
+
+The machines of the service as the operator sees them\.
+
+```csharp
+public class NodeAdminNodesResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeAdminNodesResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAdminNodesResult.NodeAdminNodesResult(DiGi.Node.Classes.NodeAdminNodesResult)'></a>
+
+## NodeAdminNodesResult\(NodeAdminNodesResult\) Constructor
+
+Initializes a new instance of the [NodeAdminNodesResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminNodesResult 'DiGi\.Node\.Classes\.NodeAdminNodesResult') class as a copy of another instance\.
+
+```csharp
+public NodeAdminNodesResult(DiGi.Node.Classes.NodeAdminNodesResult? nodeAdminNodesResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminNodesResult.NodeAdminNodesResult(DiGi.Node.Classes.NodeAdminNodesResult).nodeAdminNodesResult'></a>
+
+`nodeAdminNodesResult` [NodeAdminNodesResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminNodesResult 'DiGi\.Node\.Classes\.NodeAdminNodesResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeAdminNodesResult.NodeAdminNodesResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminNode_)'></a>
+
+## NodeAdminNodesResult\(IEnumerable\<NodeAdminNode\>\) Constructor
+
+Initializes a new instance of the [NodeAdminNodesResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminNodesResult 'DiGi\.Node\.Classes\.NodeAdminNodesResult') class\.
+
+```csharp
+public NodeAdminNodesResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeAdminNode>? nodeAdminNodes);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminNodesResult.NodeAdminNodesResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAdminNode_).nodeAdminNodes'></a>
+
+`nodeAdminNodes` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeAdminNode](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminNode 'DiGi\.Node\.Classes\.NodeAdminNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The machines\.
+
+<a name='DiGi.Node.Classes.NodeAdminNodesResult.NodeAdminNodesResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAdminNodesResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAdminNodesResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminNodesResult 'DiGi\.Node\.Classes\.NodeAdminNodesResult') class from its JSON representation\.
+
+```csharp
+public NodeAdminNodesResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminNodesResult.NodeAdminNodesResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAdminNodesResult.NodeAdminNodes'></a>
+
+## NodeAdminNodesResult\.NodeAdminNodes Property
+
+Gets the machines\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeAdminNode>? NodeAdminNodes { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeAdminNode](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminNode 'DiGi\.Node\.Classes\.NodeAdminNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
 <a name='DiGi.Node.Classes.NodeAdminSettingRequest'></a>
 
 ## NodeAdminSettingRequest Class
@@ -1748,6 +2505,276 @@ public System.Nullable<long> Value { get; }
 
 #### Property Value
 [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow'></a>
+
+## NodeAdminWorkflow Class
+
+One workflow as the operator sees it \(04, operator routes, D92\)\. It holds no parameter, input or output\.
+
+```csharp
+public class NodeAdminWorkflow : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeAdminWorkflow
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(DiGi.Node.Classes.NodeAdminWorkflow)'></a>
+
+## NodeAdminWorkflow\(NodeAdminWorkflow\) Constructor
+
+Initializes a new instance of the [NodeAdminWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminWorkflow 'DiGi\.Node\.Classes\.NodeAdminWorkflow') class as a copy of another instance\.
+
+```csharp
+public NodeAdminWorkflow(DiGi.Node.Classes.NodeAdminWorkflow? nodeAdminWorkflow);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(DiGi.Node.Classes.NodeAdminWorkflow).nodeAdminWorkflow'></a>
+
+`nodeAdminWorkflow` [NodeAdminWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminWorkflow 'DiGi\.Node\.Classes\.NodeAdminWorkflow')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_)'></a>
+
+## NodeAdminWorkflow\(Guid, int, string, string, string, Nullable\<Guid\>, string, NodeWorkflowStatus, NodeJobReason, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>\) Constructor
+
+Initializes a new instance of the [NodeAdminWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminWorkflow 'DiGi\.Node\.Classes\.NodeAdminWorkflow') class\.
+
+```csharp
+public NodeAdminWorkflow(System.Guid id, int userId, string? email, string? name, string? version, System.Nullable<System.Guid> nodeId, string? machineName, DiGi.Node.Enums.NodeWorkflowStatus status, DiGi.Node.Enums.NodeJobReason reason, System.Nullable<System.DateTimeOffset> createdAt, System.Nullable<System.DateTimeOffset> finishedAt);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow\.
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The users\.id of the account that started the workflow\.
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).email'></a>
+
+`email` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The email of that account\.
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the definition\.
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the definition\.
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine the workflow names\.
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).machineName'></a>
+
+`machineName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of that machine\.
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).status'></a>
+
+`status` [NodeWorkflowStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeWorkflowStatus 'DiGi\.Node\.Enums\.NodeWorkflowStatus')
+
+The state of the workflow\.
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).reason'></a>
+
+`reason` [NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+Why the workflow is in that state\.
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).createdAt'></a>
+
+`createdAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the workflow was started\.
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(System.Guid,int,string,string,string,System.Nullable_System.Guid_,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).finishedAt'></a>
+
+`finishedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The time the workflow ended\.
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAdminWorkflow\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAdminWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminWorkflow 'DiGi\.Node\.Classes\.NodeAdminWorkflow') class from its JSON representation\.
+
+```csharp
+public NodeAdminWorkflow(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeAdminWorkflow(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.CreatedAt'></a>
+
+## NodeAdminWorkflow\.CreatedAt Property
+
+Gets the time the workflow was started\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> CreatedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.Email'></a>
+
+## NodeAdminWorkflow\.Email Property
+
+Gets the email of that account\.
+
+```csharp
+public string? Email { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.FinishedAt'></a>
+
+## NodeAdminWorkflow\.FinishedAt Property
+
+Gets the time the workflow ended, or null\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> FinishedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.Id'></a>
+
+## NodeAdminWorkflow\.Id Property
+
+Gets the workflow\.
+
+```csharp
+public System.Guid Id { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.MachineName'></a>
+
+## NodeAdminWorkflow\.MachineName Property
+
+Gets the name of that machine, or null\.
+
+```csharp
+public string? MachineName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.Name'></a>
+
+## NodeAdminWorkflow\.Name Property
+
+Gets the name of the definition\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.NodeId'></a>
+
+## NodeAdminWorkflow\.NodeId Property
+
+Gets the machine the workflow names, or null\.
+
+```csharp
+public System.Nullable<System.Guid> NodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.Reason'></a>
+
+## NodeAdminWorkflow\.Reason Property
+
+Gets why the workflow is in that state\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobReason Reason { get; }
+```
+
+#### Property Value
+[NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.Status'></a>
+
+## NodeAdminWorkflow\.Status Property
+
+Gets the state of the workflow\.
+
+```csharp
+public DiGi.Node.Enums.NodeWorkflowStatus Status { get; }
+```
+
+#### Property Value
+[NodeWorkflowStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeWorkflowStatus 'DiGi\.Node\.Enums\.NodeWorkflowStatus')
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.UserId'></a>
+
+## NodeAdminWorkflow\.UserId Property
+
+Gets the users\.id of the account that started the workflow\.
+
+```csharp
+public int UserId { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeAdminWorkflow.Version'></a>
+
+## NodeAdminWorkflow\.Version Property
+
+Gets the version of the definition\.
+
+```csharp
+public string? Version { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 <a name='DiGi.Node.Classes.NodeAlarm'></a>
 

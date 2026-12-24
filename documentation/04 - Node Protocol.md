@@ -41,8 +41,7 @@ hand. Where this document and the classes differ, the classes are right.
 - **Publish** (`POST node/admin/packages`): `{ Signature, Content }`, `Content` being the ZIP in Base64. The signed manifest is inside the ZIP.
   `GET node/packages/{sha256}/manifest` answers `{ Manifest, Signature }`.
 - **Run again** (`rerun`): `{ PackageId?, RequestId? }`. A repeated `RequestId` returns the job it already made.
-- **Operator routes:** `alarms`, `settings`, `stop`, `resume`, `packages/{id}/stop` and `accounts/{userId}/disconnect` exist. The machine and job lists, dispute clearing and
-  package withdrawal are [DiGi.Node#16](https://github.com/DiGi-Organization/DiGi.Node/issues/16).
+- **Operator routes:** every route of the table [Operator routes](#operator-routes-d92) exists. Nothing marks a machine as disputed yet: the check of the server and the owner's own clearing are still to be built.
 - **Counters of §8 per hour or minute,** the code lookups and the pairing lockout live in the memory of the one host process, so a restart starts them again.
 - **Publishing and releases:** the release public key is configuration, committed empty, so publishing is refused until the owner sets it. Without
   `release.json` in `ReleasesDirectory`, `GET node/releases/current` answers 404.
@@ -632,6 +631,12 @@ Used by the page "DiGi Node" in the GIS tray. They need the admin `key` header u
 | `POST node/admin/accounts/{userId}/disconnect` `{ reason }` | Disconnects all machines of one account and ends its jobs (§5.2) |
 
 Every action is logged with its reason. Facts: a denial per route and per cause; the job list holds none of the excluded fields.
+
+- `nodes` lists the machines that were not removed. The evidence is the JSON the check of the server stored.
+- `jobs` answers two lists, jobs and workflows, each at most `take` long. `state` is a job state number; the workflow states share the numbers, so a state
+  only a job has gives no workflow.
+- `clear` and `disable` repeat with 200. Only a cleared mark tells the owners. After `disable` the running jobs finish and the waiting ones are cancelled by the
+  next pass of the sweep.
 
 ## 7. Versioning and compatibility
 - The tray sends `X-DiGi-Node-Version`. The server answers **426** with `minimumVersion` when the node is too old. The
