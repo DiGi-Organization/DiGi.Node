@@ -109,6 +109,25 @@ namespace DiGi.Node.PostgreSQL.Classes
         }
 
         /// <summary>
+        /// Reads what the last ended claim of a job really used (25 §1). The caller has checked that the job is the account's own.
+        /// </summary>
+        /// <param name="jobId">The job.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The measures, or null when no claim reported one or without a connection.</returns>
+        public async Task<NodeJobMeasures?> NodeJobMeasuresAsync(Guid jobId, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeJobMeasuresAsync(npgsqlConnection, jobId, commandTimeout, cancellationToken);
+        }
+
+        /// <summary>
         /// Reads the id of the job an account already created with a request id, so a repeated request answers with the job it started instead of starting another one.
         /// </summary>
         /// <param name="userId">The account that created the job.</param>

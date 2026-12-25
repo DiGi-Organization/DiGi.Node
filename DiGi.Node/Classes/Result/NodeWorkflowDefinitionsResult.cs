@@ -14,14 +14,24 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(NodeWorkflows))]
         private readonly List<NodeWorkflow>? nodeWorkflows;
 
+        [JsonInclude, JsonPropertyName(nameof(TrialWorkflows))]
+        private readonly List<string>? trialWorkflows;
+
+        [JsonInclude, JsonPropertyName(nameof(TrialElementCount))]
+        private readonly int? trialElementCount;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeWorkflowDefinitionsResult"/> class.
         /// </summary>
         /// <param name="nodeWorkflows">The definitions.</param>
-        public NodeWorkflowDefinitionsResult(IEnumerable<NodeWorkflow>? nodeWorkflows)
+        /// <param name="trialWorkflows">The definitions that have a trial, each as <c>name@version</c>, or null.</param>
+        /// <param name="trialElementCount">How many elements a trial of the caller runs, or null when none has a trial.</param>
+        public NodeWorkflowDefinitionsResult(IEnumerable<NodeWorkflow>? nodeWorkflows, IEnumerable<string>? trialWorkflows = null, int? trialElementCount = null)
             : base()
         {
             this.nodeWorkflows = Core.Query.CloneAndFilterNulls(nodeWorkflows);
+            this.trialWorkflows = trialWorkflows is null ? null : [.. trialWorkflows];
+            this.trialElementCount = trialElementCount;
         }
 
         /// <summary>
@@ -34,6 +44,8 @@ namespace DiGi.Node.Classes
             if (nodeWorkflowDefinitionsResult is not null)
             {
                 nodeWorkflows = Core.Query.CloneAndFilterNulls(nodeWorkflowDefinitionsResult.nodeWorkflows);
+                trialWorkflows = nodeWorkflowDefinitionsResult.trialWorkflows is null ? null : [.. nodeWorkflowDefinitionsResult.trialWorkflows];
+                trialElementCount = nodeWorkflowDefinitionsResult.trialElementCount;
             }
         }
 
@@ -51,5 +63,17 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public List<NodeWorkflow>? NodeWorkflows => Core.Query.CloneAndFilterNulls(nodeWorkflows);
+
+        /// <summary>
+        /// Gets the definitions that have a trial (25 §3.3), each as <c>name@version</c>.
+        /// </summary>
+        [JsonIgnore]
+        public List<string>? TrialWorkflows => trialWorkflows is null ? null : [.. trialWorkflows];
+
+        /// <summary>
+        /// Gets how many elements a trial of the caller runs, or null when no definition has a trial.
+        /// </summary>
+        [JsonIgnore]
+        public int? TrialElementCount => trialElementCount;
     }
 }

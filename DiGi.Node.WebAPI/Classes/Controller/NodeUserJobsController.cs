@@ -279,7 +279,9 @@ namespace DiGi.Node.WebAPI.Classes
                 nodeMemoryRerun = await MemoryRerunAsync(nodeJob, nodeUser.UserId, cancellationToken);
             }
 
-            return Content(Core.Convert.ToSystem_String(new NodeJobDetailsResult(nodeJob, logLines, nodeMemoryRerun))!, "application/json");
+            NodeJobMeasures? nodeJobMeasures = await nodePostgreSQLConverter.NodeJobMeasuresAsync(id, cancellationToken: cancellationToken);
+
+            return Content(Core.Convert.ToSystem_String(new NodeJobDetailsResult(nodeJob, logLines, nodeMemoryRerun, nodeJobMeasures))!, "application/json");
         }
 
         /// <summary>

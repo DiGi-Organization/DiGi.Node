@@ -9530,34 +9530,40 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
 ### Constructors
 
-<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.NodeMemoryRerun)'></a>
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.NodeMemoryRerun,DiGi.Node.Classes.NodeJobMeasures)'></a>
 
-## NodeJobDetailsResult\(NodeJob, IEnumerable\<string\>, NodeMemoryRerun\) Constructor
+## NodeJobDetailsResult\(NodeJob, IEnumerable\<string\>, NodeMemoryRerun, NodeJobMeasures\) Constructor
 
 Initializes a new instance of the [NodeJobDetailsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobDetailsResult 'DiGi\.Node\.Classes\.NodeJobDetailsResult') class\.
 
 ```csharp
-public NodeJobDetailsResult(DiGi.Node.Classes.NodeJob? nodeJob, System.Collections.Generic.IEnumerable<string>? logLines, DiGi.Node.Classes.NodeMemoryRerun? memoryRerun=null);
+public NodeJobDetailsResult(DiGi.Node.Classes.NodeJob? nodeJob, System.Collections.Generic.IEnumerable<string>? logLines, DiGi.Node.Classes.NodeMemoryRerun? memoryRerun=null, DiGi.Node.Classes.NodeJobMeasures? measures=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.NodeMemoryRerun).nodeJob'></a>
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.NodeMemoryRerun,DiGi.Node.Classes.NodeJobMeasures).nodeJob'></a>
 
 `nodeJob` [NodeJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJob 'DiGi\.Node\.Classes\.NodeJob')
 
 The job\.
 
-<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.NodeMemoryRerun).logLines'></a>
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.NodeMemoryRerun,DiGi.Node.Classes.NodeJobMeasures).logLines'></a>
 
 `logLines` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The last log lines\.
 
-<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.NodeMemoryRerun).memoryRerun'></a>
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.NodeMemoryRerun,DiGi.Node.Classes.NodeJobMeasures).memoryRerun'></a>
 
 `memoryRerun` [NodeMemoryRerun](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMemoryRerun 'DiGi\.Node\.Classes\.NodeMemoryRerun')
 
 Whether the job can be run again with more memory, for a job that needed more than it had, or null\.
+
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.NodeMemoryRerun,DiGi.Node.Classes.NodeJobMeasures).measures'></a>
+
+`measures` [NodeJobMeasures](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobMeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
+
+What the last ended claim of the job used, or null when no claim reported anything\.
 
 <a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJobDetailsResult)'></a>
 
@@ -9606,6 +9612,19 @@ public System.Collections.Generic.List<string>? LogLines { get; }
 
 #### Property Value
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.Measures'></a>
+
+## NodeJobDetailsResult\.Measures Property
+
+Gets what the last ended claim of the job really used, or null when no claim reported anything \(25 §1\)\.
+
+```csharp
+public DiGi.Node.Classes.NodeJobMeasures? Measures { get; }
+```
+
+#### Property Value
+[NodeJobMeasures](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobMeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
 
 <a name='DiGi.Node.Classes.NodeJobDetailsResult.MemoryRerun'></a>
 
@@ -21046,22 +21065,34 @@ public NodeWorkflowDefinitionsResult(DiGi.Node.Classes.NodeWorkflowDefinitionsRe
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.NodeWorkflowDefinitionsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflow_)'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.NodeWorkflowDefinitionsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflow_,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_)'></a>
 
-## NodeWorkflowDefinitionsResult\(IEnumerable\<NodeWorkflow\>\) Constructor
+## NodeWorkflowDefinitionsResult\(IEnumerable\<NodeWorkflow\>, IEnumerable\<string\>, Nullable\<int\>\) Constructor
 
 Initializes a new instance of the [NodeWorkflowDefinitionsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowDefinitionsResult 'DiGi\.Node\.Classes\.NodeWorkflowDefinitionsResult') class\.
 
 ```csharp
-public NodeWorkflowDefinitionsResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeWorkflow>? nodeWorkflows);
+public NodeWorkflowDefinitionsResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeWorkflow>? nodeWorkflows, System.Collections.Generic.IEnumerable<string>? trialWorkflows=null, System.Nullable<int> trialElementCount=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.NodeWorkflowDefinitionsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflow_).nodeWorkflows'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.NodeWorkflowDefinitionsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflow_,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_).nodeWorkflows'></a>
 
 `nodeWorkflows` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflow 'DiGi\.Node\.Classes\.NodeWorkflow')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The definitions\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.NodeWorkflowDefinitionsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflow_,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_).trialWorkflows'></a>
+
+`trialWorkflows` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The definitions that have a trial, each as `name@version`, or null\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.NodeWorkflowDefinitionsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflow_,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_).trialElementCount'></a>
+
+`trialElementCount` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+How many elements a trial of the caller runs, or null when none has a trial\.
 
 <a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.NodeWorkflowDefinitionsResult(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -21093,6 +21124,32 @@ public System.Collections.Generic.List<DiGi.Node.Classes.NodeWorkflow>? NodeWork
 
 #### Property Value
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflow 'DiGi\.Node\.Classes\.NodeWorkflow')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.TrialElementCount'></a>
+
+## NodeWorkflowDefinitionsResult\.TrialElementCount Property
+
+Gets how many elements a trial of the caller runs, or null when no definition has a trial\.
+
+```csharp
+public System.Nullable<int> TrialElementCount { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowDefinitionsResult.TrialWorkflows'></a>
+
+## NodeWorkflowDefinitionsResult\.TrialWorkflows Property
+
+Gets the definitions that have a trial \(25 §3\.3\), each as `name@version`\.
+
+```csharp
+public System.Collections.Generic.List<string>? TrialWorkflows { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
 <a name='DiGi.Node.Classes.NodeWorkflowDetailsResult'></a>
 

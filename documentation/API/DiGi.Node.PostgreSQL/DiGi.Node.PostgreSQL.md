@@ -8235,6 +8235,45 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeJobMap](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeJobMap 'DiGi\.Node\.PostgreSQL\.Classes\.NodeJobMap')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The map of the job, or null when there is nothing to check\.
 
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobMeasuresAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeJobMeasuresAsync\(this NpgsqlConnection, Guid, int, CancellationToken\) Method
+
+Reads what the last ended claim of a job really used \(25 §1\), for the details of the job\. The caller has checked that the job is the account's own\.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.Classes.NodeJobMeasures?> NodeJobMeasuresAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid jobId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobMeasuresAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobMeasuresAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobMeasuresAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.NodeJobMeasuresAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeJobMeasures](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobmeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The measures, or null when no claim reported one, when the table is missing, or without a connection\. An unknown value is null, never 0\.
+
 <a name='DiGi.Node.PostgreSQL.Query.NodeJobOutputBytesAsync(thisNpgsql.NpgsqlConnection,System.Nullable_System.Guid_,int,System.Threading.CancellationToken)'></a>
 
 ## Query\.NodeJobOutputBytesAsync\(this NpgsqlConnection, Nullable\<Guid\>, int, CancellationToken\) Method

@@ -20,18 +20,23 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(MemoryRerun))]
         private readonly NodeMemoryRerun? memoryRerun;
 
+        [JsonInclude, JsonPropertyName(nameof(Measures))]
+        private readonly NodeJobMeasures? measures;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeJobDetailsResult"/> class.
         /// </summary>
         /// <param name="nodeJob">The job.</param>
         /// <param name="logLines">The last log lines.</param>
         /// <param name="memoryRerun">Whether the job can be run again with more memory, for a job that needed more than it had, or null.</param>
-        public NodeJobDetailsResult(NodeJob? nodeJob, IEnumerable<string>? logLines, NodeMemoryRerun? memoryRerun = null)
+        /// <param name="measures">What the last ended claim of the job used, or null when no claim reported anything.</param>
+        public NodeJobDetailsResult(NodeJob? nodeJob, IEnumerable<string>? logLines, NodeMemoryRerun? memoryRerun = null, NodeJobMeasures? measures = null)
             : base()
         {
             this.nodeJob = Core.Query.Clone(nodeJob);
             this.logLines = logLines is null ? null : [.. logLines];
             this.memoryRerun = Core.Query.Clone(memoryRerun);
+            this.measures = Core.Query.Clone(measures);
         }
 
         /// <summary>
@@ -46,6 +51,7 @@ namespace DiGi.Node.Classes
                 nodeJob = Core.Query.Clone(nodeJobDetailsResult.nodeJob);
                 logLines = nodeJobDetailsResult.logLines is null ? null : [.. nodeJobDetailsResult.logLines];
                 memoryRerun = Core.Query.Clone(nodeJobDetailsResult.memoryRerun);
+                measures = Core.Query.Clone(nodeJobDetailsResult.measures);
             }
         }
 
@@ -75,5 +81,11 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public NodeMemoryRerun? MemoryRerun => Core.Query.Clone(memoryRerun);
+
+        /// <summary>
+        /// Gets what the last ended claim of the job really used, or null when no claim reported anything (25 §1).
+        /// </summary>
+        [JsonIgnore]
+        public NodeJobMeasures? Measures => Core.Query.Clone(measures);
     }
 }

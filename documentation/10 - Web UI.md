@@ -218,7 +218,20 @@ id>')` stay as they are.
 - **Workflows** ([18 §5](18%20-%20Workflows%20and%20Artifacts.md#5-workflows)): the system workflows stand next to the scripts in the same list (`GET user/nodes/workflows/definitions`), with their steps
   under the choice, and their form is made from their parameter schema in the same way. **Run** sends `POST user/nodes/workflows` with `{ Name, Version, Target, NodeId?, ParametersJson, RequestId }`.
   The machine picker is the same; the fit marks are those of a script.
-- **Later (phase 3):** the estimate and **Try 3 tiles first** above the Run button ([25 §3](25%20-%20Runs%20and%20Results.md#3-estimate-and-trial-run-d127)), "Up to date / Changed / Missing" with **Update** ([25 §4](25%20-%20Runs%20and%20Results.md#4-only-what-changed-d128)), and the list **Saved setups** above the form ([25 §6](25%20-%20Runs%20and%20Results.md#6-saved-setups-d130)).
+- **Estimate and trial** ([25 §3](25%20-%20Runs%20and%20Results.md#3-estimate-and-trial-run-d127)): under the machine
+  picker the page shows what `POST user/nodes/estimates` answers for the form as it stands: the time range and the
+  machines, the amount of work, the data to move and how many earlier runs it rests on. It asks once the form stands
+  still, because estimates are limited per hour. A workflow named in `TrialWorkflows` of the definitions also has
+  **Try 3 tiles first** (the number is `TrialElementCount`), and its Run button reads **Run everything**. A finished
+  trial's row shows what failed first, then the estimate for everything and **Run everything**, which asks before it
+  runs when something failed.
+- **Saved setups** ([25 §6](25%20-%20Runs%20and%20Results.md#6-saved-setups-d130)): a card under the form, and **Save**
+  on the form and in the details of a finished run. A setup without differences has **Run**; one with differences has
+  only **Open**, which fills the form and marks what needs a look. A county of an opened setup is shown by its id.
+- **Later (phase 3):** "Up to date / Changed / Missing" with **Update** ([25 §4](25%20-%20Runs%20and%20Results.md#4-only-what-changed-d128)).
+- **Run details:** the estimate stored with the run beside the time it took, what the job used (memory, time, data;
+  unknown is written as unknown), the failures of a workflow's step in groups, and for a job that needed more memory
+  **Run again with … GB** when the job details' `MemoryRerun` says a machine can take it.
 
 ### 2.3 Jobs
 - Polls `GET user/nodes/jobs` every **3 s while a job is starting, running or stopping** (`Claimed`, `Running`,
@@ -467,7 +480,7 @@ This is the defence of an existing transport, not a rule about nodes, so another
 | `GET user/nodes/machinejobs?nodeId=` | `GET node/user/nodes/{id}/jobs` |
 | `POST user/nodes/machinejobs/cancel` `{ nodeId, id }` | `POST node/user/nodes/{nodeId}/jobs/{id}/cancel` |
 | `POST user/nodes/machinejobs/handback` `{ nodeId, id }` | `POST node/user/nodes/{nodeId}/jobs/{id}/handback` |
-| `POST user/nodes/jobs/rerun` `{ id }` | `POST node/user/jobs/{id}/rerun` |
+| `POST user/nodes/jobs/rerun` `{ id, memoryLimitMiB?, requestId? }` | `POST node/user/jobs/{id}/rerun` |
 | `POST user/nodes/jobs/approve` `{ id, nodeId?, always }`, `POST user/nodes/jobs/deny` `{ id }` | `POST node/user/jobs/{id}/approve`, `POST node/user/jobs/{id}/deny` |
 | `GET user/nodes/ai/permissions`, `POST user/nodes/ai/permissions`, `POST user/nodes/ai/pause` | `GET node/user/ai/permissions`, `POST node/user/ai/permissions`, `POST node/user/ai/pause` |
 | `GET user/nodes/fit?nodeId=` | `GET node/user/nodes/{id}/fit` |

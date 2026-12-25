@@ -134,7 +134,20 @@ namespace DiGi.Node.WebAPI.Classes
                 return Unavailable();
             }
 
-            return Content(Core.Convert.ToSystem_String(new NodeWorkflowDefinitionsResult(definitions.Select(x => x.NodeWorkflow)))!, "application/json");
+            List<string> trialWorkflows = [.. definitions.Where(x => x.NodeWorkflow.IsNodeWorkflowTrialable(nodeServerStepQueue.NodeServerSteps)).Select(x => $"{x.NodeWorkflow.Name}@{x.NodeWorkflow.Version}")];
+            int? trialElementCount = null;
+            if (trialWorkflows.Count != 0)
+            {
+                List<NodeSettingResult>? nodeSettingResults = await nodePostgreSQLConverter.NodeSettingResultsAsync(nodeUser.UserId, cancellationToken: cancellationToken);
+                if (nodeSettingResults is null)
+                {
+                    return Unavailable();
+                }
+
+                trialElementCount = (int)nodeSettingResults.First(x => x.Key == "trial.elements").Value;
+            }
+
+            return Content(Core.Convert.ToSystem_String(new NodeWorkflowDefinitionsResult(definitions.Select(x => x.NodeWorkflow), trialWorkflows, trialElementCount))!, "application/json");
         }
 
         /// <summary>
