@@ -86,6 +86,11 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to remove a machine.");
             }
 
+            if (Query.NodeModelRefusal(Request.Headers) is NodeErrorContentResult nodeErrorContentResult_Model)
+            {
+                return nodeErrorContentResult_Model;
+            }
+
             (System.Security.Claims.ClaimsPrincipal? claimsPrincipal, bool isUnavailable) = await Query.UserPrincipalAsync(securityKeyManager, tokenRevocationStore, sessionValidityStore, Request.Headers.Authorization, cancellationToken);
             if (isUnavailable)
             {
@@ -180,6 +185,11 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to change the default machine.");
             }
 
+            if (Query.NodeModelRefusal(Request.Headers) is NodeErrorContentResult nodeErrorContentResult_Model)
+            {
+                return nodeErrorContentResult_Model;
+            }
+
             NodeErrorContentResult? nodeErrorContentResult = await nodeServiceState.NodeServiceErrorAsync(nodePostgreSQLConverter, cancellationToken);
             if (nodeErrorContentResult is not null)
             {
@@ -245,6 +255,11 @@ namespace DiGi.Node.WebAPI.Classes
             if (nodeUserResult.NodeUser is not NodeUser nodeUser)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to clear a dispute mark.");
+            }
+
+            if (Query.NodeModelRefusal(Request.Headers) is NodeErrorContentResult nodeErrorContentResult_Model)
+            {
+                return nodeErrorContentResult_Model;
             }
 
             (System.Security.Claims.ClaimsPrincipal? claimsPrincipal, bool isUnavailable) = await Query.UserPrincipalAsync(securityKeyManager, tokenRevocationStore, sessionValidityStore, Request.Headers.Authorization, cancellationToken);

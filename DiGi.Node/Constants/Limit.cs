@@ -171,6 +171,41 @@ namespace DiGi.Node.Constants
         public const int MapTiles = 200;
 
         /// <summary>
+        /// The most jobs and workflows of one AI subject queued or running, unless the user changed it (19 §4).
+        /// </summary>
+        public const int AiActiveJobs = 5;
+
+        /// <summary>
+        /// The most jobs and workflows one AI subject creates in an hour, unless the user changed it (19 §4).
+        /// </summary>
+        public const int AiJobsPerHour = 20;
+
+        /// <summary>
+        /// The most workflows of one AI subject running, unless the user changed it (19 §4, D115).
+        /// </summary>
+        public const int AiRunningWorkflows = 2;
+
+        /// <summary>
+        /// The most requests of AI models of one account that wait for an answer (19 §4).
+        /// </summary>
+        public const int AiWaitingRequests = 20;
+
+        /// <summary>
+        /// The most rules of one AI subject (19 §4).
+        /// </summary>
+        public const int AiRules = 50;
+
+        /// <summary>
+        /// The most characters of a model's reason that are kept (19 §5).
+        /// </summary>
+        public const int AiReasonLength = 300;
+
+        /// <summary>
+        /// The largest stored permissions of one AI subject, in bytes (19 §7).
+        /// </summary>
+        public const int AiSettingsBytes = 32 * 1024;
+
+        /// <summary>
         /// The number of bytes the settings in GB count as one.
         /// </summary>
         public const long GigabyteBytes = 1024L * 1024L * 1024L;

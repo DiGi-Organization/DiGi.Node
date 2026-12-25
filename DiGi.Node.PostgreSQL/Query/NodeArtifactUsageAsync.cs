@@ -29,7 +29,7 @@ namespace DiGi.Node.PostgreSQL
                     COALESCE((SELECT sum(a.stored_bytes) FROM {Constants.TableName.ArtifactReference} r JOIN {Constants.TableName.Artifact} a ON a.sha256 = r.sha256
                               WHERE r.owner_user_id = @user_id AND (r.pinned OR r.expires_at IS NULL OR r.expires_at > now())), 0)::bigint AS reference_bytes,
                     COALESCE((SELECT sum((p->>'storedBytes')::bigint) FROM {Constants.TableName.ArtifactUpload} u, jsonb_array_elements(u.parts) p WHERE u.user_id = @user_id AND u.committed_at IS NULL), 0)::bigint AS upload_bytes,
-                    COALESCE((SELECT sum(w.reserved_bytes) FROM {Constants.TableName.Workflow} w WHERE w.owner_user_id = @user_id AND w.status < 10), 0)::bigint AS reserved_bytes,
+                    COALESCE((SELECT sum(w.reserved_bytes) FROM {Constants.TableName.Workflow} w WHERE w.owner_user_id = @user_id AND w.status < 10 AND w.status <> 6), 0)::bigint AS reserved_bytes,
                     (SELECT count(*) FROM {Constants.TableName.ArtifactUpload} u WHERE u.user_id = @user_id AND u.committed_at IS NULL)::integer AS upload_count;";
 
             await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);

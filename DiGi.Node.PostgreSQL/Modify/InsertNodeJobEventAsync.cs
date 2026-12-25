@@ -40,11 +40,11 @@ namespace DiGi.Node.PostgreSQL
 
             string commandText = $@"
                 INSERT INTO {Constants.TableName.Event} (id, recipient_user_id, recipient_email, type, severity, actor, node_id, job_id, data)
-                SELECT gen_random_uuid(), j.user_id, j.email, @type, @severity, @actor, j.claimed_node_id, j.id,
-                    jsonb_build_object('packageName', p.name, 'packageVersion', p.version, 'reason', j.reason, 'machineName', CASE WHEN EXISTS (SELECT 1 FROM {Constants.TableName.NodeAccess} a WHERE a.node_id = n.id AND a.user_id = j.user_id AND a.role = {((int)NodeAccessRole.Owner).ToString(CultureInfo.InvariantCulture)} AND a.accepted_at IS NOT NULL AND a.revoked_at IS NULL) THEN COALESCE(n.display_name, n.machine_name) ELSE n.display_name END)
+                SELECT gen_random_uuid(), j.user_id, j.email, @type, @severity, @actor, CASE WHEN @type = {(int)NodeEventType.ApprovalRequested} THEN j.node_id ELSE j.claimed_node_id END, j.id,
+                    jsonb_build_object('packageName', p.name, 'packageVersion', p.version, 'reason', j.reason, 'tokenName', j.permission ->> 'TokenName', 'allowedBy', j.permission ->> 'AllowedBy', 'machineName', CASE WHEN EXISTS (SELECT 1 FROM {Constants.TableName.NodeAccess} a WHERE a.node_id = n.id AND a.user_id = j.user_id AND a.role = {((int)NodeAccessRole.Owner).ToString(CultureInfo.InvariantCulture)} AND a.accepted_at IS NOT NULL AND a.revoked_at IS NULL) THEN COALESCE(n.display_name, n.machine_name) ELSE n.display_name END)
                 FROM {Constants.TableName.Job} j
                 JOIN {Constants.TableName.Package} p ON p.id = j.package_id
-                LEFT JOIN {Constants.TableName.Node} n ON n.id = j.claimed_node_id
+                LEFT JOIN {Constants.TableName.Node} n ON n.id = CASE WHEN @type = {(int)NodeEventType.ApprovalRequested} THEN j.node_id ELSE j.claimed_node_id END
                 WHERE j.id = ANY(@ids) AND j.workflow_id IS NULL;";
 
             int result = 0;

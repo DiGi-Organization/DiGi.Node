@@ -619,6 +619,30 @@ The server's own solve disagreed with the results of a machine, which is now mar
 
 The results of a workflow were not written to the shared table; they are kept as its private output \(D38, D102\)\.
 
+<a name='DiGi.Node.Enums.NodeEventType.ApprovalRequested'></a>
+
+`ApprovalRequested` 48
+
+An AI model asks to run a job or a workflow and waits for the answer \(19 §5\)\.
+
+<a name='DiGi.Node.Enums.NodeEventType.CancelRequested'></a>
+
+`CancelRequested` 49
+
+An access token wanted to cancel what it may not cancel without asking \(19 §5\)\.
+
+<a name='DiGi.Node.Enums.NodeEventType.PermissionsLoosened'></a>
+
+`PermissionsLoosened` 50
+
+The permissions of an AI subject were loosened, or a rule that allows was added \(19 §6\)\.
+
+<a name='DiGi.Node.Enums.NodeEventType.AccessTokenCreated'></a>
+
+`AccessTokenCreated` 51
+
+A personal access token with a node scope was created \(17 §3\.4\)\.
+
 <a name='DiGi.Node.Enums.NodeFit'></a>
 
 ## NodeFit Enum
@@ -1208,6 +1232,170 @@ A user\.
 `Assistant` 3
 
 The AI Assistant\.
+
+<a name='DiGi.Node.Enums.NodePermission'></a>
+
+## NodePermission Enum
+
+The answer of the AI permissions\.
+
+```csharp
+public enum NodePermission
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodePermission.Undefined'></a>
+
+`Undefined` 0
+
+No answer; it counts as Deny\.
+
+<a name='DiGi.Node.Enums.NodePermission.Deny'></a>
+
+`Deny` 1
+
+It is not done\.
+
+<a name='DiGi.Node.Enums.NodePermission.Ask'></a>
+
+`Ask` 2
+
+The user is asked first\.
+
+<a name='DiGi.Node.Enums.NodePermission.Allow'></a>
+
+`Allow` 3
+
+It is done without asking\.
+
+<a name='DiGi.Node.Enums.NodePermissionAction'></a>
+
+## NodePermissionAction Enum
+
+What an AI subject can be allowed to do \(DiGi\.Node documentation 19 §2\)\.
+
+```csharp
+public enum NodePermissionAction
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodePermissionAction.Undefined'></a>
+
+`Undefined` 0
+
+No action\.
+
+<a name='DiGi.Node.Enums.NodePermissionAction.Read'></a>
+
+`Read` 1
+
+See machines, scripts, jobs and events\.
+
+<a name='DiGi.Node.Enums.NodePermissionAction.RunOnOwnMachines'></a>
+
+`RunOnOwnMachines` 2
+
+Run a signed DiGi script on the own machines\.
+
+<a name='DiGi.Node.Enums.NodePermissionAction.RunOnSharedMachines'></a>
+
+`RunOnSharedMachines` 3
+
+Run a signed DiGi script on a shared machine, or on any machine the user can use\.
+
+<a name='DiGi.Node.Enums.NodePermissionAction.CancelOwnJob'></a>
+
+`CancelOwnJob` 4
+
+Cancel a job or workflow the subject created\.
+
+<a name='DiGi.Node.Enums.NodePermissionAction.CancelOtherJob'></a>
+
+`CancelOtherJob` 5
+
+Cancel any other job or workflow of the user\.
+
+<a name='DiGi.Node.Enums.NodePermissionAction.ChangeSharedData'></a>
+
+`ChangeSharedData` 6
+
+Let a run change shared data\. Never without asking\.
+
+<a name='DiGi.Node.Enums.NodePermissionAction.RunUnsignedScript'></a>
+
+`RunUnsignedScript` 7
+
+Run a script the user or a model wrote\. Never without asking\.
+
+<a name='DiGi.Node.Enums.NodePermissionMode'></a>
+
+## NodePermissionMode Enum
+
+The mode of an AI subject \(DiGi\.Node documentation 19 §3\)\.
+
+```csharp
+public enum NodePermissionMode
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodePermissionMode.Undefined'></a>
+
+`Undefined` 0
+
+No mode; everything is denied\.
+
+<a name='DiGi.Node.Enums.NodePermissionMode.ReadOnly'></a>
+
+`ReadOnly` 1
+
+The model sees and recommends, and runs nothing, whatever the rules say\.
+
+<a name='DiGi.Node.Enums.NodePermissionMode.AskMe'></a>
+
+`AskMe` 2
+
+Every run waits for the answer of the user\. The default\.
+
+<a name='DiGi.Node.Enums.NodePermissionMode.AutomaticOwnMachines'></a>
+
+`AutomaticOwnMachines` 3
+
+Signed scripts run on the own machines without asking\.
+
+<a name='DiGi.Node.Enums.NodePermissionMode.Custom'></a>
+
+`Custom` 4
+
+The choice of the user for each action\.
+
+<a name='DiGi.Node.Enums.NodePermissionSubject'></a>
+
+## NodePermissionSubject Enum
+
+Whose AI permissions\.
+
+```csharp
+public enum NodePermissionSubject
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodePermissionSubject.Undefined'></a>
+
+`Undefined` 0
+
+No subject\.
+
+<a name='DiGi.Node.Enums.NodePermissionSubject.Assistant'></a>
+
+`Assistant` 1
+
+The AI Assistant of the site\.
+
+<a name='DiGi.Node.Enums.NodePermissionSubject.AccessToken'></a>
+
+`AccessToken` 2
+
+One access token that can start runs\.
 
 <a name='DiGi.Node.Enums.NodeSandboxMode'></a>
 

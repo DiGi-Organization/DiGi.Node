@@ -46,6 +46,9 @@ namespace DiGi.Node.PostgreSQL
                 (Constants.TableName.ArtifactReference, "owner_user_id", null),
                 (Constants.TableName.ArtifactUpload, "user_id", null),
                 (Constants.TableName.OrphanedAccount, "user_id", null),
+                (Constants.TableName.AiPermission, "user_id", "email"),
+                (Constants.TableName.AiPause, "user_id", null),
+                (Constants.TableName.AccessTokenNotice, "user_id", null),
             ];
 
             List<int> userIds = [];
@@ -117,6 +120,9 @@ namespace DiGi.Node.PostgreSQL
                     DELETE FROM {Constants.TableName.Event} WHERE recipient_user_id = ANY (@user_ids);
                     DELETE FROM {Constants.TableName.NotificationPreference} WHERE user_id = ANY (@user_ids);
                     DELETE FROM {Constants.TableName.Setting} WHERE user_id = ANY (@user_ids);
+                    DELETE FROM {Constants.TableName.AiPermission} WHERE user_id = ANY (@user_ids);
+                    DELETE FROM {Constants.TableName.AiPause} WHERE user_id = ANY (@user_ids);
+                    DELETE FROM {Constants.TableName.AccessTokenNotice} WHERE user_id = ANY (@user_ids);
                     DELETE FROM {Constants.TableName.Pairing} WHERE approved_user_id = ANY (@user_ids);
                     DELETE FROM {Constants.TableName.NodeAccess} WHERE user_id = ANY (@user_ids);
                     UPDATE {Constants.TableName.NodeAccess} SET invited_by_user_id = NULL, invited_by_email = NULL WHERE invited_by_user_id = ANY (@user_ids);
@@ -182,6 +188,9 @@ namespace DiGi.Node.PostgreSQL
                     DELETE FROM {Constants.TableName.Event} WHERE recipient_user_id = ANY (@user_ids);
                     DELETE FROM {Constants.TableName.NotificationPreference} WHERE user_id = ANY (@user_ids);
                     DELETE FROM {Constants.TableName.Setting} WHERE user_id = ANY (@user_ids);
+                    DELETE FROM {Constants.TableName.AiPermission} WHERE user_id = ANY (@user_ids);
+                    DELETE FROM {Constants.TableName.AiPause} WHERE user_id = ANY (@user_ids);
+                    DELETE FROM {Constants.TableName.AccessTokenNotice} WHERE user_id = ANY (@user_ids);
                     UPDATE {Constants.TableName.OrphanedAccount} SET released_at = now() WHERE user_id = ANY (@user_ids);";
 
                 await using NpgsqlCommand npgsqlCommand = new(commandText_Release, npgsqlConnection, npgsqlTransaction);

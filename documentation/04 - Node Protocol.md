@@ -585,7 +585,7 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `GET node/user/jobs?state=&take=&standalone=` | **`node.read`**. Jobs with progress, without their input, checkpoint and result, which `{id}` carries. `take` at most 200 (50 by default). `standalone=true` leaves out the jobs of workflows |
 | `GET node/user/jobs/{id}` | **`node.read`**. One job, with its last log lines and result |
 | `POST node/user/jobs/{id}/cancel` | **`node.run`** (phase 3). Cancel |
-| `POST node/user/jobs/{id}/approve`, `POST node/user/jobs/{id}/deny` | Answer a model's request that waits in `AwaitingApproval` ([19 §5](19%20-%20AI%20Permissions.md#5-asking)). Session only |
+| `POST node/user/jobs/{id}/approve`, `POST node/user/jobs/{id}/deny`, and the same two under `node/user/workflows/{id}/` | Answer a model's request that waits in `AwaitingApproval` ([19 §5](19%20-%20AI%20Permissions.md#5-asking)). Session only, closed to models; `always` needs a fresh session |
 | `GET node/user/settings`, `POST node/user/settings` | The caller's limits, current use and own values ([24 §6](24%20-%20Settings.md#6-storage-and-code)). Session only, closed to models; the `POST` needs a fresh session |
 | `GET node/user/ai/permissions`, `POST node/user/ai/permissions`, `POST node/user/ai/pause` | The user's AI permissions ([19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code)). Session only; loosening needs a fresh session |
 | `GET node/releases/current` | Anonymous: version, date, size and SHA-256 of the current `Setup.exe`, from `release.json`, for the download page ([10 §7](10%20-%20Web%20UI.md#7-download-page)) |
@@ -611,6 +611,8 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
   answer, and a subject has a limit of its own for running workflows (§8), because one `map` can become thousands of jobs (D115).
 - **A token never gets an event of severity `Security`** (D115): the feed, and the events inside a job or a workflow, leave them out. They tell about new countries, keys and
   tokens, which helps a thief and no calculation. They need the user's session.
+- **A write of a model may answer 202:** the job or the workflow waits for the user's answer ([19 §5](19%20-%20AI%20Permissions.md#5-asking)). A model is a `node.run` token, or a session with `X-DiGi-Subject: Assistant`;
+  its reads are refused while the account's AI models are paused or "See" is denied.
 - **Artifacts stay session only,** their download included. A token sees a job's result JSON, not its files.
 - **Session only, too:** the map values, the overview of changed results, and every change of a setup (D128–D130). Changing a setup is also closed to the Assistant.
 

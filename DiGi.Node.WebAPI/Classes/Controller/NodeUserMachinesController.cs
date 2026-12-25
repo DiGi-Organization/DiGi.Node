@@ -86,6 +86,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="cancellationToken">The token that cancels the request.</param>
         /// <returns>200 with a <see cref="NodeOverviewsResult"/>; 401 without a session or a <c>node.read</c> token; 503 when the service is off or the database does not answer.</returns>
         [HttpGet("", Name = $"{nameof(NodeUserMachinesController)}_{nameof(GetAsync)}")]
+        [NodeModelRead]
         [ApiExplorerSettings(IgnoreApi = false)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -131,6 +132,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="cancellationToken">The token that cancels the request.</param>
         /// <returns>200 with a <see cref="NodePackageFitsResult"/>; 401 without a session or a <c>node.read</c> token; 404 for a machine the caller has no grant on; 503 when the service is off or the database does not answer.</returns>
         [HttpGet("{id:guid}/fit", Name = $"{nameof(NodeUserMachinesController)}_{nameof(GetFitAsync)}")]
+        [NodeModelRead]
         [ApiExplorerSettings(IgnoreApi = false)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]

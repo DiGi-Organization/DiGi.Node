@@ -25,6 +25,12 @@ namespace DiGi.Node.WebAPI
                 return (email, email is not null, isUnavailable);
             }
 
+            // A token that can start runs reads everything a token for reading does (04 §6.1).
+            if (string.Equals(scope, DiGi.WebAPI.Constants.AccessTokenScope.NodeRead, System.StringComparison.Ordinal))
+            {
+                return ((await accessTokenValidator.IdentityAsync(authorizationHeader, [DiGi.WebAPI.Constants.AccessTokenScope.NodeRead, DiGi.WebAPI.Constants.AccessTokenScope.NodeRun], cancellationToken))?.Email, false, false);
+            }
+
             return (await accessTokenValidator.EmailAsync(authorizationHeader, scope, cancellationToken), false, false);
         }
     }

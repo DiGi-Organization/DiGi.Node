@@ -62,6 +62,11 @@ namespace DiGi.Node.WebAPI
                     }
                 }
 
+                // Requests of AI models that nobody answered end, those of a token that is gone with them, and a new token is told once (19 §5).
+                // Before the mail pass, so a new token is mailed in the same pass. Tokens that cannot be read say nothing about any token.
+                List<NodeAccessToken>? nodeAccessTokens = userDirectory is null ? null : await userDirectory.NodeAccessTokensAsync(cancellationToken: cancellationToken);
+                await nodePostgreSQLConverter.SweepNodeAiAsync(null, nodeAccessTokens, 1000, cancellationToken: cancellationToken);
+
                 await nodePostgreSQLConverter.LapseNodePendingKeysAsync(cancellationToken: cancellationToken);
 
                 if (!nodeServiceState.NodeStartupGrace.IsActive)

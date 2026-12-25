@@ -49,5 +49,15 @@ namespace DiGi.Node.PostgreSQL.Enums
         /// The stored files of the account would exceed their limit.
         /// </summary>
         QuotaExceeded = 8,
+
+        /// <summary>
+        /// All AI models of the account are paused.
+        /// </summary>
+        AiPaused = 9,
+
+        /// <summary>
+        /// The AI permissions deny the run.
+        /// </summary>
+        AiDenied = 10,
     }
 }

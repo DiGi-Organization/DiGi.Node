@@ -44,6 +44,8 @@ namespace DiGi.Node
                 case NodeEventType.JobCannotStart:
                 case NodeEventType.JobWaitingLong:
                 case NodeEventType.WorkflowStarted:
+                case NodeEventType.ApprovalRequested:
+                case NodeEventType.CancelRequested:
                 case NodeEventType.WorkflowSucceeded:
                 case NodeEventType.WorkflowFailed:
                 case NodeEventType.WorkflowCanceled:
@@ -85,6 +87,8 @@ namespace DiGi.Node
                 // Limits and retention of the account are told as information; the tray is about the machine.
                 case NodeEventType.SettingChanged:
                 case NodeEventType.RetentionShortened:
+                case NodeEventType.PermissionsLoosened:
+                case NodeEventType.AccessTokenCreated:
                     return Enums.NodeEventCategory.Info;
 
                 default:

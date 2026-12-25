@@ -796,6 +796,97 @@ public static class Limit
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Limit
 ### Fields
 
+<a name='DiGi.Node.Constants.Limit.AiActiveJobs'></a>
+
+## Limit\.AiActiveJobs Field
+
+The most jobs and workflows of one AI subject queued or running, unless the user changed it \(19 §4\)\.
+
+```csharp
+public const int AiActiveJobs = 5;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.AiJobsPerHour'></a>
+
+## Limit\.AiJobsPerHour Field
+
+The most jobs and workflows one AI subject creates in an hour, unless the user changed it \(19 §4\)\.
+
+```csharp
+public const int AiJobsPerHour = 20;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.AiReasonLength'></a>
+
+## Limit\.AiReasonLength Field
+
+The most characters of a model's reason that are kept \(19 §5\)\.
+
+```csharp
+public const int AiReasonLength = 300;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.AiRules'></a>
+
+## Limit\.AiRules Field
+
+The most rules of one AI subject \(19 §4\)\.
+
+```csharp
+public const int AiRules = 50;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.AiRunningWorkflows'></a>
+
+## Limit\.AiRunningWorkflows Field
+
+The most workflows of one AI subject running, unless the user changed it \(19 §4, D115\)\.
+
+```csharp
+public const int AiRunningWorkflows = 2;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.AiSettingsBytes'></a>
+
+## Limit\.AiSettingsBytes Field
+
+The largest stored permissions of one AI subject, in bytes \(19 §7\)\.
+
+```csharp
+public const int AiSettingsBytes = 32768;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.AiWaitingRequests'></a>
+
+## Limit\.AiWaitingRequests Field
+
+The most requests of AI models of one account that wait for an answer \(19 §4\)\.
+
+```csharp
+public const int AiWaitingRequests = 20;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Node.Constants.Limit.ArtifactContentBytes'></a>
 
 ## Limit\.ArtifactContentBytes Field
@@ -1329,6 +1420,32 @@ public static class NodeErrorCode
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeErrorCode
 ### Fields
 
+<a name='DiGi.Node.Constants.NodeErrorCode.AiDenied'></a>
+
+## NodeErrorCode\.AiDenied Field
+
+The AI permissions of the account deny this \(403, 19 §2\)\.
+
+```csharp
+public const string AiDenied = "AiDenied";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.AiPaused'></a>
+
+## NodeErrorCode\.AiPaused Field
+
+All AI models of the account are paused \(403, 19 §3\)\.
+
+```csharp
+public const string AiPaused = "AiPaused";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.NodeErrorCode.ArtifactsUnavailable'></a>
 
 ## NodeErrorCode\.ArtifactsUnavailable Field
@@ -1337,6 +1454,19 @@ The folder of the artifacts is not configured or cannot be read or written \(503
 
 ```csharp
 public const string ArtifactsUnavailable = "ArtifactsUnavailable";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.AskUser'></a>
+
+## NodeErrorCode\.AskUser Field
+
+A token may not cancel this without asking; the user was told and can cancel it \(403, 19 §5\)\.
+
+```csharp
+public const string AskUser = "AskUser";
 ```
 
 #### Field Value

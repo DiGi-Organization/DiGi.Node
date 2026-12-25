@@ -614,6 +614,45 @@ public static class TableName
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → TableName
 ### Fields
 
+<a name='DiGi.Node.PostgreSQL.Constants.TableName.AccessTokenNotice'></a>
+
+## TableName\.AccessTokenNotice Field
+
+The access tokens whose creation the owner was told about \(17 §3\.4\)\.
+
+```csharp
+public const string AccessTokenNotice = "node.access_token_notice";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.TableName.AiPause'></a>
+
+## TableName\.AiPause Field
+
+The accounts whose AI models are all paused \(19 §7\)\.
+
+```csharp
+public const string AiPause = "node.ai_pause";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.TableName.AiPermission'></a>
+
+## TableName\.AiPermission Field
+
+The permissions of the AI subjects \(19 §7\)\.
+
+```csharp
+public const string AiPermission = "node.ai_permission";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.PostgreSQL.Constants.TableName.Alarm'></a>
 
 ## TableName\.Alarm Field

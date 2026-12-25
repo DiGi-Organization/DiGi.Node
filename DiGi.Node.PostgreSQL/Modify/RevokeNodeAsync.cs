@@ -71,6 +71,8 @@ namespace DiGi.Node.PostgreSQL
                 await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
             }
 
+            await npgsqlConnection.DeleteNodeAiRulesAsync(nodeId, commandTimeout, cancellationToken);
+
             await using (NpgsqlCommand npgsqlCommand = new($"DELETE FROM {Constants.TableName.NodeSession} WHERE node_id = @id;", npgsqlConnection, npgsqlTransaction))
             {
                 npgsqlCommand.CommandTimeout = commandTimeout;

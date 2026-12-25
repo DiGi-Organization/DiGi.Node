@@ -87,6 +87,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="cancellationToken">The token that cancels the request.</param>
         /// <returns>200 with a <see cref="NodeEventsResult"/>; 400 for a negative cursor, a <c>before</c> that is no cursor or an unknown category; 401 without a session or a <c>node.read</c> token; 404 for a machine or a job the caller does not know; 503 when the service is off or the database does not answer.</returns>
         [HttpGet("", Name = $"{nameof(NodeUserEventsController)}_{nameof(GetAsync)}")]
+        [NodeModelRead]
         [ApiExplorerSettings(IgnoreApi = false)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -168,6 +169,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="cancellationToken">The token that cancels the request.</param>
         /// <returns>200 with a <see cref="NodeEventSummaryResult"/>; 401 without a session; 503 when the service is off or the database does not answer.</returns>
         [HttpGet("summary", Name = $"{nameof(NodeUserEventsController)}_{nameof(SummaryAsync)}")]
+        [NodeModelRead]
         [ApiExplorerSettings(IgnoreApi = false)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]

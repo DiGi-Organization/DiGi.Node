@@ -19,10 +19,11 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// </summary>
         /// <param name="nodeWorkflowRun">The run.</param>
         /// <param name="reservedBytes">The storage to reserve for its outputs.</param>
+        /// <param name="nodeAiRun">The run as the AI permissions need it, required when a model asks and refused when the user does, or null.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What happened, and the workflow.</returns>
-        public async Task<NodeWorkflowInsertResult> InsertNodeWorkflowAsync(NodeWorkflowRun? nodeWorkflowRun, long reservedBytes, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public async Task<NodeWorkflowInsertResult> InsertNodeWorkflowAsync(NodeWorkflowRun? nodeWorkflowRun, long reservedBytes, NodeAiRun? nodeAiRun = null, int commandTimeout = 30, CancellationToken cancellationToken = default)
         {
             await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
             if (npgsqlConnection is null)
@@ -31,7 +32,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await DiGi.Node.PostgreSQL.Modify.InsertNodeWorkflowAsync(npgsqlConnection, nodeWorkflowRun, reservedBytes, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
+            return await DiGi.Node.PostgreSQL.Modify.InsertNodeWorkflowAsync(npgsqlConnection, nodeWorkflowRun, reservedBytes, nodeAiRun, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
         }
 
         /// <summary>

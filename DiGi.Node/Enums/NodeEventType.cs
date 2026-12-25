@@ -247,5 +247,25 @@ namespace DiGi.Node.Enums
         /// The results of a workflow were not written to the shared table; they are kept as its private output (D38, D102).
         /// </summary>
         [Description("Results kept private")] ResultsKeptPrivate = 47,
+
+        /// <summary>
+        /// An AI model asks to run a job or a workflow and waits for the answer (19 §5).
+        /// </summary>
+        [Description("Approval requested")] ApprovalRequested = 48,
+
+        /// <summary>
+        /// An access token wanted to cancel what it may not cancel without asking (19 §5).
+        /// </summary>
+        [Description("Cancel requested")] CancelRequested = 49,
+
+        /// <summary>
+        /// The permissions of an AI subject were loosened, or a rule that allows was added (19 §6).
+        /// </summary>
+        [Description("AI permissions loosened")] PermissionsLoosened = 50,
+
+        /// <summary>
+        /// A personal access token with a node scope was created (17 §3.4).
+        /// </summary>
+        [Description("Access token created")] AccessTokenCreated = 51,
     }
 }

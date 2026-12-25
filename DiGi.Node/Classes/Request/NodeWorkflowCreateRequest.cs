@@ -30,6 +30,9 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(RequestId))]
         private readonly Guid requestId;
 
+        [JsonInclude, JsonPropertyName(nameof(Reason))]
+        private readonly string? reason;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeWorkflowCreateRequest"/> class.
         /// </summary>
@@ -39,7 +42,8 @@ namespace DiGi.Node.Classes
         /// <param name="nodeJobTarget">Which machines may run its jobs.</param>
         /// <param name="nodeId">The machine, when the target is one machine.</param>
         /// <param name="requestId">An id of the request; a repeat answers the workflow it already created.</param>
-        public NodeWorkflowCreateRequest(string? name, string? version, string? parametersJson, NodeJobTarget nodeJobTarget, Guid? nodeId, Guid requestId)
+        /// <param name="reason">The model's own words on why it asks, or null; only an AI model sends it.</param>
+        public NodeWorkflowCreateRequest(string? name, string? version, string? parametersJson, NodeJobTarget nodeJobTarget, Guid? nodeId, Guid requestId, string? reason = null)
             : base()
         {
             this.name = name;
@@ -48,6 +52,7 @@ namespace DiGi.Node.Classes
             target = nodeJobTarget;
             this.nodeId = nodeId;
             this.requestId = requestId;
+            this.reason = reason;
         }
 
         /// <summary>
@@ -65,6 +70,7 @@ namespace DiGi.Node.Classes
                 target = nodeWorkflowCreateRequest.target;
                 nodeId = nodeWorkflowCreateRequest.nodeId;
                 requestId = nodeWorkflowCreateRequest.requestId;
+                reason = nodeWorkflowCreateRequest.reason;
             }
         }
 
@@ -112,5 +118,11 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public Guid RequestId => requestId;
+
+        /// <summary>
+        /// Gets the model's own words on why it asks, or null.
+        /// </summary>
+        [JsonIgnore]
+        public string? Reason => reason;
     }
 }

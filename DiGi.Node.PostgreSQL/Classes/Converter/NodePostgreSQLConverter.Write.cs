@@ -84,6 +84,7 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="accessTokenId">The token that asked for the job, or null.</param>
         /// <param name="resumeFromJobId">The job "Run again" continues from, or null.</param>
         /// <param name="minimumWindowsBuild">The oldest Windows build that gets jobs, or null.</param>
+        /// <param name="nodeAiRun">The run as the AI permissions need it, required when a model asks and refused when the user does, or null.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What became of the request, and the job.</returns>
@@ -94,6 +95,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             Guid? accessTokenId,
             Guid? resumeFromJobId = null,
             int? minimumWindowsBuild = null,
+            NodeAiRun? nodeAiRun = null,
             int commandTimeout = 30,
             CancellationToken cancellationToken = default)
         {
@@ -104,7 +106,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await npgsqlConnection.InsertNodeJobAsync(nodeJob, nodeJobCreator, preferredNodeIds, accessTokenId, resumeFromJobId, minimumWindowsBuild, commandTimeout, cancellationToken);
+            return await npgsqlConnection.InsertNodeJobAsync(nodeJob, nodeJobCreator, preferredNodeIds, accessTokenId, resumeFromJobId, minimumWindowsBuild, nodeAiRun, commandTimeout, cancellationToken);
         }
 
         /// <summary>

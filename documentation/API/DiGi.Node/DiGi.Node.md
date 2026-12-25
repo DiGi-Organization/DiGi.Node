@@ -103,6 +103,20 @@ public static System.Collections.Generic.List<DiGi.Node.Classes.NodeNotification
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeNotificationPreference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeNotificationPreference 'DiGi\.Node\.Classes\.NodeNotificationPreference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 The preferences, in the order of the categories\.
 
+<a name='DiGi.Node.Create.NodePermissionSettings()'></a>
+
+## Create\.NodePermissionSettings\(\) Method
+
+Gives the permissions of a subject that has none saved: every run waits for the user's answer \(19 §3\)\.
+
+```csharp
+public static DiGi.Node.Classes.NodePermissionSettings NodePermissionSettings();
+```
+
+#### Returns
+[NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings')  
+The mode Ask me, with no rule and the default limits\.
+
 <a name='DiGi.Node.Create.NodeSettingDefinitions()'></a>
 
 ## Create\.NodeSettingDefinitions\(\) Method
@@ -390,6 +404,55 @@ The data of the alarm, or null\.
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the data may be stored and told; false for null, a missing or blank `alarm`, a nested value or one that is too long, and an object over 4 KiB\.
+
+<a name='DiGi.Node.Query.IsNodePermissionAllowable(thisDiGi.Node.Enums.NodePermissionAction)'></a>
+
+## Query\.IsNodePermissionAllowable\(this NodePermissionAction\) Method
+
+Says whether an action can be allowed without asking\. Changing shared data and running a script DiGi has not signed never can \(19 §2\)\.
+
+```csharp
+public static bool IsNodePermissionAllowable(this DiGi.Node.Enums.NodePermissionAction nodePermissionAction);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsNodePermissionAllowable(thisDiGi.Node.Enums.NodePermissionAction).nodePermissionAction'></a>
+
+`nodePermissionAction` [NodePermissionAction](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermissionAction 'DiGi\.Node\.Enums\.NodePermissionAction')
+
+The action\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+False for those two and for no action\.
+
+<a name='DiGi.Node.Query.IsNodePermissionLoosened(thisDiGi.Node.Classes.NodePermissionSettings,DiGi.Node.Classes.NodePermissionSettings)'></a>
+
+## Query\.IsNodePermissionLoosened\(this NodePermissionSettings, NodePermissionSettings\) Method
+
+Says whether new permissions let a subject do anything more than the old ones, which needs a fresh session \(19 §6\)\. It
+compares the answers of every action for every script and machine a rule of either side names, and for any other\.
+
+```csharp
+public static bool IsNodePermissionLoosened(this DiGi.Node.Classes.NodePermissionSettings? nodePermissionSettings_Old, DiGi.Node.Classes.NodePermissionSettings? nodePermissionSettings_New);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.IsNodePermissionLoosened(thisDiGi.Node.Classes.NodePermissionSettings,DiGi.Node.Classes.NodePermissionSettings).nodePermissionSettings_Old'></a>
+
+`nodePermissionSettings_Old` [NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings')
+
+The permissions in force; null when they cannot be read\.
+
+<a name='DiGi.Node.Query.IsNodePermissionLoosened(thisDiGi.Node.Classes.NodePermissionSettings,DiGi.Node.Classes.NodePermissionSettings).nodePermissionSettings_New'></a>
+
+`nodePermissionSettings_New` [NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings')
+
+The new permissions\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True for a new allow or ask, a removed stricter rule, or a higher limit\.
 
 <a name='DiGi.Node.Query.IsNodeSignatureValid(string,byte[],string)'></a>
 
@@ -1320,6 +1383,148 @@ The stored preferences, or null for none\.
 #### Returns
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeNotificationPreference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeNotificationPreference 'DiGi\.Node\.Classes\.NodeNotificationPreference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 One preference per default category, in the order of the defaults, then the stored ones of other categories in the order of their values\.
+
+<a name='DiGi.Node.Query.NodePermissionDefault(thisDiGi.Node.Enums.NodePermissionMode,DiGi.Node.Enums.NodePermissionAction,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePermissionChoice_)'></a>
+
+## Query\.NodePermissionDefault\(this NodePermissionMode, NodePermissionAction, IEnumerable\<NodePermissionChoice\>\) Method
+
+Says what the mode alone answers for an action, with no rule \(19 §2 and §3\)\.
+
+```csharp
+public static DiGi.Node.Enums.NodePermission NodePermissionDefault(this DiGi.Node.Enums.NodePermissionMode nodePermissionMode, DiGi.Node.Enums.NodePermissionAction nodePermissionAction, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodePermissionChoice>? nodePermissionChoices=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodePermissionDefault(thisDiGi.Node.Enums.NodePermissionMode,DiGi.Node.Enums.NodePermissionAction,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePermissionChoice_).nodePermissionMode'></a>
+
+`nodePermissionMode` [NodePermissionMode](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermissionMode 'DiGi\.Node\.Enums\.NodePermissionMode')
+
+The mode\.
+
+<a name='DiGi.Node.Query.NodePermissionDefault(thisDiGi.Node.Enums.NodePermissionMode,DiGi.Node.Enums.NodePermissionAction,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePermissionChoice_).nodePermissionAction'></a>
+
+`nodePermissionAction` [NodePermissionAction](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermissionAction 'DiGi\.Node\.Enums\.NodePermissionAction')
+
+The action\.
+
+<a name='DiGi.Node.Query.NodePermissionDefault(thisDiGi.Node.Enums.NodePermissionMode,DiGi.Node.Enums.NodePermissionAction,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePermissionChoice_).nodePermissionChoices'></a>
+
+`nodePermissionChoices` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodePermissionChoice](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionChoice 'DiGi\.Node\.Classes\.NodePermissionChoice')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The choices of the mode Custom; not read in another mode\.
+
+#### Returns
+[NodePermission](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermission 'DiGi\.Node\.Enums\.NodePermission')  
+The answer; [Deny](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermission.Deny 'DiGi\.Node\.Enums\.NodePermission\.Deny') for a mode or an action it does not know\.
+
+<a name='DiGi.Node.Query.NodePermissionLimits(thisDiGi.Node.Classes.NodePermissionSettings)'></a>
+
+## Query\.NodePermissionLimits\(this NodePermissionSettings\) Method
+
+Gives the limits in force for one AI subject: what the user changed, and the defaults for the rest \(19 §4\)\.
+
+```csharp
+public static DiGi.Node.Classes.NodePermissionLimits NodePermissionLimits(this DiGi.Node.Classes.NodePermissionSettings? nodePermissionSettings);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodePermissionLimits(thisDiGi.Node.Classes.NodePermissionSettings).nodePermissionSettings'></a>
+
+`nodePermissionSettings` [NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings')
+
+The permissions of the subject\.
+
+#### Returns
+[NodePermissionLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionLimits 'DiGi\.Node\.Classes\.NodePermissionLimits')  
+The limits, each with a value\.
+
+<a name='DiGi.Node.Query.NodePermissionResult(thisDiGi.Node.Classes.NodePermissionSettings,DiGi.Node.Enums.NodePermissionAction,string,DiGi.Node.Enums.PackageTrust,System.Collections.Generic.IEnumerable_System.Guid_)'></a>
+
+## Query\.NodePermissionResult\(this NodePermissionSettings, NodePermissionAction, string, PackageTrust, IEnumerable\<Guid\>\) Method
+
+Answers whether an AI subject may do something: the one function of the page, the Assistant and the tokens \(19 §4\)\.
+Deny comes before ask and ask before allow: of the matching rules the strictest wins, and only when none matches does
+the mode decide\. With several machines the strictest answer among them wins, so a request for "any machine" is allowed
+only when every machine it could go to is\. A script DiGi has not signed also needs the answer of
+[RunUnsignedScript](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermissionAction.RunUnsignedScript 'DiGi\.Node\.Enums\.NodePermissionAction\.RunUnsignedScript')\.
+
+```csharp
+public static DiGi.Node.Classes.NodePermissionResult NodePermissionResult(this DiGi.Node.Classes.NodePermissionSettings? nodePermissionSettings, DiGi.Node.Enums.NodePermissionAction nodePermissionAction, string? packageName=null, DiGi.Node.Enums.PackageTrust packageTrust=DiGi.Node.Enums.PackageTrust.Undefined, System.Collections.Generic.IEnumerable<System.Guid>? nodeIds=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodePermissionResult(thisDiGi.Node.Classes.NodePermissionSettings,DiGi.Node.Enums.NodePermissionAction,string,DiGi.Node.Enums.PackageTrust,System.Collections.Generic.IEnumerable_System.Guid_).nodePermissionSettings'></a>
+
+`nodePermissionSettings` [NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings')
+
+The permissions of the subject; null when they cannot be read, which denies\.
+
+<a name='DiGi.Node.Query.NodePermissionResult(thisDiGi.Node.Classes.NodePermissionSettings,DiGi.Node.Enums.NodePermissionAction,string,DiGi.Node.Enums.PackageTrust,System.Collections.Generic.IEnumerable_System.Guid_).nodePermissionAction'></a>
+
+`nodePermissionAction` [NodePermissionAction](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermissionAction 'DiGi\.Node\.Enums\.NodePermissionAction')
+
+The action\.
+
+<a name='DiGi.Node.Query.NodePermissionResult(thisDiGi.Node.Classes.NodePermissionSettings,DiGi.Node.Enums.NodePermissionAction,string,DiGi.Node.Enums.PackageTrust,System.Collections.Generic.IEnumerable_System.Guid_).packageName'></a>
+
+`packageName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the script, or null when the action is about none\.
+
+<a name='DiGi.Node.Query.NodePermissionResult(thisDiGi.Node.Classes.NodePermissionSettings,DiGi.Node.Enums.NodePermissionAction,string,DiGi.Node.Enums.PackageTrust,System.Collections.Generic.IEnumerable_System.Guid_).packageTrust'></a>
+
+`packageTrust` [PackageTrust](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageTrust 'DiGi\.Node\.Enums\.PackageTrust')
+
+The trust level of the script\.
+
+<a name='DiGi.Node.Query.NodePermissionResult(thisDiGi.Node.Classes.NodePermissionSettings,DiGi.Node.Enums.NodePermissionAction,string,DiGi.Node.Enums.PackageTrust,System.Collections.Generic.IEnumerable_System.Guid_).nodeIds'></a>
+
+`nodeIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The machines the request could go to; null or none when no machine is involved\.
+
+#### Returns
+[NodePermissionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionResult 'DiGi\.Node\.Classes\.NodePermissionResult')  
+The answer, with the rule that gave it\.
+
+<a name='DiGi.Node.Query.NodePermissionSettingsError(thisDiGi.Node.Classes.NodePermissionSettings,long,long,long)'></a>
+
+## Query\.NodePermissionSettingsError\(this NodePermissionSettings, long, long, long\) Method
+
+Says why permissions cannot be saved \(19 §2 and §4\)\.
+
+```csharp
+public static string? NodePermissionSettingsError(this DiGi.Node.Classes.NodePermissionSettings? nodePermissionSettings, long maxActiveJobs, long maxJobsPerHour, long maxRunningWorkflows);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodePermissionSettingsError(thisDiGi.Node.Classes.NodePermissionSettings,long,long,long).nodePermissionSettings'></a>
+
+`nodePermissionSettings` [NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings')
+
+The permissions\.
+
+<a name='DiGi.Node.Query.NodePermissionSettingsError(thisDiGi.Node.Classes.NodePermissionSettings,long,long,long).maxActiveJobs'></a>
+
+`maxActiveJobs` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The limit of the account on active jobs, which a subject cannot pass\.
+
+<a name='DiGi.Node.Query.NodePermissionSettingsError(thisDiGi.Node.Classes.NodePermissionSettings,long,long,long).maxJobsPerHour'></a>
+
+`maxJobsPerHour` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The limit of the account on new jobs in an hour\.
+
+<a name='DiGi.Node.Query.NodePermissionSettingsError(thisDiGi.Node.Classes.NodePermissionSettings,long,long,long).maxRunningWorkflows'></a>
+
+`maxRunningWorkflows` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The limit of the account on running workflows\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The reason, or null when they can be saved\.
 
 <a name='DiGi.Node.Query.NodeRankKey(DiGi.Node.Enums.NodeFit,DiGi.Node.Enums.NodeStatus,bool,bool,int,System.Nullable_int_)'></a>
 

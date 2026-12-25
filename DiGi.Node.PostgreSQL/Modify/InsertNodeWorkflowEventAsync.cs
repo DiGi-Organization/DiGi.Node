@@ -48,7 +48,7 @@ namespace DiGi.Node.PostgreSQL
             string commandText = $@"
                 INSERT INTO {Constants.TableName.Event} (id, recipient_user_id, recipient_email, type, severity, actor, workflow_id, data)
                 SELECT gen_random_uuid(), w.owner_user_id, w.owner_email, @type, @severity, @actor, w.id,
-                    jsonb_build_object('workflowName', w.definition ->> 'Name', 'workflowVersion', w.definition ->> 'Version') || @data
+                    jsonb_build_object('workflowName', w.definition ->> 'Name', 'workflowVersion', w.definition ->> 'Version', 'tokenName', w.permission ->> 'TokenName', 'allowedBy', w.permission ->> 'AllowedBy') || @data
                 FROM {Constants.TableName.Workflow} w
                 WHERE w.id = ANY (@ids);";
 

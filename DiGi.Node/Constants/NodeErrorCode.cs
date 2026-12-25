@@ -119,5 +119,20 @@ namespace DiGi.Node.Constants
         /// A step of the workflow would make more jobs than allowed (400, 18 §5.3).
         /// </summary>
         public const string FanOutLimitExceeded = "FanOutLimitExceeded";
+
+        /// <summary>
+        /// All AI models of the account are paused (403, 19 §3).
+        /// </summary>
+        public const string AiPaused = "AiPaused";
+
+        /// <summary>
+        /// The AI permissions of the account deny this (403, 19 §2).
+        /// </summary>
+        public const string AiDenied = "AiDenied";
+
+        /// <summary>
+        /// A token may not cancel this without asking; the user was told and can cancel it (403, 19 §5).
+        /// </summary>
+        public const string AskUser = "AskUser";
     }
 }

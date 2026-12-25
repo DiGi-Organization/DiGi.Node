@@ -99,6 +99,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="cancellationToken">The token that cancels the request.</param>
         /// <returns>200 with a <see cref="NodeWorkflowDefinitionsResult"/>; 401 without a session or a <c>node.read</c> token; 503 when the service is off or the database does not answer.</returns>
         [HttpGet("definitions", Name = $"{nameof(NodeUserWorkflowsController)}_{nameof(GetDefinitionsAsync)}")]
+        [NodeModelRead]
         [ApiExplorerSettings(IgnoreApi = false)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -150,13 +151,13 @@ namespace DiGi.Node.WebAPI.Classes
         [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
         public async Task<IActionResult> PostAsync([FromBody] JsonObject? jsonObject, CancellationToken cancellationToken = default)
         {
-            NodeUserResult? nodeUserResult = await UserAsync(cancellationToken);
-            if (nodeUserResult is null)
+            NodeRunCaller nodeRunCaller = await CallerAsync(cancellationToken);
+            if (nodeRunCaller.NodeUserResult is null)
             {
                 return Unavailable();
             }
 
-            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
+            if (nodeRunCaller.NodeUserResult.NodeUser is not NodeUser nodeUser)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to start a workflow.");
             }
@@ -166,7 +167,7 @@ namespace DiGi.Node.WebAPI.Classes
                 return Invalid("The body must be JSON.");
             }
 
-            NodeJobCreator? nodeJobCreator = RequestNodeJobCreator();
+            NodeJobCreator? nodeJobCreator = nodeRunCaller.CreatedBy;
             if (nodeJobCreator is null)
             {
                 return Invalid($"The header {DiGi.Node.Constants.HeaderName.Subject} holds an unknown value.");
@@ -305,7 +306,24 @@ namespace DiGi.Node.WebAPI.Classes
                 nodeJobCreator.Value,
                 nodePackages.ToDictionary(x => x.Key, x => x.Value.Sha256!, StringComparer.Ordinal));
 
-            NodeWorkflowInsertResult nodeWorkflowInsertResult = await nodePostgreSQLConverter.InsertNodeWorkflowAsync(nodeWorkflowRun, nodeWorkflow.NodeWorkflowReservedBytes(packageManifests, parametersJson, nodeArtifactItems), cancellationToken: cancellationToken);
+            NodeAiRun? nodeAiRun = null;
+            if (nodeJobCreator.Value != DiGi.Node.Enums.NodeJobCreator.User)
+            {
+                List<NodeUserMachineResult>? nodeUserMachineResults_Run = await nodePostgreSQLConverter.NodeUserMachineResultsAsync(nodeUser.UserId, nodeServiceState.NodeStartupGrace.EndsAt, cancellationToken: cancellationToken);
+                if (nodeUserMachineResults_Run is null || userDirectory is null)
+                {
+                    return Unavailable();
+                }
+
+                // The steps of the server run on no machine; the storing one writes shared data for an account that may.
+                List<PackageManifest> packageManifests_Machine = [.. packageManifests.Values.Where(x => !DiGi.Node.Query.IsServerStepName(x.Name))];
+                bool isSharedData = packageManifests.Values.Any(x => x.Name == DiGi.Node.Constants.ServerStep.GISStoreSolarRadiation)
+                    && await userDirectory.IsSharedDataWriterAsync(nodeUser.UserId, cancellationToken: cancellationToken);
+
+                nodeAiRun = NodeAiRunOf(nodeJobCreator.Value, nodeRunCaller.AccessTokenIdentity, nodeWorkflowCreateRequest.Reason, nodeJobTarget, nodeWorkflowCreateRequest.NodeId, packageManifests_Machine, nodeUserMachineResults_Run, isSharedData);
+            }
+
+            NodeWorkflowInsertResult nodeWorkflowInsertResult = await nodePostgreSQLConverter.InsertNodeWorkflowAsync(nodeWorkflowRun, nodeWorkflow.NodeWorkflowReservedBytes(packageManifests, parametersJson, nodeArtifactItems), nodeAiRun, cancellationToken: cancellationToken);
             return await InsertedAsync(nodeWorkflowInsertResult, nodeUser.UserId, cancellationToken);
         }
 
@@ -317,6 +335,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="cancellationToken">The token that cancels the request.</param>
         /// <returns>200 with a <see cref="NodeWorkflowsResult"/>; 400 for an unknown state; 401 without a session or a <c>node.read</c> token; 503 when the service is off or the database does not answer.</returns>
         [HttpGet("", Name = $"{nameof(NodeUserWorkflowsController)}_{nameof(GetAsync)}")]
+        [NodeModelRead]
         [ApiExplorerSettings(IgnoreApi = false)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -363,6 +382,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="cancellationToken">The token that cancels the request.</param>
         /// <returns>200 with a <see cref="NodeWorkflowDetailsResult"/>; 401 without a session or a <c>node.read</c> token; 404 for a workflow that is not the caller's; 503 when the service is off or the database does not answer.</returns>
         [HttpGet("{id:guid}", Name = $"{nameof(NodeUserWorkflowsController)}_{nameof(GetByIdAsync)}")]
+        [NodeModelRead]
         [ApiExplorerSettings(IgnoreApi = false)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -401,6 +421,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="cancellationToken">The token that cancels the request.</param>
         /// <returns>200 with a <see cref="NodeMapResult"/>; 400 for a value the workflow does not have; 401 without a session; 404 for a workflow that is not the caller's; 503 when the service is off or the database does not answer.</returns>
         [HttpGet("{id:guid}/map", Name = $"{nameof(NodeUserWorkflowsController)}_{nameof(GetMapAsync)}")]
+        [NodeModelRead]
         [ApiExplorerSettings(IgnoreApi = false)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -487,13 +508,13 @@ namespace DiGi.Node.WebAPI.Classes
         [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
         public async Task<IActionResult> CancelAsync(Guid id, CancellationToken cancellationToken = default)
         {
-            NodeUserResult? nodeUserResult = await UserAsync(cancellationToken);
-            if (nodeUserResult is null)
+            NodeRunCaller nodeRunCaller = await CallerAsync(cancellationToken);
+            if (nodeRunCaller.NodeUserResult is null)
             {
                 return Unavailable();
             }
 
-            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
+            if (nodeRunCaller.NodeUserResult.NodeUser is not NodeUser nodeUser)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to cancel a workflow.");
             }
@@ -507,6 +528,16 @@ namespace DiGi.Node.WebAPI.Classes
             if (nodeErrorContentResult is not null)
             {
                 return nodeErrorContentResult;
+            }
+
+            if (nodeRunCaller.CreatedBy is null)
+            {
+                return Invalid($"The header {DiGi.Node.Constants.HeaderName.Subject} holds an unknown value.");
+            }
+
+            if (nodeRunCaller.CreatedBy != DiGi.Node.Enums.NodeJobCreator.User && await Query.NodeAiCancelRefusalAsync(nodePostgreSQLConverter, nodeRunCaller, nodeUser, id, true, cancellationToken) is NodeErrorContentResult nodeErrorContentResult_Model)
+            {
+                return nodeErrorContentResult_Model;
             }
 
             (NodeTransitionOutcome nodeTransitionOutcome, NodeWorkflowAdvanceResult? nodeWorkflowAdvanceResult) = await nodePostgreSQLConverter.CancelNodeWorkflowAsync(id, nodeUser.UserId, cancellationToken: cancellationToken);
@@ -547,18 +578,195 @@ namespace DiGi.Node.WebAPI.Classes
             return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such workflow.");
         }
 
+        /// <summary>
+        /// The user's Run for a workflow of an AI model that waits (19 §5). Everything is checked again.
+        /// </summary>
+        /// <param name="id">The workflow.</param>
+        /// <param name="jsonObject">The body, a <see cref="NodeApprovalRequest"/>: another machine, and whether to always allow.</param>
+        /// <param name="cancellationToken">The token that cancels the request.</param>
+        /// <returns>200 with a <see cref="NodeWorkflowStateResult"/>; 401 without a session; 403 <c>NotForModels</c>, <c>AiPaused</c>, <c>AiDenied</c> or <c>SessionNotFresh</c>; 404; 409 when it does not wait; 429 at a limit.</returns>
+        [HttpPost("{id:guid}/approve", Name = $"{nameof(NodeUserWorkflowsController)}_{nameof(ApproveAsync)}")]
+        [ApiExplorerSettings(IgnoreApi = false)]
+        [RequestSizeLimit(DiGi.Node.Constants.Limit.InputJsonBytes)]
+        public async Task<IActionResult> ApproveAsync(Guid id, [FromBody] JsonObject? jsonObject, CancellationToken cancellationToken = default)
+        {
+            (System.Security.Claims.ClaimsPrincipal? claimsPrincipal, bool isUnavailable) = await Query.UserPrincipalAsync(securityKeyManager, tokenRevocationStore, sessionValidityStore, Request.Headers.Authorization, cancellationToken);
+            NodeUserResult? nodeUserResult = isUnavailable ? null : await UserAsync(cancellationToken);
+            if (nodeUserResult is null)
+            {
+                return Unavailable();
+            }
+
+            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to answer a request.");
+            }
+
+            if (Query.NodeModelRefusal(Request.Headers) is NodeErrorContentResult nodeErrorContentResult_Model)
+            {
+                return nodeErrorContentResult_Model;
+            }
+
+            if (!Request.HasJsonContentType())
+            {
+                return Invalid("The body must be JSON.");
+            }
+
+            JsonObject? jsonObject_Request = Query.RequestJsonObject(jsonObject, typeof(NodeApprovalRequest));
+            if (jsonObject_Request is null)
+            {
+                return Invalid("The body does not match the request.");
+            }
+
+            NodeApprovalRequest nodeApprovalRequest = new(jsonObject_Request);
+            if (nodeApprovalRequest.Always && !DiGi.WebAPI.Query.IsSessionFresh(claimsPrincipal))
+            {
+                return Create.NodeAiOutcomeContentResult(NodeAiOutcome.SessionNotFresh)!;
+            }
+
+            NodeErrorContentResult? nodeErrorContentResult = await nodeServiceState.NodeServiceErrorAsync(nodePostgreSQLConverter, cancellationToken);
+            if (nodeErrorContentResult is not null)
+            {
+                return nodeErrorContentResult;
+            }
+
+            if ((await nodePostgreSQLConverter.NodeWorkflowDetailsResultAsync(id, nodeUser.UserId, cancellationToken: cancellationToken))?.NodeWorkflow is not NodeWorkflowResult nodeWorkflowResult)
+            {
+                return NotFoundWorkflow();
+            }
+
+            List<PackageManifest>? packageManifests = await nodePostgreSQLConverter.NodeWorkflowPackageManifestsAsync(id, cancellationToken: cancellationToken);
+            List<NodeUserMachineResult>? nodeUserMachineResults = await nodePostgreSQLConverter.NodeUserMachineResultsAsync(nodeUser.UserId, nodeServiceState.NodeStartupGrace.EndsAt, cancellationToken: cancellationToken);
+            if (packageManifests is null || nodeUserMachineResults is null || userDirectory is null)
+            {
+                return Unavailable();
+            }
+
+            NodeJobTarget nodeJobTarget = nodeApprovalRequest.NodeId is null ? nodeWorkflowResult.Target : NodeJobTarget.Node;
+            Guid? nodeId = nodeApprovalRequest.NodeId ?? nodeWorkflowResult.NodeId;
+            if (nodeId is Guid nodeId_Named)
+            {
+                if (nodeUserMachineResults.Find(x => x.Node.Id == nodeId_Named) is not NodeUserMachineResult nodeUserMachineResult)
+                {
+                    return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such machine.");
+                }
+
+                if (packageManifests.Any(x => nodeUserMachineResult.NodeFitResult(x).NodeFit == NodeFit.DoesNotFit || !nodeUserMachineResult.IsNodePackageAllowed(x)))
+                {
+                    return Invalid("The workflow cannot run on this machine.");
+                }
+            }
+
+            bool isSharedDataWriter = await userDirectory.IsSharedDataWriterAsync(nodeUser.UserId, cancellationToken: cancellationToken);
+            NodeAiRun nodeAiRun = NodeAiRunOf(DiGi.Node.Enums.NodeJobCreator.Assistant, null, null, nodeJobTarget, nodeId, packageManifests, nodeUserMachineResults, false);
+
+            NodeAiOutcome nodeAiOutcome = await nodePostgreSQLConverter.ApproveNodeWorkflowAsync(id, nodeUser, nodeJobTarget, nodeId, packageManifests, nodeAiRun.NodeIds, isSharedDataWriter, nodeApprovalRequest.Always, cancellationToken: cancellationToken);
+            if (Create.NodeAiOutcomeContentResult(nodeAiOutcome) is NodeErrorContentResult nodeErrorContentResult_Outcome)
+            {
+                return nodeErrorContentResult_Outcome;
+            }
+
+            nodeWorkflowSignal.Signal(id);
+
+            return (await nodePostgreSQLConverter.NodeWorkflowDetailsResultAsync(id, nodeUser.UserId, cancellationToken: cancellationToken))?.NodeWorkflow is NodeWorkflowResult nodeWorkflowResult_Stored
+                ? Content(Core.Convert.ToSystem_String(new NodeWorkflowStateResult(id, nodeWorkflowResult_Stored.Status, nodeWorkflowResult_Stored.Reason))!, "application/json")
+                : Unavailable();
+        }
+
+        /// <summary>
+        /// The user's Deny for a workflow of an AI model that waits (19 §5).
+        /// </summary>
+        /// <param name="id">The workflow.</param>
+        /// <param name="jsonObject">An empty JSON object, so only a page of the same site can send it.</param>
+        /// <param name="cancellationToken">The token that cancels the request.</param>
+        /// <returns>200 with a <see cref="NodeWorkflowStateResult"/>; 401 without a session; 403 <c>NotForModels</c>; 404; 409 when it does not wait.</returns>
+        [HttpPost("{id:guid}/deny", Name = $"{nameof(NodeUserWorkflowsController)}_{nameof(DenyAsync)}")]
+        [ApiExplorerSettings(IgnoreApi = false)]
+        public async Task<IActionResult> DenyAsync(Guid id, [FromBody] JsonObject? jsonObject, CancellationToken cancellationToken = default)
+        {
+            NodeUserResult? nodeUserResult = await UserAsync(cancellationToken);
+            if (nodeUserResult is null)
+            {
+                return Unavailable();
+            }
+
+            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to answer a request.");
+            }
+
+            if (Query.NodeModelRefusal(Request.Headers) is NodeErrorContentResult nodeErrorContentResult_Model)
+            {
+                return nodeErrorContentResult_Model;
+            }
+
+            if (!Request.HasJsonContentType())
+            {
+                return Invalid("The body must be JSON.");
+            }
+
+            NodeErrorContentResult? nodeErrorContentResult = await nodeServiceState.NodeServiceErrorAsync(nodePostgreSQLConverter, cancellationToken);
+            if (nodeErrorContentResult is not null)
+            {
+                return nodeErrorContentResult;
+            }
+
+            NodeAiOutcome nodeAiOutcome = await nodePostgreSQLConverter.DenyNodeWorkflowAsync(id, nodeUser.UserId, cancellationToken: cancellationToken);
+            if (Create.NodeAiOutcomeContentResult(nodeAiOutcome) is NodeErrorContentResult nodeErrorContentResult_Outcome)
+            {
+                return nodeErrorContentResult_Outcome;
+            }
+
+            return Content(Core.Convert.ToSystem_String(new NodeWorkflowStateResult(id, NodeWorkflowStatus.Canceled, NodeJobReason.ApprovalDenied))!, "application/json");
+        }
+
+        /// <summary>
+        /// The run of a workflow as the AI permissions need it: the machines it could go to, and whether they are all the account's own.
+        /// </summary>
+        private static NodeAiRun NodeAiRunOf(NodeJobCreator nodeJobCreator, DiGi.WebAPI.Classes.AccessTokenIdentity? accessTokenIdentity, string? reason, NodeJobTarget nodeJobTarget, Guid? nodeId, List<PackageManifest> packageManifests, List<NodeUserMachineResult> nodeUserMachineResults, bool isSharedData)
+        {
+            List<NodeUserMachineResult> nodeUserMachineResults_Possible = nodeJobTarget == NodeJobTarget.Node
+                ? [.. nodeUserMachineResults.Where(x => x.Node.Id == nodeId)]
+                : [.. nodeUserMachineResults.Where(x => (nodeJobTarget != NodeJobTarget.OwnNodes || x.Role == NodeAccessRole.Owner) && packageManifests.TrueForAll(y => x.IsNodePackageAllowed(y)))];
+
+            bool isOwn = nodeJobTarget == NodeJobTarget.OwnNodes || (nodeJobTarget == NodeJobTarget.Node && nodeUserMachineResults_Possible.TrueForAll(x => x.Role == NodeAccessRole.Owner));
+
+            return new NodeAiRun(nodeJobCreator, accessTokenIdentity?.Id, accessTokenIdentity?.Name, reason, isOwn ? NodePermissionAction.RunOnOwnMachines : NodePermissionAction.RunOnSharedMachines, packageManifests, nodeUserMachineResults_Possible.Select(x => x.Node.Id), isSharedData);
+        }
+
+        private Task<NodeRunCaller> CallerAsync(CancellationToken cancellationToken)
+        {
+            return Query.NodeRunCallerAsync(userDirectory, securityKeyManager, tokenRevocationStore, sessionValidityStore, accessTokenValidator, Request.Headers, cancellationToken);
+        }
+
         private async Task<IActionResult> InsertedAsync(NodeWorkflowInsertResult nodeWorkflowInsertResult, int userId, CancellationToken cancellationToken)
         {
             switch (nodeWorkflowInsertResult.Outcome)
             {
-                case NodeInsertOutcome.Inserted when nodeWorkflowInsertResult.WorkflowId is Guid workflowId:
-                    nodeWorkflowSignal.Signal(workflowId);
-                    return Content(Core.Convert.ToSystem_String(new NodeWorkflowStateResult(workflowId, NodeWorkflowStatus.Running, NodeJobReason.Undefined))!, "application/json");
+                case NodeInsertOutcome.Inserted or NodeInsertOutcome.Repeated when nodeWorkflowInsertResult.WorkflowId is Guid workflowId:
+                    if ((await nodePostgreSQLConverter.NodeWorkflowDetailsResultAsync(workflowId, userId, cancellationToken: cancellationToken))?.NodeWorkflow is not NodeWorkflowResult nodeWorkflowResult)
+                    {
+                        return Unavailable();
+                    }
 
-                case NodeInsertOutcome.Repeated when nodeWorkflowInsertResult.WorkflowId is Guid workflowId:
-                    return (await nodePostgreSQLConverter.NodeWorkflowDetailsResultAsync(workflowId, userId, cancellationToken: cancellationToken))?.NodeWorkflow is NodeWorkflowResult nodeWorkflowResult
-                        ? Content(Core.Convert.ToSystem_String(new NodeWorkflowStateResult(workflowId, nodeWorkflowResult.Status, nodeWorkflowResult.Reason))!, "application/json")
-                        : Unavailable();
+                    if (nodeWorkflowInsertResult.Outcome == NodeInsertOutcome.Inserted)
+                    {
+                        nodeWorkflowSignal.Signal(workflowId);
+                    }
+
+                    // A request that waits for the user's answer is accepted; none of its steps has started (19 §5).
+                    return new ContentResult()
+                    {
+                        Content = Core.Convert.ToSystem_String(new NodeWorkflowStateResult(workflowId, nodeWorkflowResult.Status, nodeWorkflowResult.Reason))!,
+                        ContentType = "application/json",
+                        StatusCode = nodeWorkflowResult.Status == NodeWorkflowStatus.AwaitingApproval ? StatusCodes.Status202Accepted : StatusCodes.Status200OK,
+                    };
+
+                case NodeInsertOutcome.AiPaused:
+                    return Create.NodeErrorContentResult(StatusCodes.Status403Forbidden, DiGi.Node.Constants.NodeErrorCode.AiPaused, "All AI models are paused for this account.");
+
+                case NodeInsertOutcome.AiDenied:
+                    return Create.NodeErrorContentResult(StatusCodes.Status403Forbidden, DiGi.Node.Constants.NodeErrorCode.AiDenied, "The AI permissions of the account deny this.");
 
                 case NodeInsertOutcome.Conflict:
                     return Create.NodeErrorContentResult(StatusCodes.Status409Conflict, DiGi.Node.Constants.NodeErrorCode.Conflict, "requestId was already used for a different workflow.");
@@ -578,20 +786,6 @@ namespace DiGi.Node.WebAPI.Classes
                 default:
                     return Unavailable();
             }
-        }
-
-        /// <summary>
-        /// Says who asks for a job from the request's subject header (19 §7); null for a value the service does not know.
-        /// </summary>
-        private NodeJobCreator? RequestNodeJobCreator()
-        {
-            string? subject = Request.Headers[DiGi.Node.Constants.HeaderName.Subject];
-            if (string.IsNullOrEmpty(subject))
-            {
-                return DiGi.Node.Enums.NodeJobCreator.User;
-            }
-
-            return string.Equals(subject, DiGi.Node.Constants.HeaderName.SubjectAssistant, StringComparison.Ordinal) ? DiGi.Node.Enums.NodeJobCreator.Assistant : null;
         }
 
         /// <summary>

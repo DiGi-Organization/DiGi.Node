@@ -104,5 +104,20 @@ namespace DiGi.Node.PostgreSQL.Constants
         /// The sequence the finished jobs of maps are numbered from.
         /// </summary>
         public const string MapSerial = "node.map_serial";
+
+        /// <summary>
+        /// The permissions of the AI subjects (19 §7).
+        /// </summary>
+        public const string AiPermission = "node.ai_permission";
+
+        /// <summary>
+        /// The accounts whose AI models are all paused (19 §7).
+        /// </summary>
+        public const string AiPause = "node.ai_pause";
+
+        /// <summary>
+        /// The access tokens whose creation the owner was told about (17 §3.4).
+        /// </summary>
+        public const string AccessTokenNotice = "node.access_token_notice";
     }
 }

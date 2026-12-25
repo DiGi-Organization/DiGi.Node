@@ -30,7 +30,7 @@ namespace DiGi.Node.PostgreSQL
             }
 
             string commandText = $@"
-                SELECT w.id, w.definition ->> 'Name' AS name, w.definition ->> 'Version' AS version, w.status, w.reason, w.target, w.node_id, w.created_at, w.finished_at, s.step_count, s.ended_count,
+                SELECT w.id, w.definition ->> 'Name' AS name, w.definition ->> 'Version' AS version, w.status, w.reason, w.target, w.node_id, w.created_at, w.finished_at, w.created_by, w.permission::text AS permission, s.step_count, s.ended_count,
                     (SELECT COALESCE(sum(j.element_count), 0) FROM {Constants.TableName.Job} j WHERE j.workflow_id = w.id AND j.status IN (11, 13))::integer AS failed_count
                 FROM {Constants.TableName.Workflow} w
                 CROSS JOIN LATERAL (SELECT count(*)::integer AS step_count, count(*) FILTER (WHERE status >= 10)::integer AS ended_count FROM {Constants.TableName.WorkflowStep} WHERE workflow_id = w.id) s
@@ -64,7 +64,9 @@ namespace DiGi.Node.PostgreSQL
                         (int)npgsqlDataReader["ended_count"],
                         (int)npgsqlDataReader["failed_count"],
                         new DateTimeOffset((DateTime)npgsqlDataReader["created_at"]),
-                        npgsqlDataReader["finished_at"] is DateTime finishedAt ? new DateTimeOffset(finishedAt) : null));
+                        npgsqlDataReader["finished_at"] is DateTime finishedAt ? new DateTimeOffset(finishedAt) : null,
+                        (NodeJobCreator)(short)npgsqlDataReader["created_by"],
+                        DiGi.Node.PostgreSQL.Create.NodeJobPermission(npgsqlDataReader["permission"] as string)));
                 }
 
                 return result;

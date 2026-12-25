@@ -154,7 +154,7 @@ namespace DiGi.Node.WebAPI.Classes
                 cancellationToken.ThrowIfCancellationRequested();
 
                 // Read at the moment of storing, so switching it off stops the very next write (D99).
-                if (!await IsWriterAsync(nodeServerStepContext.UserId, cancellationToken))
+                if (!await IsWriterAsync(nodeServerStepContext.UserId, cancellationToken) || !await nodePostgreSQLConverter.IsNodeWorkflowSharedDataAllowedAsync(workflowId, cancellationToken: cancellationToken))
                 {
                     await nodePostgreSQLConverter.InsertNodeResultsKeptPrivateEventAsync(workflowId, "SharedDataWriter", cancellationToken: cancellationToken);
                     Serilog.Modify.Log("{Type}: account {UserId} may not write shared data, so {Count} results of workflow {WorkflowId} were stored before the rest was kept private", nameof(NodeStoreSolarRadiationServerStep), nodeServerStepContext.UserId, count_Stored, workflowId);

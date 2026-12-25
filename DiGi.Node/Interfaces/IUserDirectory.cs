@@ -45,5 +45,14 @@ namespace DiGi.Node.Interfaces
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>True when the account may; false when it may not, does not exist or could not be read.</returns>
         Task<bool> IsSharedDataWriterAsync(int userId, int commandTimeout = 30, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Gets the active personal access tokens of the node scopes: not revoked and not expired. A token itself is never part of the answer.
+        /// </summary>
+        /// <param name="userId">The account, or null for every account.</param>
+        /// <param name="commandTimeout">The timeout of a database command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The tokens, empty when there is none; null when they could not be read, which says nothing about any token.</returns>
+        Task<List<NodeAccessToken>?> NodeAccessTokensAsync(int? userId = null, int commandTimeout = 30, CancellationToken cancellationToken = default);
     }
 }

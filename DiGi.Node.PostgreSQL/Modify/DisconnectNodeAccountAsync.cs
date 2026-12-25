@@ -148,6 +148,7 @@ namespace DiGi.Node.PostgreSQL
                 }
 
                 await npgsqlConnection.CancelNodeJobsForNodeAsync(nodeId, NodeJobReason.NodeDeleted, commandTimeout, cancellationToken);
+                await npgsqlConnection.DeleteNodeAiRulesAsync(nodeId, commandTimeout, cancellationToken);
             }
 
             // Every grant of the account that is left ends: its ownership of a shared machine and the grants it only held as a member. The grants of other accounts stay.

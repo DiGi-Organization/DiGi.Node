@@ -104,13 +104,13 @@ namespace DiGi.Node.WebAPI.Classes
         [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
         public async Task<IActionResult> PostAsync([FromBody] JsonObject? jsonObject, CancellationToken cancellationToken = default)
         {
-            NodeUserResult? nodeUserResult = await UserAsync(cancellationToken);
-            if (nodeUserResult is null)
+            NodeRunCaller nodeRunCaller = await CallerAsync(cancellationToken);
+            if (nodeRunCaller.NodeUserResult is null)
             {
                 return Unavailable();
             }
 
-            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
+            if (nodeRunCaller.NodeUserResult.NodeUser is not NodeUser nodeUser)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to run a script.");
             }
@@ -120,7 +120,7 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
             }
 
-            NodeJobCreator? nodeJobCreator = RequestNodeJobCreator();
+            NodeJobCreator? nodeJobCreator = nodeRunCaller.CreatedBy;
             if (nodeJobCreator is null)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, $"The header {DiGi.Node.Constants.HeaderName.Subject} holds an unknown value.");
@@ -151,7 +151,7 @@ namespace DiGi.Node.WebAPI.Classes
                 return nodeErrorContentResult;
             }
 
-            return await InsertAsync(nodeUser, nodeJobCreator.Value, nodeJobCreateRequest.PackageId, nodeJobTarget, nodeJobCreateRequest.NodeId, nodeJobCreateRequest.InputJson, nodeJobCreateRequest.RequestId, null, cancellationToken);
+            return await InsertAsync(nodeUser, nodeJobCreator.Value, nodeRunCaller.AccessTokenIdentity, nodeJobCreateRequest.Reason, nodeJobCreateRequest.PackageId, nodeJobTarget, nodeJobCreateRequest.NodeId, nodeJobCreateRequest.InputJson, nodeJobCreateRequest.RequestId, null, cancellationToken);
         }
 
         /// <summary>
@@ -163,6 +163,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="cancellationToken">The token that cancels the request.</param>
         /// <returns>200 with a <see cref="NodeJobsResult"/>; 400 for an unknown state; 401 without a session or a <c>node.read</c> token; 503 when the service is off or the database does not answer.</returns>
         [HttpGet("", Name = $"{nameof(NodeUserJobsController)}_{nameof(GetAsync)}")]
+        [NodeModelRead]
         [ApiExplorerSettings(IgnoreApi = false)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -211,6 +212,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="cancellationToken">The token that cancels the request.</param>
         /// <returns>200 with a <see cref="NodeJobDetailsResult"/>; 401 without a session or a <c>node.read</c> token; 404 for a job that is not the caller's; 503 when the service is off or the database does not answer.</returns>
         [HttpGet("{id:guid}", Name = $"{nameof(NodeUserJobsController)}_{nameof(GetByIdAsync)}")]
+        [NodeModelRead]
         [ApiExplorerSettings(IgnoreApi = false)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -267,13 +269,13 @@ namespace DiGi.Node.WebAPI.Classes
         [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
         public async Task<IActionResult> CancelAsync(Guid id, CancellationToken cancellationToken = default)
         {
-            NodeUserResult? nodeUserResult = await UserAsync(cancellationToken);
-            if (nodeUserResult is null)
+            NodeRunCaller nodeRunCaller = await CallerAsync(cancellationToken);
+            if (nodeRunCaller.NodeUserResult is null)
             {
                 return Unavailable();
             }
 
-            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
+            if (nodeRunCaller.NodeUserResult.NodeUser is not NodeUser nodeUser)
             {
                 return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to cancel a job.");
             }
@@ -287,6 +289,16 @@ namespace DiGi.Node.WebAPI.Classes
             if (nodeErrorContentResult is not null)
             {
                 return nodeErrorContentResult;
+            }
+
+            if (nodeRunCaller.CreatedBy is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, $"The header {DiGi.Node.Constants.HeaderName.Subject} holds an unknown value.");
+            }
+
+            if (nodeRunCaller.CreatedBy != DiGi.Node.Enums.NodeJobCreator.User && await Query.NodeAiCancelRefusalAsync(nodePostgreSQLConverter, nodeRunCaller, nodeUser, id, false, cancellationToken) is NodeErrorContentResult nodeErrorContentResult_Model)
+            {
+                return nodeErrorContentResult_Model;
             }
 
             NodeTransitionResult nodeTransitionResult = await nodePostgreSQLConverter.CancelNodeJobAsync(id, nodeUser.UserId, null, cancellationToken: cancellationToken);
@@ -412,7 +424,7 @@ namespace DiGi.Node.WebAPI.Classes
                 }
             }
 
-            return await InsertAsync(nodeUser, nodeJobCreator.Value, packageId, nodeJob.Target, nodeJob.NodeId, nodeJob.InputJson, nodeJobRerunRequest.RequestId, nodeJob.Id, cancellationToken);
+            return await InsertAsync(nodeUser, nodeJobCreator.Value, null, null, packageId, nodeJob.Target, nodeJob.NodeId, nodeJob.InputJson, nodeJobRerunRequest.RequestId, nodeJob.Id, cancellationToken);
         }
 
         private static NodeErrorContentResult NotFoundJob()
@@ -428,9 +440,159 @@ namespace DiGi.Node.WebAPI.Classes
         /// <summary>
         /// Checks a new job against the script and the machines it may go to, stores it and wakes those machines.
         /// </summary>
+        /// <summary>
+        /// The user's Run for a job of an AI model that waits (19 §5). Everything is checked again, so an action that is now denied stays denied.
+        /// </summary>
+        /// <param name="id">The job.</param>
+        /// <param name="jsonObject">The body, a <see cref="NodeApprovalRequest"/>: another machine, and whether to always allow.</param>
+        /// <param name="cancellationToken">The token that cancels the request.</param>
+        /// <returns>200 with the <see cref="NodeJob"/>; 401 without a session, also with a personal access token; 403 <c>NotForModels</c>, <c>AiPaused</c>, <c>AiDenied</c> or <c>SessionNotFresh</c>; 404 for no such job or machine; 409 when it does not wait; 429 at a limit.</returns>
+        [HttpPost("{id:guid}/approve", Name = $"{nameof(NodeUserJobsController)}_{nameof(ApproveAsync)}")]
+        [ApiExplorerSettings(IgnoreApi = false)]
+        [RequestSizeLimit(DiGi.Node.Constants.Limit.InputJsonBytes)]
+        public async Task<IActionResult> ApproveAsync(Guid id, [FromBody] JsonObject? jsonObject, CancellationToken cancellationToken = default)
+        {
+            (System.Security.Claims.ClaimsPrincipal? claimsPrincipal, bool isUnavailable) = await Query.UserPrincipalAsync(securityKeyManager, tokenRevocationStore, sessionValidityStore, Request.Headers.Authorization, cancellationToken);
+            NodeUserResult? nodeUserResult = isUnavailable ? null : await UserAsync(cancellationToken);
+            if (nodeUserResult is null)
+            {
+                return Unavailable();
+            }
+
+            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to answer a request.");
+            }
+
+            if (Query.NodeModelRefusal(Request.Headers) is NodeErrorContentResult nodeErrorContentResult_Model)
+            {
+                return nodeErrorContentResult_Model;
+            }
+
+            if (!Request.HasJsonContentType())
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
+            }
+
+            JsonObject? jsonObject_Request = Query.RequestJsonObject(jsonObject, typeof(NodeApprovalRequest));
+            if (jsonObject_Request is null)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body does not match the request.");
+            }
+
+            NodeApprovalRequest nodeApprovalRequest = new(jsonObject_Request);
+            if (nodeApprovalRequest.Always && !DiGi.WebAPI.Query.IsSessionFresh(claimsPrincipal))
+            {
+                return Create.NodeAiOutcomeContentResult(NodeAiOutcome.SessionNotFresh)!;
+            }
+
+            NodeErrorContentResult? nodeErrorContentResult = await nodeServiceState.NodeServiceErrorAsync(nodePostgreSQLConverter, cancellationToken);
+            if (nodeErrorContentResult is not null)
+            {
+                return nodeErrorContentResult;
+            }
+
+            NodeJob? nodeJob = await nodePostgreSQLConverter.NodeJobAsync(id, nodeUser.UserId, nodeServiceState.NodeStartupGrace.EndsAt, cancellationToken: cancellationToken);
+            if (nodeJob is null)
+            {
+                return NotFoundJob();
+            }
+
+            PackageManifest? packageManifest = (await nodePostgreSQLConverter.NodePackageAsync(nodeJob.PackageId, nodeUser.UserId, cancellationToken: cancellationToken))?.Manifest;
+            List<NodeSettingResult>? nodeSettingResults = await nodePostgreSQLConverter.NodeSettingResultsAsync(null, cancellationToken: cancellationToken);
+            List<NodeUserMachineResult>? nodeUserMachineResults = await nodePostgreSQLConverter.NodeUserMachineResultsAsync(nodeUser.UserId, nodeServiceState.NodeStartupGrace.EndsAt, cancellationToken: cancellationToken);
+            if (packageManifest is null || nodeSettingResults is null || nodeUserMachineResults is null)
+            {
+                return Unavailable();
+            }
+
+            // The user may choose another machine in the card; the model cannot change anything.
+            NodeJobTarget nodeJobTarget = nodeApprovalRequest.NodeId is null ? nodeJob.Target : NodeJobTarget.Node;
+            Guid? nodeId = nodeApprovalRequest.NodeId ?? nodeJob.NodeId;
+            (List<NodeUserMachineResult> nodeUserMachineResults_Possible, NodeErrorContentResult? nodeErrorContentResult_Machine) = PossibleMachines(nodeUserMachineResults, packageManifest, nodeJobTarget, nodeId);
+            if (nodeErrorContentResult_Machine is not null)
+            {
+                return nodeErrorContentResult_Machine;
+            }
+
+            List<Guid> nodeIds = [.. nodeUserMachineResults_Possible.Select(x => x.Node.Id)];
+            List<Guid> preferredNodeIds = [];
+            if (nodeJobTarget != NodeJobTarget.Node)
+            {
+                DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
+                preferredNodeIds = nodeUserMachineResults_Possible.PreferredNodeIds(packageManifest, nodeJobTarget, nodeServiceState.NodeStatusOptions(nodeSettingResults, dateTimeOffset), nodeHeartbeatSignal, dateTimeOffset);
+            }
+
+            (NodeAiOutcome nodeAiOutcome, Guid? preferredNodeId) = await nodePostgreSQLConverter.ApproveNodeJobAsync(id, nodeUser, nodeJobTarget, nodeId, packageManifest, nodeIds, preferredNodeIds, nodeApprovalRequest.Always, nodeServiceState.NodeConfiguration.MinimumWindowsBuild, cancellationToken: cancellationToken);
+            if (Create.NodeAiOutcomeContentResult(nodeAiOutcome) is NodeErrorContentResult nodeErrorContentResult_Outcome)
+            {
+                return nodeErrorContentResult_Outcome;
+            }
+
+            if (nodeAiOutcome == NodeAiOutcome.Done)
+            {
+                Wake(nodeIds, preferredNodeId);
+            }
+
+            NodeJob? nodeJob_Stored = await nodePostgreSQLConverter.NodeJobAsync(id, nodeUser.UserId, nodeServiceState.NodeStartupGrace.EndsAt, cancellationToken: cancellationToken);
+
+            return nodeJob_Stored is null ? Unavailable() : Content(Core.Convert.ToSystem_String(nodeJob_Stored)!, "application/json");
+        }
+
+        /// <summary>
+        /// The user's Deny for a job of an AI model that waits (19 §5).
+        /// </summary>
+        /// <param name="id">The job.</param>
+        /// <param name="jsonObject">An empty JSON object, so only a page of the same site can send it.</param>
+        /// <param name="cancellationToken">The token that cancels the request.</param>
+        /// <returns>200 with the <see cref="NodeJob"/>; 401 without a session; 403 <c>NotForModels</c>; 404; 409 when it does not wait.</returns>
+        [HttpPost("{id:guid}/deny", Name = $"{nameof(NodeUserJobsController)}_{nameof(DenyAsync)}")]
+        [ApiExplorerSettings(IgnoreApi = false)]
+        public async Task<IActionResult> DenyAsync(Guid id, [FromBody] JsonObject? jsonObject, CancellationToken cancellationToken = default)
+        {
+            NodeUserResult? nodeUserResult = await UserAsync(cancellationToken);
+            if (nodeUserResult is null)
+            {
+                return Unavailable();
+            }
+
+            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to answer a request.");
+            }
+
+            if (Query.NodeModelRefusal(Request.Headers) is NodeErrorContentResult nodeErrorContentResult_Model)
+            {
+                return nodeErrorContentResult_Model;
+            }
+
+            if (!Request.HasJsonContentType())
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "The body must be JSON.");
+            }
+
+            NodeErrorContentResult? nodeErrorContentResult = await nodeServiceState.NodeServiceErrorAsync(nodePostgreSQLConverter, cancellationToken);
+            if (nodeErrorContentResult is not null)
+            {
+                return nodeErrorContentResult;
+            }
+
+            NodeAiOutcome nodeAiOutcome = await nodePostgreSQLConverter.DenyNodeJobAsync(id, nodeUser.UserId, cancellationToken: cancellationToken);
+            if (Create.NodeAiOutcomeContentResult(nodeAiOutcome) is NodeErrorContentResult nodeErrorContentResult_Outcome)
+            {
+                return nodeErrorContentResult_Outcome;
+            }
+
+            NodeJob? nodeJob = await nodePostgreSQLConverter.NodeJobAsync(id, nodeUser.UserId, nodeServiceState.NodeStartupGrace.EndsAt, cancellationToken: cancellationToken);
+
+            return nodeJob is null ? Unavailable() : Content(Core.Convert.ToSystem_String(nodeJob)!, "application/json");
+        }
+
         private async Task<IActionResult> InsertAsync(
             NodeUser nodeUser,
             NodeJobCreator nodeJobCreator,
+            DiGi.WebAPI.Classes.AccessTokenIdentity? accessTokenIdentity,
+            string? reason,
             Guid packageId,
             NodeJobTarget nodeJobTarget,
             Guid? nodeId,
@@ -459,6 +621,8 @@ namespace DiGi.Node.WebAPI.Classes
 
             List<Guid> nodeIds = [];
             List<Guid> preferredNodeIds = [];
+            PackageManifest? packageManifest_Run = null;
+            NodePermissionAction nodePermissionAction = nodeJobTarget == NodeJobTarget.OwnNodes ? NodePermissionAction.RunOnOwnMachines : NodePermissionAction.RunOnSharedMachines;
 
             if (!repeated)
             {
@@ -494,6 +658,8 @@ namespace DiGi.Node.WebAPI.Classes
                     return Unavailable();
                 }
 
+                packageManifest_Run = packageManifest;
+
                 // Files the user picks are on the user's own machine: never a machine somebody else owns (07 §3). Asked before
                 // the machines the account may use are picked out, as those already leave such a machine out.
                 if (packageManifest?.Capabilities?.Contains(DiGi.Node.Constants.Capability.FilesReadUserPicked) == true
@@ -502,31 +668,15 @@ namespace DiGi.Node.WebAPI.Classes
                     return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "A script that reads picked files runs on your own machines only.");
                 }
 
-                List<NodeUserMachineResult> nodeUserMachineResults_Possible;
-                if (nodeJobTarget == NodeJobTarget.Node)
+                (List<NodeUserMachineResult> nodeUserMachineResults_Possible, NodeErrorContentResult? nodeErrorContentResult_Machine) = PossibleMachines(nodeUserMachineResults, packageManifest, nodeJobTarget, nodeId);
+                if (nodeErrorContentResult_Machine is not null)
                 {
-                    NodeUserMachineResult? nodeUserMachineResult = nodeUserMachineResults.Find(x => x.Node.Id == nodeId);
-                    if (nodeUserMachineResult is null)
-                    {
-                        return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such machine.");
-                    }
-
-                    NodeFitResult nodeFitResult = nodeUserMachineResult.NodeFitResult(packageManifest);
-                    if (nodeFitResult.NodeFit == NodeFit.DoesNotFit)
-                    {
-                        return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, $"The script does not fit this machine: {string.Join(" ", nodeFitResult.NodeFitItems?.Select(x => x.Message) ?? [])}");
-                    }
-
-                    if (!nodeUserMachineResult.IsNodePackageAllowed(packageManifest))
-                    {
-                        return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "You may not run this script on this machine.");
-                    }
-
-                    nodeUserMachineResults_Possible = [nodeUserMachineResult];
+                    return nodeErrorContentResult_Machine;
                 }
-                else
+
+                if (nodeJobTarget == NodeJobTarget.Node && nodeUserMachineResults_Possible.TrueForAll(x => x.Role == NodeAccessRole.Owner))
                 {
-                    nodeUserMachineResults_Possible = [.. nodeUserMachineResults.Where(x => (nodeJobTarget != NodeJobTarget.OwnNodes || x.Role == NodeAccessRole.Owner) && x.IsNodePackageAllowed(packageManifest))];
+                    nodePermissionAction = NodePermissionAction.RunOnOwnMachines;
                 }
 
                 nodeIds = [.. nodeUserMachineResults_Possible.Select(x => x.Node.Id)];
@@ -541,12 +691,22 @@ namespace DiGi.Node.WebAPI.Classes
 
             NodeJob nodeJob = new(Guid.NewGuid(), nodeUser.UserId, nodeUser.Email, packageId, null, nodeJobTarget, nodeId, requestId, null, null, inputJson, null, NodeJobStatus.Queued, NodeJobReason.Undefined, null, null, null, 0, null, 0, null, null, null, null, null, null, null, null, false);
 
-            NodeJobInsertResult nodeJobInsertResult = await nodePostgreSQLConverter.InsertNodeJobAsync(nodeJob, nodeJobCreator, preferredNodeIds, null, resumeFromJobId, nodeServiceState.NodeConfiguration.MinimumWindowsBuild, cancellationToken: cancellationToken);
+            NodeAiRun? nodeAiRun = nodeJobCreator == DiGi.Node.Enums.NodeJobCreator.User
+                ? null
+                : new NodeAiRun(nodeJobCreator, accessTokenIdentity?.Id, accessTokenIdentity?.Name, reason, nodePermissionAction, packageManifest_Run is null ? null : [packageManifest_Run], nodeIds);
+
+            NodeJobInsertResult nodeJobInsertResult = await nodePostgreSQLConverter.InsertNodeJobAsync(nodeJob, nodeJobCreator, preferredNodeIds, null, resumeFromJobId, nodeServiceState.NodeConfiguration.MinimumWindowsBuild, nodeAiRun, cancellationToken: cancellationToken);
             switch (nodeJobInsertResult.Outcome)
             {
                 case NodeInsertOutcome.Inserted:
                 case NodeInsertOutcome.Repeated:
                     break;
+
+                case NodeInsertOutcome.AiPaused:
+                    return Create.NodeErrorContentResult(StatusCodes.Status403Forbidden, DiGi.Node.Constants.NodeErrorCode.AiPaused, "All AI models are paused for this account.");
+
+                case NodeInsertOutcome.AiDenied:
+                    return Create.NodeErrorContentResult(StatusCodes.Status403Forbidden, DiGi.Node.Constants.NodeErrorCode.AiDenied, "The AI permissions of the account deny this.");
 
                 case NodeInsertOutcome.Conflict:
                     return Create.NodeErrorContentResult(StatusCodes.Status409Conflict, DiGi.Node.Constants.NodeErrorCode.Conflict, "requestId was already used for a different job.");
@@ -564,18 +724,59 @@ namespace DiGi.Node.WebAPI.Classes
                     return Unavailable();
             }
 
-            if (nodeJobInsertResult.Outcome == NodeInsertOutcome.Inserted)
-            {
-                Wake(nodeIds, nodeJobInsertResult.PreferredNodeId);
-            }
-
             NodeJob? nodeJob_Stored = await nodePostgreSQLConverter.NodeJobAsync(nodeJobInsertResult.JobId ?? nodeJob.Id, nodeUser.UserId, nodeServiceState.NodeStartupGrace.EndsAt, cancellationToken: cancellationToken);
             if (nodeJob_Stored is null)
             {
                 return Unavailable();
             }
 
-            return Content(Core.Convert.ToSystem_String(nodeJob_Stored)!, "application/json");
+            if (nodeJobInsertResult.Outcome == NodeInsertOutcome.Inserted && nodeJob_Stored.Status != NodeJobStatus.AwaitingApproval)
+            {
+                Wake(nodeIds, nodeJobInsertResult.PreferredNodeId);
+            }
+
+            // A request that waits for the user's answer is accepted and not yet a job a machine can take (19 §5).
+            return new ContentResult()
+            {
+                Content = Core.Convert.ToSystem_String(nodeJob_Stored)!,
+                ContentType = "application/json",
+                StatusCode = nodeJob_Stored.Status == NodeJobStatus.AwaitingApproval ? StatusCodes.Status202Accepted : StatusCodes.Status200OK,
+            };
+        }
+
+        /// <summary>
+        /// Picks the machines a job of the target may go to, or says why the named machine cannot run it.
+        /// </summary>
+        private static (List<NodeUserMachineResult> NodeUserMachineResults, NodeErrorContentResult? NodeErrorContentResult) PossibleMachines(List<NodeUserMachineResult> nodeUserMachineResults, PackageManifest? packageManifest, NodeJobTarget nodeJobTarget, Guid? nodeId)
+        {
+            if (nodeJobTarget != NodeJobTarget.Node)
+            {
+                return ([.. nodeUserMachineResults.Where(x => (nodeJobTarget != NodeJobTarget.OwnNodes || x.Role == NodeAccessRole.Owner) && x.IsNodePackageAllowed(packageManifest))], null);
+            }
+
+            NodeUserMachineResult? nodeUserMachineResult = nodeUserMachineResults.Find(x => x.Node.Id == nodeId);
+            if (nodeUserMachineResult is null)
+            {
+                return ([], Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such machine."));
+            }
+
+            NodeFitResult nodeFitResult = nodeUserMachineResult.NodeFitResult(packageManifest);
+            if (nodeFitResult.NodeFit == NodeFit.DoesNotFit)
+            {
+                return ([], Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, $"The script does not fit this machine: {string.Join(" ", nodeFitResult.NodeFitItems?.Select(x => x.Message) ?? [])}"));
+            }
+
+            if (!nodeUserMachineResult.IsNodePackageAllowed(packageManifest))
+            {
+                return ([], Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "You may not run this script on this machine."));
+            }
+
+            return ([nodeUserMachineResult], null);
+        }
+
+        private Task<NodeRunCaller> CallerAsync(CancellationToken cancellationToken)
+        {
+            return Query.NodeRunCallerAsync(userDirectory, securityKeyManager, tokenRevocationStore, sessionValidityStore, accessTokenValidator, Request.Headers, cancellationToken);
         }
 
         /// <summary>

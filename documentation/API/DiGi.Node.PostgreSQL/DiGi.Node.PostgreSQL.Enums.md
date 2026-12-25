@@ -3,6 +3,83 @@
 ## DiGi\.Node\.PostgreSQL\.Enums Namespace
 ### Enums
 
+<a name='DiGi.Node.PostgreSQL.Enums.NodeAiOutcome'></a>
+
+## NodeAiOutcome Enum
+
+What a change of the AI permissions, or an answer to a waiting request, did\.
+
+```csharp
+public enum NodeAiOutcome
+```
+### Fields
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeAiOutcome.Undefined'></a>
+
+`Undefined` 0
+
+The database could not be asked\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeAiOutcome.Done'></a>
+
+`Done` 1
+
+It was done\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeAiOutcome.Repeated'></a>
+
+`Repeated` 2
+
+It was already so\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeAiOutcome.Conflict'></a>
+
+`Conflict` 3
+
+The request is not in a state that allows it\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeAiOutcome.NotFound'></a>
+
+`NotFound` 4
+
+There is no such job, workflow, machine or token\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeAiOutcome.Invalid'></a>
+
+`Invalid` 5
+
+What was asked cannot be saved or done\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeAiOutcome.Unavailable'></a>
+
+`Unavailable` 6
+
+The service is stopped\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeAiOutcome.AiPaused'></a>
+
+`AiPaused` 7
+
+All AI models of the account are paused\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeAiOutcome.AiDenied'></a>
+
+`AiDenied` 8
+
+The permissions deny it\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeAiOutcome.LimitReached'></a>
+
+`LimitReached` 9
+
+A limit is reached\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeAiOutcome.SessionNotFresh'></a>
+
+`SessionNotFresh` 10
+
+It loosens the permissions, which needs a sign\-in within the last hour\.
+
 <a name='DiGi.Node.PostgreSQL.Enums.NodeApproveOutcome'></a>
 
 ## NodeApproveOutcome Enum
@@ -238,6 +315,18 @@ The request is not complete or not allowed\.
 `QuotaExceeded` 8
 
 The stored files of the account would exceed their limit\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeInsertOutcome.AiPaused'></a>
+
+`AiPaused` 9
+
+All AI models of the account are paused\.
+
+<a name='DiGi.Node.PostgreSQL.Enums.NodeInsertOutcome.AiDenied'></a>
+
+`AiDenied` 10
+
+The AI permissions deny the run\.
 
 <a name='DiGi.Node.PostgreSQL.Enums.NodeSettingChangeOutcome'></a>
 

@@ -123,6 +123,317 @@ public System.Collections.Generic.List<DiGi.Node.Classes.NodeUser> Owners { get;
 #### Property Value
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiDecision'></a>
+
+## NodeAiDecision Class
+
+What the pause switch and the permissions answer for one run an AI model asks for\.
+
+```csharp
+public class NodeAiDecision
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeAiDecision
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiDecision.NodeAiDecision(bool,DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule,bool,DiGi.Node.Classes.NodePermissionSettings)'></a>
+
+## NodeAiDecision\(bool, NodePermission, NodePermissionRule, bool, NodePermissionSettings\) Constructor
+
+Initializes a new instance of the [NodeAiDecision](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeAiDecision 'DiGi\.Node\.PostgreSQL\.Classes\.NodeAiDecision') class\.
+
+```csharp
+public NodeAiDecision(bool isPaused, DiGi.Node.Enums.NodePermission permission, DiGi.Node.Classes.NodePermissionRule? nodePermissionRule, bool sharedData, DiGi.Node.Classes.NodePermissionSettings? nodePermissionSettings);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiDecision.NodeAiDecision(bool,DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule,bool,DiGi.Node.Classes.NodePermissionSettings).isPaused'></a>
+
+`isPaused` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether all AI models of the account are paused\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiDecision.NodeAiDecision(bool,DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule,bool,DiGi.Node.Classes.NodePermissionSettings).permission'></a>
+
+`permission` [DiGi\.Node\.Enums\.NodePermission](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodepermission 'DiGi\.Node\.Enums\.NodePermission')
+
+The answer\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiDecision.NodeAiDecision(bool,DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule,bool,DiGi.Node.Classes.NodePermissionSettings).nodePermissionRule'></a>
+
+`nodePermissionRule` [DiGi\.Node\.Classes\.NodePermissionRule](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepermissionrule 'DiGi\.Node\.Classes\.NodePermissionRule')
+
+The rule that gave the answer, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiDecision.NodeAiDecision(bool,DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule,bool,DiGi.Node.Classes.NodePermissionSettings).sharedData'></a>
+
+`sharedData` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether the run, once allowed, may change shared data\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiDecision.NodeAiDecision(bool,DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule,bool,DiGi.Node.Classes.NodePermissionSettings).nodePermissionSettings'></a>
+
+`nodePermissionSettings` [DiGi\.Node\.Classes\.NodePermissionSettings](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepermissionsettings 'DiGi\.Node\.Classes\.NodePermissionSettings')
+
+The permissions of the subject, or null when they cannot be read\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiDecision.IsPaused'></a>
+
+## NodeAiDecision\.IsPaused Property
+
+Gets whether all AI models of the account are paused\.
+
+```csharp
+public bool IsPaused { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiDecision.Permission'></a>
+
+## NodeAiDecision\.Permission Property
+
+Gets the answer\.
+
+```csharp
+public DiGi.Node.Enums.NodePermission Permission { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Enums\.NodePermission](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodepermission 'DiGi\.Node\.Enums\.NodePermission')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiDecision.Rule'></a>
+
+## NodeAiDecision\.Rule Property
+
+Gets the rule that gave the answer, or null\.
+
+```csharp
+public DiGi.Node.Classes.NodePermissionRule? Rule { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Classes\.NodePermissionRule](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepermissionrule 'DiGi\.Node\.Classes\.NodePermissionRule')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiDecision.Settings'></a>
+
+## NodeAiDecision\.Settings Property
+
+Gets the permissions of the subject, or null when they cannot be read\.
+
+```csharp
+public DiGi.Node.Classes.NodePermissionSettings? Settings { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Classes\.NodePermissionSettings](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepermissionsettings 'DiGi\.Node\.Classes\.NodePermissionSettings')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiDecision.SharedData'></a>
+
+## NodeAiDecision\.SharedData Property
+
+Gets whether the run, once allowed, may change shared data\.
+
+```csharp
+public bool SharedData { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun'></a>
+
+## NodeAiRun Class
+
+A run an AI model asks for, as the permissions need it \(DiGi\.Node documentation 19 §4\)\. The server builds it from the
+credential and its own data, never from what the model says, except for the reason\.
+
+```csharp
+public class NodeAiRun
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeAiRun
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.NodeAiRun(DiGi.Node.Enums.NodeJobCreator,System.Nullable_System.Guid_,string,string,DiGi.Node.Enums.NodePermissionAction,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IEnumerable_System.Guid_,bool)'></a>
+
+## NodeAiRun\(NodeJobCreator, Nullable\<Guid\>, string, string, NodePermissionAction, IEnumerable\<PackageManifest\>, IEnumerable\<Guid\>, bool\) Constructor
+
+Initializes a new instance of the [NodeAiRun](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeAiRun 'DiGi\.Node\.PostgreSQL\.Classes\.NodeAiRun') class\.
+
+```csharp
+public NodeAiRun(DiGi.Node.Enums.NodeJobCreator nodeJobCreator, System.Nullable<System.Guid> accessTokenId, string? tokenName, string? reason, DiGi.Node.Enums.NodePermissionAction nodePermissionAction, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackageManifest>? packageManifests, System.Collections.Generic.IEnumerable<System.Guid>? nodeIds, bool changesSharedData=false);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.NodeAiRun(DiGi.Node.Enums.NodeJobCreator,System.Nullable_System.Guid_,string,string,DiGi.Node.Enums.NodePermissionAction,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IEnumerable_System.Guid_,bool).nodeJobCreator'></a>
+
+`nodeJobCreator` [DiGi\.Node\.Enums\.NodeJobCreator](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobcreator 'DiGi\.Node\.Enums\.NodeJobCreator')
+
+Who asks: the AI Assistant or an access token\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.NodeAiRun(DiGi.Node.Enums.NodeJobCreator,System.Nullable_System.Guid_,string,string,DiGi.Node.Enums.NodePermissionAction,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IEnumerable_System.Guid_,bool).accessTokenId'></a>
+
+`accessTokenId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The identifier of the access token, or null for the AI Assistant\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.NodeAiRun(DiGi.Node.Enums.NodeJobCreator,System.Nullable_System.Guid_,string,string,DiGi.Node.Enums.NodePermissionAction,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IEnumerable_System.Guid_,bool).tokenName'></a>
+
+`tokenName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the access token, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.NodeAiRun(DiGi.Node.Enums.NodeJobCreator,System.Nullable_System.Guid_,string,string,DiGi.Node.Enums.NodePermissionAction,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IEnumerable_System.Guid_,bool).reason'></a>
+
+`reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The model's own words on why, or null; cut to the longest kept\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.NodeAiRun(DiGi.Node.Enums.NodeJobCreator,System.Nullable_System.Guid_,string,string,DiGi.Node.Enums.NodePermissionAction,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IEnumerable_System.Guid_,bool).nodePermissionAction'></a>
+
+`nodePermissionAction` [DiGi\.Node\.Enums\.NodePermissionAction](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodepermissionaction 'DiGi\.Node\.Enums\.NodePermissionAction')
+
+The action: a run on own or on shared machines\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.NodeAiRun(DiGi.Node.Enums.NodeJobCreator,System.Nullable_System.Guid_,string,string,DiGi.Node.Enums.NodePermissionAction,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IEnumerable_System.Guid_,bool).packageManifests'></a>
+
+`packageManifests` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The scripts the run would use\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.NodeAiRun(DiGi.Node.Enums.NodeJobCreator,System.Nullable_System.Guid_,string,string,DiGi.Node.Enums.NodePermissionAction,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IEnumerable_System.Guid_,bool).nodeIds'></a>
+
+`nodeIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The machines it could go to\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.NodeAiRun(DiGi.Node.Enums.NodeJobCreator,System.Nullable_System.Guid_,string,string,DiGi.Node.Enums.NodePermissionAction,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IEnumerable_System.Guid_,bool).changesSharedData'></a>
+
+`changesSharedData` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether the run would write shared data when allowed to\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.AccessTokenId'></a>
+
+## NodeAiRun\.AccessTokenId Property
+
+Gets the identifier of the access token, or null\.
+
+```csharp
+public System.Nullable<System.Guid> AccessTokenId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.Action'></a>
+
+## NodeAiRun\.Action Property
+
+Gets the action\.
+
+```csharp
+public DiGi.Node.Enums.NodePermissionAction Action { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Enums\.NodePermissionAction](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodepermissionaction 'DiGi\.Node\.Enums\.NodePermissionAction')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.ChangesSharedData'></a>
+
+## NodeAiRun\.ChangesSharedData Property
+
+Gets whether the run would write shared data when allowed to\.
+
+```csharp
+public bool ChangesSharedData { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.CreatedBy'></a>
+
+## NodeAiRun\.CreatedBy Property
+
+Gets who asks\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobCreator CreatedBy { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Enums\.NodeJobCreator](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobcreator 'DiGi\.Node\.Enums\.NodeJobCreator')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.NodeIds'></a>
+
+## NodeAiRun\.NodeIds Property
+
+Gets the machines the run could go to\.
+
+```csharp
+public System.Collections.Generic.List<System.Guid> NodeIds { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.Packages'></a>
+
+## NodeAiRun\.Packages Property
+
+Gets the scripts the run would use, by name and trust level\.
+
+```csharp
+public System.Collections.Generic.List<(string Name,DiGi.Node.Enums.PackageTrust Trust)> Packages { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[DiGi\.Node\.Enums\.PackageTrust](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.packagetrust 'DiGi\.Node\.Enums\.PackageTrust')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.Reason'></a>
+
+## NodeAiRun\.Reason Property
+
+Gets the model's own words on why, or null\.
+
+```csharp
+public string? Reason { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.Subject'></a>
+
+## NodeAiRun\.Subject Property
+
+Gets the subject whose permissions apply\.
+
+```csharp
+public DiGi.Node.Enums.NodePermissionSubject Subject { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Enums\.NodePermissionSubject](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodepermissionsubject 'DiGi\.Node\.Enums\.NodePermissionSubject')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeAiRun.TokenName'></a>
+
+## NodeAiRun\.TokenName Property
+
+Gets the name of the access token, or null\.
+
+```csharp
+public string? TokenName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodeAlarmRaiseResult'></a>
 
 ## NodeAlarmRaiseResult Class
@@ -2241,6 +2552,87 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeWorkflowAdvanceResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeWorkflowAdvanceResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowAdvanceResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What changed\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeJobAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.ApproveNodeJobAsync\(Guid, NodeUser, NodeJobTarget, Nullable\<Guid\>, PackageManifest, IReadOnlyList\<Guid\>, IReadOnlyList\<Guid\>, bool, Nullable\<int\>, int, CancellationToken\) Method
+
+The user\\u2019s Run for a waiting job\.
+
+```csharp
+public System.Threading.Tasks.Task<(DiGi.Node.PostgreSQL.Enums.NodeAiOutcome Outcome,System.Nullable<System.Guid> PreferredNodeId)> ApproveNodeJobAsync(System.Guid jobId, DiGi.Node.Classes.NodeUser nodeUser, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, DiGi.Node.Classes.PackageManifest? packageManifest, System.Collections.Generic.IReadOnlyList<System.Guid>? nodeIds, System.Collections.Generic.IReadOnlyList<System.Guid>? preferredNodeIds, bool isAlways, System.Nullable<int> minimumWindowsBuild, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeJobAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,System.Nullable_int_,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeJobAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,System.Nullable_int_,int,System.Threading.CancellationToken).nodeUser'></a>
+
+`nodeUser` [DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeJobAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,System.Nullable_int_,int,System.Threading.CancellationToken).nodeJobTarget'></a>
+
+`nodeJobTarget` [DiGi\.Node\.Enums\.NodeJobTarget](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobtarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+The target\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeJobAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,System.Nullable_int_,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeJobAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,System.Nullable_int_,int,System.Threading.CancellationToken).packageManifest'></a>
+
+`packageManifest` [DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')
+
+The script\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeJobAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,System.Nullable_int_,int,System.Threading.CancellationToken).nodeIds'></a>
+
+`nodeIds` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+The machines it may go to\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeJobAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,System.Nullable_int_,int,System.Threading.CancellationToken).preferredNodeIds'></a>
+
+`preferredNodeIds` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+The machines with a head start\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeJobAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,System.Nullable_int_,int,System.Threading.CancellationToken).isAlways'></a>
+
+`isAlways` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether to allow the same from now on\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeJobAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,System.Nullable_int_,int,System.Threading.CancellationToken).minimumWindowsBuild'></a>
+
+`minimumWindowsBuild` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The oldest Windows build that gets jobs\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeJobAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeJobAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.PackageManifest,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[NodeAiOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeAiOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeAiOutcome')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the database function returns\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodePairingAsync(DiGi.Node.Classes.NodePairing,DiGi.Node.Classes.NodeUser,string,System.Nullable_System.Guid_,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.ApproveNodePairingAsync\(NodePairing, NodeUser, string, Nullable\<Guid\>, int, CancellationToken\) Method
@@ -2291,6 +2683,81 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeApproveResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeApproveResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeApproveResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the approval, with the id of the new machine when there is one\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeWorkflowAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,bool,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.ApproveNodeWorkflowAsync\(Guid, NodeUser, NodeJobTarget, Nullable\<Guid\>, IReadOnlyList\<PackageManifest\>, IReadOnlyList\<Guid\>, bool, bool, int, CancellationToken\) Method
+
+The user\\u2019s Run for a waiting workflow\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Enums.NodeAiOutcome> ApproveNodeWorkflowAsync(System.Guid workflowId, DiGi.Node.Classes.NodeUser nodeUser, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, System.Collections.Generic.IReadOnlyList<DiGi.Node.Classes.PackageManifest> packageManifests, System.Collections.Generic.IReadOnlyList<System.Guid>? nodeIds, bool isSharedData, bool isAlways, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeWorkflowAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,bool,int,System.Threading.CancellationToken).workflowId'></a>
+
+`workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeWorkflowAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,bool,int,System.Threading.CancellationToken).nodeUser'></a>
+
+`nodeUser` [DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeWorkflowAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,bool,int,System.Threading.CancellationToken).nodeJobTarget'></a>
+
+`nodeJobTarget` [DiGi\.Node\.Enums\.NodeJobTarget](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobtarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+The target\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeWorkflowAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,bool,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeWorkflowAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,bool,int,System.Threading.CancellationToken).packageManifests'></a>
+
+`packageManifests` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+The scripts of its steps\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeWorkflowAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,bool,int,System.Threading.CancellationToken).nodeIds'></a>
+
+`nodeIds` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+The machines it may go to\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeWorkflowAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,bool,int,System.Threading.CancellationToken).isSharedData'></a>
+
+`isSharedData` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether it can write shared data\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeWorkflowAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,bool,int,System.Threading.CancellationToken).isAlways'></a>
+
+`isAlways` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether to allow the same from now on\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeWorkflowAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.ApproveNodeWorkflowAsync(System.Guid,DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageManifest_,System.Collections.Generic.IReadOnlyList_System.Guid_,bool,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeAiOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeAiOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeAiOutcome')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the database function returns\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CancelNodeJobAsync(System.Guid,int,System.Nullable_System.Guid_,int,System.Threading.CancellationToken)'></a>
 
@@ -2999,6 +3466,84 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The number of rows removed, or \-1 without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DenyNodeJobAsync(System.Guid,int,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.DenyNodeJobAsync\(Guid, int, int, CancellationToken\) Method
+
+The user\\u2019s Deny for a waiting job\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Enums.NodeAiOutcome> DenyNodeJobAsync(System.Guid jobId, int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DenyNodeJobAsync(System.Guid,int,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DenyNodeJobAsync(System.Guid,int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DenyNodeJobAsync(System.Guid,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DenyNodeJobAsync(System.Guid,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeAiOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeAiOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeAiOutcome')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the database function returns\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DenyNodeWorkflowAsync(System.Guid,int,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.DenyNodeWorkflowAsync\(Guid, int, int, CancellationToken\) Method
+
+The user\\u2019s Deny for a waiting workflow\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Enums.NodeAiOutcome> DenyNodeWorkflowAsync(System.Guid workflowId, int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DenyNodeWorkflowAsync(System.Guid,int,int,System.Threading.CancellationToken).workflowId'></a>
+
+`workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DenyNodeWorkflowAsync(System.Guid,int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DenyNodeWorkflowAsync(System.Guid,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DenyNodeWorkflowAsync(System.Guid,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeAiOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeAiOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeAiOutcome')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the database function returns\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.DisableNodePackageAsync(System.Guid,string,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.DisableNodePackageAsync\(Guid, string, int, CancellationToken\) Method
@@ -3482,6 +4027,51 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeInsertOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeInsertOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeInsertOutcome')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the request: added, the key or the id already known, the account at its machine limit, or the settings unreadable\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeCancelRequestEventAsync(System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.InsertNodeCancelRequestEventAsync\(Nullable\<Guid\>, Nullable\<Guid\>, string, int, CancellationToken\) Method
+
+Tells the user once that a token wanted to cancel\.
+
+```csharp
+public System.Threading.Tasks.Task<bool> InsertNodeCancelRequestEventAsync(System.Nullable<System.Guid> jobId, System.Nullable<System.Guid> workflowId, string? tokenName, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeCancelRequestEventAsync(System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The job, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeCancelRequestEventAsync(System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,int,System.Threading.CancellationToken).workflowId'></a>
+
+`workflowId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The workflow, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeCancelRequestEventAsync(System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,int,System.Threading.CancellationToken).tokenName'></a>
+
+`tokenName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the token\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeCancelRequestEventAsync(System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeCancelRequestEventAsync(System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the database function returns\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeEventAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodeEventType,DiGi.Node.Enums.NodeEventSeverity,DiGi.Node.Enums.NodeEventActor,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.InsertNodeEventAsync\(NodeUser, NodeEventType, NodeEventSeverity, NodeEventActor, JsonObject, int, CancellationToken\) Method
@@ -3539,62 +4129,68 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the event was written\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken)'></a>
 
-## NodePostgreSQLConverter\.InsertNodeJobAsync\(NodeJob, NodeJobCreator, IReadOnlyList\<Guid\>, Nullable\<Guid\>, Nullable\<Guid\>, Nullable\<int\>, int, CancellationToken\) Method
+## NodePostgreSQLConverter\.InsertNodeJobAsync\(NodeJob, NodeJobCreator, IReadOnlyList\<Guid\>, Nullable\<Guid\>, Nullable\<Guid\>, Nullable\<int\>, NodeAiRun, int, CancellationToken\) Method
 
 Creates a queued job and tells its creator\.
 
 A repeated request with the same request id and the same content answers the job made before; the same id with other content is a conflict. The limits `jobs.maxActive` and `jobs.maxPerHour` of the account are counted under a lock of the account. Nothing is created while the service is stopped or the settings cannot be read.
 
 ```csharp
-public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeJobInsertResult> InsertNodeJobAsync(DiGi.Node.Classes.NodeJob? nodeJob, DiGi.Node.Enums.NodeJobCreator nodeJobCreator, System.Collections.Generic.IReadOnlyList<System.Guid>? preferredNodeIds, System.Nullable<System.Guid> accessTokenId, System.Nullable<System.Guid> resumeFromJobId=null, System.Nullable<int> minimumWindowsBuild=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeJobInsertResult> InsertNodeJobAsync(DiGi.Node.Classes.NodeJob? nodeJob, DiGi.Node.Enums.NodeJobCreator nodeJobCreator, System.Collections.Generic.IReadOnlyList<System.Guid>? preferredNodeIds, System.Nullable<System.Guid> accessTokenId, System.Nullable<System.Guid> resumeFromJobId=null, System.Nullable<int> minimumWindowsBuild=null, DiGi.Node.PostgreSQL.Classes.NodeAiRun? nodeAiRun=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,int,System.Threading.CancellationToken).nodeJob'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken).nodeJob'></a>
 
 `nodeJob` [DiGi\.Node\.Classes\.NodeJob](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejob 'DiGi\.Node\.Classes\.NodeJob')
 
 The job: id, account, package, target, machine, request id, input and raised memory limit\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,int,System.Threading.CancellationToken).nodeJobCreator'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken).nodeJobCreator'></a>
 
 `nodeJobCreator` [DiGi\.Node\.Enums\.NodeJobCreator](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobcreator 'DiGi\.Node\.Enums\.NodeJobCreator')
 
 Who asked for the job\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,int,System.Threading.CancellationToken).preferredNodeIds'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken).preferredNodeIds'></a>
 
 `preferredNodeIds` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
 
 The available machines in the server's ranking, the best first; the first that can claim the job gets the head start\. Null or empty for no head start\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,int,System.Threading.CancellationToken).accessTokenId'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken).accessTokenId'></a>
 
 `accessTokenId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The token that asked for the job, or null\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,int,System.Threading.CancellationToken).resumeFromJobId'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken).resumeFromJobId'></a>
 
 `resumeFromJobId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The job "Run again" continues from, or null\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,int,System.Threading.CancellationToken).minimumWindowsBuild'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken).minimumWindowsBuild'></a>
 
 `minimumWindowsBuild` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The oldest Windows build that gets jobs, or null\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken).nodeAiRun'></a>
+
+`nodeAiRun` [NodeAiRun](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeAiRun 'DiGi\.Node\.PostgreSQL\.Classes\.NodeAiRun')
+
+The run as the AI permissions need it, required when a model asks and refused when the user does, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The timeout of a command in seconds\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeJobAsync(DiGi.Node.Classes.NodeJob,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyList_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -3976,36 +4572,42 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the session was added, false when the token is already known, or null when the input is invalid, without a connection, or when the tables are missing\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeWorkflowAsync(DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,long,int,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeWorkflowAsync(DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,long,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken)'></a>
 
-## NodePostgreSQLConverter\.InsertNodeWorkflowAsync\(NodeWorkflowRun, long, int, CancellationToken\) Method
+## NodePostgreSQLConverter\.InsertNodeWorkflowAsync\(NodeWorkflowRun, long, NodeAiRun, int, CancellationToken\) Method
 
 Stores a new workflow with its steps, all waiting\.
 
 ```csharp
-public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeWorkflowInsertResult> InsertNodeWorkflowAsync(DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun? nodeWorkflowRun, long reservedBytes, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeWorkflowInsertResult> InsertNodeWorkflowAsync(DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun? nodeWorkflowRun, long reservedBytes, DiGi.Node.PostgreSQL.Classes.NodeAiRun? nodeAiRun=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeWorkflowAsync(DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,long,int,System.Threading.CancellationToken).nodeWorkflowRun'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeWorkflowAsync(DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,long,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken).nodeWorkflowRun'></a>
 
 `nodeWorkflowRun` [NodeWorkflowRun](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun 'DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowRun')
 
 The run\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeWorkflowAsync(DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,long,int,System.Threading.CancellationToken).reservedBytes'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeWorkflowAsync(DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,long,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken).reservedBytes'></a>
 
 `reservedBytes` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The storage to reserve for its outputs\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeWorkflowAsync(DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,long,int,System.Threading.CancellationToken).commandTimeout'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeWorkflowAsync(DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,long,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken).nodeAiRun'></a>
+
+`nodeAiRun` [NodeAiRun](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeAiRun 'DiGi\.Node\.PostgreSQL\.Classes\.NodeAiRun')
+
+The run as the AI permissions need it, required when a model asks and refused when the user does, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeWorkflowAsync(DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,long,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The timeout of a command in seconds\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeWorkflowAsync(DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,long,int,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeWorkflowAsync(DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,long,DiGi.Node.PostgreSQL.Classes.NodeAiRun,int,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -4014,6 +4616,39 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeWorkflowInsertResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeWorkflowInsertResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowInsertResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What happened, and the workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.IsNodeAiPausedAsync(int,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.IsNodeAiPausedAsync\(int, int, CancellationToken\) Method
+
+Says whether all AI models of an account are paused\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<bool>> IsNodeAiPausedAsync(int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.IsNodeAiPausedAsync(int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.IsNodeAiPausedAsync(int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.IsNodeAiPausedAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the database function returns\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.IsNodeRemovedFromOwnerAsync(System.Guid,int,int,System.Threading.CancellationToken)'></a>
 
@@ -4113,6 +4748,39 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The answer, or null when it is not known\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.IsNodeWorkflowSharedDataAllowedAsync(System.Guid,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.IsNodeWorkflowSharedDataAllowedAsync\(Guid, int, CancellationToken\) Method
+
+Says whether a workflow may write shared data as far as the AI permissions go\.
+
+```csharp
+public System.Threading.Tasks.Task<bool> IsNodeWorkflowSharedDataAllowedAsync(System.Guid workflowId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.IsNodeWorkflowSharedDataAllowedAsync(System.Guid,int,System.Threading.CancellationToken).workflowId'></a>
+
+`workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.IsNodeWorkflowSharedDataAllowedAsync(System.Guid,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.IsNodeWorkflowSharedDataAllowedAsync(System.Guid,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the database function returns\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.LapseNodePendingKeysAsync(int,System.Threading.CancellationToken)'></a>
 
@@ -4374,6 +5042,84 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeAdminWorkflow](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminworkflow 'DiGi\.Node\.Classes\.NodeAdminWorkflow')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The workflows; null without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAiJobCountsAsync(int,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeAiJobCountsAsync\(int, int, CancellationToken\) Method
+
+Counts the queued and the running jobs and workflows AI models started\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<(int Queued,int Running)>> NodeAiJobCountsAsync(int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAiJobCountsAsync(int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAiJobCountsAsync(int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAiJobCountsAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the database function returns\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAiPermissionAsync(int,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeAiPermissionAsync\(int, NodePermissionSubject, Nullable\<Guid\>, int, CancellationToken\) Method
+
+Reads the permissions of one AI subject\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<(DiGi.Node.Classes.NodePermissionSettings? Settings,System.Nullable<System.DateTimeOffset> UpdatedAt)>> NodeAiPermissionAsync(int userId, DiGi.Node.Enums.NodePermissionSubject nodePermissionSubject, System.Nullable<System.Guid> accessTokenId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAiPermissionAsync(int,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAiPermissionAsync(int,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).nodePermissionSubject'></a>
+
+`nodePermissionSubject` [DiGi\.Node\.Enums\.NodePermissionSubject](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodepermissionsubject 'DiGi\.Node\.Enums\.NodePermissionSubject')
+
+The kind of the subject\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAiPermissionAsync(int,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).accessTokenId'></a>
+
+`accessTokenId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The access token, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAiPermissionAsync(int,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAiPermissionAsync(int,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[DiGi\.Node\.Classes\.NodePermissionSettings](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepermissionsettings 'DiGi\.Node\.Classes\.NodePermissionSettings')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the database function returns\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeAlarmsAsync(int,System.Threading.CancellationToken)'></a>
 
@@ -4664,6 +5410,51 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.Node](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.node 'DiGi\.Node\.Classes\.Node')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The contract of the machine, or null when there is no such machine, when the table is missing, or without a connection; a caller that cannot read it gives out nothing\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeCancelSubjectAsync(System.Guid,int,bool,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeCancelSubjectAsync\(Guid, int, bool, int, CancellationToken\) Method
+
+Reads who created a job or a workflow of the account, for the rules of a cancel\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<(DiGi.Node.Enums.NodeJobCreator CreatedBy,System.Nullable<System.Guid> AccessTokenId,string? PackageName,DiGi.Node.Enums.PackageTrust PackageTrust,System.Nullable<System.Guid> NodeId)>> NodeCancelSubjectAsync(System.Guid id, int userId, bool isWorkflow, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeCancelSubjectAsync(System.Guid,int,bool,int,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job or the workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeCancelSubjectAsync(System.Guid,int,bool,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeCancelSubjectAsync(System.Guid,int,bool,int,System.Threading.CancellationToken).isWorkflow'></a>
+
+`isWorkflow` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether it is a workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeCancelSubjectAsync(System.Guid,int,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeCancelSubjectAsync(System.Guid,int,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[DiGi\.Node\.Enums\.NodeJobCreator](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobcreator 'DiGi\.Node\.Enums\.NodeJobCreator')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[DiGi\.Node\.Enums\.PackageTrust](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.packagetrust 'DiGi\.Node\.Enums\.PackageTrust')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the database function returns\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeEventSerialAsync(System.Guid,int,System.Threading.CancellationToken)'></a>
 
@@ -5682,6 +6473,51 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeEvent](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeevent 'DiGi\.Node\.Classes\.NodeEvent')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The answer of the database operation, or its answer without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeRunPermissionActionAsync(int,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeRunPermissionActionAsync\(int, NodeJobTarget, Nullable\<Guid\>, int, CancellationToken\) Method
+
+Says which action a run with this target is\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<DiGi.Node.Enums.NodePermissionAction>> NodeRunPermissionActionAsync(int userId, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeRunPermissionActionAsync(int,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeRunPermissionActionAsync(int,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).nodeJobTarget'></a>
+
+`nodeJobTarget` [DiGi\.Node\.Enums\.NodeJobTarget](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobtarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+The target\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeRunPermissionActionAsync(int,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeRunPermissionActionAsync(int,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeRunPermissionActionAsync(int,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[DiGi\.Node\.Enums\.NodePermissionAction](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodepermissionaction 'DiGi\.Node\.Enums\.NodePermissionAction')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the database function returns\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodesAsync(int,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.NodesAsync\(int, int, CancellationToken\) Method
@@ -6238,6 +7074,39 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The id of the account, or null when there is no such workflow\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowPackageManifestsAsync(System.Guid,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeWorkflowPackageManifestsAsync\(Guid, int, CancellationToken\) Method
+
+Reads the manifests of the scripts of a workflow\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.Classes.PackageManifest>?> NodeWorkflowPackageManifestsAsync(System.Guid workflowId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowPackageManifestsAsync(System.Guid,int,System.Threading.CancellationToken).workflowId'></a>
+
+`workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowPackageManifestsAsync(System.Guid,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowPackageManifestsAsync(System.Guid,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the database function returns\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowResultsAsync(int,int,System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.NodeWorkflowResultsAsync\(int, int, Nullable\<NodeWorkflowStatus\>, int, CancellationToken\) Method
@@ -6765,6 +7634,126 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The number of machines disconnected, or \-1 without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPauseAsync(int,bool,bool,bool,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.SetNodeAiPauseAsync\(int, bool, bool, bool, int, CancellationToken\) Method
+
+Switches all AI models of an account off or on\.
+
+```csharp
+public System.Threading.Tasks.Task<(DiGi.Node.PostgreSQL.Enums.NodeAiOutcome Outcome,System.Collections.Generic.List<System.Guid> NodeIds)> SetNodeAiPauseAsync(int userId, bool isPaused, bool isCancelJobs, bool isSessionFresh, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPauseAsync(int,bool,bool,bool,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPauseAsync(int,bool,bool,bool,int,System.Threading.CancellationToken).isPaused'></a>
+
+`isPaused` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether to pause\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPauseAsync(int,bool,bool,bool,int,System.Threading.CancellationToken).isCancelJobs'></a>
+
+`isCancelJobs` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether to cancel the jobs of the models\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPauseAsync(int,bool,bool,bool,int,System.Threading.CancellationToken).isSessionFresh'></a>
+
+`isSessionFresh` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether the sign\-in is fresh\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPauseAsync(int,bool,bool,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPauseAsync(int,bool,bool,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[NodeAiOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeAiOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeAiOutcome')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the database function returns\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPermissionAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,bool,bool,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.SetNodeAiPermissionAsync\(NodeUser, NodePermissionSubject, Nullable\<Guid\>, string, NodePermissionSettings, bool, bool, int, CancellationToken\) Method
+
+Saves the permissions of one AI subject\.
+
+```csharp
+public System.Threading.Tasks.Task<(DiGi.Node.PostgreSQL.Enums.NodeAiOutcome Outcome,string? Error,System.Collections.Generic.List<System.Guid> NodeIds)> SetNodeAiPermissionAsync(DiGi.Node.Classes.NodeUser nodeUser, DiGi.Node.Enums.NodePermissionSubject nodePermissionSubject, System.Nullable<System.Guid> accessTokenId, string? tokenName, DiGi.Node.Classes.NodePermissionSettings? nodePermissionSettings, bool isSessionFresh, bool isCancelJobs, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPermissionAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,bool,bool,int,System.Threading.CancellationToken).nodeUser'></a>
+
+`nodeUser` [DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPermissionAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,bool,bool,int,System.Threading.CancellationToken).nodePermissionSubject'></a>
+
+`nodePermissionSubject` [DiGi\.Node\.Enums\.NodePermissionSubject](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodepermissionsubject 'DiGi\.Node\.Enums\.NodePermissionSubject')
+
+The kind of the subject\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPermissionAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,bool,bool,int,System.Threading.CancellationToken).accessTokenId'></a>
+
+`accessTokenId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The access token, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPermissionAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,bool,bool,int,System.Threading.CancellationToken).tokenName'></a>
+
+`tokenName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the token\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPermissionAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,bool,bool,int,System.Threading.CancellationToken).nodePermissionSettings'></a>
+
+`nodePermissionSettings` [DiGi\.Node\.Classes\.NodePermissionSettings](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodepermissionsettings 'DiGi\.Node\.Classes\.NodePermissionSettings')
+
+The new permissions\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPermissionAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,bool,bool,int,System.Threading.CancellationToken).isSessionFresh'></a>
+
+`isSessionFresh` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether the sign\-in is fresh\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPermissionAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,bool,bool,int,System.Threading.CancellationToken).isCancelJobs'></a>
+
+`isCancelJobs` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether to cancel the jobs of the subject\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPermissionAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,bool,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeAiPermissionAsync(DiGi.Node.Classes.NodeUser,DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,bool,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[NodeAiOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeAiOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeAiOutcome')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the database function returns\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeArtifactPartAsync(System.Guid,int,System.Nullable_System.Guid_,DiGi.Node.PostgreSQL.Classes.NodeArtifactPart,System.Action,long,bool,System.Nullable_long_,int,System.Threading.CancellationToken)'></a>
 
@@ -7446,6 +8435,51 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeStopResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeStopResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeStopResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the request, and the number of jobs it ended\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SweepNodeAiAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeAccessToken_,int,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.SweepNodeAiAsync\(IEnumerable\<int\>, IReadOnlyList\<NodeAccessToken\>, int, int, CancellationToken\) Method
+
+The minute\\u2019s work of the AI permissions\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<(int ExpiredCount,int NoticeCount)>> SweepNodeAiAsync(System.Collections.Generic.IEnumerable<int>? userIds, System.Collections.Generic.IReadOnlyList<DiGi.Node.Classes.NodeAccessToken>? nodeAccessTokens, int batchSize, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SweepNodeAiAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeAccessToken_,int,int,System.Threading.CancellationToken).userIds'></a>
+
+`userIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+Only these accounts, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SweepNodeAiAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeAccessToken_,int,int,System.Threading.CancellationToken).nodeAccessTokens'></a>
+
+`nodeAccessTokens` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[DiGi\.Node\.Classes\.NodeAccessToken](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeaccesstoken 'DiGi\.Node\.Classes\.NodeAccessToken')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+The active tokens, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SweepNodeAiAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeAccessToken_,int,int,System.Threading.CancellationToken).batchSize'></a>
+
+`batchSize` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The most one call handles\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SweepNodeAiAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeAccessToken_,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SweepNodeAiAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeAccessToken_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What the database function returns\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SweepNodeJobsAsync(System.Collections.Generic.IEnumerable_int_,DiGi.Node.PostgreSQL.Classes.NodeStartupGrace,int,int,System.Threading.CancellationToken)'></a>
 

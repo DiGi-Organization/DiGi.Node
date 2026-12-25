@@ -63,6 +63,12 @@ namespace DiGi.Node
             NodeJobReason nodeJobReason = Reason(jsonObject, "reason");
             string? reason = ReasonText(nodeJobReason);
             string because = reason is null ? string.Empty : $": {reason}";
+            // What allowed a run of an AI model without asking, and who wants something from the user.
+            string allowedBy = jsonObject.NodeEventDataText("allowedBy") is string allowedBy_Temp ? $" Allowed by: {allowedBy_Temp}." : string.Empty;
+            string? tokenName_Model = jsonObject.NodeEventDataText("tokenName");
+            string model = tokenName_Model is null ? "The AI Assistant" : $"The access token '{tokenName_Model}'";
+            string subject = tokenName_Model is null ? "the AI Assistant" : $"the access token '{tokenName_Model}'";
+            string run = workflowName is null ? $"{job_Inline}{onMachine}" : $"{workflow.Substring(0, 1).ToLowerInvariant()}{workflow.Substring(1)}";
 
             // A date of the data, written as year-month-day.
             string? date = null;
@@ -136,7 +142,7 @@ namespace DiGi.Node
                     return $"{machine_Start} could not refresh the list of trusted keys; user scripts will stop on it{(days is null ? string.Empty : $" in {days} days")}.";
 
                 case NodeEventType.JobCreated:
-                    return $"{job} was created{by}{onMachine}.";
+                    return $"{job} was created{by}{onMachine}.{allowedBy}";
 
                 case NodeEventType.JobStarted:
                     return $"{job} started{onMachine}.";
@@ -215,7 +221,7 @@ namespace DiGi.Node
                         : $"The operator cleared the dispute mark of {machine_Inline}.";
 
                 case NodeEventType.WorkflowStarted:
-                    return $"{workflow} was started{by}.";
+                    return $"{workflow} was started{by}.{allowedBy}";
 
                 case NodeEventType.WorkflowSucceeded:
                     return failedCount > 0 && totalCount >= failedCount ? $"{workflow} finished: {totalCount - failedCount} of {totalCount} elements succeeded, {failedCount} failed." : $"{workflow} finished.";
@@ -259,6 +265,20 @@ namespace DiGi.Node
                 case NodeEventType.ResultsKeptPrivate:
                     string why = jsonObject.NodeEventDataText("why") == "SolverVersion" ? "they were made with another solver version" : "your account may not write shared data";
                     return $"{workflow} kept its results as your own output and wrote nothing to the shared table: {why}.";
+
+                case NodeEventType.ApprovalRequested:
+                    return $"{model} wants to run {run}.";
+
+                case NodeEventType.CancelRequested:
+                    return $"{model} asked to cancel {run}. Cancel it yourself if it should stop.";
+
+                case NodeEventType.PermissionsLoosened:
+                    return $"The AI permissions of {subject} were loosened.";
+
+                case NodeEventType.AccessTokenCreated:
+                    string named = tokenName_Model is null ? "An access token" : $"The access token '{tokenName_Model}'";
+                    string scoped = jsonObject.NodeEventDataText("scope") is string scope ? $" with the scope {scope}" : string.Empty;
+                    return $"{named}{scoped} was created{(date is null ? string.Empty : $" on {date}")}.";
 
                 default:
                     return "Something happened.";

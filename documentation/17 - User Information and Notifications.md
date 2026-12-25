@@ -109,7 +109,7 @@ Built later, together with sharing (D103, [12](12%20-%20Roadmap.md#later-shared-
 ### 3.4 Account, tokens and the Assistant
 | Event | Who is told | Severity | Actions offered |
 |---|---|---|---|
-| A personal access token with a `node.*` scope was created | owner of the token | **Security** | Revoke |
+| A personal access token with a `node.*` scope was created (written by the 60-second sweep, so up to a minute later) | owner of the token | **Security** | Revoke |
 | An own AI model was **added, changed, deleted or made the default** ([23 §9](23%20-%20Own%20AI%20Models.md#9-security), track M) | the account | **Security** | Open AI models · Remove it |
 | An AI model **asks to run a job** (its name, the script, the machine; [19 §5](19%20-%20AI%20Permissions.md#5-asking)) | C | **Decision** | Run once · Always allow · Deny |
 | A token **wanted to cancel** a job it may not cancel without asking ([19 §5](19%20-%20AI%20Permissions.md#5-asking)) | C | Notice | Cancel the job |

@@ -74,6 +74,33 @@ The folder of the file\.
 [NodeAdminConfiguration](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeAdminConfiguration 'DiGi\.Node\.WebAPI\.Classes\.NodeAdminConfiguration')  
 The loaded configuration, or one that denies\.
 
+<a name='DiGi.Node.WebAPI.Create.NodeAiOutcomeContentResult(DiGi.Node.PostgreSQL.Enums.NodeAiOutcome,string)'></a>
+
+## Create\.NodeAiOutcomeContentResult\(NodeAiOutcome, string\) Method
+
+Gives the answer of a route for a change of the AI permissions, or an answer to a waiting request, that was not done\.
+
+```csharp
+public static DiGi.Node.WebAPI.Classes.NodeErrorContentResult? NodeAiOutcomeContentResult(DiGi.Node.PostgreSQL.Enums.NodeAiOutcome nodeAiOutcome, string? message=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Create.NodeAiOutcomeContentResult(DiGi.Node.PostgreSQL.Enums.NodeAiOutcome,string).nodeAiOutcome'></a>
+
+`nodeAiOutcome` [DiGi\.Node\.PostgreSQL\.Enums\.NodeAiOutcome](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.enums.nodeaioutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeAiOutcome')
+
+What happened\.
+
+<a name='DiGi.Node.WebAPI.Create.NodeAiOutcomeContentResult(DiGi.Node.PostgreSQL.Enums.NodeAiOutcome,string).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Why it is invalid or not found, or null\.
+
+#### Returns
+[NodeErrorContentResult](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeErrorContentResult 'DiGi\.Node\.WebAPI\.Classes\.NodeErrorContentResult')  
+The error, or null when it was done or already so\.
+
 <a name='DiGi.Node.WebAPI.Create.NodeBuildingTilesParameters(string)'></a>
 
 ## Create\.NodeBuildingTilesParameters\(string\) Method
@@ -1717,6 +1744,58 @@ The body as it arrived\.
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The trimmed reason, or null when the body does not hold a usable one: a member of another kind, a missing, blank or too long reason, or a reason with a control character\.
 
+<a name='DiGi.Node.WebAPI.Query.NodeAiCancelRefusalAsync(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeRunCaller,DiGi.Node.Classes.NodeUser,System.Guid,bool,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeAiCancelRefusalAsync\(NodePostgreSQLConverter, NodeRunCaller, NodeUser, Guid, bool, CancellationToken\) Method
+
+Says why an AI model may not cancel a job or a workflow \(19 §2 and §5\)\. A choice of Ask answers 403 `AskUser` with
+no waiting state; a token's user is told once\. The Assistant's own card calls the route again without the header\.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.WebAPI.Classes.NodeErrorContentResult?> NodeAiCancelRefusalAsync(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeRunCaller nodeRunCaller, DiGi.Node.Classes.NodeUser nodeUser, System.Guid id, bool isWorkflow, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeAiCancelRefusalAsync(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeRunCaller,DiGi.Node.Classes.NodeUser,System.Guid,bool,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The node database\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeAiCancelRefusalAsync(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeRunCaller,DiGi.Node.Classes.NodeUser,System.Guid,bool,System.Threading.CancellationToken).nodeRunCaller'></a>
+
+`nodeRunCaller` [NodeRunCaller](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeRunCaller 'DiGi\.Node\.WebAPI\.Classes\.NodeRunCaller')
+
+The caller, a model\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeAiCancelRefusalAsync(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeRunCaller,DiGi.Node.Classes.NodeUser,System.Guid,bool,System.Threading.CancellationToken).nodeUser'></a>
+
+`nodeUser` [DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')
+
+The account\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeAiCancelRefusalAsync(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeRunCaller,DiGi.Node.Classes.NodeUser,System.Guid,bool,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job or the workflow\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeAiCancelRefusalAsync(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeRunCaller,DiGi.Node.Classes.NodeUser,System.Guid,bool,System.Threading.CancellationToken).isWorkflow'></a>
+
+`isWorkflow` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether it is a workflow\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeAiCancelRefusalAsync(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeRunCaller,DiGi.Node.Classes.NodeUser,System.Guid,bool,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeErrorContentResult](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeErrorContentResult 'DiGi\.Node\.WebAPI\.Classes\.NodeErrorContentResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The refusal, or null when the model may cancel or there is nothing of the account to cancel\.
+
 <a name='DiGi.Node.WebAPI.Query.NodeArtifactObjectAsync_T_(string,string,System.Threading.CancellationToken)'></a>
 
 ## Query\.NodeArtifactObjectAsync\<T\>\(string, string, CancellationToken\) Method
@@ -1879,6 +1958,28 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The buildings, empty when no input lists any, or null when an input is not stored\.
 
+<a name='DiGi.Node.WebAPI.Query.NodeModelRefusal(Microsoft.AspNetCore.Http.IHeaderDictionary)'></a>
+
+## Query\.NodeModelRefusal\(IHeaderDictionary\) Method
+
+Refuses a route that is closed to AI models when the request carries the subject header \(19 §2\): pairing, the machines,
+the settings, the permissions and the answers to requests\.
+
+```csharp
+public static DiGi.Node.WebAPI.Classes.NodeErrorContentResult? NodeModelRefusal(Microsoft.AspNetCore.Http.IHeaderDictionary headerDictionary);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeModelRefusal(Microsoft.AspNetCore.Http.IHeaderDictionary).headerDictionary'></a>
+
+`headerDictionary` [Microsoft\.AspNetCore\.Http\.IHeaderDictionary](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.iheaderdictionary 'Microsoft\.AspNetCore\.Http\.IHeaderDictionary')
+
+The headers of the request\.
+
+#### Returns
+[NodeErrorContentResult](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeErrorContentResult 'DiGi\.Node\.WebAPI\.Classes\.NodeErrorContentResult')  
+403 `NotForModels` for the assistant, 400 for an unknown value, null without the header\.
+
 <a name='DiGi.Node.WebAPI.Query.NodeOverview(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult,DiGi.Node.Enums.NodeStatus)'></a>
 
 ## Query\.NodeOverview\(this NodeUserMachineResult, NodeStatus\) Method
@@ -1932,6 +2033,64 @@ The folder of the published releases, from `Node.json`, absolute or relative to 
 #### Returns
 [DiGi\.Node\.Classes\.NodeRelease](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderelease 'DiGi\.Node\.Classes\.NodeRelease')  
 The release, or null when it is not configured or cannot be read\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunCallerAsync(DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,Microsoft.AspNetCore.Http.IHeaderDictionary,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeRunCallerAsync\(IUserDirectory, SecurityKeyManager, TokenRevocationStore, SessionValidityStore, IAccessTokenValidator, IHeaderDictionary, CancellationToken\) Method
+
+Resolves the caller of a route that starts or cancels a run: the user's session, or a personal access token of the scope
+`node.run` \(04 §6\.1\)\. A token is its own subject; a session is the AI Assistant when it carries the subject header\.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.WebAPI.Classes.NodeRunCaller> NodeRunCallerAsync(DiGi.Node.Interfaces.IUserDirectory? userDirectory, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore, DiGi.WebAPI.Classes.SessionValidityStore? sessionValidityStore, DiGi.WebAPI.Interfaces.IAccessTokenValidator? accessTokenValidator, Microsoft.AspNetCore.Http.IHeaderDictionary headerDictionary, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunCallerAsync(DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,Microsoft.AspNetCore.Http.IHeaderDictionary,System.Threading.CancellationToken).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The user directory; null on a host without the user extension\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunCallerAsync(DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,Microsoft.AspNetCore.Http.IHeaderDictionary,System.Threading.CancellationToken).securityKeyManager'></a>
+
+`securityKeyManager` [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager')
+
+The user extension's security key manager\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunCallerAsync(DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,Microsoft.AspNetCore.Http.IHeaderDictionary,System.Threading.CancellationToken).tokenRevocationStore'></a>
+
+`tokenRevocationStore` [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore')
+
+The user extension's token revocation store\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunCallerAsync(DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,Microsoft.AspNetCore.Http.IHeaderDictionary,System.Threading.CancellationToken).sessionValidityStore'></a>
+
+`sessionValidityStore` [DiGi\.WebAPI\.Classes\.SessionValidityStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.sessionvaliditystore 'DiGi\.WebAPI\.Classes\.SessionValidityStore')
+
+The user extension's store of the time from which sessions are valid\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunCallerAsync(DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,Microsoft.AspNetCore.Http.IHeaderDictionary,System.Threading.CancellationToken).accessTokenValidator'></a>
+
+`accessTokenValidator` [DiGi\.WebAPI\.Interfaces\.IAccessTokenValidator](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.interfaces.iaccesstokenvalidator 'DiGi\.WebAPI\.Interfaces\.IAccessTokenValidator')
+
+The personal access tokens\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunCallerAsync(DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,Microsoft.AspNetCore.Http.IHeaderDictionary,System.Threading.CancellationToken).headerDictionary'></a>
+
+`headerDictionary` [Microsoft\.AspNetCore\.Http\.IHeaderDictionary](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.http.iheaderdictionary 'Microsoft\.AspNetCore\.Http\.IHeaderDictionary')
+
+The headers of the request\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunCallerAsync(DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,Microsoft.AspNetCore.Http.IHeaderDictionary,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the lookup\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeRunCaller](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeRunCaller 'DiGi\.Node\.WebAPI\.Classes\.NodeRunCaller')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The caller\.
 
 <a name='DiGi.Node.WebAPI.Query.NodeServiceCodeAsync(thisDiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,System.Threading.CancellationToken)'></a>
 

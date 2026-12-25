@@ -21,10 +21,11 @@ namespace DiGi.Node.PostgreSQL
         /// <param name="npgsqlConnection">The open connection, outside a transaction.</param>
         /// <param name="nodeWorkflowRun">The run.</param>
         /// <param name="reservedBytes">The storage to reserve for its outputs.</param>
+        /// <param name="nodeAiRun">The run as the AI permissions need it, required when a model asks and refused when the user does, or null.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What happened, and the workflow.</returns>
-        public static async Task<NodeWorkflowInsertResult> InsertNodeWorkflowAsync(this NpgsqlConnection? npgsqlConnection, NodeWorkflowRun? nodeWorkflowRun, long reservedBytes, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public static async Task<NodeWorkflowInsertResult> InsertNodeWorkflowAsync(this NpgsqlConnection? npgsqlConnection, NodeWorkflowRun? nodeWorkflowRun, long reservedBytes, NodeAiRun? nodeAiRun = null, int commandTimeout = 30, CancellationToken cancellationToken = default)
         {
             if (npgsqlConnection is null)
             {
@@ -32,7 +33,8 @@ namespace DiGi.Node.PostgreSQL
             }
 
             if (nodeWorkflowRun is null || nodeWorkflowRun.NodeUser.UserId <= 0 || string.IsNullOrWhiteSpace(nodeWorkflowRun.NodeUser.Email) || nodeWorkflowRun.Target == NodeJobTarget.Undefined || (nodeWorkflowRun.Target == NodeJobTarget.Node) != (nodeWorkflowRun.NodeId is not null)
-                || nodeWorkflowRun.CreatedBy == NodeJobCreator.Undefined || nodeWorkflowRun.NodeWorkflow.Steps is not { Count: > 0 } nodeWorkflowSteps || !nodeWorkflowSteps.TrueForAll(x => x.Id is not null && nodeWorkflowRun.PackageSha256s.ContainsKey(x.Id)))
+                || nodeWorkflowRun.CreatedBy == NodeJobCreator.Undefined
+                || (nodeWorkflowRun.CreatedBy == NodeJobCreator.User) != (nodeAiRun is null) || (nodeAiRun is not null && nodeAiRun.CreatedBy != nodeWorkflowRun.CreatedBy) || nodeWorkflowRun.NodeWorkflow.Steps is not { Count: > 0 } nodeWorkflowSteps || !nodeWorkflowSteps.TrueForAll(x => x.Id is not null && nodeWorkflowRun.PackageSha256s.ContainsKey(x.Id)))
             {
                 return new NodeWorkflowInsertResult(NodeInsertOutcome.Invalid);
             }
@@ -65,9 +67,26 @@ namespace DiGi.Node.PostgreSQL
                 return new NodeWorkflowInsertResult(NodeInsertOutcome.NotFound);
             }
 
+            NodeAiDecision? nodeAiDecision = null;
+            if (nodeAiRun is not null)
+            {
+                nodeAiDecision = await npgsqlConnection.NodeAiDecisionAsync(userId, nodeAiRun, commandTimeout, cancellationToken);
+                if (nodeAiDecision.IsPaused)
+                {
+                    return new NodeWorkflowInsertResult(NodeInsertOutcome.AiPaused);
+                }
+
+                if (nodeAiDecision.Permission == NodePermission.Deny)
+                {
+                    return new NodeWorkflowInsertResult(NodeInsertOutcome.AiDenied);
+                }
+            }
+
+            bool isWaiting = nodeAiDecision?.Permission == NodePermission.Ask;
+
             string commandText_Check = $@"
                 SELECT
-                    (SELECT count(*) FROM {Constants.TableName.Workflow} WHERE owner_user_id = @user_id AND status < 10),
+                    (SELECT count(*) FROM {Constants.TableName.Workflow} WHERE owner_user_id = @user_id AND status < 10 AND status <> 6),
                     {DiGi.Node.PostgreSQL.Query.NodeActiveCountCondition()},
                     {DiGi.Node.PostgreSQL.Query.NodeHourCountCondition()};";
 
@@ -79,8 +98,8 @@ namespace DiGi.Node.PostgreSQL
                 await using NpgsqlDataReader npgsqlDataReader = await npgsqlCommand.ExecuteReaderAsync(cancellationToken);
                 await npgsqlDataReader.ReadAsync(cancellationToken);
 
-                if (npgsqlDataReader.GetInt64(0) >= nodeSettingResults.First(x => x.Key == "workflows.maxRunning").Value
-                    || npgsqlDataReader.GetInt64(1) >= nodeSettingResults.First(x => x.Key == "jobs.maxActive").Value
+                if ((!isWaiting && npgsqlDataReader.GetInt64(0) >= nodeSettingResults.First(x => x.Key == "workflows.maxRunning").Value)
+                    || (!isWaiting && npgsqlDataReader.GetInt64(1) >= nodeSettingResults.First(x => x.Key == "jobs.maxActive").Value)
                     || npgsqlDataReader.GetInt64(2) >= nodeSettingResults.First(x => x.Key == "jobs.maxPerHour").Value)
                 {
                     return new NodeWorkflowInsertResult(NodeInsertOutcome.LimitReached);
@@ -93,10 +112,21 @@ namespace DiGi.Node.PostgreSQL
                 return new NodeWorkflowInsertResult(NodeInsertOutcome.QuotaExceeded);
             }
 
+            NodeJobPermission? nodeJobPermission = null;
+            if (nodeAiRun is not null && nodeAiDecision is not null)
+            {
+                if (await npgsqlConnection.IsNodeAiLimitReachedAsync(userId, nodeAiRun, nodeAiDecision.Settings, isWaiting, true, commandTimeout: commandTimeout, cancellationToken: cancellationToken))
+                {
+                    return new NodeWorkflowInsertResult(NodeInsertOutcome.LimitReached);
+                }
+
+                nodeJobPermission = await npgsqlConnection.NodeJobPermissionAsync(nodeAiRun, nodeAiDecision, commandTimeout, cancellationToken);
+            }
+
             // The artifacts it is started with stay until it ends, however long that takes.
             string commandText = $@"
-                INSERT INTO {Constants.TableName.Workflow} (id, owner_user_id, owner_email, request_id, definition_hash, definition, parameters, input_artifacts, target, node_id, status, reserved_bytes, created_by)
-                VALUES (@id, @user_id, @email, @request_id, @definition_hash, @definition, @parameters, @input_artifacts, @target, @node_id, @status, @reserved_bytes, @created_by);
+                INSERT INTO {Constants.TableName.Workflow} (id, owner_user_id, owner_email, request_id, definition_hash, definition, parameters, input_artifacts, target, node_id, status, reserved_bytes, created_by, access_token_id, permission, allowed_node_ids)
+                VALUES (@id, @user_id, @email, @request_id, @definition_hash, @definition, @parameters, @input_artifacts, @target, @node_id, @status, @reserved_bytes, @created_by, @access_token_id, @permission, @allowed_node_ids);
 
                 INSERT INTO {Constants.TableName.WorkflowStep} (workflow_id, step_id, package_hash, status)
                 SELECT @id, s.step_id, s.package_hash, @step_status FROM unnest(@step_ids, @package_hashes) AS s(step_id, package_hash);
@@ -116,7 +146,10 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("input_artifacts", NpgsqlDbType.Array | NpgsqlDbType.Text) { Value = sha256s.ToArray() });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("target", NpgsqlDbType.Smallint) { Value = (short)nodeWorkflowRun.Target });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("node_id", NpgsqlDbType.Uuid) { Value = (object?)nodeWorkflowRun.NodeId ?? DBNull.Value });
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("status", NpgsqlDbType.Smallint) { Value = (short)NodeWorkflowStatus.Running });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("status", NpgsqlDbType.Smallint) { Value = (short)(isWaiting ? NodeWorkflowStatus.AwaitingApproval : NodeWorkflowStatus.Running) });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("access_token_id", NpgsqlDbType.Uuid) { Value = (object?)nodeAiRun?.AccessTokenId ?? DBNull.Value });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("permission", NpgsqlDbType.Jsonb) { Value = (object?)(nodeJobPermission is null ? null : Core.Convert.ToSystem_String(nodeJobPermission)) ?? DBNull.Value });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("allowed_node_ids", NpgsqlDbType.Array | NpgsqlDbType.Uuid) { Value = nodeAiRun is null || nodeWorkflowRun.Target == NodeJobTarget.Node ? DBNull.Value : nodeAiRun.NodeIds.ToArray() });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("reserved_bytes", NpgsqlDbType.Bigint) { Value = reservedBytes });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("created_by", NpgsqlDbType.Smallint) { Value = (short)nodeWorkflowRun.CreatedBy });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("step_status", NpgsqlDbType.Smallint) { Value = (short)NodeWorkflowStepStatus.Waiting });
@@ -132,7 +165,9 @@ namespace DiGi.Node.PostgreSQL
                 _ => NodeEventActor.User,
             };
 
-            await npgsqlConnection.InsertNodeWorkflowEventAsync([nodeWorkflowRun.Id], NodeEventType.WorkflowStarted, nodeWorkflowRun.CreatedBy == NodeJobCreator.AccessToken ? NodeEventSeverity.Notice : NodeEventSeverity.Info, nodeEventActor, null, commandTimeout, cancellationToken);
+            NodeEventType nodeEventType = isWaiting ? NodeEventType.ApprovalRequested : NodeEventType.WorkflowStarted;
+            NodeEventSeverity nodeEventSeverity = isWaiting ? NodeEventSeverity.Decision : nodeWorkflowRun.CreatedBy == NodeJobCreator.AccessToken ? NodeEventSeverity.Notice : NodeEventSeverity.Info;
+            await npgsqlConnection.InsertNodeWorkflowEventAsync([nodeWorkflowRun.Id], nodeEventType, nodeEventSeverity, nodeEventActor, null, commandTimeout, cancellationToken);
             await npgsqlTransaction.CommitAsync(cancellationToken);
 
             return new NodeWorkflowInsertResult(NodeInsertOutcome.Inserted, nodeWorkflowRun.Id);

@@ -65,6 +65,7 @@ Derived
 ↳ [MachineRequirement](DiGi.Node.Classes.md#DiGi.Node.Classes.MachineRequirement 'DiGi\.Node\.Classes\.MachineRequirement')  
 ↳ [Node](DiGi.Node.Classes.md#DiGi.Node.Classes.Node 'DiGi\.Node\.Classes\.Node')  
 ↳ [NodeAccessApproval](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAccessApproval 'DiGi\.Node\.Classes\.NodeAccessApproval')  
+↳ [NodeAccessToken](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAccessToken 'DiGi\.Node\.Classes\.NodeAccessToken')  
 ↳ [NodeAdminActionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminActionResult 'DiGi\.Node\.Classes\.NodeAdminActionResult')  
 ↳ [NodeAdminJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminJob 'DiGi\.Node\.Classes\.NodeAdminJob')  
 ↳ [NodeAdminJobsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminJobsResult 'DiGi\.Node\.Classes\.NodeAdminJobsResult')  
@@ -74,8 +75,13 @@ Derived
 ↳ [NodeAdminPackagesResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminPackagesResult 'DiGi\.Node\.Classes\.NodeAdminPackagesResult')  
 ↳ [NodeAdminSettingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminSettingRequest 'DiGi\.Node\.Classes\.NodeAdminSettingRequest')  
 ↳ [NodeAdminWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminWorkflow 'DiGi\.Node\.Classes\.NodeAdminWorkflow')  
+↳ [NodeAiPauseRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPauseRequest 'DiGi\.Node\.Classes\.NodeAiPauseRequest')  
+↳ [NodeAiPermissionRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPermissionRequest 'DiGi\.Node\.Classes\.NodeAiPermissionRequest')  
+↳ [NodeAiPermissionsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPermissionsResult 'DiGi\.Node\.Classes\.NodeAiPermissionsResult')  
+↳ [NodeAiSubject](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiSubject 'DiGi\.Node\.Classes\.NodeAiSubject')  
 ↳ [NodeAlarm](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarm 'DiGi\.Node\.Classes\.NodeAlarm')  
 ↳ [NodeAlarmsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarmsResult 'DiGi\.Node\.Classes\.NodeAlarmsResult')  
+↳ [NodeApprovalRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeApprovalRequest 'DiGi\.Node\.Classes\.NodeApprovalRequest')  
 ↳ [NodeArtifactContentResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeArtifactContentResult 'DiGi\.Node\.Classes\.NodeArtifactContentResult')  
 ↳ [NodeArtifactPinRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeArtifactPinRequest 'DiGi\.Node\.Classes\.NodeArtifactPinRequest')  
 ↳ [NodeArtifactResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeArtifactResult 'DiGi\.Node\.Classes\.NodeArtifactResult')  
@@ -110,6 +116,7 @@ Derived
 ↳ [NodeJobLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobLimits 'DiGi\.Node\.Classes\.NodeJobLimits')  
 ↳ [NodeJobMeasures](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobMeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')  
 ↳ [NodeJobOwner](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobOwner 'DiGi\.Node\.Classes\.NodeJobOwner')  
+↳ [NodeJobPermission](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobPermission 'DiGi\.Node\.Classes\.NodeJobPermission')  
 ↳ [NodeJobProgressRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobProgressRequest 'DiGi\.Node\.Classes\.NodeJobProgressRequest')  
 ↳ [NodeJobProgressResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobProgressResult 'DiGi\.Node\.Classes\.NodeJobProgressResult')  
 ↳ [NodeJobRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobRequest 'DiGi\.Node\.Classes\.NodeJobRequest')  
@@ -142,6 +149,11 @@ Derived
 ↳ [NodePairingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingRequest 'DiGi\.Node\.Classes\.NodePairingRequest')  
 ↳ [NodePairingResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingResult 'DiGi\.Node\.Classes\.NodePairingResult')  
 ↳ [NodePairingTokenRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingTokenRequest 'DiGi\.Node\.Classes\.NodePairingTokenRequest')  
+↳ [NodePermissionChoice](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionChoice 'DiGi\.Node\.Classes\.NodePermissionChoice')  
+↳ [NodePermissionLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionLimits 'DiGi\.Node\.Classes\.NodePermissionLimits')  
+↳ [NodePermissionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionResult 'DiGi\.Node\.Classes\.NodePermissionResult')  
+↳ [NodePermissionRule](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionRule 'DiGi\.Node\.Classes\.NodePermissionRule')  
+↳ [NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings')  
 ↳ [NodeReasonRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeReasonRequest 'DiGi\.Node\.Classes\.NodeReasonRequest')  
 ↳ [NodeRelease](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRelease 'DiGi\.Node\.Classes\.NodeRelease')  
 ↳ [NodeReleaseIndex](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeReleaseIndex 'DiGi\.Node\.Classes\.NodeReleaseIndex')  
@@ -216,6 +228,7 @@ Derived
 ↳ [MachineRequirement](DiGi.Node.Classes.md#DiGi.Node.Classes.MachineRequirement 'DiGi\.Node\.Classes\.MachineRequirement')  
 ↳ [Node](DiGi.Node.Classes.md#DiGi.Node.Classes.Node 'DiGi\.Node\.Classes\.Node')  
 ↳ [NodeAccessApproval](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAccessApproval 'DiGi\.Node\.Classes\.NodeAccessApproval')  
+↳ [NodeAccessToken](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAccessToken 'DiGi\.Node\.Classes\.NodeAccessToken')  
 ↳ [NodeAdminActionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminActionResult 'DiGi\.Node\.Classes\.NodeAdminActionResult')  
 ↳ [NodeAdminJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminJob 'DiGi\.Node\.Classes\.NodeAdminJob')  
 ↳ [NodeAdminJobsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminJobsResult 'DiGi\.Node\.Classes\.NodeAdminJobsResult')  
@@ -225,8 +238,13 @@ Derived
 ↳ [NodeAdminPackagesResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminPackagesResult 'DiGi\.Node\.Classes\.NodeAdminPackagesResult')  
 ↳ [NodeAdminSettingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminSettingRequest 'DiGi\.Node\.Classes\.NodeAdminSettingRequest')  
 ↳ [NodeAdminWorkflow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminWorkflow 'DiGi\.Node\.Classes\.NodeAdminWorkflow')  
+↳ [NodeAiPauseRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPauseRequest 'DiGi\.Node\.Classes\.NodeAiPauseRequest')  
+↳ [NodeAiPermissionRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPermissionRequest 'DiGi\.Node\.Classes\.NodeAiPermissionRequest')  
+↳ [NodeAiPermissionsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPermissionsResult 'DiGi\.Node\.Classes\.NodeAiPermissionsResult')  
+↳ [NodeAiSubject](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiSubject 'DiGi\.Node\.Classes\.NodeAiSubject')  
 ↳ [NodeAlarm](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarm 'DiGi\.Node\.Classes\.NodeAlarm')  
 ↳ [NodeAlarmsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarmsResult 'DiGi\.Node\.Classes\.NodeAlarmsResult')  
+↳ [NodeApprovalRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeApprovalRequest 'DiGi\.Node\.Classes\.NodeApprovalRequest')  
 ↳ [NodeArtifactContentResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeArtifactContentResult 'DiGi\.Node\.Classes\.NodeArtifactContentResult')  
 ↳ [NodeArtifactPinRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeArtifactPinRequest 'DiGi\.Node\.Classes\.NodeArtifactPinRequest')  
 ↳ [NodeArtifactResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeArtifactResult 'DiGi\.Node\.Classes\.NodeArtifactResult')  
@@ -261,6 +279,7 @@ Derived
 ↳ [NodeJobLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobLimits 'DiGi\.Node\.Classes\.NodeJobLimits')  
 ↳ [NodeJobMeasures](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobMeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')  
 ↳ [NodeJobOwner](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobOwner 'DiGi\.Node\.Classes\.NodeJobOwner')  
+↳ [NodeJobPermission](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobPermission 'DiGi\.Node\.Classes\.NodeJobPermission')  
 ↳ [NodeJobProgressRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobProgressRequest 'DiGi\.Node\.Classes\.NodeJobProgressRequest')  
 ↳ [NodeJobProgressResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobProgressResult 'DiGi\.Node\.Classes\.NodeJobProgressResult')  
 ↳ [NodeJobRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobRequest 'DiGi\.Node\.Classes\.NodeJobRequest')  
@@ -293,6 +312,11 @@ Derived
 ↳ [NodePairingRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingRequest 'DiGi\.Node\.Classes\.NodePairingRequest')  
 ↳ [NodePairingResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingResult 'DiGi\.Node\.Classes\.NodePairingResult')  
 ↳ [NodePairingTokenRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePairingTokenRequest 'DiGi\.Node\.Classes\.NodePairingTokenRequest')  
+↳ [NodePermissionChoice](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionChoice 'DiGi\.Node\.Classes\.NodePermissionChoice')  
+↳ [NodePermissionLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionLimits 'DiGi\.Node\.Classes\.NodePermissionLimits')  
+↳ [NodePermissionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionResult 'DiGi\.Node\.Classes\.NodePermissionResult')  
+↳ [NodePermissionRule](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionRule 'DiGi\.Node\.Classes\.NodePermissionRule')  
+↳ [NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings')  
 ↳ [NodeReasonRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeReasonRequest 'DiGi\.Node\.Classes\.NodeReasonRequest')  
 ↳ [NodeRelease](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRelease 'DiGi\.Node\.Classes\.NodeRelease')  
 ↳ [NodeReleaseIndex](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeReleaseIndex 'DiGi\.Node\.Classes\.NodeReleaseIndex')  
@@ -424,6 +448,39 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the account may; false when it may not, does not exist or could not be read\.
+
+<a name='DiGi.Node.Interfaces.IUserDirectory.NodeAccessTokensAsync(System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
+
+## IUserDirectory\.NodeAccessTokensAsync\(Nullable\<int\>, int, CancellationToken\) Method
+
+Gets the active personal access tokens of the node scopes: not revoked and not expired\. A token itself is never part of the answer\.
+
+```csharp
+System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.Classes.NodeAccessToken>?> NodeAccessTokensAsync(System.Nullable<int> userId=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.Interfaces.IUserDirectory.NodeAccessTokensAsync(System.Nullable_int_,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The account, or null for every account\.
+
+<a name='DiGi.Node.Interfaces.IUserDirectory.NodeAccessTokensAsync(System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a database command in seconds\.
+
+<a name='DiGi.Node.Interfaces.IUserDirectory.NodeAccessTokensAsync(System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeAccessToken](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAccessToken 'DiGi\.Node\.Classes\.NodeAccessToken')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The tokens, empty when there is none; null when they could not be read, which says nothing about any token\.
 
 <a name='DiGi.Node.Interfaces.IUserDirectory.TryGetUserAsync(int,int,System.Threading.CancellationToken)'></a>
 

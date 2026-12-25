@@ -43,6 +43,9 @@ namespace DiGi.Node.PostgreSQL
                 Constants.TableName.ArtifactUpload,
                 Constants.TableName.Workflow,
                 Constants.TableName.WorkflowStep,
+                Constants.TableName.AiPermission,
+                Constants.TableName.AiPause,
+                Constants.TableName.AccessTokenNotice,
                 "node." + Constants.IndexName.NodeUser,
                 "node." + Constants.IndexName.NodeAccessUser,
                 "node." + Constants.IndexName.NodeAccessNode,
@@ -206,6 +209,21 @@ namespace DiGi.Node.PostgreSQL
             }
 
             if (!await npgsqlConnection.TableAsync_WorkflowStep(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_AiPermission(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_AiPause(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
+            if (!await npgsqlConnection.TableAsync_AccessTokenNotice(commandTimeout, cancellationToken))
             {
                 return false;
             }

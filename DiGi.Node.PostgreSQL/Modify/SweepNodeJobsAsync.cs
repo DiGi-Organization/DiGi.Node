@@ -104,13 +104,13 @@ namespace DiGi.Node.PostgreSQL
                 }
             }
 
-            // 3. A model's request nobody answered in a day.
+            // 3. A model's request nobody answered in the time its user gives.
             List<Guid> ids_Approval = [];
             {
                 string commandText = $@"
                     UPDATE {Constants.TableName.Job} SET status = 12, reason = 18, finished_at = now()
                     WHERE id IN (SELECT id FROM {Constants.TableName.Job}
-                                 WHERE status = 6 AND created_at < now() - interval '24 hours' AND {condition}
+                                 WHERE status = 6 AND {DiGi.Node.PostgreSQL.Query.NodeApprovalExpiredCondition($"{Constants.TableName.Job}.user_id", $"{Constants.TableName.Job}.created_at")} AND {condition}
                                  ORDER BY created_at LIMIT @batch_size FOR UPDATE SKIP LOCKED)
                     RETURNING id;";
 

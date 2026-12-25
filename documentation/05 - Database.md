@@ -293,6 +293,10 @@ Saved setups: [25 §9.1](25%20-%20Runs%20and%20Results.md#91-tables) (D130). Rem
 ### `node.ai_permission` and `node.ai_pause`
 The user's AI permissions, one row per subject, and the pause switch: [19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code).
 
+### `node.access_token_notice`
+`access_token_id uuid` PK, `user_id integer`, `announced_at timestamptz`. The `node.*` tokens whose owner has been told that they were created
+([17 §3.4](17%20-%20User%20Information%20and%20Notifications.md#34-account-tokens-and-the-assistant)). The row goes with the token, by the sweep, and with the account, by the reconciliation.
+
 ### Workflow and artifact tables
 `node.artifact`, `node.artifact_ref`, `node.artifact_upload`, `node.workflow`, `node.workflow_step`, and the workflow columns of `node.job` (`workflow_id`,
 `step_id`, `memo_key`, `input_artifacts`, `output_artifacts`, `outputs`, `element_index`, `element_count`, `reused_at`, `map_rows`, `map_serial`): [18 §10](18%20-%20Workflows%20and%20Artifacts.md#10-database).

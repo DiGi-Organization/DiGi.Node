@@ -27,6 +27,7 @@ namespace DiGi.Node.PostgreSQL
         /// <param name="accessTokenId">The token that asked for the job, or null.</param>
         /// <param name="resumeFromJobId">The job "Run again" continues from (D102): its checkpoint is taken over when the package is the same. Null for a new job.</param>
         /// <param name="minimumWindowsBuild">The oldest Windows build that gets jobs, as the claim asks it, or null.</param>
+        /// <param name="nodeAiRun">The run as the AI permissions need it, required when a model asks and refused when the user does, or null.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What became of the request, and the job.</returns>
@@ -38,6 +39,7 @@ namespace DiGi.Node.PostgreSQL
             Guid? accessTokenId,
             Guid? resumeFromJobId = null,
             int? minimumWindowsBuild = null,
+            NodeAiRun? nodeAiRun = null,
             int commandTimeout = 30,
             CancellationToken cancellationToken = default)
         {
@@ -47,6 +49,7 @@ namespace DiGi.Node.PostgreSQL
             }
 
             if (nodeJob is null || nodeJob.Id == Guid.Empty || nodeJob.UserId <= 0 || string.IsNullOrWhiteSpace(nodeJob.Email) || nodeJob.PackageId == Guid.Empty || nodeJobCreator == NodeJobCreator.Undefined
+                || (nodeJobCreator == NodeJobCreator.User) != (nodeAiRun is null) || (nodeAiRun is not null && nodeAiRun.CreatedBy != nodeJobCreator)
                 || nodeJob.Target == NodeJobTarget.Undefined || (nodeJob.Target == NodeJobTarget.Node) != (nodeJob.NodeId is not null) || string.IsNullOrWhiteSpace(nodeJob.InputJson) || Encoding.UTF8.GetByteCount(nodeJob.InputJson) > 256 * 1024)
             {
                 return new NodeJobInsertResult(NodeInsertOutcome.Invalid, null);
@@ -100,11 +103,35 @@ namespace DiGi.Node.PostgreSQL
                 }
             }
 
+            // A run with no script could not be judged by the rules about scripts.
+            if (nodeAiRun is not null && nodeAiRun.Packages.Count == 0)
+            {
+                return new NodeJobInsertResult(NodeInsertOutcome.Invalid, null);
+            }
+
             List<NodeSettingResult>? nodeSettingResults = await npgsqlConnection.NodeSettingResultsAsync(nodeJob.UserId, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
             if (nodeSettingResults is null || await npgsqlConnection.IsNodeServiceStoppedAsync(commandTimeout, cancellationToken) != false)
             {
                 return new NodeJobInsertResult(NodeInsertOutcome.Unavailable, null);
             }
+
+            // The pause switch and the rules of the model, read under the same lock as a change of them takes.
+            NodeAiDecision? nodeAiDecision = null;
+            if (nodeAiRun is not null)
+            {
+                nodeAiDecision = await npgsqlConnection.NodeAiDecisionAsync(nodeJob.UserId, nodeAiRun, commandTimeout, cancellationToken);
+                if (nodeAiDecision.IsPaused)
+                {
+                    return new NodeJobInsertResult(NodeInsertOutcome.AiPaused, null);
+                }
+
+                if (nodeAiDecision.Permission == NodePermission.Deny)
+                {
+                    return new NodeJobInsertResult(NodeInsertOutcome.AiDenied, null);
+                }
+            }
+
+            bool isWaiting = nodeAiDecision?.Permission == NodePermission.Ask;
 
             string commandText_Check = $@"
                 SELECT
@@ -136,17 +163,29 @@ namespace DiGi.Node.PostgreSQL
                     return new NodeJobInsertResult(NodeInsertOutcome.Invalid, null);
                 }
 
-                if (npgsqlDataReader.GetInt64(0) >= nodeSettingResults.First(x => x.Key == "jobs.maxActive").Value
+                // A request that waits for an answer is not active, so a model cannot block the user's own jobs.
+                if ((!isWaiting && npgsqlDataReader.GetInt64(0) >= nodeSettingResults.First(x => x.Key == "jobs.maxActive").Value)
                     || npgsqlDataReader.GetInt64(1) >= nodeSettingResults.First(x => x.Key == "jobs.maxPerHour").Value)
                 {
                     return new NodeJobInsertResult(NodeInsertOutcome.LimitReached, null);
                 }
             }
 
+            NodeJobPermission? nodeJobPermission = null;
+            if (nodeAiRun is not null && nodeAiDecision is not null)
+            {
+                if (await npgsqlConnection.IsNodeAiLimitReachedAsync(nodeJob.UserId, nodeAiRun, nodeAiDecision.Settings, isWaiting, false, commandTimeout: commandTimeout, cancellationToken: cancellationToken))
+                {
+                    return new NodeJobInsertResult(NodeInsertOutcome.LimitReached, null);
+                }
+
+                nodeJobPermission = await npgsqlConnection.NodeJobPermissionAsync(nodeAiRun, nodeAiDecision, commandTimeout, cancellationToken);
+            }
+
             string commandText = $@"
-                INSERT INTO {Constants.TableName.Job} (id, user_id, email, package_id, target, node_id, request_id, created_by, access_token_id, input, status, memory_limit_mib, resume_from_job_id, checkpoint)
+                INSERT INTO {Constants.TableName.Job} (id, user_id, email, package_id, target, node_id, request_id, created_by, access_token_id, input, status, memory_limit_mib, resume_from_job_id, permission, allowed_node_ids, checkpoint)
                 VALUES (@id, @user_id, @email, @package_id, @target, @node_id,
-                    @request_id, @created_by, @access_token_id, @input, @status, @memory_limit_mib, @resume_from_job_id,
+                    @request_id, @created_by, @access_token_id, @input, @status, @memory_limit_mib, @resume_from_job_id, @permission, @allowed_node_ids,
                     (SELECT checkpoint FROM {Constants.TableName.Job} WHERE id = @resume_from_job_id AND user_id = @user_id AND package_id = @package_id));";
 
             await using (NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection, npgsqlTransaction))
@@ -161,14 +200,18 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("resume_from_job_id", NpgsqlDbType.Uuid) { Value = (object?)resumeFromJobId ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("request_id", NpgsqlDbType.Uuid) { Value = (object?)nodeJob.RequestId ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("created_by", NpgsqlDbType.Smallint) { Value = (short)nodeJobCreator });
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("access_token_id", NpgsqlDbType.Uuid) { Value = (object?)accessTokenId ?? DBNull.Value });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("access_token_id", NpgsqlDbType.Uuid) { Value = (object?)(nodeAiRun?.AccessTokenId ?? accessTokenId) ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("input", NpgsqlDbType.Jsonb) { Value = nodeJob.InputJson });
-                npgsqlCommand.Parameters.Add(new NpgsqlParameter("status", NpgsqlDbType.Smallint) { Value = (short)NodeJobStatus.Queued });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("status", NpgsqlDbType.Smallint) { Value = (short)(isWaiting ? NodeJobStatus.AwaitingApproval : NodeJobStatus.Queued) });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("permission", NpgsqlDbType.Jsonb) { Value = (object?)(nodeJobPermission is null ? null : Core.Convert.ToSystem_String(nodeJobPermission)) ?? DBNull.Value });
+                // The machines a model's "any" target covers are fixed with the answer: one paired or shared later never gets the job (19 §4).
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("allowed_node_ids", NpgsqlDbType.Array | NpgsqlDbType.Uuid) { Value = nodeAiRun is null || nodeJob.Target == NodeJobTarget.Node ? DBNull.Value : nodeAiRun.NodeIds.ToArray() });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("memory_limit_mib", NpgsqlDbType.Integer) { Value = (object?)nodeJob.MemoryLimitMiB ?? DBNull.Value });
                 await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
             }
 
-            Guid? preferredNodeId = await npgsqlConnection.SetNodeJobPreferredNodeAsync(nodeJob.Id, preferredNodeIds, minimumWindowsBuild, commandTimeout, cancellationToken);
+            // A head start begins when the job is queued, which a waiting one is not yet.
+            Guid? preferredNodeId = isWaiting ? null : await npgsqlConnection.SetNodeJobPreferredNodeAsync(nodeJob.Id, preferredNodeIds, minimumWindowsBuild, commandTimeout, cancellationToken);
 
             NodeEventActor nodeEventActor = nodeJobCreator switch
             {
@@ -177,7 +220,9 @@ namespace DiGi.Node.PostgreSQL
                 _ => NodeEventActor.User,
             };
 
-            await npgsqlConnection.InsertNodeJobEventAsync([nodeJob.Id], NodeEventType.JobCreated, nodeJobCreator == NodeJobCreator.AccessToken ? NodeEventSeverity.Notice : NodeEventSeverity.Info, nodeEventActor, commandTimeout, cancellationToken);
+            NodeEventType nodeEventType = isWaiting ? NodeEventType.ApprovalRequested : NodeEventType.JobCreated;
+            NodeEventSeverity nodeEventSeverity = isWaiting ? NodeEventSeverity.Decision : nodeJobCreator == NodeJobCreator.AccessToken ? NodeEventSeverity.Notice : NodeEventSeverity.Info;
+            await npgsqlConnection.InsertNodeJobEventAsync([nodeJob.Id], nodeEventType, nodeEventSeverity, nodeEventActor, commandTimeout, cancellationToken);
 
             await npgsqlTransaction.CommitAsync(cancellationToken);
             return new NodeJobInsertResult(NodeInsertOutcome.Inserted, nodeJob.Id, preferredNodeId);

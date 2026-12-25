@@ -48,6 +48,12 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(FinishedAt))]
         private readonly DateTimeOffset? finishedAt;
 
+        [JsonInclude, JsonPropertyName(nameof(CreatedBy))]
+        private readonly NodeJobCreator createdBy;
+
+        [JsonInclude, JsonPropertyName(nameof(Permission))]
+        private readonly NodeJobPermission? permission;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeWorkflowResult"/> class.
         /// </summary>
@@ -63,6 +69,8 @@ namespace DiGi.Node.Classes
         /// <param name="failedCount">The number of elements that failed. A workflow that succeeded with some has a warning.</param>
         /// <param name="createdAt">When it was started.</param>
         /// <param name="finishedAt">When it ended, or null while it runs.</param>
+        /// <param name="createdBy">Who asked for it.</param>
+        /// <param name="permission">What the AI permissions answered, or null.</param>
         public NodeWorkflowResult(
             Guid id,
             string? name,
@@ -75,7 +83,9 @@ namespace DiGi.Node.Classes
             int endedStepCount,
             int failedCount,
             DateTimeOffset createdAt,
-            DateTimeOffset? finishedAt)
+            DateTimeOffset? finishedAt,
+            NodeJobCreator createdBy = NodeJobCreator.Undefined,
+            NodeJobPermission? permission = null)
             : base()
         {
             this.id = id;
@@ -90,6 +100,8 @@ namespace DiGi.Node.Classes
             this.failedCount = failedCount;
             this.createdAt = createdAt;
             this.finishedAt = finishedAt;
+            this.createdBy = createdBy;
+            this.permission = permission is null ? null : new NodeJobPermission(permission);
         }
 
         /// <summary>
@@ -113,6 +125,8 @@ namespace DiGi.Node.Classes
                 failedCount = nodeWorkflowResult.failedCount;
                 createdAt = nodeWorkflowResult.createdAt;
                 finishedAt = nodeWorkflowResult.finishedAt;
+                createdBy = nodeWorkflowResult.createdBy;
+                permission = nodeWorkflowResult.permission is null ? null : new NodeJobPermission(nodeWorkflowResult.permission);
             }
         }
 
@@ -196,5 +210,17 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public DateTimeOffset? FinishedAt => finishedAt;
+
+        /// <summary>
+        /// Gets who asked for it: the user, the AI Assistant or an access token.
+        /// </summary>
+        [JsonIgnore]
+        public NodeJobCreator CreatedBy => createdBy;
+
+        /// <summary>
+        /// Gets what the AI permissions answered, or null for a request of the user.
+        /// </summary>
+        [JsonIgnore]
+        public NodeJobPermission? Permission => permission is null ? null : new NodeJobPermission(permission);
     }
 }

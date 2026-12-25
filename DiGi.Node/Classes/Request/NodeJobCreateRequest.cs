@@ -27,6 +27,9 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(RequestId))]
         private readonly Guid requestId;
 
+        [JsonInclude, JsonPropertyName(nameof(Reason))]
+        private readonly string? reason;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeJobCreateRequest"/> class.
         /// </summary>
@@ -35,7 +38,8 @@ namespace DiGi.Node.Classes
         /// <param name="nodeId">The machine, when the target is one machine.</param>
         /// <param name="inputJson">The input of the job.</param>
         /// <param name="requestId">An id of the request; a repeat answers the job it already created.</param>
-        public NodeJobCreateRequest(Guid packageId, NodeJobTarget target, Guid? nodeId, string? inputJson, Guid requestId)
+        /// <param name="reason">The model's own words on why it asks, or null; only an AI model sends it.</param>
+        public NodeJobCreateRequest(Guid packageId, NodeJobTarget target, Guid? nodeId, string? inputJson, Guid requestId, string? reason = null)
             : base()
         {
             this.packageId = packageId;
@@ -43,6 +47,7 @@ namespace DiGi.Node.Classes
             this.nodeId = nodeId;
             this.inputJson = inputJson;
             this.requestId = requestId;
+            this.reason = reason;
         }
 
         /// <summary>
@@ -59,6 +64,7 @@ namespace DiGi.Node.Classes
                 nodeId = nodeJobCreateRequest.nodeId;
                 inputJson = nodeJobCreateRequest.inputJson;
                 requestId = nodeJobCreateRequest.requestId;
+                reason = nodeJobCreateRequest.reason;
             }
         }
 
@@ -100,5 +106,11 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public Guid RequestId => requestId;
+
+        /// <summary>
+        /// Gets the model's own words on why it asks, or null.
+        /// </summary>
+        [JsonIgnore]
+        public string? Reason => reason;
     }
 }

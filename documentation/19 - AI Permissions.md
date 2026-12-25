@@ -54,7 +54,7 @@ Facts: without the switch no machine tool is offered and each refuses a direct c
   ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)).
 
 **Never possible for a model, with any rule:** pair, rename, share or delete a machine, change the default machine,
-create or use access tokens, change these permissions or a setting of [24](24%20-%20Settings.md), approve its own requests, or change tray settings. Those routes
+clear a machine's dispute mark, create or use access tokens, change these permissions or a setting of [24](24%20-%20Settings.md), approve its own requests, or change tray settings. Those routes
 accept only the user's session. The Assistant acts **with** that session, so the session alone does not keep it out. Two checks in code do, and
 neither asks the model:
 1. **In the host:** the general endpoint tool (`CallEndpointTool`) may POST only to the path templates in `files/Harness_GIS.json`, compared by the host before
@@ -80,6 +80,9 @@ requests of every subject end `Canceled` (`AiPaused`), and a new request answers
 have wanted them: the switch says how many there are ("2 queued and 1 running job were started by AI models") and offers **Also cancel them**
 (`cancelJobs`). The same holds when the rules become stricter: they apply to new requests and to answers still open, and the page offers to cancel the
 subject's queued and running jobs.
+
+A paused account also refuses the **reads** of the Assistant and of `node.run` tokens (403 `AiPaused`), and "See" set to **Deny** refuses them with 403
+`AiDenied`. A `node.read` token has no permissions of its own: its scope lets it change nothing.
 
 ## 4. Rules
 A rule narrows an action to a script, a machine, or both:
@@ -141,12 +144,17 @@ own; each counts toward the subject's and the account's hourly limit when it is 
   **403 `AskUser`**, and the user gets a Notice with the button "Cancel the job". It has no waiting state, because a cancel that is answered a day later
   helps nobody.
 - The Assistant's card goes through the same check on **Run**; pressing it never overrides a Deny.
+- **The server stores the Assistant's request too.** A request with `X-DiGi-Subject: Assistant` whose answer is "Ask" answers 202 with a job or a workflow in
+  `AwaitingApproval`, the same as a token's, and the card's buttons call `approve` and `deny` without the header. A cancel the Assistant may not do without asking answers
+  403 `AskUser`; the card's button calls `cancel` without the header.
+- A create request may carry `reason`, the model's own words.
 - The answer covers exactly the stored request: script version, input and target. The user may change the machine in the
   card; the model cannot change anything afterwards.
 - Every value in the card comes from the server's data. The model's `reason` is shown as quoted text, marked as the
   model's own words, rendered with `textContent` and cut at 300 characters.
 - **The card carries the estimate** when there is one ([25 §3](25%20-%20Runs%20and%20Results.md#3-estimate-and-trial-run-d127), D127). A trial is a run like any other, and an answer for it is no answer for the full run.
 - **A corrected run** after a failure shows only what differs, computed by the server. After 2 in a row without the user's click the next one always asks, whatever the rules and the mode say ([25 §7](25%20-%20Runs%20and%20Results.md#7-explain-this-failure-d131), D131).
+  **Not built yet:** nothing records that a job corrects another one (`corrected_from_job_id`), so this rule comes with the Assistant's corrected run.
 - **"Always allow"** creates the narrowest rule: this script on this machine (with the target "any of my machines": this
   script on own machines). It is not offered for an action that cannot be allowed (§2), and the
   server refuses such a rule with 400.
@@ -177,6 +185,8 @@ question by My Claude, 18 Dec") and has a delete button. Creating a `node.run` t
 | Answers | `NodePermission`: `Undefined = 0`, `Deny = 1`, `Ask = 2`, `Allow = 3`. `Undefined`, an unknown value or unreadable settings count as `Deny` |
 | No row | "Ask me" |
 | Job | `NodeJobStatus.AwaitingApproval = 6` (active, never claimable); `NodeJobReason.ApprovalDenied = 17`, `ApprovalExpired = 18`, `AiPaused = 19`; `node.job.permission` `jsonb NULL`: the answer and the rule that gave it, for the audit; `node.job.allowed_node_ids` `uuid[] NULL` (§4) |
+| Table `node.access_token_notice` | The `node.*` tokens already told about, so the **Security** event of [17 §3.4](17%20-%20User%20Information%20and%20Notifications.md#34-account-tokens-and-the-assistant) is written once. The 60-second sweep writes it; the first sweep after the deployment also tells about tokens that exist already |
+| Errors | 403 `AiPaused`, 403 `AiDenied`, 403 `AskUser`, 403 `NotForModels`, 403 `SessionNotFresh`, 429 at a limit of the subject |
 | Token identity | `IAccessTokenValidator.EmailAsync` returns only the owner's e-mail, for one scope. The rules need the token's **id** and name and more than one accepted scope, so DiGi.WebAPI gets a second method that returns an `AccessTokenIdentity` (e-mail, id, name, scope). Existing callers stay as they are |
 | Revoked or expired token | Its requests still waiting are cancelled by the sweep, its row is deleted with the token; running jobs go on and stay listed |
 

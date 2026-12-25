@@ -49,7 +49,9 @@ namespace DiGi.Node.PostgreSQL
                 new DateTimeOffset((DateTime)npgsqlDataReader["created_at"]),
                 npgsqlDataReader["started_at"] is DateTime startedAt ? new DateTimeOffset(startedAt) : null,
                 npgsqlDataReader["finished_at"] is DateTime finishedAt ? new DateTimeOffset(finishedAt) : null,
-                (bool)npgsqlDataReader["finished_late"]);
+                (bool)npgsqlDataReader["finished_late"],
+                (DiGi.Node.Enums.NodeJobCreator)(short)npgsqlDataReader["created_by"],
+                NodeJobPermission(npgsqlDataReader["permission"] as string));
 
             if (now is null)
             {

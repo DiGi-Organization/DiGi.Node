@@ -1513,6 +1513,181 @@ public System.Guid AccessId { get; }
 #### Property Value
 [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
+<a name='DiGi.Node.Classes.NodeAccessToken'></a>
+
+## NodeAccessToken Class
+
+An active personal access token with a node scope, as the user directory tells it\. It holds no secret\.
+
+```csharp
+public class NodeAccessToken : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeAccessToken
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAccessToken.NodeAccessToken(DiGi.Node.Classes.NodeAccessToken)'></a>
+
+## NodeAccessToken\(NodeAccessToken\) Constructor
+
+Initializes a new instance of the [NodeAccessToken](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAccessToken 'DiGi\.Node\.Classes\.NodeAccessToken') class as a copy of another one\.
+
+```csharp
+public NodeAccessToken(DiGi.Node.Classes.NodeAccessToken? nodeAccessToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAccessToken.NodeAccessToken(DiGi.Node.Classes.NodeAccessToken).nodeAccessToken'></a>
+
+`nodeAccessToken` [NodeAccessToken](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAccessToken 'DiGi\.Node\.Classes\.NodeAccessToken')
+
+The instance to copy\.
+
+<a name='DiGi.Node.Classes.NodeAccessToken.NodeAccessToken(System.Guid,int,string,string,string,System.DateTimeOffset)'></a>
+
+## NodeAccessToken\(Guid, int, string, string, string, DateTimeOffset\) Constructor
+
+Initializes a new instance of the [NodeAccessToken](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAccessToken 'DiGi\.Node\.Classes\.NodeAccessToken') class\.
+
+```csharp
+public NodeAccessToken(System.Guid id, int userId, string? email, string? name, string? scope, System.DateTimeOffset createdAt);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAccessToken.NodeAccessToken(System.Guid,int,string,string,string,System.DateTimeOffset).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The identifier of the token\.
+
+<a name='DiGi.Node.Classes.NodeAccessToken.NodeAccessToken(System.Guid,int,string,string,string,System.DateTimeOffset).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of its owner\.
+
+<a name='DiGi.Node.Classes.NodeAccessToken.NodeAccessToken(System.Guid,int,string,string,string,System.DateTimeOffset).email'></a>
+
+`email` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The email of its owner\.
+
+<a name='DiGi.Node.Classes.NodeAccessToken.NodeAccessToken(System.Guid,int,string,string,string,System.DateTimeOffset).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name its owner gave it\.
+
+<a name='DiGi.Node.Classes.NodeAccessToken.NodeAccessToken(System.Guid,int,string,string,string,System.DateTimeOffset).scope'></a>
+
+`scope` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Its scope\.
+
+<a name='DiGi.Node.Classes.NodeAccessToken.NodeAccessToken(System.Guid,int,string,string,string,System.DateTimeOffset).createdAt'></a>
+
+`createdAt` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The moment it was created\.
+
+<a name='DiGi.Node.Classes.NodeAccessToken.NodeAccessToken(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAccessToken\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAccessToken](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAccessToken 'DiGi\.Node\.Classes\.NodeAccessToken') class from its JSON representation\.
+
+```csharp
+public NodeAccessToken(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAccessToken.NodeAccessToken(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAccessToken.CreatedAt'></a>
+
+## NodeAccessToken\.CreatedAt Property
+
+Gets the moment it was created\.
+
+```csharp
+public System.DateTimeOffset CreatedAt { get; }
+```
+
+#### Property Value
+[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+<a name='DiGi.Node.Classes.NodeAccessToken.Email'></a>
+
+## NodeAccessToken\.Email Property
+
+Gets the email of its owner\.
+
+```csharp
+public string? Email { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAccessToken.Id'></a>
+
+## NodeAccessToken\.Id Property
+
+Gets the identifier of the token\.
+
+```csharp
+public System.Guid Id { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeAccessToken.Name'></a>
+
+## NodeAccessToken\.Name Property
+
+Gets the name its owner gave it\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAccessToken.Scope'></a>
+
+## NodeAccessToken\.Scope Property
+
+Gets its scope\.
+
+```csharp
+public string? Scope { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAccessToken.UserId'></a>
+
+## NodeAccessToken\.UserId Property
+
+Gets the identifier of its owner\.
+
+```csharp
+public int UserId { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Node.Classes.NodeAdminActionResult'></a>
 
 ## NodeAdminActionResult Class
@@ -3088,6 +3263,535 @@ public string? Version { get; }
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Classes.NodeAiPauseRequest'></a>
+
+## NodeAiPauseRequest Class
+
+Switches all AI models of an account off or on\.
+
+```csharp
+public class NodeAiPauseRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeAiPauseRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAiPauseRequest.NodeAiPauseRequest(DiGi.Node.Classes.NodeAiPauseRequest)'></a>
+
+## NodeAiPauseRequest\(NodeAiPauseRequest\) Constructor
+
+Initializes a new instance of the [NodeAiPauseRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPauseRequest 'DiGi\.Node\.Classes\.NodeAiPauseRequest') class as a copy of another one\.
+
+```csharp
+public NodeAiPauseRequest(DiGi.Node.Classes.NodeAiPauseRequest? nodeAiPauseRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAiPauseRequest.NodeAiPauseRequest(DiGi.Node.Classes.NodeAiPauseRequest).nodeAiPauseRequest'></a>
+
+`nodeAiPauseRequest` [NodeAiPauseRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPauseRequest 'DiGi\.Node\.Classes\.NodeAiPauseRequest')
+
+The instance to copy\.
+
+<a name='DiGi.Node.Classes.NodeAiPauseRequest.NodeAiPauseRequest(System.Nullable_bool_,bool)'></a>
+
+## NodeAiPauseRequest\(Nullable\<bool\>, bool\) Constructor
+
+Initializes a new instance of the [NodeAiPauseRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPauseRequest 'DiGi\.Node\.Classes\.NodeAiPauseRequest') class\.
+
+```csharp
+public NodeAiPauseRequest(System.Nullable<bool> paused, bool cancelJobs);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAiPauseRequest.NodeAiPauseRequest(System.Nullable_bool_,bool).paused'></a>
+
+`paused` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+Whether the models are paused\. Required\.
+
+<a name='DiGi.Node.Classes.NodeAiPauseRequest.NodeAiPauseRequest(System.Nullable_bool_,bool).cancelJobs'></a>
+
+`cancelJobs` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether to also cancel the queued and running jobs the models started\.
+
+<a name='DiGi.Node.Classes.NodeAiPauseRequest.NodeAiPauseRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAiPauseRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAiPauseRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPauseRequest 'DiGi\.Node\.Classes\.NodeAiPauseRequest') class from its JSON representation\.
+
+```csharp
+public NodeAiPauseRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAiPauseRequest.NodeAiPauseRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAiPauseRequest.CancelJobs'></a>
+
+## NodeAiPauseRequest\.CancelJobs Property
+
+Gets whether to also cancel the queued and running jobs the models started\.
+
+```csharp
+public bool CancelJobs { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeAiPauseRequest.Paused'></a>
+
+## NodeAiPauseRequest\.Paused Property
+
+Gets whether the models are paused\. Required\.
+
+```csharp
+public System.Nullable<bool> Paused { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAiPermissionRequest'></a>
+
+## NodeAiPermissionRequest Class
+
+The new permissions of one AI subject\.
+
+```csharp
+public class NodeAiPermissionRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeAiPermissionRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAiPermissionRequest.NodeAiPermissionRequest(DiGi.Node.Classes.NodeAiPermissionRequest)'></a>
+
+## NodeAiPermissionRequest\(NodeAiPermissionRequest\) Constructor
+
+Initializes a new instance of the [NodeAiPermissionRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPermissionRequest 'DiGi\.Node\.Classes\.NodeAiPermissionRequest') class as a copy of another one\.
+
+```csharp
+public NodeAiPermissionRequest(DiGi.Node.Classes.NodeAiPermissionRequest? nodeAiPermissionRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAiPermissionRequest.NodeAiPermissionRequest(DiGi.Node.Classes.NodeAiPermissionRequest).nodeAiPermissionRequest'></a>
+
+`nodeAiPermissionRequest` [NodeAiPermissionRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPermissionRequest 'DiGi\.Node\.Classes\.NodeAiPermissionRequest')
+
+The instance to copy\.
+
+<a name='DiGi.Node.Classes.NodeAiPermissionRequest.NodeAiPermissionRequest(DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,DiGi.Node.Classes.NodePermissionSettings,bool)'></a>
+
+## NodeAiPermissionRequest\(NodePermissionSubject, Nullable\<Guid\>, NodePermissionSettings, bool\) Constructor
+
+Initializes a new instance of the [NodeAiPermissionRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPermissionRequest 'DiGi\.Node\.Classes\.NodeAiPermissionRequest') class\.
+
+```csharp
+public NodeAiPermissionRequest(DiGi.Node.Enums.NodePermissionSubject subject, System.Nullable<System.Guid> accessTokenId, DiGi.Node.Classes.NodePermissionSettings? settings, bool cancelJobs);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAiPermissionRequest.NodeAiPermissionRequest(DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,DiGi.Node.Classes.NodePermissionSettings,bool).subject'></a>
+
+`subject` [NodePermissionSubject](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermissionSubject 'DiGi\.Node\.Enums\.NodePermissionSubject')
+
+The kind of the subject\.
+
+<a name='DiGi.Node.Classes.NodeAiPermissionRequest.NodeAiPermissionRequest(DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,DiGi.Node.Classes.NodePermissionSettings,bool).accessTokenId'></a>
+
+`accessTokenId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The identifier of the access token, or null for the AI Assistant\.
+
+<a name='DiGi.Node.Classes.NodeAiPermissionRequest.NodeAiPermissionRequest(DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,DiGi.Node.Classes.NodePermissionSettings,bool).settings'></a>
+
+`settings` [NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings')
+
+The permissions\.
+
+<a name='DiGi.Node.Classes.NodeAiPermissionRequest.NodeAiPermissionRequest(DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,DiGi.Node.Classes.NodePermissionSettings,bool).cancelJobs'></a>
+
+`cancelJobs` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether to cancel the queued and running jobs of the subject\.
+
+<a name='DiGi.Node.Classes.NodeAiPermissionRequest.NodeAiPermissionRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAiPermissionRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAiPermissionRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPermissionRequest 'DiGi\.Node\.Classes\.NodeAiPermissionRequest') class from its JSON representation\.
+
+```csharp
+public NodeAiPermissionRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAiPermissionRequest.NodeAiPermissionRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAiPermissionRequest.AccessTokenId'></a>
+
+## NodeAiPermissionRequest\.AccessTokenId Property
+
+Gets the identifier of the access token, or null for the AI Assistant\.
+
+```csharp
+public System.Nullable<System.Guid> AccessTokenId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAiPermissionRequest.CancelJobs'></a>
+
+## NodeAiPermissionRequest\.CancelJobs Property
+
+Gets whether to cancel the queued and running jobs of the subject\.
+
+```csharp
+public bool CancelJobs { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeAiPermissionRequest.Settings'></a>
+
+## NodeAiPermissionRequest\.Settings Property
+
+Gets the permissions\.
+
+```csharp
+public DiGi.Node.Classes.NodePermissionSettings? Settings { get; }
+```
+
+#### Property Value
+[NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings')
+
+<a name='DiGi.Node.Classes.NodeAiPermissionRequest.Subject'></a>
+
+## NodeAiPermissionRequest\.Subject Property
+
+Gets the kind of the subject\.
+
+```csharp
+public DiGi.Node.Enums.NodePermissionSubject Subject { get; }
+```
+
+#### Property Value
+[NodePermissionSubject](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermissionSubject 'DiGi\.Node\.Enums\.NodePermissionSubject')
+
+<a name='DiGi.Node.Classes.NodeAiPermissionsResult'></a>
+
+## NodeAiPermissionsResult Class
+
+The AI permissions of an account\.
+
+```csharp
+public class NodeAiPermissionsResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeAiPermissionsResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAiPermissionsResult.NodeAiPermissionsResult(bool,int,int,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAiSubject_)'></a>
+
+## NodeAiPermissionsResult\(bool, int, int, IEnumerable\<NodeAiSubject\>\) Constructor
+
+Initializes a new instance of the [NodeAiPermissionsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPermissionsResult 'DiGi\.Node\.Classes\.NodeAiPermissionsResult') class\.
+
+```csharp
+public NodeAiPermissionsResult(bool paused, int queuedCount, int runningCount, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeAiSubject>? subjects);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAiPermissionsResult.NodeAiPermissionsResult(bool,int,int,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAiSubject_).paused'></a>
+
+`paused` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether all AI models are paused\.
+
+<a name='DiGi.Node.Classes.NodeAiPermissionsResult.NodeAiPermissionsResult(bool,int,int,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAiSubject_).queuedCount'></a>
+
+`queuedCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of queued jobs and workflows started by AI models\.
+
+<a name='DiGi.Node.Classes.NodeAiPermissionsResult.NodeAiPermissionsResult(bool,int,int,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAiSubject_).runningCount'></a>
+
+`runningCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of running jobs and workflows started by AI models\.
+
+<a name='DiGi.Node.Classes.NodeAiPermissionsResult.NodeAiPermissionsResult(bool,int,int,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeAiSubject_).subjects'></a>
+
+`subjects` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeAiSubject](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiSubject 'DiGi\.Node\.Classes\.NodeAiSubject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The subjects: the AI Assistant and each token that can start runs\.
+
+<a name='DiGi.Node.Classes.NodeAiPermissionsResult.NodeAiPermissionsResult(DiGi.Node.Classes.NodeAiPermissionsResult)'></a>
+
+## NodeAiPermissionsResult\(NodeAiPermissionsResult\) Constructor
+
+Initializes a new instance of the [NodeAiPermissionsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPermissionsResult 'DiGi\.Node\.Classes\.NodeAiPermissionsResult') class as a copy of another one\.
+
+```csharp
+public NodeAiPermissionsResult(DiGi.Node.Classes.NodeAiPermissionsResult? nodeAiPermissionsResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAiPermissionsResult.NodeAiPermissionsResult(DiGi.Node.Classes.NodeAiPermissionsResult).nodeAiPermissionsResult'></a>
+
+`nodeAiPermissionsResult` [NodeAiPermissionsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPermissionsResult 'DiGi\.Node\.Classes\.NodeAiPermissionsResult')
+
+The instance to copy\.
+
+<a name='DiGi.Node.Classes.NodeAiPermissionsResult.NodeAiPermissionsResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAiPermissionsResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAiPermissionsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiPermissionsResult 'DiGi\.Node\.Classes\.NodeAiPermissionsResult') class from its JSON representation\.
+
+```csharp
+public NodeAiPermissionsResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAiPermissionsResult.NodeAiPermissionsResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAiPermissionsResult.Paused'></a>
+
+## NodeAiPermissionsResult\.Paused Property
+
+Gets whether all AI models are paused\.
+
+```csharp
+public bool Paused { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeAiPermissionsResult.QueuedCount'></a>
+
+## NodeAiPermissionsResult\.QueuedCount Property
+
+Gets the number of queued jobs and workflows started by AI models\.
+
+```csharp
+public int QueuedCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeAiPermissionsResult.RunningCount'></a>
+
+## NodeAiPermissionsResult\.RunningCount Property
+
+Gets the number of running jobs and workflows started by AI models\.
+
+```csharp
+public int RunningCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeAiPermissionsResult.Subjects'></a>
+
+## NodeAiPermissionsResult\.Subjects Property
+
+Gets the subjects: the AI Assistant and each token that can start runs\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeAiSubject>? Subjects { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeAiSubject](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiSubject 'DiGi\.Node\.Classes\.NodeAiSubject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeAiSubject'></a>
+
+## NodeAiSubject Class
+
+One AI subject of an account with its permissions\.
+
+```csharp
+public class NodeAiSubject : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeAiSubject
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeAiSubject.NodeAiSubject(DiGi.Node.Classes.NodeAiSubject)'></a>
+
+## NodeAiSubject\(NodeAiSubject\) Constructor
+
+Initializes a new instance of the [NodeAiSubject](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiSubject 'DiGi\.Node\.Classes\.NodeAiSubject') class as a copy of another one\.
+
+```csharp
+public NodeAiSubject(DiGi.Node.Classes.NodeAiSubject? nodeAiSubject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAiSubject.NodeAiSubject(DiGi.Node.Classes.NodeAiSubject).nodeAiSubject'></a>
+
+`nodeAiSubject` [NodeAiSubject](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiSubject 'DiGi\.Node\.Classes\.NodeAiSubject')
+
+The instance to copy\.
+
+<a name='DiGi.Node.Classes.NodeAiSubject.NodeAiSubject(DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,System.Nullable_System.DateTimeOffset_)'></a>
+
+## NodeAiSubject\(NodePermissionSubject, Nullable\<Guid\>, string, NodePermissionSettings, Nullable\<DateTimeOffset\>\) Constructor
+
+Initializes a new instance of the [NodeAiSubject](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiSubject 'DiGi\.Node\.Classes\.NodeAiSubject') class\.
+
+```csharp
+public NodeAiSubject(DiGi.Node.Enums.NodePermissionSubject subject, System.Nullable<System.Guid> accessTokenId, string? tokenName, DiGi.Node.Classes.NodePermissionSettings? settings, System.Nullable<System.DateTimeOffset> updatedAt);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAiSubject.NodeAiSubject(DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,System.Nullable_System.DateTimeOffset_).subject'></a>
+
+`subject` [NodePermissionSubject](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermissionSubject 'DiGi\.Node\.Enums\.NodePermissionSubject')
+
+The kind of the subject\.
+
+<a name='DiGi.Node.Classes.NodeAiSubject.NodeAiSubject(DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,System.Nullable_System.DateTimeOffset_).accessTokenId'></a>
+
+`accessTokenId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The identifier of the access token, or null for the AI Assistant\.
+
+<a name='DiGi.Node.Classes.NodeAiSubject.NodeAiSubject(DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,System.Nullable_System.DateTimeOffset_).tokenName'></a>
+
+`tokenName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the access token, or null\.
+
+<a name='DiGi.Node.Classes.NodeAiSubject.NodeAiSubject(DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,System.Nullable_System.DateTimeOffset_).settings'></a>
+
+`settings` [NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings')
+
+The permissions in force, or null when the stored ones cannot be read\.
+
+<a name='DiGi.Node.Classes.NodeAiSubject.NodeAiSubject(DiGi.Node.Enums.NodePermissionSubject,System.Nullable_System.Guid_,string,DiGi.Node.Classes.NodePermissionSettings,System.Nullable_System.DateTimeOffset_).updatedAt'></a>
+
+`updatedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The moment the permissions were last saved, or null when they are the default\.
+
+<a name='DiGi.Node.Classes.NodeAiSubject.NodeAiSubject(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeAiSubject\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeAiSubject](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAiSubject 'DiGi\.Node\.Classes\.NodeAiSubject') class from its JSON representation\.
+
+```csharp
+public NodeAiSubject(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeAiSubject.NodeAiSubject(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeAiSubject.AccessTokenId'></a>
+
+## NodeAiSubject\.AccessTokenId Property
+
+Gets the identifier of the access token, or null for the AI Assistant\.
+
+```csharp
+public System.Nullable<System.Guid> AccessTokenId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAiSubject.Settings'></a>
+
+## NodeAiSubject\.Settings Property
+
+Gets the permissions in force, or null when the stored ones cannot be read\.
+
+```csharp
+public DiGi.Node.Classes.NodePermissionSettings? Settings { get; }
+```
+
+#### Property Value
+[NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings')
+
+<a name='DiGi.Node.Classes.NodeAiSubject.Subject'></a>
+
+## NodeAiSubject\.Subject Property
+
+Gets the kind of the subject\.
+
+```csharp
+public DiGi.Node.Enums.NodePermissionSubject Subject { get; }
+```
+
+#### Property Value
+[NodePermissionSubject](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermissionSubject 'DiGi\.Node\.Enums\.NodePermissionSubject')
+
+<a name='DiGi.Node.Classes.NodeAiSubject.TokenName'></a>
+
+## NodeAiSubject\.TokenName Property
+
+Gets the name of the access token, or null\.
+
+```csharp
+public string? TokenName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeAiSubject.UpdatedAt'></a>
+
+## NodeAiSubject\.UpdatedAt Property
+
+Gets the moment the permissions were last saved, or null when they are the default\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> UpdatedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
 <a name='DiGi.Node.Classes.NodeAlarm'></a>
 
 ## NodeAlarm Class
@@ -3323,6 +4027,105 @@ public System.Collections.Generic.List<DiGi.Node.Classes.NodeAlarm>? NodeAlarms 
 
 #### Property Value
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeAlarm](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAlarm 'DiGi\.Node\.Classes\.NodeAlarm')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeApprovalRequest'></a>
+
+## NodeApprovalRequest Class
+
+The user's Run for a request of an AI model that waits\.
+
+```csharp
+public class NodeApprovalRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeApprovalRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeApprovalRequest.NodeApprovalRequest(DiGi.Node.Classes.NodeApprovalRequest)'></a>
+
+## NodeApprovalRequest\(NodeApprovalRequest\) Constructor
+
+Initializes a new instance of the [NodeApprovalRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeApprovalRequest 'DiGi\.Node\.Classes\.NodeApprovalRequest') class as a copy of another one\.
+
+```csharp
+public NodeApprovalRequest(DiGi.Node.Classes.NodeApprovalRequest? nodeApprovalRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeApprovalRequest.NodeApprovalRequest(DiGi.Node.Classes.NodeApprovalRequest).nodeApprovalRequest'></a>
+
+`nodeApprovalRequest` [NodeApprovalRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeApprovalRequest 'DiGi\.Node\.Classes\.NodeApprovalRequest')
+
+The instance to copy\.
+
+<a name='DiGi.Node.Classes.NodeApprovalRequest.NodeApprovalRequest(System.Nullable_System.Guid_,bool)'></a>
+
+## NodeApprovalRequest\(Nullable\<Guid\>, bool\) Constructor
+
+Initializes a new instance of the [NodeApprovalRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeApprovalRequest 'DiGi\.Node\.Classes\.NodeApprovalRequest') class\.
+
+```csharp
+public NodeApprovalRequest(System.Nullable<System.Guid> nodeId, bool always);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeApprovalRequest.NodeApprovalRequest(System.Nullable_System.Guid_,bool).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+Another machine to run it on, or null to keep the request's\.
+
+<a name='DiGi.Node.Classes.NodeApprovalRequest.NodeApprovalRequest(System.Nullable_System.Guid_,bool).always'></a>
+
+`always` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether to allow the same from now on\.
+
+<a name='DiGi.Node.Classes.NodeApprovalRequest.NodeApprovalRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeApprovalRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeApprovalRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeApprovalRequest 'DiGi\.Node\.Classes\.NodeApprovalRequest') class from its JSON representation\.
+
+```csharp
+public NodeApprovalRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeApprovalRequest.NodeApprovalRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeApprovalRequest.Always'></a>
+
+## NodeApprovalRequest\.Always Property
+
+Gets whether to allow the same from now on\.
+
+```csharp
+public bool Always { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeApprovalRequest.NodeId'></a>
+
+## NodeApprovalRequest\.NodeId Property
+
+Gets another machine to run it on, or null to keep the request's\.
+
+```csharp
+public System.Nullable<System.Guid> NodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Node.Classes.NodeArtifactContentResult'></a>
 
@@ -6636,190 +7439,202 @@ public NodeJob(DiGi.Node.Classes.NodeJob? nodeJob);
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool)'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission)'></a>
 
-## NodeJob\(Guid, int, string, Guid, PackageExecution, NodeJobTarget, Nullable\<Guid\>, Nullable\<Guid\>, Nullable\<Guid\>, Nullable\<Guid\>, string, Nullable\<int\>, NodeJobStatus, NodeJobReason, Nullable\<long\>, Nullable\<long\>, string, int, string, int, string, string, string, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, bool\) Constructor
+## NodeJob\(Guid, int, string, Guid, PackageExecution, NodeJobTarget, Nullable\<Guid\>, Nullable\<Guid\>, Nullable\<Guid\>, Nullable\<Guid\>, string, Nullable\<int\>, NodeJobStatus, NodeJobReason, Nullable\<long\>, Nullable\<long\>, string, int, string, int, string, string, string, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, bool, NodeJobCreator, NodeJobPermission\) Constructor
 
 Initializes a new instance of the [NodeJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJob 'DiGi\.Node\.Classes\.NodeJob') class\.
 
 ```csharp
-public NodeJob(System.Guid id, int userId, string? email, System.Guid packageId, DiGi.Node.Classes.PackageExecution? packageExecution, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, System.Nullable<System.Guid> requestId, System.Nullable<System.Guid> claimedNodeId, System.Nullable<System.Guid> claimId, string? inputJson, System.Nullable<int> memoryLimitMiB, DiGi.Node.Enums.NodeJobStatus nodeJobStatus, DiGi.Node.Enums.NodeJobReason nodeJobReason, System.Nullable<long> progressCurrent, System.Nullable<long> progressTotal, string? progressMessage, int attempts, string? checkpointJson, int checkpointSeq, string? resultJson, string? errorType, string? errorMessage, System.Nullable<System.DateTimeOffset> claimedAt, System.Nullable<System.DateTimeOffset> interruptedAt, System.Nullable<System.DateTimeOffset> createdAt, System.Nullable<System.DateTimeOffset> startedAt, System.Nullable<System.DateTimeOffset> finishedAt, bool finishedLate);
+public NodeJob(System.Guid id, int userId, string? email, System.Guid packageId, DiGi.Node.Classes.PackageExecution? packageExecution, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, System.Nullable<System.Guid> requestId, System.Nullable<System.Guid> claimedNodeId, System.Nullable<System.Guid> claimId, string? inputJson, System.Nullable<int> memoryLimitMiB, DiGi.Node.Enums.NodeJobStatus nodeJobStatus, DiGi.Node.Enums.NodeJobReason nodeJobReason, System.Nullable<long> progressCurrent, System.Nullable<long> progressTotal, string? progressMessage, int attempts, string? checkpointJson, int checkpointSeq, string? resultJson, string? errorType, string? errorMessage, System.Nullable<System.DateTimeOffset> claimedAt, System.Nullable<System.DateTimeOffset> interruptedAt, System.Nullable<System.DateTimeOffset> createdAt, System.Nullable<System.DateTimeOffset> startedAt, System.Nullable<System.DateTimeOffset> finishedAt, bool finishedLate, DiGi.Node.Enums.NodeJobCreator createdBy=DiGi.Node.Enums.NodeJobCreator.Undefined, DiGi.Node.Classes.NodeJobPermission? permission=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).id'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).id'></a>
 
 `id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The id of the job\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).userId'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).userId'></a>
 
 `userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The id of the account that created the job\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).email'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).email'></a>
 
 `email` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The display copy of the e\-mail address of that account\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).packageId'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).packageId'></a>
 
 `packageId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The id of the package\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).packageExecution'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).packageExecution'></a>
 
 `packageExecution` [PackageExecution](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageExecution 'DiGi\.Node\.Classes\.PackageExecution')
 
 The execution rules of the package, after the caps of the server\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).nodeJobTarget'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeJobTarget'></a>
 
 `nodeJobTarget` [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
 
 The machines the job may go to\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).nodeId'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeId'></a>
 
 `nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The named machine, or null for a wider target\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).requestId'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).requestId'></a>
 
 `requestId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The id the client gave the request, so a repeated request returns the same job\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).claimedNodeId'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).claimedNodeId'></a>
 
 `claimedNodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The machine that holds, or last held, the lease\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).claimId'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).claimId'></a>
 
 `claimId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The id of the current claim\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).inputJson'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).inputJson'></a>
 
 `inputJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The input as JSON text\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).memoryLimitMiB'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).memoryLimitMiB'></a>
 
 `memoryLimitMiB` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The raised memory limit of this job in MiB, or null for the limit of the package\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).nodeJobStatus'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeJobStatus'></a>
 
 `nodeJobStatus` [NodeJobStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobStatus 'DiGi\.Node\.Enums\.NodeJobStatus')
 
 The stored status\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).nodeJobReason'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeJobReason'></a>
 
 `nodeJobReason` [NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
 
 The reason of the last interruption or of the end\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).progressCurrent'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).progressCurrent'></a>
 
 `progressCurrent` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The number of finished units\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).progressTotal'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).progressTotal'></a>
 
 `progressTotal` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The number of all units\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).progressMessage'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).progressMessage'></a>
 
 `progressMessage` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The last progress message\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).attempts'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).attempts'></a>
 
 `attempts` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of claims so far\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).checkpointJson'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).checkpointJson'></a>
 
 `checkpointJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The last checkpoint as JSON text\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).checkpointSeq'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).checkpointSeq'></a>
 
 `checkpointSeq` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of the last checkpoint\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).resultJson'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).resultJson'></a>
 
 `resultJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The result as JSON text\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).errorType'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).errorType'></a>
 
 `errorType` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The type of the error\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).errorMessage'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).errorMessage'></a>
 
 `errorMessage` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The message of the error\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).claimedAt'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).claimedAt'></a>
 
 `claimedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time the lease started or was last renewed\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).interruptedAt'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).interruptedAt'></a>
 
 `interruptedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time of the interruption\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).createdAt'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).createdAt'></a>
 
 `createdAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time the job was created\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).startedAt'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).startedAt'></a>
 
 `startedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time the worker started\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).finishedAt'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).finishedAt'></a>
 
 `finishedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time the job ended\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool).finishedLate'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).finishedLate'></a>
 
 `finishedLate` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 The answer whether the result arrived after the job had expired\.
+
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).createdBy'></a>
+
+`createdBy` [NodeJobCreator](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobCreator 'DiGi\.Node\.Enums\.NodeJobCreator')
+
+Who asked for it\.
+
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).permission'></a>
+
+`permission` [NodeJobPermission](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobPermission 'DiGi\.Node\.Classes\.NodeJobPermission')
+
+What the AI permissions answered, or null\.
 
 <a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -6929,6 +7744,19 @@ public System.Nullable<System.DateTimeOffset> CreatedAt { get; }
 
 #### Property Value
 [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeJob.CreatedBy'></a>
+
+## NodeJob\.CreatedBy Property
+
+Gets who asked for it: the user, the AI Assistant or an access token\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobCreator CreatedBy { get; }
+```
+
+#### Property Value
+[NodeJobCreator](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobCreator 'DiGi\.Node\.Enums\.NodeJobCreator')
 
 <a name='DiGi.Node.Classes.NodeJob.Email'></a>
 
@@ -7085,6 +7913,19 @@ public System.Guid PackageId { get; }
 
 #### Property Value
 [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJob.Permission'></a>
+
+## NodeJob\.Permission Property
+
+Gets what the AI permissions answered, or null for a request of the user\.
+
+```csharp
+public DiGi.Node.Classes.NodeJobPermission? Permission { get; }
+```
+
+#### Property Value
+[NodeJobPermission](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobPermission 'DiGi\.Node\.Classes\.NodeJobPermission')
 
 <a name='DiGi.Node.Classes.NodeJob.ProgressCurrent'></a>
 
@@ -8142,46 +8983,52 @@ public NodeJobCreateRequest(DiGi.Node.Classes.NodeJobCreateRequest? nodeJobCreat
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid)'></a>
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string)'></a>
 
-## NodeJobCreateRequest\(Guid, NodeJobTarget, Nullable\<Guid\>, string, Guid\) Constructor
+## NodeJobCreateRequest\(Guid, NodeJobTarget, Nullable\<Guid\>, string, Guid, string\) Constructor
 
 Initializes a new instance of the [NodeJobCreateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCreateRequest 'DiGi\.Node\.Classes\.NodeJobCreateRequest') class\.
 
 ```csharp
-public NodeJobCreateRequest(System.Guid packageId, DiGi.Node.Enums.NodeJobTarget target, System.Nullable<System.Guid> nodeId, string? inputJson, System.Guid requestId);
+public NodeJobCreateRequest(System.Guid packageId, DiGi.Node.Enums.NodeJobTarget target, System.Nullable<System.Guid> nodeId, string? inputJson, System.Guid requestId, string? reason=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid).packageId'></a>
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string).packageId'></a>
 
 `packageId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The id of the package\.
 
-<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid).target'></a>
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string).target'></a>
 
 `target` [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
 
 Which machines may run the job\.
 
-<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid).nodeId'></a>
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string).nodeId'></a>
 
 `nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The machine, when the target is one machine\.
 
-<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid).inputJson'></a>
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string).inputJson'></a>
 
 `inputJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The input of the job\.
 
-<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid).requestId'></a>
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string).requestId'></a>
 
 `requestId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 An id of the request; a repeat answers the job it already created\.
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string).reason'></a>
+
+`reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The model's own words on why it asks, or null; only an AI model sends it\.
 
 <a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -8239,6 +9086,19 @@ public System.Guid PackageId { get; }
 
 #### Property Value
 [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.Reason'></a>
+
+## NodeJobCreateRequest\.Reason Property
+
+Gets the model's own words on why it asks, or null\.
+
+```csharp
+public string? Reason { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 <a name='DiGi.Node.Classes.NodeJobCreateRequest.RequestId'></a>
 
@@ -9140,6 +10000,200 @@ Gets the masked e\-mail address of the account, or null when it is unknown\.
 
 ```csharp
 public string? MaskedEmail { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobPermission'></a>
+
+## NodeJobPermission Class
+
+What the AI permissions answered for a job or a workflow a model asked for, stored with it \(DiGi\.Node documentation 19 §7\)\.
+
+```csharp
+public class NodeJobPermission : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeJobPermission
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeJobPermission.NodeJobPermission(DiGi.Node.Classes.NodeJobPermission)'></a>
+
+## NodeJobPermission\(NodeJobPermission\) Constructor
+
+Initializes a new instance of the [NodeJobPermission](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobPermission 'DiGi\.Node\.Classes\.NodeJobPermission') class as a copy of another one\.
+
+```csharp
+public NodeJobPermission(DiGi.Node.Classes.NodeJobPermission? nodeJobPermission);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobPermission.NodeJobPermission(DiGi.Node.Classes.NodeJobPermission).nodeJobPermission'></a>
+
+`nodeJobPermission` [NodeJobPermission](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobPermission 'DiGi\.Node\.Classes\.NodeJobPermission')
+
+The instance to copy\.
+
+<a name='DiGi.Node.Classes.NodeJobPermission.NodeJobPermission(DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule,bool,string,string,string,bool)'></a>
+
+## NodeJobPermission\(NodePermission, NodePermissionRule, bool, string, string, string, bool\) Constructor
+
+Initializes a new instance of the [NodeJobPermission](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobPermission 'DiGi\.Node\.Classes\.NodeJobPermission') class\.
+
+```csharp
+public NodeJobPermission(DiGi.Node.Enums.NodePermission permission, DiGi.Node.Classes.NodePermissionRule? rule, bool sharedData, string? reason, string? tokenName, string? allowedBy, bool approved);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobPermission.NodeJobPermission(DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule,bool,string,string,string,bool).permission'></a>
+
+`permission` [NodePermission](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermission 'DiGi\.Node\.Enums\.NodePermission')
+
+The answer when the request was made\.
+
+<a name='DiGi.Node.Classes.NodeJobPermission.NodeJobPermission(DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule,bool,string,string,string,bool).rule'></a>
+
+`rule` [NodePermissionRule](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionRule 'DiGi\.Node\.Classes\.NodePermissionRule')
+
+The rule that gave the answer, or null when the mode decided\.
+
+<a name='DiGi.Node.Classes.NodeJobPermission.NodeJobPermission(DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule,bool,string,string,string,bool).sharedData'></a>
+
+`sharedData` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether the run may change shared data\.
+
+<a name='DiGi.Node.Classes.NodeJobPermission.NodeJobPermission(DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule,bool,string,string,string,bool).reason'></a>
+
+`reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The model's own words on why it asks, at most 300 characters\.
+
+<a name='DiGi.Node.Classes.NodeJobPermission.NodeJobPermission(DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule,bool,string,string,string,bool).tokenName'></a>
+
+`tokenName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the access token that asked, or null\.
+
+<a name='DiGi.Node.Classes.NodeJobPermission.NodeJobPermission(DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule,bool,string,string,string,bool).allowedBy'></a>
+
+`allowedBy` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What allowed the run without asking, in words, or null\.
+
+<a name='DiGi.Node.Classes.NodeJobPermission.NodeJobPermission(DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule,bool,string,string,string,bool).approved'></a>
+
+`approved` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether the user answered Run\.
+
+<a name='DiGi.Node.Classes.NodeJobPermission.NodeJobPermission(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeJobPermission\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeJobPermission](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobPermission 'DiGi\.Node\.Classes\.NodeJobPermission') class from its JSON representation\.
+
+```csharp
+public NodeJobPermission(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeJobPermission.NodeJobPermission(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeJobPermission.AllowedBy'></a>
+
+## NodeJobPermission\.AllowedBy Property
+
+Gets what allowed the run without asking, in words, or null\.
+
+```csharp
+public string? AllowedBy { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobPermission.Approved'></a>
+
+## NodeJobPermission\.Approved Property
+
+Gets whether the user answered Run\.
+
+```csharp
+public bool Approved { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeJobPermission.Permission'></a>
+
+## NodeJobPermission\.Permission Property
+
+Gets the answer when the request was made\.
+
+```csharp
+public DiGi.Node.Enums.NodePermission Permission { get; }
+```
+
+#### Property Value
+[NodePermission](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermission 'DiGi\.Node\.Enums\.NodePermission')
+
+<a name='DiGi.Node.Classes.NodeJobPermission.Reason'></a>
+
+## NodeJobPermission\.Reason Property
+
+Gets the model's own words on why it asks, at most 300 characters\.
+
+```csharp
+public string? Reason { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJobPermission.Rule'></a>
+
+## NodeJobPermission\.Rule Property
+
+Gets the rule that gave the answer, or null when the mode decided\.
+
+```csharp
+public DiGi.Node.Classes.NodePermissionRule? Rule { get; }
+```
+
+#### Property Value
+[NodePermissionRule](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionRule 'DiGi\.Node\.Classes\.NodePermissionRule')
+
+<a name='DiGi.Node.Classes.NodeJobPermission.SharedData'></a>
+
+## NodeJobPermission\.SharedData Property
+
+Gets whether the run may change shared data\.
+
+```csharp
+public bool SharedData { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeJobPermission.TokenName'></a>
+
+## NodeJobPermission\.TokenName Property
+
+Gets the name of the access token that asked, or null\.
+
+```csharp
+public string? TokenName { get; }
 ```
 
 #### Property Value
@@ -13505,6 +14559,672 @@ public string? Signature { get; }
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Classes.NodePermissionChoice'></a>
+
+## NodePermissionChoice Class
+
+What the user chose for one action in the mode Custom\.
+
+```csharp
+public class NodePermissionChoice : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodePermissionChoice
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePermissionChoice.NodePermissionChoice(DiGi.Node.Classes.NodePermissionChoice)'></a>
+
+## NodePermissionChoice\(NodePermissionChoice\) Constructor
+
+Initializes a new instance of the [NodePermissionChoice](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionChoice 'DiGi\.Node\.Classes\.NodePermissionChoice') class as a copy of another one\.
+
+```csharp
+public NodePermissionChoice(DiGi.Node.Classes.NodePermissionChoice? nodePermissionChoice);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePermissionChoice.NodePermissionChoice(DiGi.Node.Classes.NodePermissionChoice).nodePermissionChoice'></a>
+
+`nodePermissionChoice` [NodePermissionChoice](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionChoice 'DiGi\.Node\.Classes\.NodePermissionChoice')
+
+The instance to copy\.
+
+<a name='DiGi.Node.Classes.NodePermissionChoice.NodePermissionChoice(DiGi.Node.Enums.NodePermissionAction,DiGi.Node.Enums.NodePermission)'></a>
+
+## NodePermissionChoice\(NodePermissionAction, NodePermission\) Constructor
+
+Initializes a new instance of the [NodePermissionChoice](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionChoice 'DiGi\.Node\.Classes\.NodePermissionChoice') class\.
+
+```csharp
+public NodePermissionChoice(DiGi.Node.Enums.NodePermissionAction action, DiGi.Node.Enums.NodePermission permission);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePermissionChoice.NodePermissionChoice(DiGi.Node.Enums.NodePermissionAction,DiGi.Node.Enums.NodePermission).action'></a>
+
+`action` [NodePermissionAction](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermissionAction 'DiGi\.Node\.Enums\.NodePermissionAction')
+
+The action\.
+
+<a name='DiGi.Node.Classes.NodePermissionChoice.NodePermissionChoice(DiGi.Node.Enums.NodePermissionAction,DiGi.Node.Enums.NodePermission).permission'></a>
+
+`permission` [NodePermission](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermission 'DiGi\.Node\.Enums\.NodePermission')
+
+The answer for the action\.
+
+<a name='DiGi.Node.Classes.NodePermissionChoice.NodePermissionChoice(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePermissionChoice\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePermissionChoice](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionChoice 'DiGi\.Node\.Classes\.NodePermissionChoice') class from its JSON representation\.
+
+```csharp
+public NodePermissionChoice(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePermissionChoice.NodePermissionChoice(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePermissionChoice.Action'></a>
+
+## NodePermissionChoice\.Action Property
+
+Gets the action\.
+
+```csharp
+public DiGi.Node.Enums.NodePermissionAction Action { get; }
+```
+
+#### Property Value
+[NodePermissionAction](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermissionAction 'DiGi\.Node\.Enums\.NodePermissionAction')
+
+<a name='DiGi.Node.Classes.NodePermissionChoice.Permission'></a>
+
+## NodePermissionChoice\.Permission Property
+
+Gets the answer for the action\.
+
+```csharp
+public DiGi.Node.Enums.NodePermission Permission { get; }
+```
+
+#### Property Value
+[NodePermission](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermission 'DiGi\.Node\.Enums\.NodePermission')
+
+<a name='DiGi.Node.Classes.NodePermissionLimits'></a>
+
+## NodePermissionLimits Class
+
+The limits of one AI subject the user changed; a null value keeps the default\.
+
+```csharp
+public class NodePermissionLimits : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodePermissionLimits
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePermissionLimits.NodePermissionLimits(DiGi.Node.Classes.NodePermissionLimits)'></a>
+
+## NodePermissionLimits\(NodePermissionLimits\) Constructor
+
+Initializes a new instance of the [NodePermissionLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionLimits 'DiGi\.Node\.Classes\.NodePermissionLimits') class as a copy of another one\.
+
+```csharp
+public NodePermissionLimits(DiGi.Node.Classes.NodePermissionLimits? nodePermissionLimits);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePermissionLimits.NodePermissionLimits(DiGi.Node.Classes.NodePermissionLimits).nodePermissionLimits'></a>
+
+`nodePermissionLimits` [NodePermissionLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionLimits 'DiGi\.Node\.Classes\.NodePermissionLimits')
+
+The instance to copy\.
+
+<a name='DiGi.Node.Classes.NodePermissionLimits.NodePermissionLimits(System.Nullable_int_,System.Nullable_int_,System.Nullable_int_)'></a>
+
+## NodePermissionLimits\(Nullable\<int\>, Nullable\<int\>, Nullable\<int\>\) Constructor
+
+Initializes a new instance of the [NodePermissionLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionLimits 'DiGi\.Node\.Classes\.NodePermissionLimits') class\.
+
+```csharp
+public NodePermissionLimits(System.Nullable<int> maxActiveJobs, System.Nullable<int> maxJobsPerHour, System.Nullable<int> maxRunningWorkflows);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePermissionLimits.NodePermissionLimits(System.Nullable_int_,System.Nullable_int_,System.Nullable_int_).maxActiveJobs'></a>
+
+`maxActiveJobs` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The most jobs and workflows of the subject queued or running\.
+
+<a name='DiGi.Node.Classes.NodePermissionLimits.NodePermissionLimits(System.Nullable_int_,System.Nullable_int_,System.Nullable_int_).maxJobsPerHour'></a>
+
+`maxJobsPerHour` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The most jobs and workflows the subject creates in an hour\.
+
+<a name='DiGi.Node.Classes.NodePermissionLimits.NodePermissionLimits(System.Nullable_int_,System.Nullable_int_,System.Nullable_int_).maxRunningWorkflows'></a>
+
+`maxRunningWorkflows` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The most workflows of the subject running\.
+
+<a name='DiGi.Node.Classes.NodePermissionLimits.NodePermissionLimits(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePermissionLimits\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePermissionLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionLimits 'DiGi\.Node\.Classes\.NodePermissionLimits') class from its JSON representation\.
+
+```csharp
+public NodePermissionLimits(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePermissionLimits.NodePermissionLimits(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePermissionLimits.MaxActiveJobs'></a>
+
+## NodePermissionLimits\.MaxActiveJobs Property
+
+Gets the most jobs and workflows of the subject queued or running\.
+
+```csharp
+public System.Nullable<int> MaxActiveJobs { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodePermissionLimits.MaxJobsPerHour'></a>
+
+## NodePermissionLimits\.MaxJobsPerHour Property
+
+Gets the most jobs and workflows the subject creates in an hour\.
+
+```csharp
+public System.Nullable<int> MaxJobsPerHour { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodePermissionLimits.MaxRunningWorkflows'></a>
+
+## NodePermissionLimits\.MaxRunningWorkflows Property
+
+Gets the most workflows of the subject running\.
+
+```csharp
+public System.Nullable<int> MaxRunningWorkflows { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodePermissionResult'></a>
+
+## NodePermissionResult Class
+
+The answer to whether an AI subject may do something, with the rule that gave it\.
+
+```csharp
+public class NodePermissionResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodePermissionResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePermissionResult.NodePermissionResult(DiGi.Node.Classes.NodePermissionResult)'></a>
+
+## NodePermissionResult\(NodePermissionResult\) Constructor
+
+Initializes a new instance of the [NodePermissionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionResult 'DiGi\.Node\.Classes\.NodePermissionResult') class as a copy of another one\.
+
+```csharp
+public NodePermissionResult(DiGi.Node.Classes.NodePermissionResult? nodePermissionResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePermissionResult.NodePermissionResult(DiGi.Node.Classes.NodePermissionResult).nodePermissionResult'></a>
+
+`nodePermissionResult` [NodePermissionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionResult 'DiGi\.Node\.Classes\.NodePermissionResult')
+
+The instance to copy\.
+
+<a name='DiGi.Node.Classes.NodePermissionResult.NodePermissionResult(DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule)'></a>
+
+## NodePermissionResult\(NodePermission, NodePermissionRule\) Constructor
+
+Initializes a new instance of the [NodePermissionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionResult 'DiGi\.Node\.Classes\.NodePermissionResult') class\.
+
+```csharp
+public NodePermissionResult(DiGi.Node.Enums.NodePermission permission, DiGi.Node.Classes.NodePermissionRule? rule);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePermissionResult.NodePermissionResult(DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule).permission'></a>
+
+`permission` [NodePermission](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermission 'DiGi\.Node\.Enums\.NodePermission')
+
+The answer\.
+
+<a name='DiGi.Node.Classes.NodePermissionResult.NodePermissionResult(DiGi.Node.Enums.NodePermission,DiGi.Node.Classes.NodePermissionRule).rule'></a>
+
+`rule` [NodePermissionRule](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionRule 'DiGi\.Node\.Classes\.NodePermissionRule')
+
+The rule that gave the answer, or null when the mode decided\.
+
+<a name='DiGi.Node.Classes.NodePermissionResult.NodePermissionResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePermissionResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePermissionResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionResult 'DiGi\.Node\.Classes\.NodePermissionResult') class from its JSON representation\.
+
+```csharp
+public NodePermissionResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePermissionResult.NodePermissionResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePermissionResult.Permission'></a>
+
+## NodePermissionResult\.Permission Property
+
+Gets the answer\.
+
+```csharp
+public DiGi.Node.Enums.NodePermission Permission { get; }
+```
+
+#### Property Value
+[NodePermission](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermission 'DiGi\.Node\.Enums\.NodePermission')
+
+<a name='DiGi.Node.Classes.NodePermissionResult.Rule'></a>
+
+## NodePermissionResult\.Rule Property
+
+Gets the rule that gave the answer, or null when the mode decided\.
+
+```csharp
+public DiGi.Node.Classes.NodePermissionRule? Rule { get; }
+```
+
+#### Property Value
+[NodePermissionRule](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionRule 'DiGi\.Node\.Classes\.NodePermissionRule')
+
+<a name='DiGi.Node.Classes.NodePermissionRule'></a>
+
+## NodePermissionRule Class
+
+A rule that narrows an action to a script, a machine, or both \(DiGi\.Node documentation 19 §4\)\.
+
+```csharp
+public class NodePermissionRule : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodePermissionRule
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePermissionRule.NodePermissionRule(DiGi.Node.Classes.NodePermissionRule)'></a>
+
+## NodePermissionRule\(NodePermissionRule\) Constructor
+
+Initializes a new instance of the [NodePermissionRule](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionRule 'DiGi\.Node\.Classes\.NodePermissionRule') class as a copy of another one\.
+
+```csharp
+public NodePermissionRule(DiGi.Node.Classes.NodePermissionRule? nodePermissionRule);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePermissionRule.NodePermissionRule(DiGi.Node.Classes.NodePermissionRule).nodePermissionRule'></a>
+
+`nodePermissionRule` [NodePermissionRule](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionRule 'DiGi\.Node\.Classes\.NodePermissionRule')
+
+The instance to copy\.
+
+<a name='DiGi.Node.Classes.NodePermissionRule.NodePermissionRule(DiGi.Node.Enums.NodePermissionAction,string,DiGi.Node.Enums.PackageTrust,System.Nullable_System.Guid_,DiGi.Node.Enums.NodePermission,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_)'></a>
+
+## NodePermissionRule\(NodePermissionAction, string, PackageTrust, Nullable\<Guid\>, NodePermission, Nullable\<DateTimeOffset\>, string, Nullable\<Guid\>\) Constructor
+
+Initializes a new instance of the [NodePermissionRule](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionRule 'DiGi\.Node\.Classes\.NodePermissionRule') class\.
+
+```csharp
+public NodePermissionRule(DiGi.Node.Enums.NodePermissionAction action, string? packageName, DiGi.Node.Enums.PackageTrust packageTrust, System.Nullable<System.Guid> nodeId, DiGi.Node.Enums.NodePermission permission, System.Nullable<System.DateTimeOffset> createdAt, string? createdByModel, System.Nullable<System.Guid> createdByModelId);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePermissionRule.NodePermissionRule(DiGi.Node.Enums.NodePermissionAction,string,DiGi.Node.Enums.PackageTrust,System.Nullable_System.Guid_,DiGi.Node.Enums.NodePermission,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).action'></a>
+
+`action` [NodePermissionAction](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermissionAction 'DiGi\.Node\.Enums\.NodePermissionAction')
+
+The action the rule is about\.
+
+<a name='DiGi.Node.Classes.NodePermissionRule.NodePermissionRule(DiGi.Node.Enums.NodePermissionAction,string,DiGi.Node.Enums.PackageTrust,System.Nullable_System.Guid_,DiGi.Node.Enums.NodePermission,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).packageName'></a>
+
+`packageName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the script, or null for any script\.
+
+<a name='DiGi.Node.Classes.NodePermissionRule.NodePermissionRule(DiGi.Node.Enums.NodePermissionAction,string,DiGi.Node.Enums.PackageTrust,System.Nullable_System.Guid_,DiGi.Node.Enums.NodePermission,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).packageTrust'></a>
+
+`packageTrust` [PackageTrust](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageTrust 'DiGi\.Node\.Enums\.PackageTrust')
+
+The trust level of the script, which goes with its name; Undefined for any script\.
+
+<a name='DiGi.Node.Classes.NodePermissionRule.NodePermissionRule(DiGi.Node.Enums.NodePermissionAction,string,DiGi.Node.Enums.PackageTrust,System.Nullable_System.Guid_,DiGi.Node.Enums.NodePermission,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine, or null for any machine\.
+
+<a name='DiGi.Node.Classes.NodePermissionRule.NodePermissionRule(DiGi.Node.Enums.NodePermissionAction,string,DiGi.Node.Enums.PackageTrust,System.Nullable_System.Guid_,DiGi.Node.Enums.NodePermission,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).permission'></a>
+
+`permission` [NodePermission](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermission 'DiGi\.Node\.Enums\.NodePermission')
+
+The answer of the rule\.
+
+<a name='DiGi.Node.Classes.NodePermissionRule.NodePermissionRule(DiGi.Node.Enums.NodePermissionAction,string,DiGi.Node.Enums.PackageTrust,System.Nullable_System.Guid_,DiGi.Node.Enums.NodePermission,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).createdAt'></a>
+
+`createdAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The moment the rule was made\.
+
+<a name='DiGi.Node.Classes.NodePermissionRule.NodePermissionRule(DiGi.Node.Enums.NodePermissionAction,string,DiGi.Node.Enums.PackageTrust,System.Nullable_System.Guid_,DiGi.Node.Enums.NodePermission,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).createdByModel'></a>
+
+`createdByModel` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The model whose question made the rule, or null when the user wrote it\. It changes nothing about what the rule allows\.
+
+<a name='DiGi.Node.Classes.NodePermissionRule.NodePermissionRule(DiGi.Node.Enums.NodePermissionAction,string,DiGi.Node.Enums.PackageTrust,System.Nullable_System.Guid_,DiGi.Node.Enums.NodePermission,System.Nullable_System.DateTimeOffset_,string,System.Nullable_System.Guid_).createdByModelId'></a>
+
+`createdByModelId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The identifier of that model when it is the user's own, or null\.
+
+<a name='DiGi.Node.Classes.NodePermissionRule.NodePermissionRule(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePermissionRule\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePermissionRule](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionRule 'DiGi\.Node\.Classes\.NodePermissionRule') class from its JSON representation\.
+
+```csharp
+public NodePermissionRule(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePermissionRule.NodePermissionRule(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePermissionRule.Action'></a>
+
+## NodePermissionRule\.Action Property
+
+Gets the action the rule is about\.
+
+```csharp
+public DiGi.Node.Enums.NodePermissionAction Action { get; }
+```
+
+#### Property Value
+[NodePermissionAction](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermissionAction 'DiGi\.Node\.Enums\.NodePermissionAction')
+
+<a name='DiGi.Node.Classes.NodePermissionRule.CreatedAt'></a>
+
+## NodePermissionRule\.CreatedAt Property
+
+Gets the moment the rule was made\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> CreatedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodePermissionRule.CreatedByModel'></a>
+
+## NodePermissionRule\.CreatedByModel Property
+
+Gets the model whose question made the rule, or null when the user wrote it\. It changes nothing about what the rule allows\.
+
+```csharp
+public string? CreatedByModel { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePermissionRule.CreatedByModelId'></a>
+
+## NodePermissionRule\.CreatedByModelId Property
+
+Gets the identifier of that model when it is the user's own, or null\.
+
+```csharp
+public System.Nullable<System.Guid> CreatedByModelId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodePermissionRule.NodeId'></a>
+
+## NodePermissionRule\.NodeId Property
+
+Gets the machine, or null for any machine\.
+
+```csharp
+public System.Nullable<System.Guid> NodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodePermissionRule.PackageName'></a>
+
+## NodePermissionRule\.PackageName Property
+
+Gets the name of the script, or null for any script\.
+
+```csharp
+public string? PackageName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodePermissionRule.PackageTrust'></a>
+
+## NodePermissionRule\.PackageTrust Property
+
+Gets the trust level of the script, which goes with its name; Undefined for any script\.
+
+```csharp
+public DiGi.Node.Enums.PackageTrust PackageTrust { get; }
+```
+
+#### Property Value
+[PackageTrust](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageTrust 'DiGi\.Node\.Enums\.PackageTrust')
+
+<a name='DiGi.Node.Classes.NodePermissionRule.Permission'></a>
+
+## NodePermissionRule\.Permission Property
+
+Gets the answer of the rule\.
+
+```csharp
+public DiGi.Node.Enums.NodePermission Permission { get; }
+```
+
+#### Property Value
+[NodePermission](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermission 'DiGi\.Node\.Enums\.NodePermission')
+
+<a name='DiGi.Node.Classes.NodePermissionSettings'></a>
+
+## NodePermissionSettings Class
+
+What one AI subject may do: the mode, the choices of the mode Custom, the rules and the limits\.
+
+```csharp
+public class NodePermissionSettings : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodePermissionSettings
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodePermissionSettings.NodePermissionSettings(DiGi.Node.Classes.NodePermissionSettings)'></a>
+
+## NodePermissionSettings\(NodePermissionSettings\) Constructor
+
+Initializes a new instance of the [NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings') class as a copy of another one\.
+
+```csharp
+public NodePermissionSettings(DiGi.Node.Classes.NodePermissionSettings? nodePermissionSettings);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePermissionSettings.NodePermissionSettings(DiGi.Node.Classes.NodePermissionSettings).nodePermissionSettings'></a>
+
+`nodePermissionSettings` [NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings')
+
+The instance to copy\.
+
+<a name='DiGi.Node.Classes.NodePermissionSettings.NodePermissionSettings(DiGi.Node.Enums.NodePermissionMode,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePermissionChoice_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePermissionRule_,DiGi.Node.Classes.NodePermissionLimits)'></a>
+
+## NodePermissionSettings\(NodePermissionMode, IEnumerable\<NodePermissionChoice\>, IEnumerable\<NodePermissionRule\>, NodePermissionLimits\) Constructor
+
+Initializes a new instance of the [NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings') class\.
+
+```csharp
+public NodePermissionSettings(DiGi.Node.Enums.NodePermissionMode mode, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodePermissionChoice>? choices, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodePermissionRule>? rules, DiGi.Node.Classes.NodePermissionLimits? limits);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePermissionSettings.NodePermissionSettings(DiGi.Node.Enums.NodePermissionMode,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePermissionChoice_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePermissionRule_,DiGi.Node.Classes.NodePermissionLimits).mode'></a>
+
+`mode` [NodePermissionMode](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermissionMode 'DiGi\.Node\.Enums\.NodePermissionMode')
+
+The mode\.
+
+<a name='DiGi.Node.Classes.NodePermissionSettings.NodePermissionSettings(DiGi.Node.Enums.NodePermissionMode,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePermissionChoice_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePermissionRule_,DiGi.Node.Classes.NodePermissionLimits).choices'></a>
+
+`choices` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodePermissionChoice](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionChoice 'DiGi\.Node\.Classes\.NodePermissionChoice')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The answers of the mode Custom; an action without one keeps the default of Ask me\.
+
+<a name='DiGi.Node.Classes.NodePermissionSettings.NodePermissionSettings(DiGi.Node.Enums.NodePermissionMode,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePermissionChoice_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePermissionRule_,DiGi.Node.Classes.NodePermissionLimits).rules'></a>
+
+`rules` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodePermissionRule](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionRule 'DiGi\.Node\.Classes\.NodePermissionRule')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The rules, at most 50\.
+
+<a name='DiGi.Node.Classes.NodePermissionSettings.NodePermissionSettings(DiGi.Node.Enums.NodePermissionMode,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePermissionChoice_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodePermissionRule_,DiGi.Node.Classes.NodePermissionLimits).limits'></a>
+
+`limits` [NodePermissionLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionLimits 'DiGi\.Node\.Classes\.NodePermissionLimits')
+
+The changed limits, or null for the defaults\.
+
+<a name='DiGi.Node.Classes.NodePermissionSettings.NodePermissionSettings(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodePermissionSettings\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings') class from its JSON representation\.
+
+```csharp
+public NodePermissionSettings(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodePermissionSettings.NodePermissionSettings(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodePermissionSettings.Choices'></a>
+
+## NodePermissionSettings\.Choices Property
+
+Gets the answers of the mode Custom; an action without one keeps the default of Ask me\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodePermissionChoice>? Choices { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodePermissionChoice](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionChoice 'DiGi\.Node\.Classes\.NodePermissionChoice')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodePermissionSettings.Limits'></a>
+
+## NodePermissionSettings\.Limits Property
+
+Gets the changed limits, or null for the defaults\.
+
+```csharp
+public DiGi.Node.Classes.NodePermissionLimits? Limits { get; }
+```
+
+#### Property Value
+[NodePermissionLimits](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionLimits 'DiGi\.Node\.Classes\.NodePermissionLimits')
+
+<a name='DiGi.Node.Classes.NodePermissionSettings.Mode'></a>
+
+## NodePermissionSettings\.Mode Property
+
+Gets the mode\.
+
+```csharp
+public DiGi.Node.Enums.NodePermissionMode Mode { get; }
+```
+
+#### Property Value
+[NodePermissionMode](DiGi.Node.Enums.md#DiGi.Node.Enums.NodePermissionMode 'DiGi\.Node\.Enums\.NodePermissionMode')
+
+<a name='DiGi.Node.Classes.NodePermissionSettings.Rules'></a>
+
+## NodePermissionSettings\.Rules Property
+
+Gets the rules, at most 50\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodePermissionRule>? Rules { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodePermissionRule](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionRule 'DiGi\.Node\.Classes\.NodePermissionRule')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
 <a name='DiGi.Node.Classes.NodeReasonRequest'></a>
 
 ## NodeReasonRequest Class
@@ -16973,52 +18693,58 @@ public NodeWorkflowCreateRequest(DiGi.Node.Classes.NodeWorkflowCreateRequest? no
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid)'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string)'></a>
 
-## NodeWorkflowCreateRequest\(string, string, string, NodeJobTarget, Nullable\<Guid\>, Guid\) Constructor
+## NodeWorkflowCreateRequest\(string, string, string, NodeJobTarget, Nullable\<Guid\>, Guid, string\) Constructor
 
 Initializes a new instance of the [NodeWorkflowCreateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowCreateRequest 'DiGi\.Node\.Classes\.NodeWorkflowCreateRequest') class\.
 
 ```csharp
-public NodeWorkflowCreateRequest(string? name, string? version, string? parametersJson, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, System.Guid requestId);
+public NodeWorkflowCreateRequest(string? name, string? version, string? parametersJson, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, System.Guid requestId, string? reason=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid).name'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string).name'></a>
 
 `name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name of the workflow\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid).version'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string).version'></a>
 
 `version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The version of the workflow\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid).parametersJson'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string).parametersJson'></a>
 
 `parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The values of its parameters as a JSON object\. An artifact is given by its id, several as an array of ids\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid).nodeJobTarget'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string).nodeJobTarget'></a>
 
 `nodeJobTarget` [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
 
 Which machines may run its jobs\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid).nodeId'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string).nodeId'></a>
 
 `nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The machine, when the target is one machine\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid).requestId'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string).requestId'></a>
 
 `requestId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 An id of the request; a repeat answers the workflow it already created\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string).reason'></a>
+
+`reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The model's own words on why it asks, or null; only an AI model sends it\.
 
 <a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -17072,6 +18798,19 @@ Gets the values of its parameters as a JSON object\. An artifact is given by its
 
 ```csharp
 public string? ParametersJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.Reason'></a>
+
+## NodeWorkflowCreateRequest\.Reason Property
+
+Gets the model's own words on why it asks, or null\.
+
+```csharp
+public string? Reason { get; }
 ```
 
 #### Property Value
@@ -18031,88 +19770,100 @@ public NodeWorkflowResult(DiGi.Node.Classes.NodeWorkflowResult? nodeWorkflowResu
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_)'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission)'></a>
 
-## NodeWorkflowResult\(Guid, string, string, NodeWorkflowStatus, NodeJobReason, NodeJobTarget, Nullable\<Guid\>, int, int, int, DateTimeOffset, Nullable\<DateTimeOffset\>\) Constructor
+## NodeWorkflowResult\(Guid, string, string, NodeWorkflowStatus, NodeJobReason, NodeJobTarget, Nullable\<Guid\>, int, int, int, DateTimeOffset, Nullable\<DateTimeOffset\>, NodeJobCreator, NodeJobPermission\) Constructor
 
 Initializes a new instance of the [NodeWorkflowResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowResult 'DiGi\.Node\.Classes\.NodeWorkflowResult') class\.
 
 ```csharp
-public NodeWorkflowResult(System.Guid id, string? name, string? version, DiGi.Node.Enums.NodeWorkflowStatus nodeWorkflowStatus, DiGi.Node.Enums.NodeJobReason nodeJobReason, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, int stepCount, int endedStepCount, int failedCount, System.DateTimeOffset createdAt, System.Nullable<System.DateTimeOffset> finishedAt);
+public NodeWorkflowResult(System.Guid id, string? name, string? version, DiGi.Node.Enums.NodeWorkflowStatus nodeWorkflowStatus, DiGi.Node.Enums.NodeJobReason nodeJobReason, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, int stepCount, int endedStepCount, int failedCount, System.DateTimeOffset createdAt, System.Nullable<System.DateTimeOffset> finishedAt, DiGi.Node.Enums.NodeJobCreator createdBy=DiGi.Node.Enums.NodeJobCreator.Undefined, DiGi.Node.Classes.NodeJobPermission? permission=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).id'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).id'></a>
 
 `id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The id of the workflow\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).name'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).name'></a>
 
 `name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name of the workflow\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).version'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).version'></a>
 
 `version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The version of the workflow\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).nodeWorkflowStatus'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeWorkflowStatus'></a>
 
 `nodeWorkflowStatus` [NodeWorkflowStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeWorkflowStatus 'DiGi\.Node\.Enums\.NodeWorkflowStatus')
 
 The status of the workflow\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).nodeJobReason'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeJobReason'></a>
 
 `nodeJobReason` [NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
 
 Why it ended\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).nodeJobTarget'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeJobTarget'></a>
 
 `nodeJobTarget` [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
 
 Which machines may run its jobs\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).nodeId'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeId'></a>
 
 `nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The machine, when the target is one machine\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).stepCount'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).stepCount'></a>
 
 `stepCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of its steps\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).endedStepCount'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).endedStepCount'></a>
 
 `endedStepCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of its steps that ended\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).failedCount'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).failedCount'></a>
 
 `failedCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of elements that failed\. A workflow that succeeded with some has a warning\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).createdAt'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).createdAt'></a>
 
 `createdAt` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
 
 When it was started\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).finishedAt'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).finishedAt'></a>
 
 `finishedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 When it ended, or null while it runs\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).createdBy'></a>
+
+`createdBy` [NodeJobCreator](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobCreator 'DiGi\.Node\.Enums\.NodeJobCreator')
+
+Who asked for it\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).permission'></a>
+
+`permission` [NodeJobPermission](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobPermission 'DiGi\.Node\.Classes\.NodeJobPermission')
+
+What the AI permissions answered, or null\.
 
 <a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -18144,6 +19895,19 @@ public System.DateTimeOffset CreatedAt { get; }
 
 #### Property Value
 [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.CreatedBy'></a>
+
+## NodeWorkflowResult\.CreatedBy Property
+
+Gets who asked for it: the user, the AI Assistant or an access token\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobCreator CreatedBy { get; }
+```
+
+#### Property Value
+[NodeJobCreator](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobCreator 'DiGi\.Node\.Enums\.NodeJobCreator')
 
 <a name='DiGi.Node.Classes.NodeWorkflowResult.EndedStepCount'></a>
 
@@ -18222,6 +19986,19 @@ public System.Nullable<System.Guid> NodeId { get; }
 
 #### Property Value
 [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.Permission'></a>
+
+## NodeWorkflowResult\.Permission Property
+
+Gets what the AI permissions answered, or null for a request of the user\.
+
+```csharp
+public DiGi.Node.Classes.NodeJobPermission? Permission { get; }
+```
+
+#### Property Value
+[NodeJobPermission](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobPermission 'DiGi\.Node\.Classes\.NodeJobPermission')
 
 <a name='DiGi.Node.Classes.NodeWorkflowResult.Reason'></a>
 

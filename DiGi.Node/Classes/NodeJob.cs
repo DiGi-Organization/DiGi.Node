@@ -99,6 +99,12 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(FinishedLate))]
         private readonly bool finishedLate;
 
+        [JsonInclude, JsonPropertyName(nameof(CreatedBy))]
+        private readonly NodeJobCreator createdBy;
+
+        [JsonInclude, JsonPropertyName(nameof(Permission))]
+        private readonly NodeJobPermission? permission;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeJob"/> class.
         /// </summary>
@@ -131,6 +137,8 @@ namespace DiGi.Node.Classes
         /// <param name="startedAt">The time the worker started.</param>
         /// <param name="finishedAt">The time the job ended.</param>
         /// <param name="finishedLate">The answer whether the result arrived after the job had expired.</param>
+        /// <param name="createdBy">Who asked for it.</param>
+        /// <param name="permission">What the AI permissions answered, or null.</param>
         public NodeJob(
             Guid id,
             int userId,
@@ -160,7 +168,9 @@ namespace DiGi.Node.Classes
             DateTimeOffset? createdAt,
             DateTimeOffset? startedAt,
             DateTimeOffset? finishedAt,
-            bool finishedLate)
+            bool finishedLate,
+            NodeJobCreator createdBy = NodeJobCreator.Undefined,
+            NodeJobPermission? permission = null)
             : base()
         {
             this.id = id;
@@ -192,6 +202,8 @@ namespace DiGi.Node.Classes
             this.startedAt = startedAt;
             this.finishedAt = finishedAt;
             this.finishedLate = finishedLate;
+            this.createdBy = createdBy;
+            this.permission = permission is null ? null : new NodeJobPermission(permission);
         }
 
         /// <summary>
@@ -232,6 +244,8 @@ namespace DiGi.Node.Classes
                 startedAt = nodeJob.startedAt;
                 finishedAt = nodeJob.finishedAt;
                 finishedLate = nodeJob.finishedLate;
+                createdBy = nodeJob.createdBy;
+                permission = nodeJob.permission is null ? null : new NodeJobPermission(nodeJob.permission);
             }
         }
 
@@ -417,5 +431,17 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public bool FinishedLate => finishedLate;
+
+        /// <summary>
+        /// Gets who asked for it: the user, the AI Assistant or an access token.
+        /// </summary>
+        [JsonIgnore]
+        public NodeJobCreator CreatedBy => createdBy;
+
+        /// <summary>
+        /// Gets what the AI permissions answered, or null for a request of the user.
+        /// </summary>
+        [JsonIgnore]
+        public NodeJobPermission? Permission => permission is null ? null : new NodeJobPermission(permission);
     }
 }
