@@ -45,7 +45,7 @@ hand. Where this document and the classes differ, the classes are right.
 - **Counters of §8 per hour or minute,** the code lookups and the pairing lockout live in the memory of the one host process, so a restart starts them again.
 - **Publishing and releases:** the release public key is configuration, committed empty, so publishing is refused until the owner sets it. Without
   `release.json` in `ReleasesDirectory`, `GET node/releases/current` answers 404.
-- **Not built yet:** sharing (access, invitations, hand back from the web), `node/user/ai/…`, approve and deny, models, setups, workflows and the script routes.
+- **Not built yet:** sharing (access, invitations, hand back from the web), `node/user/ai/…`, approve and deny, models, workflows and the script routes.
 - **Known limits:** a `canceled` that arrives after the job has returned to `Queued` answers 409 and its activity is not stored; the kill switch does not refuse `resume` of a job the
   machine already holds; the event feed pages forward only (`after`).
 
@@ -593,7 +593,9 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `GET node/releases/{fileName}`, `GET node/releases/keys` | Anonymous: the files of a release and the signed list of server keys ([09 §4](09%20-%20Installer%20and%20Updates.md#4-release-feed-where-updates-come-from)) |
 | `node/user/workflows…`, `node/user/artifacts…` | Workflows and artifacts: [18 §5.6](18%20-%20Workflows%20and%20Artifacts.md#56-routes), with the routes a step's job token uses for its inputs and outputs. Which of them a token may call: §6.1 |
 | `GET node/user/workflows/{id}/map?value=&after=` | The map values of a workflow's tiles ([25 §9.2](25%20-%20Runs%20and%20Results.md#92-routes), DiGi.Node#24). Session only |
-| `node/user/results/overview`, `node/user/setups…`, `node/user/workflows/{id}/stop` (phase 3 and later, D128–D130, D132) | Overview of what is out of date, saved setups, "Stop and keep the best": [25 §9.2](25%20-%20Runs%20and%20Results.md#92-routes) |
+| `GET node/user/setups` | **`node.read`**. The caller's saved setups, each with what differs from the last time and the last run ([25 §6](25%20-%20Runs%20and%20Results.md#6-saved-setups-d130), D130) |
+| `POST node/user/setups`, `POST node/user/setups/{id}/update`, `DELETE node/user/setups?id=` | Save, change and delete a setup. Session only, closed to models. A setup is run with `setupId` of `POST node/user/jobs` or `node/user/workflows` |
+| `node/user/results/overview`, `node/user/workflows/{id}/stop` (phase 3 and later, D128, D129, D132) | Overview of what is out of date, "Stop and keep the best": [25 §9.2](25%20-%20Runs%20and%20Results.md#92-routes) |
 | `POST node/user/scripts/validate` (stage 2) | Compiles and analyses C# source and answers with the diagnostics, with line and column. Stores and signs nothing |
 | `POST node/user/scripts` (stage 2) | Save C# source. The server compiles, analyses and signs it, and answers with diagnostics or a package id. Shares the limit of §8 with `validate` |
 

@@ -228,6 +228,11 @@ namespace DiGi.Node.PostgreSQL
                 return false;
             }
 
+            if (!await npgsqlConnection.TableAsync_RunSetup(commandTimeout, cancellationToken))
+            {
+                return false;
+            }
+
             await npgsqlTransaction.CommitAsync(cancellationToken);
             return true;
         }

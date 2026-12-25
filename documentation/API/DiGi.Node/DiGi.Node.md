@@ -1682,6 +1682,57 @@ The steps the machines run\.
 [NodeRunEstimate](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunEstimate 'DiGi\.Node\.Classes\.NodeRunEstimate')  
 The estimate, without a range when a step has fewer than three finished jobs, no free machine or an unknown amount; null when no step runs on a machine\.
 
+<a name='DiGi.Node.Query.NodeRunSetupDifferences(thisDiGi.Node.Classes.NodeRunSetup,string,string,string,System.Collections.Generic.IEnumerable_string_,System.Nullable_bool_)'></a>
+
+## Query\.NodeRunSetupDifferences\(this NodeRunSetup, string, string, string, IEnumerable\<string\>, Nullable\<bool\>\) Method
+
+What differs between a saved setup and the last time it ran \(the table of 25 §6\)\. Any difference keeps the setup from starting at once\.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.Node.Classes.NodeRunSetupDifference>? NodeRunSetupDifferences(this DiGi.Node.Classes.NodeRunSetup? nodeRunSetup, string? version_Newest, string? parametersSchemaJson, string? machineMessage, System.Collections.Generic.IEnumerable<string>? artifactIds_Missing, System.Nullable<bool> isSharedDataWriter);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeRunSetupDifferences(thisDiGi.Node.Classes.NodeRunSetup,string,string,string,System.Collections.Generic.IEnumerable_string_,System.Nullable_bool_).nodeRunSetup'></a>
+
+`nodeRunSetup` [NodeRunSetup](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetup 'DiGi\.Node\.Classes\.NodeRunSetup')
+
+The setup\.
+
+<a name='DiGi.Node.Query.NodeRunSetupDifferences(thisDiGi.Node.Classes.NodeRunSetup,string,string,string,System.Collections.Generic.IEnumerable_string_,System.Nullable_bool_).version_Newest'></a>
+
+`version_Newest` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The newest enabled version of the script, or null when no version can run\.
+
+<a name='DiGi.Node.Query.NodeRunSetupDifferences(thisDiGi.Node.Classes.NodeRunSetup,string,string,string,System.Collections.Generic.IEnumerable_string_,System.Nullable_bool_).parametersSchemaJson'></a>
+
+`parametersSchemaJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The parameter schema of that version\.
+
+<a name='DiGi.Node.Query.NodeRunSetupDifferences(thisDiGi.Node.Classes.NodeRunSetup,string,string,string,System.Collections.Generic.IEnumerable_string_,System.Nullable_bool_).machineMessage'></a>
+
+`machineMessage` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Why the chosen machine cannot take the run, or null when it can or none is chosen\.
+
+<a name='DiGi.Node.Query.NodeRunSetupDifferences(thisDiGi.Node.Classes.NodeRunSetup,string,string,string,System.Collections.Generic.IEnumerable_string_,System.Nullable_bool_).artifactIds_Missing'></a>
+
+`artifactIds_Missing` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The input files of the parameters that are no longer stored\.
+
+<a name='DiGi.Node.Query.NodeRunSetupDifferences(thisDiGi.Node.Classes.NodeRunSetup,string,string,string,System.Collections.Generic.IEnumerable_string_,System.Nullable_bool_).isSharedDataWriter'></a>
+
+`isSharedDataWriter` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+Whether the account may write shared data now; null for a script that writes none\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeRunSetupDifference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupDifference 'DiGi\.Node\.Classes\.NodeRunSetupDifference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The differences in the order of the table; empty when the setup may start at once; null without a setup\.
+
 <a name='DiGi.Node.Query.NodeSettingConflict(System.Collections.Generic.IReadOnlyDictionary_string,long_)'></a>
 
 ## Query\.NodeSettingConflict\(IReadOnlyDictionary\<string,long\>\) Method

@@ -208,6 +208,18 @@ A **setup** is a script with its parameters and its machine choice under a name:
 - **Models** may read setups and use one through the normal run request, with the same questions. Creating, changing and deleting them is closed to models: a changed setup would make the user's own next click start something else.
 - At most 50 per account (a setting). A setup of a deleted script goes with the script.
 
+**As built** (DiGi-Organization/DiGi.Node#22):
+
+- **A setup is run by the normal run request** (`POST node/user/jobs` or `node/user/workflows`) with two more fields, `setupId` and `setupConfirmed`. Without `setupConfirmed` the request must be the setup as it is (the
+  newest version, the same parameters, target and machine, 400 otherwise) and nothing may differ: otherwise it answers 409 `SetupDiffers` with the list of `differences`, and nothing starts. `GET node/user/setups` gives the
+  same list for each setup, so the page knows before the click whether **Run** opens the form. `setupConfirmed` is what the form sends, and counts only for the user's own session.
+- Only the user's own run, not a trial, becomes the last run of a setup and renews its version and its right to write shared data. A run of a model changes nothing of the user's next click.
+- **Save** takes a form, or a finished job or workflow (`jobId`, `workflowId`), whose script, parameters, target and machine it copies. A step of a workflow cannot be saved by itself.
+- A script of one's own counts as deleted when the sweep has removed its last version. A workflow definition that is no longer offered, or a script whose every version is disabled, keeps its setup; the list reports it as
+  `Unavailable`.
+- A missing input file is looked for in the parameters of workflows, and the right to write shared data only in workflows with the storing step of solar radiation.
+
+====
 ## 7. Explain this failure (D131)
 ### 7.1 First without AI
 Every `NodeJobReason` and error type already has a text with the reason in plain words and what to try ([17 §3.3](17%20-%20User%20Information%20and%20Notifications.md#33-jobs)). This stays the first answer, works for everyone and costs nothing. For a workflow the failures are **grouped**: "9 tiles: needed more than
@@ -292,7 +304,7 @@ In schema `node` ([05](05%20-%20Database.md)), unless another database is named:
 | `node.job` | adds `memory_limit_mib int NULL` (§2), `estimate jsonb NULL` (§3), `corrected_from_job_id uuid NULL` (§7) |
 | `node.package` | adds `memory_max_mib int NULL`, from the manifest |
 | `node.workflow` | adds `trial boolean NOT NULL DEFAULT false`, `estimate jsonb NULL`, `corrected_from_workflow_id uuid NULL`, and `round_count int NULL` (§8) |
-| `node.run_setup` (new) | `id uuid` PK, `user_id`, `name`, `package_name NULL`, `workflow_name NULL` (exactly one, by `CHECK`), `trust`, `parameters jsonb` (≤ 256 KiB), `target`, `node_id NULL`, `last_job_id NULL`, `last_workflow_id NULL`, `created_at`, `updated_at`. `UNIQUE (user_id, name)`; the sweep removes it with the account |
+| `node.run_setup` (new) | `id uuid` PK, `user_id`, `name`, `package_name NULL`, `workflow_name NULL` (exactly one, by `CHECK`), `trust`, `version` (of the last time), `parameters jsonb` (≤ 256 KiB), `target`, `node_id NULL`, `shared_data_writer` (the right of the last time), `last_job_id NULL`, `last_workflow_id NULL`, `created_at`, `updated_at`. `UNIQUE (user_id, name)`; the sweep removes it with the account |
 | `building_model` (GIS database) | adds `content_hash` (§4) |
 | `building_solar_radiation` (GIS database) | adds `input_hash` (§4) |
 
@@ -306,7 +318,8 @@ Under the rules of [04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-ses
 | `POST node/user/jobs/{id}/rerun` with `memoryLimitMiB` | Run again with more memory (§2). 400 above the signed upper end |
 | `GET node/user/results/overview?workflow=&countyId=&parameters=` | The numbers of §4.3, or 202 while the server step waits |
 | `GET node/user/workflows/{id}/map?value=&after=` | The map values of the tiles finished since `after`, with their states ([below](#the-answer-of-the-map-route)). Session only |
-| `GET node/user/setups`, `POST node/user/setups`, `POST node/user/setups/{id}/update`, `DELETE node/user/setups?id=` | Saved setups |
+| `GET node/user/setups`, `POST node/user/setups`, `POST node/user/setups/{id}/update`, `DELETE node/user/setups?id=` | Saved setups (§6) |
+| `POST node/user/jobs`, `POST node/user/workflows` with `setupId`, `setupConfirmed` | Run a saved setup (§6). 409 `SetupDiffers` when something differs |
 | `POST node/user/workflows/{id}/stop` | "Stop and keep the best" (§8) |
 
 #### The answer of the map route

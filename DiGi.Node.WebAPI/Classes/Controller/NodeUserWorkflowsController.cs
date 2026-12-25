@@ -239,6 +239,28 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such workflow.");
             }
 
+            // A run of a saved setup starts only as the setup is, or when the user saw what differs (25 §6). Asked first, so what differs is said rather than the first refusal it causes.
+            if (nodeWorkflowCreateRequest.SetupId is Guid setupId)
+            {
+                (NodeRunSetupResult? nodeRunSetupResult, IActionResult? refusal) = await nodePostgreSQLConverter.NodeRunSetupOfRunAsync(
+                    nodeUser,
+                    setupId,
+                    null,
+                    PackageTrust.System,
+                    nodeWorkflow.Name,
+                    nodeServiceState,
+                    nodeAdminConfiguration,
+                    nodeServerStepQueue.NodeServerSteps.Select(x => x.PackageManifest),
+                    userDirectory,
+                    cancellationToken);
+
+                refusal ??= nodeRunSetupResult.NodeRunSetupRefusal(nodeWorkflow.Version, parametersJson, nodeJobTarget, nodeWorkflowCreateRequest.NodeId, nodeWorkflowCreateRequest.SetupConfirmed && nodeJobCreator.Value == DiGi.Node.Enums.NodeJobCreator.User);
+                if (refusal is not null)
+                {
+                    return refusal;
+                }
+            }
+
             List<string> errors = DiGi.Node.Query.ParameterErrors(parametersJson, nodeWorkflow.ParametersJson);
             if (errors.Count != 0)
             {
@@ -361,6 +383,14 @@ namespace DiGi.Node.WebAPI.Classes
             }
 
             NodeWorkflowInsertResult nodeWorkflowInsertResult = await nodePostgreSQLConverter.InsertNodeWorkflowAsync(nodeWorkflowRun, nodeWorkflow.NodeWorkflowReservedBytes(packageManifests, parametersJson, nodeArtifactItems), nodeAiRun, cancellationToken: cancellationToken);
+
+            // The run of a saved setup is what its next one is compared with. A trial is not that run, and only the user's own counts.
+            if (nodeWorkflowCreateRequest.SetupId is Guid setupId_Stored && !isTrial && nodeJobCreator.Value == DiGi.Node.Enums.NodeJobCreator.User && userDirectory is not null
+                && nodeWorkflowInsertResult.Outcome == NodeInsertOutcome.Inserted && nodeWorkflowInsertResult.WorkflowId is Guid workflowId && nodeWorkflow.Version is string version)
+            {
+                await nodePostgreSQLConverter.SetNodeRunSetupRunAsync(setupId_Stored, nodeUser.UserId, null, workflowId, version, await userDirectory.IsSharedDataWriterAsync(nodeUser.UserId, cancellationToken: cancellationToken), cancellationToken: cancellationToken);
+            }
+
             return await InsertedAsync(nodeWorkflowInsertResult, nodeUser.UserId, cancellationToken);
         }
 

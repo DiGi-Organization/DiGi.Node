@@ -36,6 +36,12 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(Trial))]
         private readonly bool trial;
 
+        [JsonInclude, JsonPropertyName(nameof(SetupId))]
+        private readonly Guid? setupId;
+
+        [JsonInclude, JsonPropertyName(nameof(SetupConfirmed))]
+        private readonly bool setupConfirmed;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeWorkflowCreateRequest"/> class.
         /// </summary>
@@ -47,7 +53,19 @@ namespace DiGi.Node.Classes
         /// <param name="requestId">An id of the request; a repeat answers the workflow it already created.</param>
         /// <param name="reason">The model's own words on why it asks, or null; only an AI model sends it.</param>
         /// <param name="trial">True to run only a trial.</param>
-        public NodeWorkflowCreateRequest(string? name, string? version, string? parametersJson, NodeJobTarget nodeJobTarget, Guid? nodeId, Guid requestId, string? reason = null, bool trial = false)
+        /// <param name="setupId">The saved setup the run is of, or null.</param>
+        /// <param name="setupConfirmed">True when the user saw what differs and starts the run anyway; only the user's own session can say so.</param>
+        public NodeWorkflowCreateRequest(
+            string? name,
+            string? version,
+            string? parametersJson,
+            NodeJobTarget nodeJobTarget,
+            Guid? nodeId,
+            Guid requestId,
+            string? reason = null,
+            bool trial = false,
+            Guid? setupId = null,
+            bool setupConfirmed = false)
             : base()
         {
             this.name = name;
@@ -58,6 +76,8 @@ namespace DiGi.Node.Classes
             this.requestId = requestId;
             this.reason = reason;
             this.trial = trial;
+            this.setupId = setupId;
+            this.setupConfirmed = setupConfirmed;
         }
 
         /// <summary>
@@ -77,6 +97,8 @@ namespace DiGi.Node.Classes
                 requestId = nodeWorkflowCreateRequest.requestId;
                 reason = nodeWorkflowCreateRequest.reason;
                 trial = nodeWorkflowCreateRequest.trial;
+                setupId = nodeWorkflowCreateRequest.setupId;
+                setupConfirmed = nodeWorkflowCreateRequest.setupConfirmed;
             }
         }
 
@@ -136,5 +158,17 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public bool Trial => trial;
+
+        /// <summary>
+        /// Gets the saved setup the run is of, or null.
+        /// </summary>
+        [JsonIgnore]
+        public Guid? SetupId => setupId;
+
+        /// <summary>
+        /// Gets whether the user saw what differs and starts the run anyway.
+        /// </summary>
+        [JsonIgnore]
+        public bool SetupConfirmed => setupConfirmed;
     }
 }

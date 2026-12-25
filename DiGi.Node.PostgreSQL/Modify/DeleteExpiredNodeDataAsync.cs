@@ -166,6 +166,18 @@ namespace DiGi.Node.PostgreSQL
                 }
             }
 
+            // A setup of a script that has no version left goes with the script (25 §6). A system script is never deleted here.
+            string commandText_RunSetup = $@"
+                DELETE FROM {Constants.TableName.RunSetup} s
+                WHERE s.package_name IS NOT NULL AND s.trust = {(int)PackageTrust.User}
+                    AND NOT EXISTS (SELECT 1 FROM {Constants.TableName.Package} p WHERE p.owner_user_id = s.user_id AND p.name = s.package_name);";
+
+            await using (NpgsqlCommand npgsqlCommand = new(commandText_RunSetup, npgsqlConnection))
+            {
+                npgsqlCommand.CommandTimeout = commandTimeout;
+                await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
+            }
+
             foreach (string? contentPath in contentPaths)
             {
                 if (contentPath is null)

@@ -861,6 +861,19 @@ public const string Pairing = "node.pairing";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.PostgreSQL.Constants.TableName.RunSetup'></a>
+
+## TableName\.RunSetup Field
+
+The saved setups of the users \(25 §6\)\.
+
+```csharp
+public const string RunSetup = "node.run_setup";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.PostgreSQL.Constants.TableName.ServiceStop'></a>
 
 ## TableName\.ServiceStop Field

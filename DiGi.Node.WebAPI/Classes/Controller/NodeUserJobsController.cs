@@ -35,6 +35,10 @@ namespace DiGi.Node.WebAPI.Classes
 
         private readonly NodeWorkflowSignal nodeWorkflowSignal;
 
+        private readonly NodeAdminConfiguration nodeAdminConfiguration;
+
+        private readonly NodeServerStepQueue nodeServerStepQueue;
+
         private readonly TimeProvider timeProvider;
 
         private readonly IUserDirectory? userDirectory;
@@ -54,6 +58,8 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="nodePostgreSQLConverter">The database of the service.</param>
         /// <param name="nodeHeartbeatSignal">The held heartbeats, woken when a job arrives or is cancelled.</param>
         /// <param name="nodeWorkflowSignal">The signal that a job ended, so its workflow goes on.</param>
+        /// <param name="nodeAdminConfiguration">The keys of the system definitions, for the check of a saved setup.</param>
+        /// <param name="nodeServerStepQueue">The steps the server itself runs, for the check of a saved setup.</param>
         /// <param name="timeProvider">The clock of the service.</param>
         /// <param name="userDirectory">The accounts of the platform; null on a host without the user extension.</param>
         /// <param name="securityKeyManager">The keys the user sessions are signed with; null on a host without the user extension.</param>
@@ -65,6 +71,8 @@ namespace DiGi.Node.WebAPI.Classes
             NodePostgreSQLConverter nodePostgreSQLConverter,
             NodeHeartbeatSignal nodeHeartbeatSignal,
             NodeWorkflowSignal nodeWorkflowSignal,
+            NodeAdminConfiguration nodeAdminConfiguration,
+            NodeServerStepQueue nodeServerStepQueue,
             TimeProvider timeProvider,
             IUserDirectory? userDirectory = null,
             DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager = null,
@@ -76,6 +84,8 @@ namespace DiGi.Node.WebAPI.Classes
             this.nodePostgreSQLConverter = nodePostgreSQLConverter;
             this.nodeHeartbeatSignal = nodeHeartbeatSignal;
             this.nodeWorkflowSignal = nodeWorkflowSignal;
+            this.nodeAdminConfiguration = nodeAdminConfiguration;
+            this.nodeServerStepQueue = nodeServerStepQueue;
             this.timeProvider = timeProvider;
             this.userDirectory = userDirectory;
             this.securityKeyManager = securityKeyManager;
@@ -151,7 +161,21 @@ namespace DiGi.Node.WebAPI.Classes
                 return nodeErrorContentResult;
             }
 
-            return await InsertAsync(nodeUser, nodeJobCreator.Value, nodeRunCaller.AccessTokenIdentity, nodeJobCreateRequest.Reason, nodeJobCreateRequest.PackageId, nodeJobTarget, nodeJobCreateRequest.NodeId, nodeJobCreateRequest.InputJson, nodeJobCreateRequest.RequestId, null, null, cancellationToken);
+            return await InsertAsync(
+                nodeUser,
+                nodeJobCreator.Value,
+                nodeRunCaller.AccessTokenIdentity,
+                nodeJobCreateRequest.Reason,
+                nodeJobCreateRequest.PackageId,
+                nodeJobTarget,
+                nodeJobCreateRequest.NodeId,
+                nodeJobCreateRequest.InputJson,
+                nodeJobCreateRequest.RequestId,
+                null,
+                null,
+                nodeJobCreateRequest.SetupId,
+                nodeJobCreateRequest.SetupConfirmed && nodeJobCreator.Value == DiGi.Node.Enums.NodeJobCreator.User,
+                cancellationToken);
         }
 
         /// <summary>
@@ -453,7 +477,7 @@ namespace DiGi.Node.WebAPI.Classes
                 }
             }
 
-            return await InsertAsync(nodeUser, nodeJobCreator.Value, null, null, packageId, nodeJob.Target, nodeJob.NodeId, nodeJob.InputJson, nodeJobRerunRequest.RequestId, nodeJob.Id, memoryLimitMiB, cancellationToken);
+            return await InsertAsync(nodeUser, nodeJobCreator.Value, null, null, packageId, nodeJob.Target, nodeJob.NodeId, nodeJob.InputJson, nodeJobRerunRequest.RequestId, nodeJob.Id, memoryLimitMiB, null, false, cancellationToken);
         }
 
         // Whether a job that needed more memory than it had can be run again with more, on the machines the new job may go to.
@@ -644,6 +668,8 @@ namespace DiGi.Node.WebAPI.Classes
             Guid? requestId,
             Guid? resumeFromJobId,
             int? memoryLimitMiB,
+            Guid? setupId,
+            bool isSetupConfirmed,
             CancellationToken cancellationToken)
         {
             if (inputJson is null)
@@ -679,6 +705,28 @@ namespace DiGi.Node.WebAPI.Classes
                 }
 
                 PackageManifest? packageManifest = nodePackage.Manifest;
+
+                // A run of a saved setup starts only as the setup is, or when the user saw what differs (25 §6). Asked first, so what differs is said rather than the first refusal it causes.
+                if (setupId is Guid setupId_Run)
+                {
+                    (NodeRunSetupResult? nodeRunSetupResult, IActionResult? refusal) = await nodePostgreSQLConverter.NodeRunSetupOfRunAsync(
+                        nodeUser,
+                        setupId_Run,
+                        packageManifest?.Name,
+                        packageManifest?.Trust ?? PackageTrust.Undefined,
+                        null,
+                        nodeServiceState,
+                        nodeAdminConfiguration,
+                        nodeServerStepQueue.NodeServerSteps.Select(x => x.PackageManifest),
+                        userDirectory,
+                        cancellationToken);
+
+                    refusal ??= nodeRunSetupResult.NodeRunSetupRefusal(packageManifest?.Version, inputJson, nodeJobTarget, nodeId, isSetupConfirmed);
+                    if (refusal is not null)
+                    {
+                        return refusal;
+                    }
+                }
 
                 if (nodePackage.DisabledAt is not null)
                 {
@@ -787,6 +835,13 @@ namespace DiGi.Node.WebAPI.Classes
 
                 default:
                     return Unavailable();
+            }
+
+            // The run of a saved setup is what its next one is compared with; only the user's own run counts, so a model changes nothing of the next click.
+            if (setupId is Guid setupId_Stored && nodeJobCreator == DiGi.Node.Enums.NodeJobCreator.User && nodeJobInsertResult.Outcome == NodeInsertOutcome.Inserted
+                && userDirectory is not null && packageManifest_Run?.Version is string version)
+            {
+                await nodePostgreSQLConverter.SetNodeRunSetupRunAsync(setupId_Stored, nodeUser.UserId, nodeJobInsertResult.JobId ?? nodeJob.Id, null, version, await userDirectory.IsSharedDataWriterAsync(nodeUser.UserId, cancellationToken: cancellationToken), cancellationToken: cancellationToken);
             }
 
             NodeJob? nodeJob_Stored = await nodePostgreSQLConverter.NodeJobAsync(nodeJobInsertResult.JobId ?? nodeJob.Id, nodeUser.UserId, nodeServiceState.NodeStartupGrace.EndsAt, cancellationToken: cancellationToken);

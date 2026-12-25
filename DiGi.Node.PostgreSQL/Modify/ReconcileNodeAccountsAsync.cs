@@ -49,6 +49,7 @@ namespace DiGi.Node.PostgreSQL
                 (Constants.TableName.AiPermission, "user_id", "email"),
                 (Constants.TableName.AiPause, "user_id", null),
                 (Constants.TableName.AccessTokenNotice, "user_id", null),
+                (Constants.TableName.RunSetup, "user_id", null),
             ];
 
             List<int> userIds = [];
@@ -115,6 +116,7 @@ namespace DiGi.Node.PostgreSQL
                 string commandText_Delete = $@"
                     DELETE FROM {Constants.TableName.Job} WHERE user_id = ANY (@user_ids);
                     DELETE FROM {Constants.TableName.Workflow} WHERE owner_user_id = ANY (@user_ids);
+                    DELETE FROM {Constants.TableName.RunSetup} WHERE user_id = ANY (@user_ids);
                     DELETE FROM {Constants.TableName.ArtifactReference} WHERE owner_user_id = ANY (@user_ids);
                     DELETE FROM {Constants.TableName.ArtifactUpload} WHERE user_id = ANY (@user_ids);
                     DELETE FROM {Constants.TableName.Event} WHERE recipient_user_id = ANY (@user_ids);

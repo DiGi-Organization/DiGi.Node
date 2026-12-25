@@ -30,6 +30,12 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(Reason))]
         private readonly string? reason;
 
+        [JsonInclude, JsonPropertyName(nameof(SetupId))]
+        private readonly Guid? setupId;
+
+        [JsonInclude, JsonPropertyName(nameof(SetupConfirmed))]
+        private readonly bool setupConfirmed;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeJobCreateRequest"/> class.
         /// </summary>
@@ -39,7 +45,17 @@ namespace DiGi.Node.Classes
         /// <param name="inputJson">The input of the job.</param>
         /// <param name="requestId">An id of the request; a repeat answers the job it already created.</param>
         /// <param name="reason">The model's own words on why it asks, or null; only an AI model sends it.</param>
-        public NodeJobCreateRequest(Guid packageId, NodeJobTarget target, Guid? nodeId, string? inputJson, Guid requestId, string? reason = null)
+        /// <param name="setupId">The saved setup the run is of, or null.</param>
+        /// <param name="setupConfirmed">True when the user saw what differs and starts the run anyway; only the user's own session can say so.</param>
+        public NodeJobCreateRequest(
+            Guid packageId,
+            NodeJobTarget target,
+            Guid? nodeId,
+            string? inputJson,
+            Guid requestId,
+            string? reason = null,
+            Guid? setupId = null,
+            bool setupConfirmed = false)
             : base()
         {
             this.packageId = packageId;
@@ -48,6 +64,8 @@ namespace DiGi.Node.Classes
             this.inputJson = inputJson;
             this.requestId = requestId;
             this.reason = reason;
+            this.setupId = setupId;
+            this.setupConfirmed = setupConfirmed;
         }
 
         /// <summary>
@@ -65,6 +83,8 @@ namespace DiGi.Node.Classes
                 inputJson = nodeJobCreateRequest.inputJson;
                 requestId = nodeJobCreateRequest.requestId;
                 reason = nodeJobCreateRequest.reason;
+                setupId = nodeJobCreateRequest.setupId;
+                setupConfirmed = nodeJobCreateRequest.setupConfirmed;
             }
         }
 
@@ -112,5 +132,17 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public string? Reason => reason;
+
+        /// <summary>
+        /// Gets the saved setup the run is of, or null.
+        /// </summary>
+        [JsonIgnore]
+        public Guid? SetupId => setupId;
+
+        /// <summary>
+        /// Gets whether the user saw what differs and starts the run anyway.
+        /// </summary>
+        [JsonIgnore]
+        public bool SetupConfirmed => setupConfirmed;
     }
 }

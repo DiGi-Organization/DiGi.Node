@@ -1381,6 +1381,19 @@ public const int SessionTokensPerNodePerMinute = 10;
 #### Field Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+<a name='DiGi.Node.Constants.Limit.SetupNameLength'></a>
+
+## Limit\.SetupNameLength Field
+
+The longest name of a saved setup, in characters\.
+
+```csharp
+public const int SetupNameLength = 60;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Node.Constants.Limit.SystemPackageBytes'></a>
 
 ## Limit\.SystemPackageBytes Field
@@ -1792,6 +1805,19 @@ The action needs a sign\-in with a password within the last hour \(403\)\.
 
 ```csharp
 public const string SessionNotFresh = "SessionNotFresh";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.NodeErrorCode.SetupDiffers'></a>
+
+## NodeErrorCode\.SetupDiffers Field
+
+A saved setup differs from the last time it ran, so nothing was started \(409, 25 §6\)\.
+
+```csharp
+public const string SetupDiffers = "SetupDiffers";
 ```
 
 #### Field Value

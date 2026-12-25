@@ -1397,6 +1397,59 @@ The AI Assistant of the site\.
 
 One access token that can start runs\.
 
+<a name='DiGi.Node.Enums.NodeRunSetupChange'></a>
+
+## NodeRunSetupChange Enum
+
+What differs between a saved setup and the last time it ran \(25 §6, D130\)\. Any of them keeps the setup from starting at once\.
+
+```csharp
+public enum NodeRunSetupChange
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeRunSetupChange.Undefined'></a>
+
+`Undefined` 0
+
+No change\.
+
+<a name='DiGi.Node.Enums.NodeRunSetupChange.NewVersion'></a>
+
+`NewVersion` 1
+
+A newer version of the script is enabled\.
+
+<a name='DiGi.Node.Enums.NodeRunSetupChange.Parameters'></a>
+
+`Parameters` 2
+
+The saved parameters no longer fit the schema\.
+
+<a name='DiGi.Node.Enums.NodeRunSetupChange.Machine'></a>
+
+`Machine` 3
+
+The machine is gone, below the minimum or closed to the script\.
+
+<a name='DiGi.Node.Enums.NodeRunSetupChange.InputFile'></a>
+
+`InputFile` 4
+
+An input file is no longer stored\.
+
+<a name='DiGi.Node.Enums.NodeRunSetupChange.SharedData'></a>
+
+`SharedData` 5
+
+The account may write shared data now and could not before, or the other way round\.
+
+<a name='DiGi.Node.Enums.NodeRunSetupChange.Unavailable'></a>
+
+`Unavailable` 6
+
+No version of the script can be run\.
+
 <a name='DiGi.Node.Enums.NodeSandboxMode'></a>
 
 ## NodeSandboxMode Enum

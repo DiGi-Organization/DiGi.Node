@@ -2280,6 +2280,203 @@ The time now\.
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeRunMachine](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderunmachine 'DiGi\.Node\.Classes\.NodeRunMachine')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 The machines with what each does with jobs of the step\.
 
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupOfRunAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Guid,string,DiGi.Node.Enums.PackageTrust,string,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeRunSetupOfRunAsync\(this NodePostgreSQLConverter, NodeUser, Guid, string, PackageTrust, string, NodeServiceState, NodeAdminConfiguration, IEnumerable\<PackageManifest\>, IUserDirectory, CancellationToken\) Method
+
+The saved setup a run request names, as it stands now: it must be the caller's and run the script of the request\.
+
+```csharp
+public static System.Threading.Tasks.Task<(DiGi.Node.Classes.NodeRunSetupResult? NodeRunSetupResult,Microsoft.AspNetCore.Mvc.IActionResult? Refusal)> NodeRunSetupOfRunAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.Classes.NodeUser nodeUser, System.Guid setupId, string? packageName, DiGi.Node.Enums.PackageTrust packageTrust, string? workflowName, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeAdminConfiguration nodeAdminConfiguration, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackageManifest> packageManifests_ServerStep, DiGi.Node.Interfaces.IUserDirectory? userDirectory, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupOfRunAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Guid,string,DiGi.Node.Enums.PackageTrust,string,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupOfRunAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Guid,string,DiGi.Node.Enums.PackageTrust,string,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).nodeUser'></a>
+
+`nodeUser` [DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')
+
+The account\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupOfRunAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Guid,string,DiGi.Node.Enums.PackageTrust,string,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).setupId'></a>
+
+`setupId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The setup the request names\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupOfRunAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Guid,string,DiGi.Node.Enums.PackageTrust,string,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).packageName'></a>
+
+`packageName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The script of the request, or null for a workflow\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupOfRunAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Guid,string,DiGi.Node.Enums.PackageTrust,string,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).packageTrust'></a>
+
+`packageTrust` [DiGi\.Node\.Enums\.PackageTrust](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.packagetrust 'DiGi\.Node\.Enums\.PackageTrust')
+
+Whose script that is\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupOfRunAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Guid,string,DiGi.Node.Enums.PackageTrust,string,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).workflowName'></a>
+
+`workflowName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The workflow of the request, or null for a script\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupOfRunAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Guid,string,DiGi.Node.Enums.PackageTrust,string,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupOfRunAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Guid,string,DiGi.Node.Enums.PackageTrust,string,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).nodeAdminConfiguration'></a>
+
+`nodeAdminConfiguration` [NodeAdminConfiguration](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeAdminConfiguration 'DiGi\.Node\.WebAPI\.Classes\.NodeAdminConfiguration')
+
+The keys of the system definitions\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupOfRunAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Guid,string,DiGi.Node.Enums.PackageTrust,string,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).packageManifests_ServerStep'></a>
+
+`packageManifests_ServerStep` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The steps the server itself runs\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupOfRunAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Guid,string,DiGi.Node.Enums.PackageTrust,string,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The accounts of the platform\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupOfRunAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Guid,string,DiGi.Node.Enums.PackageTrust,string,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[DiGi\.Node\.Classes\.NodeRunSetupResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderunsetupresult 'DiGi\.Node\.Classes\.NodeRunSetupResult')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The setup, or the refusal: 404 for a setup that is not the caller's, 400 for another script, 503 when the data cannot be read\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupRefusal(thisDiGi.Node.Classes.NodeRunSetupResult,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool)'></a>
+
+## Query\.NodeRunSetupRefusal\(this NodeRunSetupResult, string, string, NodeJobTarget, Nullable\<Guid\>, bool\) Method
+
+Whether a run of a saved setup may start \(25 §6\)\. Unless the user saw what differs and starts it anyway, nothing may differ, and the request must be the setup as it is\.
+
+```csharp
+public static Microsoft.AspNetCore.Mvc.IActionResult? NodeRunSetupRefusal(this DiGi.Node.Classes.NodeRunSetupResult? nodeRunSetupResult, string? version, string? parametersJson, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, bool isConfirmed);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupRefusal(thisDiGi.Node.Classes.NodeRunSetupResult,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool).nodeRunSetupResult'></a>
+
+`nodeRunSetupResult` [DiGi\.Node\.Classes\.NodeRunSetupResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderunsetupresult 'DiGi\.Node\.Classes\.NodeRunSetupResult')
+
+The setup as it stands now\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupRefusal(thisDiGi.Node.Classes.NodeRunSetupResult,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version the request runs\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupRefusal(thisDiGi.Node.Classes.NodeRunSetupResult,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The parameters of the request\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupRefusal(thisDiGi.Node.Classes.NodeRunSetupResult,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool).nodeJobTarget'></a>
+
+`nodeJobTarget` [DiGi\.Node\.Enums\.NodeJobTarget](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobtarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+The machine selection of the request\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupRefusal(thisDiGi.Node.Classes.NodeRunSetupResult,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine of the request\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupRefusal(thisDiGi.Node.Classes.NodeRunSetupResult,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool).isConfirmed'></a>
+
+`isConfirmed` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True when the user's own session said the differences were seen\.
+
+#### Returns
+[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')  
+Null when the run may start; 409 with the differences; 400 for a request that is not the setup\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupStatesAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunSetupResult_,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeRunSetupStatesAsync\(this NodePostgreSQLConverter, NodeUser, IReadOnlyList\<NodeRunSetupResult\>, NodeServiceState, NodeAdminConfiguration, IEnumerable\<PackageManifest\>, IUserDirectory, CancellationToken\) Method
+
+Adds to saved setups what only the present tells: the version a run would take and what differs from the last time \(25 §6\)\.
+
+Everything is read once for all the setups: the scripts, the workflow definitions, the machines, the input files and the right to write shared data.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.Classes.NodeRunSetupResult>?> NodeRunSetupStatesAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.Classes.NodeUser nodeUser, System.Collections.Generic.IReadOnlyList<DiGi.Node.Classes.NodeRunSetupResult> nodeRunSetupResults, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeAdminConfiguration nodeAdminConfiguration, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackageManifest> packageManifests_ServerStep, DiGi.Node.Interfaces.IUserDirectory userDirectory, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupStatesAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunSetupResult_,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupStatesAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunSetupResult_,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).nodeUser'></a>
+
+`nodeUser` [DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')
+
+The account\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupStatesAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunSetupResult_,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).nodeRunSetupResults'></a>
+
+`nodeRunSetupResults` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[DiGi\.Node\.Classes\.NodeRunSetupResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderunsetupresult 'DiGi\.Node\.Classes\.NodeRunSetupResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+The stored setups with their last runs\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupStatesAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunSetupResult_,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupStatesAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunSetupResult_,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).nodeAdminConfiguration'></a>
+
+`nodeAdminConfiguration` [NodeAdminConfiguration](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeAdminConfiguration 'DiGi\.Node\.WebAPI\.Classes\.NodeAdminConfiguration')
+
+The keys of the system definitions\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupStatesAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunSetupResult_,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).packageManifests_ServerStep'></a>
+
+`packageManifests_ServerStep` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The steps the server itself runs\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupStatesAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunSetupResult_,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The accounts of the platform\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunSetupStatesAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.Classes.NodeUser,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunSetupResult_,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageManifest_,DiGi.Node.Interfaces.IUserDirectory,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeRunSetupResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderunsetupresult 'DiGi\.Node\.Classes\.NodeRunSetupResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The setups in the same order, or null when the data cannot be read\.
+
 <a name='DiGi.Node.WebAPI.Query.NodeServiceCodeAsync(thisDiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,System.Threading.CancellationToken)'></a>
 
 ## Query\.NodeServiceCodeAsync\(this NodeServiceState, NodePostgreSQLConverter, CancellationToken\) Method

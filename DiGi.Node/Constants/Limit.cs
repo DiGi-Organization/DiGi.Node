@@ -26,6 +26,11 @@ namespace DiGi.Node.Constants
         public const int InputJsonBytes = 256 * 1024;
 
         /// <summary>
+        /// The longest name of a saved setup, in characters.
+        /// </summary>
+        public const int SetupNameLength = 60;
+
+        /// <summary>
         /// The largest size of the result JSON of a job in bytes.
         /// </summary>
         public const int ResultJsonBytes = 1024 * 1024;

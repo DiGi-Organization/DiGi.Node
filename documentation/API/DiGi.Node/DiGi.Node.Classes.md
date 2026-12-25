@@ -5279,6 +5279,7 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 
 Derived  
 ↳ [NodePackageDisabledResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePackageDisabledResult 'DiGi\.Node\.Classes\.NodePackageDisabledResult')  
+↳ [NodeRunSetupDiffersResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupDiffersResult 'DiGi\.Node\.Classes\.NodeRunSetupDiffersResult')  
 ↳ [NodeUpdateRequiredResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUpdateRequiredResult 'DiGi\.Node\.Classes\.NodeUpdateRequiredResult')
 
 Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
@@ -9234,52 +9235,64 @@ public NodeJobCreateRequest(DiGi.Node.Classes.NodeJobCreateRequest? nodeJobCreat
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string)'></a>
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string,System.Nullable_System.Guid_,bool)'></a>
 
-## NodeJobCreateRequest\(Guid, NodeJobTarget, Nullable\<Guid\>, string, Guid, string\) Constructor
+## NodeJobCreateRequest\(Guid, NodeJobTarget, Nullable\<Guid\>, string, Guid, string, Nullable\<Guid\>, bool\) Constructor
 
 Initializes a new instance of the [NodeJobCreateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobCreateRequest 'DiGi\.Node\.Classes\.NodeJobCreateRequest') class\.
 
 ```csharp
-public NodeJobCreateRequest(System.Guid packageId, DiGi.Node.Enums.NodeJobTarget target, System.Nullable<System.Guid> nodeId, string? inputJson, System.Guid requestId, string? reason=null);
+public NodeJobCreateRequest(System.Guid packageId, DiGi.Node.Enums.NodeJobTarget target, System.Nullable<System.Guid> nodeId, string? inputJson, System.Guid requestId, string? reason=null, System.Nullable<System.Guid> setupId=null, bool setupConfirmed=false);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string).packageId'></a>
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string,System.Nullable_System.Guid_,bool).packageId'></a>
 
 `packageId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The id of the package\.
 
-<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string).target'></a>
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string,System.Nullable_System.Guid_,bool).target'></a>
 
 `target` [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
 
 Which machines may run the job\.
 
-<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string).nodeId'></a>
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string,System.Nullable_System.Guid_,bool).nodeId'></a>
 
 `nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The machine, when the target is one machine\.
 
-<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string).inputJson'></a>
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string,System.Nullable_System.Guid_,bool).inputJson'></a>
 
 `inputJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The input of the job\.
 
-<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string).requestId'></a>
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string,System.Nullable_System.Guid_,bool).requestId'></a>
 
 `requestId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 An id of the request; a repeat answers the job it already created\.
 
-<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string).reason'></a>
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string,System.Nullable_System.Guid_,bool).reason'></a>
 
 `reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The model's own words on why it asks, or null; only an AI model sends it\.
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string,System.Nullable_System.Guid_,bool).setupId'></a>
+
+`setupId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The saved setup the run is of, or null\.
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Guid,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,string,System.Guid,string,System.Nullable_System.Guid_,bool).setupConfirmed'></a>
+
+`setupConfirmed` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True when the user saw what differs and starts the run anyway; only the user's own session can say so\.
 
 <a name='DiGi.Node.Classes.NodeJobCreateRequest.NodeJobCreateRequest(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -9363,6 +9376,32 @@ public System.Guid RequestId { get; }
 
 #### Property Value
 [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.SetupConfirmed'></a>
+
+## NodeJobCreateRequest\.SetupConfirmed Property
+
+Gets whether the user saw what differs and starts the run anyway\.
+
+```csharp
+public bool SetupConfirmed { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeJobCreateRequest.SetupId'></a>
+
+## NodeJobCreateRequest\.SetupId Property
+
+Gets the saved setup the run is of, or null\.
+
+```csharp
+public System.Nullable<System.Guid> SetupId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Node.Classes.NodeJobCreateRequest.Target'></a>
 
@@ -16517,6 +16556,1051 @@ public System.Nullable<long> Units { get; }
 #### Property Value
 [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
+<a name='DiGi.Node.Classes.NodeRunSetup'></a>
+
+## NodeRunSetup Class
+
+A saved setup: a script or a workflow with its parameters and its machine choice under a name \(25 §6, D130\)\.
+
+Exactly one of [PackageName](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetup.PackageName 'DiGi\.Node\.Classes\.NodeRunSetup\.PackageName') and [WorkflowName](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetup.WorkflowName 'DiGi\.Node\.Classes\.NodeRunSetup\.WorkflowName') is set.
+
+```csharp
+public class NodeRunSetup : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeRunSetup
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(DiGi.Node.Classes.NodeRunSetup)'></a>
+
+## NodeRunSetup\(NodeRunSetup\) Constructor
+
+Initializes a new instance of the [NodeRunSetup](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetup 'DiGi\.Node\.Classes\.NodeRunSetup') class as a copy of another instance\.
+
+```csharp
+public NodeRunSetup(DiGi.Node.Classes.NodeRunSetup? nodeRunSetup);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(DiGi.Node.Classes.NodeRunSetup).nodeRunSetup'></a>
+
+`nodeRunSetup` [NodeRunSetup](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetup 'DiGi\.Node\.Classes\.NodeRunSetup')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.DateTimeOffset,System.DateTimeOffset)'></a>
+
+## NodeRunSetup\(Guid, string, string, string, PackageTrust, string, string, NodeJobTarget, Nullable\<Guid\>, bool, Nullable\<Guid\>, Nullable\<Guid\>, DateTimeOffset, DateTimeOffset\) Constructor
+
+Initializes a new instance of the [NodeRunSetup](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetup 'DiGi\.Node\.Classes\.NodeRunSetup') class\.
+
+```csharp
+public NodeRunSetup(System.Guid id, string? name, string? packageName, string? workflowName, DiGi.Node.Enums.PackageTrust trust, string? version, string? parametersJson, DiGi.Node.Enums.NodeJobTarget target, System.Nullable<System.Guid> nodeId, bool sharedDataWriter, System.Nullable<System.Guid> lastJobId, System.Nullable<System.Guid> lastWorkflowId, System.DateTimeOffset createdAt, System.DateTimeOffset updatedAt);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.DateTimeOffset,System.DateTimeOffset).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The setup\.
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.DateTimeOffset,System.DateTimeOffset).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name the user gave it\.
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.DateTimeOffset,System.DateTimeOffset).packageName'></a>
+
+`packageName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the script, or null for a workflow\.
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.DateTimeOffset,System.DateTimeOffset).workflowName'></a>
+
+`workflowName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the workflow, or null for a script\.
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.DateTimeOffset,System.DateTimeOffset).trust'></a>
+
+`trust` [PackageTrust](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageTrust 'DiGi\.Node\.Enums\.PackageTrust')
+
+Whose script it is: a system one or the account's own\.
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.DateTimeOffset,System.DateTimeOffset).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the last time: saved with, or run by the user since\.
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.DateTimeOffset,System.DateTimeOffset).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The parameters, as JSON text\.
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.DateTimeOffset,System.DateTimeOffset).target'></a>
+
+`target` [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+The machine selection\.
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.DateTimeOffset,System.DateTimeOffset).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine, for the selection of one\.
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.DateTimeOffset,System.DateTimeOffset).sharedDataWriter'></a>
+
+`sharedDataWriter` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether the account could write shared data the last time\.
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.DateTimeOffset,System.DateTimeOffset).lastJobId'></a>
+
+`lastJobId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The last job the user started from it, or null\.
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.DateTimeOffset,System.DateTimeOffset).lastWorkflowId'></a>
+
+`lastWorkflowId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The last workflow the user started from it, or null\.
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.DateTimeOffset,System.DateTimeOffset).createdAt'></a>
+
+`createdAt` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The time it was saved\.
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.DateTimeOffset,System.DateTimeOffset).updatedAt'></a>
+
+`updatedAt` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The time it last changed\.
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeRunSetup\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeRunSetup](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetup 'DiGi\.Node\.Classes\.NodeRunSetup') class from its JSON representation\.
+
+```csharp
+public NodeRunSetup(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeRunSetup(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeRunSetup.CreatedAt'></a>
+
+## NodeRunSetup\.CreatedAt Property
+
+Gets the time it was saved\.
+
+```csharp
+public System.DateTimeOffset CreatedAt { get; }
+```
+
+#### Property Value
+[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+<a name='DiGi.Node.Classes.NodeRunSetup.Id'></a>
+
+## NodeRunSetup\.Id Property
+
+Gets the setup\.
+
+```csharp
+public System.Guid Id { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeRunSetup.LastJobId'></a>
+
+## NodeRunSetup\.LastJobId Property
+
+Gets the last job the user started from it, or null\.
+
+```csharp
+public System.Nullable<System.Guid> LastJobId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunSetup.LastWorkflowId'></a>
+
+## NodeRunSetup\.LastWorkflowId Property
+
+Gets the last workflow the user started from it, or null\.
+
+```csharp
+public System.Nullable<System.Guid> LastWorkflowId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunSetup.Name'></a>
+
+## NodeRunSetup\.Name Property
+
+Gets the name the user gave it\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeRunSetup.NodeId'></a>
+
+## NodeRunSetup\.NodeId Property
+
+Gets the machine, for the selection of one\.
+
+```csharp
+public System.Nullable<System.Guid> NodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunSetup.PackageName'></a>
+
+## NodeRunSetup\.PackageName Property
+
+Gets the name of the script, or null for a workflow\.
+
+```csharp
+public string? PackageName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeRunSetup.ParametersJson'></a>
+
+## NodeRunSetup\.ParametersJson Property
+
+Gets the parameters, as JSON text\.
+
+```csharp
+public string? ParametersJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeRunSetup.SharedDataWriter'></a>
+
+## NodeRunSetup\.SharedDataWriter Property
+
+Gets whether the account could write shared data the last time\.
+
+```csharp
+public bool SharedDataWriter { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeRunSetup.Target'></a>
+
+## NodeRunSetup\.Target Property
+
+Gets the machine selection\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobTarget Target { get; }
+```
+
+#### Property Value
+[NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+<a name='DiGi.Node.Classes.NodeRunSetup.Trust'></a>
+
+## NodeRunSetup\.Trust Property
+
+Gets whose script it is: a system one or the account's own\.
+
+```csharp
+public DiGi.Node.Enums.PackageTrust Trust { get; }
+```
+
+#### Property Value
+[PackageTrust](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageTrust 'DiGi\.Node\.Enums\.PackageTrust')
+
+<a name='DiGi.Node.Classes.NodeRunSetup.UpdatedAt'></a>
+
+## NodeRunSetup\.UpdatedAt Property
+
+Gets the time it last changed\.
+
+```csharp
+public System.DateTimeOffset UpdatedAt { get; }
+```
+
+#### Property Value
+[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+<a name='DiGi.Node.Classes.NodeRunSetup.Version'></a>
+
+## NodeRunSetup\.Version Property
+
+Gets the version of the last time: saved with, or run by the user since\. A run always takes the newest enabled one\.
+
+```csharp
+public string? Version { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeRunSetup.WorkflowName'></a>
+
+## NodeRunSetup\.WorkflowName Property
+
+Gets the name of the workflow, or null for a script\.
+
+```csharp
+public string? WorkflowName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeRunSetupDifference'></a>
+
+## NodeRunSetupDifference Class
+
+One thing that differs from the last time a saved setup ran, with the sentence the page shows \(25 §6\)\.
+
+```csharp
+public class NodeRunSetupDifference : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeRunSetupDifference
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeRunSetupDifference.NodeRunSetupDifference(DiGi.Node.Classes.NodeRunSetupDifference)'></a>
+
+## NodeRunSetupDifference\(NodeRunSetupDifference\) Constructor
+
+Initializes a new instance of the [NodeRunSetupDifference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupDifference 'DiGi\.Node\.Classes\.NodeRunSetupDifference') class as a copy of another instance\.
+
+```csharp
+public NodeRunSetupDifference(DiGi.Node.Classes.NodeRunSetupDifference? nodeRunSetupDifference);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetupDifference.NodeRunSetupDifference(DiGi.Node.Classes.NodeRunSetupDifference).nodeRunSetupDifference'></a>
+
+`nodeRunSetupDifference` [NodeRunSetupDifference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupDifference 'DiGi\.Node\.Classes\.NodeRunSetupDifference')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupDifference.NodeRunSetupDifference(DiGi.Node.Enums.NodeRunSetupChange,string)'></a>
+
+## NodeRunSetupDifference\(NodeRunSetupChange, string\) Constructor
+
+Initializes a new instance of the [NodeRunSetupDifference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupDifference 'DiGi\.Node\.Classes\.NodeRunSetupDifference') class\.
+
+```csharp
+public NodeRunSetupDifference(DiGi.Node.Enums.NodeRunSetupChange change, string? message);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetupDifference.NodeRunSetupDifference(DiGi.Node.Enums.NodeRunSetupChange,string).change'></a>
+
+`change` [NodeRunSetupChange](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeRunSetupChange 'DiGi\.Node\.Enums\.NodeRunSetupChange')
+
+What differs\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupDifference.NodeRunSetupDifference(DiGi.Node.Enums.NodeRunSetupChange,string).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The sentence for the user\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupDifference.NodeRunSetupDifference(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeRunSetupDifference\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeRunSetupDifference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupDifference 'DiGi\.Node\.Classes\.NodeRunSetupDifference') class from its JSON representation\.
+
+```csharp
+public NodeRunSetupDifference(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetupDifference.NodeRunSetupDifference(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeRunSetupDifference.Change'></a>
+
+## NodeRunSetupDifference\.Change Property
+
+Gets what differs\.
+
+```csharp
+public DiGi.Node.Enums.NodeRunSetupChange Change { get; }
+```
+
+#### Property Value
+[NodeRunSetupChange](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeRunSetupChange 'DiGi\.Node\.Enums\.NodeRunSetupChange')
+
+<a name='DiGi.Node.Classes.NodeRunSetupDifference.Message'></a>
+
+## NodeRunSetupDifference\.Message Property
+
+Gets the sentence for the user\.
+
+```csharp
+public string? Message { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeRunSetupDiffersResult'></a>
+
+## NodeRunSetupDiffersResult Class
+
+The answer to a run of a saved setup that may not start at once: nothing was started, and these are the things that differ \(409, 25 §6\)\.
+
+```csharp
+public class NodeRunSetupDiffersResult : DiGi.Node.Classes.NodeErrorResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → [NodeErrorResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeErrorResult 'DiGi\.Node\.Classes\.NodeErrorResult') → NodeRunSetupDiffersResult
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeRunSetupDiffersResult.NodeRunSetupDiffersResult(DiGi.Node.Classes.NodeRunSetupDiffersResult)'></a>
+
+## NodeRunSetupDiffersResult\(NodeRunSetupDiffersResult\) Constructor
+
+Initializes a new instance of the [NodeRunSetupDiffersResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupDiffersResult 'DiGi\.Node\.Classes\.NodeRunSetupDiffersResult') class as a copy of another instance\.
+
+```csharp
+public NodeRunSetupDiffersResult(DiGi.Node.Classes.NodeRunSetupDiffersResult? nodeRunSetupDiffersResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetupDiffersResult.NodeRunSetupDiffersResult(DiGi.Node.Classes.NodeRunSetupDiffersResult).nodeRunSetupDiffersResult'></a>
+
+`nodeRunSetupDiffersResult` [NodeRunSetupDiffersResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupDiffersResult 'DiGi\.Node\.Classes\.NodeRunSetupDiffersResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupDiffersResult.NodeRunSetupDiffersResult(string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunSetupDifference_)'></a>
+
+## NodeRunSetupDiffersResult\(string, string, IEnumerable\<NodeRunSetupDifference\>\) Constructor
+
+Initializes a new instance of the [NodeRunSetupDiffersResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupDiffersResult 'DiGi\.Node\.Classes\.NodeRunSetupDiffersResult') class\.
+
+```csharp
+public NodeRunSetupDiffersResult(string? code, string? message, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeRunSetupDifference>? differences);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetupDiffersResult.NodeRunSetupDiffersResult(string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunSetupDifference_).code'></a>
+
+`code` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The stable error code\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupDiffersResult.NodeRunSetupDiffersResult(string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunSetupDifference_).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The sentence for the user\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupDiffersResult.NodeRunSetupDiffersResult(string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunSetupDifference_).differences'></a>
+
+`differences` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeRunSetupDifference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupDifference 'DiGi\.Node\.Classes\.NodeRunSetupDifference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+What differs from the last time\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupDiffersResult.NodeRunSetupDiffersResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeRunSetupDiffersResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeRunSetupDiffersResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupDiffersResult 'DiGi\.Node\.Classes\.NodeRunSetupDiffersResult') class from its JSON representation\.
+
+```csharp
+public NodeRunSetupDiffersResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetupDiffersResult.NodeRunSetupDiffersResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeRunSetupDiffersResult.Differences'></a>
+
+## NodeRunSetupDiffersResult\.Differences Property
+
+Gets what differs from the last time\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeRunSetupDifference>? Differences { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeRunSetupDifference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupDifference 'DiGi\.Node\.Classes\.NodeRunSetupDifference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest'></a>
+
+## NodeRunSetupRequest Class
+
+What a saved setup is made of \(`node/user/setups`, 25 §6\): a finished run to copy, or a script or workflow with its parameters and its machine choice\.
+
+A change sends only what changes: the name, the content, or both.
+
+```csharp
+public class NodeRunSetupRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeRunSetupRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.NodeRunSetupRequest(DiGi.Node.Classes.NodeRunSetupRequest)'></a>
+
+## NodeRunSetupRequest\(NodeRunSetupRequest\) Constructor
+
+Initializes a new instance of the [NodeRunSetupRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupRequest 'DiGi\.Node\.Classes\.NodeRunSetupRequest') class as a copy of another instance\.
+
+```csharp
+public NodeRunSetupRequest(DiGi.Node.Classes.NodeRunSetupRequest? nodeRunSetupRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.NodeRunSetupRequest(DiGi.Node.Classes.NodeRunSetupRequest).nodeRunSetupRequest'></a>
+
+`nodeRunSetupRequest` [NodeRunSetupRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupRequest 'DiGi\.Node\.Classes\.NodeRunSetupRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.NodeRunSetupRequest(string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_)'></a>
+
+## NodeRunSetupRequest\(string, Nullable\<Guid\>, Nullable\<Guid\>, Nullable\<Guid\>, string, string, string, NodeJobTarget, Nullable\<Guid\>\) Constructor
+
+Initializes a new instance of the [NodeRunSetupRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupRequest 'DiGi\.Node\.Classes\.NodeRunSetupRequest') class\.
+
+```csharp
+public NodeRunSetupRequest(string? name, System.Nullable<System.Guid> jobId, System.Nullable<System.Guid> workflowId, System.Nullable<System.Guid> packageId, string? workflow, string? version, string? parametersJson, DiGi.Node.Enums.NodeJobTarget target, System.Nullable<System.Guid> nodeId);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.NodeRunSetupRequest(string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name, at most 60 characters\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.NodeRunSetupRequest(string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_).jobId'></a>
+
+`jobId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The job to copy, or null\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.NodeRunSetupRequest(string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_).workflowId'></a>
+
+`workflowId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The workflow run to copy, or null\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.NodeRunSetupRequest(string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_).packageId'></a>
+
+`packageId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The script, or null\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.NodeRunSetupRequest(string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_).workflow'></a>
+
+`workflow` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the workflow, or null\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.NodeRunSetupRequest(string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the workflow\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.NodeRunSetupRequest(string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The parameters, as JSON text\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.NodeRunSetupRequest(string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_).target'></a>
+
+`target` [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+The machine selection\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.NodeRunSetupRequest(string,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine, for the selection of one\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.NodeRunSetupRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeRunSetupRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeRunSetupRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupRequest 'DiGi\.Node\.Classes\.NodeRunSetupRequest') class from its JSON representation\.
+
+```csharp
+public NodeRunSetupRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.NodeRunSetupRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.JobId'></a>
+
+## NodeRunSetupRequest\.JobId Property
+
+Gets the job to copy, or null\.
+
+```csharp
+public System.Nullable<System.Guid> JobId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.Name'></a>
+
+## NodeRunSetupRequest\.Name Property
+
+Gets the name, at most 60 characters\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.NodeId'></a>
+
+## NodeRunSetupRequest\.NodeId Property
+
+Gets the machine, for the selection of one\.
+
+```csharp
+public System.Nullable<System.Guid> NodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.PackageId'></a>
+
+## NodeRunSetupRequest\.PackageId Property
+
+Gets the script, or null\.
+
+```csharp
+public System.Nullable<System.Guid> PackageId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.ParametersJson'></a>
+
+## NodeRunSetupRequest\.ParametersJson Property
+
+Gets the parameters, as JSON text\.
+
+```csharp
+public string? ParametersJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.Target'></a>
+
+## NodeRunSetupRequest\.Target Property
+
+Gets the machine selection\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobTarget Target { get; }
+```
+
+#### Property Value
+[NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.Version'></a>
+
+## NodeRunSetupRequest\.Version Property
+
+Gets the version of the workflow\.
+
+```csharp
+public string? Version { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.Workflow'></a>
+
+## NodeRunSetupRequest\.Workflow Property
+
+Gets the name of the workflow, or null\.
+
+```csharp
+public string? Workflow { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeRunSetupRequest.WorkflowId'></a>
+
+## NodeRunSetupRequest\.WorkflowId Property
+
+Gets the workflow run to copy, or null\.
+
+```csharp
+public System.Nullable<System.Guid> WorkflowId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult'></a>
+
+## NodeRunSetupResult Class
+
+One saved setup as it stands now: the version a run would take, what differs from the last time, and the last run \(25 §6\)\.
+
+```csharp
+public class NodeRunSetupResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeRunSetupResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.NodeRunSetupResult(DiGi.Node.Classes.NodeRunSetup,System.Nullable_System.Guid_,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunSetupDifference_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_)'></a>
+
+## NodeRunSetupResult\(NodeRunSetup, Nullable\<Guid\>, string, IEnumerable\<NodeRunSetupDifference\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<NodeJobStatus\>, Nullable\<NodeWorkflowStatus\>\) Constructor
+
+Initializes a new instance of the [NodeRunSetupResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupResult 'DiGi\.Node\.Classes\.NodeRunSetupResult') class\.
+
+```csharp
+public NodeRunSetupResult(DiGi.Node.Classes.NodeRunSetup? nodeRunSetup, System.Nullable<System.Guid> packageId, string? version, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeRunSetupDifference>? differences, System.Nullable<System.DateTimeOffset> lastRunAt, System.Nullable<System.DateTimeOffset> lastRunFinishedAt, System.Nullable<DiGi.Node.Enums.NodeJobStatus> lastJobStatus, System.Nullable<DiGi.Node.Enums.NodeWorkflowStatus> lastWorkflowStatus);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.NodeRunSetupResult(DiGi.Node.Classes.NodeRunSetup,System.Nullable_System.Guid_,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunSetupDifference_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_).nodeRunSetup'></a>
+
+`nodeRunSetup` [NodeRunSetup](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetup 'DiGi\.Node\.Classes\.NodeRunSetup')
+
+The setup\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.NodeRunSetupResult(DiGi.Node.Classes.NodeRunSetup,System.Nullable_System.Guid_,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunSetupDifference_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_).packageId'></a>
+
+`packageId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The newest enabled version of the script, or null for a workflow or a script no version of which can run\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.NodeRunSetupResult(DiGi.Node.Classes.NodeRunSetup,System.Nullable_System.Guid_,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunSetupDifference_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The newest enabled version, or null when none can run\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.NodeRunSetupResult(DiGi.Node.Classes.NodeRunSetup,System.Nullable_System.Guid_,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunSetupDifference_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_).differences'></a>
+
+`differences` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeRunSetupDifference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupDifference 'DiGi\.Node\.Classes\.NodeRunSetupDifference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+What differs from the last time; empty when the setup may start at once\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.NodeRunSetupResult(DiGi.Node.Classes.NodeRunSetup,System.Nullable_System.Guid_,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunSetupDifference_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_).lastRunAt'></a>
+
+`lastRunAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+When the last run started, or null\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.NodeRunSetupResult(DiGi.Node.Classes.NodeRunSetup,System.Nullable_System.Guid_,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunSetupDifference_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_).lastRunFinishedAt'></a>
+
+`lastRunFinishedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+When it ended, or null\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.NodeRunSetupResult(DiGi.Node.Classes.NodeRunSetup,System.Nullable_System.Guid_,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunSetupDifference_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_).lastJobStatus'></a>
+
+`lastJobStatus` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[NodeJobStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobStatus 'DiGi\.Node\.Enums\.NodeJobStatus')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The state of the last job, or null\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.NodeRunSetupResult(DiGi.Node.Classes.NodeRunSetup,System.Nullable_System.Guid_,string,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunSetupDifference_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_DiGi.Node.Enums.NodeJobStatus_,System.Nullable_DiGi.Node.Enums.NodeWorkflowStatus_).lastWorkflowStatus'></a>
+
+`lastWorkflowStatus` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[NodeWorkflowStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeWorkflowStatus 'DiGi\.Node\.Enums\.NodeWorkflowStatus')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The state of the last workflow, or null\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.NodeRunSetupResult(DiGi.Node.Classes.NodeRunSetupResult)'></a>
+
+## NodeRunSetupResult\(NodeRunSetupResult\) Constructor
+
+Initializes a new instance of the [NodeRunSetupResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupResult 'DiGi\.Node\.Classes\.NodeRunSetupResult') class as a copy of another instance\.
+
+```csharp
+public NodeRunSetupResult(DiGi.Node.Classes.NodeRunSetupResult? nodeRunSetupResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.NodeRunSetupResult(DiGi.Node.Classes.NodeRunSetupResult).nodeRunSetupResult'></a>
+
+`nodeRunSetupResult` [NodeRunSetupResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupResult 'DiGi\.Node\.Classes\.NodeRunSetupResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.NodeRunSetupResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeRunSetupResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeRunSetupResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupResult 'DiGi\.Node\.Classes\.NodeRunSetupResult') class from its JSON representation\.
+
+```csharp
+public NodeRunSetupResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.NodeRunSetupResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.Differences'></a>
+
+## NodeRunSetupResult\.Differences Property
+
+Gets what differs from the last time; empty when the setup may start at once\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeRunSetupDifference>? Differences { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeRunSetupDifference](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupDifference 'DiGi\.Node\.Classes\.NodeRunSetupDifference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.LastJobStatus'></a>
+
+## NodeRunSetupResult\.LastJobStatus Property
+
+Gets the state of the last job, or null\.
+
+```csharp
+public System.Nullable<DiGi.Node.Enums.NodeJobStatus> LastJobStatus { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[NodeJobStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobStatus 'DiGi\.Node\.Enums\.NodeJobStatus')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.LastRunAt'></a>
+
+## NodeRunSetupResult\.LastRunAt Property
+
+Gets when the last run started, or null\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> LastRunAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.LastRunFinishedAt'></a>
+
+## NodeRunSetupResult\.LastRunFinishedAt Property
+
+Gets when the last run ended, or null\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> LastRunFinishedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.LastWorkflowStatus'></a>
+
+## NodeRunSetupResult\.LastWorkflowStatus Property
+
+Gets the state of the last workflow, or null\.
+
+```csharp
+public System.Nullable<DiGi.Node.Enums.NodeWorkflowStatus> LastWorkflowStatus { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[NodeWorkflowStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeWorkflowStatus 'DiGi\.Node\.Enums\.NodeWorkflowStatus')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.NodeRunSetup'></a>
+
+## NodeRunSetupResult\.NodeRunSetup Property
+
+Gets the setup\.
+
+```csharp
+public DiGi.Node.Classes.NodeRunSetup? NodeRunSetup { get; }
+```
+
+#### Property Value
+[NodeRunSetup](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetup 'DiGi\.Node\.Classes\.NodeRunSetup')
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.PackageId'></a>
+
+## NodeRunSetupResult\.PackageId Property
+
+Gets the newest enabled version of the script, or null for a workflow or a script no version of which can run\.
+
+```csharp
+public System.Nullable<System.Guid> PackageId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunSetupResult.Version'></a>
+
+## NodeRunSetupResult\.Version Property
+
+Gets the newest enabled version, or null when none can run\.
+
+```csharp
+public string? Version { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeRunSetupsResult'></a>
+
+## NodeRunSetupsResult Class
+
+The saved setups of the caller\.
+
+```csharp
+public class NodeRunSetupsResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeRunSetupsResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeRunSetupsResult.NodeRunSetupsResult(DiGi.Node.Classes.NodeRunSetupsResult)'></a>
+
+## NodeRunSetupsResult\(NodeRunSetupsResult\) Constructor
+
+Initializes a new instance of the [NodeRunSetupsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupsResult 'DiGi\.Node\.Classes\.NodeRunSetupsResult') class as a copy of another instance\.
+
+```csharp
+public NodeRunSetupsResult(DiGi.Node.Classes.NodeRunSetupsResult? nodeRunSetupsResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetupsResult.NodeRunSetupsResult(DiGi.Node.Classes.NodeRunSetupsResult).nodeRunSetupsResult'></a>
+
+`nodeRunSetupsResult` [NodeRunSetupsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupsResult 'DiGi\.Node\.Classes\.NodeRunSetupsResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupsResult.NodeRunSetupsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunSetupResult_)'></a>
+
+## NodeRunSetupsResult\(IEnumerable\<NodeRunSetupResult\>\) Constructor
+
+Initializes a new instance of the [NodeRunSetupsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupsResult 'DiGi\.Node\.Classes\.NodeRunSetupsResult') class\.
+
+```csharp
+public NodeRunSetupsResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeRunSetupResult>? nodeRunSetups);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetupsResult.NodeRunSetupsResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunSetupResult_).nodeRunSetups'></a>
+
+`nodeRunSetups` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeRunSetupResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupResult 'DiGi\.Node\.Classes\.NodeRunSetupResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The setups, ordered by name\.
+
+<a name='DiGi.Node.Classes.NodeRunSetupsResult.NodeRunSetupsResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeRunSetupsResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeRunSetupsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupsResult 'DiGi\.Node\.Classes\.NodeRunSetupsResult') class from its JSON representation\.
+
+```csharp
+public NodeRunSetupsResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunSetupsResult.NodeRunSetupsResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeRunSetupsResult.NodeRunSetups'></a>
+
+## NodeRunSetupsResult\.NodeRunSetups Property
+
+Gets the setups, ordered by name\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeRunSetupResult>? NodeRunSetups { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeRunSetupResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunSetupResult 'DiGi\.Node\.Classes\.NodeRunSetupResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
 <a name='DiGi.Node.Classes.NodeRunStep'></a>
 
 ## NodeRunStep Class
@@ -19711,64 +20795,76 @@ public NodeWorkflowCreateRequest(DiGi.Node.Classes.NodeWorkflowCreateRequest? no
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool)'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool,System.Nullable_System.Guid_,bool)'></a>
 
-## NodeWorkflowCreateRequest\(string, string, string, NodeJobTarget, Nullable\<Guid\>, Guid, string, bool\) Constructor
+## NodeWorkflowCreateRequest\(string, string, string, NodeJobTarget, Nullable\<Guid\>, Guid, string, bool, Nullable\<Guid\>, bool\) Constructor
 
 Initializes a new instance of the [NodeWorkflowCreateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowCreateRequest 'DiGi\.Node\.Classes\.NodeWorkflowCreateRequest') class\.
 
 ```csharp
-public NodeWorkflowCreateRequest(string? name, string? version, string? parametersJson, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, System.Guid requestId, string? reason=null, bool trial=false);
+public NodeWorkflowCreateRequest(string? name, string? version, string? parametersJson, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, System.Guid requestId, string? reason=null, bool trial=false, System.Nullable<System.Guid> setupId=null, bool setupConfirmed=false);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).name'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool,System.Nullable_System.Guid_,bool).name'></a>
 
 `name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name of the workflow\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).version'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool,System.Nullable_System.Guid_,bool).version'></a>
 
 `version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The version of the workflow\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).parametersJson'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool,System.Nullable_System.Guid_,bool).parametersJson'></a>
 
 `parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The values of its parameters as a JSON object\. An artifact is given by its id, several as an array of ids\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).nodeJobTarget'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool,System.Nullable_System.Guid_,bool).nodeJobTarget'></a>
 
 `nodeJobTarget` [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
 
 Which machines may run its jobs\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).nodeId'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool,System.Nullable_System.Guid_,bool).nodeId'></a>
 
 `nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The machine, when the target is one machine\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).requestId'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool,System.Nullable_System.Guid_,bool).requestId'></a>
 
 `requestId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 An id of the request; a repeat answers the workflow it already created\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).reason'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool,System.Nullable_System.Guid_,bool).reason'></a>
 
 `reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The model's own words on why it asks, or null; only an AI model sends it\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).trial'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool,System.Nullable_System.Guid_,bool).trial'></a>
 
 `trial` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 True to run only a trial\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool,System.Nullable_System.Guid_,bool).setupId'></a>
+
+`setupId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The saved setup the run is of, or null\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool,System.Nullable_System.Guid_,bool).setupConfirmed'></a>
+
+`setupConfirmed` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True when the user saw what differs and starts the run anyway; only the user's own session can say so\.
 
 <a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -19852,6 +20948,32 @@ public System.Guid RequestId { get; }
 
 #### Property Value
 [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.SetupConfirmed'></a>
+
+## NodeWorkflowCreateRequest\.SetupConfirmed Property
+
+Gets whether the user saw what differs and starts the run anyway\.
+
+```csharp
+public bool SetupConfirmed { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.SetupId'></a>
+
+## NodeWorkflowCreateRequest\.SetupId Property
+
+Gets the saved setup the run is of, or null\.
+
+```csharp
+public System.Nullable<System.Guid> SetupId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.Target'></a>
 

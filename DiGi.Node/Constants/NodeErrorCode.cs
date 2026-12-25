@@ -134,5 +134,10 @@ namespace DiGi.Node.Constants
         /// A token may not cancel this without asking; the user was told and can cancel it (403, 19 §5).
         /// </summary>
         public const string AskUser = "AskUser";
+
+        /// <summary>
+        /// A saved setup differs from the last time it ran, so nothing was started (409, 25 §6).
+        /// </summary>
+        public const string SetupDiffers = "SetupDiffers";
     }
 }

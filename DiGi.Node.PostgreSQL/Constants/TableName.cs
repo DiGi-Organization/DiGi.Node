@@ -119,5 +119,10 @@ namespace DiGi.Node.PostgreSQL.Constants
         /// The access tokens whose creation the owner was told about (17 §3.4).
         /// </summary>
         public const string AccessTokenNotice = "node.access_token_notice";
+
+        /// <summary>
+        /// The saved setups of the users (25 §6).
+        /// </summary>
+        public const string RunSetup = "node.run_setup";
     }
 }
