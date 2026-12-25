@@ -16,6 +16,7 @@ otherwise.
 | [CheckNodePackage.ps1](CheckNodePackage.ps1) | Started by `PublishNodePackage.ps1`: is everything the package needs in it? |
 | [SignNodePackage.ps1](SignNodePackage.ps1) | **Only the owner:** signing a package, with the drive of the key connected. |
 | [UploadNodePackage.ps1](UploadNodePackage.ps1) | Uploading a signed package to one named server, on the owner's request. |
+| [SignNodeWorkflow.ps1](SignNodeWorkflow.ps1) | **Only the owner:** signing a system workflow, with the drive of the key connected. |
 | [SetupNodeDatabase.ps1](SetupNodeDatabase.ps1) | Once per server: creating the database `node_main` and its role. Never against production without the owner. |
 
 Never ask for a passphrase. Keys and machine settings stay in `DiGi.Maintenance/user files`: the build copies the `user files` of this
@@ -86,6 +87,14 @@ On the server, `NodeAdmin.json` needs `"Enabled": true`, this `Key`, and the pub
 ```powershell
 pwsh -NoProfile -ExecutionPolicy Bypass -File ".\SignNodePackage.ps1" -Package "..\..\DiGi.Node.UI\packages\digi.canary-0.1.0.zip" -KeyFile "E:\key-1.pem"
 pwsh -NoProfile -ExecutionPolicy Bypass -File ".\UploadNodePackage.ps1" -Package "..\..\DiGi.Node.UI\packages\digi.canary-0.1.0.zip" -HostUri "https://api.example.com"
+```
+
+## Sign a system workflow
+`SignNodeWorkflow.ps1` is run by the owner with the release key connected. It signs the exact bytes of a definition of `..\files\workflows`, reads the result back as the server does, and writes `<definition>.signed.json` beside it. Read the definition before signing it. Remove the drive afterwards.
+
+On the server: put the signed file, and only it, into the folder that `WorkflowsDirectory` of `extensions\node\Node.json` names (relative to the folder of the extension), with `ArtifactsDirectory` set and the public half of the key in `ReleaseKeys` of `NodeAdmin.json`. The workflow is offered once every package it names is published; a definition that does not fit its packages is logged and left out (18 §5.1).
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File ".\SignNodeWorkflow.ps1" -Definition "..\files\workflows\solar.buildingradiation.json" -KeyFile "E:\key-1.pem"
 ```
 
 ## Set up the database node_main (one-time, per server)

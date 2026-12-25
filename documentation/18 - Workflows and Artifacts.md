@@ -249,7 +249,8 @@ A text `$params.name` anywhere in the `parameters` of a step becomes the value a
 
 The definitions lie in the folder `WorkflowsDirectory` of `Node.json` (relative to the folder of the extension, or absolute), one `NodeSignedContent` per `*.json`, signed for the purpose `digi-node-workflow`.
 A file that is damaged, signed by another key or for another purpose, or repeats a name and version is logged and left out, and so is a definition whose packages are unknown or do not fit together. Without the folder
-no workflow is offered. The script that signs a definition comes with the first definition.
+no workflow is offered. The definitions before they are signed lie in `files/workflows` of this repository, and `Scripts/SignNodeWorkflow.ps1` signs one with a release key
+([Scripts](../Scripts/README.md#sign-a-system-workflow)). The first is the solar system workflow (§9).
 
 ### 5.2 Map and reduce
 - **`map`** fans a step out over the elements of a collection artifact: one job per `batchSize` elements.
@@ -486,6 +487,9 @@ server.gis.epw           (county part → EPW artifact of its weather station)
   carries its context (≈ 3.2× the receivers). They now flow as gzip artifacts, so response compression (Q8) matters
   less for the pilot, though it still matters for every other client.
 - "Split by county part" (P4) is the map itself.
+- **The definition** is `files/workflows/solar.buildingradiation.json` (`solar.buildingradiation` 1.0.0, DiGi.Node#15). It takes the county parts (`countyIds`), the context radii (`radii`, 0, 50 and 100 m), `skipExisting` and, for a short trial run,
+  `buildingCountMax`; the two reading steps and the solver get the same values. It names `digi.solar.buildingradiation` **0.1.0**, so another version of that package needs another version of the workflow, signed again. The server
+  offers it once the signed file is in `WorkflowsDirectory`, `ReleaseKeys` of `NodeAdmin.json` holds the key, and that package is published.
 
 ## 10. Database
 Tables in schema `node` ([05](05%20-%20Database.md)), built in `DiGi.Node.PostgreSQL` (DiGi-Organization/DiGi.Node#10); every enum starts with `Undefined = 0` (D16).

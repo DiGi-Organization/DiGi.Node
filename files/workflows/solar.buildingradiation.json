@@ -1,0 +1,77 @@
+{
+  "_type": "DiGi.Node.Classes.NodeWorkflow,DiGi.Node",
+  "Name": "solar.buildingradiation",
+  "Version": "1.0.0",
+  "ParametersJson": "{\"type\":\"object\",\"required\":[\"countyIds\"],\"additionalProperties\":false,\"properties\":{\"countyIds\":{\"type\":\"array\",\"title\":\"Counties\",\"items\":{\"type\":\"integer\",\"format\":\"digi-county-id\"},\"minItems\":1,\"maxItems\":50},\"radii\":{\"type\":\"array\",\"title\":\"Context radii (m)\",\"description\":\"How far around a building its surroundings are taken into account.\",\"items\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":500},\"minItems\":1,\"maxItems\":10,\"default\":[0,50,100]},\"skipExisting\":{\"type\":\"boolean\",\"title\":\"Only what is not stored yet\",\"default\":true},\"buildingCountMax\":{\"type\":\"integer\",\"title\":\"Buildings per county part, at most\",\"description\":\"For a short trial run. Empty means all of them.\",\"minimum\":1}}}",
+  "Steps": [
+    {
+      "_type": "DiGi.Node.Classes.NodeWorkflowStep,DiGi.Node",
+      "Id": "tiles",
+      "PackageName": "server.gis.buildingtiles",
+      "PackageVersion": "1.0.0",
+      "Inputs": null,
+      "ParametersJson": "{\"countyIds\":\"$params.countyIds\",\"radii\":\"$params.radii\",\"skipExisting\":\"$params.skipExisting\",\"buildingCountMax\":\"$params.buildingCountMax\"}",
+      "Map": null,
+      "AllowEmpty": false
+    },
+    {
+      "_type": "DiGi.Node.Classes.NodeWorkflowStep,DiGi.Node",
+      "Id": "weather",
+      "PackageName": "server.gis.epw",
+      "PackageVersion": "1.0.0",
+      "Inputs": null,
+      "ParametersJson": "{\"countyIds\":\"$params.countyIds\",\"radii\":\"$params.radii\",\"skipExisting\":\"$params.skipExisting\",\"buildingCountMax\":\"$params.buildingCountMax\"}",
+      "Map": null,
+      "AllowEmpty": false
+    },
+    {
+      "_type": "DiGi.Node.Classes.NodeWorkflowStep,DiGi.Node",
+      "Id": "solve",
+      "PackageName": "digi.solar.buildingradiation",
+      "PackageVersion": "0.1.0",
+      "Inputs": [
+        {
+          "_type": "DiGi.Node.Classes.NodeWorkflowInput,DiGi.Node",
+          "Name": "tile",
+          "Binding": "$item"
+        },
+        {
+          "_type": "DiGi.Node.Classes.NodeWorkflowInput,DiGi.Node",
+          "Name": "weather",
+          "Binding": "weather.weather"
+        }
+      ],
+      "ParametersJson": "{\"countyIds\":\"$params.countyIds\",\"radii\":\"$params.radii\",\"skipExisting\":\"$params.skipExisting\",\"buildingCountMax\":\"$params.buildingCountMax\"}",
+      "Map": {
+        "_type": "DiGi.Node.Classes.NodeWorkflowMap,DiGi.Node",
+        "Over": "tiles.tiles",
+        "BatchSize": 1
+      },
+      "AllowEmpty": false
+    },
+    {
+      "_type": "DiGi.Node.Classes.NodeWorkflowStep,DiGi.Node",
+      "Id": "store",
+      "PackageName": "server.gis.storesolarradiation",
+      "PackageVersion": "1.0.0",
+      "Inputs": [
+        {
+          "_type": "DiGi.Node.Classes.NodeWorkflowInput,DiGi.Node",
+          "Name": "results",
+          "Binding": "solve.results[*]"
+        }
+      ],
+      "ParametersJson": null,
+      "Map": null,
+      "AllowEmpty": false
+    }
+  ],
+  "FailurePolicies": [
+    {
+      "_type": "DiGi.Node.Classes.NodeWorkflowFailurePolicy,DiGi.Node",
+      "StepId": "solve",
+      "MaxFailed": null,
+      "MaxFailedPercent": 10
+    }
+  ]
+}
