@@ -13606,6 +13606,124 @@ public string? Signature { get; }
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Classes.NodeServerStepReport'></a>
+
+## NodeServerStepReport Class
+
+What a step that the server ran did with what the machines sent: how many results it stored, how many it refused, and why it kept results private \(18 §7\)\.
+
+```csharp
+public class NodeServerStepReport : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeServerStepReport
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeServerStepReport.NodeServerStepReport(DiGi.Node.Classes.NodeServerStepReport)'></a>
+
+## NodeServerStepReport\(NodeServerStepReport\) Constructor
+
+Initializes a new instance of the [NodeServerStepReport](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeServerStepReport 'DiGi\.Node\.Classes\.NodeServerStepReport') class as a copy of another instance\.
+
+```csharp
+public NodeServerStepReport(DiGi.Node.Classes.NodeServerStepReport? nodeServerStepReport);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeServerStepReport.NodeServerStepReport(DiGi.Node.Classes.NodeServerStepReport).nodeServerStepReport'></a>
+
+`nodeServerStepReport` [NodeServerStepReport](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeServerStepReport 'DiGi\.Node\.Classes\.NodeServerStepReport')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeServerStepReport.NodeServerStepReport(long,long,string)'></a>
+
+## NodeServerStepReport\(long, long, string\) Constructor
+
+Initializes a new instance of the [NodeServerStepReport](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeServerStepReport 'DiGi\.Node\.Classes\.NodeServerStepReport') class\.
+
+```csharp
+public NodeServerStepReport(long storedCount, long refusedCount, string? keptPrivateReason=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeServerStepReport.NodeServerStepReport(long,long,string).storedCount'></a>
+
+`storedCount` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of results written to the shared data\.
+
+<a name='DiGi.Node.Classes.NodeServerStepReport.NodeServerStepReport(long,long,string).refusedCount'></a>
+
+`refusedCount` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of results that did not pass the checks and were not written\.
+
+<a name='DiGi.Node.Classes.NodeServerStepReport.NodeServerStepReport(long,long,string).keptPrivateReason'></a>
+
+`keptPrivateReason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+Why the other results were not written and stay with the account, or null when none was held back: `SolverVersion` or `SharedDataWriter`\.
+
+<a name='DiGi.Node.Classes.NodeServerStepReport.NodeServerStepReport(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeServerStepReport\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeServerStepReport](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeServerStepReport 'DiGi\.Node\.Classes\.NodeServerStepReport') class from its JSON representation\.
+
+```csharp
+public NodeServerStepReport(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeServerStepReport.NodeServerStepReport(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeServerStepReport.KeptPrivateReason'></a>
+
+## NodeServerStepReport\.KeptPrivateReason Property
+
+Gets why results were not written and stay with the account, or null when none was held back\.
+
+```csharp
+public string? KeptPrivateReason { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeServerStepReport.RefusedCount'></a>
+
+## NodeServerStepReport\.RefusedCount Property
+
+Gets the number of results that did not pass the checks and were not written\.
+
+```csharp
+public long RefusedCount { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.Classes.NodeServerStepReport.StoredCount'></a>
+
+## NodeServerStepReport\.StoredCount Property
+
+Gets the number of results written to the shared data\.
+
+```csharp
+public long StoredCount { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
 <a name='DiGi.Node.Classes.NodeSessionChallengeRequest'></a>
 
 ## NodeSessionChallengeRequest Class
@@ -17308,46 +17426,58 @@ public NodeWorkflowOutputResult(DiGi.Node.Classes.NodeWorkflowOutputResult? node
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string)'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string,System.Nullable_bool_,System.Nullable_System.DateTimeOffset_)'></a>
 
-## NodeWorkflowOutputResult\(string, string, string, string, string\) Constructor
+## NodeWorkflowOutputResult\(string, string, string, string, string, Nullable\<bool\>, Nullable\<DateTimeOffset\>\) Constructor
 
 Initializes a new instance of the [NodeWorkflowOutputResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowOutputResult 'DiGi\.Node\.Classes\.NodeWorkflowOutputResult') class\.
 
 ```csharp
-public NodeWorkflowOutputResult(string? stepId, string? name, string? sha256, string? fileName, string? mediaType);
+public NodeWorkflowOutputResult(string? stepId, string? name, string? sha256, string? fileName, string? mediaType, System.Nullable<bool> pinned=null, System.Nullable<System.DateTimeOffset> expiresAt=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string).stepId'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string,System.Nullable_bool_,System.Nullable_System.DateTimeOffset_).stepId'></a>
 
 `stepId` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The step that made it\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string).name'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string,System.Nullable_bool_,System.Nullable_System.DateTimeOffset_).name'></a>
 
 `name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name of the output in the manifest of the package\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string).sha256'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string,System.Nullable_bool_,System.Nullable_System.DateTimeOffset_).sha256'></a>
 
 `sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The id of the artifact\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string).fileName'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string,System.Nullable_bool_,System.Nullable_System.DateTimeOffset_).fileName'></a>
 
 `fileName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The file name of an artifact that is a file, or null\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string).mediaType'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string,System.Nullable_bool_,System.Nullable_System.DateTimeOffset_).mediaType'></a>
 
 `mediaType` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The media type of an artifact that is a file, or null\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string,System.Nullable_bool_,System.Nullable_System.DateTimeOffset_).pinned'></a>
+
+`pinned` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The answer whether the account keeps the artifact beyond its retention, or null when the account no longer holds it\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(string,string,string,string,string,System.Nullable_bool_,System.Nullable_System.DateTimeOffset_).expiresAt'></a>
+
+`expiresAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+When the artifact is deleted unless it is kept, or null when it has no date\.
 
 <a name='DiGi.Node.Classes.NodeWorkflowOutputResult.NodeWorkflowOutputResult(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -17366,6 +17496,19 @@ public NodeWorkflowOutputResult(System.Text.Json.Nodes.JsonObject? jsonObject);
 
 The JSON object to read\.
 ### Properties
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.ExpiresAt'></a>
+
+## NodeWorkflowOutputResult\.ExpiresAt Property
+
+Gets when the artifact is deleted unless it is kept, or null when it has no date\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> ExpiresAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Node.Classes.NodeWorkflowOutputResult.FileName'></a>
 
@@ -17405,6 +17548,19 @@ public string? Name { get; }
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowOutputResult.Pinned'></a>
+
+## NodeWorkflowOutputResult\.Pinned Property
+
+Gets the answer whether the account keeps the artifact beyond its retention, or null when the account no longer holds it\.
+
+```csharp
+public System.Nullable<bool> Pinned { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Node.Classes.NodeWorkflowOutputResult.Sha256'></a>
 
@@ -18145,88 +18301,94 @@ public NodeWorkflowStepResult(DiGi.Node.Classes.NodeWorkflowStepResult? nodeWork
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_)'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_,DiGi.Node.Classes.NodeServerStepReport)'></a>
 
-## NodeWorkflowStepResult\(string, string, string, NodeWorkflowStepStatus, Nullable\<int\>, int, int, int, int, int, Nullable\<DateTimeOffset\>, IEnumerable\<NodeWorkflowFailureResult\>\) Constructor
+## NodeWorkflowStepResult\(string, string, string, NodeWorkflowStepStatus, Nullable\<int\>, int, int, int, int, int, Nullable\<DateTimeOffset\>, IEnumerable\<NodeWorkflowFailureResult\>, NodeServerStepReport\) Constructor
 
 Initializes a new instance of the [NodeWorkflowStepResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowStepResult 'DiGi\.Node\.Classes\.NodeWorkflowStepResult') class\.
 
 ```csharp
-public NodeWorkflowStepResult(string? stepId, string? packageName, string? packageVersion, DiGi.Node.Enums.NodeWorkflowStepStatus nodeWorkflowStepStatus, System.Nullable<int> totalCount, int waitingCount, int runningCount, int succeededCount, int failedCount, int reusedCount, System.Nullable<System.DateTimeOffset> reusedFrom, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeWorkflowFailureResult>? failures);
+public NodeWorkflowStepResult(string? stepId, string? packageName, string? packageVersion, DiGi.Node.Enums.NodeWorkflowStepStatus nodeWorkflowStepStatus, System.Nullable<int> totalCount, int waitingCount, int runningCount, int succeededCount, int failedCount, int reusedCount, System.Nullable<System.DateTimeOffset> reusedFrom, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeWorkflowFailureResult>? failures, DiGi.Node.Classes.NodeServerStepReport? nodeServerStepReport=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).stepId'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_,DiGi.Node.Classes.NodeServerStepReport).stepId'></a>
 
 `stepId` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The id of the step\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).packageName'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_,DiGi.Node.Classes.NodeServerStepReport).packageName'></a>
 
 `packageName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name of its package\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).packageVersion'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_,DiGi.Node.Classes.NodeServerStepReport).packageVersion'></a>
 
 `packageVersion` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The version of its package\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).nodeWorkflowStepStatus'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_,DiGi.Node.Classes.NodeServerStepReport).nodeWorkflowStepStatus'></a>
 
 `nodeWorkflowStepStatus` [NodeWorkflowStepStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeWorkflowStepStatus 'DiGi\.Node\.Enums\.NodeWorkflowStepStatus')
 
 The status of the step\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).totalCount'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_,DiGi.Node.Classes.NodeServerStepReport).totalCount'></a>
 
 `totalCount` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The number of its elements, or null before it is known\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).waitingCount'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_,DiGi.Node.Classes.NodeServerStepReport).waitingCount'></a>
 
 `waitingCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of elements that wait for a machine\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).runningCount'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_,DiGi.Node.Classes.NodeServerStepReport).runningCount'></a>
 
 `runningCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of elements a machine works on\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).succeededCount'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_,DiGi.Node.Classes.NodeServerStepReport).succeededCount'></a>
 
 `succeededCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of elements that succeeded\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).failedCount'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_,DiGi.Node.Classes.NodeServerStepReport).failedCount'></a>
 
 `failedCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of elements that did not succeed\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).reusedCount'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_,DiGi.Node.Classes.NodeServerStepReport).reusedCount'></a>
 
 `reusedCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of elements whose result an earlier run had made already\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).reusedFrom'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_,DiGi.Node.Classes.NodeServerStepReport).reusedFrom'></a>
 
 `reusedFrom` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 When the oldest of the reused results was made, or null\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_).failures'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_,DiGi.Node.Classes.NodeServerStepReport).failures'></a>
 
 `failures` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeWorkflowFailureResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowFailureResult 'DiGi\.Node\.Classes\.NodeWorkflowFailureResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The jobs that did not succeed, at most 200\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(string,string,string,DiGi.Node.Enums.NodeWorkflowStepStatus,System.Nullable_int_,int,int,int,int,int,System.Nullable_System.DateTimeOffset_,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeWorkflowFailureResult_,DiGi.Node.Classes.NodeServerStepReport).nodeServerStepReport'></a>
+
+`nodeServerStepReport` [NodeServerStepReport](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeServerStepReport 'DiGi\.Node\.Classes\.NodeServerStepReport')
+
+What a step that the server ran did with what the machines sent, or null\.
 
 <a name='DiGi.Node.Classes.NodeWorkflowStepResult.NodeWorkflowStepResult(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -18297,6 +18459,19 @@ public string? PackageVersion { get; }
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeWorkflowStepResult.Report'></a>
+
+## NodeWorkflowStepResult\.Report Property
+
+Gets what a step that the server ran did with what the machines sent, or null when it told nothing\.
+
+```csharp
+public DiGi.Node.Classes.NodeServerStepReport? Report { get; }
+```
+
+#### Property Value
+[NodeServerStepReport](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeServerStepReport 'DiGi\.Node\.Classes\.NodeServerStepReport')
 
 <a name='DiGi.Node.Classes.NodeWorkflowStepResult.ReusedCount'></a>
 

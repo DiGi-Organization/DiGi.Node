@@ -30,10 +30,13 @@ namespace DiGi.Node.PostgreSQL
                     failed_count integer NOT NULL DEFAULT 0,
                     total_count integer,
                     outputs jsonb,
+                    report jsonb,
                     PRIMARY KEY (workflow_id, step_id)
                 );
 
-                ALTER TABLE {Constants.TableName.WorkflowStep} ADD COLUMN IF NOT EXISTS outputs jsonb;";
+                ALTER TABLE {Constants.TableName.WorkflowStep} ADD COLUMN IF NOT EXISTS outputs jsonb;
+
+                ALTER TABLE {Constants.TableName.WorkflowStep} ADD COLUMN IF NOT EXISTS report jsonb;";
 
             await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);
             npgsqlCommand.CommandTimeout = commandTimeout;

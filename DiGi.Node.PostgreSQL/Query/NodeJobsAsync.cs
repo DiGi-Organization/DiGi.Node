@@ -17,10 +17,19 @@ namespace DiGi.Node.PostgreSQL
         /// <param name="count">The maximum number of jobs to read.</param>
         /// <param name="graceEndsAt">The end of the grace after a start of the server, before which no claim reads as interrupted, or null.</param>
         /// <param name="nodeJobStatus">The status to keep, as it reads now; null keeps every job.</param>
+        /// <param name="isStandalone">The answer whether only jobs that belong to no workflow are read.</param>
         /// <param name="commandTimeout">The timeout of the command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>The jobs, newest first; an empty list when there is none or the table is missing, or null when it could not be read.</returns>
-        public static async Task<List<DiGi.Node.Classes.NodeJob>?> NodeJobsAsync(this NpgsqlConnection? npgsqlConnection, int userId, int count = 100, DateTimeOffset? graceEndsAt = null, DiGi.Node.Enums.NodeJobStatus? nodeJobStatus = null, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public static async Task<List<DiGi.Node.Classes.NodeJob>?> NodeJobsAsync(
+            this NpgsqlConnection? npgsqlConnection,
+            int userId,
+            int count = 100,
+            DateTimeOffset? graceEndsAt = null,
+            DiGi.Node.Enums.NodeJobStatus? nodeJobStatus = null,
+            bool isStandalone = false,
+            int commandTimeout = 30,
+            CancellationToken cancellationToken = default)
         {
             if (npgsqlConnection is null)
             {
@@ -32,9 +41,10 @@ namespace DiGi.Node.PostgreSQL
             // jobs of an account are few, so reading more than asked for before the filter is cheap.
             short[]? statuses = nodeJobStatus.NodeJobStoredStatuses();
 
-            await using NpgsqlCommand npgsqlCommand = new($"SELECT id, user_id, email, package_id, target, node_id, request_id, claimed_node_id, claim_id, NULL::text AS input, memory_limit_mib, status, reason, progress_current, progress_total, progress_message, attempts, NULL::text AS checkpoint, checkpoint_seq, NULL::text AS result, error_type, error_message, claimed_at, interrupted_at, created_at, started_at, finished_at, finished_late, now() AS now FROM {Constants.TableName.Job} WHERE user_id = @user_id AND (@statuses IS NULL OR status = ANY (@statuses)) ORDER BY created_at DESC, id LIMIT @count;", npgsqlConnection);
+            await using NpgsqlCommand npgsqlCommand = new($"SELECT id, user_id, email, package_id, target, node_id, request_id, claimed_node_id, claim_id, NULL::text AS input, memory_limit_mib, status, reason, progress_current, progress_total, progress_message, attempts, NULL::text AS checkpoint, checkpoint_seq, NULL::text AS result, error_type, error_message, claimed_at, interrupted_at, created_at, started_at, finished_at, finished_late, now() AS now FROM {Constants.TableName.Job} WHERE user_id = @user_id AND (@statuses IS NULL OR status = ANY (@statuses)) AND (NOT @standalone OR workflow_id IS NULL) ORDER BY created_at DESC, id LIMIT @count;", npgsqlConnection);
             npgsqlCommand.CommandTimeout = commandTimeout;
             npgsqlCommand.Parameters.AddWithValue("user_id", userId);
+            npgsqlCommand.Parameters.AddWithValue("standalone", isStandalone);
             npgsqlCommand.Parameters.Add(new NpgsqlParameter("statuses", NpgsqlDbType.Array | NpgsqlDbType.Smallint) { Value = (object?)statuses ?? DBNull.Value });
             npgsqlCommand.Parameters.AddWithValue("count", nodeJobStatus is null ? count : Math.Max(count, DiGi.Node.Constants.Limit.MaxTake));
 

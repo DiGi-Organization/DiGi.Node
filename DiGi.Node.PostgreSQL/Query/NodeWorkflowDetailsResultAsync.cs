@@ -70,6 +70,19 @@ namespace DiGi.Node.PostgreSQL
                 }
             }
 
+            Dictionary<string, NodeServerStepReport> nodeServerStepReports = new(StringComparer.Ordinal);
+            await using (NpgsqlCommand npgsqlCommand = new($"SELECT step_id, report::text FROM {Constants.TableName.WorkflowStep} WHERE workflow_id = @id AND report IS NOT NULL;", npgsqlConnection))
+            {
+                npgsqlCommand.CommandTimeout = commandTimeout;
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("id", NpgsqlDbType.Uuid) { Value = workflowId });
+
+                await using NpgsqlDataReader npgsqlDataReader = await npgsqlCommand.ExecuteReaderAsync(cancellationToken);
+                while (await npgsqlDataReader.ReadAsync(cancellationToken))
+                {
+                    nodeServerStepReports[npgsqlDataReader.GetString(0)] = new NodeServerStepReport(JsonNode.Parse(npgsqlDataReader.GetString(1)) as JsonObject);
+                }
+            }
+
             Dictionary<string, NodeWorkflowStepState> nodeWorkflowStepStates = await npgsqlConnection.NodeWorkflowStepStatesAsync(workflowId, commandTimeout, cancellationToken) ?? [];
             List<NodeWorkflowStepResult> nodeWorkflowStepResults = [];
             foreach (NodeWorkflowStep nodeWorkflowStep in nodeWorkflow.Steps ?? [])
@@ -91,7 +104,8 @@ namespace DiGi.Node.PostgreSQL
                     nodeWorkflowStepState.FailedCount,
                     nodeWorkflowStepState.ReusedCount,
                     nodeWorkflowStepState.ReusedFrom,
-                    failures.Where(x => x.StepId == nodeWorkflowStep.Id).Select(x => x.NodeWorkflowFailureResult)));
+                    failures.Where(x => x.StepId == nodeWorkflowStep.Id).Select(x => x.NodeWorkflowFailureResult),
+                    nodeServerStepReports.GetValueOrDefault(nodeWorkflowStep.Id)));
             }
 
             // The same rule as at the end of the workflow, so what is shown is what is kept.

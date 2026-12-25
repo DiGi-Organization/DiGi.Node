@@ -582,7 +582,7 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `POST node/user/events/read` | `{ ids[] }` or `{ upTo }`: mark the caller's own events as read; other ids are ignored. A decision stays in the banner until it is resolved |
 | `GET node/user/notifications/preferences`, `POST node/user/notifications/preferences` | Where each category also goes; security cannot be muted ([17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)) |
 | `POST node/user/jobs/{id}/rerun` | "Run again" for an `Expired`, `Failed` or `Canceled` job: a new job with the same input and `resumeFromJobId`. If its package version is disabled, the answer is 409 with the newest one; sending that as `packageId` starts it from the beginning, without a checkpoint (D102, [06 §5.1](06%20-%20Script%20Execution%20and%20Packages.md#51-how-long-old-versions-stay-usable-d102)) |
-| `GET node/user/jobs?state=&take=` | **`node.read`**. Jobs with progress, without their input, checkpoint and result, which `{id}` carries. `take` at most 200 (50 by default) |
+| `GET node/user/jobs?state=&take=&standalone=` | **`node.read`**. Jobs with progress, without their input, checkpoint and result, which `{id}` carries. `take` at most 200 (50 by default). `standalone=true` leaves out the jobs of workflows |
 | `GET node/user/jobs/{id}` | **`node.read`**. One job, with its last log lines and result |
 | `POST node/user/jobs/{id}/cancel` | **`node.run`** (phase 3). Cancel |
 | `POST node/user/jobs/{id}/approve`, `POST node/user/jobs/{id}/deny` | Answer a model's request that waits in `AwaitingApproval` ([19 §5](19%20-%20AI%20Permissions.md#5-asking)). Session only |

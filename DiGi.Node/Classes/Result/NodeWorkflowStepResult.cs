@@ -49,6 +49,9 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(Failures))]
         private readonly List<NodeWorkflowFailureResult>? failures;
 
+        [JsonInclude, JsonPropertyName(nameof(Report))]
+        private readonly NodeServerStepReport? report;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeWorkflowStepResult"/> class.
         /// </summary>
@@ -64,6 +67,7 @@ namespace DiGi.Node.Classes
         /// <param name="reusedCount">The number of elements whose result an earlier run had made already.</param>
         /// <param name="reusedFrom">When the oldest of the reused results was made, or null.</param>
         /// <param name="failures">The jobs that did not succeed, at most 200.</param>
+        /// <param name="nodeServerStepReport">What a step that the server ran did with what the machines sent, or null.</param>
         public NodeWorkflowStepResult(
             string? stepId,
             string? packageName,
@@ -76,7 +80,8 @@ namespace DiGi.Node.Classes
             int failedCount,
             int reusedCount,
             DateTimeOffset? reusedFrom,
-            IEnumerable<NodeWorkflowFailureResult>? failures)
+            IEnumerable<NodeWorkflowFailureResult>? failures,
+            NodeServerStepReport? nodeServerStepReport = null)
             : base()
         {
             this.stepId = stepId;
@@ -91,6 +96,7 @@ namespace DiGi.Node.Classes
             this.reusedCount = reusedCount;
             this.reusedFrom = reusedFrom;
             this.failures = Core.Query.CloneAndFilterNulls(failures);
+            report = nodeServerStepReport is null ? null : new NodeServerStepReport(nodeServerStepReport);
         }
 
         /// <summary>
@@ -114,6 +120,7 @@ namespace DiGi.Node.Classes
                 reusedCount = nodeWorkflowStepResult.reusedCount;
                 reusedFrom = nodeWorkflowStepResult.reusedFrom;
                 failures = Core.Query.CloneAndFilterNulls(nodeWorkflowStepResult.failures);
+                report = nodeWorkflowStepResult.report is null ? null : new NodeServerStepReport(nodeWorkflowStepResult.report);
             }
         }
 
@@ -197,5 +204,11 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public List<NodeWorkflowFailureResult>? Failures => Core.Query.CloneAndFilterNulls(failures);
+
+        /// <summary>
+        /// Gets what a step that the server ran did with what the machines sent, or null when it told nothing.
+        /// </summary>
+        [JsonIgnore]
+        public NodeServerStepReport? Report => report is null ? null : new NodeServerStepReport(report);
     }
 }

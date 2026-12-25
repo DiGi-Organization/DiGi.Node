@@ -137,7 +137,7 @@ namespace DiGi.Node.WebAPI.Classes
             }
 
             // Also while the host stops, so the step does not look as if it were running.
-            NodeWorkflowAdvanceResult nodeWorkflowAdvanceResult = await nodePostgreSQLConverter.CompleteNodeServerStepAsync(workflowId, stepId, nodeJobReason, isStopped ? null : nodeServerStepResult?.Outputs, cancellationToken: CancellationToken.None);
+            NodeWorkflowAdvanceResult nodeWorkflowAdvanceResult = await nodePostgreSQLConverter.CompleteNodeServerStepAsync(workflowId, stepId, nodeJobReason, isStopped ? null : nodeServerStepResult?.Outputs, nodeServerStepResult?.Report, cancellationToken: CancellationToken.None);
             foreach (Guid nodeId in nodeWorkflowAdvanceResult.NodeIds)
             {
                 nodeHeartbeatSignal.Wake(nodeId);

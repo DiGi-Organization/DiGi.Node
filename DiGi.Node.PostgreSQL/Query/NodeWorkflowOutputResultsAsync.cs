@@ -29,7 +29,7 @@ namespace DiGi.Node.PostgreSQL
             }
 
             string commandText = $@"
-                SELECT j.step_id, o.key AS name, s.sha256, r.file_name, r.media_type
+                SELECT j.step_id, o.key AS name, s.sha256, r.file_name, r.media_type, r.pinned, r.expires_at
                 FROM (
                     SELECT step_id, user_id, element_index, id, outputs FROM {Constants.TableName.Job}
                     WHERE workflow_id = @workflow_id AND step_id = ANY (@step_ids) AND status = 10
@@ -53,7 +53,7 @@ namespace DiGi.Node.PostgreSQL
             await using NpgsqlDataReader npgsqlDataReader = await npgsqlCommand.ExecuteReaderAsync(cancellationToken);
             while (await npgsqlDataReader.ReadAsync(cancellationToken))
             {
-                result.Add(new NodeWorkflowOutputResult((string)npgsqlDataReader["step_id"], (string)npgsqlDataReader["name"], (string)npgsqlDataReader["sha256"], npgsqlDataReader["file_name"] as string, npgsqlDataReader["media_type"] as string));
+                result.Add(new NodeWorkflowOutputResult((string)npgsqlDataReader["step_id"], (string)npgsqlDataReader["name"], (string)npgsqlDataReader["sha256"], npgsqlDataReader["file_name"] as string, npgsqlDataReader["media_type"] as string, npgsqlDataReader["pinned"] as bool?, npgsqlDataReader["expires_at"] is DateTime expiresAt ? new DateTimeOffset(expiresAt) : null));
             }
 
             return result;

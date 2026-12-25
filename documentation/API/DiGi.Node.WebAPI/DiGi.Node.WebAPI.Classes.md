@@ -5048,22 +5048,28 @@ public NodeServerStepResult(DiGi.Node.Enums.NodeJobReason nodeJobReason);
 
 Why it failed\. The workflow fails with this reason\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeServerStepResult.NodeServerStepResult(System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__)'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepResult.NodeServerStepResult(System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,DiGi.Node.Classes.NodeServerStepReport)'></a>
 
-## NodeServerStepResult\(IReadOnlyDictionary\<string,List\<string\>\>\) Constructor
+## NodeServerStepResult\(IReadOnlyDictionary\<string,List\<string\>\>, NodeServerStepReport\) Constructor
 
 Initializes a new instance of the [NodeServerStepResult](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServerStepResult 'DiGi\.Node\.WebAPI\.Classes\.NodeServerStepResult') class for a step that succeeded\.
 
 ```csharp
-public NodeServerStepResult(System.Collections.Generic.IReadOnlyDictionary<string,System.Collections.Generic.List<string>> outputs);
+public NodeServerStepResult(System.Collections.Generic.IReadOnlyDictionary<string,System.Collections.Generic.List<string>> outputs, DiGi.Node.Classes.NodeServerStepReport? nodeServerStepReport=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Classes.NodeServerStepResult.NodeServerStepResult(System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__).outputs'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepResult.NodeServerStepResult(System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,DiGi.Node.Classes.NodeServerStepReport).outputs'></a>
 
 `outputs` [System\.Collections\.Generic\.IReadOnlyDictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')
 
 The ids of the artifacts of each output\. The account of the workflow must hold all of them\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepResult.NodeServerStepResult(System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,DiGi.Node.Classes.NodeServerStepReport).nodeServerStepReport'></a>
+
+`nodeServerStepReport` [DiGi\.Node\.Classes\.NodeServerStepReport](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeserverstepreport 'DiGi\.Node\.Classes\.NodeServerStepReport')
+
+What the step did with what the machines sent, or null when it has nothing to tell\.
 ### Properties
 
 <a name='DiGi.Node.WebAPI.Classes.NodeServerStepResult.Outputs'></a>
@@ -5091,6 +5097,19 @@ public DiGi.Node.Enums.NodeJobReason Reason { get; }
 
 #### Property Value
 [DiGi\.Node\.Enums\.NodeJobReason](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobreason 'DiGi\.Node\.Enums\.NodeJobReason')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepResult.Report'></a>
+
+## NodeServerStepResult\.Report Property
+
+Gets what the step did with what the machines sent, or null\.
+
+```csharp
+public DiGi.Node.Classes.NodeServerStepReport? Report { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Classes\.NodeServerStepReport](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeserverstepreport 'DiGi\.Node\.Classes\.NodeServerStepReport')
 
 <a name='DiGi.Node.WebAPI.Classes.NodeServerStepScheduler'></a>
 
@@ -7346,30 +7365,36 @@ The token that cancels the request\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 200 with a [DiGi\.Node\.Classes\.NodeJobStateResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobstateresult 'DiGi\.Node\.Classes\.NodeJobStateResult'); 400 without a JSON content type; 401 without a session; 404 for a job that is not the caller's; 409 for a job that has ended; 503 when the service is off or the database does not answer\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetAsync(System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetAsync(System.Nullable_int_,System.Nullable_int_,System.Nullable_bool_,System.Threading.CancellationToken)'></a>
 
-## NodeUserJobsController\.GetAsync\(Nullable\<int\>, Nullable\<int\>, CancellationToken\) Method
+## NodeUserJobsController\.GetAsync\(Nullable\<int\>, Nullable\<int\>, Nullable\<bool\>, CancellationToken\) Method
 
 Lists the caller's jobs, newest first, with their progress \(04 §6\)\.
 
 ```csharp
-public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetAsync(System.Nullable<int> state=null, System.Nullable<int> take=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetAsync(System.Nullable<int> state=null, System.Nullable<int> take=null, System.Nullable<bool> standalone=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetAsync(System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken).state'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetAsync(System.Nullable_int_,System.Nullable_int_,System.Nullable_bool_,System.Threading.CancellationToken).state'></a>
 
 `state` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 A [DiGi\.Node\.Enums\.NodeJobStatus](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobstatus 'DiGi\.Node\.Enums\.NodeJobStatus') to list only the jobs in it, or nothing for all\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetAsync(System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken).take'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetAsync(System.Nullable_int_,System.Nullable_int_,System.Nullable_bool_,System.Threading.CancellationToken).take'></a>
 
 `take` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 How many at most; 50 by default, never over 200\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetAsync(System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetAsync(System.Nullable_int_,System.Nullable_int_,System.Nullable_bool_,System.Threading.CancellationToken).standalone'></a>
+
+`standalone` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+True to list only the jobs that belong to no workflow, as a page does that lists workflows of its own\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserJobsController.GetAsync(System.Nullable_int_,System.Nullable_int_,System.Nullable_bool_,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 

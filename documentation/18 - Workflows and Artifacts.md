@@ -322,7 +322,7 @@ User-facing, with the rules of [04 §6](04%20-%20Node%20Protocol.md#6-user-facin
 |---|---|
 | `GET node/user/workflows/definitions` (R) | The system workflows the caller can start, with their parameter schema |
 | `POST node/user/workflows` (W) | `{ name, version, parameters, target, nodeId?, requestId }`. Starts one; repeatable by `requestId`, like a job. A model's request that must be asked about is stored as `AwaitingApproval`: no step runs and no job exists before the answer ([19 §5](19%20-%20AI%20Permissions.md#5-asking)) |
-| `GET node/user/workflows?state=&take=` (R), `GET node/user/workflows/{id}` (R) | The list, and one workflow with its steps, the counts per step and the result |
+| `GET node/user/workflows?state=&take=` (R), `GET node/user/workflows/{id}` (R) | The list, and one workflow with its steps, the counts per step, what a storing step did, and the result: each file with whether it is kept and until when |
 | `POST node/user/workflows/{id}/cancel` (W) | Cancels it (§5.5) |
 | `POST node/user/workflows/{id}/approve` `{ nodeId?, always }`, `POST node/user/workflows/{id}/deny` (phase 3) | Answers a model's request, like a job's. Session only |
 | `POST node/user/artifacts/uploads` | `{ kind, sha256, mediaType?, fileName? }` → `{ uploadId }`. The upload behind `server.upload` |
@@ -427,6 +427,7 @@ its manifest, and the same checks use them (§4.4, the binding check of rule 3 i
 - **The switch "May write shared data"** is read before each tile is written (D99). No answer means no.
 - **Only the surfaces come from the machine.** The building, the weather, the solver version, the account and the time are the server's; the input hash of the tile is stored with each result (D128).
 - **The check runs at normal thread priority,** on at most `steps.cpuPercent` of the processors: the solver uses the default thread pool.
+- **What it did is kept with the step** (`NodeServerStepReport`): how many results were stored and refused, and why they stayed private (another solver version, or no right to write shared data). The job details show it.
 
 ## 8. Example: EnergyPlus variants
 The `simulate` step, sketched (the real signatures of `ToEnergyPlus_String` take more inputs: climate, typology, the

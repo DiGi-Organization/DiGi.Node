@@ -215,6 +215,9 @@ id>')` stay as they are.
 - **Run** sends a client-generated `requestId` and stays disabled until the answer arrives, so a slow connection never
   creates the job twice ([16 §8.6](16%20-%20Interruptions%20and%20Slow%20Networks.md#86-the-web-page-on-a-slow-link)).
 - The section is hidden while the user has no machine, with a one-line pointer to Machines above.
+- **Workflows** ([18 §5](18%20-%20Workflows%20and%20Artifacts.md#5-workflows)): the system workflows stand next to the scripts in the same list (`GET user/nodes/workflows/definitions`), with their steps
+  under the choice, and their form is made from their parameter schema in the same way. **Run** sends `POST user/nodes/workflows` with `{ Name, Version, Target, NodeId?, ParametersJson, RequestId }`.
+  The machine picker is the same; the fit marks are those of a script.
 - **Later (phase 3):** the estimate and **Try 3 tiles first** above the Run button ([25 §3](25%20-%20Runs%20and%20Results.md#3-estimate-and-trial-run-d127)), "Up to date / Changed / Missing" with **Update** ([25 §4](25%20-%20Runs%20and%20Results.md#4-only-what-changed-d128)), and the list **Saved setups** above the form ([25 §6](25%20-%20Runs%20and%20Results.md#6-saved-setups-d130)).
 
 ### 2.3 Jobs
@@ -237,7 +240,12 @@ id>')` stay as they are.
   machine, and the package name, version and hash. **What this job did** ([17 §4.2](17%20-%20User%20Information%20and%20Notifications.md#42-what-this-job-did-job-details)):
   who started it and why this machine, where it ran (claim history), its capabilities in plain words, the artifacts it read and
   produced, and what the workflow's server steps stored with counts and refusals.
-- The list shows the newest 20 jobs, with "Show more" (`take`), because a jobs list inside Settings must stay short.
+- The list shows the newest 20 rows, with "Show more" (`take`), because a jobs list inside Settings must stay short.
+- **Workflows stand in the same list, one row each.** The page reads the jobs that are not part of a workflow (`GET user/nodes/jobs?standalone=true`) and the workflows (`GET user/nodes/workflows`), and sorts both
+  by time. A workflow's row has its progress over all its jobs ("step 3 of 4 · 42 of 120"), **Cancel** while it runs, and after a failure, a cancel or failed elements **Run again** or
+  **Run the missing ones again**: a new run of the same workflow with the same parameters (D101).
+- **A workflow's details:** timings and parameters; each step with its counts, what was reused, and the failed elements with their reason; what a server step stored in the shared data, what it
+  refused and what it kept private; the result files with **Download** and **Keep** / **Release** (the pin), each with the date it is deleted after, or "No longer stored".
 - **Later (phase 3):** what the job used in its details ([25 §1](25%20-%20Runs%20and%20Results.md#1-what-every-job-records-d126)), **Run again with more memory** ([25 §2](25%20-%20Runs%20and%20Results.md#2-run-again-with-more-memory-d126)), **Show on map** ([25 §5](25%20-%20Runs%20and%20Results.md#5-results-on-the-map-d129)), **Save as setup**, and with the assistant **Explain** ([25 §7](25%20-%20Runs%20and%20Results.md#7-explain-this-failure-d131)).
 
 ### 2.4 Sharing a machine
@@ -443,7 +451,7 @@ This is the defence of an existing transport, not a rule about nodes, so another
 | `POST user/nodes/pairing/approve` `{ userCode, name?, replaceNodeId? }` | `POST node/user/pairings/approve` |
 | `GET user/nodes/packages` | `GET node/user/packages` |
 | `POST user/nodes/jobs` | `POST node/user/jobs` |
-| `GET user/nodes/jobs?state=&take=` | `GET node/user/jobs` |
+| `GET user/nodes/jobs?state=&take=&standalone=` | `GET node/user/jobs` |
 | `GET user/nodes/jobs/item?id=` | `GET node/user/jobs/{id}` |
 | `POST user/nodes/jobs/cancel` `{ id }` | `POST node/user/jobs/{id}/cancel` |
 | `POST user/nodes/scripts/validate`, `POST user/nodes/scripts` (stage 2) | `POST node/user/scripts/validate`, `POST node/user/scripts` |

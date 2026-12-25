@@ -140,7 +140,7 @@ namespace DiGi.Node.WebAPI.Classes
                 // Neither checked nor disputed: the server has only its own solver (D102).
                 await nodePostgreSQLConverter.InsertNodeResultsKeptPrivateEventAsync(workflowId, "SolverVersion", cancellationToken: cancellationToken);
                 Serilog.Modify.Log("{Type}: the results of workflow {WorkflowId} were made with another solver version and are kept private", nameof(NodeStoreSolarRadiationServerStep), workflowId);
-                return result_Outputs;
+                return new NodeServerStepResult(result_Outputs.Outputs!, new NodeServerStepReport(0, 0, "SolverVersion"));
             }
 
             if (!await IsAgreedAsync(directory, workflowId, nodeSolarBatchItems, nodeSolarTolerances!, cancellationToken))
@@ -158,14 +158,14 @@ namespace DiGi.Node.WebAPI.Classes
                 {
                     await nodePostgreSQLConverter.InsertNodeResultsKeptPrivateEventAsync(workflowId, "SharedDataWriter", cancellationToken: cancellationToken);
                     Serilog.Modify.Log("{Type}: account {UserId} may not write shared data, so {Count} results of workflow {WorkflowId} were stored before the rest was kept private", nameof(NodeStoreSolarRadiationServerStep), nodeServerStepContext.UserId, count_Stored, workflowId);
-                    return result_Outputs;
+                    return new NodeServerStepResult(result_Outputs.Outputs!, new NodeServerStepReport(count_Stored, count_Refused, "SharedDataWriter"));
                 }
 
                 count_Stored += await StoreAsync(directory, nodeSolarBatchItem, cancellationToken);
             }
 
             Serilog.Modify.Log("{Type}: workflow {WorkflowId} stored {Count} results, {Refused} were refused", nameof(NodeStoreSolarRadiationServerStep), workflowId, count_Stored, count_Refused);
-            return result_Outputs;
+            return new NodeServerStepResult(result_Outputs.Outputs!, new NodeServerStepReport(count_Stored, count_Refused));
         }
 
         // Keeps the results that belong to the tile of their job and hold possible values, and counts the others.

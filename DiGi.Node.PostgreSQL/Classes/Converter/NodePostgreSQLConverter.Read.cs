@@ -78,10 +78,18 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="count">The maximum number of jobs to read.</param>
         /// <param name="graceEndsAt">The end of the grace after a start of the server, before which no claim reads as interrupted, or null.</param>
         /// <param name="nodeJobStatus">The status to keep, as it reads now; null keeps every job.</param>
+        /// <param name="isStandalone">The answer whether only jobs that belong to no workflow are read.</param>
         /// <param name="commandTimeout">The timeout of the command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>The jobs, newest first; an empty list when there is none or the table is missing, or null when it could not be read or without a connection.</returns>
-        public async Task<List<DiGi.Node.Classes.NodeJob>?> NodeJobsAsync(int userId, int count = 100, DateTimeOffset? graceEndsAt = null, DiGi.Node.Enums.NodeJobStatus? nodeJobStatus = null, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public async Task<List<DiGi.Node.Classes.NodeJob>?> NodeJobsAsync(
+            int userId,
+            int count = 100,
+            DateTimeOffset? graceEndsAt = null,
+            DiGi.Node.Enums.NodeJobStatus? nodeJobStatus = null,
+            bool isStandalone = false,
+            int commandTimeout = 30,
+            CancellationToken cancellationToken = default)
         {
             await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
             if (npgsqlConnection is null)
@@ -90,7 +98,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await DiGi.Node.PostgreSQL.Query.NodeJobsAsync(npgsqlConnection, userId, count, graceEndsAt, nodeJobStatus, commandTimeout, cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeJobsAsync(npgsqlConnection, userId, count, graceEndsAt, nodeJobStatus, isStandalone, commandTimeout, cancellationToken);
         }
 
         /// <summary>

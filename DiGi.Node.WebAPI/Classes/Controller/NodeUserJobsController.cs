@@ -159,6 +159,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// </summary>
         /// <param name="state">A <see cref="NodeJobStatus"/> to list only the jobs in it, or nothing for all.</param>
         /// <param name="take">How many at most; 50 by default, never over 200.</param>
+        /// <param name="standalone">True to list only the jobs that belong to no workflow, as a page does that lists workflows of its own.</param>
         /// <param name="cancellationToken">The token that cancels the request.</param>
         /// <returns>200 with a <see cref="NodeJobsResult"/>; 400 for an unknown state; 401 without a session or a <c>node.read</c> token; 503 when the service is off or the database does not answer.</returns>
         [HttpGet("", Name = $"{nameof(NodeUserJobsController)}_{nameof(GetAsync)}")]
@@ -167,7 +168,7 @@ namespace DiGi.Node.WebAPI.Classes
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
-        public async Task<IActionResult> GetAsync([FromQuery] int? state = null, [FromQuery] int? take = null, CancellationToken cancellationToken = default)
+        public async Task<IActionResult> GetAsync([FromQuery] int? state = null, [FromQuery] int? take = null, [FromQuery] bool? standalone = null, CancellationToken cancellationToken = default)
         {
             NodeUserResult? nodeUserResult = await ReaderAsync(cancellationToken);
             if (nodeUserResult is null)
@@ -194,7 +195,7 @@ namespace DiGi.Node.WebAPI.Classes
 
             int count = Math.Clamp(take ?? DiGi.Node.Constants.Limit.DefaultTake, 1, DiGi.Node.Constants.Limit.MaxTake);
 
-            List<NodeJob>? nodeJobs = await nodePostgreSQLConverter.NodeJobsAsync(nodeUser.UserId, count, nodeServiceState.NodeStartupGrace.EndsAt, nodeJobStatus, cancellationToken: cancellationToken);
+            List<NodeJob>? nodeJobs = await nodePostgreSQLConverter.NodeJobsAsync(nodeUser.UserId, count, nodeServiceState.NodeStartupGrace.EndsAt, nodeJobStatus, standalone == true, cancellationToken: cancellationToken);
             if (nodeJobs is null)
             {
                 return Unavailable();

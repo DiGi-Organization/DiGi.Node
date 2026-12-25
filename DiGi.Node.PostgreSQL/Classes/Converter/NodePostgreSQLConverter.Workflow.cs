@@ -91,10 +91,18 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="stepId">The step.</param>
         /// <param name="nodeJobReason">Why it failed, or Undefined when it succeeded.</param>
         /// <param name="outputs">The ids of the artifacts of each output. Null without a reason means that the step was stopped and waits again.</param>
+        /// <param name="nodeServerStepReport">What the step did with what the machines sent, or null; kept only for a step that succeeded.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>The status of the workflow, or Undefined when nothing was stored.</returns>
-        public async Task<NodeWorkflowAdvanceResult> CompleteNodeServerStepAsync(Guid workflowId, string stepId, NodeJobReason nodeJobReason, IReadOnlyDictionary<string, List<string>>? outputs, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public async Task<NodeWorkflowAdvanceResult> CompleteNodeServerStepAsync(
+            Guid workflowId,
+            string stepId,
+            NodeJobReason nodeJobReason,
+            IReadOnlyDictionary<string, List<string>>? outputs,
+            NodeServerStepReport? nodeServerStepReport = null,
+            int commandTimeout = 30,
+            CancellationToken cancellationToken = default)
         {
             await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
             if (npgsqlConnection is null)
@@ -103,7 +111,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await DiGi.Node.PostgreSQL.Modify.CompleteNodeServerStepAsync(npgsqlConnection, workflowId, stepId, nodeJobReason, outputs, commandTimeout, cancellationToken);
+            return await DiGi.Node.PostgreSQL.Modify.CompleteNodeServerStepAsync(npgsqlConnection, workflowId, stepId, nodeJobReason, outputs, nodeServerStepReport, commandTimeout, cancellationToken);
         }
 
         /// <summary>

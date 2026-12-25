@@ -22,10 +22,19 @@ namespace DiGi.Node.PostgreSQL
         /// <param name="stepId">The step.</param>
         /// <param name="nodeJobReason">Why it failed, or Undefined when it succeeded.</param>
         /// <param name="outputs">The ids of the artifacts of each output; the account must hold all of them. Null without a reason means that the step was stopped and waits again.</param>
+        /// <param name="nodeServerStepReport">What the step did with what the machines sent, or null; kept only for a step that succeeded.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>The status of the workflow, or Undefined when the workflow or the step had ended already and nothing was stored.</returns>
-        public static async Task<NodeWorkflowAdvanceResult> CompleteNodeServerStepAsync(this NpgsqlConnection? npgsqlConnection, Guid workflowId, string stepId, NodeJobReason nodeJobReason, IReadOnlyDictionary<string, List<string>>? outputs, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        public static async Task<NodeWorkflowAdvanceResult> CompleteNodeServerStepAsync(
+            this NpgsqlConnection? npgsqlConnection,
+            Guid workflowId,
+            string stepId,
+            NodeJobReason nodeJobReason,
+            IReadOnlyDictionary<string, List<string>>? outputs,
+            NodeServerStepReport? nodeServerStepReport = null,
+            int commandTimeout = 30,
+            CancellationToken cancellationToken = default)
         {
             if (npgsqlConnection is null)
             {
@@ -55,7 +64,7 @@ namespace DiGi.Node.PostgreSQL
 
             NodeWorkflowStepStatus nodeWorkflowStepStatus = isStopped ? NodeWorkflowStepStatus.Waiting : nodeJobReason == NodeJobReason.Undefined ? NodeWorkflowStepStatus.Succeeded : NodeWorkflowStepStatus.Failed;
             string commandText = $@"
-                UPDATE {Constants.TableName.WorkflowStep} SET status = @status, outputs = @outputs, total_count = CASE WHEN @outputs IS NULL THEN total_count ELSE 1 END
+                UPDATE {Constants.TableName.WorkflowStep} SET status = @status, outputs = @outputs, report = @report, total_count = CASE WHEN @outputs IS NULL THEN total_count ELSE 1 END
                 WHERE workflow_id = @workflow_id AND step_id = @step_id AND status < 10;";
 
             await using (NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection))
@@ -65,6 +74,7 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("step_id", NpgsqlDbType.Text) { Value = stepId });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("status", NpgsqlDbType.Smallint) { Value = (short)nodeWorkflowStepStatus });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("outputs", NpgsqlDbType.Jsonb) { Value = nodeWorkflowStepStatus == NodeWorkflowStepStatus.Succeeded ? JsonSerializer.Serialize(outputs) : DBNull.Value });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("report", NpgsqlDbType.Jsonb) { Value = nodeWorkflowStepStatus == NodeWorkflowStepStatus.Succeeded && nodeServerStepReport is not null ? Core.Convert.ToSystem_String(nodeServerStepReport) : DBNull.Value });
                 if (await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken) == 0)
                 {
                     return new NodeWorkflowAdvanceResult(NodeWorkflowStatus.Undefined);
