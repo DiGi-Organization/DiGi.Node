@@ -39,6 +39,15 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(StoppedAt))]
         private readonly DateTimeOffset? stoppedAt;
 
+        [JsonInclude, JsonPropertyName(nameof(MemoryLimitMiB))]
+        private readonly int? memoryLimitMiB;
+
+        [JsonInclude, JsonPropertyName(nameof(MemoryPeakMiB))]
+        private readonly int? memoryPeakMiB;
+
+        [JsonInclude, JsonPropertyName(nameof(MemoryMeasureCount))]
+        private readonly int memoryMeasureCount;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeAdminPackage"/> class.
         /// </summary>
@@ -51,6 +60,9 @@ namespace DiGi.Node.Classes
         /// <param name="createdAt">The time it was published.</param>
         /// <param name="disabledAt">The time it was withdrawn, or null while it is not.</param>
         /// <param name="stoppedAt">The time the operator stopped it, or null when the operator never did.</param>
+        /// <param name="memoryLimitMiB">The memory a job of the package may use by its manifest, or null when it is unknown.</param>
+        /// <param name="memoryPeakMiB">The 95th percentile of the peak memory of the runs of a system package, or null without a measured run.</param>
+        /// <param name="memoryMeasureCount">The runs that percentile is from.</param>
         public NodeAdminPackage(
             Guid id,
             string? name,
@@ -60,9 +72,15 @@ namespace DiGi.Node.Classes
             NodeUser? owner,
             DateTimeOffset? createdAt,
             DateTimeOffset? disabledAt,
-            DateTimeOffset? stoppedAt)
+            DateTimeOffset? stoppedAt,
+            int? memoryLimitMiB = null,
+            int? memoryPeakMiB = null,
+            int memoryMeasureCount = 0)
             : base()
         {
+            this.memoryLimitMiB = memoryLimitMiB;
+            this.memoryPeakMiB = memoryPeakMiB;
+            this.memoryMeasureCount = memoryMeasureCount;
             this.id = id;
             this.name = name;
             this.version = version;
@@ -92,6 +110,9 @@ namespace DiGi.Node.Classes
                 createdAt = nodeAdminPackage.createdAt;
                 disabledAt = nodeAdminPackage.disabledAt;
                 stoppedAt = nodeAdminPackage.stoppedAt;
+                memoryLimitMiB = nodeAdminPackage.memoryLimitMiB;
+                memoryPeakMiB = nodeAdminPackage.memoryPeakMiB;
+                memoryMeasureCount = nodeAdminPackage.memoryMeasureCount;
             }
         }
 
@@ -157,5 +178,23 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public DateTimeOffset? StoppedAt => stoppedAt;
+
+        /// <summary>
+        /// Gets the memory a job of the package may use by its manifest (<c>limits.memoryMiB</c>), or null when it is unknown.
+        /// </summary>
+        [JsonIgnore]
+        public int? MemoryLimitMiB => memoryLimitMiB;
+
+        /// <summary>
+        /// Gets the 95th percentile of the peak memory of the runs of a system package, over all accounts, or null without a measured run (25 §2).
+        /// </summary>
+        [JsonIgnore]
+        public int? MemoryPeakMiB => memoryPeakMiB;
+
+        /// <summary>
+        /// Gets the number of runs <see cref="MemoryPeakMiB"/> is from.
+        /// </summary>
+        [JsonIgnore]
+        public int MemoryMeasureCount => memoryMeasureCount;
     }
 }

@@ -17,16 +17,21 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(LogLines))]
         private readonly List<string>? logLines;
 
+        [JsonInclude, JsonPropertyName(nameof(MemoryRerun))]
+        private readonly NodeMemoryRerun? memoryRerun;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeJobDetailsResult"/> class.
         /// </summary>
         /// <param name="nodeJob">The job.</param>
         /// <param name="logLines">The last log lines.</param>
-        public NodeJobDetailsResult(NodeJob? nodeJob, IEnumerable<string>? logLines)
+        /// <param name="memoryRerun">Whether the job can be run again with more memory, for a job that needed more than it had, or null.</param>
+        public NodeJobDetailsResult(NodeJob? nodeJob, IEnumerable<string>? logLines, NodeMemoryRerun? memoryRerun = null)
             : base()
         {
             this.nodeJob = Core.Query.Clone(nodeJob);
             this.logLines = logLines is null ? null : [.. logLines];
+            this.memoryRerun = Core.Query.Clone(memoryRerun);
         }
 
         /// <summary>
@@ -40,6 +45,7 @@ namespace DiGi.Node.Classes
             {
                 nodeJob = Core.Query.Clone(nodeJobDetailsResult.nodeJob);
                 logLines = nodeJobDetailsResult.logLines is null ? null : [.. nodeJobDetailsResult.logLines];
+                memoryRerun = Core.Query.Clone(nodeJobDetailsResult.memoryRerun);
             }
         }
 
@@ -63,5 +69,11 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public List<string>? LogLines => logLines is null ? null : [.. logLines];
+
+        /// <summary>
+        /// Gets whether the job can be run again with more memory, or null when it did not fail for lack of it.
+        /// </summary>
+        [JsonIgnore]
+        public NodeMemoryRerun? MemoryRerun => Core.Query.Clone(memoryRerun);
     }
 }

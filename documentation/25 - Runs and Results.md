@@ -92,6 +92,14 @@ A **trial** is the same workflow with a few elements of its first `map` step, 3 
 - A trial counts as a workflow in every limit and carries the badge "Trial". A workflow without a `map` step has no trial.
 - If a trial element fails, the page shows the failure first and asks before everything is run.
 
+**As built** (DiGi-Organization/DiGi.Node#21):
+
+- A trial is `trial: true` of `POST node/user/workflows`. It exists when the first `map` step runs over the output of a server source that can give a few elements, today the tiles of `server.gis.buildingtiles`. A step over a
+  collection of artifacts has none, and the request answers 400.
+- A single script run counts as one unit. A time range needs three finished jobs of the same package name and version.
+- The time divides the measured processor time by the threads a machine would grant. A script that uses few of its threads is therefore estimated **too short**, and jobs that were all granted the same number of threads do not show it.
+- The estimate is stored in `node.job.estimate` and `node.workflow.estimate`. A trial has none of its own.
+
 ### 3.4 AI models
 - A model's request for a run carries the estimate in its card ([19 §5](19%20-%20AI%20Permissions.md#5-asking)): "118 tiles, about 2 h on Studio workstation". The server computes it, never the model.
 - **A trial is a run** for the permissions. An answer for a trial is not an answer for the full run; the full run asks again unless a rule allows it.

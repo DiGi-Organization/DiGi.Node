@@ -19,7 +19,8 @@ Derived
 ↳ [NodeBuildingTilesServerStep](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep 'DiGi\.Node\.WebAPI\.Classes\.NodeBuildingTilesServerStep')  
 ↳ [NodeEPWServerStep](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeEPWServerStep 'DiGi\.Node\.WebAPI\.Classes\.NodeEPWServerStep')  
 ↳ [NodeResultServerStep](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeResultServerStep 'DiGi\.Node\.WebAPI\.Classes\.NodeResultServerStep')  
-↳ [NodeStoreSolarRadiationServerStep](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeStoreSolarRadiationServerStep 'DiGi\.Node\.WebAPI\.Classes\.NodeStoreSolarRadiationServerStep')
+↳ [NodeStoreSolarRadiationServerStep](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeStoreSolarRadiationServerStep 'DiGi\.Node\.WebAPI\.Classes\.NodeStoreSolarRadiationServerStep')  
+↳ [INodeSourceServerStep](DiGi.Node.WebAPI.Interfaces.md#DiGi.Node.WebAPI.Interfaces.INodeSourceServerStep 'DiGi\.Node\.WebAPI\.Interfaces\.INodeSourceServerStep')
 ### Properties
 
 <a name='DiGi.Node.WebAPI.Interfaces.INodeServerStep.PackageManifest'></a>
@@ -75,6 +76,51 @@ Says that the time is over, or that the workflow or the service was stopped\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeServerStepResult](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServerStepResult 'DiGi\.Node\.WebAPI\.Classes\.NodeServerStepResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The outputs, or why it failed\.
+
+<a name='DiGi.Node.WebAPI.Interfaces.INodeSourceServerStep'></a>
+
+## INodeSourceServerStep Interface
+
+A server step whose output a mapped step runs over, which can say beforehand how much that is \(25 §3\.2\) and can give only the few elements of a trial run \(25 §3\.3\)\.
+
+Its [ExecuteAsync\(NodeServerStepContext, CancellationToken\)](DiGi.Node.WebAPI.Interfaces.md#DiGi.Node.WebAPI.Interfaces.INodeServerStep.ExecuteAsync(DiGi.Node.WebAPI.Classes.NodeServerStepContext,System.Threading.CancellationToken) 'DiGi\.Node\.WebAPI\.Interfaces\.INodeServerStep\.ExecuteAsync\(DiGi\.Node\.WebAPI\.Classes\.NodeServerStepContext, System\.Threading\.CancellationToken\)') gives a trial's elements only when the context says the run is a trial, the same ones every time for the same parameters.
+
+```csharp
+public interface INodeSourceServerStep : DiGi.Node.WebAPI.Interfaces.INodeServerStep
+```
+
+Derived  
+↳ [NodeBuildingTilesServerStep](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep 'DiGi\.Node\.WebAPI\.Classes\.NodeBuildingTilesServerStep')
+
+Implements [INodeServerStep](DiGi.Node.WebAPI.Interfaces.md#DiGi.Node.WebAPI.Interfaces.INodeServerStep 'DiGi\.Node\.WebAPI\.Interfaces\.INodeServerStep')
+### Methods
+
+<a name='DiGi.Node.WebAPI.Interfaces.INodeSourceServerStep.CountAsync(string,System.Threading.CancellationToken)'></a>
+
+## INodeSourceServerStep\.CountAsync\(string, CancellationToken\) Method
+
+Counts the elements and units a run with these parameters would have, with the same selection as the run itself and without reading what makes them large\.
+
+```csharp
+System.Threading.Tasks.Task<DiGi.Node.WebAPI.Classes.NodeSourceCount?> CountAsync(string parametersJson, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Interfaces.INodeSourceServerStep.CountAsync(string,System.Threading.CancellationToken).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The parameters of the step\.
+
+<a name='DiGi.Node.WebAPI.Interfaces.INodeSourceServerStep.CountAsync(string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeSourceCount](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSourceCount 'DiGi\.Node\.WebAPI\.Classes\.NodeSourceCount')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The count, or null when the parameters are not valid\.
 
 <a name='DiGi.Node.WebAPI.Interfaces.INodeWebAPIObject'></a>
 

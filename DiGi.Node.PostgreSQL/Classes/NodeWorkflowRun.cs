@@ -23,6 +23,8 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="nodeId">The machine, when the target is one machine.</param>
         /// <param name="nodeJobCreator">Who started it.</param>
         /// <param name="packageSha256s">The package of each step, by the id of the step.</param>
+        /// <param name="isTrial">True for a trial run.</param>
+        /// <param name="nodeRunEstimate">What was estimated before the start, or null.</param>
         public NodeWorkflowRun(
             Guid id,
             NodeUser nodeUser,
@@ -33,7 +35,9 @@ namespace DiGi.Node.PostgreSQL.Classes
             NodeJobTarget nodeJobTarget,
             Guid? nodeId,
             NodeJobCreator nodeJobCreator,
-            IReadOnlyDictionary<string, string>? packageSha256s = null)
+            IReadOnlyDictionary<string, string>? packageSha256s = null,
+            bool isTrial = false,
+            NodeRunEstimate? nodeRunEstimate = null)
         {
             Id = id;
             NodeUser = nodeUser;
@@ -45,6 +49,8 @@ namespace DiGi.Node.PostgreSQL.Classes
             NodeId = nodeId;
             CreatedBy = nodeJobCreator;
             PackageSha256s = packageSha256s ?? new Dictionary<string, string>();
+            IsTrial = isTrial;
+            Estimate = nodeRunEstimate;
         }
 
         /// <summary>
@@ -96,5 +102,9 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// Gets the package of each step, by the id of the step.
         /// </summary>
         public IReadOnlyDictionary<string, string> PackageSha256s { get; }
+
+        public bool IsTrial { get; }
+
+        public NodeRunEstimate? Estimate { get; }
     }
 }

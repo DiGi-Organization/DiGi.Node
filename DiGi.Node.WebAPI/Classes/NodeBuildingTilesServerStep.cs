@@ -9,6 +9,7 @@ using DiGi.Node.PostgreSQL.Classes;
 using DiGi.Node.WebAPI.Interfaces;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Threading;
@@ -21,7 +22,7 @@ namespace DiGi.Node.WebAPI.Classes
     /// <para>The tiles are read one after the other, so only one is in memory. The same data gives the same artifacts, so a step that starts again after a restart stores nothing twice.</para>
     /// <para>It reads what the routes <c>gis/building2d</c>, <c>gis/buildingmodel</c>, <c>gis/buildingsolarradiation</c> and <c>gis/epwfile</c> give to everybody without an account, so there is no permission to check. When one of them asks for a permission, this step has to ask the same for <see cref="NodeServerStepContext.UserId"/>.</para>
     /// </summary>
-    public class NodeBuildingTilesServerStep : INodeServerStep
+    public class NodeBuildingTilesServerStep : INodeSourceServerStep
     {
         private const string name = "tiles";
 
@@ -81,8 +82,21 @@ namespace DiGi.Node.WebAPI.Classes
         /// </summary>
         public TimeSpan Timeout => TimeSpan.FromMinutes(60);
 
+        /// <inheritdoc/>
+        public async Task<NodeSourceCount?> CountAsync(string parametersJson, CancellationToken cancellationToken)
+        {
+            if (Create.NodeBuildingTilesParameters(parametersJson) is not NodeBuildingTilesParameters nodeBuildingTilesParameters)
+            {
+                return null;
+            }
+
+            (List<(int CountyId, Dictionary<string, List<double>> Radii_ByReference)> tiles, _, _) = await TilesAsync(nodeBuildingTilesParameters, cancellationToken);
+
+            return new NodeSourceCount(tiles.Count, tiles.Sum(x => (long)x.Radii_ByReference.Count));
+        }
+
         /// <summary>
-        /// Reads the tiles and stores each.
+        /// Reads the tiles and stores each; for a trial run only a few of them, one small, one middle and one large.
         /// </summary>
         /// <param name="nodeServerStepContext">What it works on.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
@@ -95,33 +109,17 @@ namespace DiGi.Node.WebAPI.Classes
                 return new NodeServerStepResult(NodeJobReason.ParametersRefused);
             }
 
-            if (building2DPostgreSQLConverter is null || buildingModelPostgreSQLConverter is null || buildingSolarRadiationPostgreSQLConverter is null || ePWFilePostgreSQLConverter is null)
-            {
-                throw new InvalidOperationException("The server has no GIS data: the extension gis is not loaded or has no connection.");
-            }
-
             const int solverVersion = GIS.Analytical.Solar.Constants.Default.SolarSolverVersion;
-            List<(int Id, double X, double Y)> ePWFileLocations = await ePWFilePostgreSQLConverter.GetEPWFileLocationsAsync(cancellationToken: cancellationToken) ?? throw new InvalidOperationException("The weather stations could not be read.");
+
+            ThrowIfNoData();
 
             // The whole walk first, which reads no model: a run that is too large or has several weather stations ends before it costs anything.
-            SortedSet<int> ePWFileIds = [];
-            List<(int CountyId, Dictionary<string, List<double>> Radii_ByReference)> tiles = [];
-            foreach (int countyId in nodeBuildingTilesParameters.CountyIds)
+            (List<(int CountyId, Dictionary<string, List<double>> Radii_ByReference)> tiles, SortedSet<int> ePWFileIds, List<(int Id, double X, double Y)> ePWFileLocations) = await TilesAsync(nodeBuildingTilesParameters, cancellationToken);
+            if (nodeServerStepContext.IsTrial)
             {
-                List<Building2DCentroid> building2DCentroids = await building2DPostgreSQLConverter.GetBuilding2DCentroidsByCountyIdAsync(countyId, cancellationToken: cancellationToken) ?? throw new InvalidOperationException("The buildings could not be read.");
-                if (building2DCentroids.Count == 0)
-                {
-                    Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "{Type}: county part {CountyId} of workflow {WorkflowId} has no buildings", nameof(NodeBuildingTilesServerStep), countyId, nodeServerStepContext.WorkflowId);
-                    continue;
-                }
-
-                ePWFileIds.UnionWith(ePWFileLocations.EPWFileIds(building2DCentroids));
-
-                Dictionary<string, List<double>> radii_ByReference = await buildingSolarRadiationPostgreSQLConverter.PendingSolarRadiiAsync(building2DCentroids, countyId, nodeBuildingTilesParameters.Radii, solverVersion, nodeBuildingTilesParameters.SkipExisting, cancellationToken: cancellationToken) ?? throw new InvalidOperationException("The stored results could not be read.");
-                foreach (List<string> references in building2DCentroids.Where(x => x.Reference is not null && radii_ByReference.ContainsKey(x.Reference)).SolarSolveTiles(nodeBuildingTilesParameters.TileSize, nodeBuildingTilesParameters.BuildingCountMax) ?? [])
-                {
-                    tiles.Add((countyId, references.ToDictionary(x => x, x => radii_ByReference[x])));
-                }
+                long trialElements = (await nodePostgreSQLConverter.NodeSettingResultsAsync(nodeServerStepContext.UserId, cancellationToken: cancellationToken))?.Find(x => x.Key == "trial.elements")?.Value ?? throw new InvalidOperationException("The settings could not be read.");
+                List<long> unitCounts = [.. tiles.Select(x => (long)x.Radii_ByReference.Count)];
+                tiles = [.. DiGi.Node.Query.NodeTrialElements(unitCounts, (int)trialElements).Select(x => tiles[x])];
             }
 
             if (tiles.Count == 0)
@@ -188,6 +186,46 @@ namespace DiGi.Node.WebAPI.Classes
                 Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "{Type}: workflow {WorkflowId} needs one weather station and its buildings have {Count} ({EPWFileIds})", nameof(NodeBuildingTilesServerStep), nodeServerStepContext.WorkflowId, ePWFileIds_Refused.Count, string.Join(", ", ePWFileIds_Refused.Select(x => x.ToString(CultureInfo.InvariantCulture))));
                 return new NodeServerStepResult(NodeJobReason.ParametersRefused);
             }
+        }
+
+        [MemberNotNull(nameof(building2DPostgreSQLConverter), nameof(buildingModelPostgreSQLConverter), nameof(buildingSolarRadiationPostgreSQLConverter), nameof(ePWFilePostgreSQLConverter))]
+        private void ThrowIfNoData()
+        {
+            if (building2DPostgreSQLConverter is null || buildingModelPostgreSQLConverter is null || buildingSolarRadiationPostgreSQLConverter is null || ePWFilePostgreSQLConverter is null)
+            {
+                throw new InvalidOperationException("The server has no GIS data: the extension gis is not loaded or has no connection.");
+            }
+        }
+
+        // The tiles a run would have, with their buildings and radii, and the weather stations of their county parts. The count and the run take them from here, so the two cannot disagree (25 §3.2). No model is read.
+        private async Task<(List<(int CountyId, Dictionary<string, List<double>> Radii_ByReference)> Tiles, SortedSet<int> EPWFileIds, List<(int Id, double X, double Y)> EPWFileLocations)> TilesAsync(NodeBuildingTilesParameters nodeBuildingTilesParameters, CancellationToken cancellationToken)
+        {
+            ThrowIfNoData();
+
+            const int solverVersion = GIS.Analytical.Solar.Constants.Default.SolarSolverVersion;
+            List<(int Id, double X, double Y)> ePWFileLocations = await ePWFilePostgreSQLConverter.GetEPWFileLocationsAsync(cancellationToken: cancellationToken) ?? throw new InvalidOperationException("The weather stations could not be read.");
+
+            SortedSet<int> ePWFileIds = [];
+            List<(int CountyId, Dictionary<string, List<double>> Radii_ByReference)> tiles = [];
+            foreach (int countyId in nodeBuildingTilesParameters.CountyIds)
+            {
+                List<Building2DCentroid> building2DCentroids = await building2DPostgreSQLConverter.GetBuilding2DCentroidsByCountyIdAsync(countyId, cancellationToken: cancellationToken) ?? throw new InvalidOperationException("The buildings could not be read.");
+                if (building2DCentroids.Count == 0)
+                {
+                    Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "{Type}: county part {CountyId} has no buildings", nameof(NodeBuildingTilesServerStep), countyId);
+                    continue;
+                }
+
+                ePWFileIds.UnionWith(ePWFileLocations.EPWFileIds(building2DCentroids));
+
+                Dictionary<string, List<double>> radii_ByReference = await buildingSolarRadiationPostgreSQLConverter.PendingSolarRadiiAsync(building2DCentroids, countyId, nodeBuildingTilesParameters.Radii, solverVersion, nodeBuildingTilesParameters.SkipExisting, cancellationToken: cancellationToken) ?? throw new InvalidOperationException("The stored results could not be read.");
+                foreach (List<string> references in building2DCentroids.Where(x => x.Reference is not null && radii_ByReference.ContainsKey(x.Reference)).SolarSolveTiles(nodeBuildingTilesParameters.TileSize, nodeBuildingTilesParameters.BuildingCountMax) ?? [])
+                {
+                    tiles.Add((countyId, references.ToDictionary(x => x, x => radii_ByReference[x])));
+                }
+            }
+
+            return (tiles, ePWFileIds, ePWFileLocations);
         }
     }
 }

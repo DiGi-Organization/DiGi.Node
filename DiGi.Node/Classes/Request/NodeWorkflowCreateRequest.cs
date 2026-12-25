@@ -33,6 +33,9 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(Reason))]
         private readonly string? reason;
 
+        [JsonInclude, JsonPropertyName(nameof(Trial))]
+        private readonly bool trial;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeWorkflowCreateRequest"/> class.
         /// </summary>
@@ -43,7 +46,8 @@ namespace DiGi.Node.Classes
         /// <param name="nodeId">The machine, when the target is one machine.</param>
         /// <param name="requestId">An id of the request; a repeat answers the workflow it already created.</param>
         /// <param name="reason">The model's own words on why it asks, or null; only an AI model sends it.</param>
-        public NodeWorkflowCreateRequest(string? name, string? version, string? parametersJson, NodeJobTarget nodeJobTarget, Guid? nodeId, Guid requestId, string? reason = null)
+        /// <param name="trial">True to run only a trial.</param>
+        public NodeWorkflowCreateRequest(string? name, string? version, string? parametersJson, NodeJobTarget nodeJobTarget, Guid? nodeId, Guid requestId, string? reason = null, bool trial = false)
             : base()
         {
             this.name = name;
@@ -53,6 +57,7 @@ namespace DiGi.Node.Classes
             this.nodeId = nodeId;
             this.requestId = requestId;
             this.reason = reason;
+            this.trial = trial;
         }
 
         /// <summary>
@@ -71,6 +76,7 @@ namespace DiGi.Node.Classes
                 nodeId = nodeWorkflowCreateRequest.nodeId;
                 requestId = nodeWorkflowCreateRequest.requestId;
                 reason = nodeWorkflowCreateRequest.reason;
+                trial = nodeWorkflowCreateRequest.trial;
             }
         }
 
@@ -124,5 +130,11 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public string? Reason => reason;
+
+        /// <summary>
+        /// Gets whether only a trial is asked for: a few elements of the first mapped step, and nothing written to shared data (25 §3.3).
+        /// </summary>
+        [JsonIgnore]
+        public bool Trial => trial;
     }
 }

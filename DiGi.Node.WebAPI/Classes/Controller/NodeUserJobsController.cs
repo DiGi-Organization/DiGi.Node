@@ -151,7 +151,7 @@ namespace DiGi.Node.WebAPI.Classes
                 return nodeErrorContentResult;
             }
 
-            return await InsertAsync(nodeUser, nodeJobCreator.Value, nodeRunCaller.AccessTokenIdentity, nodeJobCreateRequest.Reason, nodeJobCreateRequest.PackageId, nodeJobTarget, nodeJobCreateRequest.NodeId, nodeJobCreateRequest.InputJson, nodeJobCreateRequest.RequestId, null, cancellationToken);
+            return await InsertAsync(nodeUser, nodeJobCreator.Value, nodeRunCaller.AccessTokenIdentity, nodeJobCreateRequest.Reason, nodeJobCreateRequest.PackageId, nodeJobTarget, nodeJobCreateRequest.NodeId, nodeJobCreateRequest.InputJson, nodeJobCreateRequest.RequestId, null, null, cancellationToken);
         }
 
         /// <summary>
@@ -249,7 +249,13 @@ namespace DiGi.Node.WebAPI.Classes
                 return Unavailable();
             }
 
-            return Content(Core.Convert.ToSystem_String(new NodeJobDetailsResult(nodeJob, logLines))!, "application/json");
+            NodeMemoryRerun? nodeMemoryRerun = null;
+            if (nodeJob.Status == NodeJobStatus.Failed && nodeJob.Reason == NodeJobReason.MemoryLimit && await nodePostgreSQLConverter.NodeJobWorkflowIdAsync(id, cancellationToken: cancellationToken) is null)
+            {
+                nodeMemoryRerun = await MemoryRerunAsync(nodeJob, nodeUser.UserId, cancellationToken);
+            }
+
+            return Content(Core.Convert.ToSystem_String(new NodeJobDetailsResult(nodeJob, logLines, nodeMemoryRerun))!, "application/json");
         }
 
         /// <summary>
@@ -344,6 +350,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <summary>
         /// Runs an expired, failed or cancelled job again with the same input, continuing from its checkpoint (04 §6).
         /// <para>When its version of the script is disabled, the answer is 409 with the newest one; sending that as <c>packageId</c> starts it from the beginning (D102).</para>
+        /// <para>With <c>memoryLimitMiB</c> the new job may use more memory than the manifest's limit, up to its signed upper end; 400 above it, for a user's package, or when no machine gives a job that much (25 §2, D126). Without it the job keeps the limit it had, for the same package.</para>
         /// </summary>
         /// <param name="id">The job to run again.</param>
         /// <param name="jsonObject">A <see cref="NodeJobRerunRequest"/>, or an empty object.</param>
@@ -424,7 +431,44 @@ namespace DiGi.Node.WebAPI.Classes
                 }
             }
 
-            return await InsertAsync(nodeUser, nodeJobCreator.Value, null, null, packageId, nodeJob.Target, nodeJob.NodeId, nodeJob.InputJson, nodeJobRerunRequest.RequestId, nodeJob.Id, cancellationToken);
+            int? memoryLimitMiB = nodeJobRerunRequest.MemoryLimitMiB ?? (packageId == nodeJob.PackageId ? nodeJob.MemoryLimitMiB : null);
+            if (nodeJobRerunRequest.MemoryLimitMiB is int memoryMiB_Request)
+            {
+                NodePackage? nodePackage = await nodePostgreSQLConverter.NodePackageAsync(packageId, nodeUser.UserId, cancellationToken: cancellationToken);
+                if (nodePackage is null)
+                {
+                    return Create.NodeErrorContentResult(StatusCodes.Status404NotFound, DiGi.Node.Constants.NodeErrorCode.NotFound, "There is no such script.");
+                }
+
+                PackageLimits? packageLimits = nodePackage.Manifest?.Limits;
+                int? memoryMiB_Max = nodePackage.Manifest?.Trust == PackageTrust.System ? packageLimits?.MemoryMaxMiB : null;
+                if (memoryMiB_Max is null)
+                {
+                    return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "This script cannot be given more memory.");
+                }
+
+                if (memoryMiB_Request < packageLimits!.MemoryMiB || memoryMiB_Request > memoryMiB_Max)
+                {
+                    return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, $"memoryLimitMiB must be from {packageLimits.MemoryMiB} to {memoryMiB_Max}.");
+                }
+            }
+
+            return await InsertAsync(nodeUser, nodeJobCreator.Value, null, null, packageId, nodeJob.Target, nodeJob.NodeId, nodeJob.InputJson, nodeJobRerunRequest.RequestId, nodeJob.Id, memoryLimitMiB, cancellationToken);
+        }
+
+        // Whether a job that needed more memory than it had can be run again with more, on the machines the new job may go to.
+        private async Task<NodeMemoryRerun?> MemoryRerunAsync(NodeJob nodeJob, int userId, CancellationToken cancellationToken)
+        {
+            NodePackage? nodePackage = await nodePostgreSQLConverter.NodePackageAsync(nodeJob.PackageId, userId, cancellationToken: cancellationToken);
+            List<NodeUserMachineResult>? nodeUserMachineResults = await nodePostgreSQLConverter.NodeUserMachineResultsAsync(userId, nodeServiceState.NodeStartupGrace.EndsAt, cancellationToken: cancellationToken);
+            if (nodePackage?.Manifest is not PackageManifest packageManifest || nodeUserMachineResults is null)
+            {
+                return null;
+            }
+
+            (List<NodeUserMachineResult> nodeUserMachineResults_Possible, _) = PossibleMachines(nodeUserMachineResults, packageManifest, nodeJob.Target, nodeJob.NodeId);
+
+            return DiGi.Node.Create.NodeMemoryRerun(nodeJob.MemoryLimitMiB ?? packageManifest.Limits?.MemoryMiB ?? 0, packageManifest.Trust == PackageTrust.System ? packageManifest.Limits?.MemoryMaxMiB : null, nodeUserMachineResults_Possible.Select(x => x.Node.Budget?.MemoryMiB ?? 0));
         }
 
         private static NodeErrorContentResult NotFoundJob()
@@ -599,6 +643,7 @@ namespace DiGi.Node.WebAPI.Classes
             string? inputJson,
             Guid? requestId,
             Guid? resumeFromJobId,
+            int? memoryLimitMiB,
             CancellationToken cancellationToken)
         {
             if (inputJson is null)
@@ -622,6 +667,7 @@ namespace DiGi.Node.WebAPI.Classes
             List<Guid> nodeIds = [];
             List<Guid> preferredNodeIds = [];
             PackageManifest? packageManifest_Run = null;
+            NodeRunEstimate? nodeRunEstimate = null;
             NodePermissionAction nodePermissionAction = nodeJobTarget == NodeJobTarget.OwnNodes ? NodePermissionAction.RunOnOwnMachines : NodePermissionAction.RunOnSharedMachines;
 
             if (!repeated)
@@ -674,12 +720,31 @@ namespace DiGi.Node.WebAPI.Classes
                     return nodeErrorContentResult_Machine;
                 }
 
+                if (memoryLimitMiB > packageManifest?.Limits?.MemoryMiB && !nodeUserMachineResults_Possible.Exists(x => x.Node.Budget?.MemoryMiB >= memoryLimitMiB))
+                {
+                    return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, $"No machine the job may go to gives a job {memoryLimitMiB} MiB. Raise the memory budget of one of them in DiGi Node.");
+                }
+
+                if (memoryLimitMiB > packageManifest?.Limits?.MemoryMiB)
+                {
+                    nodeUserMachineResults_Possible = [.. nodeUserMachineResults_Possible.Where(x => x.Node.Budget?.MemoryMiB >= memoryLimitMiB)];
+                }
+
                 if (nodeJobTarget == NodeJobTarget.Node && nodeUserMachineResults_Possible.TrueForAll(x => x.Role == NodeAccessRole.Owner))
                 {
                     nodePermissionAction = NodePermissionAction.RunOnOwnMachines;
                 }
 
                 nodeIds = [.. nodeUserMachineResults_Possible.Select(x => x.Node.Id)];
+
+                // What the run is expected to need, stored with it so the details can say "estimated, took" (25 §3.2). Without three finished jobs there is nothing to store.
+                List<NodeRunMeasure>? nodeRunMeasures = await nodePostgreSQLConverter.NodeRunMeasuresAsync(nodeUser.UserId, packageManifest?.Name, packageManifest?.Version, cancellationToken: cancellationToken);
+                if (nodeRunMeasures?.Count >= DiGi.Node.Constants.Estimate.MeasureCountMin)
+                {
+                    DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
+                    List<NodeRunMachine> nodeRunMachines = nodeUserMachineResults_Possible.NodeRunMachines(packageManifest, nodeJobTarget, nodeId, nodeServiceState.NodeStatusOptions(nodeSettingResults, dateTimeOffset), nodeHeartbeatSignal, dateTimeOffset);
+                    nodeRunEstimate = DiGi.Node.Query.NodeRunEstimate([new NodeRunStep(1, 1, null, nodeRunMeasures, nodeRunMachines)]);
+                }
 
                 // A head start exists only where the server chooses the machine (D57).
                 if (nodeJobTarget != NodeJobTarget.Node)
@@ -689,7 +754,7 @@ namespace DiGi.Node.WebAPI.Classes
                 }
             }
 
-            NodeJob nodeJob = new(Guid.NewGuid(), nodeUser.UserId, nodeUser.Email, packageId, null, nodeJobTarget, nodeId, requestId, null, null, inputJson, null, NodeJobStatus.Queued, NodeJobReason.Undefined, null, null, null, 0, null, 0, null, null, null, null, null, null, null, null, false);
+            NodeJob nodeJob = new(Guid.NewGuid(), nodeUser.UserId, nodeUser.Email, packageId, null, nodeJobTarget, nodeId, requestId, null, null, inputJson, memoryLimitMiB, NodeJobStatus.Queued, NodeJobReason.Undefined, null, null, null, 0, null, 0, null, null, null, null, null, null, null, null, false, estimate: nodeRunEstimate);
 
             NodeAiRun? nodeAiRun = nodeJobCreator == DiGi.Node.Enums.NodeJobCreator.User
                 ? null

@@ -87,6 +87,39 @@ public static System.Collections.Generic.List<DiGi.Node.Classes.CapabilityRoute>
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[CapabilityRoute](DiGi.Node.Classes.md#DiGi.Node.Classes.CapabilityRoute 'DiGi\.Node\.Classes\.CapabilityRoute')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 The routes\.
 
+<a name='DiGi.Node.Create.NodeMemoryRerun(int,System.Nullable_int_,System.Collections.Generic.IEnumerable_int_)'></a>
+
+## Create\.NodeMemoryRerun\(int, Nullable\<int\>, IEnumerable\<int\>\) Method
+
+Says whether a job that needed more memory can be run again: with twice its limit, at most the signed upper end, when one of the machines gives a job that much \(25 §2, D126\)\.
+
+```csharp
+public static DiGi.Node.Classes.NodeMemoryRerun? NodeMemoryRerun(int memoryMiB, System.Nullable<int> memoryMaxMiB, System.Collections.Generic.IEnumerable<int>? budgetMemoryMiBs);
+```
+#### Parameters
+
+<a name='DiGi.Node.Create.NodeMemoryRerun(int,System.Nullable_int_,System.Collections.Generic.IEnumerable_int_).memoryMiB'></a>
+
+`memoryMiB` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The limit the job had, in MiB\.
+
+<a name='DiGi.Node.Create.NodeMemoryRerun(int,System.Nullable_int_,System.Collections.Generic.IEnumerable_int_).memoryMaxMiB'></a>
+
+`memoryMaxMiB` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The upper end of the signed manifest, or null when the script has none or is a user's\.
+
+<a name='DiGi.Node.Create.NodeMemoryRerun(int,System.Nullable_int_,System.Collections.Generic.IEnumerable_int_).budgetMemoryMiBs'></a>
+
+`budgetMemoryMiBs` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The memory each machine the job may go to gives its jobs, in MiB\.
+
+#### Returns
+[NodeMemoryRerun](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMemoryRerun 'DiGi\.Node\.Classes\.NodeMemoryRerun')  
+The answer, or null when the limit of the job is not known\.
+
 <a name='DiGi.Node.Create.NodeNotificationPreferences()'></a>
 
 ## Create\.NodeNotificationPreferences\(\) Method
@@ -116,6 +149,51 @@ public static DiGi.Node.Classes.NodePermissionSettings NodePermissionSettings();
 #### Returns
 [NodePermissionSettings](DiGi.Node.Classes.md#DiGi.Node.Classes.NodePermissionSettings 'DiGi\.Node\.Classes\.NodePermissionSettings')  
 The mode Ask me, with no rule and the default limits\.
+
+<a name='DiGi.Node.Create.NodeRunMachine(string,System.Nullable_int_,DiGi.Node.Classes.NodeBudget,DiGi.Node.Classes.PackageManifest,System.Nullable_int_)'></a>
+
+## Create\.NodeRunMachine\(string, Nullable\<int\>, NodeBudget, PackageManifest, Nullable\<int\>\) Method
+
+Counts what a free machine does with the jobs of one step: the threads it would grant each, as the claim does, and how many it runs at once within its budget \(25 §3\.2\)\.
+
+```csharp
+public static DiGi.Node.Classes.NodeRunMachine? NodeRunMachine(string? name, System.Nullable<int> speedSingle, DiGi.Node.Classes.NodeBudget? nodeBudget, DiGi.Node.Classes.PackageManifest? packageManifest, System.Nullable<int> memoryLimitMiB=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.Create.NodeRunMachine(string,System.Nullable_int_,DiGi.Node.Classes.NodeBudget,DiGi.Node.Classes.PackageManifest,System.Nullable_int_).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the machine\.
+
+<a name='DiGi.Node.Create.NodeRunMachine(string,System.Nullable_int_,DiGi.Node.Classes.NodeBudget,DiGi.Node.Classes.PackageManifest,System.Nullable_int_).speedSingle'></a>
+
+`speedSingle` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+Its single\-thread score, or null when it was not measured\.
+
+<a name='DiGi.Node.Create.NodeRunMachine(string,System.Nullable_int_,DiGi.Node.Classes.NodeBudget,DiGi.Node.Classes.PackageManifest,System.Nullable_int_).nodeBudget'></a>
+
+`nodeBudget` [NodeBudget](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeBudget 'DiGi\.Node\.Classes\.NodeBudget')
+
+What the machine gives jobs\.
+
+<a name='DiGi.Node.Create.NodeRunMachine(string,System.Nullable_int_,DiGi.Node.Classes.NodeBudget,DiGi.Node.Classes.PackageManifest,System.Nullable_int_).packageManifest'></a>
+
+`packageManifest` [PackageManifest](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageManifest 'DiGi\.Node\.Classes\.PackageManifest')
+
+The package of the step\.
+
+<a name='DiGi.Node.Create.NodeRunMachine(string,System.Nullable_int_,DiGi.Node.Classes.NodeBudget,DiGi.Node.Classes.PackageManifest,System.Nullable_int_).memoryLimitMiB'></a>
+
+`memoryLimitMiB` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+A raised memory limit of the job, or null for the limit of the package\.
+
+#### Returns
+[NodeRunMachine](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunMachine 'DiGi\.Node\.Classes\.NodeRunMachine')  
+The machine, or null when it was not measured or takes no job of the package\.
 
 <a name='DiGi.Node.Create.NodeSettingDefinitions()'></a>
 
@@ -1579,6 +1657,31 @@ The speed score of the machine, or null when it has no score yet; a faster machi
 [&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')  
 The sort key \(NoRank, Default, Fit, Availability, Shared, Queued, Speed\), ordered ascending\.
 
+<a name='DiGi.Node.Query.NodeRunEstimate(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunStep_)'></a>
+
+## Query\.NodeRunEstimate\(this IEnumerable\<NodeRunStep\>\) Method
+
+Estimates a run from the caller's own finished jobs, the amount of work and the free machines \(25 §3\.2, D127\)\.
+
+Each finished job gives one value of work per unit without the speed of its machine: `cpu_seconds × speed_single / units`. A step takes `units × work / Σ(speed_single × threads)` over the machines that get its jobs, the fastest first. The range goes from the 25th to the 75th percentile, and covers both when jobs with other granted threads disagree; steps run one after another, so their times add up. The bounds are rounded to 5 minutes under an hour and 10 minutes above.
+
+A step whose work is not counted, such as a single script, takes its elements as its units.
+
+```csharp
+public static DiGi.Node.Classes.NodeRunEstimate? NodeRunEstimate(this System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeRunStep>? nodeRunSteps);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeRunEstimate(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeRunStep_).nodeRunSteps'></a>
+
+`nodeRunSteps` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeRunStep](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunStep 'DiGi\.Node\.Classes\.NodeRunStep')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The steps the machines run\.
+
+#### Returns
+[NodeRunEstimate](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunEstimate 'DiGi\.Node\.Classes\.NodeRunEstimate')  
+The estimate, without a range when a step has fewer than three finished jobs, no free machine or an unknown amount; null when no step runs on a machine\.
+
 <a name='DiGi.Node.Query.NodeSettingConflict(System.Collections.Generic.IReadOnlyDictionary_string,long_)'></a>
 
 ## Query\.NodeSettingConflict\(IReadOnlyDictionary\<string,long\>\) Method
@@ -1866,6 +1969,35 @@ The same as a share of the disk, `artifacts.floorPercent`; the larger one counts
 #### Returns
 [NodeStorageState](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeStorageState 'DiGi\.Node\.Enums\.NodeStorageState')  
 The state\. What lies exactly on a limit is still within it\.
+
+<a name='DiGi.Node.Query.NodeTrialElements(thisSystem.Collections.Generic.IReadOnlyList_long_,int)'></a>
+
+## Query\.NodeTrialElements\(this IReadOnlyList\<long\>, int\) Method
+
+Picks the elements of a trial run by their number of units: the smallest, the largest and evenly between them, so three are one small, one middle and one large \(25 §3\.3\)\.
+
+The choice depends only on the units and their order, so a second trial of the same run takes the same elements.
+
+```csharp
+public static System.Collections.Generic.List<int> NodeTrialElements(this System.Collections.Generic.IReadOnlyList<long>? unitCounts, int count);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeTrialElements(thisSystem.Collections.Generic.IReadOnlyList_long_,int).unitCounts'></a>
+
+`unitCounts` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+The units of each element, in the order of the elements\.
+
+<a name='DiGi.Node.Query.NodeTrialElements(thisSystem.Collections.Generic.IReadOnlyList_long_,int).count'></a>
+
+`count` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+How many to pick; one takes the middle one\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The indexes of the picked elements, ascending; all of them when there are no more than asked for\.
 
 <a name='DiGi.Node.Query.NodeWorkflowArtifactIds(string,string)'></a>
 

@@ -83,7 +83,7 @@ namespace DiGi.Node.PostgreSQL
             if (nodeJob.RequestId is Guid requestId)
             {
                 string commandText_Request = $@"
-                    SELECT id, package_id = @package_id AND target = @target AND node_id IS NOT DISTINCT FROM @node_id AND input = @input
+                    SELECT id, package_id = @package_id AND target = @target AND node_id IS NOT DISTINCT FROM @node_id AND input = @input AND memory_limit_mib IS NOT DISTINCT FROM @memory_limit_mib
                     FROM {Constants.TableName.Job}
                     WHERE user_id = @user_id AND request_id = @request_id;";
 
@@ -95,6 +95,7 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("target", NpgsqlDbType.Smallint) { Value = (short)nodeJob.Target });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("node_id", NpgsqlDbType.Uuid) { Value = (object?)nodeJob.NodeId ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("input", NpgsqlDbType.Jsonb) { Value = nodeJob.InputJson });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("memory_limit_mib", NpgsqlDbType.Integer) { Value = (object?)nodeJob.MemoryLimitMiB ?? DBNull.Value });
 
                 await using NpgsqlDataReader npgsqlDataReader = await npgsqlCommand.ExecuteReaderAsync(cancellationToken);
                 if (await npgsqlDataReader.ReadAsync(cancellationToken))
@@ -138,7 +139,7 @@ namespace DiGi.Node.PostgreSQL
                     {DiGi.Node.PostgreSQL.Query.NodeActiveCountCondition()},
                     {DiGi.Node.PostgreSQL.Query.NodeHourCountCondition()},
                     EXISTS (SELECT 1 FROM {Constants.TableName.Package} WHERE id = @package_id AND disabled_at IS NULL AND (owner_user_id IS NULL OR owner_user_id = @user_id)),
-                    EXISTS (SELECT 1 FROM {Constants.TableName.Package} WHERE id = @package_id AND (@memory_limit_mib IS NULL OR @memory_limit_mib <= COALESCE(memory_max_mib, memory_limit_mib))),
+                    EXISTS (SELECT 1 FROM {Constants.TableName.Package} WHERE id = @package_id AND (@memory_limit_mib IS NULL OR @memory_limit_mib <= CASE WHEN trust = {(int)PackageTrust.System} THEN COALESCE(memory_max_mib, memory_limit_mib) ELSE memory_limit_mib END)),
                     @node_id IS NULL OR EXISTS (SELECT 1 FROM {Constants.TableName.NodeAccess} a JOIN {Constants.TableName.Node} n ON n.id = a.node_id
                         WHERE a.node_id = @node_id AND a.user_id = @user_id AND a.accepted_at IS NOT NULL AND a.revoked_at IS NULL AND n.revoked_at IS NULL);";
 
@@ -183,9 +184,9 @@ namespace DiGi.Node.PostgreSQL
             }
 
             string commandText = $@"
-                INSERT INTO {Constants.TableName.Job} (id, user_id, email, package_id, target, node_id, request_id, created_by, access_token_id, input, status, memory_limit_mib, resume_from_job_id, permission, allowed_node_ids, checkpoint)
+                INSERT INTO {Constants.TableName.Job} (id, user_id, email, package_id, target, node_id, request_id, created_by, access_token_id, input, status, memory_limit_mib, resume_from_job_id, permission, allowed_node_ids, estimate, checkpoint)
                 VALUES (@id, @user_id, @email, @package_id, @target, @node_id,
-                    @request_id, @created_by, @access_token_id, @input, @status, @memory_limit_mib, @resume_from_job_id, @permission, @allowed_node_ids,
+                    @request_id, @created_by, @access_token_id, @input, @status, @memory_limit_mib, @resume_from_job_id, @permission, @allowed_node_ids, @estimate,
                     (SELECT checkpoint FROM {Constants.TableName.Job} WHERE id = @resume_from_job_id AND user_id = @user_id AND package_id = @package_id));";
 
             await using (NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection, npgsqlTransaction))
@@ -206,6 +207,7 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("permission", NpgsqlDbType.Jsonb) { Value = (object?)(nodeJobPermission is null ? null : Core.Convert.ToSystem_String(nodeJobPermission)) ?? DBNull.Value });
                 // The machines a model's "any" target covers are fixed with the answer: one paired or shared later never gets the job (19 §4).
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("allowed_node_ids", NpgsqlDbType.Array | NpgsqlDbType.Uuid) { Value = nodeAiRun is null || nodeJob.Target == NodeJobTarget.Node ? DBNull.Value : nodeAiRun.NodeIds.ToArray() });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("estimate", NpgsqlDbType.Jsonb) { Value = (object?)(nodeJob.Estimate is null ? null : Core.Convert.ToSystem_String(nodeJob.Estimate)) ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("memory_limit_mib", NpgsqlDbType.Integer) { Value = (object?)nodeJob.MemoryLimitMiB ?? DBNull.Value });
                 await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
             }

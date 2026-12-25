@@ -6473,6 +6473,51 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeEvent](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeevent 'DiGi\.Node\.Classes\.NodeEvent')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The answer of the database operation, or its answer without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeRunMeasuresAsync(int,string,string,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeRunMeasuresAsync\(int, string, string, int, CancellationToken\) Method
+
+Reads what the account's own finished jobs of a package and version measured, the newest first \(25 §3\.2\)\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.Classes.NodeRunMeasure>?> NodeRunMeasuresAsync(int userId, string? name, string? version, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeRunMeasuresAsync(int,string,string,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeRunMeasuresAsync(int,string,string,int,System.Threading.CancellationToken).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the package\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeRunMeasuresAsync(int,string,string,int,System.Threading.CancellationToken).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the package\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeRunMeasuresAsync(int,string,string,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeRunMeasuresAsync(int,string,string,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeRunMeasure](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderunmeasure 'DiGi\.Node\.Classes\.NodeRunMeasure')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The measures, or null without a connection\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeRunPermissionActionAsync(int,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.NodeRunPermissionActionAsync\(int, NodeJobTarget, Nullable\<Guid\>, int, CancellationToken\) Method
@@ -6972,66 +7017,72 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeWorkflowDetailsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeworkflowdetailsresult 'DiGi\.Node\.Classes\.NodeWorkflowDetailsResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The workflow, or null when there is none\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken)'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,int,System.Threading.CancellationToken)'></a>
 
-## NodePostgreSQLConverter\.NodeWorkflowIdByRequestIdAsync\(int, Guid, string, string, string, NodeJobTarget, Nullable\<Guid\>, int, CancellationToken\) Method
+## NodePostgreSQLConverter\.NodeWorkflowIdByRequestIdAsync\(int, Guid, string, string, string, NodeJobTarget, Nullable\<Guid\>, bool, int, CancellationToken\) Method
 
 Looks for the workflow an earlier request with the same id made\.
 
 ```csharp
-public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeWorkflowInsertResult?> NodeWorkflowIdByRequestIdAsync(int userId, System.Guid requestId, string? name, string? version, string? parametersJson, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeWorkflowInsertResult?> NodeWorkflowIdByRequestIdAsync(int userId, System.Guid requestId, string? name, string? version, string? parametersJson, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, bool isTrial=false, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).userId'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,int,System.Threading.CancellationToken).userId'></a>
 
 `userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The account\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).requestId'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,int,System.Threading.CancellationToken).requestId'></a>
 
 `requestId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The id of the request\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).name'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,int,System.Threading.CancellationToken).name'></a>
 
 `name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name of the workflow asked for\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).version'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,int,System.Threading.CancellationToken).version'></a>
 
 `version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The version of the workflow asked for\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).parametersJson'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,int,System.Threading.CancellationToken).parametersJson'></a>
 
 `parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The values of the parameters\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).nodeJobTarget'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,int,System.Threading.CancellationToken).nodeJobTarget'></a>
 
 `nodeJobTarget` [DiGi\.Node\.Enums\.NodeJobTarget](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobtarget 'DiGi\.Node\.Enums\.NodeJobTarget')
 
 Which machines may run its jobs\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).nodeId'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,int,System.Threading.CancellationToken).nodeId'></a>
 
 `nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The machine, when the target is one machine\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).commandTimeout'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,int,System.Threading.CancellationToken).isTrial'></a>
+
+`isTrial` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True when a trial run was asked for\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The timeout of a command in seconds\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(int,System.Guid,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -9206,40 +9257,46 @@ public class NodeServerStepStartResult
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeServerStepStartResult
 ### Constructors
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepStartResult.NodeServerStepStartResult(int,DiGi.Node.Enums.NodeJobReason,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__)'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepStartResult.NodeServerStepStartResult(int,DiGi.Node.Enums.NodeJobReason,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool)'></a>
 
-## NodeServerStepStartResult\(int, NodeJobReason, string, IReadOnlyDictionary\<string,List\<string\>\>\) Constructor
+## NodeServerStepStartResult\(int, NodeJobReason, string, IReadOnlyDictionary\<string,List\<string\>\>, bool\) Constructor
 
 Initializes a new instance of the [NodeServerStepStartResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeServerStepStartResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeServerStepStartResult') class\.
 
 ```csharp
-public NodeServerStepStartResult(int userId, DiGi.Node.Enums.NodeJobReason nodeJobReason, string parametersJson, System.Collections.Generic.IReadOnlyDictionary<string,System.Collections.Generic.List<string>> inputs);
+public NodeServerStepStartResult(int userId, DiGi.Node.Enums.NodeJobReason nodeJobReason, string parametersJson, System.Collections.Generic.IReadOnlyDictionary<string,System.Collections.Generic.List<string>> inputs, bool isTrial=false);
 ```
 #### Parameters
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepStartResult.NodeServerStepStartResult(int,DiGi.Node.Enums.NodeJobReason,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__).userId'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepStartResult.NodeServerStepStartResult(int,DiGi.Node.Enums.NodeJobReason,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool).userId'></a>
 
 `userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The account that owns the workflow\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepStartResult.NodeServerStepStartResult(int,DiGi.Node.Enums.NodeJobReason,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__).nodeJobReason'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepStartResult.NodeServerStepStartResult(int,DiGi.Node.Enums.NodeJobReason,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool).nodeJobReason'></a>
 
 `nodeJobReason` [DiGi\.Node\.Enums\.NodeJobReason](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobreason 'DiGi\.Node\.Enums\.NodeJobReason')
 
 Why the step cannot run, or Undefined\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepStartResult.NodeServerStepStartResult(int,DiGi.Node.Enums.NodeJobReason,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__).parametersJson'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepStartResult.NodeServerStepStartResult(int,DiGi.Node.Enums.NodeJobReason,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool).parametersJson'></a>
 
 `parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The parameters of the step\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepStartResult.NodeServerStepStartResult(int,DiGi.Node.Enums.NodeJobReason,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__).inputs'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepStartResult.NodeServerStepStartResult(int,DiGi.Node.Enums.NodeJobReason,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool).inputs'></a>
 
 `inputs` [System\.Collections\.Generic\.IReadOnlyDictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')
 
 The ids of the artifacts of each input, in their order\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepStartResult.NodeServerStepStartResult(int,DiGi.Node.Enums.NodeJobReason,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool).isTrial'></a>
+
+`isTrial` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True when the workflow is a trial run\.
 ### Properties
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepStartResult.Inputs'></a>
@@ -10942,76 +10999,88 @@ public class NodeWorkflowRun
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeWorkflowRun
 ### Constructors
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_)'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_,bool,DiGi.Node.Classes.NodeRunEstimate)'></a>
 
-## NodeWorkflowRun\(Guid, NodeUser, Nullable\<Guid\>, NodeWorkflow, string, string, NodeJobTarget, Nullable\<Guid\>, NodeJobCreator, IReadOnlyDictionary\<string,string\>\) Constructor
+## NodeWorkflowRun\(Guid, NodeUser, Nullable\<Guid\>, NodeWorkflow, string, string, NodeJobTarget, Nullable\<Guid\>, NodeJobCreator, IReadOnlyDictionary\<string,string\>, bool, NodeRunEstimate\) Constructor
 
 Initializes a new instance of the [NodeWorkflowRun](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun 'DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowRun') class\.
 
 ```csharp
-public NodeWorkflowRun(System.Guid id, DiGi.Node.Classes.NodeUser nodeUser, System.Nullable<System.Guid> requestId, DiGi.Node.Classes.NodeWorkflow nodeWorkflow, string definitionSha256, string parametersJson, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, DiGi.Node.Enums.NodeJobCreator nodeJobCreator, System.Collections.Generic.IReadOnlyDictionary<string,string>? packageSha256s=null);
+public NodeWorkflowRun(System.Guid id, DiGi.Node.Classes.NodeUser nodeUser, System.Nullable<System.Guid> requestId, DiGi.Node.Classes.NodeWorkflow nodeWorkflow, string definitionSha256, string parametersJson, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, DiGi.Node.Enums.NodeJobCreator nodeJobCreator, System.Collections.Generic.IReadOnlyDictionary<string,string>? packageSha256s=null, bool isTrial=false, DiGi.Node.Classes.NodeRunEstimate? nodeRunEstimate=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_).id'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_,bool,DiGi.Node.Classes.NodeRunEstimate).id'></a>
 
 `id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The id of the workflow\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_).nodeUser'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_,bool,DiGi.Node.Classes.NodeRunEstimate).nodeUser'></a>
 
 `nodeUser` [DiGi\.Node\.Classes\.NodeUser](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuser 'DiGi\.Node\.Classes\.NodeUser')
 
 The account that started it\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_).requestId'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_,bool,DiGi.Node.Classes.NodeRunEstimate).requestId'></a>
 
 `requestId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The id of the request, or null\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_).nodeWorkflow'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_,bool,DiGi.Node.Classes.NodeRunEstimate).nodeWorkflow'></a>
 
 `nodeWorkflow` [DiGi\.Node\.Classes\.NodeWorkflow](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeworkflow 'DiGi\.Node\.Classes\.NodeWorkflow')
 
 The definition\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_).definitionSha256'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_,bool,DiGi.Node.Classes.NodeRunEstimate).definitionSha256'></a>
 
 `definitionSha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The SHA\-256 of the signed definition\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_).parametersJson'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_,bool,DiGi.Node.Classes.NodeRunEstimate).parametersJson'></a>
 
 `parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The values of the parameters as a JSON object\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_).nodeJobTarget'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_,bool,DiGi.Node.Classes.NodeRunEstimate).nodeJobTarget'></a>
 
 `nodeJobTarget` [DiGi\.Node\.Enums\.NodeJobTarget](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobtarget 'DiGi\.Node\.Enums\.NodeJobTarget')
 
 Which machines may run its jobs\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_).nodeId'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_,bool,DiGi.Node.Classes.NodeRunEstimate).nodeId'></a>
 
 `nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The machine, when the target is one machine\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_).nodeJobCreator'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_,bool,DiGi.Node.Classes.NodeRunEstimate).nodeJobCreator'></a>
 
 `nodeJobCreator` [DiGi\.Node\.Enums\.NodeJobCreator](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobcreator 'DiGi\.Node\.Enums\.NodeJobCreator')
 
 Who started it\.
 
-<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_).packageSha256s'></a>
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_,bool,DiGi.Node.Classes.NodeRunEstimate).packageSha256s'></a>
 
 `packageSha256s` [System\.Collections\.Generic\.IReadOnlyDictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')
 
 The package of each step, by the id of the step\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_,bool,DiGi.Node.Classes.NodeRunEstimate).isTrial'></a>
+
+`isTrial` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True for a trial run\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.NodeWorkflowRun(System.Guid,DiGi.Node.Classes.NodeUser,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeWorkflow,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Enums.NodeJobCreator,System.Collections.Generic.IReadOnlyDictionary_string,string_,bool,DiGi.Node.Classes.NodeRunEstimate).nodeRunEstimate'></a>
+
+`nodeRunEstimate` [DiGi\.Node\.Classes\.NodeRunEstimate](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderunestimate 'DiGi\.Node\.Classes\.NodeRunEstimate')
+
+What was estimated before the start, or null\.
 ### Properties
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun.CreatedBy'></a>

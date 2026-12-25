@@ -15,12 +15,14 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="nodeJobReason">Why the step cannot run, or Undefined.</param>
         /// <param name="parametersJson">The parameters of the step.</param>
         /// <param name="inputs">The ids of the artifacts of each input, in their order.</param>
-        public NodeServerStepStartResult(int userId, NodeJobReason nodeJobReason, string parametersJson, IReadOnlyDictionary<string, List<string>> inputs)
+        /// <param name="isTrial">True when the workflow is a trial run.</param>
+        public NodeServerStepStartResult(int userId, NodeJobReason nodeJobReason, string parametersJson, IReadOnlyDictionary<string, List<string>> inputs, bool isTrial = false)
         {
             UserId = userId;
             Reason = nodeJobReason;
             ParametersJson = parametersJson;
             Inputs = inputs;
+            IsTrial = isTrial;
         }
 
         /// <summary>
@@ -42,5 +44,7 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// Gets the ids of the artifacts of each input, in their order.
         /// </summary>
         public IReadOnlyDictionary<string, List<string>> Inputs { get; }
+
+        public bool IsTrial { get; }
     }
 }

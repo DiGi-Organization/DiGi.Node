@@ -50,7 +50,7 @@ namespace DiGi.Node.PostgreSQL
             await npgsqlConnection.LockNodeAccountAsync(userId, commandTimeout, cancellationToken);
 
             if (nodeWorkflowRun.RequestId is Guid requestId
-                && await npgsqlConnection.NodeWorkflowIdByRequestIdAsync(userId, requestId, nodeWorkflowRun.NodeWorkflow.Name, nodeWorkflowRun.NodeWorkflow.Version, nodeWorkflowRun.ParametersJson, nodeWorkflowRun.Target, nodeWorkflowRun.NodeId, commandTimeout, cancellationToken) is NodeWorkflowInsertResult nodeWorkflowInsertResult)
+                && await npgsqlConnection.NodeWorkflowIdByRequestIdAsync(userId, requestId, nodeWorkflowRun.NodeWorkflow.Name, nodeWorkflowRun.NodeWorkflow.Version, nodeWorkflowRun.ParametersJson, nodeWorkflowRun.Target, nodeWorkflowRun.NodeId, nodeWorkflowRun.IsTrial, commandTimeout, cancellationToken) is NodeWorkflowInsertResult nodeWorkflowInsertResult)
             {
                 return nodeWorkflowInsertResult;
             }
@@ -125,8 +125,8 @@ namespace DiGi.Node.PostgreSQL
 
             // The artifacts it is started with stay until it ends, however long that takes.
             string commandText = $@"
-                INSERT INTO {Constants.TableName.Workflow} (id, owner_user_id, owner_email, request_id, definition_hash, definition, parameters, input_artifacts, target, node_id, status, reserved_bytes, created_by, access_token_id, permission, allowed_node_ids)
-                VALUES (@id, @user_id, @email, @request_id, @definition_hash, @definition, @parameters, @input_artifacts, @target, @node_id, @status, @reserved_bytes, @created_by, @access_token_id, @permission, @allowed_node_ids);
+                INSERT INTO {Constants.TableName.Workflow} (id, owner_user_id, owner_email, request_id, definition_hash, definition, parameters, input_artifacts, target, node_id, status, reserved_bytes, created_by, access_token_id, permission, allowed_node_ids, trial, estimate)
+                VALUES (@id, @user_id, @email, @request_id, @definition_hash, @definition, @parameters, @input_artifacts, @target, @node_id, @status, @reserved_bytes, @created_by, @access_token_id, @permission, @allowed_node_ids, @trial, @estimate);
 
                 INSERT INTO {Constants.TableName.WorkflowStep} (workflow_id, step_id, package_hash, status)
                 SELECT @id, s.step_id, s.package_hash, @step_status FROM unnest(@step_ids, @package_hashes) AS s(step_id, package_hash);
@@ -140,6 +140,8 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("user_id", NpgsqlDbType.Integer) { Value = userId });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("email", NpgsqlDbType.Text) { Value = nodeWorkflowRun.NodeUser.Email });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("request_id", NpgsqlDbType.Uuid) { Value = (object?)nodeWorkflowRun.RequestId ?? DBNull.Value });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("trial", NpgsqlDbType.Boolean) { Value = nodeWorkflowRun.IsTrial });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("estimate", NpgsqlDbType.Jsonb) { Value = (object?)(nodeWorkflowRun.Estimate is null ? null : Core.Convert.ToSystem_String(nodeWorkflowRun.Estimate)) ?? DBNull.Value });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("definition_hash", NpgsqlDbType.Text) { Value = nodeWorkflowRun.DefinitionSha256 });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("definition", NpgsqlDbType.Jsonb) { Value = nodeWorkflowRun.NodeWorkflow.ToJsonObject()!.ToJsonString() });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("parameters", NpgsqlDbType.Jsonb) { Value = nodeWorkflowRun.ParametersJson });

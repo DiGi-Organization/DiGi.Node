@@ -105,6 +105,9 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(Permission))]
         private readonly NodeJobPermission? permission;
 
+        [JsonInclude, JsonPropertyName(nameof(Estimate))]
+        private readonly NodeRunEstimate? estimate;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeJob"/> class.
         /// </summary>
@@ -139,6 +142,7 @@ namespace DiGi.Node.Classes
         /// <param name="finishedLate">The answer whether the result arrived after the job had expired.</param>
         /// <param name="createdBy">Who asked for it.</param>
         /// <param name="permission">What the AI permissions answered, or null.</param>
+        /// <param name="estimate">What was estimated before the start, or null.</param>
         public NodeJob(
             Guid id,
             int userId,
@@ -170,9 +174,11 @@ namespace DiGi.Node.Classes
             DateTimeOffset? finishedAt,
             bool finishedLate,
             NodeJobCreator createdBy = NodeJobCreator.Undefined,
-            NodeJobPermission? permission = null)
+            NodeJobPermission? permission = null,
+            NodeRunEstimate? estimate = null)
             : base()
         {
+            this.estimate = Core.Query.Clone(estimate);
             this.id = id;
             this.userId = userId;
             this.email = email;
@@ -246,6 +252,7 @@ namespace DiGi.Node.Classes
                 finishedLate = nodeJob.finishedLate;
                 createdBy = nodeJob.createdBy;
                 permission = nodeJob.permission is null ? null : new NodeJobPermission(nodeJob.permission);
+                estimate = Core.Query.Clone(nodeJob.estimate);
             }
         }
 
@@ -257,6 +264,12 @@ namespace DiGi.Node.Classes
             : base(jsonObject)
         {
         }
+
+        /// <summary>
+        /// Gets what was estimated before the start, or null.
+        /// </summary>
+        [JsonIgnore]
+        public NodeRunEstimate? Estimate => Core.Query.Clone(estimate);
 
         /// <summary>
         /// Gets the id of the job.

@@ -183,6 +183,7 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="parametersJson">The values of the parameters.</param>
         /// <param name="nodeJobTarget">Which machines may run its jobs.</param>
         /// <param name="nodeId">The machine, when the target is one machine.</param>
+        /// <param name="isTrial">True when a trial run was asked for.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>Repeated or Conflict with the workflow, or null when there was none.</returns>
@@ -194,6 +195,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             string? parametersJson,
             NodeJobTarget nodeJobTarget,
             Guid? nodeId,
+            bool isTrial = false,
             int commandTimeout = 30,
             CancellationToken cancellationToken = default)
         {
@@ -204,7 +206,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await DiGi.Node.PostgreSQL.Query.NodeWorkflowIdByRequestIdAsync(npgsqlConnection, userId, requestId, name, version, parametersJson, nodeJobTarget, nodeId, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeWorkflowIdByRequestIdAsync(npgsqlConnection, userId, requestId, name, version, parametersJson, nodeJobTarget, nodeId, isTrial, commandTimeout, cancellationToken);
         }
 
         /// <summary>
@@ -325,6 +327,27 @@ namespace DiGi.Node.PostgreSQL.Classes
 
             await npgsqlConnection.OpenAsync(cancellationToken);
             return await DiGi.Node.PostgreSQL.Query.NodeJobWorkflowIdAsync(npgsqlConnection, jobId, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
+        }
+
+        /// <summary>
+        /// Reads what the account's own finished jobs of a package and version measured, the newest first (25 §3.2).
+        /// </summary>
+        /// <param name="userId">The account.</param>
+        /// <param name="name">The name of the package.</param>
+        /// <param name="version">The version of the package.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The measures, or null without a connection.</returns>
+        public async Task<List<NodeRunMeasure>?> NodeRunMeasuresAsync(int userId, string? name, string? version, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeRunMeasuresAsync(npgsqlConnection, userId, name, version, commandTimeout, cancellationToken);
         }
 
         /// <summary>

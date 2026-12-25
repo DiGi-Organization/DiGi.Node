@@ -44,6 +44,7 @@ namespace DiGi.Node.WebAPI
             serviceCollection.TryAddSingleton(serviceProvider => new NodePairingLimiter(serviceProvider.GetRequiredService<DiGi.WebAPI.Classes.ClientAddressOptions>(), serviceProvider.GetRequiredService<TimeProvider>()));
             serviceCollection.TryAddSingleton(serviceProvider => new NodeSessionLimiter(serviceProvider.GetRequiredService<DiGi.WebAPI.Classes.ClientAddressOptions>(), serviceProvider.GetRequiredService<TimeProvider>()));
             serviceCollection.TryAddSingleton(serviceProvider => new NodeSessionChallengeStore(serviceProvider.GetRequiredService<TimeProvider>()));
+            serviceCollection.TryAddSingleton(serviceProvider => new NodeEstimateLimiter(serviceProvider.GetRequiredService<TimeProvider>()));
             serviceCollection.TryAddSingleton(new NodeHeartbeatSignal());
             serviceCollection.TryAddSingleton(serviceProvider => new NodeSettingCache(serviceProvider.GetRequiredService<TimeProvider>()));
 

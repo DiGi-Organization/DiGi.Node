@@ -54,6 +54,12 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(Permission))]
         private readonly NodeJobPermission? permission;
 
+        [JsonInclude, JsonPropertyName(nameof(IsTrial))]
+        private readonly bool isTrial;
+
+        [JsonInclude, JsonPropertyName(nameof(Estimate))]
+        private readonly NodeRunEstimate? estimate;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeWorkflowResult"/> class.
         /// </summary>
@@ -71,6 +77,8 @@ namespace DiGi.Node.Classes
         /// <param name="finishedAt">When it ended, or null while it runs.</param>
         /// <param name="createdBy">Who asked for it.</param>
         /// <param name="permission">What the AI permissions answered, or null.</param>
+        /// <param name="isTrial">True for a trial run.</param>
+        /// <param name="estimate">What was estimated before the start, or null.</param>
         public NodeWorkflowResult(
             Guid id,
             string? name,
@@ -85,9 +93,13 @@ namespace DiGi.Node.Classes
             DateTimeOffset createdAt,
             DateTimeOffset? finishedAt,
             NodeJobCreator createdBy = NodeJobCreator.Undefined,
-            NodeJobPermission? permission = null)
+            NodeJobPermission? permission = null,
+            bool isTrial = false,
+            NodeRunEstimate? estimate = null)
             : base()
         {
+            this.isTrial = isTrial;
+            this.estimate = Core.Query.Clone(estimate);
             this.id = id;
             this.name = name;
             this.version = version;
@@ -127,6 +139,8 @@ namespace DiGi.Node.Classes
                 finishedAt = nodeWorkflowResult.finishedAt;
                 createdBy = nodeWorkflowResult.createdBy;
                 permission = nodeWorkflowResult.permission is null ? null : new NodeJobPermission(nodeWorkflowResult.permission);
+                isTrial = nodeWorkflowResult.isTrial;
+                estimate = Core.Query.Clone(nodeWorkflowResult.estimate);
             }
         }
 
@@ -222,5 +236,17 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public NodeJobPermission? Permission => permission is null ? null : new NodeJobPermission(permission);
+
+        /// <summary>
+        /// Gets whether it is a trial run: a few elements, and nothing written to shared data.
+        /// </summary>
+        [JsonIgnore]
+        public bool IsTrial => isTrial;
+
+        /// <summary>
+        /// Gets what was estimated before the start, or null.
+        /// </summary>
+        [JsonIgnore]
+        public NodeRunEstimate? Estimate => Core.Query.Clone(estimate);
     }
 }

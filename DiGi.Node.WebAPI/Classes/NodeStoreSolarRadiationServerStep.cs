@@ -89,6 +89,12 @@ namespace DiGi.Node.WebAPI.Classes
                 return result_Outputs;
             }
 
+            // A trial never writes shared data, whatever the account may: single tiles without a good check are of no use there (25 §3.3).
+            if (nodeServerStepContext.IsTrial)
+            {
+                return new NodeServerStepResult(result_Outputs.Outputs!, new NodeServerStepReport(0, 0, "Trial"));
+            }
+
             const int solverVersion = GIS.Analytical.Solar.Constants.Default.SolarSolverVersion;
             List<NodeServerStepSourceResult> nodeServerStepSourceResults = await nodePostgreSQLConverter.NodeServerStepSourceResultsAsync(workflowId, sha256s, cancellationToken: cancellationToken) ?? throw new InvalidOperationException("The jobs of the results could not be read.");
             HashSet<string> sha256s_Tile = await nodePostgreSQLConverter.NodeWorkflowStepArtifactsAsync(workflowId, DiGi.Node.Constants.ServerStep.GISBuildingTiles, cancellationToken: cancellationToken) ?? throw new InvalidOperationException("The tiles could not be read.");

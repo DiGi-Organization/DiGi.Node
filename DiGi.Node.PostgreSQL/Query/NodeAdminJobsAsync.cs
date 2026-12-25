@@ -32,7 +32,7 @@ namespace DiGi.Node.PostgreSQL
             string commandText = $@"
                 SELECT j.id, j.user_id, j.email, j.package_id, j.target, j.node_id, j.request_id, j.claimed_node_id, j.claim_id, NULL::text AS input, j.memory_limit_mib, j.status, j.reason,
                     j.progress_current, j.progress_total, NULL::text AS progress_message, j.attempts, NULL::text AS checkpoint, j.checkpoint_seq, NULL::text AS result, j.error_type, NULL::text AS error_message,
-                    j.claimed_at, j.interrupted_at, j.created_at, j.started_at, j.finished_at, j.finished_late, j.created_by, j.permission, j.workflow_id, now() AS now,
+                    j.claimed_at, j.interrupted_at, j.created_at, j.started_at, j.finished_at, j.finished_late, j.created_by, j.permission, j.estimate, j.workflow_id, now() AS now,
                     p.name AS package_name, p.version AS package_version, n.id AS machine_id, COALESCE(n.display_name, n.machine_name) AS admin_machine_name
                 FROM {Constants.TableName.Job} j
                 LEFT JOIN {Constants.TableName.Package} p ON p.id = j.package_id

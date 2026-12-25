@@ -692,6 +692,84 @@ public static readonly TimeSpan WorkflowStuck;
 #### Field Value
 [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
+<a name='DiGi.Node.Constants.Estimate'></a>
+
+## Estimate Class
+
+The fixed values of the estimate of a run \(25 §3\.2, D127\)\.
+
+```csharp
+public static class Estimate
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Estimate
+### Fields
+
+<a name='DiGi.Node.Constants.Estimate.DisagreementRatio'></a>
+
+## Estimate\.DisagreementRatio Field
+
+Claims with different granted threads disagree when the median work per unit of one group is this many times that of another; the range then covers both\.
+
+```csharp
+public const double DisagreementRatio = 1.25;
+```
+
+#### Field Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.Node.Constants.Estimate.LongStepSeconds'></a>
+
+## Estimate\.LongStepSeconds Field
+
+The step a bound of an hour or more is rounded to, in seconds\.
+
+```csharp
+public const int LongStepSeconds = 600;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Estimate.MeasureCountMax'></a>
+
+## Estimate\.MeasureCountMax Field
+
+The most finished jobs an estimate is made from, the newest\.
+
+```csharp
+public const int MeasureCountMax = 200;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Estimate.MeasureCountMin'></a>
+
+## Estimate\.MeasureCountMin Field
+
+The fewest finished jobs an estimate is made from\.
+
+```csharp
+public const int MeasureCountMin = 3;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Estimate.ShortStepSeconds'></a>
+
+## Estimate\.ShortStepSeconds Field
+
+The step a bound under an hour is rounded to, in seconds\.
+
+```csharp
+public const int ShortStepSeconds = 300;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Node.Constants.FileName'></a>
 
 ## FileName Class

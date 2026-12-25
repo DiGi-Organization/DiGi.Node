@@ -80,7 +80,7 @@ namespace DiGi.Node.PostgreSQL
                         }
                     }
 
-                    await using (NpgsqlCommand npgsqlCommand = new($"SELECT id, user_id, email, package_id, target, node_id, request_id, claimed_node_id, claim_id, NULL::text AS input, memory_limit_mib, status, reason, progress_current, progress_total, NULL::text AS progress_message, attempts, NULL::text AS checkpoint, checkpoint_seq, NULL::text AS result, error_type, NULL::text AS error_message, claimed_at, interrupted_at, created_at, started_at, finished_at, finished_late, created_by, permission, now() AS now FROM {Constants.TableName.Job} WHERE claimed_node_id = ANY (@node_ids) AND status IN ({status_Held});", npgsqlConnection))
+                    await using (NpgsqlCommand npgsqlCommand = new($"SELECT id, user_id, email, package_id, target, node_id, request_id, claimed_node_id, claim_id, NULL::text AS input, memory_limit_mib, status, reason, progress_current, progress_total, NULL::text AS progress_message, attempts, NULL::text AS checkpoint, checkpoint_seq, NULL::text AS result, error_type, NULL::text AS error_message, claimed_at, interrupted_at, created_at, started_at, finished_at, finished_late, created_by, permission, estimate, now() AS now FROM {Constants.TableName.Job} WHERE claimed_node_id = ANY (@node_ids) AND status IN ({status_Held});", npgsqlConnection))
                     {
                         npgsqlCommand.CommandTimeout = commandTimeout;
                         npgsqlCommand.Parameters.Add(new NpgsqlParameter("node_ids", NpgsqlDbType.Array | NpgsqlDbType.Uuid) { Value = nodeIds });

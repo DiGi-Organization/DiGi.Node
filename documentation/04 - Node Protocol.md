@@ -45,7 +45,7 @@ hand. Where this document and the classes differ, the classes are right.
 - **Counters of §8 per hour or minute,** the code lookups and the pairing lockout live in the memory of the one host process, so a restart starts them again.
 - **Publishing and releases:** the release public key is configuration, committed empty, so publishing is refused until the owner sets it. Without
   `release.json` in `ReleasesDirectory`, `GET node/releases/current` answers 404.
-- **Not built yet:** sharing (access, invitations, hand back from the web), `node/user/ai/…`, approve and deny, models, setups, estimates, workflows and the script routes.
+- **Not built yet:** sharing (access, invitations, hand back from the web), `node/user/ai/…`, approve and deny, models, setups, workflows and the script routes.
 - **Known limits:** a `canceled` that arrives after the job has returned to `Queued` answers 409 and its activity is not stored; the kill switch does not refuse `resume` of a job the
   machine already holds; the event feed pages forward only (`after`).
 
@@ -581,7 +581,8 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `GET node/user/events?after=&take=&nodeId=&jobId=&category=&before=` | **`node.read`**, without Security events (§6.1). `take` at most 200 (50 by default). The caller's activity feed, newest first ([17](17%20-%20User%20Information%20and%20Notifications.md)). The answer carries `Cursor`, to ask for newer events with `after`, and `OlderCursor`, to ask for older ones with `before`; it is null on the last page. `OlderCursor` is opaque (serial and event id, because events of one transaction share their time) and is passed back as it came, with the same filters; 400 for any other text |
 | `POST node/user/events/read` | `{ ids[] }` or `{ upTo }`: mark the caller's own events as read; other ids are ignored. A decision stays in the banner until it is resolved |
 | `GET node/user/notifications/preferences`, `POST node/user/notifications/preferences` | Where each category also goes; security cannot be muted ([17 §6](17%20-%20User%20Information%20and%20Notifications.md#6-preferences)) |
-| `POST node/user/jobs/{id}/rerun` | "Run again" for an `Expired`, `Failed` or `Canceled` job: a new job with the same input and `resumeFromJobId`. If its package version is disabled, the answer is 409 with the newest one; sending that as `packageId` starts it from the beginning, without a checkpoint (D102, [06 §5.1](06%20-%20Script%20Execution%20and%20Packages.md#51-how-long-old-versions-stay-usable-d102)) |
+| `POST node/user/jobs/{id}/rerun` | "Run again" for an `Expired`, `Failed` or `Canceled` job: a new job with the same input and `resumeFromJobId`. If its package version is disabled, the answer is 409 with the newest one; sending that as `packageId` starts it from the beginning, without a checkpoint (D102, [06 §5.1](06%20-%20Script%20Execution%20and%20Packages.md#51-how-long-old-versions-stay-usable-d102)). `memoryLimitMiB` runs it with more memory, between the package's limit and its signed upper end, else 400; `{id}` says what can be offered in `memoryRerun` ([25 §2](25%20-%20Runs%20and%20Results.md#2-run-again-with-more-memory-d126)) |
+| `POST node/user/estimates` `{ packageId?, workflow?, version?, parametersJson, target, nodeId? }` | **`node.run`**. What a run would need: amount of work, a time range from the caller's own finished jobs, the free machines counted and the expected transfer. It creates nothing; 429 over `estimates.maxPerHour` ([25 §3.2](25%20-%20Runs%20and%20Results.md#32-the-estimate)) |
 | `GET node/user/jobs?state=&take=&standalone=` | **`node.read`**. Jobs with progress, without their input, checkpoint and result, which `{id}` carries. `take` at most 200 (50 by default). `standalone=true` leaves out the jobs of workflows |
 | `GET node/user/jobs/{id}` | **`node.read`**. One job, with its last log lines and result |
 | `POST node/user/jobs/{id}/cancel` | **`node.run`** (phase 3). Cancel |
@@ -592,7 +593,7 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `GET node/releases/{fileName}`, `GET node/releases/keys` | Anonymous: the files of a release and the signed list of server keys ([09 §4](09%20-%20Installer%20and%20Updates.md#4-release-feed-where-updates-come-from)) |
 | `node/user/workflows…`, `node/user/artifacts…` | Workflows and artifacts: [18 §5.6](18%20-%20Workflows%20and%20Artifacts.md#56-routes), with the routes a step's job token uses for its inputs and outputs. Which of them a token may call: §6.1 |
 | `GET node/user/workflows/{id}/map?value=&after=` | The map values of a workflow's tiles ([25 §9.2](25%20-%20Runs%20and%20Results.md#92-routes), DiGi.Node#24). Session only |
-| `node/user/estimates`, `node/user/results/overview`, `node/user/setups…`, `node/user/workflows/{id}/stop` (phase 3 and later, D127–D130, D132) | Estimate, overview of what is out of date, saved setups, "Stop and keep the best": [25 §9.2](25%20-%20Runs%20and%20Results.md#92-routes) |
+| `node/user/results/overview`, `node/user/setups…`, `node/user/workflows/{id}/stop` (phase 3 and later, D128–D130, D132) | Overview of what is out of date, saved setups, "Stop and keep the best": [25 §9.2](25%20-%20Runs%20and%20Results.md#92-routes) |
 | `POST node/user/scripts/validate` (stage 2) | Compiles and analyses C# source and answers with the diagnostics, with line and column. Stores and signs nothing |
 | `POST node/user/scripts` (stage 2) | Save C# source. The server compiles, analyses and signs it, and answers with diagnostics or a package id. Shares the limit of §8 with `validate` |
 
@@ -629,7 +630,7 @@ Used by the page "DiGi Node" in the GIS tray. They need the admin `key` header u
 | `GET node/admin/alarms` | The open alarms and those of the last 90 days ([17 §3.6](17%20-%20User%20Information%20and%20Notifications.md#36-operator-alarms-d92)) |
 | `GET node/admin/settings?userId=`, `POST node/admin/settings` `{ key, userId?, value, reason }` | Reads and sets the values for everybody or for one account ([24 §6](24%20-%20Settings.md#6-storage-and-code), D122) |
 | `POST node/admin/nodes/{id}/dispute/clear` `{ reason }` | Clears a dispute mark, the third one included; the owners are told |
-| `GET node/admin/packages` | Every package, the withdrawn ones included: id, name, version, SHA-256, trust, owner, time of publishing, `disabled_at`, `stopped_at`. **No content, manifest, signature or source** |
+| `GET node/admin/packages` | Every package, the withdrawn ones included: id, name, version, SHA-256, trust, owner, time of publishing, `disabled_at`, `stopped_at`, and the memory limit of the manifest; for a system package also the 95th percentile of the peak memory of its runs, over all accounts, and how many runs it is from ([25 §2](25%20-%20Runs%20and%20Results.md#2-run-again-with-more-memory-d126)). **No content, manifest, signature or source** |
 | `POST node/admin/packages/{id}/disable` `{ reason }` | Withdraws a package ([05 §2](05%20-%20Database.md#nodepackage)) |
 | `POST node/admin/packages/{id}/stop` `{ reason }` | Stop now, one package (§5.1) |
 | `POST node/admin/stop`, `POST node/admin/resume` `{ reason }` | Stop now, everything (§5.1), and its end |

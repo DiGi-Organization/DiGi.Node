@@ -2576,70 +2576,88 @@ public NodeAdminPackage(DiGi.Node.Classes.NodeAdminPackage? nodeAdminPackage);
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_)'></a>
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,System.Nullable_int_,int)'></a>
 
-## NodeAdminPackage\(Guid, string, string, string, PackageTrust, NodeUser, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>\) Constructor
+## NodeAdminPackage\(Guid, string, string, string, PackageTrust, NodeUser, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<int\>, Nullable\<int\>, int\) Constructor
 
 Initializes a new instance of the [NodeAdminPackage](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminPackage 'DiGi\.Node\.Classes\.NodeAdminPackage') class\.
 
 ```csharp
-public NodeAdminPackage(System.Guid id, string? name, string? version, string? sha256, DiGi.Node.Enums.PackageTrust trust, DiGi.Node.Classes.NodeUser? owner, System.Nullable<System.DateTimeOffset> createdAt, System.Nullable<System.DateTimeOffset> disabledAt, System.Nullable<System.DateTimeOffset> stoppedAt);
+public NodeAdminPackage(System.Guid id, string? name, string? version, string? sha256, DiGi.Node.Enums.PackageTrust trust, DiGi.Node.Classes.NodeUser? owner, System.Nullable<System.DateTimeOffset> createdAt, System.Nullable<System.DateTimeOffset> disabledAt, System.Nullable<System.DateTimeOffset> stoppedAt, System.Nullable<int> memoryLimitMiB=null, System.Nullable<int> memoryPeakMiB=null, int memoryMeasureCount=0);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).id'></a>
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,System.Nullable_int_,int).id'></a>
 
 `id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The package\.
 
-<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).name'></a>
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,System.Nullable_int_,int).name'></a>
 
 `name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name of the package\.
 
-<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).version'></a>
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,System.Nullable_int_,int).version'></a>
 
 `version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The version of the package\.
 
-<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).sha256'></a>
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,System.Nullable_int_,int).sha256'></a>
 
 `sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The SHA\-256 of the package ZIP\.
 
-<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).trust'></a>
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,System.Nullable_int_,int).trust'></a>
 
 `trust` [PackageTrust](DiGi.Node.Enums.md#DiGi.Node.Enums.PackageTrust 'DiGi\.Node\.Enums\.PackageTrust')
 
 Who signed the package\.
 
-<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).owner'></a>
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,System.Nullable_int_,int).owner'></a>
 
 `owner` [NodeUser](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeUser 'DiGi\.Node\.Classes\.NodeUser')
 
 The account the package belongs to, or null for a system package\.
 
-<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).createdAt'></a>
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,System.Nullable_int_,int).createdAt'></a>
 
 `createdAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time it was published\.
 
-<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).disabledAt'></a>
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,System.Nullable_int_,int).disabledAt'></a>
 
 `disabledAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time it was withdrawn, or null while it is not\.
 
-<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_).stoppedAt'></a>
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,System.Nullable_int_,int).stoppedAt'></a>
 
 `stoppedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time the operator stopped it, or null when the operator never did\.
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,System.Nullable_int_,int).memoryLimitMiB'></a>
+
+`memoryLimitMiB` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The memory a job of the package may use by its manifest, or null when it is unknown\.
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,System.Nullable_int_,int).memoryPeakMiB'></a>
+
+`memoryPeakMiB` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The 95th percentile of the peak memory of the runs of a system package, or null without a measured run\.
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Guid,string,string,string,DiGi.Node.Enums.PackageTrust,DiGi.Node.Classes.NodeUser,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_int_,System.Nullable_int_,int).memoryMeasureCount'></a>
+
+`memoryMeasureCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The runs that percentile is from\.
 
 <a name='DiGi.Node.Classes.NodeAdminPackage.NodeAdminPackage(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -2697,6 +2715,45 @@ public System.Guid Id { get; }
 
 #### Property Value
 [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.MemoryLimitMiB'></a>
+
+## NodeAdminPackage\.MemoryLimitMiB Property
+
+Gets the memory a job of the package may use by its manifest \(`limits.memoryMiB`\), or null when it is unknown\.
+
+```csharp
+public System.Nullable<int> MemoryLimitMiB { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.MemoryMeasureCount'></a>
+
+## NodeAdminPackage\.MemoryMeasureCount Property
+
+Gets the number of runs [MemoryPeakMiB](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeAdminPackage.MemoryPeakMiB 'DiGi\.Node\.Classes\.NodeAdminPackage\.MemoryPeakMiB') is from\.
+
+```csharp
+public int MemoryMeasureCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeAdminPackage.MemoryPeakMiB'></a>
+
+## NodeAdminPackage\.MemoryPeakMiB Property
+
+Gets the 95th percentile of the peak memory of the runs of a system package, over all accounts, or null without a measured run \(25 §2\)\.
+
+```csharp
+public System.Nullable<int> MemoryPeakMiB { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Node.Classes.NodeAdminPackage.Name'></a>
 
@@ -5311,6 +5368,181 @@ public string? Message { get; }
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Classes.NodeEstimateRequest'></a>
+
+## NodeEstimateRequest Class
+
+Asks what a run would need, before it is started \(25 §3\.2\)\. It names a script or a workflow, never both, and creates nothing\.
+
+```csharp
+public class NodeEstimateRequest : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeEstimateRequest
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.NodeEstimateRequest(DiGi.Node.Classes.NodeEstimateRequest)'></a>
+
+## NodeEstimateRequest\(NodeEstimateRequest\) Constructor
+
+Initializes a new instance of the [NodeEstimateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEstimateRequest 'DiGi\.Node\.Classes\.NodeEstimateRequest') class as a copy of another instance\.
+
+```csharp
+public NodeEstimateRequest(DiGi.Node.Classes.NodeEstimateRequest? nodeEstimateRequest);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.NodeEstimateRequest(DiGi.Node.Classes.NodeEstimateRequest).nodeEstimateRequest'></a>
+
+`nodeEstimateRequest` [NodeEstimateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEstimateRequest 'DiGi\.Node\.Classes\.NodeEstimateRequest')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.NodeEstimateRequest(System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_)'></a>
+
+## NodeEstimateRequest\(Nullable\<Guid\>, string, string, string, NodeJobTarget, Nullable\<Guid\>\) Constructor
+
+Initializes a new instance of the [NodeEstimateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEstimateRequest 'DiGi\.Node\.Classes\.NodeEstimateRequest') class\.
+
+```csharp
+public NodeEstimateRequest(System.Nullable<System.Guid> packageId, string? workflow, string? version, string? parametersJson, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.NodeEstimateRequest(System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_).packageId'></a>
+
+`packageId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The script, or null for a workflow\.
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.NodeEstimateRequest(System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_).workflow'></a>
+
+`workflow` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the workflow, or null for a script\.
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.NodeEstimateRequest(System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the workflow, or null for a script\.
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.NodeEstimateRequest(System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The parameters of the workflow as JSON text\.
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.NodeEstimateRequest(System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_).nodeJobTarget'></a>
+
+`nodeJobTarget` [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+The machines the run may go to\.
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.NodeEstimateRequest(System.Nullable_System.Guid_,string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The named machine, or null for a wider target\.
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.NodeEstimateRequest(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeEstimateRequest\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeEstimateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeEstimateRequest 'DiGi\.Node\.Classes\.NodeEstimateRequest') class from its JSON representation\.
+
+```csharp
+public NodeEstimateRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.NodeEstimateRequest(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.NodeId'></a>
+
+## NodeEstimateRequest\.NodeId Property
+
+Gets the named machine, or null for a wider target\.
+
+```csharp
+public System.Nullable<System.Guid> NodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.PackageId'></a>
+
+## NodeEstimateRequest\.PackageId Property
+
+Gets the script, or null for a workflow\.
+
+```csharp
+public System.Nullable<System.Guid> PackageId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.ParametersJson'></a>
+
+## NodeEstimateRequest\.ParametersJson Property
+
+Gets the parameters of the workflow as JSON text\.
+
+```csharp
+public string? ParametersJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.Target'></a>
+
+## NodeEstimateRequest\.Target Property
+
+Gets the machines the run may go to\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobTarget Target { get; }
+```
+
+#### Property Value
+[NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.Version'></a>
+
+## NodeEstimateRequest\.Version Property
+
+Gets the version of the workflow, or null for a script\.
+
+```csharp
+public string? Version { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeEstimateRequest.Workflow'></a>
+
+## NodeEstimateRequest\.Workflow Property
+
+Gets the name of the workflow, or null for a script\.
+
+```csharp
+public string? Workflow { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Classes.NodeEvent'></a>
 
 ## NodeEvent Class
@@ -7439,202 +7671,208 @@ public NodeJob(DiGi.Node.Classes.NodeJob? nodeJob);
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission)'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate)'></a>
 
-## NodeJob\(Guid, int, string, Guid, PackageExecution, NodeJobTarget, Nullable\<Guid\>, Nullable\<Guid\>, Nullable\<Guid\>, Nullable\<Guid\>, string, Nullable\<int\>, NodeJobStatus, NodeJobReason, Nullable\<long\>, Nullable\<long\>, string, int, string, int, string, string, string, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, bool, NodeJobCreator, NodeJobPermission\) Constructor
+## NodeJob\(Guid, int, string, Guid, PackageExecution, NodeJobTarget, Nullable\<Guid\>, Nullable\<Guid\>, Nullable\<Guid\>, Nullable\<Guid\>, string, Nullable\<int\>, NodeJobStatus, NodeJobReason, Nullable\<long\>, Nullable\<long\>, string, int, string, int, string, string, string, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, bool, NodeJobCreator, NodeJobPermission, NodeRunEstimate\) Constructor
 
 Initializes a new instance of the [NodeJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJob 'DiGi\.Node\.Classes\.NodeJob') class\.
 
 ```csharp
-public NodeJob(System.Guid id, int userId, string? email, System.Guid packageId, DiGi.Node.Classes.PackageExecution? packageExecution, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, System.Nullable<System.Guid> requestId, System.Nullable<System.Guid> claimedNodeId, System.Nullable<System.Guid> claimId, string? inputJson, System.Nullable<int> memoryLimitMiB, DiGi.Node.Enums.NodeJobStatus nodeJobStatus, DiGi.Node.Enums.NodeJobReason nodeJobReason, System.Nullable<long> progressCurrent, System.Nullable<long> progressTotal, string? progressMessage, int attempts, string? checkpointJson, int checkpointSeq, string? resultJson, string? errorType, string? errorMessage, System.Nullable<System.DateTimeOffset> claimedAt, System.Nullable<System.DateTimeOffset> interruptedAt, System.Nullable<System.DateTimeOffset> createdAt, System.Nullable<System.DateTimeOffset> startedAt, System.Nullable<System.DateTimeOffset> finishedAt, bool finishedLate, DiGi.Node.Enums.NodeJobCreator createdBy=DiGi.Node.Enums.NodeJobCreator.Undefined, DiGi.Node.Classes.NodeJobPermission? permission=null);
+public NodeJob(System.Guid id, int userId, string? email, System.Guid packageId, DiGi.Node.Classes.PackageExecution? packageExecution, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, System.Nullable<System.Guid> requestId, System.Nullable<System.Guid> claimedNodeId, System.Nullable<System.Guid> claimId, string? inputJson, System.Nullable<int> memoryLimitMiB, DiGi.Node.Enums.NodeJobStatus nodeJobStatus, DiGi.Node.Enums.NodeJobReason nodeJobReason, System.Nullable<long> progressCurrent, System.Nullable<long> progressTotal, string? progressMessage, int attempts, string? checkpointJson, int checkpointSeq, string? resultJson, string? errorType, string? errorMessage, System.Nullable<System.DateTimeOffset> claimedAt, System.Nullable<System.DateTimeOffset> interruptedAt, System.Nullable<System.DateTimeOffset> createdAt, System.Nullable<System.DateTimeOffset> startedAt, System.Nullable<System.DateTimeOffset> finishedAt, bool finishedLate, DiGi.Node.Enums.NodeJobCreator createdBy=DiGi.Node.Enums.NodeJobCreator.Undefined, DiGi.Node.Classes.NodeJobPermission? permission=null, DiGi.Node.Classes.NodeRunEstimate? estimate=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).id'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).id'></a>
 
 `id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The id of the job\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).userId'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).userId'></a>
 
 `userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The id of the account that created the job\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).email'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).email'></a>
 
 `email` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The display copy of the e\-mail address of that account\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).packageId'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).packageId'></a>
 
 `packageId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The id of the package\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).packageExecution'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).packageExecution'></a>
 
 `packageExecution` [PackageExecution](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageExecution 'DiGi\.Node\.Classes\.PackageExecution')
 
 The execution rules of the package, after the caps of the server\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeJobTarget'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).nodeJobTarget'></a>
 
 `nodeJobTarget` [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
 
 The machines the job may go to\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeId'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).nodeId'></a>
 
 `nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The named machine, or null for a wider target\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).requestId'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).requestId'></a>
 
 `requestId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The id the client gave the request, so a repeated request returns the same job\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).claimedNodeId'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).claimedNodeId'></a>
 
 `claimedNodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The machine that holds, or last held, the lease\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).claimId'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).claimId'></a>
 
 `claimId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The id of the current claim\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).inputJson'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).inputJson'></a>
 
 `inputJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The input as JSON text\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).memoryLimitMiB'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).memoryLimitMiB'></a>
 
 `memoryLimitMiB` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The raised memory limit of this job in MiB, or null for the limit of the package\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeJobStatus'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).nodeJobStatus'></a>
 
 `nodeJobStatus` [NodeJobStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobStatus 'DiGi\.Node\.Enums\.NodeJobStatus')
 
 The stored status\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeJobReason'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).nodeJobReason'></a>
 
 `nodeJobReason` [NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
 
 The reason of the last interruption or of the end\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).progressCurrent'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).progressCurrent'></a>
 
 `progressCurrent` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The number of finished units\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).progressTotal'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).progressTotal'></a>
 
 `progressTotal` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The number of all units\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).progressMessage'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).progressMessage'></a>
 
 `progressMessage` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The last progress message\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).attempts'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).attempts'></a>
 
 `attempts` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of claims so far\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).checkpointJson'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).checkpointJson'></a>
 
 `checkpointJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The last checkpoint as JSON text\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).checkpointSeq'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).checkpointSeq'></a>
 
 `checkpointSeq` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of the last checkpoint\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).resultJson'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).resultJson'></a>
 
 `resultJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The result as JSON text\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).errorType'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).errorType'></a>
 
 `errorType` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The type of the error\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).errorMessage'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).errorMessage'></a>
 
 `errorMessage` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The message of the error\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).claimedAt'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).claimedAt'></a>
 
 `claimedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time the lease started or was last renewed\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).interruptedAt'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).interruptedAt'></a>
 
 `interruptedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time of the interruption\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).createdAt'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).createdAt'></a>
 
 `createdAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time the job was created\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).startedAt'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).startedAt'></a>
 
 `startedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time the worker started\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).finishedAt'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).finishedAt'></a>
 
 `finishedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The time the job ended\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).finishedLate'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).finishedLate'></a>
 
 `finishedLate` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 The answer whether the result arrived after the job had expired\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).createdBy'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).createdBy'></a>
 
 `createdBy` [NodeJobCreator](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobCreator 'DiGi\.Node\.Enums\.NodeJobCreator')
 
 Who asked for it\.
 
-<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).permission'></a>
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).permission'></a>
 
 `permission` [NodeJobPermission](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobPermission 'DiGi\.Node\.Classes\.NodeJobPermission')
 
 What the AI permissions answered, or null\.
+
+<a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Guid,int,string,System.Guid,DiGi.Node.Classes.PackageExecution,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_System.Guid_,string,System.Nullable_int_,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.Enums.NodeJobReason,System.Nullable_long_,System.Nullable_long_,string,int,string,int,string,string,string,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,bool,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,DiGi.Node.Classes.NodeRunEstimate).estimate'></a>
+
+`estimate` [NodeRunEstimate](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunEstimate 'DiGi\.Node\.Classes\.NodeRunEstimate')
+
+What was estimated before the start, or null\.
 
 <a name='DiGi.Node.Classes.NodeJob.NodeJob(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -7796,6 +8034,19 @@ public string? ErrorType { get; }
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeJob.Estimate'></a>
+
+## NodeJob\.Estimate Property
+
+Gets what was estimated before the start, or null\.
+
+```csharp
+public DiGi.Node.Classes.NodeRunEstimate? Estimate { get; }
+```
+
+#### Property Value
+[NodeRunEstimate](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunEstimate 'DiGi\.Node\.Classes\.NodeRunEstimate')
 
 <a name='DiGi.Node.Classes.NodeJob.Execution'></a>
 
@@ -9240,28 +9491,34 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
 ### Constructors
 
-<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_)'></a>
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.NodeMemoryRerun)'></a>
 
-## NodeJobDetailsResult\(NodeJob, IEnumerable\<string\>\) Constructor
+## NodeJobDetailsResult\(NodeJob, IEnumerable\<string\>, NodeMemoryRerun\) Constructor
 
 Initializes a new instance of the [NodeJobDetailsResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobDetailsResult 'DiGi\.Node\.Classes\.NodeJobDetailsResult') class\.
 
 ```csharp
-public NodeJobDetailsResult(DiGi.Node.Classes.NodeJob? nodeJob, System.Collections.Generic.IEnumerable<string>? logLines);
+public NodeJobDetailsResult(DiGi.Node.Classes.NodeJob? nodeJob, System.Collections.Generic.IEnumerable<string>? logLines, DiGi.Node.Classes.NodeMemoryRerun? memoryRerun=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_).nodeJob'></a>
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.NodeMemoryRerun).nodeJob'></a>
 
 `nodeJob` [NodeJob](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJob 'DiGi\.Node\.Classes\.NodeJob')
 
 The job\.
 
-<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_).logLines'></a>
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.NodeMemoryRerun).logLines'></a>
 
 `logLines` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The last log lines\.
+
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJob,System.Collections.Generic.IEnumerable_string_,DiGi.Node.Classes.NodeMemoryRerun).memoryRerun'></a>
+
+`memoryRerun` [NodeMemoryRerun](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMemoryRerun 'DiGi\.Node\.Classes\.NodeMemoryRerun')
+
+Whether the job can be run again with more memory, for a job that needed more than it had, or null\.
 
 <a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJobDetailsResult(DiGi.Node.Classes.NodeJobDetailsResult)'></a>
 
@@ -9310,6 +9567,19 @@ public System.Collections.Generic.List<string>? LogLines { get; }
 
 #### Property Value
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeJobDetailsResult.MemoryRerun'></a>
+
+## NodeJobDetailsResult\.MemoryRerun Property
+
+Gets whether the job can be run again with more memory, or null when it did not fail for lack of it\.
+
+```csharp
+public DiGi.Node.Classes.NodeMemoryRerun? MemoryRerun { get; }
+```
+
+#### Property Value
+[NodeMemoryRerun](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMemoryRerun 'DiGi\.Node\.Classes\.NodeMemoryRerun')
 
 <a name='DiGi.Node.Classes.NodeJobDetailsResult.NodeJob'></a>
 
@@ -10718,28 +10988,34 @@ public NodeJobRerunRequest(DiGi.Node.Classes.NodeJobRerunRequest? nodeJobRerunRe
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeJobRerunRequest.NodeJobRerunRequest(System.Nullable_System.Guid_,System.Nullable_System.Guid_)'></a>
+<a name='DiGi.Node.Classes.NodeJobRerunRequest.NodeJobRerunRequest(System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_)'></a>
 
-## NodeJobRerunRequest\(Nullable\<Guid\>, Nullable\<Guid\>\) Constructor
+## NodeJobRerunRequest\(Nullable\<Guid\>, Nullable\<Guid\>, Nullable\<int\>\) Constructor
 
 Initializes a new instance of the [NodeJobRerunRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobRerunRequest 'DiGi\.Node\.Classes\.NodeJobRerunRequest') class\.
 
 ```csharp
-public NodeJobRerunRequest(System.Nullable<System.Guid> packageId, System.Nullable<System.Guid> requestId);
+public NodeJobRerunRequest(System.Nullable<System.Guid> packageId, System.Nullable<System.Guid> requestId, System.Nullable<int> memoryLimitMiB=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeJobRerunRequest.NodeJobRerunRequest(System.Nullable_System.Guid_,System.Nullable_System.Guid_).packageId'></a>
+<a name='DiGi.Node.Classes.NodeJobRerunRequest.NodeJobRerunRequest(System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_).packageId'></a>
 
 `packageId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 Another package version to run, or null for the same one\.
 
-<a name='DiGi.Node.Classes.NodeJobRerunRequest.NodeJobRerunRequest(System.Nullable_System.Guid_,System.Nullable_System.Guid_).requestId'></a>
+<a name='DiGi.Node.Classes.NodeJobRerunRequest.NodeJobRerunRequest(System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_).requestId'></a>
 
 `requestId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 An id of the request; a repeat answers the job it already created\.
+
+<a name='DiGi.Node.Classes.NodeJobRerunRequest.NodeJobRerunRequest(System.Nullable_System.Guid_,System.Nullable_System.Guid_,System.Nullable_int_).memoryLimitMiB'></a>
+
+`memoryLimitMiB` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+A raised memory limit in MiB, within what the signed manifest of the script allows, or null\.
 
 <a name='DiGi.Node.Classes.NodeJobRerunRequest.NodeJobRerunRequest(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -10758,6 +11034,19 @@ public NodeJobRerunRequest(System.Text.Json.Nodes.JsonObject? jsonObject);
 
 The JSON object to read\.
 ### Properties
+
+<a name='DiGi.Node.Classes.NodeJobRerunRequest.MemoryLimitMiB'></a>
+
+## NodeJobRerunRequest\.MemoryLimitMiB Property
+
+Gets a raised memory limit in MiB, or null for the limit the job had\.
+
+```csharp
+public System.Nullable<int> MemoryLimitMiB { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Node.Classes.NodeJobRerunRequest.PackageId'></a>
 
@@ -12196,6 +12485,124 @@ public DiGi.Node.Enums.NodeJobStatus Status { get; }
 
 #### Property Value
 [NodeJobStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobStatus 'DiGi\.Node\.Enums\.NodeJobStatus')
+
+<a name='DiGi.Node.Classes.NodeMemoryRerun'></a>
+
+## NodeMemoryRerun Class
+
+Whether a job that needed more memory than it had can be run again with more \(25 §2, D126\)\.
+
+```csharp
+public class NodeMemoryRerun : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeMemoryRerun
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeMemoryRerun.NodeMemoryRerun(DiGi.Node.Classes.NodeMemoryRerun)'></a>
+
+## NodeMemoryRerun\(NodeMemoryRerun\) Constructor
+
+Initializes a new instance of the [NodeMemoryRerun](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMemoryRerun 'DiGi\.Node\.Classes\.NodeMemoryRerun') class as a copy of another instance\.
+
+```csharp
+public NodeMemoryRerun(DiGi.Node.Classes.NodeMemoryRerun? nodeMemoryRerun);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMemoryRerun.NodeMemoryRerun(DiGi.Node.Classes.NodeMemoryRerun).nodeMemoryRerun'></a>
+
+`nodeMemoryRerun` [NodeMemoryRerun](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMemoryRerun 'DiGi\.Node\.Classes\.NodeMemoryRerun')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeMemoryRerun.NodeMemoryRerun(int,bool,string)'></a>
+
+## NodeMemoryRerun\(int, bool, string\) Constructor
+
+Initializes a new instance of the [NodeMemoryRerun](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMemoryRerun 'DiGi\.Node\.Classes\.NodeMemoryRerun') class\.
+
+```csharp
+public NodeMemoryRerun(int memoryMiB, bool isPossible, string? message);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMemoryRerun.NodeMemoryRerun(int,bool,string).memoryMiB'></a>
+
+`memoryMiB` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The memory limit of the next run in MiB, or the limit it had when it cannot have more\.
+
+<a name='DiGi.Node.Classes.NodeMemoryRerun.NodeMemoryRerun(int,bool,string).isPossible'></a>
+
+`isPossible` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True when one of the account's machines can give that much\.
+
+<a name='DiGi.Node.Classes.NodeMemoryRerun.NodeMemoryRerun(int,bool,string).message'></a>
+
+`message` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What is missing, or null when it is possible\.
+
+<a name='DiGi.Node.Classes.NodeMemoryRerun.NodeMemoryRerun(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeMemoryRerun\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeMemoryRerun](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMemoryRerun 'DiGi\.Node\.Classes\.NodeMemoryRerun') class from its JSON representation\.
+
+```csharp
+public NodeMemoryRerun(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMemoryRerun.NodeMemoryRerun(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeMemoryRerun.IsPossible'></a>
+
+## NodeMemoryRerun\.IsPossible Property
+
+Gets whether one of the account's machines can give that much\.
+
+```csharp
+public bool IsPossible { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeMemoryRerun.MemoryMiB'></a>
+
+## NodeMemoryRerun\.MemoryMiB Property
+
+Gets the memory limit of the next run in MiB, or the limit it had when it cannot have more\.
+
+```csharp
+public int MemoryMiB { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeMemoryRerun.Message'></a>
+
+## NodeMemoryRerun\.Message Property
+
+Gets what is missing, or null when it is possible\.
+
+```csharp
+public string? Message { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 <a name='DiGi.Node.Classes.NodeNotificationPreference'></a>
 
@@ -15619,6 +16026,617 @@ public string? Version { get; }
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Classes.NodeRunEstimate'></a>
+
+## NodeRunEstimate Class
+
+What a run is expected to need \(25 §3\.2, D127\): the amount of work, and the time as a range from the caller's own finished jobs\. It promises nothing\.
+
+```csharp
+public class NodeRunEstimate : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeRunEstimate
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.NodeRunEstimate(DiGi.Node.Classes.NodeRunEstimate)'></a>
+
+## NodeRunEstimate\(NodeRunEstimate\) Constructor
+
+Initializes a new instance of the [NodeRunEstimate](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunEstimate 'DiGi\.Node\.Classes\.NodeRunEstimate') class as a copy of another instance\.
+
+```csharp
+public NodeRunEstimate(DiGi.Node.Classes.NodeRunEstimate? nodeRunEstimate);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.NodeRunEstimate(DiGi.Node.Classes.NodeRunEstimate).nodeRunEstimate'></a>
+
+`nodeRunEstimate` [NodeRunEstimate](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunEstimate 'DiGi\.Node\.Classes\.NodeRunEstimate')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.NodeRunEstimate(System.Nullable_int_,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,int,string,int,System.Nullable_long_,System.Nullable_long_)'></a>
+
+## NodeRunEstimate\(Nullable\<int\>, Nullable\<long\>, Nullable\<long\>, Nullable\<long\>, int, string, int, Nullable\<long\>, Nullable\<long\>\) Constructor
+
+Initializes a new instance of the [NodeRunEstimate](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunEstimate 'DiGi\.Node\.Classes\.NodeRunEstimate') class\.
+
+```csharp
+public NodeRunEstimate(System.Nullable<int> elementCount, System.Nullable<long> unitCount, System.Nullable<long> minimumSeconds, System.Nullable<long> maximumSeconds, int machineCount, string? machineName, int measureCount, System.Nullable<long> downloadBytes, System.Nullable<long> uploadBytes);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.NodeRunEstimate(System.Nullable_int_,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,int,string,int,System.Nullable_long_,System.Nullable_long_).elementCount'></a>
+
+`elementCount` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The jobs or elements of the machines' steps, or null when they cannot be counted\.
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.NodeRunEstimate(System.Nullable_int_,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,int,string,int,System.Nullable_long_,System.Nullable_long_).unitCount'></a>
+
+`unitCount` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The work in the steps' own unit, for example buildings, or null when it is not counted\.
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.NodeRunEstimate(System.Nullable_int_,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,int,string,int,System.Nullable_long_,System.Nullable_long_).minimumSeconds'></a>
+
+`minimumSeconds` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The lower end of the range in seconds, or null without an estimate\.
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.NodeRunEstimate(System.Nullable_int_,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,int,string,int,System.Nullable_long_,System.Nullable_long_).maximumSeconds'></a>
+
+`maximumSeconds` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The upper end of the range in seconds, or null without an estimate\.
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.NodeRunEstimate(System.Nullable_int_,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,int,string,int,System.Nullable_long_,System.Nullable_long_).machineCount'></a>
+
+`machineCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The free machines the time is shared by\.
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.NodeRunEstimate(System.Nullable_int_,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,int,string,int,System.Nullable_long_,System.Nullable_long_).machineName'></a>
+
+`machineName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the machine when there is exactly one, or null\.
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.NodeRunEstimate(System.Nullable_int_,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,int,string,int,System.Nullable_long_,System.Nullable_long_).measureCount'></a>
+
+`measureCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The finished jobs of the caller the time comes from\.
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.NodeRunEstimate(System.Nullable_int_,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,int,string,int,System.Nullable_long_,System.Nullable_long_).downloadBytes'></a>
+
+`downloadBytes` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The expected bytes the machines receive, or null when unknown\.
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.NodeRunEstimate(System.Nullable_int_,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,int,string,int,System.Nullable_long_,System.Nullable_long_).uploadBytes'></a>
+
+`uploadBytes` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The expected bytes the machines send, or null when unknown\.
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.NodeRunEstimate(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeRunEstimate\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeRunEstimate](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunEstimate 'DiGi\.Node\.Classes\.NodeRunEstimate') class from its JSON representation\.
+
+```csharp
+public NodeRunEstimate(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.NodeRunEstimate(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.DownloadBytes'></a>
+
+## NodeRunEstimate\.DownloadBytes Property
+
+Gets the expected bytes the machines receive, or null when unknown\.
+
+```csharp
+public System.Nullable<long> DownloadBytes { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.ElementCount'></a>
+
+## NodeRunEstimate\.ElementCount Property
+
+Gets the jobs or elements of the machines' steps, or null when they cannot be counted\.
+
+```csharp
+public System.Nullable<int> ElementCount { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.MachineCount'></a>
+
+## NodeRunEstimate\.MachineCount Property
+
+Gets the free machines the time is shared by\.
+
+```csharp
+public int MachineCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.MachineName'></a>
+
+## NodeRunEstimate\.MachineName Property
+
+Gets the name of the machine when there is exactly one, or null\.
+
+```csharp
+public string? MachineName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.MaximumSeconds'></a>
+
+## NodeRunEstimate\.MaximumSeconds Property
+
+Gets the upper end of the range in seconds, or null without an estimate\.
+
+```csharp
+public System.Nullable<long> MaximumSeconds { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.MeasureCount'></a>
+
+## NodeRunEstimate\.MeasureCount Property
+
+Gets the finished jobs of the caller the time comes from\.
+
+```csharp
+public int MeasureCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.MinimumSeconds'></a>
+
+## NodeRunEstimate\.MinimumSeconds Property
+
+Gets the lower end of the range in seconds, or null without an estimate\.
+
+```csharp
+public System.Nullable<long> MinimumSeconds { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.UnitCount'></a>
+
+## NodeRunEstimate\.UnitCount Property
+
+Gets the work in the steps' own unit, or null when it is not counted\.
+
+```csharp
+public System.Nullable<long> UnitCount { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunEstimate.UploadBytes'></a>
+
+## NodeRunEstimate\.UploadBytes Property
+
+Gets the expected bytes the machines send, or null when unknown\.
+
+```csharp
+public System.Nullable<long> UploadBytes { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunMachine'></a>
+
+## NodeRunMachine Class
+
+A free machine as the estimate counts it: its speed and how many jobs of one step it runs at once \(25 §3\.2\)\.
+
+```csharp
+public class NodeRunMachine
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeRunMachine
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeRunMachine.NodeRunMachine(string,int,int,int)'></a>
+
+## NodeRunMachine\(string, int, int, int\) Constructor
+
+Initializes a new instance of the [NodeRunMachine](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunMachine 'DiGi\.Node\.Classes\.NodeRunMachine') class\.
+
+```csharp
+public NodeRunMachine(string? name, int speedSingle, int threadsPerJob, int jobSlots);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunMachine.NodeRunMachine(string,int,int,int).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the machine\.
+
+<a name='DiGi.Node.Classes.NodeRunMachine.NodeRunMachine(string,int,int,int).speedSingle'></a>
+
+`speedSingle` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+Its single\-thread score\.
+
+<a name='DiGi.Node.Classes.NodeRunMachine.NodeRunMachine(string,int,int,int).threadsPerJob'></a>
+
+`threadsPerJob` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The threads it gives one job of the step\.
+
+<a name='DiGi.Node.Classes.NodeRunMachine.NodeRunMachine(string,int,int,int).jobSlots'></a>
+
+`jobSlots` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The jobs of the step it runs at once\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeRunMachine.JobSlots'></a>
+
+## NodeRunMachine\.JobSlots Property
+
+Gets the jobs of the step it runs at once\.
+
+```csharp
+public int JobSlots { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeRunMachine.Name'></a>
+
+## NodeRunMachine\.Name Property
+
+Gets the name of the machine\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeRunMachine.SpeedSingle'></a>
+
+## NodeRunMachine\.SpeedSingle Property
+
+Gets its single\-thread score\.
+
+```csharp
+public int SpeedSingle { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeRunMachine.ThreadsPerJob'></a>
+
+## NodeRunMachine\.ThreadsPerJob Property
+
+Gets the threads it gives one job of the step\.
+
+```csharp
+public int ThreadsPerJob { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeRunMeasure'></a>
+
+## NodeRunMeasure Class
+
+What one finished job of the caller measured, as the estimate reads it \(25 §3\.2\)\.
+
+```csharp
+public class NodeRunMeasure
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeRunMeasure
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeRunMeasure.NodeRunMeasure(double,int,System.Nullable_long_,int,int,System.Nullable_long_,System.Nullable_long_)'></a>
+
+## NodeRunMeasure\(double, int, Nullable\<long\>, int, int, Nullable\<long\>, Nullable\<long\>\) Constructor
+
+Initializes a new instance of the [NodeRunMeasure](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunMeasure 'DiGi\.Node\.Classes\.NodeRunMeasure') class\.
+
+```csharp
+public NodeRunMeasure(double cpuSeconds, int speedSingle, System.Nullable<long> units, int elementCount, int grantedThreads, System.Nullable<long> inputBytes=null, System.Nullable<long> outputBytes=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunMeasure.NodeRunMeasure(double,int,System.Nullable_long_,int,int,System.Nullable_long_,System.Nullable_long_).cpuSeconds'></a>
+
+`cpuSeconds` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The processor time the job used\.
+
+<a name='DiGi.Node.Classes.NodeRunMeasure.NodeRunMeasure(double,int,System.Nullable_long_,int,int,System.Nullable_long_,System.Nullable_long_).speedSingle'></a>
+
+`speedSingle` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The single\-thread score of the machine at that moment\.
+
+<a name='DiGi.Node.Classes.NodeRunMeasure.NodeRunMeasure(double,int,System.Nullable_long_,int,int,System.Nullable_long_,System.Nullable_long_).units'></a>
+
+`units` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The work done in the step's own unit, or null when the step counts none\.
+
+<a name='DiGi.Node.Classes.NodeRunMeasure.NodeRunMeasure(double,int,System.Nullable_long_,int,int,System.Nullable_long_,System.Nullable_long_).elementCount'></a>
+
+`elementCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The elements the job worked on\.
+
+<a name='DiGi.Node.Classes.NodeRunMeasure.NodeRunMeasure(double,int,System.Nullable_long_,int,int,System.Nullable_long_,System.Nullable_long_).grantedThreads'></a>
+
+`grantedThreads` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The threads the job was given\.
+
+<a name='DiGi.Node.Classes.NodeRunMeasure.NodeRunMeasure(double,int,System.Nullable_long_,int,int,System.Nullable_long_,System.Nullable_long_).inputBytes'></a>
+
+`inputBytes` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The bytes received, or null\.
+
+<a name='DiGi.Node.Classes.NodeRunMeasure.NodeRunMeasure(double,int,System.Nullable_long_,int,int,System.Nullable_long_,System.Nullable_long_).outputBytes'></a>
+
+`outputBytes` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The bytes sent, or null\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeRunMeasure.CpuSeconds'></a>
+
+## NodeRunMeasure\.CpuSeconds Property
+
+Gets the processor time the job used\.
+
+```csharp
+public double CpuSeconds { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.Node.Classes.NodeRunMeasure.ElementCount'></a>
+
+## NodeRunMeasure\.ElementCount Property
+
+Gets the elements the job worked on\.
+
+```csharp
+public int ElementCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeRunMeasure.GrantedThreads'></a>
+
+## NodeRunMeasure\.GrantedThreads Property
+
+Gets the threads the job was given\.
+
+```csharp
+public int GrantedThreads { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeRunMeasure.InputBytes'></a>
+
+## NodeRunMeasure\.InputBytes Property
+
+Gets the bytes received, or null\.
+
+```csharp
+public System.Nullable<long> InputBytes { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunMeasure.OutputBytes'></a>
+
+## NodeRunMeasure\.OutputBytes Property
+
+Gets the bytes sent, or null\.
+
+```csharp
+public System.Nullable<long> OutputBytes { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunMeasure.SpeedSingle'></a>
+
+## NodeRunMeasure\.SpeedSingle Property
+
+Gets the single\-thread score of the machine at that moment\.
+
+```csharp
+public int SpeedSingle { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeRunMeasure.Units'></a>
+
+## NodeRunMeasure\.Units Property
+
+Gets the work done in the step's own unit, or null\.
+
+```csharp
+public System.Nullable<long> Units { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunStep'></a>
+
+## NodeRunStep Class
+
+One step that machines run, as the estimate reads it: its amount of work, the caller's measures of its package and the machines that may run it\.
+
+```csharp
+public class NodeRunStep
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeRunStep
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeRunStep.NodeRunStep(System.Nullable_int_,System.Nullable_int_,System.Nullable_long_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunMeasure_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunMachine_)'></a>
+
+## NodeRunStep\(Nullable\<int\>, Nullable\<int\>, Nullable\<long\>, IReadOnlyList\<NodeRunMeasure\>, IReadOnlyList\<NodeRunMachine\>\) Constructor
+
+Initializes a new instance of the [NodeRunStep](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunStep 'DiGi\.Node\.Classes\.NodeRunStep') class\.
+
+```csharp
+public NodeRunStep(System.Nullable<int> jobCount, System.Nullable<int> elementCount, System.Nullable<long> unitCount, System.Collections.Generic.IReadOnlyList<DiGi.Node.Classes.NodeRunMeasure>? measures, System.Collections.Generic.IReadOnlyList<DiGi.Node.Classes.NodeRunMachine>? machines);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeRunStep.NodeRunStep(System.Nullable_int_,System.Nullable_int_,System.Nullable_long_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunMeasure_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunMachine_).jobCount'></a>
+
+`jobCount` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The jobs the step makes, or null when they cannot be counted\.
+
+<a name='DiGi.Node.Classes.NodeRunStep.NodeRunStep(System.Nullable_int_,System.Nullable_int_,System.Nullable_long_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunMeasure_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunMachine_).elementCount'></a>
+
+`elementCount` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The elements of the step, or null when they cannot be counted\.
+
+<a name='DiGi.Node.Classes.NodeRunStep.NodeRunStep(System.Nullable_int_,System.Nullable_int_,System.Nullable_long_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunMeasure_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunMachine_).unitCount'></a>
+
+`unitCount` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The work in the step's own unit, or null when it is not counted\.
+
+<a name='DiGi.Node.Classes.NodeRunStep.NodeRunStep(System.Nullable_int_,System.Nullable_int_,System.Nullable_long_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunMeasure_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunMachine_).measures'></a>
+
+`measures` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[NodeRunMeasure](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunMeasure 'DiGi\.Node\.Classes\.NodeRunMeasure')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+The caller's finished jobs of the same package and version, the newest first\.
+
+<a name='DiGi.Node.Classes.NodeRunStep.NodeRunStep(System.Nullable_int_,System.Nullable_int_,System.Nullable_long_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunMeasure_,System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.NodeRunMachine_).machines'></a>
+
+`machines` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[NodeRunMachine](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunMachine 'DiGi\.Node\.Classes\.NodeRunMachine')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+The free machines that may run the step\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeRunStep.ElementCount'></a>
+
+## NodeRunStep\.ElementCount Property
+
+Gets the elements of the step, or null when they cannot be counted\.
+
+```csharp
+public System.Nullable<int> ElementCount { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunStep.JobCount'></a>
+
+## NodeRunStep\.JobCount Property
+
+Gets the jobs the step makes, or null when they cannot be counted\.
+
+```csharp
+public System.Nullable<int> JobCount { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeRunStep.Machines'></a>
+
+## NodeRunStep\.Machines Property
+
+Gets the free machines that may run the step\.
+
+```csharp
+public System.Collections.Generic.IReadOnlyList<DiGi.Node.Classes.NodeRunMachine> Machines { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[NodeRunMachine](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunMachine 'DiGi\.Node\.Classes\.NodeRunMachine')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+<a name='DiGi.Node.Classes.NodeRunStep.Measures'></a>
+
+## NodeRunStep\.Measures Property
+
+Gets the caller's finished jobs of the same package and version\.
+
+```csharp
+public System.Collections.Generic.IReadOnlyList<DiGi.Node.Classes.NodeRunMeasure> Measures { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[NodeRunMeasure](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunMeasure 'DiGi\.Node\.Classes\.NodeRunMeasure')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+<a name='DiGi.Node.Classes.NodeRunStep.UnitCount'></a>
+
+## NodeRunStep\.UnitCount Property
+
+Gets the work in the step's own unit, or null when it is not counted\.
+
+```csharp
+public System.Nullable<long> UnitCount { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
 <a name='DiGi.Node.Classes.NodeSelfRemoveRequest'></a>
 
 ## NodeSelfRemoveRequest Class
@@ -18693,58 +19711,64 @@ public NodeWorkflowCreateRequest(DiGi.Node.Classes.NodeWorkflowCreateRequest? no
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string)'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool)'></a>
 
-## NodeWorkflowCreateRequest\(string, string, string, NodeJobTarget, Nullable\<Guid\>, Guid, string\) Constructor
+## NodeWorkflowCreateRequest\(string, string, string, NodeJobTarget, Nullable\<Guid\>, Guid, string, bool\) Constructor
 
 Initializes a new instance of the [NodeWorkflowCreateRequest](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowCreateRequest 'DiGi\.Node\.Classes\.NodeWorkflowCreateRequest') class\.
 
 ```csharp
-public NodeWorkflowCreateRequest(string? name, string? version, string? parametersJson, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, System.Guid requestId, string? reason=null);
+public NodeWorkflowCreateRequest(string? name, string? version, string? parametersJson, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, System.Guid requestId, string? reason=null, bool trial=false);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string).name'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).name'></a>
 
 `name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name of the workflow\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string).version'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).version'></a>
 
 `version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The version of the workflow\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string).parametersJson'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).parametersJson'></a>
 
 `parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The values of its parameters as a JSON object\. An artifact is given by its id, several as an array of ids\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string).nodeJobTarget'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).nodeJobTarget'></a>
 
 `nodeJobTarget` [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
 
 Which machines may run its jobs\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string).nodeId'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).nodeId'></a>
 
 `nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The machine, when the target is one machine\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string).requestId'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).requestId'></a>
 
 `requestId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 An id of the request; a repeat answers the workflow it already created\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string).reason'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).reason'></a>
 
 `reason` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The model's own words on why it asks, or null; only an AI model sends it\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(string,string,string,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,System.Guid,string,bool).trial'></a>
+
+`trial` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True to run only a trial\.
 
 <a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.NodeWorkflowCreateRequest(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -18841,6 +19865,19 @@ public DiGi.Node.Enums.NodeJobTarget Target { get; }
 
 #### Property Value
 [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+<a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.Trial'></a>
+
+## NodeWorkflowCreateRequest\.Trial Property
+
+Gets whether only a trial is asked for: a few elements of the first mapped step, and nothing written to shared data \(25 §3\.3\)\.
+
+```csharp
+public bool Trial { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 <a name='DiGi.Node.Classes.NodeWorkflowCreateRequest.Version'></a>
 
@@ -19770,100 +20807,112 @@ public NodeWorkflowResult(DiGi.Node.Classes.NodeWorkflowResult? nodeWorkflowResu
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission)'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate)'></a>
 
-## NodeWorkflowResult\(Guid, string, string, NodeWorkflowStatus, NodeJobReason, NodeJobTarget, Nullable\<Guid\>, int, int, int, DateTimeOffset, Nullable\<DateTimeOffset\>, NodeJobCreator, NodeJobPermission\) Constructor
+## NodeWorkflowResult\(Guid, string, string, NodeWorkflowStatus, NodeJobReason, NodeJobTarget, Nullable\<Guid\>, int, int, int, DateTimeOffset, Nullable\<DateTimeOffset\>, NodeJobCreator, NodeJobPermission, bool, NodeRunEstimate\) Constructor
 
 Initializes a new instance of the [NodeWorkflowResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeWorkflowResult 'DiGi\.Node\.Classes\.NodeWorkflowResult') class\.
 
 ```csharp
-public NodeWorkflowResult(System.Guid id, string? name, string? version, DiGi.Node.Enums.NodeWorkflowStatus nodeWorkflowStatus, DiGi.Node.Enums.NodeJobReason nodeJobReason, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, int stepCount, int endedStepCount, int failedCount, System.DateTimeOffset createdAt, System.Nullable<System.DateTimeOffset> finishedAt, DiGi.Node.Enums.NodeJobCreator createdBy=DiGi.Node.Enums.NodeJobCreator.Undefined, DiGi.Node.Classes.NodeJobPermission? permission=null);
+public NodeWorkflowResult(System.Guid id, string? name, string? version, DiGi.Node.Enums.NodeWorkflowStatus nodeWorkflowStatus, DiGi.Node.Enums.NodeJobReason nodeJobReason, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, int stepCount, int endedStepCount, int failedCount, System.DateTimeOffset createdAt, System.Nullable<System.DateTimeOffset> finishedAt, DiGi.Node.Enums.NodeJobCreator createdBy=DiGi.Node.Enums.NodeJobCreator.Undefined, DiGi.Node.Classes.NodeJobPermission? permission=null, bool isTrial=false, DiGi.Node.Classes.NodeRunEstimate? estimate=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).id'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).id'></a>
 
 `id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The id of the workflow\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).name'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).name'></a>
 
 `name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name of the workflow\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).version'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).version'></a>
 
 `version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The version of the workflow\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeWorkflowStatus'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).nodeWorkflowStatus'></a>
 
 `nodeWorkflowStatus` [NodeWorkflowStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeWorkflowStatus 'DiGi\.Node\.Enums\.NodeWorkflowStatus')
 
 The status of the workflow\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeJobReason'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).nodeJobReason'></a>
 
 `nodeJobReason` [NodeJobReason](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobReason 'DiGi\.Node\.Enums\.NodeJobReason')
 
 Why it ended\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeJobTarget'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).nodeJobTarget'></a>
 
 `nodeJobTarget` [NodeJobTarget](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobTarget 'DiGi\.Node\.Enums\.NodeJobTarget')
 
 Which machines may run its jobs\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).nodeId'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).nodeId'></a>
 
 `nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The machine, when the target is one machine\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).stepCount'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).stepCount'></a>
 
 `stepCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of its steps\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).endedStepCount'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).endedStepCount'></a>
 
 `endedStepCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of its steps that ended\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).failedCount'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).failedCount'></a>
 
 `failedCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of elements that failed\. A workflow that succeeded with some has a warning\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).createdAt'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).createdAt'></a>
 
 `createdAt` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
 
 When it was started\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).finishedAt'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).finishedAt'></a>
 
 `finishedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 When it ended, or null while it runs\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).createdBy'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).createdBy'></a>
 
 `createdBy` [NodeJobCreator](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobCreator 'DiGi\.Node\.Enums\.NodeJobCreator')
 
 Who asked for it\.
 
-<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission).permission'></a>
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).permission'></a>
 
 `permission` [NodeJobPermission](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeJobPermission 'DiGi\.Node\.Classes\.NodeJobPermission')
 
 What the AI permissions answered, or null\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).isTrial'></a>
+
+`isTrial` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True for a trial run\.
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Guid,string,string,DiGi.Node.Enums.NodeWorkflowStatus,DiGi.Node.Enums.NodeJobReason,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,int,int,int,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,DiGi.Node.Enums.NodeJobCreator,DiGi.Node.Classes.NodeJobPermission,bool,DiGi.Node.Classes.NodeRunEstimate).estimate'></a>
+
+`estimate` [NodeRunEstimate](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunEstimate 'DiGi\.Node\.Classes\.NodeRunEstimate')
+
+What was estimated before the start, or null\.
 
 <a name='DiGi.Node.Classes.NodeWorkflowResult.NodeWorkflowResult(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -19922,6 +20971,19 @@ public int EndedStepCount { get; }
 #### Property Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+<a name='DiGi.Node.Classes.NodeWorkflowResult.Estimate'></a>
+
+## NodeWorkflowResult\.Estimate Property
+
+Gets what was estimated before the start, or null\.
+
+```csharp
+public DiGi.Node.Classes.NodeRunEstimate? Estimate { get; }
+```
+
+#### Property Value
+[NodeRunEstimate](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeRunEstimate 'DiGi\.Node\.Classes\.NodeRunEstimate')
+
 <a name='DiGi.Node.Classes.NodeWorkflowResult.FailedCount'></a>
 
 ## NodeWorkflowResult\.FailedCount Property
@@ -19960,6 +21022,19 @@ public System.Guid Id { get; }
 
 #### Property Value
 [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeWorkflowResult.IsTrial'></a>
+
+## NodeWorkflowResult\.IsTrial Property
+
+Gets whether it is a trial run: a few elements, and nothing written to shared data\.
+
+```csharp
+public bool IsTrial { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 <a name='DiGi.Node.Classes.NodeWorkflowResult.Name'></a>
 

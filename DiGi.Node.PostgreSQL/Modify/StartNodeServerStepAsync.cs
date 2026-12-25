@@ -72,7 +72,7 @@ namespace DiGi.Node.PostgreSQL
 
             await npgsqlTransaction.CommitAsync(cancellationToken);
 
-            return new NodeServerStepStartResult(userId, isComplete ? NodeJobReason.Undefined : NodeJobReason.ArtifactMissing, DiGi.Node.Query.NodeWorkflowStepParametersJson(nodeWorkflowStep.ParametersJson, nodeWorkflowRun.ParametersJson) ?? "{}", inputs);
+            return new NodeServerStepStartResult(userId, isComplete ? NodeJobReason.Undefined : NodeJobReason.ArtifactMissing, DiGi.Node.Query.NodeWorkflowStepParametersJson(nodeWorkflowStep.ParametersJson, nodeWorkflowRun.ParametersJson) ?? "{}", inputs, nodeWorkflowRun.IsTrial);
         }
     }
 }

@@ -16,16 +16,21 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(RequestId))]
         private readonly Guid? requestId;
 
+        [JsonInclude, JsonPropertyName(nameof(MemoryLimitMiB))]
+        private readonly int? memoryLimitMiB;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeJobRerunRequest"/> class.
         /// </summary>
         /// <param name="packageId">Another package version to run, or null for the same one.</param>
         /// <param name="requestId">An id of the request; a repeat answers the job it already created.</param>
-        public NodeJobRerunRequest(Guid? packageId, Guid? requestId)
+        /// <param name="memoryLimitMiB">A raised memory limit in MiB, within what the signed manifest of the script allows, or null.</param>
+        public NodeJobRerunRequest(Guid? packageId, Guid? requestId, int? memoryLimitMiB = null)
             : base()
         {
             this.packageId = packageId;
             this.requestId = requestId;
+            this.memoryLimitMiB = memoryLimitMiB;
         }
 
         /// <summary>
@@ -39,6 +44,7 @@ namespace DiGi.Node.Classes
             {
                 packageId = nodeJobRerunRequest.packageId;
                 requestId = nodeJobRerunRequest.requestId;
+                memoryLimitMiB = nodeJobRerunRequest.memoryLimitMiB;
             }
         }
 
@@ -62,5 +68,11 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public Guid? RequestId => requestId;
+
+        /// <summary>
+        /// Gets a raised memory limit in MiB, or null for the limit the job had.
+        /// </summary>
+        [JsonIgnore]
+        public int? MemoryLimitMiB => memoryLimitMiB;
     }
 }

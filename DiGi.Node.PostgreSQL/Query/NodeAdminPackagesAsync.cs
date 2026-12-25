@@ -12,6 +12,7 @@ namespace DiGi.Node.PostgreSQL
     {
         /// <summary>
         /// Reads every package for the operator (04, operator routes, D92): the system packages and those of accounts, the withdrawn ones too. Neither the content of a package nor its manifest, signature or source is read.
+        /// <para>A system package also carries the 95th percentile of the peak memory of its runs next to its limit, over all accounts and without any of their names (25 §2).</para>
         /// <para>A database that no write has upgraded yet has no column of stops and answers without one: it recorded none.</para>
         /// </summary>
         /// <param name="npgsqlConnection">The open connection.</param>
@@ -33,9 +34,18 @@ namespace DiGi.Node.PostgreSQL
             }
 
             string commandText = $@"
-                SELECT id, name, version, sha256, trust, owner_user_id, owner_email, created_at, disabled_at, {(hasStoppedAt ? "stopped_at" : "NULL::timestamptz AS stopped_at")}
-                FROM {Constants.TableName.Package}
-                ORDER BY name, created_at DESC, id;";
+                SELECT p.id, p.name, p.version, p.sha256, p.trust, p.owner_user_id, p.owner_email, p.created_at, p.disabled_at, {(hasStoppedAt ? "p.stopped_at" : "NULL::timestamptz AS stopped_at")},
+                    p.memory_limit_mib, m.memory_peak_mib, COALESCE(m.memory_measure_count, 0) AS memory_measure_count
+                FROM {Constants.TableName.Package} p
+                LEFT JOIN (
+                    SELECT j.package_id, ceil(percentile_cont(0.95) WITHIN GROUP (ORDER BY c.peak_memory_mib))::integer AS memory_peak_mib, count(*)::integer AS memory_measure_count
+                    FROM {Constants.TableName.Job} j
+                    JOIN {Constants.TableName.JobClaim} c ON c.job_id = j.id
+                    JOIN {Constants.TableName.Package} s ON s.id = j.package_id AND s.trust = {(short)PackageTrust.System}
+                    WHERE c.peak_memory_mib > 0
+                    GROUP BY j.package_id
+                ) m ON m.package_id = p.id
+                ORDER BY p.name, p.created_at DESC, p.id;";
 
             try
             {
@@ -56,7 +66,10 @@ namespace DiGi.Node.PostgreSQL
                         npgsqlDataReader["owner_user_id"] is int userId ? new NodeUser(userId, npgsqlDataReader["owner_email"] as string) : null,
                         npgsqlDataReader["created_at"] is DateTime createdAt ? new DateTimeOffset(createdAt) : null,
                         npgsqlDataReader["disabled_at"] is DateTime disabledAt ? new DateTimeOffset(disabledAt) : null,
-                        npgsqlDataReader["stopped_at"] is DateTime stoppedAt ? new DateTimeOffset(stoppedAt) : null));
+                        npgsqlDataReader["stopped_at"] is DateTime stoppedAt ? new DateTimeOffset(stoppedAt) : null,
+                        npgsqlDataReader["memory_limit_mib"] as int?,
+                        npgsqlDataReader["memory_peak_mib"] as int?,
+                        (int)npgsqlDataReader["memory_measure_count"]));
                 }
 
                 return result;

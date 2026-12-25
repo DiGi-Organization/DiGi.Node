@@ -28,6 +28,8 @@ namespace DiGi.Node.WebAPI.Classes
     {
         private readonly NodeServiceState nodeServiceState;
 
+        private readonly TimeProvider timeProvider;
+
         private readonly NodePostgreSQLConverter nodePostgreSQLConverter;
 
         private readonly NodeAdminConfiguration nodeAdminConfiguration;
@@ -60,6 +62,7 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="nodeHeartbeatSignal">The held heartbeats, woken when a job is cancelled.</param>
         /// <param name="nodeWorkflowSignal">The signal that starts the work on a new workflow.</param>
         /// <param name="nodeServerStepQueue">The steps the server itself runs.</param>
+        /// <param name="timeProvider">The clock of the service.</param>
         /// <param name="userDirectory">The accounts of the platform; null on a host without the user extension.</param>
         /// <param name="securityKeyManager">The keys the user sessions are signed with; null on a host without the user extension.</param>
         /// <param name="tokenRevocationStore">The revoked user sessions; null on a host without the user extension.</param>
@@ -73,6 +76,7 @@ namespace DiGi.Node.WebAPI.Classes
             NodeHeartbeatSignal nodeHeartbeatSignal,
             NodeWorkflowSignal nodeWorkflowSignal,
             NodeServerStepQueue nodeServerStepQueue,
+            TimeProvider timeProvider,
             IUserDirectory? userDirectory = null,
             DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager = null,
             DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore = null,
@@ -86,6 +90,7 @@ namespace DiGi.Node.WebAPI.Classes
             this.nodeHeartbeatSignal = nodeHeartbeatSignal;
             this.nodeWorkflowSignal = nodeWorkflowSignal;
             this.nodeServerStepQueue = nodeServerStepQueue;
+            this.timeProvider = timeProvider;
             this.userDirectory = userDirectory;
             this.securityKeyManager = securityKeyManager;
             this.tokenRevocationStore = tokenRevocationStore;
@@ -134,6 +139,7 @@ namespace DiGi.Node.WebAPI.Classes
 
         /// <summary>
         /// Starts a workflow (18 §5.6). Everything that can be known now is checked now: the parameters, the artifacts, the size, the machine and the storage. Its first jobs follow within moments.
+        /// <para>With <c>trial</c> only a few elements of the first mapped step run, and nothing is written to shared data (25 §3.3); 400 for a workflow without such a step. What the run is expected to need is estimated and stored with it (25 §3.2).</para>
         /// <para>A repeated <c>requestId</c> answers the workflow it already started. A request with the header <c>X-DiGi-Subject: Assistant</c> is recorded as made by the assistant (19 §7).</para>
         /// </summary>
         /// <param name="jsonObject">A <see cref="NodeWorkflowCreateRequest"/>.</param>
@@ -204,7 +210,7 @@ namespace DiGi.Node.WebAPI.Classes
             }
 
             // First of all, so a click lost on a slow link gets its answer whatever changed since.
-            if (await nodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(nodeUser.UserId, nodeWorkflowCreateRequest.RequestId, nodeWorkflowCreateRequest.Name, nodeWorkflowCreateRequest.Version, parametersJson, nodeJobTarget, nodeWorkflowCreateRequest.NodeId, cancellationToken: cancellationToken) is NodeWorkflowInsertResult nodeWorkflowInsertResult_Repeated)
+            if (await nodePostgreSQLConverter.NodeWorkflowIdByRequestIdAsync(nodeUser.UserId, nodeWorkflowCreateRequest.RequestId, nodeWorkflowCreateRequest.Name, nodeWorkflowCreateRequest.Version, parametersJson, nodeJobTarget, nodeWorkflowCreateRequest.NodeId, nodeWorkflowCreateRequest.Trial, cancellationToken: cancellationToken) is NodeWorkflowInsertResult nodeWorkflowInsertResult_Repeated)
             {
                 return await InsertedAsync(nodeWorkflowInsertResult_Repeated, nodeUser.UserId, cancellationToken);
             }
@@ -258,6 +264,13 @@ namespace DiGi.Node.WebAPI.Classes
                 return Invalid(string.Join(" ", errors));
             }
 
+            // A trial takes a few elements of the first mapped step, which only a source that can pick them gives (25 §3.3).
+            bool isTrial = nodeWorkflowCreateRequest.Trial;
+            if (isTrial && !nodeWorkflow.IsNodeWorkflowTrialable(nodeServerStepQueue.NodeServerSteps))
+            {
+                return Invalid("This workflow has no trial: it has no mapped step over a source that can give a few elements.");
+            }
+
             // What is known now need not wait for the step to be refused.
             long maxJobCount = nodeSettingResults.First(x => x.Key == "workflows.maxJobsPerStep").Value;
             if (nodeWorkflow.Steps!.Find(x => x.NodeWorkflowJobCount(x.NodeWorkflowElementCount(parametersJson, nodeArtifactItems) ?? 0) > maxJobCount) is NodeWorkflowStep nodeWorkflowStep_Large)
@@ -294,6 +307,28 @@ namespace DiGi.Node.WebAPI.Classes
                 }
             }
 
+            // Stored with the run, so its details can say what was expected. A trial has none: it is how the first one comes about.
+            NodeRunEstimate? nodeRunEstimate = null;
+            if (!isTrial)
+            {
+                List<NodeUserMachineResult>? nodeUserMachineResults_Estimate = await nodePostgreSQLConverter.NodeUserMachineResultsAsync(nodeUser.UserId, nodeServiceState.NodeStartupGrace.EndsAt, cancellationToken: cancellationToken);
+                if (nodeUserMachineResults_Estimate is not null)
+                {
+                    DateTimeOffset dateTimeOffset = timeProvider.GetUtcNow();
+                    NodeStatusOptions nodeStatusOptions = nodeServiceState.NodeStatusOptions(nodeSettingResults, dateTimeOffset);
+                    nodeRunEstimate = await Query.NodeRunEstimateOrNullAsync(x => nodePostgreSQLConverter.NodeRunEstimateAsync(
+                        nodeUser.UserId,
+                        nodeWorkflow,
+                        packageManifests,
+                        parametersJson,
+                        nodeArtifactItems,
+                        nodeServerStepQueue.NodeServerSteps,
+                        y => nodeUserMachineResults_Estimate.NodeRunMachines(y, nodeJobTarget, nodeWorkflowCreateRequest.NodeId, nodeStatusOptions, nodeHeartbeatSignal, dateTimeOffset),
+                        nodeJobCreator.Value != DiGi.Node.Enums.NodeJobCreator.User,
+                        x), cancellationToken);
+                }
+            }
+
             NodeWorkflowRun nodeWorkflowRun = new(
                 Guid.NewGuid(),
                 nodeUser,
@@ -304,7 +339,9 @@ namespace DiGi.Node.WebAPI.Classes
                 nodeJobTarget,
                 nodeWorkflowCreateRequest.NodeId,
                 nodeJobCreator.Value,
-                nodePackages.ToDictionary(x => x.Key, x => x.Value.Sha256!, StringComparer.Ordinal));
+                nodePackages.ToDictionary(x => x.Key, x => x.Value.Sha256!, StringComparer.Ordinal),
+                isTrial,
+                nodeRunEstimate);
 
             NodeAiRun? nodeAiRun = null;
             if (nodeJobCreator.Value != DiGi.Node.Enums.NodeJobCreator.User)
@@ -317,7 +354,7 @@ namespace DiGi.Node.WebAPI.Classes
 
                 // The steps of the server run on no machine; the storing one writes shared data for an account that may.
                 List<PackageManifest> packageManifests_Machine = [.. packageManifests.Values.Where(x => !DiGi.Node.Query.IsServerStepName(x.Name))];
-                bool isSharedData = packageManifests.Values.Any(x => x.Name == DiGi.Node.Constants.ServerStep.GISStoreSolarRadiation)
+                bool isSharedData = !isTrial && packageManifests.Values.Any(x => x.Name == DiGi.Node.Constants.ServerStep.GISStoreSolarRadiation)
                     && await userDirectory.IsSharedDataWriterAsync(nodeUser.UserId, cancellationToken: cancellationToken);
 
                 nodeAiRun = NodeAiRunOf(nodeJobCreator.Value, nodeRunCaller.AccessTokenIdentity, nodeWorkflowCreateRequest.Reason, nodeJobTarget, nodeWorkflowCreateRequest.NodeId, packageManifests_Machine, nodeUserMachineResults_Run, isSharedData);
@@ -657,10 +694,12 @@ namespace DiGi.Node.WebAPI.Classes
                 }
             }
 
-            bool isSharedDataWriter = await userDirectory.IsSharedDataWriterAsync(nodeUser.UserId, cancellationToken: cancellationToken);
+            // As when it was started: only a run with a storing step changes shared data, and a trial never does.
+            bool isSharedData = !nodeWorkflowResult.IsTrial && packageManifests.Any(x => x.Name == DiGi.Node.Constants.ServerStep.GISStoreSolarRadiation)
+                && await userDirectory.IsSharedDataWriterAsync(nodeUser.UserId, cancellationToken: cancellationToken);
             NodeAiRun nodeAiRun = NodeAiRunOf(DiGi.Node.Enums.NodeJobCreator.Assistant, null, null, nodeJobTarget, nodeId, packageManifests, nodeUserMachineResults, false);
 
-            NodeAiOutcome nodeAiOutcome = await nodePostgreSQLConverter.ApproveNodeWorkflowAsync(id, nodeUser, nodeJobTarget, nodeId, packageManifests, nodeAiRun.NodeIds, isSharedDataWriter, nodeApprovalRequest.Always, cancellationToken: cancellationToken);
+            NodeAiOutcome nodeAiOutcome = await nodePostgreSQLConverter.ApproveNodeWorkflowAsync(id, nodeUser, nodeJobTarget, nodeId, packageManifests, nodeAiRun.NodeIds, isSharedData, nodeApprovalRequest.Always, cancellationToken: cancellationToken);
             if (Create.NodeAiOutcomeContentResult(nodeAiOutcome) is NodeErrorContentResult nodeErrorContentResult_Outcome)
             {
                 return nodeErrorContentResult_Outcome;

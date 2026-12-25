@@ -68,7 +68,8 @@ namespace DiGi.Node.PostgreSQL
                 return new NodeTransitionResult(NodeTransitionOutcome.Conflict, nodeJob);
             }
 
-            if (nodeJob.Status == NodeJobStatus.Failed)
+            // A report sent twice: the job is failed, or was queued again for more memory and no machine has taken it since.
+            if (nodeJob.Status == NodeJobStatus.Failed || (nodeJob.Status == NodeJobStatus.Queued && nodeJobReason == NodeJobReason.MemoryLimit && nodeJob.Reason == NodeJobReason.MemoryLimit))
             {
                 return new NodeTransitionResult(NodeTransitionOutcome.Repeated, nodeJob);
             }
@@ -79,6 +80,15 @@ namespace DiGi.Node.PostgreSQL
             }
 
             string? message = errorMessage.PostgreSQLText(4000);
+
+            if (nodeJobReason == NodeJobReason.MemoryLimit && nodeJob.Status != NodeJobStatus.CancelRequested && await npgsqlConnection.RaiseNodeJobMemoryLimitAsync(jobId, commandTimeout, cancellationToken))
+            {
+                await npgsqlConnection.UpdateNodeJobClaimEndAsync(claimId, NodeJobStatus.Failed, nodeJobReason, nodeJobMeasures, commandTimeout, cancellationToken);
+
+                NodeJob? nodeJob_Queued = await npgsqlConnection.NodeJobForUpdateAsync(jobId, commandTimeout, cancellationToken);
+                await npgsqlTransaction.CommitAsync(cancellationToken);
+                return new NodeTransitionResult(NodeTransitionOutcome.Done, nodeJob_Queued);
+            }
 
             await using (NpgsqlCommand npgsqlCommand = new($"UPDATE {Constants.TableName.Job} SET status = 11, reason = @reason, error_type = @error_type, error_message = @error_message, activity_summary = COALESCE(@activity, activity_summary), finished_at = now(), interrupted_at = NULL, job_token_hash = NULL WHERE id = @id;", npgsqlConnection, npgsqlTransaction))
             {

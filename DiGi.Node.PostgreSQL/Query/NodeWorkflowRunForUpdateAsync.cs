@@ -46,7 +46,8 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlDataReader["parameters"] as string ?? "{}",
                 (NodeJobTarget)(short)npgsqlDataReader["target"],
                 npgsqlDataReader["node_id"] as Guid?,
-                (NodeJobCreator)(short)npgsqlDataReader["created_by"]);
+                (NodeJobCreator)(short)npgsqlDataReader["created_by"],
+                isTrial: (bool)npgsqlDataReader["trial"]);
 
             return (nodeWorkflowRun, (NodeWorkflowStatus)(short)npgsqlDataReader["status"], (NodeJobReason)(short)npgsqlDataReader["reason"], (TimeSpan)npgsqlDataReader["age"]);
         }

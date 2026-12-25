@@ -15,12 +15,14 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="workflowId">The workflow.</param>
         /// <param name="parametersJson">The parameters of the step.</param>
         /// <param name="inputs">The ids of the artifacts of each input, in their order.</param>
-        public NodeServerStepContext(int userId, Guid workflowId, string parametersJson, IReadOnlyDictionary<string, List<string>> inputs)
+        /// <param name="isTrial">True for a trial run (25 §3.3): a source gives a few elements and nothing is written to shared data.</param>
+        public NodeServerStepContext(int userId, Guid workflowId, string parametersJson, IReadOnlyDictionary<string, List<string>> inputs, bool isTrial = false)
         {
             UserId = userId;
             WorkflowId = workflowId;
             ParametersJson = parametersJson;
             Inputs = inputs;
+            IsTrial = isTrial;
         }
 
         /// <summary>
@@ -42,5 +44,10 @@ namespace DiGi.Node.WebAPI.Classes
         /// Gets the ids of the artifacts of each input, in their order.
         /// </summary>
         public IReadOnlyDictionary<string, List<string>> Inputs { get; }
+
+        /// <summary>
+        /// Gets whether the run is a trial: a source gives a few elements and nothing is written to shared data.
+        /// </summary>
+        public bool IsTrial { get; }
     }
 }

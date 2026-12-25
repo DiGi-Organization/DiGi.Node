@@ -1631,6 +1631,33 @@ The time now\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the timer stands\.
 
+<a name='DiGi.Node.WebAPI.Query.IsNodeWorkflowTrialable(thisDiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IEnumerable_DiGi.Node.WebAPI.Interfaces.INodeServerStep_)'></a>
+
+## Query\.IsNodeWorkflowTrialable\(this NodeWorkflow, IEnumerable\<INodeServerStep\>\) Method
+
+Says whether a workflow has a trial \(25 §3\.3\): its first mapped step runs over the output of a server source that can give a few elements\.
+
+```csharp
+public static bool IsNodeWorkflowTrialable(this DiGi.Node.Classes.NodeWorkflow? nodeWorkflow, System.Collections.Generic.IEnumerable<DiGi.Node.WebAPI.Interfaces.INodeServerStep>? nodeServerSteps);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.IsNodeWorkflowTrialable(thisDiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IEnumerable_DiGi.Node.WebAPI.Interfaces.INodeServerStep_).nodeWorkflow'></a>
+
+`nodeWorkflow` [DiGi\.Node\.Classes\.NodeWorkflow](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeworkflow 'DiGi\.Node\.Classes\.NodeWorkflow')
+
+The definition\.
+
+<a name='DiGi.Node.WebAPI.Query.IsNodeWorkflowTrialable(thisDiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IEnumerable_DiGi.Node.WebAPI.Interfaces.INodeServerStep_).nodeServerSteps'></a>
+
+`nodeServerSteps` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[INodeServerStep](DiGi.Node.WebAPI.Interfaces.md#DiGi.Node.WebAPI.Interfaces.INodeServerStep 'DiGi\.Node\.WebAPI\.Interfaces\.INodeServerStep')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The steps this server runs\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when a trial can be run\.
+
 <a name='DiGi.Node.WebAPI.Query.JobTokenHash(string)'></a>
 
 ## Query\.JobTokenHash\(string\) Method
@@ -2091,6 +2118,167 @@ The token that cancels the lookup\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeRunCaller](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeRunCaller 'DiGi\.Node\.WebAPI\.Classes\.NodeRunCaller')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The caller\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunEstimateAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,int,DiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.Classes.PackageManifest_,string,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.PostgreSQL.Classes.NodeArtifactItem_,System.Collections.Generic.IEnumerable_DiGi.Node.WebAPI.Interfaces.INodeServerStep_,System.Func_DiGi.Node.Classes.PackageManifest,System.Collections.Generic.List_DiGi.Node.Classes.NodeRunMachine__,bool,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeRunEstimateAsync\(this NodePostgreSQLConverter, int, NodeWorkflow, IReadOnlyDictionary\<string,PackageManifest\>, string, IReadOnlyDictionary\<string,NodeArtifactItem\>, IEnumerable\<INodeServerStep\>, Func\<PackageManifest,List\<NodeRunMachine\>\>, bool, CancellationToken\) Method
+
+Estimates a run of a workflow \(25 §3\.2\): the amount of work from the count of each source a mapped step runs over, and the time from the caller's own finished jobs of each step's package and version\.
+
+Only the steps machines run count; the server's own steps take no machine. A mapped step over anything but a countable source or the artifacts of a parameter has an unknown amount.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.Classes.NodeRunEstimate?> NodeRunEstimateAsync(this DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, int userId, DiGi.Node.Classes.NodeWorkflow nodeWorkflow, System.Collections.Generic.IReadOnlyDictionary<string,DiGi.Node.Classes.PackageManifest> packageManifests, string parametersJson, System.Collections.Generic.IReadOnlyDictionary<string,DiGi.Node.PostgreSQL.Classes.NodeArtifactItem> nodeArtifactItems, System.Collections.Generic.IEnumerable<DiGi.Node.WebAPI.Interfaces.INodeServerStep> nodeServerSteps, System.Func<DiGi.Node.Classes.PackageManifest,System.Collections.Generic.List<DiGi.Node.Classes.NodeRunMachine>> func_NodeRunMachines, bool isCountedWithoutMeasures, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunEstimateAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,int,DiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.Classes.PackageManifest_,string,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.PostgreSQL.Classes.NodeArtifactItem_,System.Collections.Generic.IEnumerable_DiGi.Node.WebAPI.Interfaces.INodeServerStep_,System.Func_DiGi.Node.Classes.PackageManifest,System.Collections.Generic.List_DiGi.Node.Classes.NodeRunMachine__,bool,System.Threading.CancellationToken).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunEstimateAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,int,DiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.Classes.PackageManifest_,string,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.PostgreSQL.Classes.NodeArtifactItem_,System.Collections.Generic.IEnumerable_DiGi.Node.WebAPI.Interfaces.INodeServerStep_,System.Func_DiGi.Node.Classes.PackageManifest,System.Collections.Generic.List_DiGi.Node.Classes.NodeRunMachine__,bool,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account that would start the run\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunEstimateAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,int,DiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.Classes.PackageManifest_,string,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.PostgreSQL.Classes.NodeArtifactItem_,System.Collections.Generic.IEnumerable_DiGi.Node.WebAPI.Interfaces.INodeServerStep_,System.Func_DiGi.Node.Classes.PackageManifest,System.Collections.Generic.List_DiGi.Node.Classes.NodeRunMachine__,bool,System.Threading.CancellationToken).nodeWorkflow'></a>
+
+`nodeWorkflow` [DiGi\.Node\.Classes\.NodeWorkflow](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeworkflow 'DiGi\.Node\.Classes\.NodeWorkflow')
+
+The definition\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunEstimateAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,int,DiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.Classes.PackageManifest_,string,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.PostgreSQL.Classes.NodeArtifactItem_,System.Collections.Generic.IEnumerable_DiGi.Node.WebAPI.Interfaces.INodeServerStep_,System.Func_DiGi.Node.Classes.PackageManifest,System.Collections.Generic.List_DiGi.Node.Classes.NodeRunMachine__,bool,System.Threading.CancellationToken).packageManifests'></a>
+
+`packageManifests` [System\.Collections\.Generic\.IReadOnlyDictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')
+
+The package of each step, by its id\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunEstimateAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,int,DiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.Classes.PackageManifest_,string,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.PostgreSQL.Classes.NodeArtifactItem_,System.Collections.Generic.IEnumerable_DiGi.Node.WebAPI.Interfaces.INodeServerStep_,System.Func_DiGi.Node.Classes.PackageManifest,System.Collections.Generic.List_DiGi.Node.Classes.NodeRunMachine__,bool,System.Threading.CancellationToken).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The parameters of the run\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunEstimateAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,int,DiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.Classes.PackageManifest_,string,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.PostgreSQL.Classes.NodeArtifactItem_,System.Collections.Generic.IEnumerable_DiGi.Node.WebAPI.Interfaces.INodeServerStep_,System.Func_DiGi.Node.Classes.PackageManifest,System.Collections.Generic.List_DiGi.Node.Classes.NodeRunMachine__,bool,System.Threading.CancellationToken).nodeArtifactItems'></a>
+
+`nodeArtifactItems` [System\.Collections\.Generic\.IReadOnlyDictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactItem](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeartifactitem 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactItem')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')
+
+The artifacts the parameters name\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunEstimateAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,int,DiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.Classes.PackageManifest_,string,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.PostgreSQL.Classes.NodeArtifactItem_,System.Collections.Generic.IEnumerable_DiGi.Node.WebAPI.Interfaces.INodeServerStep_,System.Func_DiGi.Node.Classes.PackageManifest,System.Collections.Generic.List_DiGi.Node.Classes.NodeRunMachine__,bool,System.Threading.CancellationToken).nodeServerSteps'></a>
+
+`nodeServerSteps` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[INodeServerStep](DiGi.Node.WebAPI.Interfaces.md#DiGi.Node.WebAPI.Interfaces.INodeServerStep 'DiGi\.Node\.WebAPI\.Interfaces\.INodeServerStep')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The steps this server runs\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunEstimateAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,int,DiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.Classes.PackageManifest_,string,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.PostgreSQL.Classes.NodeArtifactItem_,System.Collections.Generic.IEnumerable_DiGi.Node.WebAPI.Interfaces.INodeServerStep_,System.Func_DiGi.Node.Classes.PackageManifest,System.Collections.Generic.List_DiGi.Node.Classes.NodeRunMachine__,bool,System.Threading.CancellationToken).func_NodeRunMachines'></a>
+
+`func_NodeRunMachines` [System\.Func&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')[DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeRunMachine](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderunmachine 'DiGi\.Node\.Classes\.NodeRunMachine')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')
+
+Gives the free machines of a step's package\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunEstimateAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,int,DiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.Classes.PackageManifest_,string,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.PostgreSQL.Classes.NodeArtifactItem_,System.Collections.Generic.IEnumerable_DiGi.Node.WebAPI.Interfaces.INodeServerStep_,System.Func_DiGi.Node.Classes.PackageManifest,System.Collections.Generic.List_DiGi.Node.Classes.NodeRunMachine__,bool,System.Threading.CancellationToken).isCountedWithoutMeasures'></a>
+
+`isCountedWithoutMeasures` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True to count the work also when no step has enough finished jobs for a time\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunEstimateAsync(thisDiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,int,DiGi.Node.Classes.NodeWorkflow,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.Classes.PackageManifest_,string,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Node.PostgreSQL.Classes.NodeArtifactItem_,System.Collections.Generic.IEnumerable_DiGi.Node.WebAPI.Interfaces.INodeServerStep_,System.Func_DiGi.Node.Classes.PackageManifest,System.Collections.Generic.List_DiGi.Node.Classes.NodeRunMachine__,bool,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeRunEstimate](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderunestimate 'DiGi\.Node\.Classes\.NodeRunEstimate')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The estimate; null when no step runs on a machine, when nothing can be estimated and counting was not asked for, or when the database does not answer\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunEstimateOrNullAsync(System.Func_System.Threading.CancellationToken,System.Threading.Tasks.Task_DiGi.Node.Classes.NodeRunEstimate__,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeRunEstimateOrNullAsync\(Func\<CancellationToken,Task\<NodeRunEstimate\>\>, CancellationToken\) Method
+
+Gets the estimate to store with a run that is being started\. It must never keep the run from starting: after 15 s, or on a failure, the run goes without one\.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.Classes.NodeRunEstimate?> NodeRunEstimateOrNullAsync(System.Func<System.Threading.CancellationToken,System.Threading.Tasks.Task<DiGi.Node.Classes.NodeRunEstimate?>> func, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunEstimateOrNullAsync(System.Func_System.Threading.CancellationToken,System.Threading.Tasks.Task_DiGi.Node.Classes.NodeRunEstimate__,System.Threading.CancellationToken).func'></a>
+
+`func` [System\.Func&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')[System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeRunEstimate](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderunestimate 'DiGi\.Node\.Classes\.NodeRunEstimate')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')
+
+Makes the estimate\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunEstimateOrNullAsync(System.Func_System.Threading.CancellationToken,System.Threading.Tasks.Task_DiGi.Node.Classes.NodeRunEstimate__,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token of the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeRunEstimate](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderunestimate 'DiGi\.Node\.Classes\.NodeRunEstimate')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The estimate, or null\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunMachines(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset)'></a>
+
+## Query\.NodeRunMachines\(this IEnumerable\<NodeUserMachineResult\>, PackageManifest, NodeJobTarget, Nullable\<Guid\>, NodeStatusOptions, NodeHeartbeatSignal, DateTimeOffset\) Method
+
+Gets the free machines an estimate counts for a step: those of the target that may run its package, fit it and are available now; busy and paused ones do not count \(25 §3\.2\)\.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.Node.Classes.NodeRunMachine> NodeRunMachines(this System.Collections.Generic.IEnumerable<DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult>? nodeUserMachineResults, DiGi.Node.Classes.PackageManifest? packageManifest, DiGi.Node.Enums.NodeJobTarget nodeJobTarget, System.Nullable<System.Guid> nodeId, DiGi.Node.Classes.NodeStatusOptions nodeStatusOptions, DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal nodeHeartbeatSignal, System.DateTimeOffset dateTimeOffset);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunMachines(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset).nodeUserMachineResults'></a>
+
+`nodeUserMachineResults` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Node\.PostgreSQL\.Classes\.NodeUserMachineResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeusermachineresult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeUserMachineResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The machines of the account\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunMachines(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset).packageManifest'></a>
+
+`packageManifest` [DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')
+
+The package of the step\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunMachines(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset).nodeJobTarget'></a>
+
+`nodeJobTarget` [DiGi\.Node\.Enums\.NodeJobTarget](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobtarget 'DiGi\.Node\.Enums\.NodeJobTarget')
+
+Which machines may run it\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunMachines(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The named machine, or null for a wider target\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunMachines(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset).nodeStatusOptions'></a>
+
+`nodeStatusOptions` [DiGi\.Node\.Classes\.NodeStatusOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodestatusoptions 'DiGi\.Node\.Classes\.NodeStatusOptions')
+
+The values the status of a machine is read with\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunMachines(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset).nodeHeartbeatSignal'></a>
+
+`nodeHeartbeatSignal` [NodeHeartbeatSignal](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal 'DiGi\.Node\.WebAPI\.Classes\.NodeHeartbeatSignal')
+
+The held heartbeats, to read which machines are connected\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeRunMachines(thisSystem.Collections.Generic.IEnumerable_DiGi.Node.PostgreSQL.Classes.NodeUserMachineResult_,DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Nullable_System.Guid_,DiGi.Node.Classes.NodeStatusOptions,DiGi.Node.WebAPI.Classes.NodeHeartbeatSignal,System.DateTimeOffset).dateTimeOffset'></a>
+
+`dateTimeOffset` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The time now\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeRunMachine](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderunmachine 'DiGi\.Node\.Classes\.NodeRunMachine')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The machines with what each does with jobs of the step\.
 
 <a name='DiGi.Node.WebAPI.Query.NodeServiceCodeAsync(thisDiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,System.Threading.CancellationToken)'></a>
 
