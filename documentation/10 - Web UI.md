@@ -130,6 +130,10 @@ id>')` stay as they are.
 - Delete asks "Remove 'Laptop'? It will stop running jobs immediately and must be connected again to come back.", then
   `POST user/nodes/remove` → upstream `DELETE node/user/nodes?id=`. The relay uses POST for removal, as it does for
   `user/accesstokens/revoke`, so every state change keeps the JSON-only CSRF defence (§6).
+- **A disputed machine** ([07 §6](07%20-%20Security.md#6-result-integrity)) says so in its row: since when, that "any machine"
+  jobs skip it and that a job naming it still runs on it. An owner has **Clear dispute mark**, behind a confirmation; a member sees
+  the mark only. An old password sign-in (403) and a mark only the operator can clear (409) each have their own message. A warning
+  about a marked machine, and the clearing of a mark, offer **Open machine** in the activity list.
 - **Pairing approval:** `/settings/nodes/pair?code=XXXX-XXXX` (opened by the tray) or the "Connect a machine…" field.
   It shows the requesting machine name, OS and country, plus "Is this your machine?" [Connect] [Cancel]
   ([04 §2.1](04%20-%20Node%20Protocol.md#21-rules)). **The code in the address** lives 10 minutes, works once, and does nothing without the
@@ -434,6 +438,7 @@ This is the defence of an existing transport, not a rule about nodes, so another
 | `GET user/nodes` | `GET node/user/nodes` |
 | `POST user/nodes/remove` `{ id }` | `DELETE node/user/nodes?id=` |
 | `POST user/nodes/default` `{ id, isDefault }` | `POST node/user/nodes/{id}/default` |
+| `POST user/nodes/dispute/clear` `{ id }` | `POST node/user/nodes/{id}/dispute/clear` |
 | `GET user/nodes/pairing?code=` | `GET node/user/pairings?userCode=` (shows the machine details before approval) |
 | `POST user/nodes/pairing/approve` `{ userCode, name?, replaceNodeId? }` | `POST node/user/pairings/approve` |
 | `GET user/nodes/packages` | `GET node/user/packages` |
