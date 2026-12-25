@@ -207,7 +207,7 @@ True when the node was appended; false when it has no canonical form, and the te
 
 ## Query Class
 
-Provides the read\-only rules of DiGi Node\.
+Provides read\-only queries for the objects of DiGi Node\.
 
 ```csharp
 public static class Query
@@ -1419,6 +1419,27 @@ The key of the setting\.
 #### Returns
 [NodeSettingDefinition](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingDefinition 'DiGi\.Node\.Classes\.NodeSettingDefinition')  
 The definition, or null for an unknown key\.
+
+<a name='DiGi.Node.Query.NodeSettingDescription(string)'></a>
+
+## Query\.NodeSettingDescription\(string\) Method
+
+Gets what a setting means, in one line \(`24 - Settings.md`, sections 2 and 3\)\. A setting that a route lists has a meaning; a setting only the person at the machine changes has none here\.
+
+```csharp
+public static string? NodeSettingDescription(string? key);
+```
+#### Parameters
+
+<a name='DiGi.Node.Query.NodeSettingDescription(string).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The key of the setting \([Key](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingDefinition.Key 'DiGi\.Node\.Classes\.NodeSettingDefinition\.Key')\)\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The meaning, or null for no key, an unknown key and a setting at the machine\.
 
 <a name='DiGi.Node.Query.NodeSettingResult(string,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_)'></a>
 
