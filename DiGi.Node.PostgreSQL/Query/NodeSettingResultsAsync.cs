@@ -93,7 +93,7 @@ namespace DiGi.Node.PostgreSQL
 
                 int index = result.FindIndex(x => string.Equals(x.Key, keys[0], StringComparison.Ordinal));
                 NodeSettingResult nodeSettingResult = result[index];
-                result[index] = new NodeSettingResult(nodeSettingResult.Key, value, nodeSettingResult.Source, nodeSettingResult.Allowed, nodeSettingResult.PlatformValue, nodeSettingResult.AccountValue, nodeSettingResult.UserValue, nodeSettingResult.DefaultValue, nodeSettingResult.Minimum, nodeSettingResult.Maximum, nodeSettingResult.UserMinimum, nodeSettingResult.IsOutOfRange);
+                result[index] = new NodeSettingResult(nodeSettingResult.Key, value, nodeSettingResult.Source, nodeSettingResult.Allowed, nodeSettingResult.PlatformValue, nodeSettingResult.AccountValue, nodeSettingResult.UserValue, nodeSettingResult.DefaultValue, nodeSettingResult.Minimum, nodeSettingResult.Maximum, nodeSettingResult.UserMinimum, nodeSettingResult.IsOutOfRange, nodeSettingResult.Description, nodeSettingResult.Unit, nodeSettingResult.NodeSettingSources);
             }
 
             return result;

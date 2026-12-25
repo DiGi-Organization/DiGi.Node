@@ -14247,88 +14247,106 @@ public NodeSettingResult(DiGi.Node.Classes.NodeSettingResult? nodeSettingResult)
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool)'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_)'></a>
 
-## NodeSettingResult\(string, long, NodeSettingSource, long, Nullable\<long\>, Nullable\<long\>, Nullable\<long\>, long, long, long, Nullable\<long\>, bool\) Constructor
+## NodeSettingResult\(string, long, NodeSettingSource, long, Nullable\<long\>, Nullable\<long\>, Nullable\<long\>, long, long, long, Nullable\<long\>, bool, string, string, IEnumerable\<NodeSettingSource\>\) Constructor
 
 Initializes a new instance of the [NodeSettingResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeSettingResult 'DiGi\.Node\.Classes\.NodeSettingResult') class\.
 
 ```csharp
-public NodeSettingResult(string? key, long value, DiGi.Node.Enums.NodeSettingSource nodeSettingSource, long allowed, System.Nullable<long> platformValue, System.Nullable<long> accountValue, System.Nullable<long> userValue, long defaultValue, long minimum, long maximum, System.Nullable<long> userMinimum, bool isOutOfRange);
+public NodeSettingResult(string? key, long value, DiGi.Node.Enums.NodeSettingSource nodeSettingSource, long allowed, System.Nullable<long> platformValue, System.Nullable<long> accountValue, System.Nullable<long> userValue, long defaultValue, long minimum, long maximum, System.Nullable<long> userMinimum, bool isOutOfRange, string? description, string? unit, System.Collections.Generic.IEnumerable<DiGi.Node.Enums.NodeSettingSource>? nodeSettingSources);
 ```
 #### Parameters
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).key'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_).key'></a>
 
 `key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The key\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).value'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_).value'></a>
 
 `value` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The value that counts\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).nodeSettingSource'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_).nodeSettingSource'></a>
 
 `nodeSettingSource` [NodeSettingSource](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeSettingSource 'DiGi\.Node\.Enums\.NodeSettingSource')
 
 The level the value comes from; [Undefined](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeSettingSource.Undefined 'DiGi\.Node\.Enums\.NodeSettingSource\.Undefined') for the default\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).allowed'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_).allowed'></a>
 
 `allowed` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The value the operator allows the account\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).platformValue'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_).platformValue'></a>
 
 `platformValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The stored value for everybody\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).accountValue'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_).accountValue'></a>
 
 `accountValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The stored value of the operator for the account\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).userValue'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_).userValue'></a>
 
 `userValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The stored own value of the account\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).defaultValue'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_).defaultValue'></a>
 
 `defaultValue` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The default\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).minimum'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_).minimum'></a>
 
 `minimum` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The smallest value\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).maximum'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_).maximum'></a>
 
 `maximum` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The largest value\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).userMinimum'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_).userMinimum'></a>
 
 `userMinimum` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The smallest own value of a user, or null when it is the minimum\.
 
-<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool).isOutOfRange'></a>
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_).isOutOfRange'></a>
 
 `isOutOfRange` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 The answer whether a stored value lies outside its range and was counted as the nearest end; the caller logs it at Error\.
+
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_).description'></a>
+
+`description` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What the setting means, in one line\.
+
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_).unit'></a>
+
+`unit` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unit of the value\.
+
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(string,long,DiGi.Node.Enums.NodeSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long,System.Nullable_long_,bool,string,string,System.Collections.Generic.IEnumerable_DiGi.Node.Enums.NodeSettingSource_).nodeSettingSources'></a>
+
+`nodeSettingSources` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeSettingSource](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeSettingSource 'DiGi\.Node\.Enums\.NodeSettingSource')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The levels a value may be stored at\.
 
 <a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingResult(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -14387,6 +14405,19 @@ public long DefaultValue { get; }
 #### Property Value
 [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
+<a name='DiGi.Node.Classes.NodeSettingResult.Description'></a>
+
+## NodeSettingResult\.Description Property
+
+Gets what the setting means, in one line, so a page that lists settings needs no list of its own\.
+
+```csharp
+public string? Description { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Classes.NodeSettingResult.IsOutOfRange'></a>
 
 ## NodeSettingResult\.IsOutOfRange Property
@@ -14439,6 +14470,19 @@ public long Minimum { get; }
 #### Property Value
 [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
+<a name='DiGi.Node.Classes.NodeSettingResult.NodeSettingSources'></a>
+
+## NodeSettingResult\.NodeSettingSources Property
+
+Gets the levels a value may be stored at: [Platform](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeSettingSource.Platform 'DiGi\.Node\.Enums\.NodeSettingSource\.Platform') for everybody, [Account](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeSettingSource.Account 'DiGi\.Node\.Enums\.NodeSettingSource\.Account') for one account, [User](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeSettingSource.User 'DiGi\.Node\.Enums\.NodeSettingSource\.User') by the user\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Enums.NodeSettingSource>? NodeSettingSources { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeSettingSource](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeSettingSource 'DiGi\.Node\.Enums\.NodeSettingSource')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
 <a name='DiGi.Node.Classes.NodeSettingResult.PlatformValue'></a>
 
 ## NodeSettingResult\.PlatformValue Property
@@ -14464,6 +14508,19 @@ public DiGi.Node.Enums.NodeSettingSource Source { get; }
 
 #### Property Value
 [NodeSettingSource](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeSettingSource 'DiGi\.Node\.Enums\.NodeSettingSource')
+
+<a name='DiGi.Node.Classes.NodeSettingResult.Unit'></a>
+
+## NodeSettingResult\.Unit Property
+
+Gets the unit of the value\.
+
+```csharp
+public string? Unit { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 <a name='DiGi.Node.Classes.NodeSettingResult.UserMinimum'></a>
 

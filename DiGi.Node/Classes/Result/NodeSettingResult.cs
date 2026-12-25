@@ -1,6 +1,7 @@
 using DiGi.Core.Classes;
 using DiGi.Node.Enums;
 using DiGi.Node.Interfaces;
+using System.Collections.Generic;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 
@@ -47,6 +48,15 @@ namespace DiGi.Node.Classes
         [JsonInclude, JsonPropertyName(nameof(IsOutOfRange))]
         private readonly bool isOutOfRange;
 
+        [JsonInclude, JsonPropertyName(nameof(Description))]
+        private readonly string? description;
+
+        [JsonInclude, JsonPropertyName(nameof(Unit))]
+        private readonly string? unit;
+
+        [JsonInclude, JsonPropertyName(nameof(NodeSettingSources))]
+        private readonly List<NodeSettingSource>? nodeSettingSources;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="NodeSettingResult"/> class.
         /// </summary>
@@ -62,6 +72,9 @@ namespace DiGi.Node.Classes
         /// <param name="maximum">The largest value.</param>
         /// <param name="userMinimum">The smallest own value of a user, or null when it is the minimum.</param>
         /// <param name="isOutOfRange">The answer whether a stored value lies outside its range and was counted as the nearest end; the caller logs it at Error.</param>
+        /// <param name="description">What the setting means, in one line.</param>
+        /// <param name="unit">The unit of the value.</param>
+        /// <param name="nodeSettingSources">The levels a value may be stored at.</param>
         public NodeSettingResult(
             string? key,
             long value,
@@ -74,7 +87,10 @@ namespace DiGi.Node.Classes
             long minimum,
             long maximum,
             long? userMinimum,
-            bool isOutOfRange)
+            bool isOutOfRange,
+            string? description,
+            string? unit,
+            IEnumerable<NodeSettingSource>? nodeSettingSources)
             : base()
         {
             this.key = key;
@@ -89,6 +105,9 @@ namespace DiGi.Node.Classes
             this.maximum = maximum;
             this.userMinimum = userMinimum;
             this.isOutOfRange = isOutOfRange;
+            this.description = description;
+            this.unit = unit;
+            this.nodeSettingSources = nodeSettingSources is null ? null : [.. nodeSettingSources];
         }
 
         /// <summary>
@@ -112,6 +131,9 @@ namespace DiGi.Node.Classes
                 maximum = nodeSettingResult.maximum;
                 userMinimum = nodeSettingResult.userMinimum;
                 isOutOfRange = nodeSettingResult.isOutOfRange;
+                description = nodeSettingResult.description;
+                unit = nodeSettingResult.unit;
+                nodeSettingSources = nodeSettingResult.nodeSettingSources is null ? null : [.. nodeSettingResult.nodeSettingSources];
             }
         }
 
@@ -195,5 +217,23 @@ namespace DiGi.Node.Classes
         /// </summary>
         [JsonIgnore]
         public bool IsOutOfRange => isOutOfRange;
+
+        /// <summary>
+        /// Gets what the setting means, in one line, so a page that lists settings needs no list of its own.
+        /// </summary>
+        [JsonIgnore]
+        public string? Description => description;
+
+        /// <summary>
+        /// Gets the unit of the value.
+        /// </summary>
+        [JsonIgnore]
+        public string? Unit => unit;
+
+        /// <summary>
+        /// Gets the levels a value may be stored at: <see cref="NodeSettingSource.Platform"/> for everybody, <see cref="NodeSettingSource.Account"/> for one account, <see cref="NodeSettingSource.User"/> by the user.
+        /// </summary>
+        [JsonIgnore]
+        public List<NodeSettingSource>? NodeSettingSources => nodeSettingSources is null ? null : [.. nodeSettingSources];
     }
 }

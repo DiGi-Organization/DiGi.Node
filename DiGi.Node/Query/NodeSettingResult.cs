@@ -71,7 +71,10 @@ namespace DiGi.Node
                 minimum,
                 maximum,
                 nodeSettingDefinition.UserMinimum,
-                isOutOfRange);
+                isOutOfRange,
+                NodeSettingDescription(nodeSettingDefinition.Key),
+                nodeSettingDefinition.Unit,
+                nodeSettingSources);
         }
 
         /// <summary>
