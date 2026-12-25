@@ -165,7 +165,7 @@ namespace DiGi.Node.WebAPI.Classes
         public string? ReleasesDirectory => releasesDirectory;
 
         /// <summary>
-        /// Gets the solver version the server checks results with, or null to leave the solver versions alone. A system package made for another version is disabled when the service sees it (D102, 06 §5.1).
+        /// Gets the solver version the server checks results with, or null for the version of the solver the server was built with. A system package made for another version is disabled when the service sees it (D102, 06 §5.1).
         /// </summary>
         [JsonIgnore]
         public int? SolverVersion => solverVersion;

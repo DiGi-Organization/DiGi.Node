@@ -400,7 +400,7 @@ its manifest, and the same checks use them (§4.4, the binding check of rule 3 i
 - **It stops within seconds** when its workflow is cancelled or at "Stop now, everything"; after the stop is lifted it starts again. A step that takes longer than its own timeout ends its workflow with `Timeout`.
 - **`steps.cpuPercent` is a number of threads,** at least one, of priority `BelowNormal`. It covers work a step starts on its own scheduler (`TaskScheduler.Current`), not threads that a library makes by itself.
 
-**Built (DiGi.Node#15, the two reading steps):** `server.gis.epw` and `server.gis.buildingtiles`. The sink `server.gis.storesolarradiation` is not built yet.
+**Built (DiGi.Node#15, the two reading steps):** `server.gis.epw` and `server.gis.buildingtiles`.
 - **They take the same parameters**, so a workflow gives both the same values: `countyIds` (1–50 county part ids), `radii` (at most 10, each 0–500, default 0, 50 and 100), `skipExisting` (default
   `true`), `buildingCountMax` (per county part), `tileSize` (50–1000, default 250) and `receiverCountMax` (default 400). Anything unknown, of another type or out of range ends the step with
   `ParametersRefused`.
@@ -414,6 +414,19 @@ its manifest, and the same checks use them (§4.4, the binding check of rule 3 i
 - **Permissions:** the GIS routes these steps correspond to are open to everybody, so there is nothing more to check. If one of them is closed, the step needs the same check.
 - **The same data gives the same artifacts:** buildings and neighbours are sorted. The reading follows the rules of `BuildingSolarRadiationSolveTask`, and a fact compares hashes and results of the two.
 - **GIS data** comes from the converters the extension `gis` registers in the same service. Without it the steps fail with `Crash` and everything else works.
+
+**Built (DiGi.Node#15, the storing step):** `server.gis.storesolarradiation`.
+- **It is the only way a workflow writes solar results** to the shared table. It gives its input on as its output, so the results stay with the workflow whatever happens.
+- **It trusts only what the server made.** A result is compared with the tile and the weather file that `server.gis.buildingtiles` and `server.gis.epw` produced for its job. A result over
+  any other input is refused.
+- **Each result is checked on its own:** county part, building of the tile, radius asked for and not stored before, surfaces the server's model has, possible values, one result per building
+  and radius. A refused result is left out, the rest goes on.
+- **The sample** of [07 §6](07%20-%20Security.md#6-result-integrity) is drawn after the whole batch arrived, with a cryptographic random generator, and solved by the server from its own tile.
+- **A disagreement** stores nothing, marks the machine as disputed with the differences as evidence, and ends the workflow with "Result mismatch". The third mark within 30 days alarms the operator.
+- **Another solver version** is neither checked nor disputed: the results are kept private (D102).
+- **The switch "May write shared data"** is read before each tile is written (D99). No answer means no.
+- **Only the surfaces come from the machine.** The building, the weather, the solver version, the account and the time are the server's; the input hash of the tile is stored with each result (D128).
+- **The check runs at normal thread priority,** on at most `steps.cpuPercent` of the processors: the solver uses the default thread pool.
 
 ## 8. Example: EnergyPlus variants
 The `simulate` step, sketched (the real signatures of `ToEnergyPlus_String` take more inputs: climate, typology, the

@@ -16,6 +16,11 @@ namespace DiGi.Node.Constants
         public const string GISEPW = "server.gis.epw";
 
         /// <summary>
+        /// Checks solar results against the server's own solve and writes them to the shared table for an account that may (18 §7, D38).
+        /// </summary>
+        public const string GISStoreSolarRadiation = "server.gis.storesolarradiation";
+
+        /// <summary>
         /// How the name of every server step begins. No package may use it.
         /// </summary>
         public const string Prefix = "server.";

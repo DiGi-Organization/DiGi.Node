@@ -78,6 +78,11 @@ namespace DiGi.Node.WebAPI
                 serviceProvider.GetService<BuildingModelPostgreSQLConverter>(),
                 serviceProvider.GetService<BuildingSolarRadiationPostgreSQLConverter>(),
                 serviceProvider.GetService<EPWFilePostgreSQLConverter>()));
+            serviceCollection.AddSingleton<INodeServerStep>(serviceProvider => new NodeStoreSolarRadiationServerStep(
+                serviceProvider.GetRequiredService<NodePostgreSQLConverter>(),
+                serviceProvider.GetRequiredService<NodeServiceState>(),
+                serviceProvider.GetService<BuildingSolarRadiationPostgreSQLConverter>(),
+                serviceProvider.GetService<IUserDirectory>()));
             serviceCollection.TryAddSingleton(serviceProvider => new NodeServerStepQueue(serviceProvider.GetServices<INodeServerStep>(), serviceProvider.GetRequiredService<TimeProvider>()));
             serviceCollection.AddHostedService<NodeServerStepService>();
 

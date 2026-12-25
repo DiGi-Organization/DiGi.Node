@@ -1253,6 +1253,88 @@ public DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome Outcome { get; }
 #### Property Value
 [NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodeDisputeResult'></a>
+
+## NodeDisputeResult Class
+
+What marking a machine as disputed did\.
+
+```csharp
+public class NodeDisputeResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeDisputeResult
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeDisputeResult.NodeDisputeResult(DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome,bool,string)'></a>
+
+## NodeDisputeResult\(NodeTransitionOutcome, bool, string\) Constructor
+
+Initializes a new instance of the [NodeDisputeResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeDisputeResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeDisputeResult') class\.
+
+```csharp
+public NodeDisputeResult(DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome nodeTransitionOutcome, bool isOperatorOnly=false, string? machineName=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeDisputeResult.NodeDisputeResult(DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome,bool,string).nodeTransitionOutcome'></a>
+
+`nodeTransitionOutcome` [NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')
+
+Done when the mark was set now, Repeated when the machine was marked already and only the evidence grew\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeDisputeResult.NodeDisputeResult(DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome,bool,string).isOperatorOnly'></a>
+
+`isOperatorOnly` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True when only the operator can clear the mark\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeDisputeResult.NodeDisputeResult(DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome,bool,string).machineName'></a>
+
+`machineName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the machine, or null\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeDisputeResult.IsOperatorOnly'></a>
+
+## NodeDisputeResult\.IsOperatorOnly Property
+
+Gets a value indicating whether only the operator can clear the mark, because the machine had too many of them lately\.
+
+```csharp
+public bool IsOperatorOnly { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeDisputeResult.MachineName'></a>
+
+## NodeDisputeResult\.MachineName Property
+
+Gets the name of the machine, or null\.
+
+```csharp
+public string? MachineName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeDisputeResult.Outcome'></a>
+
+## NodeDisputeResult\.Outcome Property
+
+Gets the outcome: Done when the mark was set now, Repeated when the machine was marked already, NotFound when there is no such machine\.
+
+```csharp
+public DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome Outcome { get; }
+```
+
+#### Property Value
+[NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodeJobClaimDetails'></a>
 
 ## NodeJobClaimDetails Class
@@ -3560,6 +3642,45 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the row was added, false when the input is invalid or the device code is already known, or null without a connection or when the tables are missing\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeResultsKeptPrivateEventAsync(System.Guid,string,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.InsertNodeResultsKeptPrivateEventAsync\(Guid, string, int, CancellationToken\) Method
+
+Tells the account of a workflow that its results were kept as its own output and not written to the shared table \(17 §3\)\.
+
+```csharp
+public System.Threading.Tasks.Task<int> InsertNodeResultsKeptPrivateEventAsync(System.Guid workflowId, string why, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeResultsKeptPrivateEventAsync(System.Guid,string,int,System.Threading.CancellationToken).workflowId'></a>
+
+`workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeResultsKeptPrivateEventAsync(System.Guid,string,int,System.Threading.CancellationToken).why'></a>
+
+`why` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+`SharedDataWriter` or `SolverVersion`\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeResultsKeptPrivateEventAsync(System.Guid,string,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeResultsKeptPrivateEventAsync(System.Guid,string,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The number of events stored, or \-1 when it could not be done\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeSessionAsync(string,System.Guid,string,System.Nullable_System.DateTimeOffset_,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.InsertNodeSessionAsync\(string, Guid, string, Nullable\<DateTimeOffset\>, int, CancellationToken\) Method
@@ -5293,6 +5414,45 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.Node](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.node 'DiGi\.Node\.Classes\.Node')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The usable machines ordered by creation and identifier, an empty list when there is none or the table is missing, or null without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeServerStepSourceResultsAsync(System.Guid,System.Collections.Generic.IEnumerable_string_,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeServerStepSourceResultsAsync\(Guid, IEnumerable\<string\>, int, CancellationToken\) Method
+
+Reads which job of a workflow produced each of the given artifacts, and which machine computed it\. A result taken from an earlier run keeps the machine of that run\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult>?> NodeServerStepSourceResultsAsync(System.Guid workflowId, System.Collections.Generic.IEnumerable<string>? sha256s, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeServerStepSourceResultsAsync(System.Guid,System.Collections.Generic.IEnumerable_string_,int,System.Threading.CancellationToken).workflowId'></a>
+
+`workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeServerStepSourceResultsAsync(System.Guid,System.Collections.Generic.IEnumerable_string_,int,System.Threading.CancellationToken).sha256s'></a>
+
+`sha256s` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The artifacts\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeServerStepSourceResultsAsync(System.Guid,System.Collections.Generic.IEnumerable_string_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeServerStepSourceResultsAsync(System.Guid,System.Collections.Generic.IEnumerable_string_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeServerStepSourceResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeServerStepSourceResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+One entry for each artifact a finished job of the workflow produced, or null when they could not be read\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeSessionAsync(string,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.NodeSessionAsync\(string, int, CancellationToken\) Method
@@ -5821,6 +5981,45 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeWorkflowResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeworkflowresult 'DiGi\.Node\.Classes\.NodeWorkflowResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The workflows, or null without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowStepArtifactsAsync(System.Guid,string,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeWorkflowStepArtifactsAsync\(Guid, string, int, CancellationToken\) Method
+
+Reads the artifacts that the steps of one package made in a workflow, for example everything a server step of the workflow produced\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.HashSet<string>?> NodeWorkflowStepArtifactsAsync(System.Guid workflowId, string? packageName, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowStepArtifactsAsync(System.Guid,string,int,System.Threading.CancellationToken).workflowId'></a>
+
+`workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowStepArtifactsAsync(System.Guid,string,int,System.Threading.CancellationToken).packageName'></a>
+
+`packageName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the package of the steps, of any version\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowStepArtifactsAsync(System.Guid,string,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeWorkflowStepArtifactsAsync(System.Guid,string,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The artifacts, or null when they could not be read\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.PinNodeArtifactAsync(string,int,bool,int,System.Threading.CancellationToken)'></a>
 
@@ -6430,6 +6629,57 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the change was stored, false when the account holds no active grant on the machine, or null without a connection or tables\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeDisputeAsync(System.Guid,System.Guid,System.Guid,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.SetNodeDisputeAsync\(Guid, Guid, Guid, JsonObject, int, CancellationToken\) Method
+
+Marks a machine as disputed after the server's own check disagreed with its results \(07 §6, D38\)\. The first mark tells the account that started the workflow and the owner of the machine; a further disagreement only adds to the evidence\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeDisputeResult> SetNodeDisputeAsync(System.Guid nodeId, System.Guid jobId, System.Guid workflowId, System.Text.Json.Nodes.JsonObject? jsonObject_Evidence, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeDisputeAsync(System.Guid,System.Guid,System.Guid,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken).nodeId'></a>
+
+`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The machine\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeDisputeAsync(System.Guid,System.Guid,System.Guid,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job whose results disagreed\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeDisputeAsync(System.Guid,System.Guid,System.Guid,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken).workflowId'></a>
+
+`workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow of that job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeDisputeAsync(System.Guid,System.Guid,System.Guid,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken).jsonObject_Evidence'></a>
+
+`jsonObject_Evidence` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+What differed: added to the items of the stored evidence, of which the latest twenty are kept\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeDisputeAsync(System.Guid,System.Guid,System.Guid,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeDisputeAsync(System.Guid,System.Guid,System.Guid,System.Text.Json.Nodes.JsonObject,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeDisputeResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeDisputeResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeDisputeResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+What was done\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.SetNodeEventsEmailedAsync(System.Collections.Generic.IEnumerable_System.Guid_,int,System.Threading.CancellationToken)'></a>
 
@@ -7449,6 +7699,164 @@ public int WorkflowCount { get; }
 
 #### Property Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult'></a>
+
+## NodeServerStepSourceResult Class
+
+The job of a workflow that produced an artifact a server step was given: which machine ran it, with which values and from which inputs\. A sink trusts this and never what the artifact says about itself \(07 §6\)\.
+
+```csharp
+public class NodeServerStepSourceResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeServerStepSourceResult
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult.NodeServerStepSourceResult(string,System.Guid,System.Nullable_System.Guid_,string,System.Collections.Generic.IReadOnlyList_string_,System.Nullable_int_,string)'></a>
+
+## NodeServerStepSourceResult\(string, Guid, Nullable\<Guid\>, string, IReadOnlyList\<string\>, Nullable\<int\>, string\) Constructor
+
+Initializes a new instance of the [NodeServerStepSourceResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeServerStepSourceResult') class\.
+
+```csharp
+public NodeServerStepSourceResult(string sha256, System.Guid jobId, System.Nullable<System.Guid> nodeId, string inputJson, System.Collections.Generic.IReadOnlyList<string> sha256s_Input, System.Nullable<int> solverVersion, string email);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult.NodeServerStepSourceResult(string,System.Guid,System.Nullable_System.Guid_,string,System.Collections.Generic.IReadOnlyList_string_,System.Nullable_int_,string).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The produced artifact\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult.NodeServerStepSourceResult(string,System.Guid,System.Nullable_System.Guid_,string,System.Collections.Generic.IReadOnlyList_string_,System.Nullable_int_,string).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job of the workflow that holds it\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult.NodeServerStepSourceResult(string,System.Guid,System.Nullable_System.Guid_,string,System.Collections.Generic.IReadOnlyList_string_,System.Nullable_int_,string).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine that computed it, or null when it is not known\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult.NodeServerStepSourceResult(string,System.Guid,System.Nullable_System.Guid_,string,System.Collections.Generic.IReadOnlyList_string_,System.Nullable_int_,string).inputJson'></a>
+
+`inputJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What the job was given, as stored\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult.NodeServerStepSourceResult(string,System.Guid,System.Nullable_System.Guid_,string,System.Collections.Generic.IReadOnlyList_string_,System.Nullable_int_,string).sha256s_Input'></a>
+
+`sha256s_Input` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+The artifacts the job took\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult.NodeServerStepSourceResult(string,System.Guid,System.Nullable_System.Guid_,string,System.Collections.Generic.IReadOnlyList_string_,System.Nullable_int_,string).solverVersion'></a>
+
+`solverVersion` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The solver version the script of the job declares, or null\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult.NodeServerStepSourceResult(string,System.Guid,System.Nullable_System.Guid_,string,System.Collections.Generic.IReadOnlyList_string_,System.Nullable_int_,string).email'></a>
+
+`email` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The e\-mail of the account that started the workflow\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult.Email'></a>
+
+## NodeServerStepSourceResult\.Email Property
+
+Gets the e\-mail of the account that started the workflow\.
+
+```csharp
+public string Email { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult.InputJson'></a>
+
+## NodeServerStepSourceResult\.InputJson Property
+
+Gets what the job was given, as stored: a `NodeStepRequest`\.
+
+```csharp
+public string InputJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult.JobId'></a>
+
+## NodeServerStepSourceResult\.JobId Property
+
+Gets the job of the workflow that holds the artifact\.
+
+```csharp
+public System.Guid JobId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult.NodeId'></a>
+
+## NodeServerStepSourceResult\.NodeId Property
+
+Gets the machine that computed the artifact\. For a result taken from an earlier run it is the machine of that run; null when that run is no longer known\.
+
+```csharp
+public System.Nullable<System.Guid> NodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult.Sha256'></a>
+
+## NodeServerStepSourceResult\.Sha256 Property
+
+Gets the produced artifact\.
+
+```csharp
+public string Sha256 { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult.Sha256s_Input'></a>
+
+## NodeServerStepSourceResult\.Sha256s\_Input Property
+
+Gets the artifacts the job took\.
+
+```csharp
+public System.Collections.Generic.IReadOnlyList<string> Sha256s_Input { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult.SolverVersion'></a>
+
+## NodeServerStepSourceResult\.SolverVersion Property
+
+Gets the solver version the script of the job declares, or null when it declares none\.
+
+```csharp
+public System.Nullable<int> SolverVersion { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodeServerStepStartResult'></a>
 

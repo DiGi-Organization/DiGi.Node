@@ -328,6 +328,8 @@ the same limits. **Starting values,** until the measurement below:
 | Energy per building, relative | — | 0.1 % |
 | Set of surfaces, number of hours, solver version | exactly equal | — |
 
+- **Shading factors are stored in steps of 1/255** (one byte each), so a smaller difference cannot be seen in them. **As built (DiGi.Node#15):** a difference of one step
+  is allowed in up to 1 % of the values, a difference of more than one step is a disagreement. The limits of the table apply to the visibilities as written.
 - **Two limits:** the percentile, taken over all values of a machine's sample, finds small errors everywhere. The hard limit finds one clearly wrong building, also when
   only 5 are checked. One value beyond it is a disagreement (D38).
 - **Where they come from:** the solver's own parity facts (`DiGi.Solar.xUnit`, `ShadingSolverCPU.cs`) found 96 to 100 % of the shading factors equal between a processor

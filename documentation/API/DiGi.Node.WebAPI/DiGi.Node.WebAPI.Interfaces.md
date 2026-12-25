@@ -18,7 +18,8 @@ public interface INodeServerStep
 Derived  
 ↳ [NodeBuildingTilesServerStep](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep 'DiGi\.Node\.WebAPI\.Classes\.NodeBuildingTilesServerStep')  
 ↳ [NodeEPWServerStep](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeEPWServerStep 'DiGi\.Node\.WebAPI\.Classes\.NodeEPWServerStep')  
-↳ [NodeResultServerStep](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeResultServerStep 'DiGi\.Node\.WebAPI\.Classes\.NodeResultServerStep')
+↳ [NodeResultServerStep](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeResultServerStep 'DiGi\.Node\.WebAPI\.Classes\.NodeResultServerStep')  
+↳ [NodeStoreSolarRadiationServerStep](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeStoreSolarRadiationServerStep 'DiGi\.Node\.WebAPI\.Classes\.NodeStoreSolarRadiationServerStep')
 ### Properties
 
 <a name='DiGi.Node.WebAPI.Interfaces.INodeServerStep.PackageManifest'></a>

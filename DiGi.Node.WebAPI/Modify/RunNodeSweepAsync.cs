@@ -50,7 +50,8 @@ namespace DiGi.Node.WebAPI
             if (nodeConfiguration.Enabled)
             {
                 // Before the sweep, which cancels the waiting jobs of a disabled script.
-                await nodePostgreSQLConverter.DisableOutdatedNodePackagesAsync(nodeConfiguration.SolverVersion, cancellationToken: cancellationToken);
+                // Without a value in Node.json it is the solver this server was built with, so a new server disables the old scripts by itself (D102).
+                await nodePostgreSQLConverter.DisableOutdatedNodePackagesAsync(nodeConfiguration.SolverVersion ?? GIS.Analytical.Solar.Constants.Default.SolarSolverVersion, cancellationToken: cancellationToken);
 
                 for (int i = 0; i < 100; i++)
                 {

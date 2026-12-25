@@ -2513,7 +2513,7 @@ public string? ReleasesDirectory { get; }
 
 ## NodeConfiguration\.SolverVersion Property
 
-Gets the solver version the server checks results with, or null to leave the solver versions alone\. A system package made for another version is disabled when the service sees it \(D102, 06 §5\.1\)\.
+Gets the solver version the server checks results with, or null for the version of the solver the server was built with\. A system package made for another version is disabled when the service sees it \(D102, 06 §5\.1\)\.
 
 ```csharp
 public System.Nullable<int> SolverVersion { get; }
@@ -5949,6 +5949,633 @@ The token that cancels the read\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeSettingResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingresult 'DiGi\.Node\.Classes\.NodeSettingResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The settings, or null when they could not be read\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarBatchItem'></a>
+
+## NodeSolarBatchItem Class
+
+One result artifact of a batch that passed the checks of its elements: where it came from, and which of its results may be compared and stored\. The values stay in the artifact, so a large batch does not have to fit in memory\.
+
+```csharp
+public class NodeSolarBatchItem
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeSolarBatchItem
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarBatchItem.NodeSolarBatchItem(DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult,string,string)'></a>
+
+## NodeSolarBatchItem\(NodeServerStepSourceResult, string, string\) Constructor
+
+Initializes a new instance of the [NodeSolarBatchItem](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSolarBatchItem 'DiGi\.Node\.WebAPI\.Classes\.NodeSolarBatchItem') class\.
+
+```csharp
+public NodeSolarBatchItem(DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult nodeServerStepSourceResult, string sha256_Tile, string sha256_EPWFile);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarBatchItem.NodeSolarBatchItem(DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult,string,string).nodeServerStepSourceResult'></a>
+
+`nodeServerStepSourceResult` [DiGi\.Node\.PostgreSQL\.Classes\.NodeServerStepSourceResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeserverstepsourceresult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeServerStepSourceResult')
+
+The job that produced the artifact\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarBatchItem.NodeSolarBatchItem(DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult,string,string).sha256_Tile'></a>
+
+`sha256_Tile` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The tile of the server that the job solved\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarBatchItem.NodeSolarBatchItem(DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult,string,string).sha256_EPWFile'></a>
+
+`sha256_EPWFile` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The weather file of the server that the job solved with\.
+### Properties
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarBatchItem.Results'></a>
+
+## NodeSolarBatchItem\.Results Property
+
+Gets the results that passed the checks: for the place of each in the artifact, its building and radius\.
+
+```csharp
+public System.Collections.Generic.Dictionary<int,(string Reference,double Radius)> Results { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarBatchItem.Sha256_EPWFile'></a>
+
+## NodeSolarBatchItem\.Sha256\_EPWFile Property
+
+Gets the weather file of the server that the job solved with\.
+
+```csharp
+public string Sha256_EPWFile { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarBatchItem.Sha256_Tile'></a>
+
+## NodeSolarBatchItem\.Sha256\_Tile Property
+
+Gets the tile of the server that the job solved\.
+
+```csharp
+public string Sha256_Tile { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarBatchItem.Source'></a>
+
+## NodeSolarBatchItem\.Source Property
+
+Gets the job that produced the artifact\.
+
+```csharp
+public DiGi.Node.PostgreSQL.Classes.NodeServerStepSourceResult Source { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.PostgreSQL\.Classes\.NodeServerStepSourceResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodeserverstepsourceresult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeServerStepSourceResult')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarComparison'></a>
+
+## NodeSolarComparison Class
+
+What the comparison of the sample of one machine found\. The percentile limits are taken over all values of the sample, so the counts grow over its buildings\.
+
+```csharp
+public class NodeSolarComparison
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeSolarComparison
+### Properties
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarComparison.Counts'></a>
+
+## NodeSolarComparison\.Counts Property
+
+Gets how many values of each quantity were compared\.
+
+```csharp
+public System.Collections.Generic.Dictionary<DiGi.Node.WebAPI.Enums.NodeSolarQuantity,long> Counts { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[NodeSolarQuantity](DiGi.Node.WebAPI.Enums.md#DiGi.Node.WebAPI.Enums.NodeSolarQuantity 'DiGi\.Node\.WebAPI\.Enums\.NodeSolarQuantity')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarComparison.Counts_Exceeded'></a>
+
+## NodeSolarComparison\.Counts\_Exceeded Property
+
+Gets how many values of each quantity were beyond its percentile limit\.
+
+```csharp
+public System.Collections.Generic.Dictionary<DiGi.Node.WebAPI.Enums.NodeSolarQuantity,long> Counts_Exceeded { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[NodeSolarQuantity](DiGi.Node.WebAPI.Enums.md#DiGi.Node.WebAPI.Enums.NodeSolarQuantity 'DiGi\.Node\.WebAPI\.Enums\.NodeSolarQuantity')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarComparison.Count_Refused'></a>
+
+## NodeSolarComparison\.Count\_Refused Property
+
+Gets how many values were beyond a limit no single value may pass, or could not be compared at all\.
+
+```csharp
+public long Count_Refused { get; set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarComparison.Differences'></a>
+
+## NodeSolarComparison\.Differences Property
+
+Gets the first differences found, at most twenty\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.WebAPI.Classes.NodeSolarDifference> Differences { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeSolarDifference](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSolarDifference 'DiGi\.Node\.WebAPI\.Classes\.NodeSolarDifference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference'></a>
+
+## NodeSolarDifference Class
+
+One value of a machine that the server's own solve does not confirm: the evidence of a dispute \(07 §6\)\.
+
+```csharp
+public class NodeSolarDifference
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeSolarDifference
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.NodeSolarDifference(int,string,double,string,DiGi.Node.WebAPI.Enums.NodeSolarQuantity,System.Nullable_double_,System.Nullable_double_,double)'></a>
+
+## NodeSolarDifference\(int, string, double, string, NodeSolarQuantity, Nullable\<double\>, Nullable\<double\>, double\) Constructor
+
+Initializes a new instance of the [NodeSolarDifference](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSolarDifference 'DiGi\.Node\.WebAPI\.Classes\.NodeSolarDifference') class\.
+
+```csharp
+public NodeSolarDifference(int countyId, string? reference, double radius, string? surfaceReference, DiGi.Node.WebAPI.Enums.NodeSolarQuantity nodeSolarQuantity, System.Nullable<double> value_Node, System.Nullable<double> value_Server, double limit);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.NodeSolarDifference(int,string,double,string,DiGi.Node.WebAPI.Enums.NodeSolarQuantity,System.Nullable_double_,System.Nullable_double_,double).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The county part of the building\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.NodeSolarDifference(int,string,double,string,DiGi.Node.WebAPI.Enums.NodeSolarQuantity,System.Nullable_double_,System.Nullable_double_,double).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The reference of the building\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.NodeSolarDifference(int,string,double,string,DiGi.Node.WebAPI.Enums.NodeSolarQuantity,System.Nullable_double_,System.Nullable_double_,double).radius'></a>
+
+`radius` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The neighbour radius\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.NodeSolarDifference(int,string,double,string,DiGi.Node.WebAPI.Enums.NodeSolarQuantity,System.Nullable_double_,System.Nullable_double_,double).surfaceReference'></a>
+
+`surfaceReference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The reference of the surface, or null for a value of the whole building\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.NodeSolarDifference(int,string,double,string,DiGi.Node.WebAPI.Enums.NodeSolarQuantity,System.Nullable_double_,System.Nullable_double_,double).nodeSolarQuantity'></a>
+
+`nodeSolarQuantity` [NodeSolarQuantity](DiGi.Node.WebAPI.Enums.md#DiGi.Node.WebAPI.Enums.NodeSolarQuantity 'DiGi\.Node\.WebAPI\.Enums\.NodeSolarQuantity')
+
+The quantity\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.NodeSolarDifference(int,string,double,string,DiGi.Node.WebAPI.Enums.NodeSolarQuantity,System.Nullable_double_,System.Nullable_double_,double).value_Node'></a>
+
+`value_Node` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The value of the machine\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.NodeSolarDifference(int,string,double,string,DiGi.Node.WebAPI.Enums.NodeSolarQuantity,System.Nullable_double_,System.Nullable_double_,double).value_Server'></a>
+
+`value_Server` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The value of the server\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.NodeSolarDifference(int,string,double,string,DiGi.Node.WebAPI.Enums.NodeSolarQuantity,System.Nullable_double_,System.Nullable_double_,double).limit'></a>
+
+`limit` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The limit that was passed\.
+### Properties
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.CountyId'></a>
+
+## NodeSolarDifference\.CountyId Property
+
+Gets the county part of the building\.
+
+```csharp
+public int CountyId { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.Limit'></a>
+
+## NodeSolarDifference\.Limit Property
+
+Gets the limit that was passed\.
+
+```csharp
+public double Limit { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.Quantity'></a>
+
+## NodeSolarDifference\.Quantity Property
+
+Gets the quantity\.
+
+```csharp
+public DiGi.Node.WebAPI.Enums.NodeSolarQuantity Quantity { get; }
+```
+
+#### Property Value
+[NodeSolarQuantity](DiGi.Node.WebAPI.Enums.md#DiGi.Node.WebAPI.Enums.NodeSolarQuantity 'DiGi\.Node\.WebAPI\.Enums\.NodeSolarQuantity')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.Radius'></a>
+
+## NodeSolarDifference\.Radius Property
+
+Gets the neighbour radius\.
+
+```csharp
+public double Radius { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.Reference'></a>
+
+## NodeSolarDifference\.Reference Property
+
+Gets the reference of the building\.
+
+```csharp
+public string? Reference { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.SurfaceReference'></a>
+
+## NodeSolarDifference\.SurfaceReference Property
+
+Gets the reference of the surface, or null for a value of the whole building\.
+
+```csharp
+public string? SurfaceReference { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.Value_Node'></a>
+
+## NodeSolarDifference\.Value\_Node Property
+
+Gets the value of the machine\.
+
+```csharp
+public System.Nullable<double> Value_Node { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarDifference.Value_Server'></a>
+
+## NodeSolarDifference\.Value\_Server Property
+
+Gets the value of the server\.
+
+```csharp
+public System.Nullable<double> Value_Server { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances'></a>
+
+## NodeSolarTolerances Class
+
+How much a result of a machine may differ from the server's own solve, for one solver version \(07 §6\.2, D100\)\. The owner approves the final values from a measurement on several processor types\.
+
+```csharp
+public class NodeSolarTolerances
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeSolarTolerances
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.NodeSolarTolerances(double,int,double,double,double,double,double,double)'></a>
+
+## NodeSolarTolerances\(double, int, double, double, double, double, double, double\) Constructor
+
+Initializes a new instance of the [NodeSolarTolerances](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSolarTolerances 'DiGi\.Node\.WebAPI\.Classes\.NodeSolarTolerances') class\.
+
+```csharp
+public NodeSolarTolerances(double percentile, int shadingFactorSteps, double visibility_Percentile, double visibility_Maximum, double surfaceValue_Percentile, double surfaceValue_Maximum, double buildingEnergy_Maximum, double nearZero);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.NodeSolarTolerances(double,int,double,double,double,double,double,double).percentile'></a>
+
+`percentile` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The share of the values of a sample that must be within the percentile limits\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.NodeSolarTolerances(double,int,double,double,double,double,double,double).shadingFactorSteps'></a>
+
+`shadingFactorSteps` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of steps of 1/255 no hourly shading factor may differ by more than\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.NodeSolarTolerances(double,int,double,double,double,double,double,double).visibility_Percentile'></a>
+
+`visibility_Percentile` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The percentile limit of the visibility, absolute\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.NodeSolarTolerances(double,int,double,double,double,double,double,double).visibility_Maximum'></a>
+
+`visibility_Maximum` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The limit no visibility may differ by more than, absolute\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.NodeSolarTolerances(double,int,double,double,double,double,double,double).surfaceValue_Percentile'></a>
+
+`surfaceValue_Percentile` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The percentile limit of a value of a surface, relative\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.NodeSolarTolerances(double,int,double,double,double,double,double,double).surfaceValue_Maximum'></a>
+
+`surfaceValue_Maximum` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The limit no value of a surface may differ by more than, relative\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.NodeSolarTolerances(double,int,double,double,double,double,double,double).buildingEnergy_Maximum'></a>
+
+`buildingEnergy_Maximum` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The limit no energy of a building may differ by more than, relative\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.NodeSolarTolerances(double,int,double,double,double,double,double,double).nearZero'></a>
+
+`nearZero` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The absolute difference below which two values count as equal\.
+### Properties
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.BuildingEnergy_Maximum'></a>
+
+## NodeSolarTolerances\.BuildingEnergy\_Maximum Property
+
+Gets the limit no energy of a building may differ by more than, relative\.
+
+```csharp
+public double BuildingEnergy_Maximum { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.NearZero'></a>
+
+## NodeSolarTolerances\.NearZero Property
+
+Gets the absolute difference below which two values count as equal\.
+
+```csharp
+public double NearZero { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.Percentile'></a>
+
+## NodeSolarTolerances\.Percentile Property
+
+Gets the share of the values of a sample that must be within the percentile limits\.
+
+```csharp
+public double Percentile { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.ShadingFactorSteps'></a>
+
+## NodeSolarTolerances\.ShadingFactorSteps Property
+
+Gets the number of steps of 1/255 no hourly shading factor may differ by more than\. A step is possible on an honest machine: a value halfway between two steps rounds either way\.
+
+```csharp
+public int ShadingFactorSteps { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.SurfaceValue_Maximum'></a>
+
+## NodeSolarTolerances\.SurfaceValue\_Maximum Property
+
+Gets the limit no value of a surface may differ by more than, relative\.
+
+```csharp
+public double SurfaceValue_Maximum { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.SurfaceValue_Percentile'></a>
+
+## NodeSolarTolerances\.SurfaceValue\_Percentile Property
+
+Gets the percentile limit of a value of a surface, relative\.
+
+```csharp
+public double SurfaceValue_Percentile { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.Visibility_Maximum'></a>
+
+## NodeSolarTolerances\.Visibility\_Maximum Property
+
+Gets the limit no visibility may differ by more than, absolute\.
+
+```csharp
+public double Visibility_Maximum { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeSolarTolerances.Visibility_Percentile'></a>
+
+## NodeSolarTolerances\.Visibility\_Percentile Property
+
+Gets the percentile limit of the visibility, absolute\.
+
+```csharp
+public double Visibility_Percentile { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeStoreSolarRadiationServerStep'></a>
+
+## NodeStoreSolarRadiationServerStep Class
+
+The server step `server.gis.storesolarradiation` \(18 §7\): the only way a workflow writes solar results to the shared table\.
+
+Each result is checked against the tile the server itself made for its job, a random sample of each machine is solved again by the server, and only then are the results stored, and only for an account that may write shared data (D38, D99). A disagreement stores nothing and marks the machine as disputed.
+
+```csharp
+public class NodeStoreSolarRadiationServerStep : DiGi.Node.WebAPI.Interfaces.INodeServerStep
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeStoreSolarRadiationServerStep
+
+Implements [INodeServerStep](DiGi.Node.WebAPI.Interfaces.md#DiGi.Node.WebAPI.Interfaces.INodeServerStep 'DiGi\.Node\.WebAPI\.Interfaces\.INodeServerStep')
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeStoreSolarRadiationServerStep.NodeStoreSolarRadiationServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory)'></a>
+
+## NodeStoreSolarRadiationServerStep\(NodePostgreSQLConverter, NodeServiceState, BuildingSolarRadiationPostgreSQLConverter, IUserDirectory\) Constructor
+
+Initializes a new instance of the [NodeStoreSolarRadiationServerStep](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeStoreSolarRadiationServerStep 'DiGi\.Node\.WebAPI\.Classes\.NodeStoreSolarRadiationServerStep') class\.
+
+```csharp
+public NodeStoreSolarRadiationServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter? buildingSolarRadiationPostgreSQLConverter, DiGi.Node.Interfaces.IUserDirectory? userDirectory);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeStoreSolarRadiationServerStep.NodeStoreSolarRadiationServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The node database\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeStoreSolarRadiationServerStep.NodeStoreSolarRadiationServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The state of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeStoreSolarRadiationServerStep.NodeStoreSolarRadiationServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory).buildingSolarRadiationPostgreSQLConverter'></a>
+
+`buildingSolarRadiationPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.buildingsolarradiationpostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter')
+
+The stored solar results, or null on a server without GIS data\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeStoreSolarRadiationServerStep.NodeStoreSolarRadiationServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.Node.Interfaces.IUserDirectory).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The accounts, or null on a host without them; then nobody may write shared data\.
+### Properties
+
+<a name='DiGi.Node.WebAPI.Classes.NodeStoreSolarRadiationServerStep.PackageManifest'></a>
+
+## NodeStoreSolarRadiationServerStep\.PackageManifest Property
+
+Gets its name, which begins with `server.`, its version, its inputs and its outputs, declared as a package declares them\. An input without a kind takes everything\.
+
+```csharp
+public DiGi.Node.Classes.PackageManifest PackageManifest { get; }
+```
+
+Implements [PackageManifest](DiGi.Node.WebAPI.Interfaces.md#DiGi.Node.WebAPI.Interfaces.INodeServerStep.PackageManifest 'DiGi\.Node\.WebAPI\.Interfaces\.INodeServerStep\.PackageManifest')
+
+#### Property Value
+[DiGi\.Node\.Classes\.PackageManifest](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemanifest 'DiGi\.Node\.Classes\.PackageManifest')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeStoreSolarRadiationServerStep.Timeout'></a>
+
+## NodeStoreSolarRadiationServerStep\.Timeout Property
+
+Gets the longest time one run may take\.
+
+```csharp
+public System.TimeSpan Timeout { get; }
+```
+
+Implements [Timeout](DiGi.Node.WebAPI.Interfaces.md#DiGi.Node.WebAPI.Interfaces.INodeServerStep.Timeout 'DiGi\.Node\.WebAPI\.Interfaces\.INodeServerStep\.Timeout')
+
+#### Property Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeStoreSolarRadiationServerStep.ExecuteAsync(DiGi.Node.WebAPI.Classes.NodeServerStepContext,System.Threading.CancellationToken)'></a>
+
+## NodeStoreSolarRadiationServerStep\.ExecuteAsync\(NodeServerStepContext, CancellationToken\) Method
+
+Runs the step\. It starts on the threads that hold the processor limit of server steps, and what it awaits returns to them unless it says `ConfigureAwait(false)`; parallel work must use [System\.Threading\.Tasks\.TaskScheduler\.Current](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.taskscheduler.current 'System\.Threading\.Tasks\.TaskScheduler\.Current')\. It must never block on a task\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.WebAPI.Classes.NodeServerStepResult> ExecuteAsync(DiGi.Node.WebAPI.Classes.NodeServerStepContext nodeServerStepContext, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeStoreSolarRadiationServerStep.ExecuteAsync(DiGi.Node.WebAPI.Classes.NodeServerStepContext,System.Threading.CancellationToken).nodeServerStepContext'></a>
+
+`nodeServerStepContext` [NodeServerStepContext](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServerStepContext 'DiGi\.Node\.WebAPI\.Classes\.NodeServerStepContext')
+
+What it works on\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeStoreSolarRadiationServerStep.ExecuteAsync(DiGi.Node.WebAPI.Classes.NodeServerStepContext,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+Says that the time is over, or that the workflow or the service was stopped\.
+
+Implements [ExecuteAsync\(NodeServerStepContext, CancellationToken\)](DiGi.Node.WebAPI.Interfaces.md#DiGi.Node.WebAPI.Interfaces.INodeServerStep.ExecuteAsync(DiGi.Node.WebAPI.Classes.NodeServerStepContext,System.Threading.CancellationToken) 'DiGi\.Node\.WebAPI\.Interfaces\.INodeServerStep\.ExecuteAsync\(DiGi\.Node\.WebAPI\.Classes\.NodeServerStepContext, System\.Threading\.CancellationToken\)')
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeServerStepResult](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServerStepResult 'DiGi\.Node\.WebAPI\.Classes\.NodeServerStepResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The outputs, or why it failed\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeSweepService'></a>
 

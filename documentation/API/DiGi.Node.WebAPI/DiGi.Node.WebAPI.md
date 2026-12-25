@@ -118,6 +118,45 @@ The folder of the file\.
 [NodeConfiguration](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeConfiguration 'DiGi\.Node\.WebAPI\.Classes\.NodeConfiguration')  
 The loaded settings, or ones that switch the service off\.
 
+<a name='DiGi.Node.WebAPI.Create.NodeDisputeEvidence(thisDiGi.Node.WebAPI.Classes.NodeSolarComparison,System.Guid,System.Guid,int)'></a>
+
+## Create\.NodeDisputeEvidence\(this NodeSolarComparison, Guid, Guid, int\) Method
+
+Writes down what the server's check found for one job, as it is added to the evidence of a disputed machine \(07 §6\)\.
+
+```csharp
+public static System.Text.Json.Nodes.JsonObject NodeDisputeEvidence(this DiGi.Node.WebAPI.Classes.NodeSolarComparison nodeSolarComparison, System.Guid workflowId, System.Guid jobId, int solverVersion);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Create.NodeDisputeEvidence(thisDiGi.Node.WebAPI.Classes.NodeSolarComparison,System.Guid,System.Guid,int).nodeSolarComparison'></a>
+
+`nodeSolarComparison` [NodeSolarComparison](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSolarComparison 'DiGi\.Node\.WebAPI\.Classes\.NodeSolarComparison')
+
+What the comparison of the machine found\.
+
+<a name='DiGi.Node.WebAPI.Create.NodeDisputeEvidence(thisDiGi.Node.WebAPI.Classes.NodeSolarComparison,System.Guid,System.Guid,int).workflowId'></a>
+
+`workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow\.
+
+<a name='DiGi.Node.WebAPI.Create.NodeDisputeEvidence(thisDiGi.Node.WebAPI.Classes.NodeSolarComparison,System.Guid,System.Guid,int).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The first job of the machine that differed\.
+
+<a name='DiGi.Node.WebAPI.Create.NodeDisputeEvidence(thisDiGi.Node.WebAPI.Classes.NodeSolarComparison,System.Guid,System.Guid,int).solverVersion'></a>
+
+`solverVersion` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The solver version of the check\.
+
+#### Returns
+[System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')  
+The entry: the job, the number of values that could not be confirmed, and the first of them with both values and the limit\.
+
 <a name='DiGi.Node.WebAPI.Create.NodeErrorContentResult(int,string,string,System.Nullable_int_)'></a>
 
 ## Create\.NodeErrorContentResult\(int, string, string, Nullable\<int\>\) Method
@@ -264,6 +303,27 @@ What became of the change\.
 [NodeErrorContentResult](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeErrorContentResult 'DiGi\.Node\.WebAPI\.Classes\.NodeErrorContentResult')  
 The refusal, or null when the change was stored, alone or after the delay\.
 
+<a name='DiGi.Node.WebAPI.Create.NodeSolarSolveOptions(string)'></a>
+
+## Create\.NodeSolarSolveOptions\(string\) Method
+
+Reads from the parameters of a solve job the values that decide its results, so the server solves a sample with the same ones\. A parameter left out keeps the default of the solver, as on the machine\.
+
+```csharp
+public static DiGi.GIS.PostgreSQL.Solar.Classes.BuildingSolarRadiationSolveOptions? NodeSolarSolveOptions(string? parametersJson);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Create.NodeSolarSolveOptions(string).parametersJson'></a>
+
+`parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The parameters the job was given, checked against the manifest of its script\.
+
+#### Returns
+[DiGi\.GIS\.PostgreSQL\.Solar\.Classes\.BuildingSolarRadiationSolveOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.solar.classes.buildingsolarradiationsolveoptions 'DiGi\.GIS\.PostgreSQL\.Solar\.Classes\.BuildingSolarRadiationSolveOptions')  
+The options, or null when the parameters cannot be read\.
+
 <a name='DiGi.Node.WebAPI.Create.NodeUpdateRequiredContentResult(string)'></a>
 
 ## Create\.NodeUpdateRequiredContentResult\(string\) Method
@@ -371,6 +431,41 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when an open alarm was ended; false when there was none or it could not be ended\.
+
+<a name='DiGi.Node.WebAPI.Modify.CompareNodeSolarResults(thisDiGi.Node.WebAPI.Classes.NodeSolarComparison,DiGi.GIS.Classes.BuildingSolarRadiationResult,DiGi.GIS.Classes.BuildingSolarRadiationResult,DiGi.Node.WebAPI.Classes.NodeSolarTolerances)'></a>
+
+## Modify\.CompareNodeSolarResults\(this NodeSolarComparison, BuildingSolarRadiationResult, BuildingSolarRadiationResult, NodeSolarTolerances\) Method
+
+Compares the result of a machine for one building and radius with the server's own, and adds what it finds to the comparison of that machine \(07 §6\.2\)\.
+
+```csharp
+public static void CompareNodeSolarResults(this DiGi.Node.WebAPI.Classes.NodeSolarComparison nodeSolarComparison, DiGi.GIS.Classes.BuildingSolarRadiationResult buildingSolarRadiationResult_Node, DiGi.GIS.Classes.BuildingSolarRadiationResult? buildingSolarRadiationResult_Server, DiGi.Node.WebAPI.Classes.NodeSolarTolerances nodeSolarTolerances);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Modify.CompareNodeSolarResults(thisDiGi.Node.WebAPI.Classes.NodeSolarComparison,DiGi.GIS.Classes.BuildingSolarRadiationResult,DiGi.GIS.Classes.BuildingSolarRadiationResult,DiGi.Node.WebAPI.Classes.NodeSolarTolerances).nodeSolarComparison'></a>
+
+`nodeSolarComparison` [NodeSolarComparison](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSolarComparison 'DiGi\.Node\.WebAPI\.Classes\.NodeSolarComparison')
+
+The comparison of the machine\.
+
+<a name='DiGi.Node.WebAPI.Modify.CompareNodeSolarResults(thisDiGi.Node.WebAPI.Classes.NodeSolarComparison,DiGi.GIS.Classes.BuildingSolarRadiationResult,DiGi.GIS.Classes.BuildingSolarRadiationResult,DiGi.Node.WebAPI.Classes.NodeSolarTolerances).buildingSolarRadiationResult_Node'></a>
+
+`buildingSolarRadiationResult_Node` [DiGi\.GIS\.Classes\.BuildingSolarRadiationResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult')
+
+The result of the machine\.
+
+<a name='DiGi.Node.WebAPI.Modify.CompareNodeSolarResults(thisDiGi.Node.WebAPI.Classes.NodeSolarComparison,DiGi.GIS.Classes.BuildingSolarRadiationResult,DiGi.GIS.Classes.BuildingSolarRadiationResult,DiGi.Node.WebAPI.Classes.NodeSolarTolerances).buildingSolarRadiationResult_Server'></a>
+
+`buildingSolarRadiationResult_Server` [DiGi\.GIS\.Classes\.BuildingSolarRadiationResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult')
+
+The result of the server, or null when the server's solve gave none\.
+
+<a name='DiGi.Node.WebAPI.Modify.CompareNodeSolarResults(thisDiGi.Node.WebAPI.Classes.NodeSolarComparison,DiGi.GIS.Classes.BuildingSolarRadiationResult,DiGi.GIS.Classes.BuildingSolarRadiationResult,DiGi.Node.WebAPI.Classes.NodeSolarTolerances).nodeSolarTolerances'></a>
+
+`nodeSolarTolerances` [NodeSolarTolerances](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSolarTolerances 'DiGi\.Node\.WebAPI\.Classes\.NodeSolarTolerances')
+
+The limits\.
 
 <a name='DiGi.Node.WebAPI.Modify.DeleteNodeArtifactUploadDirectory(string,System.Guid)'></a>
 
@@ -1434,6 +1529,54 @@ The public key, Base64 SubjectPublicKeyInfo, or null\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when the text is such a key\.
 
+<a name='DiGi.Node.WebAPI.Query.IsNodeSolarDisagreement(thisDiGi.Node.WebAPI.Classes.NodeSolarComparison,DiGi.Node.WebAPI.Classes.NodeSolarTolerances)'></a>
+
+## Query\.IsNodeSolarDisagreement\(this NodeSolarComparison, NodeSolarTolerances\) Method
+
+Tells whether the sample of a machine disagrees with the server: one value beyond a limit no value may pass, or too many values of a quantity beyond its percentile limit \(07 §6\.2\)\.
+
+```csharp
+public static bool IsNodeSolarDisagreement(this DiGi.Node.WebAPI.Classes.NodeSolarComparison nodeSolarComparison, DiGi.Node.WebAPI.Classes.NodeSolarTolerances nodeSolarTolerances);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.IsNodeSolarDisagreement(thisDiGi.Node.WebAPI.Classes.NodeSolarComparison,DiGi.Node.WebAPI.Classes.NodeSolarTolerances).nodeSolarComparison'></a>
+
+`nodeSolarComparison` [NodeSolarComparison](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSolarComparison 'DiGi\.Node\.WebAPI\.Classes\.NodeSolarComparison')
+
+What the comparison found\.
+
+<a name='DiGi.Node.WebAPI.Query.IsNodeSolarDisagreement(thisDiGi.Node.WebAPI.Classes.NodeSolarComparison,DiGi.Node.WebAPI.Classes.NodeSolarTolerances).nodeSolarTolerances'></a>
+
+`nodeSolarTolerances` [NodeSolarTolerances](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSolarTolerances 'DiGi\.Node\.WebAPI\.Classes\.NodeSolarTolerances')
+
+The limits\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when nothing of the batch may be written\.
+
+<a name='DiGi.Node.WebAPI.Query.IsNodeSolarSurfaceValid(thisDiGi.GIS.Classes.SurfaceSolarRadiation)'></a>
+
+## Query\.IsNodeSolarSurfaceValid\(this SurfaceSolarRadiation\) Method
+
+Tells whether the values of a surface a machine sent are possible at all: visibilities from 0 to 1, finite radiation values that are not negative, and shading factors of a whole reference year\.
+
+```csharp
+public static bool IsNodeSolarSurfaceValid(this DiGi.GIS.Classes.SurfaceSolarRadiation? surfaceSolarRadiation);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.IsNodeSolarSurfaceValid(thisDiGi.GIS.Classes.SurfaceSolarRadiation).surfaceSolarRadiation'></a>
+
+`surfaceSolarRadiation` [DiGi\.GIS\.Classes\.SurfaceSolarRadiation](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.surfacesolarradiation 'DiGi\.GIS\.Classes\.SurfaceSolarRadiation')
+
+The surface\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the values are in their ranges\.
+
 <a name='DiGi.Node.WebAPI.Query.IsNodeSweepStalled(thisDiGi.Node.WebAPI.Classes.NodeSweepState,System.DateTimeOffset)'></a>
 
 ## Query\.IsNodeSweepStalled\(this NodeSweepState, DateTimeOffset\) Method
@@ -1573,6 +1716,52 @@ The body as it arrived\.
 #### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The trimmed reason, or null when the body does not hold a usable one: a member of another kind, a missing, blank or too long reason, or a reason with a control character\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeArtifactObjectAsync_T_(string,string,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeArtifactObjectAsync\<T\>\(string, string, CancellationToken\) Method
+
+Reads the single object an artifact of the server holds\.
+
+```csharp
+public static System.Threading.Tasks.Task<T?> NodeArtifactObjectAsync<T>(string directory, string sha256, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken))
+    where T : class, DiGi.Core.Interfaces.ISerializableObject;
+```
+#### Type parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeArtifactObjectAsync_T_(string,string,System.Threading.CancellationToken).T'></a>
+
+`T`
+
+The type of the object\.
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeArtifactObjectAsync_T_(string,string,System.Threading.CancellationToken).directory'></a>
+
+`directory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the artifacts\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeArtifactObjectAsync_T_(string,string,System.Threading.CancellationToken).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The artifact\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeArtifactObjectAsync_T_(string,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[T](DiGi.Node.WebAPI.md#DiGi.Node.WebAPI.Query.NodeArtifactObjectAsync_T_(string,string,System.Threading.CancellationToken).T 'DiGi\.Node\.WebAPI\.Query\.NodeArtifactObjectAsync\<T\>\(string, string, System\.Threading\.CancellationToken\)\.T')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The object, or null when the artifact does not hold exactly one object of this type\.
+
+#### Exceptions
+
+[System\.IO\.IOException](https://learn.microsoft.com/en-us/dotnet/api/system.io.ioexception 'System\.IO\.IOException')  
+Thrown when the file of the artifact cannot be read\.
 
 <a name='DiGi.Node.WebAPI.Query.NodeFitResult(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult,DiGi.Node.Classes.PackageManifest)'></a>
 
@@ -1807,6 +1996,50 @@ The settings as they count\.
 #### Returns
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeSettingResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingresult 'DiGi\.Node\.Classes\.NodeSettingResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 The settings with a stored level, in their order, or null for no settings\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeSolarSampleCount(int)'></a>
+
+## Query\.NodeSolarSampleCount\(int\) Method
+
+Gets how many buildings of a machine the server solves again: 2 % of them, at least 5, and all of them when there are fewer \(07 §6, D38\)\.
+
+```csharp
+public static int NodeSolarSampleCount(int buildingCount);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeSolarSampleCount(int).buildingCount'></a>
+
+`buildingCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of buildings of the machine in the batch\.
+
+#### Returns
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')  
+The size of the sample\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeSolarTolerances(int)'></a>
+
+## Query\.NodeSolarTolerances\(int\) Method
+
+Gets the limits of the server's check for a solver version \(07 §6\.2, D100\)\.
+
+These are the starting values. They are replaced by the values the owner approves from a measurement on several processor types.
+
+```csharp
+public static DiGi.Node.WebAPI.Classes.NodeSolarTolerances? NodeSolarTolerances(int solverVersion);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeSolarTolerances(int).solverVersion'></a>
+
+`solverVersion` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The solver version\.
+
+#### Returns
+[NodeSolarTolerances](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeSolarTolerances 'DiGi\.Node\.WebAPI\.Classes\.NodeSolarTolerances')  
+The limits, or null when none are set for this version, so that its results cannot be checked\.
 
 <a name='DiGi.Node.WebAPI.Query.NodeStatusOptions(thisDiGi.Node.WebAPI.Classes.NodeServiceState,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingResult_,System.DateTimeOffset)'></a>
 

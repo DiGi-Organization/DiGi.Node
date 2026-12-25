@@ -48,6 +48,7 @@ namespace DiGi.Node
                 case NodeEventType.WorkflowFailed:
                 case NodeEventType.WorkflowCanceled:
                 case NodeEventType.WorkflowStuck:
+                case NodeEventType.ResultsKeptPrivate:
                     return Enums.NodeEventCategory.Jobs;
 
                 case NodeEventType.JobInterrupted:
@@ -78,6 +79,7 @@ namespace DiGi.Node
                 case NodeEventType.PairingLocked:
                 case NodeEventType.AccountDisconnected:
                 case NodeEventType.NodeDisputeCleared:
+                case NodeEventType.NodeResultsDisputed:
                     return Enums.NodeEventCategory.Machines;
 
                 // Limits and retention of the account are told as information; the tray is about the machine.

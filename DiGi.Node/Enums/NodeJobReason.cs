@@ -192,5 +192,10 @@ namespace DiGi.Node.Enums
         /// A step of the server cannot run with the parameters it was given.
         /// </summary>
         [Description("Parameters refused")] ParametersRefused = 36,
+
+        /// <summary>
+        /// The server solved a sample of the results again and got other values, so none of them was stored (D38).
+        /// </summary>
+        [Description("Result mismatch")] ResultMismatch = 37,
     }
 }

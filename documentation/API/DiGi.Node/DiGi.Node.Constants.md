@@ -16,6 +16,19 @@ public static class AlarmKey
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → AlarmKey
 ### Fields
 
+<a name='DiGi.Node.Constants.AlarmKey.MachineDisputed'></a>
+
+## AlarmKey\.MachineDisputed Field
+
+A machine got its third dispute within 30 days, so only the operator can clear the mark\. The id of the machine follows\. Severity Decision\.
+
+```csharp
+public const string MachineDisputed = "machine.disputed";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.Constants.AlarmKey.MinimumVersionIgnored'></a>
 
 ## AlarmKey\.MinimumVersionIgnored Field
@@ -1662,6 +1675,19 @@ Reads the weather file of the station that the buildings of county parts belong 
 
 ```csharp
 public const string GISEPW = "server.gis.epw";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.ServerStep.GISStoreSolarRadiation'></a>
+
+## ServerStep\.GISStoreSolarRadiation Field
+
+Checks solar results against the server's own solve and writes them to the shared table for an account that may \(18 §7, D38\)\.
+
+```csharp
+public const string GISStoreSolarRadiation = "server.gis.storesolarradiation";
 ```
 
 #### Field Value

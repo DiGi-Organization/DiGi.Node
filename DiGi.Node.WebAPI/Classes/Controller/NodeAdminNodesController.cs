@@ -132,6 +132,9 @@ namespace DiGi.Node.WebAPI.Classes
             switch (nodeTransitionOutcome)
             {
                 case NodeTransitionOutcome.Done:
+                    // An alarm that only the operator could answer is over with the mark.
+                    nodeServiceState.CloseAlarm($"{DiGi.Node.Constants.AlarmKey.MachineDisputed}.{id:N}");
+
                     // The machine may take jobs for any machine again, so a held heartbeat looks now.
                     nodeHeartbeatSignal.Wake(id);
                     return Content(Core.Convert.ToSystem_String(new NodeAdminActionResult(1, 0))!, "application/json");

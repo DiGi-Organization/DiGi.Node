@@ -237,5 +237,15 @@ namespace DiGi.Node.Enums
         /// An owner or the operator cleared the dispute mark of a machine; the actor of the event says which.
         /// </summary>
         [Description("Dispute mark cleared")] NodeDisputeCleared = 45,
+
+        /// <summary>
+        /// The server's own solve disagreed with the results of a machine, which is now marked as disputed (D38).
+        /// </summary>
+        [Description("Machine results disputed")] NodeResultsDisputed = 46,
+
+        /// <summary>
+        /// The results of a workflow were not written to the shared table; they are kept as its private output (D38, D102).
+        /// </summary>
+        [Description("Results kept private")] ResultsKeptPrivate = 47,
     }
 }

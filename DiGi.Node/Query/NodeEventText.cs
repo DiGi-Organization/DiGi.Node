@@ -251,6 +251,15 @@ namespace DiGi.Node
                 case NodeEventType.WorkflowStuck:
                     return $"{workflow} is stuck: for 10 minutes no machine that fits could go on with its jobs.";
 
+                case NodeEventType.NodeResultsDisputed:
+                    // The owner of another account's machine is told about the machine alone.
+                    string nothing = workflowName is null ? string.Empty : $" Nothing of workflow '{workflowName}{(workflowVersion is null ? string.Empty : " " + workflowVersion)}' was stored.";
+                    return $"{machine_Start} is marked as disputed: the server solved a sample of its results again and got other values.{nothing}";
+
+                case NodeEventType.ResultsKeptPrivate:
+                    string why = jsonObject.NodeEventDataText("why") == "SolverVersion" ? "they were made with another solver version" : "your account may not write shared data";
+                    return $"{workflow} kept its results as your own output and wrote nothing to the shared table: {why}.";
+
                 default:
                     return "Something happened.";
             }
@@ -305,6 +314,7 @@ namespace DiGi.Node
                     NodeJobReason.EmptyCollection => "a step had nothing to run over",
                     NodeJobReason.ArtifactMissing => "a file it needs is gone from the server",
                     NodeJobReason.ParametersRefused => "a step cannot run with the values it was given",
+                    NodeJobReason.ResultMismatch => "the server's check got other results",
                     _ => null,
                 };
             }

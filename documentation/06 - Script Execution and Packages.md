@@ -354,8 +354,8 @@ These rules are for system packages that run as jobs. A user's own script versio
 | A faulty or unsafe version | The operator disables it at once, with "Stop now" if needed ([04 §5.1](04%20-%20Node%20Protocol.md#51-stop-now-d93)) |
 
 - The manifest of a package whose results a server step checks states its `solverVersion`. The sink compares it with the server's own before it solves anything again. A batch that contains another version is kept private as a whole.
-- **As built (DiGi.Node#6):** the server's version is `SolverVersion` in `Node.json`, the manifest's is the optional `SolverVersion` of `PackageManifest`. While either is
-  empty, this rule does not apply; the 30-day rule still does.
+- **As built (DiGi.Node#6, #15):** the server's version is the one of the solver it was built with, unless `SolverVersion` in `Node.json` names another. The manifest's is the optional
+  `SolverVersion` of `PackageManifest`; for a manifest without it this rule does not apply, the 30-day rule still does.
 - **Release order:** the package for the new solver is published right after the server is updated. Until then the script shows "A new version is being prepared" and cannot be started.
 - **Run again** uses the original version while it is enabled. Otherwise it offers the newest and says that results may differ. The new job then starts from the beginning, because a checkpoint of another version may not fit.
 - A disabled version is kept for good, so every stored result can be traced to the version that made it.

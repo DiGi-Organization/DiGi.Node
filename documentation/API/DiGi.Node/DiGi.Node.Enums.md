@@ -607,6 +607,18 @@ For ten minutes no job of a workflow has been on a machine, and no machine could
 
 An owner or the operator cleared the dispute mark of a machine; the actor of the event says which\.
 
+<a name='DiGi.Node.Enums.NodeEventType.NodeResultsDisputed'></a>
+
+`NodeResultsDisputed` 46
+
+The server's own solve disagreed with the results of a machine, which is now marked as disputed \(D38\)\.
+
+<a name='DiGi.Node.Enums.NodeEventType.ResultsKeptPrivate'></a>
+
+`ResultsKeptPrivate` 47
+
+The results of a workflow were not written to the shared table; they are kept as its private output \(D38, D102\)\.
+
 <a name='DiGi.Node.Enums.NodeFit'></a>
 
 ## NodeFit Enum
@@ -909,6 +921,12 @@ The file of an artifact is gone from the server\.
 `ParametersRefused` 36
 
 A step of the server cannot run with the parameters it was given\.
+
+<a name='DiGi.Node.Enums.NodeJobReason.ResultMismatch'></a>
+
+`ResultMismatch` 37
+
+The server solved a sample of the results again and got other values, so none of them was stored \(D38\)\.
 
 <a name='DiGi.Node.Enums.NodeJobStatus'></a>
 
