@@ -1,3 +1,4 @@
+using DiGi.GIS.PostgreSQL.Solar.Enums;
 using System.Collections.Generic;
 
 namespace DiGi.Node.WebAPI.Classes
@@ -12,15 +13,17 @@ namespace DiGi.Node.WebAPI.Classes
         /// </summary>
         /// <param name="countyIds">The ids of the county parts, never their codes.</param>
         /// <param name="radii">The neighbour radii in m, each once and ascending.</param>
-        /// <param name="skipExisting">The answer whether a building with a stored result is left out for that radius.</param>
+        /// <param name="selection">Which buildings are taken, for each radius.</param>
+        /// <param name="includeUnknownAge">The answer whether, with only the missing and changed ones, results whose age cannot be told are taken too.</param>
         /// <param name="buildingCountMax">The most buildings taken of each county part, or null for all.</param>
         /// <param name="tileSize">The edge of a tile in m.</param>
         /// <param name="receiverCountMax">The most faces a building may have to be solved.</param>
-        public NodeBuildingTilesParameters(IEnumerable<int> countyIds, IEnumerable<double> radii, bool skipExisting, int? buildingCountMax, int tileSize, int receiverCountMax)
+        public NodeBuildingTilesParameters(IEnumerable<int> countyIds, IEnumerable<double> radii, BuildingSelection selection, bool includeUnknownAge, int? buildingCountMax, int tileSize, int receiverCountMax)
         {
             CountyIds = [.. countyIds];
             Radii = [.. radii];
-            SkipExisting = skipExisting;
+            Selection = selection;
+            IncludeUnknownAge = includeUnknownAge;
             BuildingCountMax = buildingCountMax;
             TileSize = tileSize;
             ReceiverCountMax = receiverCountMax;
@@ -37,6 +40,11 @@ namespace DiGi.Node.WebAPI.Classes
         public IReadOnlyList<int> CountyIds { get; }
 
         /// <summary>
+        /// Gets the answer whether, with only the missing and changed ones, results whose age cannot be told are taken too.
+        /// </summary>
+        public bool IncludeUnknownAge { get; }
+
+        /// <summary>
         /// Gets the neighbour radii in m.
         /// </summary>
         public IReadOnlyList<double> Radii { get; }
@@ -47,9 +55,9 @@ namespace DiGi.Node.WebAPI.Classes
         public int ReceiverCountMax { get; }
 
         /// <summary>
-        /// Gets the answer whether a building with a stored result is left out for that radius.
+        /// Gets which buildings are taken, for each radius.
         /// </summary>
-        public bool SkipExisting { get; }
+        public BuildingSelection Selection { get; }
 
         /// <summary>
         /// Gets the edge of a tile in m.

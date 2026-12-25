@@ -536,6 +536,32 @@ public static readonly TimeSpan Progress;
 #### Field Value
 [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
+<a name='DiGi.Node.Constants.Duration.ResultOverview'></a>
+
+## Duration\.ResultOverview Field
+
+The longest time the comparison of one county part for the overview may take \(`server.results.overview`, 25 §4\.3\)\.
+
+```csharp
+public static readonly TimeSpan ResultOverview;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+<a name='DiGi.Node.Constants.Duration.ResultOverviewKept'></a>
+
+## Duration\.ResultOverviewKept Field
+
+How long the comparison of one county part is answered from memory \(25 §4\.3\)\.
+
+```csharp
+public static readonly TimeSpan ResultOverviewKept;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
 <a name='DiGi.Node.Constants.Duration.RetentionDelay'></a>
 
 ## Duration\.RetentionDelay Field
@@ -1974,6 +2000,19 @@ Marks what it is given as the result of the workflow\.
 
 ```csharp
 public const string Result = "server.result";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Constants.ServerStep.ResultOverview'></a>
+
+## ServerStep\.ResultOverview Field
+
+The comparison of stored results with what they would be calculated from today \(25 §4\.3\)\. No step of a workflow: it waits in the queue of the server steps\.
+
+```csharp
+public const string ResultOverview = "server.results.overview";
 ```
 
 #### Field Value

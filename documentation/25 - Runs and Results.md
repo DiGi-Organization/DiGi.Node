@@ -147,6 +147,17 @@ Every stored result gets an **input hash**: one SHA-256 over everything the solv
 - **Who sees it:** the numbers describe shared data that every account can read already ([07 §6](07%20-%20Security.md#6-result-integrity)). **Update** stores shared results only for an account that may write them (D99). For others the overview says that their results stay private.
 - Heat demand and later results get the same two columns when they move to nodes.
 
+**Built (DiGi.Node#23).**
+- **The route** takes the name of a workflow that has a tile step, one county part and the parameters of a run without `countyIds`; `version` picks another than the newest. The first request puts the step in the
+  queue and answers 202; the same request asks again. 429 when too many steps of the account wait.
+- **One building counts once,** by the radius that needs the most: missing before changed, changed before unknown age.
+- **A stored result belongs to a building by its reference,** not by its model id: a model imported again gets a new id, and its results of before stay beside the new ones. Up to date when any of them carries the hash of today.
+- **The neighbour read takes one model of each building,** the newest. Without that the row left by a second import would be counted as a second neighbour, and the same data imported again would look like a change.
+- **The candidates are read 25 m wider** than the receivers need, for every solve: they are found by footprint and chosen by model, and a model may reach further than its footprint. Without the margin the hash could differ with the batch a building was in.
+- **Models are read only where there is a hash to compare.** A county part whose results carry none is answered without reading one.
+- **The comparison is kept for an hour** for every account, by county part, radii and receiver limit, and lost when the host stops. A run that stores results does not end it early; the time tells how old it is.
+- **The run compares again** when its tile step runs. The count before it takes the kept comparison, or, without one, everything that carries a hash, so an estimate is never too low.
+
 ## 5. Results on the map (D129)
 ### 5.1 What the user sees
 A page on `gis.digiproject.uk` for one workflow, opened with **Show on map** from Jobs. It shows the outline of the area with every building as a dot:
@@ -316,7 +327,7 @@ Under the rules of [04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-ses
 | `POST node/user/estimates` | `{ packageId?, workflow?, version?, parameters, target, nodeId? }` → amount, range, machines counted, basis. Creates nothing |
 | `POST node/user/workflows` with `trial: true` | Starts a trial (§3.3) |
 | `POST node/user/jobs/{id}/rerun` with `memoryLimitMiB` | Run again with more memory (§2). 400 above the signed upper end |
-| `GET node/user/results/overview?workflow=&countyId=&parameters=` | The numbers of §4.3, or 202 while the server step waits |
+| `GET node/user/results/overview?workflow=&countyId=&parameters=` | The numbers of §4.3, or 202 while the server step waits. Session only |
 | `GET node/user/workflows/{id}/map?value=&after=` | The map values of the tiles finished since `after`, with their states ([below](#the-answer-of-the-map-route)). Session only |
 | `GET node/user/setups`, `POST node/user/setups`, `POST node/user/setups/{id}/update`, `DELETE node/user/setups?id=` | Saved setups (§6) |
 | `POST node/user/jobs`, `POST node/user/workflows` with `setupId`, `setupConfirmed` | Run a saved setup (§6). 409 `SetupDiffers` when something differs |

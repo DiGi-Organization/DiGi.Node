@@ -42,7 +42,8 @@ DiGi.Node.Packages.Solar (net10.0 class library)
 |---|---|---|---|
 | `countyIds` | integer[] (`format: digi-county-id`) | required | 1–50 county **part** ids (`Coding - GIS Administrative Data.md`: key by `id`, not by code) |
 | `radii` | integer[] | `[0, 50, 100]` | each 0–500 |
-| `skipExisting` | boolean | `true` | |
+| `selection` | integer (`BuildingSelection`) | 1 (`Missing`) | 1 `Missing`, 2 `MissingOrChanged`, 3 `All` ([25 §4.3](25%20-%20Runs%20and%20Results.md#43-the-overview-and-the-update)) |
+| `includeUnknownAge` | boolean | `false` | only with `selection` 2 |
 | `buildingCountMax` | integer? | `null` | ≥ 1 |
 | `tileSize` | integer | 250 | 50–1000 |
 | `buildingBatchSize` | integer | 100 | 10–1000. Buildings the solver takes at once (the engine's `BatchSize`), not the `batchSize` of a workflow's `map` ([18 §5.2](18%20-%20Workflows%20and%20Artifacts.md#52-map-and-reduce)) |
@@ -53,7 +54,7 @@ DiGi.Node.Packages.Solar (net10.0 class library)
 `CommandTimeout` and other server-only fields are not exposed.
 
 **As built** (DiGi.Node#14)
-- `countyIds`, `skipExisting` and `tileSize` are checked by the step and used by the source, which makes the tiles.
+- `countyIds` and `tileSize` are checked by the step and used by the source, which makes the tiles. `selection` and `includeUnknownAge` go to the source only (DiGi.Node#23); the package still takes `skipExisting` of its old parameters and does nothing with it.
 - A job has one tile, so its progress reads `Tile 1/1, batch b/B`.
 - **The map has one line per building:** the energy of all receiving surfaces over their area, in kWh/m² per year, at the largest radius solved, where the shading is most complete.
 - `failed` counts every building and radius without a result: failed, not solvable, or over the ceiling of caster triangles.
@@ -67,14 +68,13 @@ list tell the user where a large one belongs. P0 replaces these figures with mea
 **Sandbox:** `"sandbox": "Lpac"` (D42): managed code only, no native tool, no GPU; the package's start fact runs it under
 LPAC. **Capabilities:** none on the node. The server source reads the tiles, and the server sink spot-checks 2 % of each batch and
 writes the results only for an account that may write shared data (D38, D99, [07 §6.1](07%20-%20Security.md#61-who-may-write-shared-data-d99)); other accounts get them as a private output ([18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)).
-`skipExisting` is applied by the source, which leaves solved buildings out of the tiles.
-It asks only whether a result exists, not whether the building or its neighbours changed since. Finding that needs an input hash stored with each result from the first pilot result on ([25 §4](25%20-%20Runs%20and%20Results.md#4-only-what-changed-d128), D128, issue 2.10).
+`selection` is applied by the source, which leaves out of the tiles what it does not take. `Missing` asks only whether a result exists; `MissingOrChanged` also compares the input hash stored with each result with that of today ([25 §4](25%20-%20Runs%20and%20Results.md#4-only-what-changed-d128), D128).
 
 **Progress:** the engine reports a running building count (`ProcessedBuildingCount`). The total is the number of
 references to solve, known after the references read. The message is `Tile t/T, batch b/B`.
 
 **Interruptions:** in P2 the package saves no checkpoint (`"checkpoints": false`). A resumed or re-run job starts again,
-and `skipExisting` skips what is stored. If P0 shows that re-reading the references of a large county part is
+and the selection `Missing` skips what is stored. If P0 shows that re-reading the references of a large county part is
 expensive, R5 adds a tile checkpoint ([16 §4](16%20-%20Interruptions%20and%20Slow%20Networks.md#4-checkpoints)).
 
 ## 3. Prerequisite refactors (outside DiGi.Node)
@@ -159,7 +159,7 @@ storing.
 | **P0 — measure today, no new code** | Run the existing client task `UIWebAPIBuildingSolarRadiationSolveTask` from a workstation against `api.digiproject.uk` for one mid-size county part. Record bytes in and out (a proxy log or `HttpClient` handler counters), wall time, workstation CPU, server CPU during the run, whether responses are compressed, the proxy's `client_max_body_size` and `proxy_read_timeout`, and the time to re-read the references of the county part (decides R5) | A table of real figures replacing the §4 estimate, and the row of §5.1 that applies — **both delivered 2026-12-19** |
 | P1 — refactors | R2 (and R3 if cheap), with the types of a tile and of its result | GIS tray unchanged in behaviour; facts green |
 | P2 — package, server steps and workflow | `DiGi.Node.Packages.Solar` (a step), publish, closure check, sign, upload; then the server steps `server.gis.buildingtiles`, `server.gis.epw` (both built, one weather station per run, [18 §7](18%20-%20Workflows%20and%20Artifacts.md#7-server-steps)) and `server.gis.storesolarradiation`, whose spot check uses the compute of R2; the signed system workflow definition | The package passes the closure check, and the canary node runs it on a tile artifact; the sink refuses a result for a building outside its tile |
-| P3 — end to end | Run from Settings → Nodes on one machine, cancel mid-run, re-run with `skipExisting`, compare results with a server run on the same county | Results match within the limits of [07 §6.2](07%20-%20Security.md#62-how-much-a-solar-result-may-differ-d100) (D100). Cancellation ≤ 15 s. A job queued for an idle machine starts within 2 s (long-poll, D39). Progress visible in both UIs |
+| P3 — end to end | Run from Settings → Nodes on one machine, cancel mid-run, re-run with `selection` `Missing`, compare results with a server run on the same county | Results match within the limits of [07 §6.2](07%20-%20Security.md#62-how-much-a-solar-result-may-differ-d100) (D100). Cancellation ≤ 15 s. A job queued for an idle machine starts within 2 s (long-poll, D39). Progress visible in both UIs |
 | P4 — fan-out | "Split by county part" on the run form: one job per part, spread across available machines | Two machines finish one region in about half the time |
 
 ### 5.1 Limits that decide what follows P0 (D86)
@@ -240,8 +240,8 @@ plus its tray-log tail, written by `Measure-D88ServerStep.ps1` into the synced d
 ### 6.1 Writing to production in two steps (D99)
 A node result and a server result share one key (`SolarSolverVersion` is the constant 1), so a new one overwrites the old one and nothing would be left to compare. Therefore:
 
-1. **Compare first.** The workflow runs with `skipExisting` off, so that buildings with a stored result are solved too, and with the owner's switch "May write shared data" off, so its results stay a private output. They are compared with a server run of the same buildings.
+1. **Compare first.** The workflow runs with `selection` `All`, so that buildings with a stored result are solved too, and with the owner's switch "May write shared data" off, so its results stay a private output. They are compared with a server run of the same buildings.
 2. **Then store.** When they match, the existing rows of that county part are exported to a file, because there are no backups yet (D89). The switch is turned on, and the same
-   county part runs again with `skipExisting` off and is stored in the production table. If anything looks wrong, the file puts the old rows back.
+   county part runs again with `selection` `All` and is stored in the production table. If anything looks wrong, the file puts the old rows back.
 
 It is **one mid-size county part** (by `id`) with the default radii 0, 50 and 100 m. P0 uses the same one, and the owner names it when P0 starts.

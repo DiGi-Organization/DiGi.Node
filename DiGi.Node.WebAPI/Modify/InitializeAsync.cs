@@ -50,6 +50,7 @@ namespace DiGi.Node.WebAPI
 
             // The measure of the disk the artifacts lie on (18 §4.6).
             serviceCollection.TryAddSingleton(new NodeArtifactDisk());
+            serviceCollection.TryAddSingleton(serviceProvider => new NodeResultOverviewCache(serviceProvider.GetRequiredService<TimeProvider>()));
 
             // The timer of the sweeps and timely events (D26). Phase 1 sends no mail (D40).
             serviceCollection.TryAddSingleton<INodeMailSender, NodeNullMailSender>();
@@ -78,7 +79,8 @@ namespace DiGi.Node.WebAPI
                 serviceProvider.GetService<Building2DPostgreSQLConverter>(),
                 serviceProvider.GetService<BuildingModelPostgreSQLConverter>(),
                 serviceProvider.GetService<BuildingSolarRadiationPostgreSQLConverter>(),
-                serviceProvider.GetService<EPWFilePostgreSQLConverter>()));
+                serviceProvider.GetService<EPWFilePostgreSQLConverter>(),
+                serviceProvider.GetRequiredService<NodeResultOverviewCache>()));
             serviceCollection.AddSingleton<INodeServerStep>(serviceProvider => new NodeStoreSolarRadiationServerStep(
                 serviceProvider.GetRequiredService<NodePostgreSQLConverter>(),
                 serviceProvider.GetRequiredService<NodeServiceState>(),

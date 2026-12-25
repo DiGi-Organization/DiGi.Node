@@ -148,6 +148,16 @@ namespace DiGi.Node.Constants
         public static readonly TimeSpan ServerUpload = TimeSpan.FromMinutes(10);
 
         /// <summary>
+        /// The longest time the comparison of one county part for the overview may take (<c>server.results.overview</c>, 25 §4.3).
+        /// </summary>
+        public static readonly TimeSpan ResultOverview = TimeSpan.FromMinutes(60);
+
+        /// <summary>
+        /// How long the comparison of one county part is answered from memory (25 §4.3).
+        /// </summary>
+        public static readonly TimeSpan ResultOverviewKept = TimeSpan.FromHours(1);
+
+        /// <summary>
         /// How long the answer about an upload is kept for a request that asks again (18 §7).
         /// </summary>
         public static readonly TimeSpan ServerStepAnswer = TimeSpan.FromMinutes(10);

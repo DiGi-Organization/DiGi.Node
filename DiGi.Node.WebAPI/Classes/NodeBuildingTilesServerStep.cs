@@ -3,6 +3,7 @@ using DiGi.GIS.PostgreSQL;
 using DiGi.GIS.PostgreSQL.Classes;
 using DiGi.GIS.PostgreSQL.Solar;
 using DiGi.GIS.PostgreSQL.Solar.Classes;
+using DiGi.GIS.PostgreSQL.Solar.Enums;
 using DiGi.Node.Classes;
 using DiGi.Node.Enums;
 using DiGi.Node.PostgreSQL.Classes;
@@ -31,6 +32,7 @@ namespace DiGi.Node.WebAPI.Classes
         private readonly BuildingSolarRadiationPostgreSQLConverter? buildingSolarRadiationPostgreSQLConverter;
         private readonly EPWFilePostgreSQLConverter? ePWFilePostgreSQLConverter;
         private readonly NodeArtifactDisk nodeArtifactDisk;
+        private readonly NodeResultOverviewCache nodeResultOverviewCache;
         private readonly NodePostgreSQLConverter nodePostgreSQLConverter;
         private readonly NodeServiceState nodeServiceState;
 
@@ -44,8 +46,10 @@ namespace DiGi.Node.WebAPI.Classes
         /// <param name="buildingModelPostgreSQLConverter">The building models, or null when the server has no GIS data.</param>
         /// <param name="buildingSolarRadiationPostgreSQLConverter">The stored results, or null when the server has no GIS data.</param>
         /// <param name="ePWFilePostgreSQLConverter">The weather files, or null when the server has no GIS data.</param>
-        public NodeBuildingTilesServerStep(NodePostgreSQLConverter nodePostgreSQLConverter, NodeServiceState nodeServiceState, NodeArtifactDisk nodeArtifactDisk, Building2DPostgreSQLConverter? building2DPostgreSQLConverter, BuildingModelPostgreSQLConverter? buildingModelPostgreSQLConverter, BuildingSolarRadiationPostgreSQLConverter? buildingSolarRadiationPostgreSQLConverter, EPWFilePostgreSQLConverter? ePWFilePostgreSQLConverter)
+        /// <param name="nodeResultOverviewCache">The comparisons of stored results made for the overview.</param>
+        public NodeBuildingTilesServerStep(NodePostgreSQLConverter nodePostgreSQLConverter, NodeServiceState nodeServiceState, NodeArtifactDisk nodeArtifactDisk, Building2DPostgreSQLConverter? building2DPostgreSQLConverter, BuildingModelPostgreSQLConverter? buildingModelPostgreSQLConverter, BuildingSolarRadiationPostgreSQLConverter? buildingSolarRadiationPostgreSQLConverter, EPWFilePostgreSQLConverter? ePWFilePostgreSQLConverter, NodeResultOverviewCache nodeResultOverviewCache)
         {
+            this.nodeResultOverviewCache = nodeResultOverviewCache;
             this.nodePostgreSQLConverter = nodePostgreSQLConverter;
             this.nodeServiceState = nodeServiceState;
             this.nodeArtifactDisk = nodeArtifactDisk;
@@ -90,7 +94,7 @@ namespace DiGi.Node.WebAPI.Classes
                 return null;
             }
 
-            (List<(int CountyId, Dictionary<string, List<double>> Radii_ByReference)> tiles, _, _) = await TilesAsync(nodeBuildingTilesParameters, cancellationToken);
+            (List<(int CountyId, Dictionary<string, List<double>> Radii_ByReference)> tiles, _, _) = await TilesAsync(nodeBuildingTilesParameters, true, cancellationToken);
 
             return new NodeSourceCount(tiles.Count, tiles.Sum(x => (long)x.Radii_ByReference.Count));
         }
@@ -113,8 +117,8 @@ namespace DiGi.Node.WebAPI.Classes
 
             ThrowIfNoData();
 
-            // The whole walk first, which reads no model: a run that is too large or has several weather stations ends before it costs anything.
-            (List<(int CountyId, Dictionary<string, List<double>> Radii_ByReference)> tiles, SortedSet<int> ePWFileIds, List<(int Id, double X, double Y)> ePWFileLocations) = await TilesAsync(nodeBuildingTilesParameters, cancellationToken);
+            // The whole walk first: a run that is too large or has several weather stations ends before a tile is built. Only with the missing and changed ones does the walk read models.
+            (List<(int CountyId, Dictionary<string, List<double>> Radii_ByReference)> tiles, SortedSet<int> ePWFileIds, List<(int Id, double X, double Y)> ePWFileLocations) = await TilesAsync(nodeBuildingTilesParameters, false, cancellationToken);
             if (nodeServerStepContext.IsTrial)
             {
                 long trialElements = (await nodePostgreSQLConverter.NodeSettingResultsAsync(nodeServerStepContext.UserId, cancellationToken: cancellationToken))?.Find(x => x.Key == "trial.elements")?.Value ?? throw new InvalidOperationException("The settings could not be read.");
@@ -197,8 +201,9 @@ namespace DiGi.Node.WebAPI.Classes
             }
         }
 
-        // The tiles a run would have, with their buildings and radii, and the weather stations of their county parts. The count and the run take them from here, so the two cannot disagree (25 §3.2). No model is read.
-        private async Task<(List<(int CountyId, Dictionary<string, List<double>> Radii_ByReference)> Tiles, SortedSet<int> EPWFileIds, List<(int Id, double X, double Y)> EPWFileLocations)> TilesAsync(NodeBuildingTilesParameters nodeBuildingTilesParameters, CancellationToken cancellationToken)
+        // The tiles a run would have, with their buildings and radii, and the weather stations of their county parts. The count and the run take them from here, so the two cannot disagree (25 §3.2).
+        // Only "missing or changed" lets them differ: the run compares the models, which takes too long for a count. The count takes the comparison of the overview, or counts all that may have changed.
+        private async Task<(List<(int CountyId, Dictionary<string, List<double>> Radii_ByReference)> Tiles, SortedSet<int> EPWFileIds, List<(int Id, double X, double Y)> EPWFileLocations)> TilesAsync(NodeBuildingTilesParameters nodeBuildingTilesParameters, bool isCount, CancellationToken cancellationToken)
         {
             ThrowIfNoData();
 
@@ -218,7 +223,7 @@ namespace DiGi.Node.WebAPI.Classes
 
                 ePWFileIds.UnionWith(ePWFileLocations.EPWFileIds(building2DCentroids));
 
-                Dictionary<string, List<double>> radii_ByReference = await buildingSolarRadiationPostgreSQLConverter.PendingSolarRadiiAsync(building2DCentroids, countyId, nodeBuildingTilesParameters.Radii, solverVersion, nodeBuildingTilesParameters.SkipExisting, cancellationToken: cancellationToken) ?? throw new InvalidOperationException("The stored results could not be read.");
+                Dictionary<string, List<double>> radii_ByReference = await RadiiAsync(countyId, building2DCentroids) ?? throw new InvalidOperationException("The stored results could not be read.");
                 foreach (List<string> references in building2DCentroids.Where(x => x.Reference is not null && radii_ByReference.ContainsKey(x.Reference)).SolarSolveTiles(nodeBuildingTilesParameters.TileSize, nodeBuildingTilesParameters.BuildingCountMax) ?? [])
                 {
                     tiles.Add((countyId, references.ToDictionary(x => x, x => radii_ByReference[x])));
@@ -226,6 +231,37 @@ namespace DiGi.Node.WebAPI.Classes
             }
 
             return (tiles, ePWFileIds, ePWFileLocations);
+
+            async Task<Dictionary<string, List<double>>?> RadiiAsync(int countyId, List<Building2DCentroid> building2DCentroids)
+            {
+                if (nodeBuildingTilesParameters.Selection != BuildingSelection.MissingOrChanged)
+                {
+                    return await buildingSolarRadiationPostgreSQLConverter.PendingSolarRadiiAsync(building2DCentroids, countyId, nodeBuildingTilesParameters.Radii, solverVersion, nodeBuildingTilesParameters.Selection == BuildingSelection.Missing, cancellationToken: cancellationToken);
+                }
+
+                if (!isCount)
+                {
+                    Dictionary<string, Dictionary<double, BuildingSolarRadiationState>>? states = await building2DPostgreSQLConverter.BuildingSolarRadiationStatesAsync(
+                        buildingModelPostgreSQLConverter,
+                        buildingSolarRadiationPostgreSQLConverter,
+                        ePWFilePostgreSQLConverter,
+                        building2DCentroids,
+                        countyId,
+                        nodeBuildingTilesParameters.Radii,
+                        nodeBuildingTilesParameters.ReceiverCountMax,
+                        solverVersion,
+                        cancellationToken: cancellationToken);
+                    return states.PendingSolarRadii(nodeBuildingTilesParameters.IncludeUnknownAge);
+                }
+
+                if (nodeResultOverviewCache.TryGet(nodeBuildingTilesParameters.NodeResultOverviewKey(countyId), out Dictionary<string, Dictionary<double, BuildingSolarRadiationState>>? states_Cached, out _))
+                {
+                    return states_Cached.PendingSolarRadii(nodeBuildingTilesParameters.IncludeUnknownAge);
+                }
+
+                Dictionary<(string Reference, double Radius), List<string?>>? inputHashes = await buildingSolarRadiationPostgreSQLConverter.GetInputHashesAsync(countyId, nodeBuildingTilesParameters.Radii, solverVersion, cancellationToken: cancellationToken);
+                return inputHashes.PendingSolarRadii(building2DCentroids, nodeBuildingTilesParameters.Radii, nodeBuildingTilesParameters.IncludeUnknownAge);
+            }
         }
     }
 }

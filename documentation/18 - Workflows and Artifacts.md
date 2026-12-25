@@ -306,7 +306,7 @@ separate library or serializer version: the package hash covers the step's closu
   - **Beyond it** the cause is probably general, so the workflow fails at once, its waiting jobs are cancelled and no sink runs. The results that are
     already there become final outputs of the workflow (90 days), so finished work is not lost.
   - The details list the failed elements with their reason in plain words (for a tile also its buildings), at most 200 per step. Real failures come before the jobs that were cancelled because of them.
-- **Run the missing ones again** starts a new run of the same workflow. A source with `skipExisting` leaves out what is stored, and memoisation (§5.4) reuses what is
+- **Run the missing ones again** starts a new run of the same workflow. A source with the selection `Missing` leaves out what is stored, and memoisation (§5.4) reuses what is
   not stored but finished.
 - **Deadline:** every workflow has a wall-clock limit (default 7 days, a setting). At the deadline the server
   cancels its queued and running jobs and the workflow fails with `DeadlineExceeded`, so no workflow holds jobs, leases or
@@ -402,13 +402,14 @@ its manifest, and the same checks use them (§4.4, the binding check of rule 3 i
 - **`steps.cpuPercent` is a number of threads,** at least one, of priority `BelowNormal`. It covers work a step starts on its own scheduler (`TaskScheduler.Current`), not threads that a library makes by itself.
 
 **Built (DiGi.Node#15, the two reading steps):** `server.gis.epw` and `server.gis.buildingtiles`.
-- **They take the same parameters**, so a workflow gives both the same values: `countyIds` (1–50 county part ids), `radii` (at most 10, each 0–500, default 0, 50 and 100), `skipExisting` (default
-  `true`), `buildingCountMax` (per county part), `tileSize` (50–1000, default 250) and `receiverCountMax` (default 400). Anything unknown, of another type or out of range ends the step with
+- **They take the same parameters**, so a workflow gives both the same values: `countyIds` (1–50 county part ids), `radii` (at most 10, each 0–500, default 0, 50 and 100), `selection` (a `BuildingSelection` number, default 1 `Missing`), `includeUnknownAge` (default
+  `false`), `buildingCountMax` (per county part), `tileSize` (50–1000, default 250) and `receiverCountMax` (default 400). Anything unknown, of another type or out of range ends the step with
   `ParametersRefused`.
 - **One weather station per run.** The solar step takes one weather file, so county parts whose buildings lie nearest to different stations are refused with `ParametersRefused`, never solved with
   the wrong weather. A large county part can have two stations of its own and cannot run until the solar step takes several weather files.
 - **Tiles that would exceed `workflows.maxJobsPerStep`** end the step with `FanOutLimitExceeded` before any model is read.
-- **Only what is missing:** with `skipExisting` a building and radius already stored for the solver version is left out. When nothing is left, the output is empty and the `map` ends with
+- **What is taken:** with the selection `Missing` a building and radius already stored for the solver version is left out; with `MissingOrChanged` also what was stored from the input of today, which needs the models read
+  and compared ([25 §4.3](25%20-%20Runs%20and%20Results.md#43-the-overview-and-the-update)); with `All` nothing. When nothing is left, the output is empty and the `map` ends with
   `EmptyCollection`.
 - **The input hash** of each building and radius ([25 §4](25%20-%20Runs%20and%20Results.md#4-only-what-changed-d128)) is in the tile (`InputHashes`). The sink takes it from the server's own artifact,
   never from a node.
@@ -487,8 +488,8 @@ server.gis.epw           (county part → EPW artifact of its weather station)
   carries its context (≈ 3.2× the receivers). They now flow as gzip artifacts, so response compression (Q8) matters
   less for the pilot, though it still matters for every other client.
 - "Split by county part" (P4) is the map itself.
-- **The definition** is `files/workflows/solar.buildingradiation.json` (`solar.buildingradiation` 1.0.0, DiGi.Node#15). It takes the county parts (`countyIds`), the context radii (`radii`, 0, 50 and 100 m), `skipExisting` and, for a short trial run,
-  `buildingCountMax`; the two reading steps and the solver get the same values. It names `digi.solar.buildingradiation` **0.1.0**, so another version of that package needs another version of the workflow, signed again. The server
+- **The definition** is `files/workflows/solar.buildingradiation.json` (`solar.buildingradiation` 1.0.0, DiGi.Node#15). It takes the county parts (`countyIds`), the context radii (`radii`, 0, 50 and 100 m), `selection` with `includeUnknownAge` and, for a short trial run,
+  `buildingCountMax`; the two reading steps and the solver get the same values, except the two about the selection, which the solver does not know. It names `digi.solar.buildingradiation` **0.1.0**, so another version of that package needs another version of the workflow, signed again. The server
   offers it once the signed file is in `WorkflowsDirectory`, `ReleaseKeys` of `NodeAdmin.json` holds the key, and that package is published.
 
 ## 10. Database

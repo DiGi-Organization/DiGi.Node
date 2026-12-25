@@ -21,6 +21,11 @@ namespace DiGi.Node.Constants
         public const string GISStoreSolarRadiation = "server.gis.storesolarradiation";
 
         /// <summary>
+        /// The comparison of stored results with what they would be calculated from today (25 §4.3). No step of a workflow: it waits in the queue of the server steps.
+        /// </summary>
+        public const string ResultOverview = "server.results.overview";
+
+        /// <summary>
         /// How the name of every server step begins. No package may use it.
         /// </summary>
         public const string Prefix = "server.";

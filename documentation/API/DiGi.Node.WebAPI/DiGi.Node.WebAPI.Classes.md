@@ -2006,48 +2006,54 @@ public class NodeBuildingTilesParameters
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeBuildingTilesParameters
 ### Constructors
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_double_,bool,System.Nullable_int_,int,int)'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_double_,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSelection,bool,System.Nullable_int_,int,int)'></a>
 
-## NodeBuildingTilesParameters\(IEnumerable\<int\>, IEnumerable\<double\>, bool, Nullable\<int\>, int, int\) Constructor
+## NodeBuildingTilesParameters\(IEnumerable\<int\>, IEnumerable\<double\>, BuildingSelection, bool, Nullable\<int\>, int, int\) Constructor
 
 Initializes a new instance of the [NodeBuildingTilesParameters](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters 'DiGi\.Node\.WebAPI\.Classes\.NodeBuildingTilesParameters') class\.
 
 ```csharp
-public NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable<int> countyIds, System.Collections.Generic.IEnumerable<double> radii, bool skipExisting, System.Nullable<int> buildingCountMax, int tileSize, int receiverCountMax);
+public NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable<int> countyIds, System.Collections.Generic.IEnumerable<double> radii, DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSelection selection, bool includeUnknownAge, System.Nullable<int> buildingCountMax, int tileSize, int receiverCountMax);
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_double_,bool,System.Nullable_int_,int,int).countyIds'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_double_,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSelection,bool,System.Nullable_int_,int,int).countyIds'></a>
 
 `countyIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The ids of the county parts, never their codes\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_double_,bool,System.Nullable_int_,int,int).radii'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_double_,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSelection,bool,System.Nullable_int_,int,int).radii'></a>
 
 `radii` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The neighbour radii in m, each once and ascending\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_double_,bool,System.Nullable_int_,int,int).skipExisting'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_double_,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSelection,bool,System.Nullable_int_,int,int).selection'></a>
 
-`skipExisting` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+`selection` [DiGi\.GIS\.PostgreSQL\.Solar\.Enums\.BuildingSelection](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.solar.enums.buildingselection 'DiGi\.GIS\.PostgreSQL\.Solar\.Enums\.BuildingSelection')
 
-The answer whether a building with a stored result is left out for that radius\.
+Which buildings are taken, for each radius\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_double_,bool,System.Nullable_int_,int,int).buildingCountMax'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_double_,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSelection,bool,System.Nullable_int_,int,int).includeUnknownAge'></a>
+
+`includeUnknownAge` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether, with only the missing and changed ones, results whose age cannot be told are taken too\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_double_,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSelection,bool,System.Nullable_int_,int,int).buildingCountMax'></a>
 
 `buildingCountMax` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The most buildings taken of each county part, or null for all\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_double_,bool,System.Nullable_int_,int,int).tileSize'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_double_,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSelection,bool,System.Nullable_int_,int,int).tileSize'></a>
 
 `tileSize` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The edge of a tile in m\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_double_,bool,System.Nullable_int_,int,int).receiverCountMax'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.NodeBuildingTilesParameters(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_double_,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSelection,bool,System.Nullable_int_,int,int).receiverCountMax'></a>
 
 `receiverCountMax` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
@@ -2080,6 +2086,19 @@ public System.Collections.Generic.IReadOnlyList<int> CountyIds { get; }
 #### Property Value
 [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
 
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.IncludeUnknownAge'></a>
+
+## NodeBuildingTilesParameters\.IncludeUnknownAge Property
+
+Gets the answer whether, with only the missing and changed ones, results whose age cannot be told are taken too\.
+
+```csharp
+public bool IncludeUnknownAge { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
 <a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.Radii'></a>
 
 ## NodeBuildingTilesParameters\.Radii Property
@@ -2106,18 +2125,18 @@ public int ReceiverCountMax { get; }
 #### Property Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.SkipExisting'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.Selection'></a>
 
-## NodeBuildingTilesParameters\.SkipExisting Property
+## NodeBuildingTilesParameters\.Selection Property
 
-Gets the answer whether a building with a stored result is left out for that radius\.
+Gets which buildings are taken, for each radius\.
 
 ```csharp
-public bool SkipExisting { get; }
+public DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSelection Selection { get; }
 ```
 
 #### Property Value
-[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+[DiGi\.GIS\.PostgreSQL\.Solar\.Enums\.BuildingSelection](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.solar.enums.buildingselection 'DiGi\.GIS\.PostgreSQL\.Solar\.Enums\.BuildingSelection')
 
 <a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters.TileSize'></a>
 
@@ -2151,58 +2170,64 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 Implements [INodeSourceServerStep](DiGi.Node.WebAPI.Interfaces.md#DiGi.Node.WebAPI.Interfaces.INodeSourceServerStep 'DiGi\.Node\.WebAPI\.Interfaces\.INodeSourceServerStep'), [INodeServerStep](DiGi.Node.WebAPI.Interfaces.md#DiGi.Node.WebAPI.Interfaces.INodeServerStep 'DiGi\.Node\.WebAPI\.Interfaces\.INodeServerStep')
 ### Constructors
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter)'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache)'></a>
 
-## NodeBuildingTilesServerStep\(NodePostgreSQLConverter, NodeServiceState, NodeArtifactDisk, Building2DPostgreSQLConverter, BuildingModelPostgreSQLConverter, BuildingSolarRadiationPostgreSQLConverter, EPWFilePostgreSQLConverter\) Constructor
+## NodeBuildingTilesServerStep\(NodePostgreSQLConverter, NodeServiceState, NodeArtifactDisk, Building2DPostgreSQLConverter, BuildingModelPostgreSQLConverter, BuildingSolarRadiationPostgreSQLConverter, EPWFilePostgreSQLConverter, NodeResultOverviewCache\) Constructor
 
 Initializes a new instance of the [NodeBuildingTilesServerStep](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep 'DiGi\.Node\.WebAPI\.Classes\.NodeBuildingTilesServerStep') class\.
 
 ```csharp
-public NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeArtifactDisk nodeArtifactDisk, DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter? building2DPostgreSQLConverter, DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter? buildingModelPostgreSQLConverter, DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter? buildingSolarRadiationPostgreSQLConverter, DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter? ePWFilePostgreSQLConverter);
+public NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.WebAPI.Classes.NodeArtifactDisk nodeArtifactDisk, DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter? building2DPostgreSQLConverter, DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter? buildingModelPostgreSQLConverter, DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter? buildingSolarRadiationPostgreSQLConverter, DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter? ePWFilePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeResultOverviewCache nodeResultOverviewCache);
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).nodePostgreSQLConverter'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache).nodePostgreSQLConverter'></a>
 
 `nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
 
 The database of the service\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).nodeServiceState'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache).nodeServiceState'></a>
 
 `nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
 
 The settings of the running service\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).nodeArtifactDisk'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache).nodeArtifactDisk'></a>
 
 `nodeArtifactDisk` [NodeArtifactDisk](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeArtifactDisk 'DiGi\.Node\.WebAPI\.Classes\.NodeArtifactDisk')
 
 The measure of the disk the artifacts lie on\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).building2DPostgreSQLConverter'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache).building2DPostgreSQLConverter'></a>
 
 `building2DPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.Building2DPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.building2dpostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DPostgreSQLConverter')
 
 The buildings, or null when the server has no GIS data\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).buildingModelPostgreSQLConverter'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache).buildingModelPostgreSQLConverter'></a>
 
 `buildingModelPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.BuildingModelPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.buildingmodelpostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingModelPostgreSQLConverter')
 
 The building models, or null when the server has no GIS data\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).buildingSolarRadiationPostgreSQLConverter'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache).buildingSolarRadiationPostgreSQLConverter'></a>
 
 `buildingSolarRadiationPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.buildingsolarradiationpostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter')
 
 The stored results, or null when the server has no GIS data\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).ePWFilePostgreSQLConverter'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache).ePWFilePostgreSQLConverter'></a>
 
 `ePWFilePostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.EPWFilePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.epwfilepostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.EPWFilePostgreSQLConverter')
 
 The weather files, or null when the server has no GIS data\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.NodeBuildingTilesServerStep(DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.WebAPI.Classes.NodeArtifactDisk,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache).nodeResultOverviewCache'></a>
+
+`nodeResultOverviewCache` [NodeResultOverviewCache](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeResultOverviewCache 'DiGi\.Node\.WebAPI\.Classes\.NodeResultOverviewCache')
+
+The comparisons of stored results made for the overview\.
 ### Properties
 
 <a name='DiGi.Node.WebAPI.Classes.NodeBuildingTilesServerStep.PackageManifest'></a>
@@ -4602,6 +4627,95 @@ The token that cancels the request\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 200 with a [DiGi\.Node\.Classes\.NodeSignedContent](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesignedcontent 'DiGi\.Node\.Classes\.NodeSignedContent'); 404 when no list is published; 503 when it cannot be read\.
 
+<a name='DiGi.Node.WebAPI.Classes.NodeResultOverviewCache'></a>
+
+## NodeResultOverviewCache Class
+
+The comparisons of stored results made for the overview, each kept for `Duration.ResultOverviewKept` \(25 §4\.3\)\. They are lost when the host stops, and made again when asked\.
+
+A comparison holds shared data every account can read, so one serves every account.
+
+```csharp
+public class NodeResultOverviewCache
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeResultOverviewCache
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeResultOverviewCache.NodeResultOverviewCache(System.TimeProvider)'></a>
+
+## NodeResultOverviewCache\(TimeProvider\) Constructor
+
+Initializes a new instance of the [NodeResultOverviewCache](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeResultOverviewCache 'DiGi\.Node\.WebAPI\.Classes\.NodeResultOverviewCache') class\.
+
+```csharp
+public NodeResultOverviewCache(System.TimeProvider? timeProvider=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeResultOverviewCache.NodeResultOverviewCache(System.TimeProvider).timeProvider'></a>
+
+`timeProvider` [System\.TimeProvider](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider 'System\.TimeProvider')
+
+The clock\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeResultOverviewCache.Set(string,System.Collections.Generic.Dictionary_string,System.Collections.Generic.Dictionary_double,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSolarRadiationState__)'></a>
+
+## NodeResultOverviewCache\.Set\(string, Dictionary\<string,Dictionary\<double,BuildingSolarRadiationState\>\>\) Method
+
+Keeps a comparison, and forgets those kept long enough\.
+
+```csharp
+public void Set(string key, System.Collections.Generic.Dictionary<string,System.Collections.Generic.Dictionary<double,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSolarRadiationState>> states);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeResultOverviewCache.Set(string,System.Collections.Generic.Dictionary_string,System.Collections.Generic.Dictionary_double,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSolarRadiationState__).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What was compared, as `Query.NodeResultOverviewKey` names it\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeResultOverviewCache.Set(string,System.Collections.Generic.Dictionary_string,System.Collections.Generic.Dictionary_double,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSolarRadiationState__).states'></a>
+
+`states` [System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[DiGi\.GIS\.PostgreSQL\.Solar\.Enums\.BuildingSolarRadiationState](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.solar.enums.buildingsolarradiationstate 'DiGi\.GIS\.PostgreSQL\.Solar\.Enums\.BuildingSolarRadiationState')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')
+
+The states by the reference of the building and the radius\. The cache keeps it; do not change it afterwards\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeResultOverviewCache.TryGet(string,System.Collections.Generic.Dictionary_string,System.Collections.Generic.Dictionary_double,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSolarRadiationState__,System.DateTimeOffset)'></a>
+
+## NodeResultOverviewCache\.TryGet\(string, Dictionary\<string,Dictionary\<double,BuildingSolarRadiationState\>\>, DateTimeOffset\) Method
+
+Gets a kept comparison\.
+
+```csharp
+public bool TryGet(string key, out System.Collections.Generic.Dictionary<string,System.Collections.Generic.Dictionary<double,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSolarRadiationState>>? states, out System.DateTimeOffset computedAt);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeResultOverviewCache.TryGet(string,System.Collections.Generic.Dictionary_string,System.Collections.Generic.Dictionary_double,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSolarRadiationState__,System.DateTimeOffset).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What was compared\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeResultOverviewCache.TryGet(string,System.Collections.Generic.Dictionary_string,System.Collections.Generic.Dictionary_double,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSolarRadiationState__,System.DateTimeOffset).states'></a>
+
+`states` [System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[DiGi\.GIS\.PostgreSQL\.Solar\.Enums\.BuildingSolarRadiationState](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.solar.enums.buildingsolarradiationstate 'DiGi\.GIS\.PostgreSQL\.Solar\.Enums\.BuildingSolarRadiationState')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')
+
+The states by the reference of the building and the radius; not to be changed\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeResultOverviewCache.TryGet(string,System.Collections.Generic.Dictionary_string,System.Collections.Generic.Dictionary_double,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSolarRadiationState__,System.DateTimeOffset).computedAt'></a>
+
+`computedAt` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+When the comparison was made\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when one is kept that is not too old\.
+
 <a name='DiGi.Node.WebAPI.Classes.NodeResultServerStep'></a>
 
 ## NodeResultServerStep Class
@@ -4892,6 +5006,47 @@ public class NodeServerStepItem
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeServerStepItem
 ### Constructors
 
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepItem.NodeServerStepItem(int,string,string,System.TimeSpan,System.Func_System.Threading.CancellationToken,System.Threading.Tasks.Task_Microsoft.AspNetCore.Mvc.IActionResult__)'></a>
+
+## NodeServerStepItem\(int, string, string, TimeSpan, Func\<CancellationToken,Task\<IActionResult\>\>\) Constructor
+
+Initializes a new instance of the [NodeServerStepItem](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServerStepItem 'DiGi\.Node\.WebAPI\.Classes\.NodeServerStepItem') class for work a request waits for\.
+
+```csharp
+public NodeServerStepItem(int userId, string key, string packageKey, System.TimeSpan timeout, System.Func<System.Threading.CancellationToken,System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult>> func);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepItem.NodeServerStepItem(int,string,string,System.TimeSpan,System.Func_System.Threading.CancellationToken,System.Threading.Tasks.Task_Microsoft.AspNetCore.Mvc.IActionResult__).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account that asked for it\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepItem.NodeServerStepItem(int,string,string,System.TimeSpan,System.Func_System.Threading.CancellationToken,System.Threading.Tasks.Task_Microsoft.AspNetCore.Mvc.IActionResult__).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+What names the work, so it waits only once\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepItem.NodeServerStepItem(int,string,string,System.TimeSpan,System.Func_System.Threading.CancellationToken,System.Threading.Tasks.Task_Microsoft.AspNetCore.Mvc.IActionResult__).packageKey'></a>
+
+`packageKey` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name the work counts under when it fails\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepItem.NodeServerStepItem(int,string,string,System.TimeSpan,System.Func_System.Threading.CancellationToken,System.Threading.Tasks.Task_Microsoft.AspNetCore.Mvc.IActionResult__).timeout'></a>
+
+`timeout` [System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
+The longest time it may take\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepItem.NodeServerStepItem(int,string,string,System.TimeSpan,System.Func_System.Threading.CancellationToken,System.Threading.Tasks.Task_Microsoft.AspNetCore.Mvc.IActionResult__).func'></a>
+
+`func` [System\.Func&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')[System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')
+
+The work, which answers the request\.
+
 <a name='DiGi.Node.WebAPI.Classes.NodeServerStepItem.NodeServerStepItem(int,System.Guid,string,string)'></a>
 
 ## NodeServerStepItem\(int, Guid, string, string\) Constructor
@@ -5021,6 +5176,19 @@ public string? StepId { get; }
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepItem.Timeout'></a>
+
+## NodeServerStepItem\.Timeout Property
+
+Gets the longest time the work of [Func](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServerStepItem.Func 'DiGi\.Node\.WebAPI\.Classes\.NodeServerStepItem\.Func') may take; zero for a step of a workflow, which has its own\.
+
+```csharp
+public System.TimeSpan Timeout { get; }
+```
+
+#### Property Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 
 <a name='DiGi.Node.WebAPI.Classes.NodeServerStepItem.UserId'></a>
 
@@ -9138,6 +9306,156 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeUserResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeuserresult 'DiGi\.Node\.Classes\.NodeUserResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The answer, holding no account when there is no session for an existing account; null when the account or the validity of its session cannot be read, or there is no user extension to ask\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController'></a>
+
+## NodeUserResultsController Class
+
+What a signed\-in user can ask about stored results \(`node/user/results`, 25 §9\.2\)\.
+
+```csharp
+public class NodeUserResultsController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → NodeUserResultsController
+### Constructors
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.NodeUserResultsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter)'></a>
+
+## NodeUserResultsController\(NodeServiceState, NodePostgreSQLConverter, NodeAdminConfiguration, NodeServerStepQueue, NodeResultOverviewCache, IUserDirectory, SecurityKeyManager, TokenRevocationStore, SessionValidityStore, Building2DPostgreSQLConverter, BuildingModelPostgreSQLConverter, BuildingSolarRadiationPostgreSQLConverter, EPWFilePostgreSQLConverter\) Constructor
+
+Initializes a new instance of the [NodeUserResultsController](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeUserResultsController 'DiGi\.Node\.WebAPI\.Classes\.NodeUserResultsController') class\.
+
+```csharp
+public NodeUserResultsController(DiGi.Node.WebAPI.Classes.NodeServiceState nodeServiceState, DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter nodePostgreSQLConverter, DiGi.Node.WebAPI.Classes.NodeAdminConfiguration nodeAdminConfiguration, DiGi.Node.WebAPI.Classes.NodeServerStepQueue nodeServerStepQueue, DiGi.Node.WebAPI.Classes.NodeResultOverviewCache nodeResultOverviewCache, DiGi.Node.Interfaces.IUserDirectory? userDirectory=null, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null, DiGi.WebAPI.Classes.SessionValidityStore? sessionValidityStore=null, DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter? building2DPostgreSQLConverter=null, DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter? buildingModelPostgreSQLConverter=null, DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter? buildingSolarRadiationPostgreSQLConverter=null, DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter? ePWFilePostgreSQLConverter=null);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.NodeUserResultsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).nodeServiceState'></a>
+
+`nodeServiceState` [NodeServiceState](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServiceState 'DiGi\.Node\.WebAPI\.Classes\.NodeServiceState')
+
+The settings of the running service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.NodeUserResultsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).nodePostgreSQLConverter'></a>
+
+`nodePostgreSQLConverter` [DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodepostgresqlconverter 'DiGi\.Node\.PostgreSQL\.Classes\.NodePostgreSQLConverter')
+
+The database of the service\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.NodeUserResultsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).nodeAdminConfiguration'></a>
+
+`nodeAdminConfiguration` [NodeAdminConfiguration](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeAdminConfiguration 'DiGi\.Node\.WebAPI\.Classes\.NodeAdminConfiguration')
+
+The release keys the workflow files are checked with\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.NodeUserResultsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).nodeServerStepQueue'></a>
+
+`nodeServerStepQueue` [NodeServerStepQueue](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServerStepQueue 'DiGi\.Node\.WebAPI\.Classes\.NodeServerStepQueue')
+
+The queue of the server steps\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.NodeUserResultsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).nodeResultOverviewCache'></a>
+
+`nodeResultOverviewCache` [NodeResultOverviewCache](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeResultOverviewCache 'DiGi\.Node\.WebAPI\.Classes\.NodeResultOverviewCache')
+
+The comparisons made before\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.NodeUserResultsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).userDirectory'></a>
+
+`userDirectory` [DiGi\.Node\.Interfaces\.IUserDirectory](https://learn.microsoft.com/en-us/dotnet/api/digi.node.interfaces.iuserdirectory 'DiGi\.Node\.Interfaces\.IUserDirectory')
+
+The accounts, or null when the host has none\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.NodeUserResultsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).securityKeyManager'></a>
+
+`securityKeyManager` [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager')
+
+The keys of the sessions\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.NodeUserResultsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).tokenRevocationStore'></a>
+
+`tokenRevocationStore` [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore')
+
+The sessions that were signed out\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.NodeUserResultsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).sessionValidityStore'></a>
+
+`sessionValidityStore` [DiGi\.WebAPI\.Classes\.SessionValidityStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.sessionvaliditystore 'DiGi\.WebAPI\.Classes\.SessionValidityStore')
+
+The accounts whose sessions ended\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.NodeUserResultsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).building2DPostgreSQLConverter'></a>
+
+`building2DPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.Building2DPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.building2dpostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DPostgreSQLConverter')
+
+The buildings, or null when the server has no GIS data\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.NodeUserResultsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).buildingModelPostgreSQLConverter'></a>
+
+`buildingModelPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.BuildingModelPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.buildingmodelpostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingModelPostgreSQLConverter')
+
+The building models, or null when the server has no GIS data\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.NodeUserResultsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).buildingSolarRadiationPostgreSQLConverter'></a>
+
+`buildingSolarRadiationPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.buildingsolarradiationpostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter')
+
+The stored results, or null when the server has no GIS data\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.NodeUserResultsController(DiGi.Node.WebAPI.Classes.NodeServiceState,DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter,DiGi.Node.WebAPI.Classes.NodeAdminConfiguration,DiGi.Node.WebAPI.Classes.NodeServerStepQueue,DiGi.Node.WebAPI.Classes.NodeResultOverviewCache,DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingModelPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter).ePWFilePostgreSQLConverter'></a>
+
+`ePWFilePostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.EPWFilePostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.epwfilepostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.EPWFilePostgreSQLConverter')
+
+The weather files, or null when the server has no GIS data\.
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.GetOverviewAsync(string,System.Nullable_int_,string,string,System.Threading.CancellationToken)'></a>
+
+## NodeUserResultsController\.GetOverviewAsync\(string, Nullable\<int\>, string, string, CancellationToken\) Method
+
+Gets how the stored results of one county part compare with what a workflow would calculate them from today \(25 §4\.3\)\.
+
+The comparison is a server step: it waits in the queue of the server steps and is kept for an hour. Until it is made the answer is 202, and the same request asks again.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetOverviewAsync(string? workflow=null, System.Nullable<int> countyId=null, string? parameters=null, string? version=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.GetOverviewAsync(string,System.Nullable_int_,string,string,System.Threading.CancellationToken).workflow'></a>
+
+`workflow` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the workflow\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.GetOverviewAsync(string,System.Nullable_int_,string,string,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The id of the county part, never its code\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.GetOverviewAsync(string,System.Nullable_int_,string,string,System.Threading.CancellationToken).parameters'></a>
+
+`parameters` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The parameters of a run as JSON, without `countyIds`; empty for the defaults\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.GetOverviewAsync(string,System.Nullable_int_,string,string,System.Threading.CancellationToken).version'></a>
+
+`version` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The version of the workflow; empty for the newest\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserResultsController.GetOverviewAsync(string,System.Nullable_int_,string,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a `NodeResultOverview`; 202 while the step waits; 400 for parameters the workflow does not take; 401 without a session; 404 for a workflow that does not exist or writes no such results; 429 when too many steps of the account wait; 503 when the service is off or cannot read its data\.
 
 <a name='DiGi.Node.WebAPI.Classes.NodeUserSettingsController'></a>
 

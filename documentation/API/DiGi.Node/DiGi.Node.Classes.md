@@ -16084,6 +16084,202 @@ public string? Version { get; }
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.Classes.NodeResultOverview'></a>
+
+## NodeResultOverview Class
+
+How the stored results of the buildings of one county part compare with what they would be calculated from today \(25 §4\.3\): the answer of `GET node/user/results/overview`\.
+
+A building counts once, by the radius that needs the most: missing before changed, changed before unknown age.
+
+```csharp
+public class NodeResultOverview : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeResultOverview
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeResultOverview.NodeResultOverview(DiGi.Node.Classes.NodeResultOverview)'></a>
+
+## NodeResultOverview\(NodeResultOverview\) Constructor
+
+Initializes a new instance of the [NodeResultOverview](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeResultOverview 'DiGi\.Node\.Classes\.NodeResultOverview') class by copying another\.
+
+```csharp
+public NodeResultOverview(DiGi.Node.Classes.NodeResultOverview? nodeResultOverview);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeResultOverview.NodeResultOverview(DiGi.Node.Classes.NodeResultOverview).nodeResultOverview'></a>
+
+`nodeResultOverview` [NodeResultOverview](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeResultOverview 'DiGi\.Node\.Classes\.NodeResultOverview')
+
+The overview to copy\.
+
+<a name='DiGi.Node.Classes.NodeResultOverview.NodeResultOverview(int,int,int,int,int,System.DateTimeOffset,bool)'></a>
+
+## NodeResultOverview\(int, int, int, int, int, DateTimeOffset, bool\) Constructor
+
+Initializes a new instance of the [NodeResultOverview](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeResultOverview 'DiGi\.Node\.Classes\.NodeResultOverview') class\.
+
+```csharp
+public NodeResultOverview(int countyId, int upToDateCount, int changedCount, int missingCount, int unknownAgeCount, System.DateTimeOffset computedAt, bool isSharedDataWriter);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeResultOverview.NodeResultOverview(int,int,int,int,int,System.DateTimeOffset,bool).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The id of the county part\.
+
+<a name='DiGi.Node.Classes.NodeResultOverview.NodeResultOverview(int,int,int,int,int,System.DateTimeOffset,bool).upToDateCount'></a>
+
+`upToDateCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The buildings whose stored results are up to date\.
+
+<a name='DiGi.Node.Classes.NodeResultOverview.NodeResultOverview(int,int,int,int,int,System.DateTimeOffset,bool).changedCount'></a>
+
+`changedCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The buildings that changed, or whose surroundings changed\.
+
+<a name='DiGi.Node.Classes.NodeResultOverview.NodeResultOverview(int,int,int,int,int,System.DateTimeOffset,bool).missingCount'></a>
+
+`missingCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The buildings never calculated at some radius\.
+
+<a name='DiGi.Node.Classes.NodeResultOverview.NodeResultOverview(int,int,int,int,int,System.DateTimeOffset,bool).unknownAgeCount'></a>
+
+`unknownAgeCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The buildings with a stored result whose age cannot be told\.
+
+<a name='DiGi.Node.Classes.NodeResultOverview.NodeResultOverview(int,int,int,int,int,System.DateTimeOffset,bool).computedAt'></a>
+
+`computedAt` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+When the comparison was made\.
+
+<a name='DiGi.Node.Classes.NodeResultOverview.NodeResultOverview(int,int,int,int,int,System.DateTimeOffset,bool).isSharedDataWriter'></a>
+
+`isSharedDataWriter` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether results of a run of the caller are stored as shared results \(D99\)\. Otherwise they stay private\.
+
+<a name='DiGi.Node.Classes.NodeResultOverview.NodeResultOverview(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeResultOverview\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeResultOverview](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeResultOverview 'DiGi\.Node\.Classes\.NodeResultOverview') class from JSON\.
+
+```csharp
+public NodeResultOverview(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeResultOverview.NodeResultOverview(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeResultOverview.ChangedCount'></a>
+
+## NodeResultOverview\.ChangedCount Property
+
+Gets the buildings that changed, or whose surroundings changed\.
+
+```csharp
+public int ChangedCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeResultOverview.ComputedAt'></a>
+
+## NodeResultOverview\.ComputedAt Property
+
+Gets when the comparison was made\.
+
+```csharp
+public System.DateTimeOffset ComputedAt { get; }
+```
+
+#### Property Value
+[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+<a name='DiGi.Node.Classes.NodeResultOverview.CountyId'></a>
+
+## NodeResultOverview\.CountyId Property
+
+Gets the id of the county part\.
+
+```csharp
+public int CountyId { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeResultOverview.IsSharedDataWriter'></a>
+
+## NodeResultOverview\.IsSharedDataWriter Property
+
+Gets the answer whether results of a run of the caller are stored as shared results\.
+
+```csharp
+public bool IsSharedDataWriter { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeResultOverview.MissingCount'></a>
+
+## NodeResultOverview\.MissingCount Property
+
+Gets the buildings never calculated at some radius\.
+
+```csharp
+public int MissingCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeResultOverview.UnknownAgeCount'></a>
+
+## NodeResultOverview\.UnknownAgeCount Property
+
+Gets the buildings with a stored result whose age cannot be told\.
+
+```csharp
+public int UnknownAgeCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeResultOverview.UpToDateCount'></a>
+
+## NodeResultOverview\.UpToDateCount Property
+
+Gets the buildings whose stored results are up to date\.
+
+```csharp
+public int UpToDateCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Node.Classes.NodeRunEstimate'></a>
 
 ## NodeRunEstimate Class

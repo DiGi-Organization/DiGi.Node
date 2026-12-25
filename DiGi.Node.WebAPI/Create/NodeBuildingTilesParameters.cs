@@ -1,4 +1,5 @@
 using DiGi.GIS.PostgreSQL.Solar;
+using DiGi.GIS.PostgreSQL.Solar.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +12,7 @@ namespace DiGi.Node.WebAPI
         /// <summary>
         /// Reads the parameters of the steps <c>server.gis.buildingtiles</c> and <c>server.gis.epw</c>. Both take the same ones, so a workflow gives them the same values; the weather step uses the county parts only.
         /// </summary>
-        /// <param name="parametersJson">The parameters as JSON text: <c>countyIds</c> (1 to 50, each counted once) and, with a default each, <c>radii</c>, <c>skipExisting</c>, <c>buildingCountMax</c>, <c>tileSize</c> and <c>receiverCountMax</c>.</param>
+        /// <param name="parametersJson">The parameters as JSON text: <c>countyIds</c> (1 to 50, each counted once) and, with a default each, <c>radii</c>, <c>selection</c> (the number of a <c>BuildingSelection</c>, not <c>Undefined</c>), <c>includeUnknownAge</c>, <c>buildingCountMax</c>, <c>tileSize</c> and <c>receiverCountMax</c>.</param>
         /// <returns>The parameters, or null when one is unknown, of another type or out of range, or <c>countyIds</c> is missing.</returns>
         public static Classes.NodeBuildingTilesParameters? NodeBuildingTilesParameters(string? parametersJson)
         {
@@ -39,7 +40,8 @@ namespace DiGi.Node.WebAPI
 
                 List<int>? countyIds = null;
                 List<int>? radii = [0, 50, 100];
-                bool skipExisting = true;
+                BuildingSelection selection = BuildingSelection.Missing;
+                bool includeUnknownAge = false;
                 int? buildingCountMax = null;
                 int tileSize = Constants.BuildingTiles.DefaultTileSize;
                 int receiverCountMax = Constants.BuildingTiles.DefaultReceiverCount;
@@ -68,8 +70,12 @@ namespace DiGi.Node.WebAPI
 
                             break;
 
-                        case "skipExisting" when jsonElement.ValueKind is JsonValueKind.True or JsonValueKind.False:
-                            skipExisting = jsonElement.GetBoolean();
+                        case "selection" when TryGetInteger(jsonElement, (int)BuildingSelection.Missing, (int)BuildingSelection.All, out value):
+                            selection = (BuildingSelection)value;
+                            break;
+
+                        case "includeUnknownAge" when jsonElement.ValueKind is JsonValueKind.True or JsonValueKind.False:
+                            includeUnknownAge = jsonElement.GetBoolean();
                             break;
 
                         case "buildingCountMax" when jsonElement.ValueKind == JsonValueKind.Null:
@@ -93,7 +99,7 @@ namespace DiGi.Node.WebAPI
                     }
                 }
 
-                return countyIds is null ? null : new Classes.NodeBuildingTilesParameters(countyIds, radii.Select(x => (double)x).SolarSolveRadii()!, skipExisting, buildingCountMax, tileSize, receiverCountMax);
+                return countyIds is null ? null : new Classes.NodeBuildingTilesParameters(countyIds, radii.Select(x => (double)x).SolarSolveRadii()!, selection, includeUnknownAge, buildingCountMax, tileSize, receiverCountMax);
             }
 
             // A whole number may be written as 50.0, as in the check of the package.

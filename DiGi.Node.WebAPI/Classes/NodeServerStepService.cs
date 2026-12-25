@@ -67,7 +67,7 @@ namespace DiGi.Node.WebAPI.Classes
 
                     if (nodeServerStepItem.Func is Func<CancellationToken, Task<IActionResult>> func)
                     {
-                        actionResult = await UploadAsync(func, stoppingToken);
+                        actionResult = await WorkAsync(nodeServerStepItem, func, stoppingToken);
                     }
                     else
                     {
@@ -87,7 +87,8 @@ namespace DiGi.Node.WebAPI.Classes
                 {
                     if (nodeServerStepItem.Func is not null)
                     {
-                        actionResult ??= Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.ArtifactsUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
+                        string nodeErrorCode = nodeServerStepItem.PackageKey == DiGi.Node.Constants.ServerStep.Upload ? DiGi.Node.Constants.NodeErrorCode.ArtifactsUnavailable : DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable;
+                        actionResult ??= Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, nodeErrorCode, retryAfterSeconds: Constants.Default.RetryAfterSeconds);
                     }
 
                     nodeServerStepQueue.End(nodeServerStepItem);
@@ -102,10 +103,10 @@ namespace DiGi.Node.WebAPI.Classes
             }
         }
 
-        private async Task<IActionResult?> UploadAsync(Func<CancellationToken, Task<IActionResult>> func, CancellationToken stoppingToken)
+        private async Task<IActionResult?> WorkAsync(NodeServerStepItem nodeServerStepItem, Func<CancellationToken, Task<IActionResult>> func, CancellationToken stoppingToken)
         {
-            (IActionResult? result, NodeJobReason nodeJobReason, _) = await RunAsync(func, DiGi.Node.Constants.Duration.ServerUpload, null, stoppingToken);
-            Count(DiGi.Node.Constants.ServerStep.Upload, nodeJobReason is NodeJobReason.Timeout or NodeJobReason.Crash);
+            (IActionResult? result, NodeJobReason nodeJobReason, _) = await RunAsync(func, nodeServerStepItem.Timeout, null, stoppingToken);
+            Count(nodeServerStepItem.PackageKey, nodeJobReason is NodeJobReason.Timeout or NodeJobReason.Crash);
             return result;
         }
 

@@ -146,7 +146,7 @@ namespace DiGi.Node.Runtime.Interfaces
   server keeps the highest `checkpointSeq` and ignores an older one that arrives late. The number belongs to the job, not to the claim: the
   claim and every `resume` answer return the stored `checkpointSeq`, and the tray counts on from there, so a restarted tray or another machine
   never starts again at 1 and gets ignored.
-- **Without checkpoints** a re-run starts from the beginning. For the pilot that is acceptable: `skipExisting` makes a
+- **Without checkpoints** a re-run starts from the beginning. For the pilot that is acceptable: the selection `Missing` makes a
   re-run skip buildings already stored, at the cost of re-reading the references ([11 §2](11%20-%20Pilot%20-%20Solar%20Radiation.md#2-package-design)).
   A tile checkpoint (`{ "countyId": 1201, "completedTiles": [0, 1, 2] }`) is added if the P0 measurement shows that
   re-read is expensive ([11 §3](11%20-%20Pilot%20-%20Solar%20Radiation.md#3-prerequisite-refactors-outside-diginode), R5).

@@ -116,7 +116,7 @@ public static DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters? NodeBuilding
 
 `parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
-The parameters as JSON text: `countyIds` \(1 to 50, each counted once\) and, with a default each, `radii`, `skipExisting`, `buildingCountMax`, `tileSize` and `receiverCountMax`\.
+The parameters as JSON text: `countyIds` \(1 to 50, each counted once\) and, with a default each, `radii`, `selection` \(the number of a `BuildingSelection`, not `Undefined`\), `includeUnknownAge`, `buildingCountMax`, `tileSize` and `receiverCountMax`\.
 
 #### Returns
 [NodeBuildingTilesParameters](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters 'DiGi\.Node\.WebAPI\.Classes\.NodeBuildingTilesParameters')  
@@ -280,6 +280,45 @@ The folder of the releases\.
 #### Returns
 [DiGi\.Node\.Classes\.NodeRelease](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderelease 'DiGi\.Node\.Classes\.NodeRelease')  
 The release, or null when the file is missing or cannot be read, or names no version\.
+
+<a name='DiGi.Node.WebAPI.Create.NodeResultOverview(int,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.Dictionary_double,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSolarRadiationState__,System.DateTimeOffset,bool)'></a>
+
+## Create\.NodeResultOverview\(int, IReadOnlyDictionary\<string,Dictionary\<double,BuildingSolarRadiationState\>\>, DateTimeOffset, bool\) Method
+
+Counts the buildings of one county part by their state\. A building counts once, by the radius that needs the most\.
+
+```csharp
+public static DiGi.Node.Classes.NodeResultOverview? NodeResultOverview(int countyId, System.Collections.Generic.IReadOnlyDictionary<string,System.Collections.Generic.Dictionary<double,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSolarRadiationState>>? states, System.DateTimeOffset computedAt, bool isSharedDataWriter);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Create.NodeResultOverview(int,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.Dictionary_double,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSolarRadiationState__,System.DateTimeOffset,bool).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The id of the county part\.
+
+<a name='DiGi.Node.WebAPI.Create.NodeResultOverview(int,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.Dictionary_double,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSolarRadiationState__,System.DateTimeOffset,bool).states'></a>
+
+`states` [System\.Collections\.Generic\.IReadOnlyDictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[DiGi\.GIS\.PostgreSQL\.Solar\.Enums\.BuildingSolarRadiationState](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.solar.enums.buildingsolarradiationstate 'DiGi\.GIS\.PostgreSQL\.Solar\.Enums\.BuildingSolarRadiationState')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')
+
+The states by the reference of the building and the radius\.
+
+<a name='DiGi.Node.WebAPI.Create.NodeResultOverview(int,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.Dictionary_double,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSolarRadiationState__,System.DateTimeOffset,bool).computedAt'></a>
+
+`computedAt` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+When the comparison was made\.
+
+<a name='DiGi.Node.WebAPI.Create.NodeResultOverview(int,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.Dictionary_double,DiGi.GIS.PostgreSQL.Solar.Enums.BuildingSolarRadiationState__,System.DateTimeOffset,bool).isSharedDataWriter'></a>
+
+`isSharedDataWriter` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+The answer whether results of a run of the caller are stored as shared results\.
+
+#### Returns
+[DiGi\.Node\.Classes\.NodeResultOverview](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderesultoverview 'DiGi\.Node\.Classes\.NodeResultOverview')  
+The overview, or null without states\.
 
 <a name='DiGi.Node.WebAPI.Create.NodeSessionToken()'></a>
 
@@ -2060,6 +2099,33 @@ The folder of the published releases, from `Node.json`, absolute or relative to 
 #### Returns
 [DiGi\.Node\.Classes\.NodeRelease](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.noderelease 'DiGi\.Node\.Classes\.NodeRelease')  
 The release, or null when it is not configured or cannot be read\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeResultOverviewKey(thisDiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters,int)'></a>
+
+## Query\.NodeResultOverviewKey\(this NodeBuildingTilesParameters, int\) Method
+
+Gets what names the comparison of one county part: the part and every parameter that changes its answer\.
+
+```csharp
+public static string NodeResultOverviewKey(this DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters nodeBuildingTilesParameters, int countyId);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeResultOverviewKey(thisDiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters,int).nodeBuildingTilesParameters'></a>
+
+`nodeBuildingTilesParameters` [NodeBuildingTilesParameters](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters 'DiGi\.Node\.WebAPI\.Classes\.NodeBuildingTilesParameters')
+
+The parameters of the tile step\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeResultOverviewKey(thisDiGi.Node.WebAPI.Classes.NodeBuildingTilesParameters,int).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The id of the county part\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The name\.
 
 <a name='DiGi.Node.WebAPI.Query.NodeRunCallerAsync(DiGi.Node.Interfaces.IUserDirectory,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore,DiGi.WebAPI.Classes.SessionValidityStore,DiGi.WebAPI.Interfaces.IAccessTokenValidator,Microsoft.AspNetCore.Http.IHeaderDictionary,System.Threading.CancellationToken)'></a>
 

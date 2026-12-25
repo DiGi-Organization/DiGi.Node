@@ -596,7 +596,8 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `GET node/user/workflows/{id}/map?value=&after=` | The map values of a workflow's tiles ([25 §9.2](25%20-%20Runs%20and%20Results.md#92-routes), DiGi.Node#24). Session only |
 | `GET node/user/setups` | **`node.read`**. The caller's saved setups, each with what differs from the last time and the last run ([25 §6](25%20-%20Runs%20and%20Results.md#6-saved-setups-d130), D130) |
 | `POST node/user/setups`, `POST node/user/setups/{id}/update`, `DELETE node/user/setups?id=` | Save, change and delete a setup. Session only, closed to models. A setup is run with `setupId` of `POST node/user/jobs` or `node/user/workflows` |
-| `node/user/results/overview`, `node/user/workflows/{id}/stop` (phase 3 and later, D128, D129, D132) | Overview of what is out of date, "Stop and keep the best": [25 §9.2](25%20-%20Runs%20and%20Results.md#92-routes) |
+| `GET node/user/results/overview?workflow=&countyId=&parameters=` | How the stored results of one county part compare with what a run would calculate them from today, or 202 while the server step waits ([25 §4.3](25%20-%20Runs%20and%20Results.md#43-the-overview-and-the-update), DiGi.Node#23). Session only |
+| `node/user/workflows/{id}/stop` (phase 3 and later, D129, D132) | "Stop and keep the best": [25 §9.2](25%20-%20Runs%20and%20Results.md#92-routes) |
 | `POST node/user/scripts/validate` (stage 2) | Compiles and analyses C# source and answers with the diagnostics, with line and column. Stores and signs nothing |
 | `POST node/user/scripts` (stage 2) | Save C# source. The server compiles, analyses and signs it, and answers with diagnostics or a package id. Shares the limit of §8 with `validate` |
 
