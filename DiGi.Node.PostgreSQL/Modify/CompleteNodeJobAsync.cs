@@ -27,6 +27,7 @@ namespace DiGi.Node.PostgreSQL
         /// <param name="resultJson">The result, JSON of at most 1 MiB.</param>
         /// <param name="activityJson">What the job read and wrote through the broker, or null.</param>
         /// <param name="nodeJobMeasures">What the job used, or null.</param>
+        /// <param name="nodeJobMapReader">Reads the map file of a job whose package declares a map and answers with its number of rows, or with the rule it breaks (25 §5.2). Without it such a job fails.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What became of the change, and the job after it.</returns>
@@ -38,6 +39,7 @@ namespace DiGi.Node.PostgreSQL
             string? resultJson,
             string? activityJson,
             NodeJobMeasures? nodeJobMeasures,
+            Func<NodeJobMap, CancellationToken, Task<(int RowCount, string? Message)>>? nodeJobMapReader = null,
             int commandTimeout = 30,
             CancellationToken cancellationToken = default)
         {
@@ -132,6 +134,37 @@ namespace DiGi.Node.PostgreSQL
 
             // A step that left out an output, or gave two where one belongs, did not do its work, whatever its result says (18 §3.1).
             (Dictionary<string, List<string>>? outputs, string? message) = await npgsqlConnection.NodeJobOutputsAsync(jobId, claimId, commandTimeout, cancellationToken);
+            // A map the server cannot read by its rules fails the output like a missing one.
+            int? mapRows = null;
+            if (message is null && await npgsqlConnection.NodeJobMapAsync(jobId, outputs, commandTimeout, cancellationToken) is NodeJobMap nodeJobMap)
+            {
+                (int rowCount, message) = nodeJobMapReader is null ? (0, "The server could not read the map file.") : await nodeJobMapReader(nodeJobMap, cancellationToken);
+                if (message is null)
+                {
+                    // The jobs of one workflow are counted one after another, so two of them cannot pass the limit together.
+                    await using (NpgsqlCommand npgsqlCommand = new("SELECT pg_advisory_xact_lock(hashtext(@name));", npgsqlConnection, npgsqlTransaction))
+                    {
+                        npgsqlCommand.CommandTimeout = commandTimeout;
+                        npgsqlCommand.Parameters.Add(new NpgsqlParameter("name", NpgsqlDbType.Text) { Value = string.Concat(Constants.AdvisoryLockName.MapRows, nodeJobMap.WorkflowId.ToString("N")) });
+                        await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
+                    }
+
+                    await using NpgsqlCommand npgsqlCommand_Sum = new($"SELECT COALESCE(sum(map_rows), 0) FROM {Constants.TableName.Job} WHERE workflow_id = @workflow_id AND id <> @id;", npgsqlConnection, npgsqlTransaction);
+                    npgsqlCommand_Sum.CommandTimeout = commandTimeout;
+                    npgsqlCommand_Sum.Parameters.Add(new NpgsqlParameter("workflow_id", NpgsqlDbType.Uuid) { Value = nodeJobMap.WorkflowId });
+                    npgsqlCommand_Sum.Parameters.Add(new NpgsqlParameter("id", NpgsqlDbType.Uuid) { Value = jobId });
+
+                    if (await npgsqlCommand_Sum.ExecuteScalarAsync(cancellationToken) is long count && count + rowCount > DiGi.Node.Constants.Limit.MapRows)
+                    {
+                        message = $"The map files of the workflow would have more than {DiGi.Node.Constants.Limit.MapRows} rows.";
+                    }
+                    else
+                    {
+                        mapRows = rowCount;
+                    }
+                }
+            }
+
             NodeJobStatus nodeJobStatus = message is null ? NodeJobStatus.Succeeded : NodeJobStatus.Failed;
             NodeJobReason nodeJobReason = message is null ? NodeJobReason.Undefined : NodeJobReason.OutputMismatch;
 
@@ -140,7 +173,8 @@ namespace DiGi.Node.PostgreSQL
                     status = @status, reason = @reason, claim_id = @claim_id, claimed_node_id = @node_id, result = @result, activity_summary = COALESCE(@activity, activity_summary),
                     outputs = @outputs, output_artifacts = @output_artifacts, error_message = COALESCE(@error_message, error_message),
                     finished_at = now(), finished_late = @finished_late, interrupted_at = NULL, job_token_hash = NULL,
-                    delivery_token_hash = NULL, delivery_token_claim_id = NULL, delivery_token_expires_at = NULL
+                    delivery_token_hash = NULL, delivery_token_claim_id = NULL, delivery_token_expires_at = NULL,
+                    map_rows = @map_rows, map_serial = NULL
                 WHERE id = @id;
 
                 UPDATE {Constants.TableName.JobClaim} SET ended_at = now(), end_status = 12, reason = @completed_elsewhere
@@ -166,6 +200,7 @@ namespace DiGi.Node.PostgreSQL
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("outputs", NpgsqlDbType.Jsonb) { Value = outputs is null ? DBNull.Value : JsonSerializer.Serialize(outputs) });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("output_artifacts", NpgsqlDbType.Array | NpgsqlDbType.Text) { Value = outputs is null ? DBNull.Value : outputs.Values.SelectMany(x => x).Distinct(StringComparer.Ordinal).ToArray() });
                 npgsqlCommand.Parameters.Add(new NpgsqlParameter("completed_elsewhere", NpgsqlDbType.Smallint) { Value = (short)NodeJobReason.CompletedElsewhere });
+                npgsqlCommand.Parameters.Add(new NpgsqlParameter("map_rows", NpgsqlDbType.Integer) { Value = (object?)mapRows ?? DBNull.Value });
                 await npgsqlCommand.ExecuteNonQueryAsync(cancellationToken);
             }
 

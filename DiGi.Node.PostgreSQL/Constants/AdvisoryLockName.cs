@@ -29,5 +29,15 @@ namespace DiGi.Node.PostgreSQL.Constants
         /// Held for the length of a timer pass, so only one host sweeps at a time (17 §7.2).
         /// </summary>
         public const string Sweep = "digi_node.sweep";
+
+        /// <summary>
+        /// The start of the lock one reader of a workflow's map holds while it numbers finished jobs.
+        /// </summary>
+        public const string MapSerial = "digi_node.map_serial:";
+
+        /// <summary>
+        /// The start of the lock a finishing job holds while the map rows of its workflow are counted.
+        /// </summary>
+        public const string MapRows = "digi_node.map_rows:";
     }
 }

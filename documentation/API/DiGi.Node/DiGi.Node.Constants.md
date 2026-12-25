@@ -1004,6 +1004,19 @@ public const int LogLineLength = 500;
 #### Field Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+<a name='DiGi.Node.Constants.Limit.MapLineCharacters'></a>
+
+## Limit\.MapLineCharacters Field
+
+The longest line of a map file, in characters\.
+
+```csharp
+public const int MapLineCharacters = 1024;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.Node.Constants.Limit.MapRows'></a>
 
 ## Limit\.MapRows Field
@@ -1012,6 +1025,19 @@ The largest number of rows the map files of one workflow have together \(25 §5\
 
 ```csharp
 public const int MapRows = 1000000;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Constants.Limit.MapTiles'></a>
+
+## Limit\.MapTiles Field
+
+The largest number of finished tiles one answer of the map route holds\.
+
+```csharp
+public const int MapTiles = 200;
 ```
 
 #### Field Value

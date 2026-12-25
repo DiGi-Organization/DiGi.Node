@@ -161,6 +161,10 @@ While the run goes on, new tiles appear by themselves. A trial and a changed-bui
 - **Built** (DiGi.Node#14): the block is `PackageManifest.Map`. A manifest is refused when the output is not one `text/csv` file, when there are 0 or more than 10 values, or when a value has no label, no scale, or a column that is not a name or is taken. The reading on the server is [DiGi.Node#24](https://github.com/DiGi-Organization/DiGi.Node/issues/24).
 - The file has the columns `countyId`, `reference` and the declared values, at most 10 values and 1,000,000 rows per workflow. The server reads it strictly: numbers in invariant culture, no other column, and only buildings of the job's own input. A line that breaks a rule fails the
   output as `OutputMismatch`.
+- **Built** (DiGi.Node#24), the reading:
+  - **The file:** the header is exactly `countyId,reference` and the declared columns in their order, without quoting. No building is named twice, every value is a finite number, and a line has at most 1,024 characters.
+  - **The buildings of the input:** an input object lists them as `CountyId` and `Buildings[].Reference`, as a tile of `server.gis.buildingtiles` does. Only these members are read. A job whose inputs list no building can name none, so a package with a map needs such an input.
+  - **When:** as the job's result is stored, for a job of a workflow. The job fails, its message says which line broke which rule, and the workflow goes on as its failure policy allows.
 - **Key:** `(countyId, reference)`, because a reference is unique only inside a county part (`Coding - GIS Administrative Data.md`).
 - **Colours:** one sequential scale that people with a colour vision deficiency can read, or a diverging one for differences (`scale: "Diverging"`). The ends are the 2nd and 98th percentile, so one outlier does not make everything look the same. While the run goes on, the ends
   move only when the user presses **Adjust colours**; a map whose colours change by themselves cannot be read.
@@ -293,9 +297,23 @@ Under the rules of [04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-ses
 | `POST node/user/workflows` with `trial: true` | Starts a trial (§3.3) |
 | `POST node/user/jobs/{id}/rerun` with `memoryLimitMiB` | Run again with more memory (§2). 400 above the signed upper end |
 | `GET node/user/results/overview?workflow=&countyId=&parameters=` | The numbers of §4.3, or 202 while the server step waits |
-| `GET node/user/workflows/{id}/map?value=&after=` | The map values of the tiles finished since `after`, with their states |
+| `GET node/user/workflows/{id}/map?value=&after=` | The map values of the tiles finished since `after`, with their states ([below](#the-answer-of-the-map-route)). Session only |
 | `GET node/user/setups`, `POST node/user/setups`, `POST node/user/setups/{id}/update`, `DELETE node/user/setups?id=` | Saved setups |
 | `POST node/user/workflows/{id}/stop` | "Stop and keep the best" (§8) |
+
+#### The answer of the map route
+A `NodeMapResult`:
+
+| Member | Content |
+|---|---|
+| `Values` | The values the steps declare (column, label, unit, scale), known before the first tile finishes. Empty for a workflow without a map |
+| `Value` | The column the rows hold: `value` of the request, or the first declared one. Another name is answered 400 |
+| `Check` | For all values, those of earlier answers too: `NotChecked`, `Accepted` or `Rejected`. Rejected: the server's check ended the workflow. Accepted: a server step reported on the batch, unless it could not check it (another solver version) |
+| `Tiles` | The jobs that ended since `after`: the job, its status, and its buildings. A job that succeeded has a value for each row; any other has its input's buildings without one, so failed differs from waiting. `Rows` is null when the files are no longer stored |
+| `After` | The number to send with the next request. It is not a time: a result that comes late, after its job expired, gets a new number and is answered again |
+| `HasMore` | More than 200 ended jobs wait; ask again at once |
+
+A building in no answer is still waiting.
 
 Failures are read with the existing `GET node/user/jobs/{id}` and `GET node/user/workflows/{id}`; grouping and cutting for §7 is done in the assistant's tool.
 

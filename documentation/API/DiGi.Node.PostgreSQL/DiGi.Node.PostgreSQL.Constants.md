@@ -42,6 +42,32 @@ public const string Artifact = "digi_node.artifact";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.PostgreSQL.Constants.AdvisoryLockName.MapRows'></a>
+
+## AdvisoryLockName\.MapRows Field
+
+The start of the lock a finishing job holds while the map rows of its workflow are counted\.
+
+```csharp
+public const string MapRows = "digi_node.map_rows:";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.AdvisoryLockName.MapSerial'></a>
+
+## AdvisoryLockName\.MapSerial Field
+
+The start of the lock one reader of a workflow's map holds while it numbers finished jobs\.
+
+```csharp
+public const string MapSerial = "digi_node.map_serial:";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.PostgreSQL.Constants.AdvisoryLockName.Schema'></a>
 
 ## AdvisoryLockName\.Schema Field
@@ -367,6 +393,19 @@ public const string JobLease = "idx_job_lease";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.PostgreSQL.Constants.IndexName.JobMap'></a>
+
+## IndexName\.JobMap Field
+
+The index `idx_job_workflow_id_map_serial`\.
+
+```csharp
+public const string JobMap = "idx_job_workflow_id_map_serial";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.PostgreSQL.Constants.IndexName.JobMemo'></a>
 
 ## IndexName\.JobMemo Field
@@ -674,6 +713,19 @@ The log lines of the jobs\.
 
 ```csharp
 public const string JobLog = "node.job_log";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.TableName.MapSerial'></a>
+
+## TableName\.MapSerial Field
+
+The sequence the finished jobs of maps are numbered from\.
+
+```csharp
+public const string MapSerial = "node.map_serial";
 ```
 
 #### Field Value

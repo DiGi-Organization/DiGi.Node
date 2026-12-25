@@ -90,6 +90,7 @@ namespace DiGi.Node.PostgreSQL.Classes
         /// <param name="resultJson">The result, JSON of at most 1 MiB.</param>
         /// <param name="activityJson">What the job read and wrote through the broker, or null.</param>
         /// <param name="nodeJobMeasures">What the job used, or null.</param>
+        /// <param name="nodeJobMapReader">Reads the map file of a job whose package declares a map; without it such a job fails.</param>
         /// <param name="commandTimeout">The timeout of a command in seconds.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>What became of the change, and the job after it.</returns>
@@ -100,6 +101,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             string? resultJson,
             string? activityJson,
             NodeJobMeasures? nodeJobMeasures,
+            Func<NodeJobMap, CancellationToken, Task<(int RowCount, string? Message)>>? nodeJobMapReader = null,
             int commandTimeout = 30,
             CancellationToken cancellationToken = default)
         {
@@ -110,7 +112,7 @@ namespace DiGi.Node.PostgreSQL.Classes
             }
 
             await npgsqlConnection.OpenAsync(cancellationToken);
-            return await DiGi.Node.PostgreSQL.Modify.CompleteNodeJobAsync(npgsqlConnection, nodeId, jobId, claimId, resultJson, activityJson, nodeJobMeasures, commandTimeout, cancellationToken);
+            return await DiGi.Node.PostgreSQL.Modify.CompleteNodeJobAsync(npgsqlConnection, nodeId, jobId, claimId, resultJson, activityJson, nodeJobMeasures, nodeJobMapReader, commandTimeout, cancellationToken);
         }
 
         /// <summary>

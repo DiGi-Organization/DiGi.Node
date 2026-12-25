@@ -136,6 +136,11 @@ namespace DiGi.Node.PostgreSQL.Constants
         public const string JobMemo = "idx_job_user_id_memo_key";
 
         /// <summary>
+        /// The index <c>idx_job_workflow_id_map_serial</c>.
+        /// </summary>
+        public const string JobMap = "idx_job_workflow_id_map_serial";
+
+        /// <summary>
         /// The index <c>idx_artifact_ref_sha256</c>.
         /// </summary>
         public const string ArtifactReferenceArtifact = "idx_artifact_ref_sha256";

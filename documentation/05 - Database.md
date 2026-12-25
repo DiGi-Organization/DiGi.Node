@@ -295,7 +295,7 @@ The user's AI permissions, one row per subject, and the pause switch: [19 §7](1
 
 ### Workflow and artifact tables
 `node.artifact`, `node.artifact_ref`, `node.artifact_upload`, `node.workflow`, `node.workflow_step`, and the workflow columns of `node.job` (`workflow_id`,
-`step_id`, `memo_key`, `input_artifacts`, `output_artifacts`, `outputs`, `element_index`, `element_count`, `reused_at`): [18 §10](18%20-%20Workflows%20and%20Artifacts.md#10-database).
+`step_id`, `memo_key`, `input_artifacts`, `output_artifacts`, `outputs`, `element_index`, `element_count`, `reused_at`, `map_rows`, `map_serial`): [18 §10](18%20-%20Workflows%20and%20Artifacts.md#10-database).
 
 ### `node.service_stop`
 `id uuid` PK, `stopped_at`, `stop_reason text`, `resumed_at NULL`, `resume_reason text NULL`. One row per "Stop now, everything" ([04 §5.1](04%20-%20Node%20Protocol.md#51-stop-now-d93)); a unique index allows one row

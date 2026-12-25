@@ -215,9 +215,9 @@ namespace DiGi.Node.PostgreSQL
 
             string commandText = $@"
                 INSERT INTO {Constants.TableName.Job} (id, user_id, email, package_id, target, node_id, created_by, access_token_id, permission, allowed_node_ids, input, status,
-                    workflow_id, step_id, memo_key, input_artifacts, output_artifacts, outputs, element_index, element_count, reused_at, result, finished_at)
+                    workflow_id, step_id, memo_key, input_artifacts, output_artifacts, outputs, element_index, element_count, reused_at, result, finished_at, map_rows)
                 SELECT n.id, w.owner_user_id, w.owner_email, @package_id, w.target, w.node_id, w.created_by, w.access_token_id, w.permission, w.allowed_node_ids, n.input::jsonb, CASE WHEN o.id IS NULL THEN 1 ELSE 10 END,
-                    w.id, @step_id, n.memo_key, n.input_artifacts::text[], o.output_artifacts, o.outputs, n.element_index, n.element_count, COALESCE(o.reused_at, o.finished_at), o.result, CASE WHEN o.id IS NULL THEN NULL ELSE now() END
+                    w.id, @step_id, n.memo_key, n.input_artifacts::text[], o.output_artifacts, o.outputs, n.element_index, n.element_count, COALESCE(o.reused_at, o.finished_at), o.result, CASE WHEN o.id IS NULL THEN NULL ELSE now() END, o.map_rows
                 FROM {Constants.TableName.Workflow} w
                 CROSS JOIN unnest(@ids, @inputs, @memo_keys, @input_artifacts, @element_indexes, @element_counts, @memo_job_ids) AS n(id, input, memo_key, input_artifacts, element_index, element_count, memo_job_id)
                 LEFT JOIN {Constants.TableName.Job} o ON o.id = n.memo_job_id

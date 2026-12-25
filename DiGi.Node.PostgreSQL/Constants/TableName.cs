@@ -99,5 +99,10 @@ namespace DiGi.Node.PostgreSQL.Constants
         /// The steps of the workflows.
         /// </summary>
         public const string WorkflowStep = "node.workflow_step";
+
+        /// <summary>
+        /// The sequence the finished jobs of maps are numbered from.
+        /// </summary>
+        public const string MapSerial = "node.map_serial";
     }
 }

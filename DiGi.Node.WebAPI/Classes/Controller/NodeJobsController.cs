@@ -282,7 +282,8 @@ namespace DiGi.Node.WebAPI.Classes
                 return Create.NodeErrorContentResult(StatusCodes.Status413PayloadTooLarge, DiGi.Node.Constants.NodeErrorCode.PayloadTooLarge, "The result is over 1 MiB. Larger outputs are artifacts.");
             }
 
-            NodeTransitionResult nodeTransitionResult = await nodePostgreSQLConverter.CompleteNodeJobAsync(nodeSessionIdentity.Node.Id, id, nodeJobCompleteRequest.ClaimId, nodeJobCompleteRequest.ResultJson, nodeJobCompleteRequest.ActivityJson, nodeJobMeasures, cancellationToken: cancellationToken);
+            string? directory = Query.ArtifactsDirectory(nodeServiceState.Directory, nodeServiceState.NodeConfiguration.ArtifactsDirectory);
+            NodeTransitionResult nodeTransitionResult = await nodePostgreSQLConverter.CompleteNodeJobAsync(nodeSessionIdentity.Node.Id, id, nodeJobCompleteRequest.ClaimId, nodeJobCompleteRequest.ResultJson, nodeJobCompleteRequest.ActivityJson, nodeJobMeasures, (x, y) => Query.NodeJobMapRowCountAsync(directory, x, y), cancellationToken: cancellationToken);
             return await TransitionAsync(nodeTransitionResult, nodeSessionIdentity.Node.Id, id, nodeJobCompleteRequest.ClaimId, cancellationToken);
         }
 

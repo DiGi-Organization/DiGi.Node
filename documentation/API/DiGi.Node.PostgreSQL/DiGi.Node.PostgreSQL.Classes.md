@@ -1558,6 +1558,107 @@ public System.Nullable<System.Guid> PreferredNodeId { get; }
 #### Property Value
 [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodeJobMap'></a>
+
+## NodeJobMap Class
+
+What the server needs to read the map file of a job \(25 §5\.2\): the declaration, the file and the inputs the file may name buildings of\.
+
+```csharp
+public class NodeJobMap
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeJobMap
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeJobMap.NodeJobMap(System.Guid,DiGi.Node.Classes.PackageMap,string,System.Collections.Generic.IReadOnlyList_string_)'></a>
+
+## NodeJobMap\(Guid, PackageMap, string, IReadOnlyList\<string\>\) Constructor
+
+Initializes a new instance of the [NodeJobMap](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeJobMap 'DiGi\.Node\.PostgreSQL\.Classes\.NodeJobMap') class\.
+
+```csharp
+public NodeJobMap(System.Guid workflowId, DiGi.Node.Classes.PackageMap packageMap, string? sha256, System.Collections.Generic.IReadOnlyList<string> sha256s_Input);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeJobMap.NodeJobMap(System.Guid,DiGi.Node.Classes.PackageMap,string,System.Collections.Generic.IReadOnlyList_string_).workflowId'></a>
+
+`workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow of the job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeJobMap.NodeJobMap(System.Guid,DiGi.Node.Classes.PackageMap,string,System.Collections.Generic.IReadOnlyList_string_).packageMap'></a>
+
+`packageMap` [DiGi\.Node\.Classes\.PackageMap](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemap 'DiGi\.Node\.Classes\.PackageMap')
+
+The map the signed manifest of the job's package declares\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeJobMap.NodeJobMap(System.Guid,DiGi.Node.Classes.PackageMap,string,System.Collections.Generic.IReadOnlyList_string_).sha256'></a>
+
+`sha256` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The artifact of the output the map names, or null when the job gave none\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeJobMap.NodeJobMap(System.Guid,DiGi.Node.Classes.PackageMap,string,System.Collections.Generic.IReadOnlyList_string_).sha256s_Input'></a>
+
+`sha256s_Input` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+The artifacts of objects the job read\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeJobMap.PackageMap'></a>
+
+## NodeJobMap\.PackageMap Property
+
+Gets the map the signed manifest declares\.
+
+```csharp
+public DiGi.Node.Classes.PackageMap PackageMap { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Classes\.PackageMap](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemap 'DiGi\.Node\.Classes\.PackageMap')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeJobMap.Sha256'></a>
+
+## NodeJobMap\.Sha256 Property
+
+Gets the artifact of the output the map names, or null when the job gave none\.
+
+```csharp
+public string? Sha256 { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeJobMap.Sha256s_Input'></a>
+
+## NodeJobMap\.Sha256s\_Input Property
+
+Gets the artifacts of objects the job read\.
+
+```csharp
+public System.Collections.Generic.IReadOnlyList<string> Sha256s_Input { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeJobMap.WorkflowId'></a>
+
+## NodeJobMap\.WorkflowId Property
+
+Gets the workflow of the job\.
+
+```csharp
+public System.Guid WorkflowId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodeKeyResult'></a>
 
 ## NodeKeyResult Class
@@ -1698,6 +1799,208 @@ public string? PublicKey { get; }
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJob'></a>
+
+## NodeMapJob Class
+
+A finished job of a map, as the map route answers it\.
+
+```csharp
+public class NodeMapJob
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeMapJob
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJob.NodeMapJob(System.Guid,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.PostgreSQL.Classes.NodeJobMap)'></a>
+
+## NodeMapJob\(Guid, NodeJobStatus, NodeJobMap\) Constructor
+
+Initializes a new instance of the [NodeMapJob](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeMapJob 'DiGi\.Node\.PostgreSQL\.Classes\.NodeMapJob') class\.
+
+```csharp
+public NodeMapJob(System.Guid jobId, DiGi.Node.Enums.NodeJobStatus nodeJobStatus, DiGi.Node.PostgreSQL.Classes.NodeJobMap nodeJobMap);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJob.NodeMapJob(System.Guid,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.PostgreSQL.Classes.NodeJobMap).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJob.NodeMapJob(System.Guid,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.PostgreSQL.Classes.NodeJobMap).nodeJobStatus'></a>
+
+`nodeJobStatus` [DiGi\.Node\.Enums\.NodeJobStatus](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobstatus 'DiGi\.Node\.Enums\.NodeJobStatus')
+
+Its terminal status\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJob.NodeMapJob(System.Guid,DiGi.Node.Enums.NodeJobStatus,DiGi.Node.PostgreSQL.Classes.NodeJobMap).nodeJobMap'></a>
+
+`nodeJobMap` [NodeJobMap](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeJobMap 'DiGi\.Node\.PostgreSQL\.Classes\.NodeJobMap')
+
+What is needed to read its map file or its inputs\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJob.JobId'></a>
+
+## NodeMapJob\.JobId Property
+
+Gets the job\.
+
+```csharp
+public System.Guid JobId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJob.NodeJobMap'></a>
+
+## NodeMapJob\.NodeJobMap Property
+
+Gets what is needed to read its map file or its inputs\.
+
+```csharp
+public DiGi.Node.PostgreSQL.Classes.NodeJobMap NodeJobMap { get; }
+```
+
+#### Property Value
+[NodeJobMap](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeJobMap 'DiGi\.Node\.PostgreSQL\.Classes\.NodeJobMap')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJob.Status'></a>
+
+## NodeMapJob\.Status Property
+
+Gets its terminal status\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobStatus Status { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Enums\.NodeJobStatus](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodejobstatus 'DiGi\.Node\.Enums\.NodeJobStatus')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJobs'></a>
+
+## NodeMapJobs Class
+
+The finished jobs of a workflow's maps since the last answer, with what holds for the whole workflow\.
+
+```csharp
+public class NodeMapJobs
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeMapJobs
+### Constructors
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJobs.NodeMapJobs(System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageMapValue_,DiGi.Node.Enums.NodeMapCheck,System.Collections.Generic.IReadOnlyList_DiGi.Node.PostgreSQL.Classes.NodeMapJob_,long,bool)'></a>
+
+## NodeMapJobs\(IReadOnlyList\<PackageMapValue\>, NodeMapCheck, IReadOnlyList\<NodeMapJob\>, long, bool\) Constructor
+
+Initializes a new instance of the [NodeMapJobs](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeMapJobs 'DiGi\.Node\.PostgreSQL\.Classes\.NodeMapJobs') class\.
+
+```csharp
+public NodeMapJobs(System.Collections.Generic.IReadOnlyList<DiGi.Node.Classes.PackageMapValue> packageMapValues, DiGi.Node.Enums.NodeMapCheck nodeMapCheck, System.Collections.Generic.IReadOnlyList<DiGi.Node.PostgreSQL.Classes.NodeMapJob> nodeMapJobs, long after, bool hasMore);
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJobs.NodeMapJobs(System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageMapValue_,DiGi.Node.Enums.NodeMapCheck,System.Collections.Generic.IReadOnlyList_DiGi.Node.PostgreSQL.Classes.NodeMapJob_,long,bool).packageMapValues'></a>
+
+`packageMapValues` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[DiGi\.Node\.Classes\.PackageMapValue](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemapvalue 'DiGi\.Node\.Classes\.PackageMapValue')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+The values the steps of the workflow declare\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJobs.NodeMapJobs(System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageMapValue_,DiGi.Node.Enums.NodeMapCheck,System.Collections.Generic.IReadOnlyList_DiGi.Node.PostgreSQL.Classes.NodeMapJob_,long,bool).nodeMapCheck'></a>
+
+`nodeMapCheck` [DiGi\.Node\.Enums\.NodeMapCheck](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodemapcheck 'DiGi\.Node\.Enums\.NodeMapCheck')
+
+What the server has said about them\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJobs.NodeMapJobs(System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageMapValue_,DiGi.Node.Enums.NodeMapCheck,System.Collections.Generic.IReadOnlyList_DiGi.Node.PostgreSQL.Classes.NodeMapJob_,long,bool).nodeMapJobs'></a>
+
+`nodeMapJobs` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[NodeMapJob](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeMapJob 'DiGi\.Node\.PostgreSQL\.Classes\.NodeMapJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+The jobs, in the order of their numbers\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJobs.NodeMapJobs(System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageMapValue_,DiGi.Node.Enums.NodeMapCheck,System.Collections.Generic.IReadOnlyList_DiGi.Node.PostgreSQL.Classes.NodeMapJob_,long,bool).after'></a>
+
+`after` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number to ask with next\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJobs.NodeMapJobs(System.Collections.Generic.IReadOnlyList_DiGi.Node.Classes.PackageMapValue_,DiGi.Node.Enums.NodeMapCheck,System.Collections.Generic.IReadOnlyList_DiGi.Node.PostgreSQL.Classes.NodeMapJob_,long,bool).hasMore'></a>
+
+`hasMore` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether more jobs wait than were asked for\.
+### Properties
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJobs.After'></a>
+
+## NodeMapJobs\.After Property
+
+Gets the number to ask with next\.
+
+```csharp
+public long After { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJobs.Check'></a>
+
+## NodeMapJobs\.Check Property
+
+Gets what the server has said about the values\.
+
+```csharp
+public DiGi.Node.Enums.NodeMapCheck Check { get; }
+```
+
+#### Property Value
+[DiGi\.Node\.Enums\.NodeMapCheck](https://learn.microsoft.com/en-us/dotnet/api/digi.node.enums.nodemapcheck 'DiGi\.Node\.Enums\.NodeMapCheck')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJobs.HasMore'></a>
+
+## NodeMapJobs\.HasMore Property
+
+Gets a value indicating whether more jobs wait than were asked for\.
+
+```csharp
+public bool HasMore { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJobs.Jobs'></a>
+
+## NodeMapJobs\.Jobs Property
+
+Gets the jobs, in the order of their numbers\.
+
+```csharp
+public System.Collections.Generic.IReadOnlyList<DiGi.Node.PostgreSQL.Classes.NodeMapJob> Jobs { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[NodeMapJob](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeMapJob 'DiGi\.Node\.PostgreSQL\.Classes\.NodeMapJob')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodeMapJobs.PackageMapValues'></a>
+
+## NodeMapJobs\.PackageMapValues Property
+
+Gets the values the steps of the workflow declare\.
+
+```csharp
+public System.Collections.Generic.IReadOnlyList<DiGi.Node.Classes.PackageMapValue> PackageMapValues { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[DiGi\.Node\.Classes\.PackageMapValue](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.packagemapvalue 'DiGi\.Node\.Classes\.PackageMapValue')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter'></a>
 
@@ -2337,71 +2640,6 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeArtifactCommitResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeArtifactCommitResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeArtifactCommitResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of it, with the artifact when it is visible\. An upload that was committed before gives the same answer again\.
-
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken)'></a>
-
-## NodePostgreSQLConverter\.CompleteNodeJobAsync\(Guid, Guid, Guid, string, string, NodeJobMeasures, int, CancellationToken\) Method
-
-Stores the result of a job and marks it succeeded\.
-
-A result is accepted from any claim of the job while the job is not terminal, and for seven days after it expired, which is marked as finished late. A repeated call of the same claim changes nothing. A canceled or failed job, and one that another claim finished, refuses it; the creator is told once that a result was not used.
-
-```csharp
-public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeTransitionResult> CompleteNodeJobAsync(System.Guid nodeId, System.Guid jobId, System.Guid claimId, string? resultJson, string? activityJson, DiGi.Node.Classes.NodeJobMeasures? nodeJobMeasures, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
-```
-#### Parameters
-
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).nodeId'></a>
-
-`nodeId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
-
-The machine that made the claim\.
-
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).jobId'></a>
-
-`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
-
-The job\.
-
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).claimId'></a>
-
-`claimId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
-
-The claim of the machine\.
-
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).resultJson'></a>
-
-`resultJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
-
-The result, JSON of at most 1 MiB\.
-
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).activityJson'></a>
-
-`activityJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
-
-What the job read and wrote through the broker, or null\.
-
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).nodeJobMeasures'></a>
-
-`nodeJobMeasures` [DiGi\.Node\.Classes\.NodeJobMeasures](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodejobmeasures 'DiGi\.Node\.Classes\.NodeJobMeasures')
-
-What the job used, or null\.
-
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).commandTimeout'></a>
-
-`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
-
-The timeout of a command in seconds\.
-
-<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeJobAsync(System.Guid,System.Guid,System.Guid,string,string,DiGi.Node.Classes.NodeJobMeasures,int,System.Threading.CancellationToken).cancellationToken'></a>
-
-`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
-
-The cancellation token\.
-
-#### Returns
-[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeTransitionResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeTransitionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-What became of the change, and the job after it\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.CompleteNodeServerStepAsync(System.Guid,string,DiGi.Node.Enums.NodeJobReason,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,DiGi.Node.Classes.NodeServerStepReport,int,System.Threading.CancellationToken)'></a>
 
@@ -4972,6 +5210,57 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.Node\.Classes\.NodeEventsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeeventsresult 'DiGi\.Node\.Classes\.NodeEventsResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The events with the cursor to continue from; null without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeMapJobsAsync(System.Guid,int,long,int,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.NodeMapJobsAsync\(Guid, int, long, int, int, CancellationToken\) Method
+
+Numbers the newly finished jobs of a workflow's maps and reads those of a caller above a number\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Classes.NodeMapJobs?> NodeMapJobsAsync(System.Guid workflowId, int userId, long after, int count, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeMapJobsAsync(System.Guid,int,long,int,int,System.Threading.CancellationToken).workflowId'></a>
+
+`workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeMapJobsAsync(System.Guid,int,long,int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account of the caller\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeMapJobsAsync(System.Guid,int,long,int,int,System.Threading.CancellationToken).after'></a>
+
+`after` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of the last answer; 0 for the first one\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeMapJobsAsync(System.Guid,int,long,int,int,System.Threading.CancellationToken).count'></a>
+
+`count` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The largest number of jobs to answer\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeMapJobsAsync(System.Guid,int,long,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeMapJobsAsync(System.Guid,int,long,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeMapJobs](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeMapJobs 'DiGi\.Node\.PostgreSQL\.Classes\.NodeMapJobs')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The jobs and what holds for the workflow, or null for a workflow that is not the caller's\.
 
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.NodeNotificationPreferencesAsync(int,int,System.Threading.CancellationToken)'></a>
 

@@ -10732,6 +10732,417 @@ public System.Collections.Generic.List<DiGi.Node.Classes.NodeMachineFit>? NodeMa
 #### Property Value
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeMachineFit](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMachineFit 'DiGi\.Node\.Classes\.NodeMachineFit')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
+<a name='DiGi.Node.Classes.NodeMapResult'></a>
+
+## NodeMapResult Class
+
+The map values of the tiles of a workflow that finished since the last answer \(`GET node/user/workflows/{id}/map`, 25 §5\.2\)\.
+
+```csharp
+public class NodeMapResult : DiGi.Core.Classes.SerializableResult, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → NodeMapResult
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeMapResult.NodeMapResult(DiGi.Node.Classes.NodeMapResult)'></a>
+
+## NodeMapResult\(NodeMapResult\) Constructor
+
+Initializes a new instance of the [NodeMapResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapResult 'DiGi\.Node\.Classes\.NodeMapResult') class as a copy of another one\.
+
+```csharp
+public NodeMapResult(DiGi.Node.Classes.NodeMapResult? nodeMapResult);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMapResult.NodeMapResult(DiGi.Node.Classes.NodeMapResult).nodeMapResult'></a>
+
+`nodeMapResult` [NodeMapResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapResult 'DiGi\.Node\.Classes\.NodeMapResult')
+
+The instance to copy\.
+
+<a name='DiGi.Node.Classes.NodeMapResult.NodeMapResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageMapValue_,string,DiGi.Node.Enums.NodeMapCheck,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeMapTile_,long,bool)'></a>
+
+## NodeMapResult\(IEnumerable\<PackageMapValue\>, string, NodeMapCheck, IEnumerable\<NodeMapTile\>, long, bool\) Constructor
+
+Initializes a new instance of the [NodeMapResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapResult 'DiGi\.Node\.Classes\.NodeMapResult') class\.
+
+```csharp
+public NodeMapResult(System.Collections.Generic.IEnumerable<DiGi.Node.Classes.PackageMapValue>? packageMapValues, string? value, DiGi.Node.Enums.NodeMapCheck nodeMapCheck, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeMapTile>? nodeMapTiles, long after, bool hasMore);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMapResult.NodeMapResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageMapValue_,string,DiGi.Node.Enums.NodeMapCheck,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeMapTile_,long,bool).packageMapValues'></a>
+
+`packageMapValues` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[PackageMapValue](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageMapValue 'DiGi\.Node\.Classes\.PackageMapValue')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The values the steps of the workflow declare\.
+
+<a name='DiGi.Node.Classes.NodeMapResult.NodeMapResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageMapValue_,string,DiGi.Node.Enums.NodeMapCheck,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeMapTile_,long,bool).value'></a>
+
+`value` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The column of the value the rows hold, or null for a workflow without a map\.
+
+<a name='DiGi.Node.Classes.NodeMapResult.NodeMapResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageMapValue_,string,DiGi.Node.Enums.NodeMapCheck,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeMapTile_,long,bool).nodeMapCheck'></a>
+
+`nodeMapCheck` [NodeMapCheck](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeMapCheck 'DiGi\.Node\.Enums\.NodeMapCheck')
+
+What the server has said about the values\.
+
+<a name='DiGi.Node.Classes.NodeMapResult.NodeMapResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageMapValue_,string,DiGi.Node.Enums.NodeMapCheck,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeMapTile_,long,bool).nodeMapTiles'></a>
+
+`nodeMapTiles` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeMapTile](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapTile 'DiGi\.Node\.Classes\.NodeMapTile')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The tiles that finished since the last answer\.
+
+<a name='DiGi.Node.Classes.NodeMapResult.NodeMapResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageMapValue_,string,DiGi.Node.Enums.NodeMapCheck,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeMapTile_,long,bool).after'></a>
+
+`after` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number to ask with next\.
+
+<a name='DiGi.Node.Classes.NodeMapResult.NodeMapResult(System.Collections.Generic.IEnumerable_DiGi.Node.Classes.PackageMapValue_,string,DiGi.Node.Enums.NodeMapCheck,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeMapTile_,long,bool).hasMore'></a>
+
+`hasMore` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether more finished tiles wait than one answer holds\.
+
+<a name='DiGi.Node.Classes.NodeMapResult.NodeMapResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeMapResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeMapResult](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapResult 'DiGi\.Node\.Classes\.NodeMapResult') class from its JSON representation\.
+
+```csharp
+public NodeMapResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMapResult.NodeMapResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeMapResult.After'></a>
+
+## NodeMapResult\.After Property
+
+Gets the number to ask with next\.
+
+```csharp
+public long After { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.Node.Classes.NodeMapResult.Check'></a>
+
+## NodeMapResult\.Check Property
+
+Gets what the server has said about the values, those of earlier answers too\.
+
+```csharp
+public DiGi.Node.Enums.NodeMapCheck Check { get; }
+```
+
+#### Property Value
+[NodeMapCheck](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeMapCheck 'DiGi\.Node\.Enums\.NodeMapCheck')
+
+<a name='DiGi.Node.Classes.NodeMapResult.HasMore'></a>
+
+## NodeMapResult\.HasMore Property
+
+Gets a value indicating whether more finished tiles wait, so the caller asks again at once\.
+
+```csharp
+public bool HasMore { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Node.Classes.NodeMapResult.Tiles'></a>
+
+## NodeMapResult\.Tiles Property
+
+Gets the tiles that finished since the last answer\. A building that is in none of the answers still waits\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeMapTile>? Tiles { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeMapTile](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapTile 'DiGi\.Node\.Classes\.NodeMapTile')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeMapResult.Value'></a>
+
+## NodeMapResult\.Value Property
+
+Gets the column of the value the rows hold\.
+
+```csharp
+public string? Value { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeMapResult.Values'></a>
+
+## NodeMapResult\.Values Property
+
+Gets the values the steps of the workflow declare, empty for a workflow without a map\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.PackageMapValue>? Values { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[PackageMapValue](DiGi.Node.Classes.md#DiGi.Node.Classes.PackageMapValue 'DiGi\.Node\.Classes\.PackageMapValue')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeMapRow'></a>
+
+## NodeMapRow Class
+
+One building on a map, keyed by its county part and its reference, because a reference is unique only inside a county part\.
+
+```csharp
+public class NodeMapRow : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeMapRow
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeMapRow.NodeMapRow(DiGi.Node.Classes.NodeMapRow)'></a>
+
+## NodeMapRow\(NodeMapRow\) Constructor
+
+Initializes a new instance of the [NodeMapRow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapRow 'DiGi\.Node\.Classes\.NodeMapRow') class as a copy of another one\.
+
+```csharp
+public NodeMapRow(DiGi.Node.Classes.NodeMapRow? nodeMapRow);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMapRow.NodeMapRow(DiGi.Node.Classes.NodeMapRow).nodeMapRow'></a>
+
+`nodeMapRow` [NodeMapRow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapRow 'DiGi\.Node\.Classes\.NodeMapRow')
+
+The instance to copy\.
+
+<a name='DiGi.Node.Classes.NodeMapRow.NodeMapRow(int,string,System.Nullable_double_)'></a>
+
+## NodeMapRow\(int, string, Nullable\<double\>\) Constructor
+
+Initializes a new instance of the [NodeMapRow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapRow 'DiGi\.Node\.Classes\.NodeMapRow') class\.
+
+```csharp
+public NodeMapRow(int countyId, string? reference, System.Nullable<double> value);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMapRow.NodeMapRow(int,string,System.Nullable_double_).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The county part of the building\.
+
+<a name='DiGi.Node.Classes.NodeMapRow.NodeMapRow(int,string,System.Nullable_double_).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The reference of the building inside it\.
+
+<a name='DiGi.Node.Classes.NodeMapRow.NodeMapRow(int,string,System.Nullable_double_).value'></a>
+
+`value` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The value, or null for a building of a tile that gave none\.
+
+<a name='DiGi.Node.Classes.NodeMapRow.NodeMapRow(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeMapRow\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeMapRow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapRow 'DiGi\.Node\.Classes\.NodeMapRow') class from its JSON representation\.
+
+```csharp
+public NodeMapRow(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMapRow.NodeMapRow(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeMapRow.CountyId'></a>
+
+## NodeMapRow\.CountyId Property
+
+Gets the county part of the building\.
+
+```csharp
+public int CountyId { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Node.Classes.NodeMapRow.Reference'></a>
+
+## NodeMapRow\.Reference Property
+
+Gets the reference of the building inside its county part\.
+
+```csharp
+public string? Reference { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.Classes.NodeMapRow.Value'></a>
+
+## NodeMapRow\.Value Property
+
+Gets the value, or null for a building of a tile that gave none\.
+
+```csharp
+public System.Nullable<double> Value { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.Node.Classes.NodeMapTile'></a>
+
+## NodeMapTile Class
+
+One finished job of a map: its state and its buildings\.
+
+```csharp
+public class NodeMapTile : DiGi.Core.Classes.SerializableObject, DiGi.Node.Interfaces.INodeSerializableObject, DiGi.Node.Interfaces.INodeObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → NodeMapTile
+
+Implements [INodeSerializableObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeSerializableObject 'DiGi\.Node\.Interfaces\.INodeSerializableObject'), [INodeObject](DiGi.Node.Interfaces.md#DiGi.Node.Interfaces.INodeObject 'DiGi\.Node\.Interfaces\.INodeObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Node.Classes.NodeMapTile.NodeMapTile(DiGi.Node.Classes.NodeMapTile)'></a>
+
+## NodeMapTile\(NodeMapTile\) Constructor
+
+Initializes a new instance of the [NodeMapTile](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapTile 'DiGi\.Node\.Classes\.NodeMapTile') class as a copy of another one\.
+
+```csharp
+public NodeMapTile(DiGi.Node.Classes.NodeMapTile? nodeMapTile);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMapTile.NodeMapTile(DiGi.Node.Classes.NodeMapTile).nodeMapTile'></a>
+
+`nodeMapTile` [NodeMapTile](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapTile 'DiGi\.Node\.Classes\.NodeMapTile')
+
+The instance to copy\.
+
+<a name='DiGi.Node.Classes.NodeMapTile.NodeMapTile(System.Guid,DiGi.Node.Enums.NodeJobStatus,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeMapRow_)'></a>
+
+## NodeMapTile\(Guid, NodeJobStatus, IEnumerable\<NodeMapRow\>\) Constructor
+
+Initializes a new instance of the [NodeMapTile](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapTile 'DiGi\.Node\.Classes\.NodeMapTile') class\.
+
+```csharp
+public NodeMapTile(System.Guid jobId, DiGi.Node.Enums.NodeJobStatus nodeJobStatus, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeMapRow>? nodeMapRows);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMapTile.NodeMapTile(System.Guid,DiGi.Node.Enums.NodeJobStatus,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeMapRow_).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.Classes.NodeMapTile.NodeMapTile(System.Guid,DiGi.Node.Enums.NodeJobStatus,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeMapRow_).nodeJobStatus'></a>
+
+`nodeJobStatus` [NodeJobStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobStatus 'DiGi\.Node\.Enums\.NodeJobStatus')
+
+The terminal status of the job\.
+
+<a name='DiGi.Node.Classes.NodeMapTile.NodeMapTile(System.Guid,DiGi.Node.Enums.NodeJobStatus,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeMapRow_).nodeMapRows'></a>
+
+`nodeMapRows` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NodeMapRow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapRow 'DiGi\.Node\.Classes\.NodeMapRow')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+Its buildings, or null when its files are no longer stored\.
+
+<a name='DiGi.Node.Classes.NodeMapTile.NodeMapTile(System.Text.Json.Nodes.JsonObject)'></a>
+
+## NodeMapTile\(JsonObject\) Constructor
+
+Initializes a new instance of the [NodeMapTile](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapTile 'DiGi\.Node\.Classes\.NodeMapTile') class from its JSON representation\.
+
+```csharp
+public NodeMapTile(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Node.Classes.NodeMapTile.NodeMapTile(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.Node.Classes.NodeMapTile.JobId'></a>
+
+## NodeMapTile\.JobId Property
+
+Gets the job\.
+
+```csharp
+public System.Guid JobId { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.Node.Classes.NodeMapTile.Rows'></a>
+
+## NodeMapTile\.Rows Property
+
+Gets the buildings, or null when the files of the job are no longer stored\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Node.Classes.NodeMapRow>? Rows { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[NodeMapRow](DiGi.Node.Classes.md#DiGi.Node.Classes.NodeMapRow 'DiGi\.Node\.Classes\.NodeMapRow')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Node.Classes.NodeMapTile.Status'></a>
+
+## NodeMapTile\.Status Property
+
+Gets the terminal status of the job\. A job that succeeded has a value for each of its rows; any other has none\.
+
+```csharp
+public DiGi.Node.Enums.NodeJobStatus Status { get; }
+```
+
+#### Property Value
+[NodeJobStatus](DiGi.Node.Enums.md#DiGi.Node.Enums.NodeJobStatus 'DiGi\.Node\.Enums\.NodeJobStatus')
+
 <a name='DiGi.Node.Classes.NodeNotificationPreference'></a>
 
 ## NodeNotificationPreference Class

@@ -82,6 +82,8 @@ namespace DiGi.Node.PostgreSQL
                     element_index integer,
                     element_count integer NOT NULL DEFAULT 1,
                     reused_at timestamptz,
+                    map_rows integer,
+                    map_serial bigint,
                     CHECK ((preferred_node_id IS NULL) = (preferred_until IS NULL))
                 );
 
@@ -93,7 +95,13 @@ namespace DiGi.Node.PostgreSQL
                     ADD COLUMN IF NOT EXISTS outputs jsonb,
                     ADD COLUMN IF NOT EXISTS element_index integer,
                     ADD COLUMN IF NOT EXISTS element_count integer NOT NULL DEFAULT 1,
-                    ADD COLUMN IF NOT EXISTS reused_at timestamptz;
+                    ADD COLUMN IF NOT EXISTS reused_at timestamptz,
+                    ADD COLUMN IF NOT EXISTS map_rows integer,
+                    ADD COLUMN IF NOT EXISTS map_serial bigint;
+
+                CREATE SEQUENCE IF NOT EXISTS {Constants.TableName.MapSerial};
+
+                CREATE INDEX IF NOT EXISTS {Constants.IndexName.JobMap} ON {Constants.TableName.Job} (workflow_id, map_serial) WHERE map_serial IS NOT NULL;
 
                 CREATE INDEX IF NOT EXISTS {Constants.IndexName.JobUser} ON {Constants.TableName.Job} (user_id, created_at DESC);
 

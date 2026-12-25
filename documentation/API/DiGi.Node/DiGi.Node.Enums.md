@@ -1104,6 +1104,41 @@ From 60 % to below 85 %\.
 
 85 % and more\.
 
+<a name='DiGi.Node.Enums.NodeMapCheck'></a>
+
+## NodeMapCheck Enum
+
+What the server has said about the values on a map \(25 §5\.2\)\. It holds for all of them: the server checks a sample of the whole batch\. Values are added, never renumbered\.
+
+```csharp
+public enum NodeMapCheck
+```
+### Fields
+
+<a name='DiGi.Node.Enums.NodeMapCheck.Undefined'></a>
+
+`Undefined` 0
+
+Never sent\.
+
+<a name='DiGi.Node.Enums.NodeMapCheck.NotChecked'></a>
+
+`NotChecked` 1
+
+The server has not checked them: the workflow still runs, it has no step that checks, or that step could not\.
+
+<a name='DiGi.Node.Enums.NodeMapCheck.Accepted'></a>
+
+`Accepted` 2
+
+The batch passed the server's check\.
+
+<a name='DiGi.Node.Enums.NodeMapCheck.Rejected'></a>
+
+`Rejected` 3
+
+The batch failed the server's check\. Its values stay readable, because that is where one wants to look\.
+
 <a name='DiGi.Node.Enums.NodeNotificationChannel'></a>
 
 ## NodeNotificationChannel Enum

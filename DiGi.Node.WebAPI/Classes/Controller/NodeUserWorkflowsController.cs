@@ -393,6 +393,84 @@ namespace DiGi.Node.WebAPI.Classes
         }
 
         /// <summary>
+        /// Reads the map values of the tiles of one of the caller's workflows that finished since the last answer (25 §5.2). For a session only, not for a token.
+        /// </summary>
+        /// <param name="id">The workflow.</param>
+        /// <param name="value">The column of the value to read; the first declared one when omitted.</param>
+        /// <param name="after">The number of the last answer; 0 for the first one.</param>
+        /// <param name="cancellationToken">The token that cancels the request.</param>
+        /// <returns>200 with a <see cref="NodeMapResult"/>; 400 for a value the workflow does not have; 401 without a session; 404 for a workflow that is not the caller's; 503 when the service is off or the database does not answer.</returns>
+        [HttpGet("{id:guid}/map", Name = $"{nameof(NodeUserWorkflowsController)}_{nameof(GetMapAsync)}")]
+        [ApiExplorerSettings(IgnoreApi = false)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+        public async Task<IActionResult> GetMapAsync(Guid id, [FromQuery] string? value = null, [FromQuery] long after = 0, CancellationToken cancellationToken = default)
+        {
+            NodeUserResult? nodeUserResult = await UserAsync(cancellationToken);
+            if (nodeUserResult is null)
+            {
+                return Unavailable();
+            }
+
+            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to see your results.");
+            }
+
+            NodeErrorContentResult? nodeErrorContentResult = await nodeServiceState.NodeServiceErrorAsync(nodePostgreSQLConverter, cancellationToken);
+            if (nodeErrorContentResult is not null)
+            {
+                return nodeErrorContentResult;
+            }
+
+            NodeMapJobs? nodeMapJobs = await nodePostgreSQLConverter.NodeMapJobsAsync(id, nodeUser.UserId, after, DiGi.Node.Constants.Limit.MapTiles, cancellationToken: cancellationToken);
+            if (nodeMapJobs is null)
+            {
+                return NotFoundWorkflow();
+            }
+
+            string? column = value ?? (nodeMapJobs.PackageMapValues.Count == 0 ? null : nodeMapJobs.PackageMapValues[0].Column);
+            if (value is not null && !nodeMapJobs.PackageMapValues.Any(x => x.Column == value))
+            {
+                return Invalid("The workflow has no such map value.");
+            }
+
+            string? directory = Query.ArtifactsDirectory(nodeServiceState.Directory, nodeServiceState.NodeConfiguration.ArtifactsDirectory);
+            List<NodeMapTile> nodeMapTiles = [];
+            foreach (NodeMapJob nodeMapJob in nodeMapJobs.Jobs)
+            {
+                List<string> columns = (nodeMapJob.NodeJobMap.PackageMap.Values ?? []).Select(x => x.Column!).ToList();
+                if (column is null || !columns.Contains(column))
+                {
+                    continue;
+                }
+
+                // A job that succeeded answers with its file, which was checked when it finished; any other with the buildings it was to solve.
+                List<NodeMapRow>? nodeMapRows = null;
+                if (directory is not null && nodeMapJob.Status == NodeJobStatus.Succeeded)
+                {
+                    if (nodeMapJob.NodeJobMap.Sha256 is string sha256)
+                    {
+                        (nodeMapRows, _) = await Query.NodeMapFileRowsAsync(directory, sha256, columns, column, null, cancellationToken);
+                    }
+                }
+                else if (directory is not null && await Query.NodeMapInputKeysAsync(directory, nodeMapJob.NodeJobMap.Sha256s_Input, cancellationToken) is HashSet<(int CountyId, string Reference)> keys)
+                {
+                    nodeMapRows = keys.OrderBy(x => x.CountyId).ThenBy(x => x.Reference, StringComparer.Ordinal).Select(x => new NodeMapRow(x.CountyId, x.Reference, null)).ToList();
+                }
+
+                nodeMapTiles.Add(new NodeMapTile(nodeMapJob.JobId, nodeMapJob.Status, nodeMapRows));
+            }
+
+            NodeMapResult nodeMapResult = new(nodeMapJobs.PackageMapValues, column, nodeMapJobs.Check, nodeMapTiles, nodeMapJobs.After, nodeMapJobs.HasMore);
+
+            return Content(Core.Convert.ToSystem_String(nodeMapResult)!, "application/json");
+        }
+
+        /// <summary>
         /// Cancels one of the caller's workflows: waiting jobs end at once, running ones are asked to stop, and no new ones are made (18 §5.5).
         /// </summary>
         /// <param name="id">The workflow.</param>

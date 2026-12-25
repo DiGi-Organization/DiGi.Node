@@ -1790,6 +1790,39 @@ The script\.
 [DiGi\.Node\.Classes\.NodeFitResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodefitresult 'DiGi\.Node\.Classes\.NodeFitResult')  
 The verdict and what the machine lacks\.
 
+<a name='DiGi.Node.WebAPI.Query.NodeJobMapRowCountAsync(string,DiGi.Node.PostgreSQL.Classes.NodeJobMap,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeJobMapRowCountAsync\(string, NodeJobMap, CancellationToken\) Method
+
+Checks the map file a job gave as its result is stored \(25 §5\.2\) and counts its rows\.
+
+```csharp
+public static System.Threading.Tasks.Task<(int RowCount,string? Message)> NodeJobMapRowCountAsync(string? directory, DiGi.Node.PostgreSQL.Classes.NodeJobMap nodeJobMap, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeJobMapRowCountAsync(string,DiGi.Node.PostgreSQL.Classes.NodeJobMap,System.Threading.CancellationToken).directory'></a>
+
+`directory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the artifacts, or null when it is not known\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeJobMapRowCountAsync(string,DiGi.Node.PostgreSQL.Classes.NodeJobMap,System.Threading.CancellationToken).nodeJobMap'></a>
+
+`nodeJobMap` [DiGi\.Node\.PostgreSQL\.Classes\.NodeJobMap](https://learn.microsoft.com/en-us/dotnet/api/digi.node.postgresql.classes.nodejobmap 'DiGi\.Node\.PostgreSQL\.Classes\.NodeJobMap')
+
+The declaration, the file and the inputs of the job\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeJobMapRowCountAsync(string,DiGi.Node.PostgreSQL.Classes.NodeJobMap,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The number of rows, or what is wrong with the file\.
+
 <a name='DiGi.Node.WebAPI.Query.NodeMachineName(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult)'></a>
 
 ## Query\.NodeMachineName\(this NodeUserMachineResult\) Method
@@ -1810,6 +1843,41 @@ The machine with the account's grant\.
 #### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The name, or null when the account may see none\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeMapInputKeysAsync(string,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken)'></a>
+
+## Query\.NodeMapInputKeysAsync\(string, IEnumerable\<string\>, CancellationToken\) Method
+
+Reads which buildings the objects of a job's inputs list \(25 §5\.2\): every object with a whole number `CountyId` and a list `Buildings` of objects with a `Reference`, as a tile of the server is\.
+
+Only these members are read, so the server holds no knowledge of the types.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Collections.Generic.HashSet<(int CountyId,string Reference)>?> NodeMapInputKeysAsync(string directory, System.Collections.Generic.IEnumerable<string> sha256s, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.NodeMapInputKeysAsync(string,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).directory'></a>
+
+`directory` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The folder of the artifacts\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeMapInputKeysAsync(string,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).sha256s'></a>
+
+`sha256s` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The artifacts of objects the job read\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeMapInputKeysAsync(string,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The buildings, empty when no input lists any, or null when an input is not stored\.
 
 <a name='DiGi.Node.WebAPI.Query.NodeOverview(thisDiGi.Node.PostgreSQL.Classes.NodeUserMachineResult,DiGi.Node.Enums.NodeStatus)'></a>
 

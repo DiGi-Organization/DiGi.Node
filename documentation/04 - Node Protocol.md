@@ -591,7 +591,8 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `GET node/releases/current` | Anonymous: version, date, size and SHA-256 of the current `Setup.exe`, from `release.json`, for the download page ([10 §7](10%20-%20Web%20UI.md#7-download-page)) |
 | `GET node/releases/{fileName}`, `GET node/releases/keys` | Anonymous: the files of a release and the signed list of server keys ([09 §4](09%20-%20Installer%20and%20Updates.md#4-release-feed-where-updates-come-from)) |
 | `node/user/workflows…`, `node/user/artifacts…` | Workflows and artifacts: [18 §5.6](18%20-%20Workflows%20and%20Artifacts.md#56-routes), with the routes a step's job token uses for its inputs and outputs. Which of them a token may call: §6.1 |
-| `node/user/estimates`, `node/user/results/overview`, `node/user/setups…`, `node/user/workflows/{id}/map`, `node/user/workflows/{id}/stop` (phase 3 and later, D127–D130, D132) | Estimate, overview of what is out of date, saved setups, map values, "Stop and keep the best": [25 §9.2](25%20-%20Runs%20and%20Results.md#92-routes) |
+| `GET node/user/workflows/{id}/map?value=&after=` | The map values of a workflow's tiles ([25 §9.2](25%20-%20Runs%20and%20Results.md#92-routes), DiGi.Node#24). Session only |
+| `node/user/estimates`, `node/user/results/overview`, `node/user/setups…`, `node/user/workflows/{id}/stop` (phase 3 and later, D127–D130, D132) | Estimate, overview of what is out of date, saved setups, "Stop and keep the best": [25 §9.2](25%20-%20Runs%20and%20Results.md#92-routes) |
 | `POST node/user/scripts/validate` (stage 2) | Compiles and analyses C# source and answers with the diagnostics, with line and column. Stores and signs nothing |
 | `POST node/user/scripts` (stage 2) | Save C# source. The server compiles, analyses and signs it, and answers with diagnostics or a package id. Shares the limit of §8 with `validate` |
 

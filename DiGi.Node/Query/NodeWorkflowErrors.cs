@@ -78,6 +78,12 @@ namespace DiGi.Node
                 dictionary_Manifest[id!] = packageManifest;
             }
 
+            // The values of all maps of a workflow are offered together (25 §5.2).
+            if (dictionary_Manifest.Values.SelectMany(x => x.Map?.Values ?? []).Select(x => x.Column).Distinct(StringComparer.Ordinal).Count() > Constants.Limit.MapValues)
+            {
+                result.Add($"The maps of the steps declare more than {Constants.Limit.MapValues} values.");
+            }
+
             Dictionary<string, HashSet<string>> dictionary_Producer = dictionary_Step.Keys.ToDictionary(x => x, x => new HashSet<string>(StringComparer.Ordinal), StringComparer.Ordinal);
             foreach (KeyValuePair<string, NodeWorkflowStep> keyValuePair in dictionary_Step)
             {

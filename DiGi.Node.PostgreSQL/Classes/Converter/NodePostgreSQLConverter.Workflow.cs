@@ -228,6 +228,29 @@ namespace DiGi.Node.PostgreSQL.Classes
         }
 
         /// <summary>
+        /// Numbers the newly finished jobs of a workflow's maps and reads those of a caller above a number.
+        /// </summary>
+        /// <param name="workflowId">The workflow.</param>
+        /// <param name="userId">The account of the caller.</param>
+        /// <param name="after">The number of the last answer; 0 for the first one.</param>
+        /// <param name="count">The largest number of jobs to answer.</param>
+        /// <param name="commandTimeout">The timeout of a command in seconds.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>The jobs and what holds for the workflow, or null for a workflow that is not the caller's.</returns>
+        public async Task<NodeMapJobs?> NodeMapJobsAsync(Guid workflowId, int userId, long after, int count, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            await DiGi.Node.PostgreSQL.Modify.SetNodeJobMapSerialsAsync(npgsqlConnection, workflowId, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.NodeMapJobsAsync(npgsqlConnection, workflowId, userId, after, count, commandTimeout: commandTimeout, cancellationToken: cancellationToken);
+        }
+
+        /// <summary>
         /// Reads one workflow of an account with its steps and its result.
         /// </summary>
         /// <param name="workflowId">The workflow.</param>

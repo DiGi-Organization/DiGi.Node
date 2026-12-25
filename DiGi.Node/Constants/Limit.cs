@@ -161,6 +161,16 @@ namespace DiGi.Node.Constants
         public const int MapRows = 1000000;
 
         /// <summary>
+        /// The longest line of a map file, in characters.
+        /// </summary>
+        public const int MapLineCharacters = 1024;
+
+        /// <summary>
+        /// The largest number of finished tiles one answer of the map route holds.
+        /// </summary>
+        public const int MapTiles = 200;
+
+        /// <summary>
         /// The number of bytes the settings in GB count as one.
         /// </summary>
         public const long GigabyteBytes = 1024L * 1024L * 1024L;

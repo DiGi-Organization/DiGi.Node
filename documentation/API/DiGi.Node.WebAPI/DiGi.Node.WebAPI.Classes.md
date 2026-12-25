@@ -8875,6 +8875,45 @@ The token that cancels the request\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 200 with a [DiGi\.Node\.Classes\.NodeWorkflowDefinitionsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeworkflowdefinitionsresult 'DiGi\.Node\.Classes\.NodeWorkflowDefinitionsResult'); 401 without a session or a `node.read` token; 503 when the service is off or the database does not answer\.
 
+<a name='DiGi.Node.WebAPI.Classes.NodeUserWorkflowsController.GetMapAsync(System.Guid,string,long,System.Threading.CancellationToken)'></a>
+
+## NodeUserWorkflowsController\.GetMapAsync\(Guid, string, long, CancellationToken\) Method
+
+Reads the map values of the tiles of one of the caller's workflows that finished since the last answer \(25 §5\.2\)\. For a session only, not for a token\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetMapAsync(System.Guid id, string? value=null, long after=0L, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserWorkflowsController.GetMapAsync(System.Guid,string,long,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserWorkflowsController.GetMapAsync(System.Guid,string,long,System.Threading.CancellationToken).value'></a>
+
+`value` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The column of the value to read; the first declared one when omitted\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserWorkflowsController.GetMapAsync(System.Guid,string,long,System.Threading.CancellationToken).after'></a>
+
+`after` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of the last answer; 0 for the first one\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeUserWorkflowsController.GetMapAsync(System.Guid,string,long,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token that cancels the request\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+200 with a [DiGi\.Node\.Classes\.NodeMapResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodemapresult 'DiGi\.Node\.Classes\.NodeMapResult'); 400 for a value the workflow does not have; 401 without a session; 404 for a workflow that is not the caller's; 503 when the service is off or the database does not answer\.
+
 <a name='DiGi.Node.WebAPI.Classes.NodeUserWorkflowsController.PostAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
 
 ## NodeUserWorkflowsController\.PostAsync\(JsonObject, CancellationToken\) Method
