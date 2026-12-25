@@ -645,6 +645,12 @@ read deletes nothing ([24 §7](24%20-%20Settings.md#7-rules-for-a-change)).
 **Deleting sooner (phase 3, D95).** A user may delete a finished job or workflow of their own: the record, the log, the result and the output references go at
 once, and a file goes with its last reference. It cannot be undone, and the page says so before. Data that a sink has stored in a shared table stays.
 
+As built (DiGi.Node#39):
+- `DELETE node/user/jobs?id=` and `DELETE node/user/workflows?id=`: session only, closed to models. 404 for a run that is not the caller's; 409 for one that has not ended, for a job of a workflow (the workflow is deleted) and for a workflow one of whose jobs a machine is still stopping.
+- The references to the files the run made or took go, pinned ones too. A file stays when another run of the account has or takes it or is just uploading it, and when the user uploaded it. A file that nothing refers to leaves the disk with the next daily sweep.
+- The caller's notices about the run go. The notice that a machine is disputed stays, without its link to the workflow, and so do the notices of other accounts.
+- A saved setup stays; its last run is emptied.
+
 ### 5.1 Starting from scratch (D106)
 After stage 2 the owner may want to clear the data and scripts of the first tries. This is a script in DiGi.Maintenance (`ClearNodeData.ps1`, phase 4), **run only when the
 owner asks for it**. No page, route or scheduled task can start it.

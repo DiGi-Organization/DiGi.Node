@@ -2419,6 +2419,51 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when it was deleted; false when it is gone or committed, or without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.DeleteNodeJobAsync\(this NpgsqlConnection, Guid, int, int, CancellationToken\) Method
+
+Deletes an ended job of an account, that is not part of a workflow, with what is only its own \([DeleteNodeRunRecordsAsync\(this NpgsqlConnection, int, Guid\[\], Nullable&lt;Guid&gt;, int, CancellationToken\)](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Modify.DeleteNodeRunRecordsAsync(thisNpgsql.NpgsqlConnection,int,System.Guid[],System.Nullable_System.Guid_,int,System.Threading.CancellationToken) 'DiGi\.Node\.PostgreSQL\.Modify\.DeleteNodeRunRecordsAsync\(this Npgsql\.NpgsqlConnection, int, System\.Guid\[\], System\.Nullable\<System\.Guid\>, int, System\.Threading\.CancellationToken\)')\)\. It cannot be undone\.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome> DeleteNodeJobAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid jobId, int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, outside a transaction\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).jobId'></a>
+
+`jobId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The job\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account that started it\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+[Done](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Done 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.Done') when it is gone; [NotFound](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.NotFound 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.NotFound') for a job that is not the account's; [Conflict](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Conflict 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.Conflict') for a job that has not ended; [Invalid](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Invalid 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.Invalid') for a job of a workflow, which goes with its workflow; [Undefined](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Undefined 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.Undefined') when nothing could be done\.
+
 <a name='DiGi.Node.PostgreSQL.Modify.DeleteNodePairingAsync(thisNpgsql.NpgsqlConnection,string,int,System.Threading.CancellationToken)'></a>
 
 ## Modify\.DeleteNodePairingAsync\(this NpgsqlConnection, string, int, CancellationToken\) Method
@@ -2497,6 +2542,61 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 The number of rows removed, or \-1 without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeRunRecordsAsync(thisNpgsql.NpgsqlConnection,int,System.Guid[],System.Nullable_System.Guid_,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.DeleteNodeRunRecordsAsync\(this NpgsqlConnection, int, Guid\[\], Nullable\<Guid\>, int, CancellationToken\) Method
+
+Removes ended jobs, and their workflow when there is one, with everything that is only theirs \(05 §5, D95\)\. It runs inside the transaction of the caller, which holds the lock of the account and has checked that the runs are the account's and have ended\.
+
+Gone: the rows with their claims, log and steps, the account's notices about them, their committed uploads, and the references to the files they made or took, kept ones too. The "last run" of a saved setup that pointed here is emptied.
+
+Kept: a file another run of the account has, takes or is just uploading, a file the user uploaded, and the notice that a machine is disputed. The files themselves leave the disk when nothing refers to them, with the next daily sweep.
+
+```csharp
+public static System.Threading.Tasks.Task<bool> DeleteNodeRunRecordsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int userId, System.Guid[]? jobIds, System.Nullable<System.Guid> workflowId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeRunRecordsAsync(thisNpgsql.NpgsqlConnection,int,System.Guid[],System.Nullable_System.Guid_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, inside a transaction\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeRunRecordsAsync(thisNpgsql.NpgsqlConnection,int,System.Guid[],System.Nullable_System.Guid_,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeRunRecordsAsync(thisNpgsql.NpgsqlConnection,int,System.Guid[],System.Nullable_System.Guid_,int,System.Threading.CancellationToken).jobIds'></a>
+
+`jobIds` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The jobs\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeRunRecordsAsync(thisNpgsql.NpgsqlConnection,int,System.Guid[],System.Nullable_System.Guid_,int,System.Threading.CancellationToken).workflowId'></a>
+
+`workflowId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The workflow of the jobs, or null for a job on its own\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeRunRecordsAsync(thisNpgsql.NpgsqlConnection,int,System.Guid[],System.Nullable_System.Guid_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeRunRecordsAsync(thisNpgsql.NpgsqlConnection,int,System.Guid[],System.Nullable_System.Guid_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+True when the rows are removed; false without a connection or jobs\.
+
 <a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeRunSetupAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken)'></a>
 
 ## Modify\.DeleteNodeRunSetupAsync\(this NpgsqlConnection, Guid, int, int, CancellationToken\) Method
@@ -2541,6 +2641,51 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when it was deleted, false when the account has no such setup, null without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.DeleteNodeWorkflowAsync\(this NpgsqlConnection, Guid, int, int, CancellationToken\) Method
+
+Deletes an ended workflow of an account as a whole, with its steps, jobs and what is only theirs \([DeleteNodeRunRecordsAsync\(this NpgsqlConnection, int, Guid\[\], Nullable&lt;Guid&gt;, int, CancellationToken\)](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Modify.DeleteNodeRunRecordsAsync(thisNpgsql.NpgsqlConnection,int,System.Guid[],System.Nullable_System.Guid_,int,System.Threading.CancellationToken) 'DiGi\.Node\.PostgreSQL\.Modify\.DeleteNodeRunRecordsAsync\(this Npgsql\.NpgsqlConnection, int, System\.Guid\[\], System\.Nullable\<System\.Guid\>, int, System\.Threading\.CancellationToken\)')\)\. It cannot be undone\. Data a sink has stored in a shared table stays\.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome> DeleteNodeWorkflowAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid workflowId, int userId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection, outside a transaction\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).workflowId'></a>
+
+`workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).userId'></a>
+
+`userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The account that started it\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.DeleteNodeWorkflowAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeTransitionOutcome](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+[Done](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Done 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.Done') when it is gone; [NotFound](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.NotFound 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.NotFound') for a workflow that is not the account's; [Conflict](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Conflict 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.Conflict') while it, or one of its jobs, has not ended; [Undefined](DiGi.Node.PostgreSQL.Enums.md#DiGi.Node.PostgreSQL.Enums.NodeTransitionOutcome.Undefined 'DiGi\.Node\.PostgreSQL\.Enums\.NodeTransitionOutcome\.Undefined') when nothing could be done\.
 
 <a name='DiGi.Node.PostgreSQL.Modify.DenyNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,int,int,System.Threading.CancellationToken)'></a>
 

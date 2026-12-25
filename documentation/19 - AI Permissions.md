@@ -54,7 +54,7 @@ Facts: without the switch no machine tool is offered and each refuses a direct c
   ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)).
 
 **Never possible for a model, with any rule:** pair, rename, share or delete a machine, change the default machine,
-clear a machine's dispute mark, create or use access tokens, change these permissions or a setting of [24](24%20-%20Settings.md), approve its own requests, or change tray settings. Those routes
+clear a machine's dispute mark, delete a job or a workflow, create or use access tokens, change these permissions or a setting of [24](24%20-%20Settings.md), approve its own requests, or change tray settings. Those routes
 accept only the user's session. The Assistant acts **with** that session, so the session alone does not keep it out. Two checks in code do, and
 neither asks the model:
 1. **In the host:** the general endpoint tool (`CallEndpointTool`) may POST only to the path templates in `files/Harness_GIS.json`, compared by the host before

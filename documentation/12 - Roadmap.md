@@ -104,7 +104,7 @@ earlier; 2.5 comes before 1.1 (D86).
   new `DiGi.Node.Packages.<Name>` repository per package (D49).
 - Fan-out "split by county part" (P4): the workflow's `map` over tiles, spread across machines.
 - **Tool packages and EnergyPlus** ([18 §6, §8](18%20-%20Workflows%20and%20Artifacts.md#6-tool-packages)): `energyplus@26.2` as a tool package (with its `LICENSE.txt`), the tools folder in the worker, `DiGi.Node.Packages.EnergyPlus` in its own repository with the tool recipe (D49) (simulate step with the IDF object allowlist, variants and compare steps) and the `energyplus.variants` system workflow; workflow views on the Nodes tab. Gate: the tool checks of [18 §14](18%20-%20Workflows%20and%20Artifacts.md#14-facts-and-gate-checks).
-- **Deleting a finished job or workflow** (D95, [05 §5](05%20-%20Database.md#5-retention)): the route, its relay and a button with a confirmation in Jobs. Facts: nothing of it is left, the shared table is unchanged, another account's id answers 404.
+- **Deleting a finished job or workflow** ([DiGi.Node#39](https://github.com/DiGi-Organization/DiGi.Node/issues/39), D95, [05 §5](05%20-%20Database.md#5-retention)): the route, its relay and a button with a confirmation in Jobs. Facts: nothing of it is left, the shared table is unchanged, another account's id answers 404.
 - (Long-poll moved to phase 1: issues 1.3 and 1.7, D39.)
 
 **Phase 3 is done when:**

@@ -643,6 +643,60 @@ namespace DiGi.Node.WebAPI.Classes
             }
         }
 
+        /// <summary>
+        /// Deletes one of the caller's ended workflows with its jobs, logs, results and files (05 §5, D95). It cannot be undone. A file another run of the account uses, or that the user uploaded, stays, and so does data a step stored in a shared table.
+        /// </summary>
+        /// <param name="id">The workflow.</param>
+        /// <param name="cancellationToken">The token that cancels the request.</param>
+        /// <returns>200; 400 without an id; 401 without the user's session; 403 for an AI model; 404 for a workflow that is not the caller's; 409 while it, or one of its jobs, has not ended; 503 when the service is off or the data cannot be written.</returns>
+        [HttpDelete("", Name = $"{nameof(NodeUserWorkflowsController)}_{nameof(DeleteAsync)}")]
+        [ApiExplorerSettings(IgnoreApi = false)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+        public async Task<IActionResult> DeleteAsync([FromQuery] Guid? id = null, CancellationToken cancellationToken = default)
+        {
+            NodeUserResult? nodeUserResult = await UserAsync(cancellationToken);
+            if (nodeUserResult is null)
+            {
+                return Unavailable();
+            }
+
+            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to delete a workflow.");
+            }
+
+            if (Query.NodeModelRefusal(Request.Headers) is NodeErrorContentResult nodeErrorContentResult_Model)
+            {
+                return nodeErrorContentResult_Model;
+            }
+
+            NodeErrorContentResult? nodeErrorContentResult = await nodeServiceState.NodeServiceErrorAsync(nodePostgreSQLConverter, cancellationToken);
+            if (nodeErrorContentResult is not null)
+            {
+                return nodeErrorContentResult;
+            }
+
+            if (id is not Guid id_Workflow || id_Workflow == Guid.Empty)
+            {
+                return Invalid("id is required.");
+            }
+
+            NodeTransitionOutcome nodeTransitionOutcome = await nodePostgreSQLConverter.DeleteNodeWorkflowAsync(id_Workflow, nodeUser.UserId, cancellationToken: cancellationToken);
+            return nodeTransitionOutcome switch
+            {
+                NodeTransitionOutcome.Done => Ok(),
+                NodeTransitionOutcome.NotFound => NotFoundWorkflow(),
+                NodeTransitionOutcome.Conflict => Create.NodeErrorContentResult(StatusCodes.Status409Conflict, DiGi.Node.Constants.NodeErrorCode.Conflict, "The workflow has not ended yet, or a machine is still stopping one of its jobs."),
+                _ => Unavailable(),
+            };
+        }
+
         private static NodeErrorContentResult Unavailable()
         {
             return Create.NodeErrorContentResult(StatusCodes.Status503ServiceUnavailable, DiGi.Node.Constants.NodeErrorCode.DatabaseUnavailable, retryAfterSeconds: Constants.Default.RetryAfterSeconds);

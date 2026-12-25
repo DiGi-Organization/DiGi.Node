@@ -374,6 +374,61 @@ namespace DiGi.Node.WebAPI.Classes
         }
 
         /// <summary>
+        /// Deletes one of the caller's ended jobs with its log, its result and its files (05 §5, D95). It cannot be undone. A file another run of the account uses, or that the user uploaded, stays.
+        /// </summary>
+        /// <param name="id">The job.</param>
+        /// <param name="cancellationToken">The token that cancels the request.</param>
+        /// <returns>200; 400 without an id; 401 without the user's session; 403 for an AI model; 404 for a job that is not the caller's; 409 for a job that has not ended, or that is part of a workflow; 503 when the service is off or the data cannot be written.</returns>
+        [HttpDelete("", Name = $"{nameof(NodeUserJobsController)}_{nameof(DeleteAsync)}")]
+        [ApiExplorerSettings(IgnoreApi = false)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+        public async Task<IActionResult> DeleteAsync([FromQuery] Guid? id = null, CancellationToken cancellationToken = default)
+        {
+            NodeUserResult? nodeUserResult = await UserAsync(cancellationToken);
+            if (nodeUserResult is null)
+            {
+                return Unavailable();
+            }
+
+            if (nodeUserResult.NodeUser is not NodeUser nodeUser)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status401Unauthorized, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "Sign in to delete a job.");
+            }
+
+            if (Query.NodeModelRefusal(Request.Headers) is NodeErrorContentResult nodeErrorContentResult_Model)
+            {
+                return nodeErrorContentResult_Model;
+            }
+
+            NodeErrorContentResult? nodeErrorContentResult = await nodeServiceState.NodeServiceErrorAsync(nodePostgreSQLConverter, cancellationToken);
+            if (nodeErrorContentResult is not null)
+            {
+                return nodeErrorContentResult;
+            }
+
+            if (id is not Guid id_Job || id_Job == Guid.Empty)
+            {
+                return Create.NodeErrorContentResult(StatusCodes.Status400BadRequest, DiGi.Node.Constants.NodeErrorCode.InvalidRequest, "id is required.");
+            }
+
+            NodeTransitionOutcome nodeTransitionOutcome = await nodePostgreSQLConverter.DeleteNodeJobAsync(id_Job, nodeUser.UserId, cancellationToken: cancellationToken);
+            return nodeTransitionOutcome switch
+            {
+                NodeTransitionOutcome.Done => Ok(),
+                NodeTransitionOutcome.NotFound => NotFoundJob(),
+                NodeTransitionOutcome.Conflict => Create.NodeErrorContentResult(StatusCodes.Status409Conflict, DiGi.Node.Constants.NodeErrorCode.Conflict, "The job has not ended yet. Cancel it first."),
+                NodeTransitionOutcome.Invalid => Create.NodeErrorContentResult(StatusCodes.Status409Conflict, DiGi.Node.Constants.NodeErrorCode.Conflict, "The job is part of a workflow. Delete the workflow."),
+                _ => Unavailable(),
+            };
+        }
+
+        /// <summary>
         /// Runs an expired, failed or cancelled job again with the same input, continuing from its checkpoint (04 §6).
         /// <para>When its version of the script is disabled, the answer is 409 with the newest one; sending that as <c>packageId</c> starts it from the beginning (D102).</para>
         /// <para>With <c>memoryLimitMiB</c> the new job may use more memory than the manifest's limit, up to its signed upper end; 400 above it, for a user's package, or when no machine gives a job that much (25 §2, D126). Without it the job keeps the limit it had, for the same package.</para>

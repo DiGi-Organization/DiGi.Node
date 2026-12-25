@@ -257,6 +257,7 @@ id>')` stay as they are.
 - **Workflows stand in the same list, one row each.** The page reads the jobs that are not part of a workflow (`GET user/nodes/jobs?standalone=true`) and the workflows (`GET user/nodes/workflows`), and sorts both
   by time. A workflow's row has its progress over all its jobs ("step 3 of 4 · 42 of 120"), **Cancel** while it runs, and after a failure, a cancel or failed elements **Run again** or
   **Run the missing ones again**: a new run of the same workflow with the same parameters (D101).
+- **Delete** stands on an ended job and an ended workflow. It asks first: the logs, results and files are removed for good, files marked **Keep** too, and for a workflow the results already stored in the shared data stay (D95, [05 §5](05%20-%20Database.md#5-retention)).
 - **A workflow's details:** timings and parameters; each step with its counts, what was reused, and the failed elements with their reason; what a server step stored in the shared data, what it
   refused and what it kept private; the result files with **Download** and **Keep** / **Release** (the pin), each with the date it is deleted after, or "No longer stored".
 - **Later (phase 3):** what the job used in its details ([25 §1](25%20-%20Runs%20and%20Results.md#1-what-every-job-records-d126)), **Run again with more memory** ([25 §2](25%20-%20Runs%20and%20Results.md#2-run-again-with-more-memory-d126)), **Show on map** ([25 §5](25%20-%20Runs%20and%20Results.md#5-results-on-the-map-d129)), **Save as setup**, and with the assistant **Explain** ([25 §7](25%20-%20Runs%20and%20Results.md#7-explain-this-failure-d131)).
@@ -481,6 +482,7 @@ This is the defence of an existing transport, not a rule about nodes, so another
 | `POST user/nodes/machinejobs/cancel` `{ nodeId, id }` | `POST node/user/nodes/{nodeId}/jobs/{id}/cancel` |
 | `POST user/nodes/machinejobs/handback` `{ nodeId, id }` | `POST node/user/nodes/{nodeId}/jobs/{id}/handback` |
 | `POST user/nodes/jobs/rerun` `{ id, memoryLimitMiB?, requestId? }` | `POST node/user/jobs/{id}/rerun` |
+| `POST user/nodes/jobs/remove` `{ id }`, `POST user/nodes/workflows/remove` `{ id }` (phase 3) | `DELETE node/user/jobs?id=`, `DELETE node/user/workflows?id=` |
 | `POST user/nodes/jobs/approve` `{ id, nodeId?, always }`, `POST user/nodes/jobs/deny` `{ id }` | `POST node/user/jobs/{id}/approve`, `POST node/user/jobs/{id}/deny` |
 | `GET user/nodes/ai/permissions`, `POST user/nodes/ai/permissions`, `POST user/nodes/ai/pause` | `GET node/user/ai/permissions`, `POST node/user/ai/permissions`, `POST node/user/ai/pause` |
 | `GET user/nodes/fit?nodeId=` | `GET node/user/nodes/{id}/fit` |

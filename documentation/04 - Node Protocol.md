@@ -586,6 +586,7 @@ client, such as a later Android app, can use them ([20 §2](20%20-%20Android%20A
 | `GET node/user/jobs?state=&take=&standalone=` | **`node.read`**. Jobs with progress, without their input, checkpoint and result, which `{id}` carries. `take` at most 200 (50 by default). `standalone=true` leaves out the jobs of workflows |
 | `GET node/user/jobs/{id}` | **`node.read`**. One job, with its last log lines and result |
 | `POST node/user/jobs/{id}/cancel` | **`node.run`** (phase 3). Cancel |
+| `DELETE node/user/jobs?id=`, `DELETE node/user/workflows?id=` | Delete an ended job or workflow with its log, result and files (phase 3, D95, [05 §5](05%20-%20Database.md#5-retention)). Session only, closed to models |
 | `POST node/user/jobs/{id}/approve`, `POST node/user/jobs/{id}/deny`, and the same two under `node/user/workflows/{id}/` | Answer a model's request that waits in `AwaitingApproval` ([19 §5](19%20-%20AI%20Permissions.md#5-asking)). Session only, closed to models; `always` needs a fresh session |
 | `GET node/user/settings`, `POST node/user/settings` | The caller's limits, current use and own values ([24 §6](24%20-%20Settings.md#6-storage-and-code)). Session only, closed to models; the `POST` needs a fresh session |
 | `GET node/user/ai/permissions`, `POST node/user/ai/permissions`, `POST node/user/ai/pause` | The user's AI permissions ([19 §7](19%20-%20AI%20Permissions.md#7-protocol-storage-and-code)). Session only; loosening needs a fresh session |
