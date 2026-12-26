@@ -14,6 +14,8 @@
     3. The entry point can be created and is an INodeTask, or an INodeStep for a step.
 
     The names come from the installed frameworks and not from this process, because PowerShell brings WPF and others along.
+    So point 1 judges against .NET 10, the runtime of a node, in any PowerShell. Points 2 and 3 load in this process, so
+    PowerShell has to run on .NET 10 or newer (7.6 or newer).
     A native library that is neither in the package nor in Windows is only a warning: many are named for other systems.
     A method that is missing in a library of another version is found only when it runs.
 
@@ -198,9 +200,11 @@ public static class NodePackageCheck
 '@
 
 try {
-    $major = [System.Environment]::Version.Major
-    if ($major -ne 10) {
-        throw "Packages are for .NET 10, and this PowerShell runs on .NET $major."
+    # The .NET of a node. PowerShell may run on a newer one, never an older one: it could not load the package.
+    $major = 10
+    $major_Process = [System.Environment]::Version.Major
+    if ($major_Process -lt $major) {
+        throw "Packages are for .NET $major, and this PowerShell runs on .NET $major_Process. Use PowerShell 7.6 or newer."
     }
 
     # The newest installed 10.0.x of each framework; the last two only to tell a forbidden reference from a missing one.
@@ -236,5 +240,6 @@ if ([NodePackageCheck]::Errors.Count -gt 0) {
     exit 2
 }
 
-Write-Host "  The closure is complete, with .NET $(Split-Path $frameworks["Microsoft.NETCore.App"] -Leaf)." -ForegroundColor Green
+$loaded = if ($major_Process -gt $major) { " Loaded on .NET $major_Process." } else { "" }
+Write-Host "  The closure is complete, with .NET $(Split-Path $frameworks["Microsoft.NETCore.App"] -Leaf).$loaded" -ForegroundColor Green
 exit 0

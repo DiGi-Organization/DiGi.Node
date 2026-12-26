@@ -69,7 +69,7 @@ A step also has `Inputs` and `Outputs`, lists of ports, and `Tools`, a list of `
 ```
 `Kind` is `Object` (with `Types`, full type names) or `File` (with `MediaTypes`), `Count` is `One` or `Many`. The script writes the `TypeNames` of the manifest itself, from the DiGi assemblies in the package. An output type that is not one of them is refused. A step without `Outputs` is packed with a warning.
 
-`CheckNodePackage.ps1` is the closure check: every reference of every assembly is in the package or in `Microsoft.NETCore.App`, every assembly loads with all its types, and the entry point can be created and is an `INodeTask`, or an `INodeStep` for a step. It names an assembly that is missing (the `HintPath` trap) or that belongs to ASP.NET Core or Windows Desktop.
+`CheckNodePackage.ps1` is the closure check: every reference of every assembly is in the package or in `Microsoft.NETCore.App`, every assembly loads with all its types, and the entry point can be created and is an `INodeTask`, or an `INodeStep` for a step. It names an assembly that is missing (the `HintPath` trap) or that belongs to ASP.NET Core or Windows Desktop. It needs PowerShell 7.6 or newer and an installed .NET 10 runtime: the references are judged against .NET 10 in any such PowerShell, while the load test runs on the .NET of the PowerShell itself.
 ```powershell
 # Build the libraries first: they are taken as they are built
 pwsh -NoProfile -ExecutionPolicy Bypass -File ".\PublishNodePackage.ps1" -Project "..\..\DiGi.Node.UI\DiGi.Node.Canary\DiGi.Node.Canary.csproj"
