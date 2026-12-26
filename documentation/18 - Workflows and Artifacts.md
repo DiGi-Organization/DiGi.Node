@@ -174,7 +174,8 @@ workflow needs one; the pilot does not. The broker is therefore not built until 
 - **Quota** per account, default 20 GB (a setting, [24 §2.2](24%20-%20Settings.md#22-storage-and-server-load)), counted over the account's references (each hash once, pinned ones included).
   Sizes are compressed. At submission the server reserves an upper bound (fan-out × the step's `limits.outputMiB`, kept in
   `node.workflow.reserved_bytes` and released when the workflow ends) and refuses a workflow that cannot fit. A fan-out that is known only
-  after an earlier step is reserved when the step expands (§5.3), and the workflow fails there with `QuotaExceeded` if it does not fit; an upload that would still exceed the quota fails its job with `QuotaExceeded`. At most 5 workflows
+  after an earlier step is reserved when the step expands (§5.3), and the workflow fails there with `QuotaExceeded` if it does not fit; an upload that would still exceed the quota fails its job with `QuotaExceeded`.
+  The step that makes the tiles asks first whether the jobs over them would fit, so a run that is too large fails before a tile is built. At most 5 workflows
   per account run at a time (a setting).
 
 ### 4.4 Types are an allowlist
@@ -294,6 +295,8 @@ For a step whose manifest says `deterministic: true`, the server computes
 If a finished job with the same `memoKey` exists for the same account and its outputs are still stored, the server
 reuses its outputs instead of creating a job, and the job list shows "Reused from <date>". The lookup and the renewal of
 the reused outputs' `expires_at` happen in one transaction, so the retention sweep cannot delete them in between. "Still stored" includes the files: a result whose file is gone from the disk is computed again.
+**A rejected result is not reused:** when the server's check ended a run with `ResultMismatch`, nothing that run had is taken over again, neither from its own jobs nor from an earlier run
+its copies came from. This also holds for its other machines, because only a sample of each was checked. What is computed after the rejection is a new result.
 The reused result is a job row that ended at once, with `reused_at` set to the time the result was first made.
 Numbers in the parameters count as they are written (`1` and `1.0` give two keys), so a difference in writing costs a run and never gives a wrong result.
 Memoisation never crosses accounts: a cache hit would tell one user what another user computed. The key needs no
@@ -408,6 +411,8 @@ its manifest, and the same checks use them (§4.4, the binding check of rule 3 i
 - **One weather station per run.** The solar step takes one weather file, so county parts whose buildings lie nearest to different stations are refused with `ParametersRefused`, never solved with
   the wrong weather. A large county part can have two stations of its own and cannot run until the solar step takes several weather files.
 - **Tiles that would exceed `workflows.maxJobsPerStep`** end the step with `FanOutLimitExceeded` before any model is read.
+- **Tiles whose jobs would reserve more than the account may store** (`limits.outputMiB` of the step that maps over them, §4.3) end the step with `QuotaExceeded` before a tile is built. The results
+  the account has of the same package may be reused, so they are subtracted.
 - **What is taken:** with the selection `Missing` a building and radius already stored for the solver version is left out; with `MissingOrChanged` also what was stored from the input of today, which needs the models read
   and compared ([25 §4.3](25%20-%20Runs%20and%20Results.md#43-the-overview-and-the-update)); with `All` nothing. When nothing is left, the output is empty and the `map` ends with
   `EmptyCollection`.
@@ -421,7 +426,7 @@ its manifest, and the same checks use them (§4.4, the binding check of rule 3 i
 - **It is the only way a workflow writes solar results** to the shared table. It gives its input on as its output, so the results stay with the workflow whatever happens.
 - **It trusts only what the server made.** A result is compared with the tile and the weather file that `server.gis.buildingtiles` and `server.gis.epw` produced for its job. A result over
   any other input is refused.
-- **Each result is checked on its own:** county part, building of the tile, radius asked for and not stored before, surfaces the server's model has, possible values, one result per building
+- **Each result is checked on its own:** county part, building of the tile, radius asked for and not stored before, exactly the surfaces the server's model has, facing the same way, possible values, one result per building
   and radius. A refused result is left out, the rest goes on.
 - **The sample** of [07 §6](07%20-%20Security.md#6-result-integrity) is drawn after the whole batch arrived, with a cryptographic random generator, and solved by the server from its own tile.
 - **A disagreement** stores nothing, marks the machine as disputed with the differences as evidence, and ends the workflow with "Result mismatch". The third mark within 30 days alarms the operator.
@@ -745,7 +750,7 @@ sandbox; the denied access through the prepared link does.
 - **Workflow validation:** a cycle, an unknown package, a binding whose types do not match, or a map over a non-collection
   is refused at submission with the step id.
 - **Memoisation:** the same inputs and package reuse the outputs for the same account and never for another account; a
-  `deterministic: false` step always runs.
+  `deterministic: false` step always runs; a result of a run that ended with `ResultMismatch` is computed again.
 - **Scheduling:** a reduce becomes ready only when every mapped job is terminal and receives the expected and actual
   counts; an empty map fails unless `allowEmpty`; a workflow past its deadline cancels its jobs; a cancelled workflow
   creates no new jobs; an interrupted mapped job resumes or reruns by [16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again).

@@ -106,6 +106,10 @@ buildings, 2,998 results** (2 failed on a geometry defect, logged per building),
 (10:39:38–11:22:13 UTC), solve 30,426 s summed / 20,762 s process CPU, server **17.31 CPU s** for the reads and the
 storing.
 
+**Size of the results — measured 2026-12-26** ([DiGi.Node#15](https://github.com/DiGi-Organization/DiGi.Node/issues/15)): 1,008 buildings of the same county part in 54 tiles, three radii, gave
+**13.0 MB** compressed, 4.3 KB per building and radius; the largest tile (67 buildings) gave **0.92 MB**. The package therefore allows **16 MiB** per job (`limits.outputMiB`), so the default quota of
+20 GB holds the reservation of about 1,280 tiles; the whole county part has about 305.
+
 | Scale | Raw down | Compressed down | Download at 100 Mbit/s (compressed) |
 |---|---:|---:|---:|
 | 1,000 buildings (**measured**) | **140.5 MB** | **16–32 MB** | 1.3–2.6 s |

@@ -4886,46 +4886,52 @@ public class NodeServerStepContext
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → NodeServerStepContext
 ### Constructors
 
-<a name='DiGi.Node.WebAPI.Classes.NodeServerStepContext.NodeServerStepContext(int,System.Guid,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool)'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepContext.NodeServerStepContext(int,System.Guid,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool,string)'></a>
 
-## NodeServerStepContext\(int, Guid, string, IReadOnlyDictionary\<string,List\<string\>\>, bool\) Constructor
+## NodeServerStepContext\(int, Guid, string, IReadOnlyDictionary\<string,List\<string\>\>, bool, string\) Constructor
 
 Initializes a new instance of the [NodeServerStepContext](DiGi.Node.WebAPI.Classes.md#DiGi.Node.WebAPI.Classes.NodeServerStepContext 'DiGi\.Node\.WebAPI\.Classes\.NodeServerStepContext') class\.
 
 ```csharp
-public NodeServerStepContext(int userId, System.Guid workflowId, string parametersJson, System.Collections.Generic.IReadOnlyDictionary<string,System.Collections.Generic.List<string>> inputs, bool isTrial=false);
+public NodeServerStepContext(int userId, System.Guid workflowId, string parametersJson, System.Collections.Generic.IReadOnlyDictionary<string,System.Collections.Generic.List<string>> inputs, bool isTrial=false, string? stepId=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Classes.NodeServerStepContext.NodeServerStepContext(int,System.Guid,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool).userId'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepContext.NodeServerStepContext(int,System.Guid,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool,string).userId'></a>
 
 `userId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The account that owns the workflow\. A step reads and writes only what this account may\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeServerStepContext.NodeServerStepContext(int,System.Guid,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool).workflowId'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepContext.NodeServerStepContext(int,System.Guid,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool,string).workflowId'></a>
 
 `workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
 
 The workflow\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeServerStepContext.NodeServerStepContext(int,System.Guid,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool).parametersJson'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepContext.NodeServerStepContext(int,System.Guid,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool,string).parametersJson'></a>
 
 `parametersJson` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The parameters of the step\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeServerStepContext.NodeServerStepContext(int,System.Guid,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool).inputs'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepContext.NodeServerStepContext(int,System.Guid,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool,string).inputs'></a>
 
 `inputs` [System\.Collections\.Generic\.IReadOnlyDictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')
 
 The ids of the artifacts of each input, in their order\.
 
-<a name='DiGi.Node.WebAPI.Classes.NodeServerStepContext.NodeServerStepContext(int,System.Guid,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool).isTrial'></a>
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepContext.NodeServerStepContext(int,System.Guid,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool,string).isTrial'></a>
 
 `isTrial` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 True for a trial run \(25 §3\.3\): a source gives a few elements and nothing is written to shared data\.
+
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepContext.NodeServerStepContext(int,System.Guid,string,System.Collections.Generic.IReadOnlyDictionary_string,System.Collections.Generic.List_string__,bool,string).stepId'></a>
+
+`stepId` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The id of the step in its workflow, or null when it is not known\.
 ### Properties
 
 <a name='DiGi.Node.WebAPI.Classes.NodeServerStepContext.Inputs'></a>
@@ -4962,6 +4968,19 @@ Gets the parameters of the step\.
 
 ```csharp
 public string ParametersJson { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.WebAPI.Classes.NodeServerStepContext.StepId'></a>
+
+## NodeServerStepContext\.StepId Property
+
+Gets the id of the step in its workflow, or null when it is not known\.
+
+```csharp
+public string? StepId { get; }
 ```
 
 #### Property Value

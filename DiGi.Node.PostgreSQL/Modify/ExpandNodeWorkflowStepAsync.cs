@@ -15,7 +15,7 @@ namespace DiGi.Node.PostgreSQL
     public static partial class Modify
     {
         /// <summary>
-        /// Makes the jobs of a step whose producers all succeeded (18 §5.2–5.4): one for each batch of its map, or one for a step without a map. A job whose result an earlier run of the account made already is stored as finished with that result.
+        /// Makes the jobs of a step whose producers all succeeded (18 §5.2–5.4): one for each batch of its map, or one for a step without a map. A job whose result an earlier run of the account made already is stored as finished with that result, unless the check of the server rejected a run with it.
         /// <para>Every limit is checked before anything is written, so a step that cannot run leaves no job. Call it inside a transaction that holds the lock of the account and the row of the workflow.</para>
         /// </summary>
         /// <param name="npgsqlConnection">The open connection, inside a transaction.</param>
@@ -167,7 +167,8 @@ namespace DiGi.Node.PostgreSQL
                 jobs.Add((Guid.NewGuid(), new NodeStepRequest(parametersJson_Step, nodeStepRequestInputs).ToJsonObject()!.ToJsonString(), memoKey, [.. dictionary_Input.Values.SelectMany(x => x).Distinct(StringComparer.Ordinal)], isMap ? i * batchSize : null, isMap ? nodeArtifactItems_Batch.Count : 1));
             }
 
-            // Results of earlier runs. Their references are renewed below, in the same transaction, so nothing deletes them in between.
+            // Results of earlier runs. When the check of the server rejected a run, no result it had is taken over: also not the one a copy in it came from, nor those of its other machines, because only a sample was checked.
+            // Their references are renewed below, in the same transaction, so nothing deletes them in between.
             Dictionary<string, (Guid Id, string[] Sha256s)> dictionary_Memo = new(StringComparer.Ordinal);
             string[] memoKeys = [.. jobs.Select(x => x.MemoKey).OfType<string>().Distinct(StringComparer.Ordinal)];
             if (memoKeys.Length > 0)
@@ -179,6 +180,10 @@ namespace DiGi.Node.PostgreSQL
                       AND NOT EXISTS (
                         SELECT 1 FROM unnest(j.output_artifacts) AS o(sha256)
                         WHERE NOT EXISTS (SELECT 1 FROM {Constants.TableName.ArtifactReference} r WHERE r.owner_user_id = @user_id AND r.sha256 = o.sha256))
+                      AND NOT EXISTS (
+                        SELECT 1 FROM {Constants.TableName.Job} k JOIN {Constants.TableName.Workflow} w ON w.id = k.workflow_id
+                        WHERE k.user_id = @user_id AND k.memo_key = j.memo_key AND k.status = 10
+                          AND w.reason = {(int)NodeJobReason.ResultMismatch} AND w.finished_at >= COALESCE(j.reused_at, j.finished_at))
                     ORDER BY j.memo_key, j.finished_at DESC;";
 
                 await using NpgsqlCommand npgsqlCommand = new(commandText_Memo, npgsqlConnection);

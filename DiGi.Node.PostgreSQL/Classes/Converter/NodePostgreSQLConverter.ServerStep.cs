@@ -37,6 +37,19 @@ namespace DiGi.Node.PostgreSQL.Classes
             return await DiGi.Node.PostgreSQL.Query.NodeWorkflowStepArtifactsAsync(npgsqlConnection, workflowId, packageName, commandTimeout, cancellationToken);
         }
 
+        /// <inheritdoc cref="Query.HasNodeWorkflowMapQuotaAsync(NpgsqlConnection?, Guid, string?, long, int, CancellationToken)"/>
+        public async Task<bool?> HasNodeWorkflowMapQuotaAsync(Guid workflowId, string? binding, long elementCount, int commandTimeout = 30, CancellationToken cancellationToken = default)
+        {
+            await using NpgsqlConnection? npgsqlConnection = DiGi.PostgreSQL.Create.NpgsqlConnection(ConnectionData);
+            if (npgsqlConnection is null)
+            {
+                return null;
+            }
+
+            await npgsqlConnection.OpenAsync(cancellationToken);
+            return await DiGi.Node.PostgreSQL.Query.HasNodeWorkflowMapQuotaAsync(npgsqlConnection, workflowId, binding, elementCount, commandTimeout, cancellationToken);
+        }
+
         /// <inheritdoc cref="Modify.SetNodeDisputeAsync(NpgsqlConnection?, Guid, Guid, Guid, JsonObject?, int, CancellationToken)"/>
         public async Task<NodeDisputeResult> SetNodeDisputeAsync(Guid nodeId, Guid jobId, Guid workflowId, JsonObject? jsonObject_Evidence, int commandTimeout = 30, CancellationToken cancellationToken = default)
         {

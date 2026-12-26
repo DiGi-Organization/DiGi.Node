@@ -179,7 +179,7 @@ namespace DiGi.Node.WebAPI.Classes
         {
             List<double> radii = buildingSolarRadiationSolveOptions.Radii.SolarSolveRadii() ?? [];
             Dictionary<string, BuildingSolarRadiationTileBuilding> buildings = Buildings(buildingSolarRadiationTile);
-            Dictionary<string, HashSet<string>> receivers = new(StringComparer.Ordinal);
+            Dictionary<string, Dictionary<string, Geometry.Spatial.Classes.Vector3D>?> receivers = new(StringComparer.Ordinal);
             int countyId = buildingSolarRadiationTile.CountyId;
 
             long result = 0;
@@ -196,18 +196,14 @@ namespace DiGi.Node.WebAPI.Classes
                     continue;
                 }
 
-                if (!receivers.TryGetValue(reference, out HashSet<string>? surfaceReferences))
+                if (!receivers.TryGetValue(reference, out Dictionary<string, Geometry.Spatial.Classes.Vector3D>? normals))
                 {
-                    surfaceReferences = building.GetBuildingModel(true).TryPrepareSolarReceiver(buildingSolarRadiationSolveOptions.ReceiverCountMax, radii[^1], out Dictionary<string, Geometry.Spatial.Classes.Vector3D>? normals, out _, out _, out _)
-                        ? [.. normals!.Keys]
-                        : [];
-                    receivers[reference] = surfaceReferences;
+                    // Null for a building that cannot be solved, so no result of it is valid.
+                    building.GetBuildingModel(true).TryPrepareSolarReceiver(buildingSolarRadiationSolveOptions.ReceiverCountMax, radii[^1], out normals, out _, out _, out _);
+                    receivers[reference] = normals;
                 }
 
-                List<SurfaceSolarRadiation> surfaceSolarRadiations = buildingSolarRadiationResult.SurfaceSolarRadiations ?? [];
-                HashSet<string> surfaceReferences_Result = new(StringComparer.Ordinal);
-                if (surfaceSolarRadiations.Count == 0
-                    || !surfaceSolarRadiations.TrueForAll(x => x.IsNodeSolarSurfaceValid() && surfaceReferences.Contains(x.Reference!) && surfaceReferences_Result.Add(x.Reference!))
+                if (!buildingSolarRadiationResult.SurfaceSolarRadiations.IsNodeSolarSurfaceSetValid(normals)
                     || !keys.Add((countyId, reference, buildingSolarRadiationResult.Radius)))
                 {
                     result++;

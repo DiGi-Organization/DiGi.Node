@@ -124,7 +124,7 @@ namespace DiGi.Node.WebAPI.Classes
             bool isStopped = false;
             if (nodeJobReason == NodeJobReason.Undefined)
             {
-                NodeServerStepContext nodeServerStepContext = new(nodeServerStepStartResult.UserId, workflowId, nodeServerStepStartResult.ParametersJson, nodeServerStepStartResult.Inputs, nodeServerStepStartResult.IsTrial);
+                NodeServerStepContext nodeServerStepContext = new(nodeServerStepStartResult.UserId, workflowId, nodeServerStepStartResult.ParametersJson, nodeServerStepStartResult.Inputs, nodeServerStepStartResult.IsTrial, stepId);
                 (nodeServerStepResult, nodeJobReason, isStopped) = await RunAsync(x => nodeServerStep.ExecuteAsync(nodeServerStepContext, x), nodeServerStep.Timeout, workflowId, stoppingToken);
                 if (!isStopped)
                 {

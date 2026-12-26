@@ -2983,7 +2983,7 @@ The status, the reason and the machines that run a cancelled job\.
 
 ## Modify\.ExpandNodeWorkflowStepAsync\(this NpgsqlConnection, NodeWorkflowRun, NodeWorkflowStep, NodePackage, NodeWorkflowFiles, List\<NodeSettingResult\>, Func\<PackageManifest,NodeJobTarget,List\<Guid\>\>, Nullable\<int\>, int, CancellationToken\) Method
 
-Makes the jobs of a step whose producers all succeeded \(18 §5\.2–5\.4\): one for each batch of its map, or one for a step without a map\. A job whose result an earlier run of the account made already is stored as finished with that result\.
+Makes the jobs of a step whose producers all succeeded \(18 §5\.2–5\.4\): one for each batch of its map, or one for a step without a map\. A job whose result an earlier run of the account made already is stored as finished with that result, unless the check of the server rejected a run with it\.
 
 Every limit is checked before anything is written, so a step that cannot run leaves no job. Call it inside a transaction that holds the lock of the account and the row of the workflow.
 
@@ -6632,6 +6632,59 @@ The cancellation token\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the history of the job holds that claim of that machine; false when not, when an identifier is empty, when the table is missing, or without a connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.HasNodeWorkflowMapQuotaAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,long,int,System.Threading.CancellationToken)'></a>
+
+## Query\.HasNodeWorkflowMapQuotaAsync\(this NpgsqlConnection, Guid, string, long, int, CancellationToken\) Method
+
+Tells whether the account can still store what the steps that map over an output will reserve, before the elements of that output are made \(18 §4\.3\)\.
+
+It refuses only what [ExpandNodeWorkflowStepAsync\(this NpgsqlConnection, NodeWorkflowRun, NodeWorkflowStep, NodePackage, NodeWorkflowFiles, List&lt;NodeSettingResult&gt;, Func&lt;PackageManifest,NodeJobTarget,List&lt;Guid&gt;&gt;, Nullable&lt;int&gt;, int, CancellationToken\)](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Modify.ExpandNodeWorkflowStepAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Classes.NodeWorkflowStep,DiGi.Node.Classes.NodePackage,DiGi.Node.PostgreSQL.Classes.NodeWorkflowFiles,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,System.Func_DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Collections.Generic.List_System.Guid__,System.Nullable_int_,int,System.Threading.CancellationToken) 'DiGi\.Node\.PostgreSQL\.Modify\.ExpandNodeWorkflowStepAsync\(this Npgsql\.NpgsqlConnection, DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowRun, DiGi\.Node\.Classes\.NodeWorkflowStep, DiGi\.Node\.Classes\.NodePackage, DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowFiles, System\.Collections\.Generic\.List\<DiGi\.Node\.Classes\.NodeSettingResult\>, System\.Func\<DiGi\.Node\.Classes\.PackageManifest,DiGi\.Node\.Enums\.NodeJobTarget,System\.Collections\.Generic\.List\<System\.Guid\>\>, System\.Nullable\<int\>, int, System\.Threading\.CancellationToken\)') would refuse too: every result of the same package that the account has may be taken over and needs no space, so all of them are subtracted. That method decides in the end.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Nullable<bool>> HasNodeWorkflowMapQuotaAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Guid workflowId, string? binding, long elementCount, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Query.HasNodeWorkflowMapQuotaAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,long,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Query.HasNodeWorkflowMapQuotaAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,long,int,System.Threading.CancellationToken).workflowId'></a>
+
+`workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Query.HasNodeWorkflowMapQuotaAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,long,int,System.Threading.CancellationToken).binding'></a>
+
+`binding` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The output, as a map names it: `step.output`\.
+
+<a name='DiGi.Node.PostgreSQL.Query.HasNodeWorkflowMapQuotaAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,long,int,System.Threading.CancellationToken).elementCount'></a>
+
+`elementCount` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of elements the output will have\.
+
+<a name='DiGi.Node.PostgreSQL.Query.HasNodeWorkflowMapQuotaAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,long,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Query.HasNodeWorkflowMapQuotaAsync(thisNpgsql.NpgsqlConnection,System.Guid,string,long,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+False when it does not fit; true when it does or when nothing maps over the output; null when it could not be read\.
 
 <a name='DiGi.Node.PostgreSQL.Query.IsNodeAiLimitReachedAsync(thisNpgsql.NpgsqlConnection,int,DiGi.Node.PostgreSQL.Classes.NodeAiRun,DiGi.Node.Classes.NodePermissionSettings,bool,bool,bool,int,System.Threading.CancellationToken)'></a>
 

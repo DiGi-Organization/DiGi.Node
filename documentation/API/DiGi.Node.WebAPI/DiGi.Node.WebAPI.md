@@ -1622,6 +1622,41 @@ The limits\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True when nothing of the batch may be written\.
 
+<a name='DiGi.Node.WebAPI.Query.IsNodeSolarSurfaceSetValid(thisSystem.Collections.Generic.IReadOnlyCollection_DiGi.GIS.Classes.SurfaceSolarRadiation_,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Geometry.Spatial.Classes.Vector3D_,double)'></a>
+
+## Query\.IsNodeSolarSurfaceSetValid\(this IReadOnlyCollection\<SurfaceSolarRadiation\>, IReadOnlyDictionary\<string,Vector3D\>, double\) Method
+
+Tells whether a machine sent exactly the surfaces of a building that the server's own model has \(07 §6\.2\): each of them once, with possible values and facing where the model says, and none missing\.
+
+It holds for every result, not only for the sample the server solves again: a missing surface or a wrong direction would falsify the sums of the building and its statistics by direction.
+
+```csharp
+public static bool IsNodeSolarSurfaceSetValid(this System.Collections.Generic.IReadOnlyCollection<DiGi.GIS.Classes.SurfaceSolarRadiation>? surfaceSolarRadiations, System.Collections.Generic.IReadOnlyDictionary<string,DiGi.Geometry.Spatial.Classes.Vector3D>? normals, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Query.IsNodeSolarSurfaceSetValid(thisSystem.Collections.Generic.IReadOnlyCollection_DiGi.GIS.Classes.SurfaceSolarRadiation_,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Geometry.Spatial.Classes.Vector3D_,double).surfaceSolarRadiations'></a>
+
+`surfaceSolarRadiations` [System\.Collections\.Generic\.IReadOnlyCollection&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlycollection-1 'System\.Collections\.Generic\.IReadOnlyCollection\`1')[DiGi\.GIS\.Classes\.SurfaceSolarRadiation](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.surfacesolarradiation 'DiGi\.GIS\.Classes\.SurfaceSolarRadiation')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlycollection-1 'System\.Collections\.Generic\.IReadOnlyCollection\`1')
+
+The surfaces the machine sent\.
+
+<a name='DiGi.Node.WebAPI.Query.IsNodeSolarSurfaceSetValid(thisSystem.Collections.Generic.IReadOnlyCollection_DiGi.GIS.Classes.SurfaceSolarRadiation_,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Geometry.Spatial.Classes.Vector3D_,double).normals'></a>
+
+`normals` [System\.Collections\.Generic\.IReadOnlyDictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[DiGi\.Geometry\.Spatial\.Classes\.Vector3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.vector3d 'DiGi\.Geometry\.Spatial\.Classes\.Vector3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')
+
+The outward unit normal of each receiving surface of the server's model, by its reference\.
+
+<a name='DiGi.Node.WebAPI.Query.IsNodeSolarSurfaceSetValid(thisSystem.Collections.Generic.IReadOnlyCollection_DiGi.GIS.Classes.SurfaceSolarRadiation_,System.Collections.Generic.IReadOnlyDictionary_string,DiGi.Geometry.Spatial.Classes.Vector3D_,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The largest difference of a coordinate of a normal\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the surfaces are those of the model; false also for a model without receiving surfaces\.
+
 <a name='DiGi.Node.WebAPI.Query.IsNodeSolarSurfaceValid(thisDiGi.GIS.Classes.SurfaceSolarRadiation)'></a>
 
 ## Query\.IsNodeSolarSurfaceValid\(this SurfaceSolarRadiation\) Method

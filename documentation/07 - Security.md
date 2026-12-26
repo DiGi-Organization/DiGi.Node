@@ -330,6 +330,9 @@ the same limits. **Starting values,** until the measurement below:
 
 - **Shading factors are stored in steps of 1/255** (one byte each), so a smaller difference cannot be seen in them. **As built (DiGi.Node#15):** a difference of one step
   is allowed in up to 1 % of the values, a difference of more than one step is a disagreement. The limits of the table apply to the visibilities as written.
+- **The set of surfaces is checked for every result,** not only for the sample: a result with a missing or unknown surface, or with one that faces another way than in the server's model, is
+  refused and not stored. The 3,024 results of the measurement below (2026-12-26, one processor) all had every surface and the same directions.
+- **After a disagreement** the results of that run are not reused, so "Run again elsewhere" computes them again ([18 §5.4](18%20-%20Workflows%20and%20Artifacts.md#54-memoisation)).
 - **Two limits:** the percentile, taken over all values of a machine's sample, finds small errors everywhere. The hard limit finds one clearly wrong building, also when
   only 5 are checked. One value beyond it is a disagreement (D38).
 - **Where they come from:** the solver's own parity facts (`DiGi.Solar.xUnit`, `ShadingSolverCPU.cs`) found 96 to 100 % of the shading factors equal between a processor

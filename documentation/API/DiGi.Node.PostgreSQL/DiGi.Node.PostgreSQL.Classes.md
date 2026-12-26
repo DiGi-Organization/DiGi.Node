@@ -4060,6 +4060,53 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True when the history of the job holds that claim of that machine; false when not, or without a connection\.
 
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.HasNodeWorkflowMapQuotaAsync(System.Guid,string,long,int,System.Threading.CancellationToken)'></a>
+
+## NodePostgreSQLConverter\.HasNodeWorkflowMapQuotaAsync\(Guid, string, long, int, CancellationToken\) Method
+
+Tells whether the account can still store what the steps that map over an output will reserve, before the elements of that output are made \(18 §4\.3\)\.
+
+It refuses only what [ExpandNodeWorkflowStepAsync\(this NpgsqlConnection, NodeWorkflowRun, NodeWorkflowStep, NodePackage, NodeWorkflowFiles, List&lt;NodeSettingResult&gt;, Func&lt;PackageManifest,NodeJobTarget,List&lt;Guid&gt;&gt;, Nullable&lt;int&gt;, int, CancellationToken\)](DiGi.Node.PostgreSQL.md#DiGi.Node.PostgreSQL.Modify.ExpandNodeWorkflowStepAsync(thisNpgsql.NpgsqlConnection,DiGi.Node.PostgreSQL.Classes.NodeWorkflowRun,DiGi.Node.Classes.NodeWorkflowStep,DiGi.Node.Classes.NodePackage,DiGi.Node.PostgreSQL.Classes.NodeWorkflowFiles,System.Collections.Generic.List_DiGi.Node.Classes.NodeSettingResult_,System.Func_DiGi.Node.Classes.PackageManifest,DiGi.Node.Enums.NodeJobTarget,System.Collections.Generic.List_System.Guid__,System.Nullable_int_,int,System.Threading.CancellationToken) 'DiGi\.Node\.PostgreSQL\.Modify\.ExpandNodeWorkflowStepAsync\(this Npgsql\.NpgsqlConnection, DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowRun, DiGi\.Node\.Classes\.NodeWorkflowStep, DiGi\.Node\.Classes\.NodePackage, DiGi\.Node\.PostgreSQL\.Classes\.NodeWorkflowFiles, System\.Collections\.Generic\.List\<DiGi\.Node\.Classes\.NodeSettingResult\>, System\.Func\<DiGi\.Node\.Classes\.PackageManifest,DiGi\.Node\.Enums\.NodeJobTarget,System\.Collections\.Generic\.List\<System\.Guid\>\>, System\.Nullable\<int\>, int, System\.Threading\.CancellationToken\)') would refuse too: every result of the same package that the account has may be taken over and needs no space, so all of them are subtracted. That method decides in the end.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<bool>> HasNodeWorkflowMapQuotaAsync(System.Guid workflowId, string? binding, long elementCount, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.HasNodeWorkflowMapQuotaAsync(System.Guid,string,long,int,System.Threading.CancellationToken).workflowId'></a>
+
+`workflowId` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The workflow\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.HasNodeWorkflowMapQuotaAsync(System.Guid,string,long,int,System.Threading.CancellationToken).binding'></a>
+
+`binding` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The output, as a map names it: `step.output`\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.HasNodeWorkflowMapQuotaAsync(System.Guid,string,long,int,System.Threading.CancellationToken).elementCount'></a>
+
+`elementCount` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of elements the output will have\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.HasNodeWorkflowMapQuotaAsync(System.Guid,string,long,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of a command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.HasNodeWorkflowMapQuotaAsync(System.Guid,string,long,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+False when it does not fit; true when it does or when nothing maps over the output; null when it could not be read\.
+
 <a name='DiGi.Node.PostgreSQL.Classes.NodePostgreSQLConverter.InsertNodeArtifactUploadAsync(DiGi.Node.PostgreSQL.Classes.NodeArtifactUpload,long,bool,int,System.Threading.CancellationToken)'></a>
 
 ## NodePostgreSQLConverter\.InsertNodeArtifactUploadAsync\(NodeArtifactUpload, long, bool, int, CancellationToken\) Method

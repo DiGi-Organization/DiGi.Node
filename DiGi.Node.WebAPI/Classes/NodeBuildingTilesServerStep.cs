@@ -144,6 +144,13 @@ namespace DiGi.Node.WebAPI.Classes
                 return new NodeServerStepResult(NodeJobReason.FanOutLimitExceeded);
             }
 
+            // So would the space its jobs reserve. An answer that cannot be had stops nothing: the map checks it again.
+            if (nodeServerStepContext.StepId is string stepId && await nodePostgreSQLConverter.HasNodeWorkflowMapQuotaAsync(nodeServerStepContext.WorkflowId, $"{stepId}.{name}", tiles.Count, cancellationToken: cancellationToken) == false)
+            {
+                Serilog.Modify.Log(Serilog.Enums.LogEventLevel.Warning, "{Type}: the jobs over the {TileCount} tiles of workflow {WorkflowId} would reserve more than the account may store", nameof(NodeBuildingTilesServerStep), tiles.Count, nodeServerStepContext.WorkflowId);
+                return new NodeServerStepResult(NodeJobReason.QuotaExceeded);
+            }
+
             int ePWFileId = ePWFileIds.Min;
             EPWFile ePWFile = await ePWFilePostgreSQLConverter.GetEPWFileByIdAsync(ePWFileId, cancellationToken: cancellationToken) ?? throw new InvalidOperationException("The weather file could not be read.");
             Dictionary<int, string?> contentHashes_EPWFile = new() { [ePWFileId] = ePWFile.ToJsonObject().CanonicalContentHash() };

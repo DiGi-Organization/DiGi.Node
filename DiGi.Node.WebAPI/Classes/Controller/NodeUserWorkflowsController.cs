@@ -764,7 +764,8 @@ namespace DiGi.Node.WebAPI.Classes
                 return nodeErrorContentResult;
             }
 
-            if ((await nodePostgreSQLConverter.NodeWorkflowDetailsResultAsync(id, nodeUser.UserId, cancellationToken: cancellationToken))?.NodeWorkflow is not NodeWorkflowResult nodeWorkflowResult)
+            NodeWorkflowDetailsResult? nodeWorkflowDetailsResult = await nodePostgreSQLConverter.NodeWorkflowDetailsResultAsync(id, nodeUser.UserId, cancellationToken: cancellationToken);
+            if (nodeWorkflowDetailsResult?.NodeWorkflow is not NodeWorkflowResult nodeWorkflowResult)
             {
                 return NotFoundWorkflow();
             }
@@ -791,8 +792,8 @@ namespace DiGi.Node.WebAPI.Classes
                 }
             }
 
-            // As when it was started: only a run with a storing step changes shared data, and a trial never does.
-            bool isSharedData = !nodeWorkflowResult.IsTrial && packageManifests.Any(x => x.Name == DiGi.Node.Constants.ServerStep.GISStoreSolarRadiation)
+            // As when it was started: only a run with a storing step changes shared data, and a trial never does. The steps name it: a step of the server has no stored script, so it is not among the manifests.
+            bool isSharedData = !nodeWorkflowResult.IsTrial && nodeWorkflowDetailsResult.Steps?.Exists(x => x.PackageName == DiGi.Node.Constants.ServerStep.GISStoreSolarRadiation) == true
                 && await userDirectory.IsSharedDataWriterAsync(nodeUser.UserId, cancellationToken: cancellationToken);
             NodeAiRun nodeAiRun = NodeAiRunOf(DiGi.Node.Enums.NodeJobCreator.Assistant, null, null, nodeJobTarget, nodeId, packageManifests, nodeUserMachineResults, false);
 
