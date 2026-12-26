@@ -2710,22 +2710,28 @@ The settings as they count\.
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Node\.Classes\.NodeSettingResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingresult 'DiGi\.Node\.Classes\.NodeSettingResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 The settings with a stored level, in their order, or null for no settings\.
 
-<a name='DiGi.Node.WebAPI.Query.NodeSolarSampleCount(int)'></a>
+<a name='DiGi.Node.WebAPI.Query.NodeSolarSampleCount(int,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingResult_)'></a>
 
-## Query\.NodeSolarSampleCount\(int\) Method
+## Query\.NodeSolarSampleCount\(int, IEnumerable\<NodeSettingResult\>\) Method
 
-Gets how many buildings of a machine the server solves again: 2 % of them, at least 5, and all of them when there are fewer \(07 §6, D38\)\.
+Gets how many buildings of a machine the server solves again \(07 §6, D38\): the share of `results.spotCheckPercent`, at least `results.spotCheckMinimum`, and all of them when there are fewer\.
 
 ```csharp
-public static int NodeSolarSampleCount(int buildingCount);
+public static int NodeSolarSampleCount(int buildingCount, System.Collections.Generic.IEnumerable<DiGi.Node.Classes.NodeSettingResult>? nodeSettingResults=null);
 ```
 #### Parameters
 
-<a name='DiGi.Node.WebAPI.Query.NodeSolarSampleCount(int).buildingCount'></a>
+<a name='DiGi.Node.WebAPI.Query.NodeSolarSampleCount(int,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingResult_).buildingCount'></a>
 
 `buildingCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of buildings of the machine in the batch\.
+
+<a name='DiGi.Node.WebAPI.Query.NodeSolarSampleCount(int,System.Collections.Generic.IEnumerable_DiGi.Node.Classes.NodeSettingResult_).nodeSettingResults'></a>
+
+`nodeSettingResults` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Node\.Classes\.NodeSettingResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodesettingresult 'DiGi\.Node\.Classes\.NodeSettingResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The settings that count; one that is missing, or null when they could not be read, gives its default: 2 % and 5 buildings, which are also the least the operator can set\.
 
 #### Returns
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')  

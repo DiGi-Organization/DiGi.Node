@@ -39,7 +39,12 @@ event model.
 Severity: **Info** goes to the feed only. **Notice** also goes to the tray and to e-mail when chosen. **Warning**
 raises the bell and the tray. **Security** raises the bell and the tray, stays pinned in the bell until read, sends e-mail once e-mail is on (D40),
 and cannot be muted.
-**Decision** means the user must act; it shows a banner until resolved.
+**Decision** means the user must act; it shows a banner until resolved. A request of an AI model is resolved at once by the user's answer, and within a minute when it ended another way:
+its time ran out, it was cancelled, or the operator stopped it. A resolved decision is not mailed and is deleted with the other events.
+
+**Not built yet:** the catalogue is the design, and these events are never written: a pairing from a new country, a machine renamed, an update available or required, a machine
+updated, the sandbox check failed, the specification changed, and the key list not refreshed. The page and the tray still show the state of the machine itself. No event compares countries: a renewed key and the
+first use of a token from a new country are not told apart either. A renewed key is a Notice, and a key that moved from the TPM to software storage a Warning.
 
 "Who is told": **C** the job's creator, **O** every owner of the machine (co-owners included, D53), **M** the member concerned, **I** an invitee.
 

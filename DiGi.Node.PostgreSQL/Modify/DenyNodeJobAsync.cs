@@ -56,6 +56,7 @@ namespace DiGi.Node.PostgreSQL
             }
 
             await npgsqlConnection.InsertNodeJobEventAsync([jobId], NodeEventType.JobCanceled, NodeEventSeverity.Notice, NodeEventActor.User, commandTimeout, cancellationToken);
+            await npgsqlConnection.ResolveNodeDecisionsAsync([userId], commandTimeout, cancellationToken);
             await npgsqlTransaction.CommitAsync(cancellationToken);
 
             return NodeAiOutcome.Done;

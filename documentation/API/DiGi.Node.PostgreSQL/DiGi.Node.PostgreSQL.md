@@ -4588,6 +4588,47 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[NodeSettingChangeResult](DiGi.Node.PostgreSQL.Classes.md#DiGi.Node.PostgreSQL.Classes.NodeSettingChangeResult 'DiGi\.Node\.PostgreSQL\.Classes\.NodeSettingChangeResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 What became of the change\.
 
+<a name='DiGi.Node.PostgreSQL.Modify.ResolveNodeDecisionsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken)'></a>
+
+## Modify\.ResolveNodeDecisionsAsync\(this NpgsqlConnection, IEnumerable\<int\>, int, CancellationToken\) Method
+
+Closes the decisions about requests of AI models that no longer wait \(17 §2\), whatever ended them: the answer of the user, the time, a cancel or the operator\. From then on they are not pinned, not mailed and are deleted with the other events \(05 §5\)\.
+
+The answer of the user calls it in its own transaction, so the bell is right at once; the sweep of each minute does the rest.
+
+```csharp
+public static System.Threading.Tasks.Task<int> ResolveNodeDecisionsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, System.Collections.Generic.IEnumerable<int>? userIds, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Node.PostgreSQL.Modify.ResolveNodeDecisionsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.ResolveNodeDecisionsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).userIds'></a>
+
+`userIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+Only these accounts, or null for all\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.ResolveNodeDecisionsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout of the command in seconds\.
+
+<a name='DiGi.Node.PostgreSQL.Modify.ResolveNodeDecisionsAsync(thisNpgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The number of decisions closed, or \-1 without a connection\.
+
 <a name='DiGi.Node.PostgreSQL.Modify.ResumeNodeJobAsync(thisNpgsql.NpgsqlConnection,System.Guid,System.Guid,System.Guid,bool,string,int,System.Threading.CancellationToken)'></a>
 
 ## Modify\.ResumeNodeJobAsync\(this NpgsqlConnection, Guid, Guid, Guid, bool, string, int, CancellationToken\) Method
@@ -5980,7 +6021,7 @@ The number of workflows cancelled, or \-1 without a connection\.
 ## Modify\.SweepNodeAiAsync\(this NpgsqlConnection, IEnumerable\<int\>, IReadOnlyList\<NodeAccessToken\>, int, int, CancellationToken\) Method
 
 The minute's work of the AI permissions beside the jobs \(19 §5 and §7, 17 §3\.4\): ends the waiting workflows nobody
-answered in time; for the tokens that are no longer active, ends their waiting requests and removes their permissions;
+answered in time; closes the decisions about requests that no longer wait; for the tokens that are no longer active, ends their waiting requests and removes their permissions;
 and tells the owner once, with a Security event, about each token with a node scope that was created\. The tokens are
 only told apart when they were read: with none to compare, nothing is ended\.
 
@@ -9426,7 +9467,7 @@ The pairing request, or null when there is none, when the code is blank, when th
 
 ## Query\.NodePendingMailEventsAsync\(this NpgsqlConnection, int, int, CancellationToken\) Method
 
-Reads the events of the last 24 hours that no mail sender has taken yet and that may be mailed \(severity Notice and above\), per account, oldest first \(17 §7\.2\)\. Older ones are never mailed\.
+Reads the events of the last 24 hours that no mail sender has taken yet and that may be mailed \(severity Notice and above\), per account, oldest first \(17 §7\.2\)\. Older ones are never mailed, and neither is a decision that was answered first\.
 
 ```csharp
 public static System.Threading.Tasks.Task<System.Collections.Generic.List<(DiGi.Node.Classes.NodeUser NodeUser,System.Collections.Generic.List<DiGi.Node.Classes.NodeEvent> NodeEvents)>?> NodePendingMailEventsAsync(this Npgsql.NpgsqlConnection? npgsqlConnection, int limit=1000, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));

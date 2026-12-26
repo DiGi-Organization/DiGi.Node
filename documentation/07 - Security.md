@@ -333,6 +333,7 @@ the same limits. **Starting values,** until the measurement below:
 - **The set of surfaces is checked for every result,** not only for the sample: a result with a missing or unknown surface, or with one that faces another way than in the server's model, is
   refused and not stored. The 3,024 results of the measurement below (2026-12-26, one processor) all had every surface and the same directions.
 - **After a disagreement** the results of that run are not reused, so "Run again elsewhere" computes them again ([18 §5.4](18%20-%20Workflows%20and%20Artifacts.md#54-memoisation)).
+- **The size of the sample** is a setting: `results.spotCheckPercent` and `results.spotCheckMinimum` ([24 §2](24%20-%20Settings.md#2-for-the-superuser)), read when the results are stored. The operator can only raise it above 2 % and 5 buildings.
 - **Two limits:** the percentile, taken over all values of a machine's sample, finds small errors everywhere. The hard limit finds one clearly wrong building, also when
   only 5 are checked. One value beyond it is a disagreement (D38).
 - **Where they come from:** the solver's own parity facts (`DiGi.Solar.xUnit`, `ShadingSolverCPU.cs`) found 96 to 100 % of the shading factors equal between a processor
@@ -360,8 +361,8 @@ Facts: a difference just inside each limit passes and one just outside is reject
 - The operator (anyone with database access) can see each account's machine names and hardware, and could correlate
   them across accounts. The Settings page says what is collected. Revoked nodes are deleted after 30 days ([05 §5](05%20-%20Database.md#5-retention)).
 - The user can always see what is collected, who can see it and for how long ([17 §4.1](17%20-%20User%20Information%20and%20Notifications.md#41-what-digi-node-collects-panel)),
-  and every security-relevant event (new pairing, new country, a `node.*` token created or used from a new country,
-  a pairing code locked) reaches them on every channel and cannot be muted ([17 §3](17%20-%20User%20Information%20and%20Notifications.md#3-event-catalogue)).
+  and every security-relevant event (new pairing, a `node.*` token created, a pairing code locked) reaches them on every channel and cannot be muted ([17 §3](17%20-%20User%20Information%20and%20Notifications.md#3-event-catalogue)).
+  **Not built yet:** the warning about a new country, for a pairing, a key or a token, so it protects nobody today.
 - Stage 3: what the AI provider receives follows `Coding - AI Assistant.md` §9, including the disclosure line. With an own model the provider is the one the user chose from the operator's list, or the user's own computer; the user confirms what goes there, other people's data included (D120, [23 §10](23%20-%20Own%20AI%20Models.md#10-privacy)).
 
 ## 8. Alternatives considered

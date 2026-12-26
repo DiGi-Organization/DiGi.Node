@@ -237,6 +237,32 @@ public const string ArtifactUploadUser = "idx_artifact_upload_user_id";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.Node.PostgreSQL.Constants.IndexName.EventNode'></a>
+
+## IndexName\.EventNode Field
+
+The index `idx_event_node_id_created_at`\.
+
+```csharp
+public const string EventNode = "idx_event_node_id_created_at";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Node.PostgreSQL.Constants.IndexName.EventOpenDecision'></a>
+
+## IndexName\.EventOpenDecision Field
+
+The index `idx_event_open_decision`\.
+
+```csharp
+public const string EventOpenDecision = "idx_event_open_decision";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Node.PostgreSQL.Constants.IndexName.EventRecipient'></a>
 
 ## IndexName\.EventRecipient Field

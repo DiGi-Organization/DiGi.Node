@@ -233,12 +233,14 @@ namespace DiGi.Node.WebAPI.Classes
         // Solves a random sample of the buildings of each machine again and marks the machines that disagree.
         private async Task<bool> IsAgreedAsync(string directory, Guid workflowId, List<NodeSolarBatchItem> nodeSolarBatchItems, NodeSolarTolerances nodeSolarTolerances, CancellationToken cancellationToken)
         {
+            List<NodeSettingResult>? nodeSettingResults = await nodePostgreSQLConverter.NodeSettingResultsAsync(null, cancellationToken: cancellationToken);
+
             // The sample is drawn only now, after the whole batch arrived, so a machine cannot know which buildings are checked.
             Dictionary<NodeSolarBatchItem, HashSet<string>> references_Sample = [];
             foreach (IGrouping<Guid, NodeSolarBatchItem> grouping in nodeSolarBatchItems.GroupBy(x => x.Source.NodeId ?? Guid.Empty))
             {
                 List<(NodeSolarBatchItem NodeSolarBatchItem, string Reference)> buildings = [.. grouping.SelectMany(x => x.Results.Values.Select(y => y.Reference).Distinct(StringComparer.Ordinal).Select(y => (x, y)))];
-                int count = Query.NodeSolarSampleCount(buildings.Count);
+                int count = Query.NodeSolarSampleCount(buildings.Count, nodeSettingResults);
                 for (int i = 0; i < count; i++)
                 {
                     int index = RandomNumberGenerator.GetInt32(i, buildings.Count);
@@ -253,7 +255,7 @@ namespace DiGi.Node.WebAPI.Classes
             }
 
             // Settings that cannot be read give the smallest share, never the largest (24 §7).
-            long percent = (await nodePostgreSQLConverter.NodeSettingResultsAsync(null, cancellationToken: cancellationToken))?.Find(x => x.Key == "steps.cpuPercent")?.Value ?? 5;
+            long percent = nodeSettingResults?.Find(x => x.Key == "steps.cpuPercent")?.Value ?? 5;
             int threadCount = Math.Max(1, (int)(Environment.ProcessorCount * percent / 100));
 
             Dictionary<Guid, (NodeSolarComparison NodeSolarComparison, Guid JobId)> comparisons = [];

@@ -75,8 +75,8 @@ Facts: an artifact and a package whose file was deleted behave as in point 4; th
 From `Coding - PostgreSQL.md` and `Coding - PostgreSQL Distributed Queue Processing.md`; they hold for every method of
 `DiGi.Node.PostgreSQL`:
 - `int commandTimeout = 30` and then `CancellationToken cancellationToken = default` are the last parameters, and both reach
-  every `NpgsqlCommand` and `ReadAsync`. The claim, the heartbeat and the lease renewal pass 10 s, because their caller gives
-  up after 15 s ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)).
+  every `NpgsqlCommand` and `ReadAsync`. The claim, the heartbeat and the lease renewal should pass 10 s, because their caller gives
+  up after 15 s ([16 §7](16%20-%20Interruptions%20and%20Slow%20Networks.md#7-lease-renewal-and-the-worker-during-an-outage-e6e9)). **Not built yet:** they use the 30 s of the default.
 - `await using` for every command, reader and transaction; one open reader per connection.
 - Values are parameters, lists are `= ANY(@array)` in batches of 1,000.
 - The idempotent DDL runs before every method that creates, claims or finishes a job. A **read** of a table that does not exist yet
@@ -178,8 +178,8 @@ so a lost token answer can be repeated
 ### `node.node_session`
 `token_hash text PK` (SHA-256 hex of the `digi_node_…` session token), `node_id uuid NOT NULL` (FK `node.node(id)
 ON DELETE CASCADE`), `key_public_hash text NOT NULL` (which key signed it, so a confirmed rotation can end the old
-key's sessions), `created_at`, `expires_at` (15 minutes). Index `(node_id)`. The sweep deletes expired rows every
-minute; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)).
+key's sessions), `created_at`, `expires_at` (15 minutes). Index `(node_id)`. The daily sweep deletes expired
+rows; a lookup also checks `expires_at` and the node's `revoked_at` ([04 §2.5](04%20-%20Node%20Protocol.md#25-session-tokens-proof-of-possession)).
 
 ### `node.package`
 | Column | Type | Notes |
@@ -277,7 +277,8 @@ display copy `recipient_email` (§1.1), `type smallint` (`NodeEventType`), `seve
 (`uuid NULL`, no FK, so an event outlives what it describes), `data jsonb` (message parameters only, ≤ 4 KiB),
 `created_at`, `read_at`, `resolved_at`, `emailed_at`. Written by the same transaction as the change it records. Indexes:
 `(recipient_user_id, created_at DESC)`; `(recipient_user_id) WHERE read_at IS NULL AND severity >= 3` for the bell;
-`(created_at) WHERE emailed_at IS NULL AND severity >= 2` for the mail sender. `emailed_at` means "handed to the shared
+`(created_at) WHERE emailed_at IS NULL AND severity >= 2` for the mail sender; `(node_id, created_at DESC) WHERE node_id IS NOT NULL` for the heartbeat, which asks for the
+newest event of its machine; `(recipient_user_id) WHERE severity = 4 AND resolved_at IS NULL` for the open decisions. `emailed_at` means "handed to the shared
 mail queue" ([21 §4.1](21%20-%20E-mail%20System.md#41-queue)) or "no mail wanted by the preferences"; that queue knows whether it was delivered.
 
 ### `node.notification_preference`
@@ -377,7 +378,7 @@ stateDiagram-v2
 `NodeJobStatus` values (stored as `smallint`, added and never renumbered once deployed): `Undefined = 0` (never
 stored), `Queued = 1`, `Claimed = 2`, `Running = 3`, `CancelRequested = 4`, `Interrupted = 5`, `AwaitingApproval = 6` (D61, never claimable), `Succeeded = 10`,
 `Failed = 11`, `Canceled = 12`, `Expired = 13`. `Undefined` comes first, as `Coding - General.md` §2 (Enums) requires;
-nothing is deployed yet, so the stage-0 numbering that started at `Queued = 0` is replaced, not migrated. Terminal
+nothing was deployed when this was decided, so the stage-0 numbering that started at `Queued = 0` was replaced, not migrated. Terminal
 states are ≥ 10, so "active" is the sargable `status < 10`. The rules for `Interrupted` are in
 [16 §3](16%20-%20Interruptions%20and%20Slow%20Networks.md#3-job-states-with-interruptions).
 

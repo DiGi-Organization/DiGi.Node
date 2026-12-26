@@ -20,6 +20,7 @@ namespace DiGi.Node.WebAPI.Classes
     /// <para>Operator only: the <c>key</c> header of <c>NodeAdmin.json</c> decides, and a user session, a personal access token, a machine session or a job token opens nothing here. The key is not what makes a package trusted: the route checks the signature of a release key over the exact bytes of <c>manifest.json</c>, every file hash and every path, so a stolen operator key uploads nothing a machine would run.</para>
     /// </summary>
     [ApiController]
+    [NodeAdminKey]
     [NodeDatabaseExceptionFilter]
     [ApiExplorerSettings(IgnoreApi = false)]
     [Route("node/admin/packages")]

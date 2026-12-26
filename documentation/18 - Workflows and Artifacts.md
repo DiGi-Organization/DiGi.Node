@@ -304,7 +304,7 @@ separate library or serializer version: the package hash covers the step's closu
 
 ### 5.5 Failure, cancellation and results
 - **Failure policy** per mapped step: `maxFailed`, a whole number of elements (default 0), or `maxFailedPercent` (D101), a share of them, rounded down but
-  at least one; a step sets one of the two. A failed job is retried by the normal `maxAttempts` rule first, except one that hit its own memory limit: that one runs once more with the signed upper limit, if there is one ([25 §2](25%20-%20Runs%20and%20Results.md#2-run-again-with-more-memory-d126), D126).
+  at least one; a step sets one of the two. A job that failed is not tried again: `maxAttempts` counts only the claims of a job whose machine was lost ([16 §5](16%20-%20Interruptions%20and%20Slow%20Networks.md#5-which-jobs-may-run-again)). The exception is a job that hit its own memory limit: it runs once more with the signed upper limit, if there is one ([25 §2](25%20-%20Runs%20and%20Results.md#2-run-again-with-more-memory-d126), D126).
   - **Within the limit** the next step gets the good elements, and the workflow ends as finished with a warning that counts the failed ones.
   - **Beyond it** the cause is probably general, so the workflow fails at once, its waiting jobs are cancelled and no sink runs. The results that are
     already there become final outputs of the workflow (90 days), so finished work is not lost.

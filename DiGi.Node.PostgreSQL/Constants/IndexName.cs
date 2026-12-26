@@ -111,6 +111,16 @@ namespace DiGi.Node.PostgreSQL.Constants
         public const string EventUnsent = "idx_event_unsent";
 
         /// <summary>
+        /// The index <c>idx_event_node_id_created_at</c>.
+        /// </summary>
+        public const string EventNode = "idx_event_node_id_created_at";
+
+        /// <summary>
+        /// The index <c>idx_event_open_decision</c>.
+        /// </summary>
+        public const string EventOpenDecision = "idx_event_open_decision";
+
+        /// <summary>
         /// The index <c>idx_service_stop_open</c>.
         /// </summary>
         public const string ServiceStopOpen = "idx_service_stop_open";

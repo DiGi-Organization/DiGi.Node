@@ -1,13 +1,14 @@
 # DiGi.Node — Design Documentation
 
-Design of the DiGi.Node system: user machines that run DiGi calculations on behalf of their owner's account. Stage 0
-(this folder) covers design only: requirements, research, the threat model, alternatives and the open questions. No
-code exists yet.
+Design of the DiGi.Node system: user machines that run DiGi calculations on behalf of their owner's account. The folder
+began as the design of stage 0: requirements, research, the threat model, alternatives and the open questions. Most of it is
+built now; a passage "As built" says where the code differs, and "Not built yet" what is missing. The state of the
+project is in the [README of the repository](../README.md), the open work in the [Roadmap](12%20-%20Roadmap.md).
 
 > [!NOTE]
 > Paths in these documents are workspace-relative (`DiGi.Scripting/...` means `<workspace>/DiGi.Scripting/...`).
-> Paths starting with `../../` are written relative to this folder. `documentation/API/` is reserved for the
-> generated API reference (`DefaultDocumentation`), once there is code.
+> Paths starting with `../../` are written relative to this folder. `documentation/API/` holds the
+> generated API reference (`DefaultDocumentation`); it is never edited by hand.
 
 ## Reading order
 | # | Document | What it answers |

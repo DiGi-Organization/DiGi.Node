@@ -43,7 +43,11 @@ namespace DiGi.Node.PostgreSQL
 
                 CREATE INDEX IF NOT EXISTS {Constants.IndexName.EventUnread} ON {Constants.TableName.Event} (recipient_user_id) WHERE read_at IS NULL AND severity >= 3;
 
-                CREATE INDEX IF NOT EXISTS {Constants.IndexName.EventUnsent} ON {Constants.TableName.Event} (created_at) WHERE emailed_at IS NULL AND severity >= 2;";
+                CREATE INDEX IF NOT EXISTS {Constants.IndexName.EventUnsent} ON {Constants.TableName.Event} (created_at) WHERE emailed_at IS NULL AND severity >= 2;
+
+                CREATE INDEX IF NOT EXISTS {Constants.IndexName.EventNode} ON {Constants.TableName.Event} (node_id, created_at DESC) WHERE node_id IS NOT NULL;
+
+                CREATE INDEX IF NOT EXISTS {Constants.IndexName.EventOpenDecision} ON {Constants.TableName.Event} (recipient_user_id) WHERE severity = 4 AND resolved_at IS NULL;";
 
             await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);
             npgsqlCommand.CommandTimeout = commandTimeout;

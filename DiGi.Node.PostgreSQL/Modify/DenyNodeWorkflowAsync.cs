@@ -49,6 +49,7 @@ namespace DiGi.Node.PostgreSQL
                 return NodeAiOutcome.Undefined;
             }
 
+            await npgsqlConnection.ResolveNodeDecisionsAsync([userId], commandTimeout, cancellationToken);
             await npgsqlTransaction.CommitAsync(cancellationToken);
 
             return NodeAiOutcome.Done;

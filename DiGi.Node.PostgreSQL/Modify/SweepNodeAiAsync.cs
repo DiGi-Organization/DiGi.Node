@@ -16,7 +16,7 @@ namespace DiGi.Node.PostgreSQL
     {
         /// <summary>
         /// The minute's work of the AI permissions beside the jobs (19 §5 and §7, 17 §3.4): ends the waiting workflows nobody
-        /// answered in time; for the tokens that are no longer active, ends their waiting requests and removes their permissions;
+        /// answered in time; closes the decisions about requests that no longer wait; for the tokens that are no longer active, ends their waiting requests and removes their permissions;
         /// and tells the owner once, with a Security event, about each token with a node scope that was created. The tokens are
         /// only told apart when they were read: with none to compare, nothing is ended.
         /// </summary>
@@ -77,6 +77,9 @@ namespace DiGi.Node.PostgreSQL
                     expiredCount++;
                 }
             }
+
+            // Requests that end below are closed by the next pass.
+            await npgsqlConnection.ResolveNodeDecisionsAsync(ids, commandTimeout, cancellationToken);
 
             if (nodeAccessTokens is null)
             {

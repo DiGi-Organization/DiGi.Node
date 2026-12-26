@@ -13,7 +13,7 @@ namespace DiGi.Node.PostgreSQL
     public static partial class Query
     {
         /// <summary>
-        /// Reads the events of the last 24 hours that no mail sender has taken yet and that may be mailed (severity Notice and above), per account, oldest first (17 §7.2). Older ones are never mailed.
+        /// Reads the events of the last 24 hours that no mail sender has taken yet and that may be mailed (severity Notice and above), per account, oldest first (17 §7.2). Older ones are never mailed, and neither is a decision that was answered first.
         /// </summary>
         /// <param name="npgsqlConnection">The open connection.</param>
         /// <param name="limit">The most events read.</param>
@@ -29,7 +29,7 @@ namespace DiGi.Node.PostgreSQL
 
             string commandText = $@"
                 SELECT e.*, e.data::text AS data_text FROM {Constants.TableName.Event} e
-                WHERE e.emailed_at IS NULL AND e.severity >= {((int)NodeEventSeverity.Notice).ToString(CultureInfo.InvariantCulture)} AND e.created_at > now() - interval '24 hours'
+                WHERE e.emailed_at IS NULL AND e.resolved_at IS NULL AND e.severity >= {((int)NodeEventSeverity.Notice).ToString(CultureInfo.InvariantCulture)} AND e.created_at > now() - interval '24 hours'
                 ORDER BY e.created_at LIMIT @limit;";
 
             await using NpgsqlCommand npgsqlCommand = new(commandText, npgsqlConnection);

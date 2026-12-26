@@ -67,6 +67,8 @@ namespace DiGi.Node.PostgreSQL
                 "node." + Constants.IndexName.EventRecipient,
                 "node." + Constants.IndexName.EventUnread,
                 "node." + Constants.IndexName.EventUnsent,
+                "node." + Constants.IndexName.EventNode,
+                "node." + Constants.IndexName.EventOpenDecision,
                 "node." + Constants.IndexName.ServiceStopOpen,
                 "node." + Constants.IndexName.AlarmOpen,
                 "node." + Constants.IndexName.AlarmRaised,

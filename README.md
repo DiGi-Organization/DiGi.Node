@@ -12,7 +12,7 @@ This repository holds the shared, UI-free parts:
 | Project | Target | Role |
 |---|---|---|
 | `DiGi.Node` | `netstandard2.0` | Contracts: node, job, package manifest, statuses, progress; `Query`/`Create`/`Modify`/`Convert` (exists) |
-| `DiGi.Node.Runtime` | `netstandard2.0` | The only API a script or package sees: `INodeJobContext` exists; `INodeStep` with typed inputs and outputs is planned |
+| `DiGi.Node.Runtime` | `netstandard2.0` | The only API a script or package sees: `INodeJobContext`, and `INodeStep` with typed inputs and outputs (exists) |
 | `DiGi.Node.PostgreSQL` | `net10.0` | Tables of `node_main`, the claim and transitions of jobs, the sweeps, stops and retention (exists) |
 | `DiGi.Node.WebAPI` | `net10.0` | Web API extension on `api.digiproject.uk`: pairing, heartbeat, jobs, packages, release files; the user's machine list (exists) |
 

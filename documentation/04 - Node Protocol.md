@@ -41,11 +41,12 @@ hand. Where this document and the classes differ, the classes are right.
 - **Publish** (`POST node/admin/packages`): `{ Signature, Content }`, `Content` being the ZIP in Base64. The signed manifest is inside the ZIP.
   `GET node/packages/{sha256}/manifest` answers `{ Manifest, Signature }`.
 - **Run again** (`rerun`): `{ PackageId?, RequestId? }`. A repeated `RequestId` returns the job it already made.
-- **Operator routes:** every route of the table [Operator routes](#operator-routes-d92) exists. Nothing marks a machine as disputed yet: the check of the server is still to be built.
+- **Operator routes:** every route of the table [Operator routes](#operator-routes-d92) exists. The key is checked before the body is read, so a request without it costs no memory (`NodeAdminKeyAttribute`). The step that stores solar results marks a machine as disputed
+  ([07 §6](07%20-%20Security.md#6-result-integrity)).
 - **Counters of §8 per hour or minute,** the code lookups and the pairing lockout live in the memory of the one host process, so a restart starts them again.
 - **Publishing and releases:** the release public key is configuration, committed empty, so publishing is refused until the owner sets it. Without
   `release.json` in `ReleasesDirectory`, `GET node/releases/current` answers 404.
-- **Not built yet:** sharing (access, invitations, hand back from the web), `node/user/ai/…`, approve and deny, models, workflows and the script routes.
+- **Not built yet:** sharing (access, invitations, hand back from the web), the models on a user's own computer and the script routes. Workflows, `node/user/ai/…`, approve and deny exist.
 - **Known limits:** a `canceled` that arrives after the job has returned to `Queued` answers 409 and its activity is not stored; the kill switch does not refuse `resume` of a job the
   machine already holds; the event feed pages forward only (`after`).
 

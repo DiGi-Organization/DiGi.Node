@@ -476,6 +476,42 @@ The token that cancels the request\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 200 with a [DiGi\.Node\.Classes\.NodeAdminJobsResult](https://learn.microsoft.com/en-us/dotnet/api/digi.node.classes.nodeadminjobsresult 'DiGi\.Node\.Classes\.NodeAdminJobsResult'); 400 for a state that is none; 401 without the operator key; 503 when the database does not answer\.
 
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminKeyAttribute'></a>
+
+## NodeAdminKeyAttribute Class
+
+Refuses a request to an operator route without a valid `key` header before its body is read \(`Coding - WebAPI Simple Authorization.md`\)\.
+
+The check inside each action comes only after the body was read and parsed, up to about 70 MB for a package. It stays there, so a controller without this attribute still refuses.
+
+```csharp
+public sealed class NodeAdminKeyAttribute : System.Attribute, Microsoft.AspNetCore.Mvc.Filters.IAuthorizationFilter, Microsoft.AspNetCore.Mvc.Filters.IFilterMetadata
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [System\.Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute 'System\.Attribute') → NodeAdminKeyAttribute
+
+Implements [Microsoft\.AspNetCore\.Mvc\.Filters\.IAuthorizationFilter](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.filters.iauthorizationfilter 'Microsoft\.AspNetCore\.Mvc\.Filters\.IAuthorizationFilter'), [Microsoft\.AspNetCore\.Mvc\.Filters\.IFilterMetadata](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.filters.ifiltermetadata 'Microsoft\.AspNetCore\.Mvc\.Filters\.IFilterMetadata')
+### Methods
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminKeyAttribute.OnAuthorization(Microsoft.AspNetCore.Mvc.Filters.AuthorizationFilterContext)'></a>
+
+## NodeAdminKeyAttribute\.OnAuthorization\(AuthorizationFilterContext\) Method
+
+Answers 401 when the key of the request does not open the operator routes\. The key that was sent is never logged\.
+
+```csharp
+public void OnAuthorization(Microsoft.AspNetCore.Mvc.Filters.AuthorizationFilterContext context);
+```
+#### Parameters
+
+<a name='DiGi.Node.WebAPI.Classes.NodeAdminKeyAttribute.OnAuthorization(Microsoft.AspNetCore.Mvc.Filters.AuthorizationFilterContext).context'></a>
+
+`context` [Microsoft\.AspNetCore\.Mvc\.Filters\.AuthorizationFilterContext](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.filters.authorizationfiltercontext 'Microsoft\.AspNetCore\.Mvc\.Filters\.AuthorizationFilterContext')
+
+The request, before its body is bound\.
+
+Implements [OnAuthorization\(AuthorizationFilterContext\)](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.filters.iauthorizationfilter.onauthorization#microsoft-aspnetcore-mvc-filters-iauthorizationfilter-onauthorization(microsoft-aspnetcore-mvc-filters-authorizationfiltercontext) 'Microsoft\.AspNetCore\.Mvc\.Filters\.IAuthorizationFilter\.OnAuthorization\(Microsoft\.AspNetCore\.Mvc\.Filters\.AuthorizationFilterContext\)')
+
 <a name='DiGi.Node.WebAPI.Classes.NodeAdminNodesController'></a>
 
 ## NodeAdminNodesController Class

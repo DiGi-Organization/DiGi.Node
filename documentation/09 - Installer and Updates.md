@@ -41,8 +41,8 @@ available → restart".
 1. The owner asked for the release and its version (D91).
 2. The newest .NET 10 SDK is installed; `PackNode.ps1` stops otherwise.
 3. `minimumWindowsBuild` is still the oldest build that gets security updates (§6.1).
-4. `BuildAll.ps1`, all facts, and the sandbox facts against the new `publish` folder.
-5. `PackNode.ps1`.
+4. `BuildAll.ps1` and all facts.
+5. `PackNode.ps1`, which builds the `publish` folder anew, then the sandbox facts against that folder. When one fails, the package is not signed.
 6. **The owner** connects the drive of the current key, runs `SignNodeRelease.ps1` and removes the drive. If this release drops the key that signed the server key list, the owner first signs that list anew with the next key (D155).
 7. Install the signed `Setup.exe` over the previous version on a test machine; the self-check passes.
 8. `Deploy.ps1 -NodeRelease`, then `PublishNodeRelease.ps1` on the server. It checks every file first and copies `release.json` last, which makes the server tell every tray.

@@ -13,6 +13,7 @@ namespace DiGi.Node.WebAPI.Classes
     /// <para>Operator only: the <c>key</c> header of <c>NodeAdmin.json</c> decides, and a user session, a personal access token, a machine session or a job token opens nothing here. The route works while the node features are off or stopped, because the operator needs it then. An alarm holds its text and the name of the machine or step, never a job's input, result or log.</para>
     /// </summary>
     [ApiController]
+    [NodeAdminKey]
     [NodeDatabaseExceptionFilter]
     [ApiExplorerSettings(IgnoreApi = false)]
     [Route("node/admin/alarms")]

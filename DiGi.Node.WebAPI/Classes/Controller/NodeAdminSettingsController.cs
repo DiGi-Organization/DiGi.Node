@@ -16,6 +16,7 @@ namespace DiGi.Node.WebAPI.Classes
     /// <para>Operator only: the <c>key</c> header of <c>NodeAdmin.json</c> decides, and a user session, a personal access token or a machine session opens nothing here. They work while the node features are off or stopped, because the operator needs them then.</para>
     /// </summary>
     [ApiController]
+    [NodeAdminKey]
     [NodeDatabaseExceptionFilter]
     [ApiExplorerSettings(IgnoreApi = false)]
     [Route("node/admin/settings")]

@@ -57,7 +57,8 @@ namespace DiGi.Node.PostgreSQL
             bool sharedData = false;
             if (nodeAiRun.ChangesSharedData && nodePermission != NodePermission.Deny)
             {
-                sharedData = nodePermissionSettings.NodePermissionResult(NodePermissionAction.ChangeSharedData, nodeIds: (IEnumerable<Guid>?)nodeAiRun.NodeIds).Permission == NodePermission.Ask;
+                // A rule can name one script, so each is asked for; the strictest answer wins, as above.
+                sharedData = packages.TrueForAll(x => nodePermissionSettings.NodePermissionResult(NodePermissionAction.ChangeSharedData, x.Name, x.Trust, nodeAiRun.NodeIds).Permission == NodePermission.Ask);
                 if (sharedData && nodePermission == NodePermission.Allow)
                 {
                     nodePermission = NodePermission.Ask;

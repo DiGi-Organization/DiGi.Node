@@ -48,7 +48,7 @@ Facts: without the switch no machine tool is offered and each refuses a direct c
 | Run a script the user or a model wrote (stages 2 and 3) | yes | yes | **no** | Deny |
 
 - **Denied shared data does not block the job:** it runs and its results stay private to the user, as for an account
-  that is not a trusted writer (D38).
+  that is not a trusted writer (D38). A rule about one script counts here too; with several scripts in a workflow the strictest answer wins.
 - The last two actions can never be allowed without asking: the first changes data other people use, the second runs
   code DiGi has not signed. A script also still needs the approval at the machine
   ([08 §5](08%20-%20Tray%20Application.md#5-local-settings)).

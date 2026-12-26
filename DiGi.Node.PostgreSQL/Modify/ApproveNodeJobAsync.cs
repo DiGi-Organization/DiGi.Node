@@ -165,6 +165,7 @@ namespace DiGi.Node.PostgreSQL
             Guid? preferredNodeId = await npgsqlConnection.SetNodeJobPreferredNodeAsync(jobId, preferredNodeIds, minimumWindowsBuild, commandTimeout, cancellationToken);
             await npgsqlConnection.InsertNodeJobEventAsync([jobId], NodeEventType.JobCreated, NodeEventSeverity.Info, nodeJobCreator == NodeJobCreator.AccessToken ? NodeEventActor.AccessToken : NodeEventActor.Assistant, commandTimeout, cancellationToken);
 
+            await npgsqlConnection.ResolveNodeDecisionsAsync([nodeUser.UserId], commandTimeout, cancellationToken);
             await npgsqlTransaction.CommitAsync(cancellationToken);
 
             return (NodeAiOutcome.Done, preferredNodeId);
