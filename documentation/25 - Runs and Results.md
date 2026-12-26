@@ -327,7 +327,7 @@ Under the rules of [04 §6](04%20-%20Node%20Protocol.md#6-user-facing-routes-ses
 | `POST node/user/estimates` | `{ packageId?, workflow?, version?, parameters, target, nodeId? }` → amount, range, machines counted, basis. Creates nothing |
 | `POST node/user/workflows` with `trial: true` | Starts a trial (§3.3) |
 | `POST node/user/jobs/{id}/rerun` with `memoryLimitMiB` | Run again with more memory (§2). 400 above the signed upper end |
-| `GET node/user/results/overview?workflow=&countyId=&parameters=` | The numbers of §4.3, or 202 while the server step waits. Session only |
+| `GET node/user/results/overview?workflow=&countyId=&parameters=&version=` | The numbers of §4.3, or 202 while the server step waits. Session only |
 | `GET node/user/workflows/{id}/map?value=&after=` | The map values of the tiles finished since `after`, with their states ([below](#the-answer-of-the-map-route)). Session only |
 | `GET node/user/setups`, `POST node/user/setups`, `POST node/user/setups/{id}/update`, `DELETE node/user/setups?id=` | Saved setups (§6) |
 | `POST node/user/jobs`, `POST node/user/workflows` with `setupId`, `setupConfirmed` | Run a saved setup (§6). 409 `SetupDiffers` when something differs |
