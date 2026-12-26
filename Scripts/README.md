@@ -18,6 +18,7 @@ otherwise.
 | [UploadNodePackage.ps1](UploadNodePackage.ps1) | Uploading a signed package to one named server, on the owner's request. |
 | [SignNodeWorkflow.ps1](SignNodeWorkflow.ps1) | **Only the owner:** signing a system workflow, with the drive of the key connected. |
 | [SetupNodeDatabase.ps1](SetupNodeDatabase.ps1) | Once per server: creating the database `node_main` and its role. Never against production without the owner. |
+| [CaptureSolarMeasurement.ps1](CaptureSolarMeasurement.ps1) | Before a measurement of the limits of the solar check (07 §6.2): captures buildings and weather of a county part from the deployed API, GET only, for [DiGi.Node.SolarMeasurement](../../DiGi.Test/DiGi.Node.SolarMeasurement/README.md). |
 
 Never ask for a passphrase. Keys and machine settings stay in `DiGi.Maintenance/user files`: the build copies the `user files` of this
 repository into its output, and a deploy ships them. This folder is public.
