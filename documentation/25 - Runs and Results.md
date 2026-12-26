@@ -192,6 +192,13 @@ While the run goes on, new tiles appear by themselves. A trial and a changed-bui
 - **What it says about trust:** while the workflow runs the page shows "Not checked yet", because the server's spot check comes with the sink. A rejected batch keeps its map with "Rejected by the check", because that is where one wants to look.
 - Only the caller's own workflows. `digi.digiproject.uk` has no map; its button opens the page on the GIS site, where the user may have to sign in.
 
+**Built (DiGi.GIS.WebAPI.UI#105).**
+- **The page** is `/nodes/map?id=<workflow>` on the GIS site. The drawing is `dot-map.js`, which `typology-map.js` uses too. The page reads the workflow, its values and the overview through the relay routes with the visitor's own session.
+- **The overview** of §4.3 stands above the map, one block for each county part, for a workflow with a tile step. **Show on map** scrolls to the map.
+- **Update** opens `/settings/nodes?workflow=&version=&parameters=` with that county part, `selection: 2` and the unknown-age switch. The run form is only filled; nothing starts until **Run** is pressed.
+- **Colours:** viridis for `Sequential`, blue to red for `Diverging` with its neutral colour at zero. The ends are set by the first values that arrive. After that only **Adjust colours** moves them, also when the run ends.
+- **Show on map** in Jobs stands on a workflow whose definition has a tile step and that does not wait for approval. A host names its map page with `UserWebAPIUIOptions.ResultsMapUrl`.
+
 ## 6. Saved setups (D130)
 A **setup** is a script with its parameters and its machine choice under a name: "Kraków, all radii, workstation".
 
